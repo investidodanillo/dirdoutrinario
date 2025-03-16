@@ -1,0 +1,239 @@
+{% extends 'imputs\ModelForms\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+<h1>
+    Trabalhando com Relacionamentos em Model Forms no Django</h1>
+<p>
+    O Django oferece ferramentas poderosas para trabalhar com **relacionamentos** entre modelos, como os campos `ForeignKey` e `ManyToManyField`.&nbsp;</p>
+<p>
+    Esses tipos de relacionamento s&atilde;o fundamentais para associar dados de diferentes tabelas no banco de dados. Quando voc&ecirc; est&aacute; criando Model Forms que envolvem esses relacionamentos, &eacute; importante entender como manipular esses campos de forma eficaz. Al&eacute;m disso, voc&ecirc; pode personalizar a forma como esses campos s&atilde;o exibidos no formul&aacute;rio utilizando widgets como Select, SelectMultiple, e CheckboxSelectMultiple.</p>
+<h2>
+    1. Model Forms com campos ForeignKey e ManyToManyField</h2>
+<h3>
+    1.1 Campo `ForeignKey`</h3>
+<p>
+    O campo `<strong>ForeignKey</strong>` cria um relacionamento &quot;<strong>muitos para um</strong>&quot;, onde cada inst&acirc;ncia de um modelo se refere a uma inst&acirc;ncia de outro modelo.</p>
+<pre>
+<code class="python">
+from django.db import models
+
+class <strong><span style="color:#006400;">Categoria</span></strong>(models.Model):
+nome = models.CharField(max_length=100)
+
+def __str__(self):
+return self.nome
+
+class Produto(models.Model):
+nome = models.CharField(max_length=100)
+categoria = models.<strong><span style="color:#b22222;">ForeignKey</span></strong>(<strong><span style="color:#006400;">Categoria</span></strong>, on_delete=models.CASCADE)
+
+def __str__(self):
+return self.nome
+</code></pre>
+<p>
+    Neste exemplo, o modelo <code>Produto</code> tem um campo <code>ForeignKey</code> que se refere ao modelo <code>Categoria</code>. Isso indica que cada produto pertence a uma categoria.</p>
+<h3>
+    1.2 Campo `ManyToManyField`</h3>
+<p>
+    O campo `ManyToManyField` cria um relacionamento &quot;muitos para muitos&quot;, onde um item pode estar relacionado a muitos outros itens e vice-versa.</p>
+<pre>
+<code class="python">
+class Produto(models.Model):
+nome = models.CharField(max_length=100)
+categorias = models.<strong><span style="color:#b22222;">ManyToManyField</span></strong>(Categoria)
+
+def __str__(self):
+return self.nome
+</code></pre>
+<h2>
+    2. Widgets para Relacionamentos</h2>
+<p>
+    O Django fornece diversos widgets para personalizar a forma como os campos com ForeignKey e ManyToManyField s&atilde;o exibidos nos formul&aacute;rios.</p>
+<div>
+    &nbsp;</div>
+<h3>
+    2.1 Widget `Select` para `ForeignKey`</h3>
+<p>
+    Por padr&atilde;o, o campo ForeignKey &eacute; renderizado como um campo de sele&ccedil;&atilde;o (&lt;select&gt;) em HTML. Voc&ecirc; pode personalizar esse comportamento se necess&aacute;rio.</p>
+<p>
+    &nbsp;</p>
+<pre>
+<code class="python">from django import forms
+from .models import Produto, Categoria
+
+class ProdutoForm(forms.ModelForm):
+class Meta:
+model = Produto
+fields = [&#39;nome&#39;, &#39;categoria&#39;]
+widgets = {
+    &#39;categoria&#39;: forms.Select(attrs={&#39;class&#39;: &#39;form-control&#39;})
+}
+</code></pre>
+<p>
+    No exemplo acima, estamos usando o widget Select para renderizar o campo categoria como um dropdown personalizado com a classe form-control do Bootstrap.</p>
+<h3>
+    2.2 Widget `SelectMultiple` para `ManyToManyField`</h3>
+<p>
+    O campo `ManyToManyField` pode ser renderizado com o widget `SelectMultiple`, que permite selecionar v&aacute;rias op&ccedil;&otilde;es de uma vez.</p>
+<pre>
+<code class="python">
+class ProdutoForm(forms.ModelForm):
+class Meta:
+model = Produto
+fields = [&#39;nome&#39;, &#39;categorias&#39;]
+widgets = {
+    &#39;categorias&#39;: forms.SelectMultiple(attrs={&#39;class&#39;: &#39;form-control&#39;})
+}
+</code></pre>
+<h3>
+    2.3 Widget `CheckboxSelectMultiple` para `ManyToManyField`</h3>
+<p>
+    Uma alternativa ao `SelectMultiple` &eacute; o widget `CheckboxSelectMultiple`, que renderiza os campos como caixas de sele&ccedil;&atilde;o.</p>
+<pre>
+<code class="python">
+class ProdutoForm(forms.ModelForm):
+class Meta:
+model = Produto
+fields = [&#39;nome&#39;, &#39;categorias&#39;]
+widgets = {
+    &#39;categorias&#39;: forms.CheckboxSelectMultiple(attrs={&#39;class&#39;: &#39;form-check-input&#39;})
+}
+</code></pre>
+<h2>
+    3. Customizando o Comportamento dos Widgets</h2>
+<p>
+    Voc&ecirc; pode customizar ainda mais os widgets, adicionando placeholders, classes CSS e estilos inline.</p>
+<pre>
+<code class="python">
+class ProdutoForm(forms.ModelForm):
+class Meta:
+model = Produto
+fields = [&#39;nome&#39;, &#39;categoria&#39;, &#39;categorias&#39;]
+widgets = {
+    &#39;categoria&#39;: forms.Select(attrs={&#39;class&#39;: &#39;form-control&#39;, &#39;placeholder&#39;: &#39;Escolha uma categoria&#39;}),
+    &#39;categorias&#39;: forms.CheckboxSelectMultiple(attrs={&#39;class&#39;: &#39;form-check-input&#39;, &#39;style&#39;: &#39;margin-left: 10px;&#39;})
+}
+</code></pre>
+<h2>
+    4. Exemplo Completo de Model, Form e View</h2>
+<h3>
+    Modelo:</h3>
+<pre>
+<code class="python">
+from django.db import models
+
+class Categoria(models.Model):
+nome = models.CharField(max_length=100)
+
+def __str__(self):
+return self.nome
+
+class Produto(models.Model):
+nome = models.CharField(max_length=100)
+categoria = models.ForeignKey(Categoria, on_delete=models.CASCADE)
+categorias = models.ManyToManyField(Categoria)
+
+def __str__(self):
+return self.nome
+</code></pre>
+<h3>
+    Formul&aacute;rio:</h3>
+<pre>
+<code class="python">
+from django import forms
+from .models import Produto, Categoria
+
+class ProdutoForm(forms.ModelForm):
+class Meta:
+model = Produto
+fields = [&#39;nome&#39;, &#39;categoria&#39;, &#39;categorias&#39;]
+widgets = {
+    &#39;categoria&#39;: forms.Select(attrs={&#39;class&#39;: &#39;form-control&#39;}),
+    &#39;categorias&#39;: forms.CheckboxSelectMultiple(attrs={&#39;class&#39;: &#39;form-check-input&#39;})
+}
+</code></pre>
+<h3>
+    View:</h3>
+<pre>
+<code class="python">
+from django.shortcuts import render
+from .forms import ProdutoForm
+
+def criar_produto(request):
+if request.method == &#39;POST&#39;:
+form = ProdutoForm(request.POST)
+if form.is_valid():
+    form.save()
+else:
+form = ProdutoForm()
+
+return render(request, &#39;criar_produto.html&#39;, {&#39;form&#39;: form})
+</code></pre>
+<h2>
+    5. Conclus&atilde;o:</h2>
+<ul>
+    <li>
+        ForeignKey: Relacionamento &quot;muitos para um&quot;, onde um modelo se refere a outro.</li>
+    <li>
+        ManyToManyField: Relacionamento &quot;muitos para muitos&quot;, onde ambos os modelos podem estar associados a m&uacute;ltiplos registros do outro.</li>
+    <li>
+        Widgets: O Django oferece widgets como Select, SelectMultiple e CheckboxSelectMultiple para personalizar como os campos de relacionamento s&atilde;o exibidos nos formul&aacute;rios.</li>
+    <li>
+        Customiza&ccedil;&atilde;o: &Eacute; poss&iacute;vel personalizar ainda mais o comportamento e apar&ecirc;ncia desses widgets com atributos como class, style, e placeholder.</li>
+</ul>
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

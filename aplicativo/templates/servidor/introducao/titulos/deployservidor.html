@@ -1,0 +1,258 @@
+{% extends 'servidor\introducao\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+<h1>
+    Deploy de uma Aplica&ccedil;&atilde;o Django</h1>
+<p>
+    Deploy &eacute; o processo de publicar uma aplica&ccedil;&atilde;o em um ambiente de produ&ccedil;&atilde;o (servidor) para torn&aacute;-la acess&iacute;vel a usu&aacute;rios finais.</p>
+<p>
+    Envolve configurar infraestrutura, otimizar seguran&ccedil;a e garantir escalabilidade. &Eacute; necess&aacute;rio porque o servidor de desenvolvimento do Django (runserver)&nbsp;n&atilde;o &eacute; seguro ou eficiente para produ&ccedil;&atilde;o, al&eacute;m de n&atilde;o suportar tr&aacute;fego simult&acirc;neo, SSL, ou servir arquivos est&aacute;ticos de forma otimizada.</p>
+<p>
+    Fazer o&nbsp;<strong>Deploy&nbsp;de uma aplica&ccedil;&atilde;o Django</strong> significa disponibiliz&aacute;-la em um servidor para que os usu&aacute;rios possam acess&aacute;-la pela internet. Esse processo envolve configurar o ambiente, garantir que a aplica&ccedil;&atilde;o rode corretamente e otimizar a seguran&ccedil;a e a performance.&nbsp;<strong>Deploy</strong>&nbsp;&eacute; o processo de mover uma aplica&ccedil;&atilde;o Django do ambiente de desenvolvimento para um ambiente de produ&ccedil;&atilde;o, onde usu&aacute;rios reais podem acess&aacute;-la.</p>
+<div>
+    O deploy de uma aplica&ccedil;&atilde;o Django envolve v&aacute;rias etapas, desde a configura&ccedil;&atilde;o do servidor at&eacute; a otimiza&ccedil;&atilde;o da execu&ccedil;&atilde;o. Um setup bem-feito com Nginx, Gunicorn e systemd garante que a aplica&ccedil;&atilde;o rode de forma est&aacute;vel e escal&aacute;vel. Ferramentas como Fabric e Ansible ajudam a automatizar o processo, tornando-o mais eficiente e seguro.</div>
+<ul>
+</ul>
+<div>
+    &nbsp;</div>
+<h2>
+    O que &eacute; Deploy e por que &eacute; necess&aacute;rio?</h2>
+<ul>
+    <li>
+        <strong>Disponibilidade:</strong> Permite que a aplica&ccedil;&atilde;o seja acessada por usu&aacute;rios na web.</li>
+    <li>
+        <strong>Seguran&ccedil;a:</strong> O ambiente de produ&ccedil;&atilde;o precisa de configura&ccedil;&otilde;es mais seguras.</li>
+    <li>
+        <strong>Desempenho:</strong> Melhor configura&ccedil;&atilde;o do servidor garante tempo de resposta r&aacute;pido.</li>
+    <li>
+        <strong>Escalabilidade:</strong> Permite que a aplica&ccedil;&atilde;o suporte m&uacute;ltiplos acessos simult&acirc;neos.</li>
+</ul>
+<h2>
+    Etapas do Deploy</h2>
+<h3>
+    1. Configura&ccedil;&atilde;o do Ambiente</h3>
+<p>
+    Antes de rodar a aplica&ccedil;&atilde;o, &eacute; necess&aacute;rio configurar o ambiente no servidor.</p>
+<h4>
+    Instalar Python e depend&ecirc;ncias</h4>
+<pre>
+sudo apt update
+sudo apt install python3 python3-venv python3-pip
+</pre>
+<h4>
+    Criar um ambiente virtual</h4>
+<p>
+    Instale a vers&atilde;o adequada do Python e crie um ambiente virtual (virtualenv&nbsp;ou&nbsp;venv) para isolar as depend&ecirc;ncias do projeto.</p>
+<pre>
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+</pre>
+<h4>
+    Configurar o Banco de Dados</h4>
+<p>
+    Configure um banco de dados robusto (PostgreSQL, MySQL, etc.). O SQLite n&atilde;o &eacute; recomendado para produ&ccedil;&atilde;o.</p>
+<pre>
+sudo apt install postgresql postgresql-contrib
+sudo -u postgres psql
+</pre>
+<h3>
+    2. Coleta de Arquivos Est&aacute;ticos</h3>
+<p>
+    Django n&atilde;o serve arquivos est&aacute;ticos em produ&ccedil;&atilde;o. &Eacute; necess&aacute;rio colet&aacute;-los e configur&aacute;-los para serem servidos pelo servidor web (Nginx).</p>
+<pre>
+python manage.py collectstatic
+</pre>
+<h3>
+    3. Configura&ccedil;&atilde;o de Vari&aacute;veis de Ambiente</h3>
+<p>
+    Em produ&ccedil;&atilde;o, informa&ccedil;&otilde;es sens&iacute;veis devem ser armazenadas em vari&aacute;veis de ambiente.&nbsp;Nunca armazene dados sens&iacute;veis (chaves secretas, credenciais) no c&oacute;digo. Use vari&aacute;veis de ambiente ou arquivos&nbsp;.env&nbsp;(com&nbsp;python-decouple&nbsp;ou&nbsp;django-environ).</p>
+<pre>
+export DJANGO_SECRET_KEY=&quot;minha-chave-secreta&quot;
+export DATABASE_URL=&quot;postgres://meu_usuario:senha@localhost/minha_aplicacao&quot;
+</pre>
+<h3>
+    4. Uso de Gunicorn + Nginx para Rodar Django em Produ&ccedil;&atilde;o</h3>
+<p>
+    &Eacute; necess&aacute;rio um servidor de aplica&ccedil;&atilde;o (Gunicorn) e um servidor web (Nginx).</p>
+<pre>
+pip install gunicorn
+gunicorn --bind 0.0.0.0:8000 minha_aplicacao.wsgi:application
+</pre>
+<ul>
+    <li>
+        <strong>Gunicorn</strong>: Servidor WSGI para executar o Django em produ&ccedil;&atilde;o. Instale via&nbsp;pip install gunicorn&nbsp;e inicie o app:
+        <ul>
+            <li>
+                <div>
+                    <pre>
+<span style="font-size:11px;"><span style="color: rgb(245, 241, 241); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif;"><code>gunicorn --workers 3 meuprojeto.wsgi:application	
+</code>
+</span></span></pre>
+                </div>
+            </li>
+        </ul>
+    </li>
+    <li>
+        <strong>Nginx</strong>:&nbsp;Atua como&nbsp;reverse proxy, gerencia SSL, serve arquivos est&aacute;ticos e distribui requisi&ccedil;&otilde;es para o Gunicorn.&nbsp;<span style="color: rgb(64, 64, 64); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif; font-size: 16.002px;">Exemplo de configura&ccedil;&atilde;o (</span><code style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; font-size: 0.875em; font-weight: var(--ds-font-weight-strong); font-family: var(--ds-font-family-code); border-radius: 4px; padding: 0.15rem 0.3rem; color: rgb(64, 64, 64);">/etc/nginx/sites-available/meuapp</code><span style="color: rgb(64, 64, 64); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif; font-size: 16.002px;">):</span>
+        <ul>
+            <li>
+                <div>
+                    <pre>
+<span style="font-size:11px;"><span style="color: rgb(247, 246, 246); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif;"><code><u>nginx</u>
+server {
+listen 80;
+server_name meudominio.com;
+
+location /static/ {
+alias /caminho/para/static/;
+}
+
+location / {
+proxy_pass http://localhost:8000;
+proxy_set_header Host $host;
+}
+}
+
+</code>
+</span></span></pre>
+                </div>
+            </li>
+        </ul>
+    </li>
+    <li>
+        <div>
+            <strong>Reinicie o Nginx ap&oacute;s configurar</strong>:</div>
+        <ul>
+            <li>
+                <div>
+                    <div>
+                        <pre>
+<u>bash</u>
+<code>
+sudo systemctl restart nginx	</code>
+</pre>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </li>
+</ul>
+<h3>
+    5. Criando e Gerenciando Servi&ccedil;os com systemd</h3>
+<p>
+    Crie um servi&ccedil;o systemd para iniciar o Gunicorn automaticamente.</p>
+<p>
+    Exemplo (/etc/systemd/system/gunicorn.service):</p>
+<pre>
+sudo nano /etc/systemd/system/gunicorn.service
+</pre>
+<pre>
+[Unit]
+Description=Gunicorn para Django
+After=network.target
+
+[Service]
+User=usuario
+Group=www-data
+WorkingDirectory=/caminho/para/projeto
+ExecStart=/caminho/para/venv/bin/gunicorn --workers 3 --bind unix:/caminho/para/projeto/gunicorn.sock minha_aplicacao.wsgi:application
+
+[Install]
+WantedBy=multi-user.target
+</pre>
+<h3>
+    Deploy Autom&aacute;tico vs Manual</h3>
+<ul>
+    <li>
+        <strong>deploy manual</strong> exige rodar todos os comandos manualmente, enquanto o</li>
+    <li>
+        <strong>deploy autom&aacute;tico</strong> usa ferramentas para gerenciar o processo.</li>
+</ul>
+<h4>
+    Automa&ccedil;&atilde;o do Deploy com Scripts</h4>
+<h5>
+    Fabric</h5>
+<pre>
+pip install fabric
+</pre>
+<pre>
+from fabric import Connection
+
+def deploy():
+c = Connection(&quot;usuario@servidor&quot;)
+c.run(&quot;cd /caminho/para/projeto &amp;&amp; git pull origin main&quot;)
+c.run(&quot;source venv/bin/activate &amp;&amp; pip install -r requirements.txt&quot;)
+c.run(&quot;python manage.py migrate &amp;&amp; python manage.py collectstatic --noinput&quot;)
+c.run(&quot;sudo systemctl restart gunicorn&quot;)
+
+deploy()
+</pre>
+<h2>
+    Automa&ccedil;&atilde;o Avan&ccedil;ada</h2>
+<ul>
+    <li>
+        <div>
+            CI/CD: Integre com GitHub Actions, GitLab CI ou Jenkins para executar testes e deploy ap&oacute;s um git push.</div>
+    </li>
+    <li>
+        <div>
+            Cont&ecirc;ineres: Use Docker para empacotar a aplica&ccedil;&atilde;o e Kubernetes para orquestra&ccedil;&atilde;o em ambientes complexos.</div>
+    </li>
+</ul>
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

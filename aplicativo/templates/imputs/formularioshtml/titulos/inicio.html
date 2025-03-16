@@ -1,0 +1,445 @@
+{% extends 'imputs\formularioshtml\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>
+			Formul&aacute;rios HTML diretamente nas Views em Python e Django</h1>
+		<div>
+			<strong>Formul&aacute;rios HTML</strong> diretamente nas views permitem criar e processar dados <strong>sem utilizar as classes forms do Django</strong>. Essa abordagem &eacute; &uacute;til para entender como os dados fluem entre o cliente e o servidor, mas <strong>exige mais aten&ccedil;&atilde;o ao gerenciamento de valida&ccedil;&otilde;es e seguran&ccedil;a</strong>.</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			Trabalhar diretamente com formul&aacute;rios HTML em views &eacute; simples, mas requer cuidados extras, como:</div>
+		<ul>
+			<li>
+				<strong>Valida&ccedil;&atilde;o manual</strong> e prote&ccedil;&atilde;o contra falhas de seguran&ccedil;a.</li>
+			<li>
+				<strong>Integra&ccedil;&atilde;o manual</strong> com o banco de dados.</li>
+			<li>
+				Uso expl&iacute;cito do token <strong>CSRF</strong>.</li>
+		</ul>
+		<div>
+			&nbsp;</div>
+		<div>
+			Embora pr&aacute;tico para exemplos b&aacute;sicos, essa abordagem pode se tornar mais complexa para aplicativos grandes. Para reduzir a complexidade e melhorar a reutiliza&ccedil;&atilde;o de c&oacute;digo, o uso do <strong>Django Forms &eacute; altamente recomendado.</strong></div>
+		<div>
+			&nbsp;</div>
+		<h2>
+			Estrutura de um Formul&aacute;rio HTML</h2>
+		<div>
+			Um formul&aacute;rio HTML b&aacute;sico utiliza a tag <strong>&lt;form&gt;</strong> para <strong>capturar entradas do usu&aacute;rio</strong>:</div>
+		<div>
+			<pre>
+<code>
+html
+&lt;form method=&quot;POST&quot; action=&quot;/process/&quot;&gt;
+	&#123;&#123 csrf_token &#125;&#125;
+    &lt;label for=&quot;name&quot;&gt;Nome:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; required&gt;
+    &lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;
+    &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+		</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			Elementos-chave:</div>
+		<ul>
+			<li>
+				<strong>method</strong>: Especifica o m&eacute;todo HTTP (<strong>POST ou GET</strong>).</li>
+			<li>
+				<strong>action</strong>: Define a URL de destino para os dados submetidos.</li>
+			<li>
+				<strong>&#123;&#123 csrf_token &#125;&#125;</strong>: Adiciona prote&ccedil;&atilde;o contra ataques CSRF (obrigat&oacute;rio em requisi&ccedil;&otilde;es POST no Django).</li>
+		</ul>
+		<h2>
+			Processando os Dados na View</h2>
+		<div>
+			Os dados do formul&aacute;rio podem ser processados diretamente acessando os <strong>atributos do objeto request</strong>:</div>
+		<ul>
+			<li>
+				<strong>request.POST</strong>: Cont&eacute;m dados enviados em uma requisi&ccedil;&atilde;o POST.</li>
+			<li>
+				<strong>request.GET</strong>: Cont&eacute;m dados enviados como query string.</li>
+		</ul>
+		<div>
+			&nbsp;</div>
+		<div>
+			<pre>
+<code>from django.http import HttpResponse
+from django.shortcuts import render
+
+def formularioshtml_ex1(request):
+    if request.method == &quot;POST&quot;:
+        name = request.POST.get(&#39;name&#39;)
+        email = request.POST.get(&#39;email&#39;)
+        return HttpResponse(f&quot;Nome: {name}, Email: {email}&quot;)
+    return render(request, &#39;formularioshtml_ex1.html&#39;)
+</code></pre>
+		</div>
+		<div>
+			<a href="http://127.0.0.1:8000/formularioshtml_ex1/">formularioshtml_ex1</a></div>
+		<h2>
+			Exibir o Formul&aacute;rio em uma Requisi&ccedil;&atilde;o GET</h2>
+		<h4>
+			Fluxo de Funcionamento</h4>
+		<div>
+			O usu&aacute;rio acessa /formularioshtml_ex2a/:</div>
+		<ul>
+			<li>
+				A view&nbsp;<strong>formularioshtml_ex2( )</strong>&nbsp;renderiza e exibe o formul&aacute;rio (formularioshtml_ex2.html).</li>
+			<li>
+				Essa requisi&ccedil;&atilde;o &eacute; do tipo GET.</li>
+		</ul>
+		<div>
+			O usu&aacute;rio preenche o formul&aacute;rio e clica em &quot;Enviar&quot;:</div>
+		<ul>
+			<li>
+				O formul&aacute;rio envia os dados para /action=&quot;% url &#39;formularios:formularioshtml_ex2a&#39; % (especificado no atributo action do formul&aacute;rio).</li>
+			<li>
+				O m&eacute;todo POST &eacute; usado, e os dados s&atilde;o enviados ao servidor.</li>
+		</ul>
+		<div>
+			O Django direciona a requisi&ccedil;&atilde;o para a view&nbsp;<strong>formularioshtml_ex2b( )</strong>&nbsp;:</div>
+		<ul>
+			<li>
+				A view processa os dados e retorna uma resposta (como a confirma&ccedil;&atilde;o dos dados recebidos).</li>
+		</ul>
+		<div>
+			&nbsp;</div>
+		<div>
+			Duas views s&atilde;o necess&aacute;rias:</div>
+		<ul>
+			<li>
+				<strong>formularioshtml_ex2a( )&nbsp;</strong>Exibe o formul&aacute;rio vazio.&nbsp;Lida com a exibi&ccedil;&atilde;o inicial (<strong>GET</strong>). Na primeira intera&ccedil;&atilde;o com a p&aacute;gina, o&nbsp;<strong>formul&aacute;rio &eacute; exibido ao usu&aacute;rio usando uma requisi&ccedil;&atilde;o GET</strong>.</li>
+			<li>
+				<strong>formularioshtml_ex2b( )</strong> lida com o processamento dos dados enviados (POST).</li>
+		</ul>
+		<div>
+			<pre>
+<u>views.py</u>
+<code>
+from django.shortcuts import render
+from django.http import HttpResponse
+
+def formularioshtml_ex2a(request):
+    return render(request, formularioshtml_ex2.html&#39;)
+
+def formularioshtml_ex2b(request):
+    if request.method == &quot;POST&quot;:
+        name = request.POST.get(&#39;name&#39;)
+        email = request.POST.get(&#39;email&#39;)
+
+        # Processar os dados, salvar no banco, etc.
+
+        return HttpResponse(f&quot;Dados recebidos: Nome - {name}, Email - {email}&quot;)
+    return render(request, formularioshtml_ex2.html&#39;)
+
+
+
+
+</code></pre>
+		</div>
+		<div>
+			<pre>
+<u>urls.py</u>
+<code>
+from django.urls import path
+from . import views  # Certifique-se de importar o m&oacute;dulo views
+app_name = &#39;formularios&#39;
+urlpatterns = [
+    path(&#39;formularioshtml_ex2a/&#39;, formularioshtml_ex2b, name=&#39;formularioshtml_ex2a&#39;),  
+    path(&#39;formularioshtml_ex2b/&#39;, formularioshtml_ex2a, name=&#39;formularioshtml_ex2b&#39;),  
+   ]
+
+
+</code>
+</pre>
+		</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			<div>
+				&nbsp;</div>
+		</div>
+		<div>
+			Template formularioshtml_ex2.html:</div>
+		<div>
+			<div>
+				<pre>
+<code>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;formularioshtml_ex2&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Preencha o formul&aacute;rio&lt;/h1&gt;
+    &lt;form method=&quot;POST&quot; action=&quot;&#123;% url &#39;imputs:formularioshtml_ex2a&#39; %&#125;&quot;&gt;
+        &#123;% csrf_token %&#125;
+        &lt;label for=&quot;name&quot;&gt;Nome:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; required&gt;
+        &lt;br&gt;
+        &lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;
+        &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;
+        &lt;br&gt;
+        &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+    </code></pre>
+			</div>
+		</div>
+		<div>
+			<ul>
+				<li>
+					<strong>method=&quot;POST&quot;</strong>: Define o m&eacute;todo de envio como POST.</li>
+				<li>
+					<strong>action=</strong>: Indica que os dados do formul&aacute;rio devem ser enviados para a URL /process/.</li>
+			</ul>
+			<p>
+				<a href="http://127.0.0.1:8000/formularioshtml_ex2b/">formularioshtml_ex2</a></p>
+		</div>
+		<h2>
+			&nbsp;</h2>
+		<h2>
+			Formul&aacute;rio e Banco de Dados (Models)</h2>
+		<div>
+			Ao integrar um formul&aacute;rio com modelos de banco de dados, &eacute; poss&iacute;vel salvar os dados diretamente.</div>
+		<div>
+			Modelo <code>models.py</code>:</div>
+		<div>
+<pre>
+<code><u>aplicativo\models\models.py</u>
+
+from django.db import models
+
+class Tabela1(models.Model):
+    campo1=models.CharField(max_length=150, db_index=True)
+    campo2=models.SlugField(max_length=150, unique=True, db_index=True)
+    campo3=models.DateTimeField(auto_now_add=True)
+    campo4=models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        indexes = [
+            models.Index(fields=['campo1', 'campo2']),
+        ]
+    
+    def __str__(self):
+        return self.campo1  
+</code></pre>
+		</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			View para salvar no banco:</div>
+		<div>
+			<pre>
+<code>
+from django.shortcuts import render, redirect
+from .models import Tabela1  # Certifique-se de importar corretamente o modelo
+
+# Renderiza o formulário inicial
+def formularioshtml_ex3a(request):
+    return render(request, 'imputs/formularioshtml/titulos/formularioshtml_ex3a.html')
+
+
+# Processa o envio do formulário, salva os dados no banco de dados.
+def formularioshtml_ex3b(request):
+    if request.method == 'POST':
+        # Captura os dados enviados pelo formulário com segurança
+        campo1 = request.POST.get('campo1', '').strip()  # Remove espaços extras
+        campo2 = request.POST.get('campo2', '').strip()
+
+        # Valida os campos antes de salvar no banco de dados
+        if campo1 and campo2:
+            try:
+                # Salva os dados no banco de dados
+                Tabela1.objects.create(campo1=campo1, campo2=campo2)
+                # Redireciona para a página de confirmação após salvar
+                return redirect('imputs:formularioshtml_ex3c')
+            except Exception as e:
+                # Retorna erro caso ocorra algo inesperado
+                return render(request, 'formularioshtml_ex3b.html', {
+                    'error': f'Erro ao salvar os dados: {str(e)}',
+                    'campo1': campo1,
+                    'campo2': campo2,
+                })
+        else:
+            # Retorna o formulário com mensagem de erro
+            return render(request, 'formularioshtml_ex3b.html', {
+                'error': 'Todos os campos são obrigatórios.',
+                'campo1': campo1,
+                'campo2': campo2,
+            })
+
+    # Renderiza o formulário para requisições GET
+    return render(request, formularioshtml_ex3b.html')
+
+</code></pre>
+<a href="http://127.0.0.1:8000/formularioshtml_ex3a/">http://127.0.0.1:8000/formularioshtml_ex3a/</a>
+		</div>
+		<h2>
+			Valida&ccedil;&atilde;o de Dados</h2>
+		<div>
+			Valida&ccedil;&otilde;es podem ser implementadas manualmente ou utilizando o Django Forms.</div>
+		<div>
+			&nbsp;</div>
+		<h4>
+			Valida&ccedil;&atilde;o manual:</h4>
+		<div>
+			<pre>
+<code>
+def validate_form(request):
+    if request.method == &quot;POST&quot;:
+        email = request.POST.get(&#39;email&#39;)
+        if &quot;@&quot; not in email:
+            return HttpResponse(&quot;Email inv&aacute;lido!&quot;)
+        return HttpResponse(&quot;Formul&aacute;rio v&aacute;lido!&quot;)
+    return render(request, &#39;form_template.html&#39;)
+    </code></pre>
+		</div>
+		<div>
+			&nbsp;</div>
+		<h4>
+			Valida&ccedil;&atilde;o com regras mais complexas:</h4>
+		<div>
+			<pre>
+<code>
+from django.core.exceptions import ValidationError
+
+def validate_form(request):
+    if request.method == &quot;POST&quot;:
+        email = request.POST.get(&#39;email&#39;)
+        if not email.endswith(&#39;@example.com&#39;):
+            return HttpResponse(&quot;Email deve ser do dom&iacute;nio @example.com!&quot;)
+        return HttpResponse(&quot;Formul&aacute;rio v&aacute;lido!&quot;)
+    return render(request, &#39;form_template.html&#39;)
+    </code></pre>
+		</div>
+		<h2>
+			Outros T&oacute;picos Importantes</h2>
+		<h3>
+			Upload de Arquivos</h3>
+		<div>
+			Para incluir uploads de arquivos:</div>
+		<div>
+			Adicione enctype=&quot;multipart/form-data&quot; no formul&aacute;rio.</div>
+		<div>
+			Use request.FILES para acessar os arquivos enviados.</div>
+		<div>
+			Exemplo:</div>
+		<div>
+			&nbsp;</div>
+		<pre>
+<code>
+html
+
+&lt;form method=&quot;POST&quot; enctype=&quot;multipart/form-data&quot; action=&quot;/upload/&quot;&gt;
+    {{ csrf_token }}
+    &lt;label for=&quot;file&quot;&gt;Arquivo:&lt;/label&gt;
+    &lt;input type=&quot;file&quot; id=&quot;file&quot; name=&quot;file&quot; required&gt;
+    &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+		<div>
+			&nbsp;</div>
+		<h3>
+			Mensagens de Feedback</h3>
+		<div>
+			Use o framework de mensagens do Django para informar o usu&aacute;rio sobre o status da opera&ccedil;&atilde;o.</div>
+		<div>
+			Exemplo:</div>
+		<div>
+			&nbsp;</div>
+		<pre>
+<code>
+from django.contrib import messages
+
+def handle_form_with_feedback(request):
+    if request.method == &quot;POST&quot;:
+        name = request.POST.get(&#39;name&#39;)
+        messages.success(request, &quot;Formul&aacute;rio enviado com sucesso!&quot;)
+        return render(request, &#39;form_template.html&#39;)
+    return render(request, &#39;form_template.html&#39;)
+</code></pre>
+		<div>
+			&nbsp;</div>
+		<h2>
+			Prote&ccedil;&atilde;o CSRF</h2>
+		<div>
+			Sempre inclua {{ csrf_token }} em formul&aacute;rios que utilizam o m&eacute;todo POST.</div>
+		<div>
+			Estiliza&ccedil;&atilde;o com CSS</div>
+		<div>
+			Adicione classes e IDs para estilizar o formul&aacute;rio e melhorar a experi&ecirc;ncia do usu&aacute;rio.</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			-----------------------------------------&Oacute;timo! Em qual desses t&oacute;picos voc&ecirc; gostaria que eu me aprofundasse? Alguns exemplos de aprofundamento que posso oferecer:</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			Valida&ccedil;&atilde;o de dados com exemplos mais complexos (manuais e utilizando o Django Forms).</div>
+		<div>
+			Integra&ccedil;&atilde;o com banco de dados (salvar, atualizar e deletar dados com base no formul&aacute;rio).</div>
+		<div>
+			Prote&ccedil;&atilde;o de seguran&ccedil;a em formul&aacute;rios (CSRF, valida&ccedil;&atilde;o contra inje&ccedil;&atilde;o de SQL, etc.).</div>
+		<div>
+			Estiliza&ccedil;&atilde;o e usabilidade de formul&aacute;rios (CSS e frameworks como Bootstrap).</div>
+		<div>
+			Upload de arquivos e tratamento no servidor.</div>
+		<div>
+			Mensagens de feedback ao usu&aacute;rio (mensagens de sucesso, erro e valida&ccedil;&atilde;o).</div>
+		<div>
+			Compara&ccedil;&atilde;o entre trabalhar diretamente com HTML vs Django Forms (vantagens, desvantagens, e quando usar cada abordagem).</div>
+	
+
+    {% endblock titudos %}
+

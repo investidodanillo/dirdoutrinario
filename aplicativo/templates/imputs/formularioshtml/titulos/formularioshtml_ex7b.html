@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Registro</title>
+    <style>
+        /* Estilo geral */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .detalhes-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .detalhes-container p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        .detalhes-container p strong {
+            color: #333;
+        }
+
+        /* Botão voltar */
+        .btn-voltar {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 14px;
+            color: white;
+            background-color: #007bff;
+            text-decoration: none;
+            border-radius: 4px;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        .btn-voltar:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="detalhes-container">
+        <h1>Detalhes do Registro</h1>
+        <p><strong>Campo 1:</strong> {{ registro.id }}</p>
+        <p><strong>Campo 1:</strong> {{ registro.campo1 }}</p>
+        <p><strong>Campo 2:</strong> {{ registro.campo2 }}</p>
+        <p><strong>Data de Criação:</strong> {{ registro.campo3|date:"d/m/Y H:i" }}</p>
+        <a href="{% url 'imputs:formularioshtml_ex7a' %}" class="btn-voltar">Voltar para Tabela</a>
+    </div>
+</body>
+</html>

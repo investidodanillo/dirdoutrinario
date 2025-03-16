@@ -1,0 +1,172 @@
+{% extends 'views/functionbasedviewsViews/titulos/base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FBVs com ORM no Django</title>
+</head>
+<body>
+    <h1>Início FBVs ORM</h1>
+    <p>É possível renderizar uma tabela do banco de dados usando Function-Based Views (FBVs) em Django.</p>
+    <p>A abordagem comum envolve o uso do <strong>ORM (Object-Relational Mapping)</strong> do Django para consultar os dados da tabela e, em seguida, passar esses dados para o template para serem renderizados em formato de tabela HTML.</p>
+    
+    <h1>Exemplo completo:</h1>
+    <a href='http://127.0.0.1:8000/my_view6/'>http://127.0.0.1:8000/my_view6/</a>
+    <h3><strong>1. Modelo (Model)</strong></h3>
+    <p>Primeiro, vamos supor que você tenha um modelo Django chamado Produto que representa uma tabela no banco de dados:</p>
+
+    <pre>
+<code>
+<u>aplicativo/models/modelModelsViews.py</u>
+from django.db import models
+
+class Produto3(models.Model):
+    nome = models.CharField(max_length=100)
+    preco = models.DecimalField(max_digits=10, decimal_places=2)
+    descricao = models.TextField()
+
+    def __str__(self):
+        return self.nome
+</code>
+    </pre>
+
+    <h3>2. View (FBV)</h3>
+    <p>Em seguida, você cria uma Function-Based View para buscar os dados do modelo Produto e passá-los para o template:</p>
+
+<pre><code>
+<u>views.py</u>
+from django.shortcuts import render
+from aplicativo.models.modelModelsViews import Produto3
+
+def lista_produtos(request):
+    # Consulta todos os produtos no banco de dados
+    produtos = Produto3.objects.all()
+
+    # Renderiza o template e passa os produtos como contexto
+    return render(request, 'my_view6.html', {'produtos': produtos})
+</code>
+    </pre>
+
+    <h3>3. Template</h3>
+    <p>Agora, você cria um template HTML chamado my_view6.html para renderizar os produtos em uma tabela:</p>
+
+
+    <h4>Lista de Produtos</h4>
+        
+    <pre>
+        <code>
+            &lt;h1&gt;Lista de Produtos&lt;/h1&gt;
+&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;ID&lt;/th&gt;
+            &lt;th&gt;Nome&lt;/th&gt;
+            &lt;th&gt;Preço&lt;/th&gt;
+            &lt;th&gt;Descrição&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &#123;% for produto in produtos %&#125;
+            &lt;tr&gt;
+                &lt;td&gt;&#123;&#123; produto.id &#125;&#125;&lt;/td&gt;
+                &lt;td&gt;&#123;&#123; produto.nome &#125;&#125;&lt;/td&gt;
+                &lt;td&gt;&#123;&#123; produto.preco &#125;&#125;&lt;/td&gt;
+                &lt;td&gt;&#123;&#123; produto.descricao &#125;&#125;&lt;/td&gt;
+            &lt;/tr&gt;
+        &#123;% endfor %&#125;
+    &lt;/tbody&gt;
+&lt;/table&gt;
+
+        </code>
+            </pre> 
+
+
+
+    <h3>4. Configuração da URL</h3>
+    <p>Você precisa adicionar uma URL no arquivo urls.py para mapear a view lista_produtos:</p>
+
+    <pre>
+<code>
+# urls.py
+from django.urls import path
+from .views import lista_produtos
+
+urlpatterns = [
+    path('produtos/', lista_produtos, name='lista_produtos'),
+]
+</code>
+    </pre>
+
+    <h1>Como Funciona:</h1>
+    <ul>
+        <li><strong>Modelos Django</strong>: O modelo Produto é definido no arquivo models.py e representa uma tabela no banco de dados.</li>
+        <li><strong>FBV (Function-Based View)</strong>: A função lista_produtos é uma FBV que utiliza o ORM do Django (<strong>Produto.objects.all()</strong>) para buscar todos os registros da tabela Produto. Esses registros são passados como contexto para o template HTML.</li>
+        <li><strong>Template</strong>: O template lista_produtos.html utiliza a linguagem de templates do Django para iterar sobre os objetos produtos e renderizá-los em uma tabela HTML.</li>
+        <li><strong>Configuração da URL</strong>: O arquivo urls.py mapeia a URL /produtos/ para a view lista_produtos, permitindo que, quando o usuário acessar essa URL, o Django renderize o template com a lista de produtos.</li>
+    </ul>
+
+    <h1>Migrações:</h1>
+    <p>Certifique-se de aplicar as migrações para criar a tabela Produto no banco de dados:</p>
+
+    <pre>
+<code>
+python manage.py makemigrations
+python manage.py migrate
+</code>
+    </pre>
+
+
+
+
+
+    {% endblock titudos %}
+
+</body>
+</html>

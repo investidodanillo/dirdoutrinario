@@ -1,0 +1,207 @@
+{% extends 'imputs\ModelForms\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+<h1>
+    Heran&ccedil;a e Reutiliza&ccedil;&atilde;o de Model Forms no Django</h1>
+<p>
+    O Django oferece uma maneira eficiente de reutilizar e estender Model Forms por meio de heran&ccedil;a, o que ajuda a manter o c&oacute;digo limpo, modular e reutiliz&aacute;vel. Abaixo, vamos explorar como criar Model Forms gen&eacute;ricos para reutiliza&ccedil;&atilde;o e como usar heran&ccedil;a para adicionar ou modificar campos em formul&aacute;rios espec&iacute;ficos.</p>
+<h2>
+    1. Cria&ccedil;&atilde;o de Model Forms Gen&eacute;ricos para Reutiliza&ccedil;&atilde;o</h2>
+<p>
+    Voc&ecirc; pode criar um Model Form gen&eacute;rico que pode ser reutilizado em diferentes partes do seu projeto, especialmente quando voc&ecirc; tem modelos semelhantes.&nbsp;Isso &eacute; especialmente &uacute;til quando voc&ecirc; tem modelos semelhantes, mas precisa de formul&aacute;rios distintos em v&aacute;rias views.</p>
+<pre>
+<code class="python">
+from django import forms
+from .models import Produto  # Suponha que temos um modelo Produto
+
+class ProdutoForm(forms.ModelForm):
+class Meta:
+model = Produto
+fields = [&#39;nome&#39;, &#39;descricao&#39;, &#39;preco&#39;]
+</code></pre>
+<p>
+    Esse formul&aacute;rio pode ser reutilizado em v&aacute;rias views que manipulam o modelo <code>Produto</code>.</p>
+<pre>
+<code class="python">
+from django.shortcuts import render
+from .forms import ProdutoForm
+
+def criar_produto(request):
+if request.method == &#39;POST&#39;:
+form = ProdutoForm(request.POST)
+if form.is_valid():
+    form.save()
+else:
+form = ProdutoForm()
+
+return render(request, &#39;criar_produto.html&#39;, {&#39;form&#39;: form})
+</code></pre>
+<h2>
+    2. Heran&ccedil;a de Model Forms para Adicionar ou Modificar Campos Espec&iacute;ficos</h2>
+<p>
+    &Agrave;s vezes, voc&ecirc; precisa modificar ou adicionar campos em um formul&aacute;rio, sem duplicar o c&oacute;digo. Para isso, voc&ecirc; pode usar heran&ccedil;a.&nbsp;</p>
+<p>
+    Quando voc&ecirc; precisa de um formul&aacute;rio que reutilize um Model Form gen&eacute;rico mas precise adicionar ou modificar alguns campos, voc&ecirc; pode utilizar heran&ccedil;a para estender o formul&aacute;rio original, permitindo modifica&ccedil;&otilde;es espec&iacute;ficas sem duplicar c&oacute;digo.</p>
+<h3>
+    Exemplo de Heran&ccedil;a para Modificar Campos:</h3>
+<p>
+    Vamos supor que voc&ecirc; tenha um formul&aacute;rio b&aacute;sico de ProdutoForm, mas precisa de um formul&aacute;rio espec&iacute;fico para um produto de &quot;promo&ccedil;&atilde;o&quot;, onde o campo preco precisa ser modificado ou outros campos precisam ser adicionados.</p>
+<pre>
+<code class="python">
+from django import forms
+from .models import Produto
+
+# Formul&aacute;rio gen&eacute;rico
+class <span style="color:#b22222;"><strong>ProdutoForm</strong></span>(forms.ModelForm):
+class Meta:
+model = Produto
+fields = [&#39;nome&#39;, &#39;descricao&#39;, &#39;preco&#39;]
+
+# Formul&aacute;rio de Produto em Promo&ccedil;&atilde;o (herdando de ProdutoForm)
+class ProdutoPromocaoForm(<strong><span style="color:#b22222;">ProdutoForm</span></strong>):
+desconto = forms.DecimalField(max_digits=5, decimal_places=2, required=False, label=&quot;Desconto (%)&quot;)
+
+class Meta(ProdutoForm.Meta):
+fields = <span style="color:#b22222;"><strong>ProdutoForm</strong></span>.Meta.fields + [&#39;desconto&#39;]
+
+def save(self, commit=True):
+produto = super().save(commit=False)
+if self.cleaned_data[&#39;desconto&#39;]:
+    # Aplicando desconto, por exemplo
+    produto.preco *= (1 - self.cleaned_data[&#39;desconto&#39;] / 100)
+if commit:
+    produto.save()
+return produto
+</code></pre>
+<p>
+    Com a heran&ccedil;a, o formul&aacute;rio <code>ProdutoPromocaoForm</code> reutiliza a estrutura de <code>ProdutoForm</code> e adiciona um campo para o desconto, al&eacute;m de customizar o m&eacute;todo de salvamento para aplicar o desconto no pre&ccedil;o.</p>
+<h2>
+    3. Vantagens da Heran&ccedil;a e Reutiliza&ccedil;&atilde;o de Model Forms</h2>
+<ul>
+    <li>
+        <strong>Redu&ccedil;&atilde;o de C&oacute;digo Duplicado</strong>: Evita duplica&ccedil;&atilde;o de c&oacute;digo ao criar formul&aacute;rios reutiliz&aacute;veis.</li>
+    <li>
+        <strong>Flexibilidade</strong>: Voc&ecirc; pode estender e modificar formul&aacute;rios gen&eacute;ricos sem perder a modularidade.</li>
+    <li>
+        <strong>Facilidade de Manuten&ccedil;&atilde;o</strong>: Altera&ccedil;&otilde;es em um formul&aacute;rio gen&eacute;rico s&atilde;o facilmente refletidas em todos os formul&aacute;rios derivados.</li>
+</ul>
+<h2>
+    4. Exemplo Completo de Uso</h2>
+<h3>
+    Modelo Produto:</h3>
+<pre>
+<code class="python">
+from django.db import models
+
+class Produto(models.Model):
+nome = models.CharField(max_length=100)
+descricao = models.TextField()
+preco = models.DecimalField(max_digits=10, decimal_places=2)
+</code></pre>
+<h3>
+    Formul&aacute;rios:</h3>
+<pre>
+<code class="python">
+# Formul&aacute;rio gen&eacute;rico
+class <strong><span style="color:#b22222;">ProdutoForm</span></strong>(forms.ModelForm):
+class Meta:
+model = Produto
+fields = [&#39;nome&#39;, &#39;descricao&#39;, &#39;preco&#39;]
+
+# Formul&aacute;rio para produtos em promo&ccedil;&atilde;o (herdando de ProdutoForm)
+class ProdutoPromocaoForm(<span style="color:#b22222;"><strong>ProdutoForm</strong></span>):
+desconto = forms.DecimalField(max_digits=5, decimal_places=2, required=False, label=&quot;Desconto (%)&quot;)
+
+class Meta(ProdutoForm.Meta):
+fields = <span style="color:#b22222;"><strong>ProdutoForm</strong></span>.Meta.fields + [&#39;desconto&#39;]
+
+def save(self, commit=True):
+produto = super().save(commit=False)
+if self.cleaned_data[&#39;desconto&#39;]:
+    produto.preco *= (1 - self.cleaned_data[&#39;desconto&#39;] / 100)
+if commit:
+    produto.save()
+return produto
+</code></pre>
+<h3>
+    View:</h3>
+<pre>
+<code class="python">
+from django.shortcuts import render
+from .forms import ProdutoForm, ProdutoPromocaoForm
+
+def criar_produto(request):
+if request.method == &#39;POST&#39;:
+form = ProdutoPromocaoForm(request.POST)
+if form.is_valid():
+    form.save()
+else:
+form = ProdutoPromocaoForm()
+
+return render(request, &#39;criar_produto.html&#39;, {&#39;form&#39;: form})
+</code></pre>
+<h2>
+    Resumo:</h2>
+<div>
+    Model Forms Gen&eacute;ricos s&atilde;o &uacute;teis para criar formul&aacute;rios reutiliz&aacute;veis para modelos similares.</div>
+<div>
+    Heran&ccedil;a de Model Forms permite modificar ou adicionar campos espec&iacute;ficos sem duplica&ccedil;&atilde;o de c&oacute;digo.</div>
+<div>
+    O uso de heran&ccedil;a para Model Forms oferece flexibilidade, manuten&ccedil;&atilde;o mais f&aacute;cil e organiza&ccedil;&atilde;o no c&oacute;digo.</div>
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

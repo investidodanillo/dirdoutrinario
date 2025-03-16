@@ -1,0 +1,12 @@
+#dirprojeto\aplicativo\urls\Assunto01Urls.py
+from django.urls import path
+from aplicativo.views.assunto01.Capitulo01View import assunto01_index, assunto01_inicio
+
+app_name = 'assunto01'
+
+
+urlpatterns = [
+    path('assunto01_index/', assunto01_index, name='assunto01_index'),
+    path('assunto01_inicio/', assunto01_inicio, name='assunto01_inicio'),
+]
+

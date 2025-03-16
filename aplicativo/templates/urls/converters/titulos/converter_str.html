@@ -1,0 +1,113 @@
+{% extends 'urls\converters\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>
+			CONVERTERS em URLs, str:&nbsp;</h1>
+		<div>
+			<p>O converter <strong>str</strong>: no Django &eacute; uma ferramenta poderosa para capturar e manipular <strong>sequ&ecirc;ncias de caracteres</strong> em <strong>URLs din&acirc;micas</strong>. Ele tem v&aacute;rias utilidades importantes que tornam a cria&ccedil;&atilde;o de rotas flex&iacute;vel e intuitiva.&nbsp;</p></div>
+		<div>
+			<p>O converter str: no Django &eacute; uma ferramenta fundamental para <strong>capturar sequ&ecirc;ncias de texto em URLs</strong>, simplificando a manipula&ccedil;&atilde;o de dados e permitindo a cria&ccedil;&atilde;o de rotas din&acirc;micas e intuitivas. Ele &eacute; amplamente utilizado em aplica&ccedil;&otilde;es que exigem URLs amig&aacute;veis ou identifica&ccedil;&atilde;o baseada em texto.</p></div>
+		<div>
+			&nbsp;</div>
+		<h2>
+			Caracter&iacute;sticas do Converter str:</h2>
+		<ul>
+			<li>
+				<strong>Captura de Strings Simple</strong>s: O str: captura <strong>qualquer sequ&ecirc;ncia de caracteres</strong> (<strong><span style="color:#ff0000;">exceto uma barra /</span></strong>), tornando-o ideal para identificar elementos baseados em texto em URLs.</li>
+			<li>
+				<strong>Integra&ccedil;&atilde;o com Views</strong>: O valor capturado &eacute; automaticamente convertido para uma string do tipo <strong>Python str</strong>, permitindo seu uso direto em l&oacute;gicas de neg&oacute;cios, consultas a banco de dados ou gera&ccedil;&atilde;o de conte&uacute;do.</li>
+			<li>
+				<strong>Versatilidade</strong>: Pode ser usado para capturar nomes, slugs, identificadores alfanum&eacute;ricos ou qualquer outro dado textual usado para diferenciar elementos em uma rota.</li>
+			<li>
+				<strong>Complementaridade com Outros Converters</strong>: Em aplica&ccedil;&otilde;es reais, o str: pode ser combinado com outros converters (como int: ou slug:) para construir rotas mais robustas.</li>
+			<li>
+				Permite criar URLs leg&iacute;veis e descritivas, como /produtos/celulares/ ou /usuarios/jose-silva/.</li>
+			<li>
+				Converte automaticamente o valor capturado para uma string, eliminando a necessidade de verifica&ccedil;&otilde;es adicionais na view.</li>
+		</ul>
+		<div>
+			Views.py</div>
+<pre>
+<u>aplicativo\views\urls\UrlsConvertersViews.py</u>
+<code>
+from django.shortcuts import render
+from django.http import HttpResponse
+
+def UrlsUrls_ex3(request, nome):
+    # Retorna uma página com o nome capturado
+    return HttpResponse(f"Bem-vindo(a), {nome}!")
+</code>
+</pre>
+<div>Urls.py</div>
+<pre>
+<u>aplicativo\urls\UrlsUrls.py</u>
+<code>
+from django.urls import path
+from aplicativo.views.urls.UrlsView import mostrar_nome
+
+urlpatterns = [
+    # Captura uma string usando o converter str:
+    path('UrlsUrls_ex3/&lt;str:nome&gt;/', UrlsUrls_ex3, name='UrlsUrls_ex3'),
+]
+</code>
+</pre>
+
+    <p>
+        <a href="http://localhost:8000/UrlsUrls_ex3/Ana/">UrlsUrls_ex3</a>
+    </p>
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

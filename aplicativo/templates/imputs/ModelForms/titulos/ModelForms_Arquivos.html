@@ -1,0 +1,238 @@
+{% extends 'assunto01\capitulo01\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>Título</h1>
+        <p>
+            texto1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+        </p>
+<pre>
+<u>models.py</u>
+<code>
+    código
+</code>
+</pre>
+
+
+<h1>
+    Model Forms e Arquivos no Django</h1>
+<p>
+    O Django facilita o gerenciamento de uploads de arquivos, como documentos e imagens, usando os campos <code>FileField</code> e <code>ImageField</code>. Nesta se&ccedil;&atilde;o, vamos explorar como configurar e trabalhar com <strong>uploads de arquivos</strong> em Model Forms.</p>
+<h2>
+    1. Campos <code>FileField</code> e <code>ImageField</code></h2>
+<p>
+    <strong><code>FileField</code></strong>: Usado para upload de qualquer tipo de arquivo, como PDFs, documentos de texto ou planilhas.</p>
+<p>
+    <strong><code>ImageField</code></strong>: Uma especializa&ccedil;&atilde;o do <code>FileField</code> usada exclusivamente para imagens. Ele valida se o arquivo enviado &eacute; realmente uma imagem.</p>
+<pre>
+<code class="python">
+from django.db import models
+
+class Documento(models.Model):
+titulo = models.CharField(max_length=100)
+arquivo = models.FileField(upload_to=&#39;documentos/&#39;)  # Diret&oacute;rio para armazenar os arquivos
+imagem = models.ImageField(upload_to=&#39;imagens/&#39;, blank=True, null=True)  # Campo opcional para imagens
+
+def __str__(self):
+return self.titulo
+</code></pre>
+<h2>
+    2. Configura&ccedil;&atilde;o de <code>MEDIA_URL</code> e <code>MEDIA_ROOT</code></h2>
+<p>
+    Para que o Django possa gerenciar e servir arquivos enviados pelos usu&aacute;rios, &eacute; necess&aacute;rio configurar as vari&aacute;veis <code>MEDIA_URL</code> e <code>MEDIA_ROOT</code> no arquivo <code>settings.py</code>:</p>
+<pre>
+<code class="python">
+import os
+
+MEDIA_URL = &#39;/media/&#39;  # URL para acessar os arquivos
+MEDIA_ROOT = os.path.join(BASE_DIR, &#39;media&#39;)  # Caminho absoluto do diret&oacute;rio de uploads
+</code></pre>
+<p>
+    Adicionando ao <code>urls.py</code>:</p>
+<pre>
+<code class="python">
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+# Suas URLs aqui...
+]
+
+if settings.DEBUG:
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+</code></pre>
+<h2>
+    3. Criando um Model Form para Trabalhar com Arquivos</h2>
+<pre>
+<code class="python">
+from django import forms
+from .models import Documento
+
+class DocumentoForm(forms.ModelForm):
+class Meta:
+model = Documento
+fields = [&#39;titulo&#39;, &#39;arquivo&#39;, &#39;imagem&#39;]
+widgets = {
+&#39;titulo&#39;: forms.TextInput(attrs={&#39;class&#39;: &#39;form-control&#39;, &#39;placeholder&#39;: &#39;Digite o t&iacute;tulo&#39;}),
+}
+</code></pre>
+<h2>
+    4. View para Upload de Arquivos</h2>
+<p>
+    Na view, &eacute; necess&aacute;rio lidar com o envio de arquivos utilizando o par&acirc;metro <code>request.FILES</code>.</p>
+<pre>
+<code class="python">
+from django.shortcuts import render
+from .forms import DocumentoForm
+
+def upload_documento(request):
+if request.method == &#39;POST&#39;:
+form = DocumentoForm(request.POST, request.FILES)  # Inclui request.FILES para lidar com arquivos
+if form.is_valid():
+form.save()
+return render(request, &#39;upload_sucesso.html&#39;)
+else:
+form = DocumentoForm()
+return render(request, &#39;upload_documento.html&#39;, {&#39;form&#39;: form})
+</code></pre>
+<h2>
+    5. Template para o Formul&aacute;rio</h2>
+<p>
+    Os campos de upload de arquivos precisam incluir o atributo <code>enctype=&quot;multipart/form-data&quot;</code> na tag <code>&lt;form&gt;</code>.</p>
+<pre>
+<code class="html">
+
+</code></pre>
+<p>
+    &nbsp;</p>
+<p>
+    &nbsp;</p>
+<p>
+    &nbsp;</p>
+<p>
+    &nbsp;</p>
+<p>
+    &nbsp;</p>
+<p>
+    &nbsp;</p>
+<p>
+    &nbsp;</p>
+</body>
+</html>
+</p>
+<p>
+<meta charset="UTF-8" />
+</p>
+<p>
+&nbsp;</p>
+<p>
+&nbsp;</p>
+<p>
+&nbsp;</p>
+<p>
+&nbsp;</p>
+<p>
+&nbsp;</p>
+<p>
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+</p>
+<p>
+&nbsp;</p>
+<p>
+&nbsp;</p>
+<p>
+&nbsp;</p>
+<p>
+&nbsp;</p>
+<p>
+&nbsp;</p>
+<p>
+<title></title>
+</p>
+<p>
+&nbsp;</p>
+<p>
+&nbsp;</p>
+<p>
+&nbsp;</p>
+<p>
+&nbsp;</p>
+<p>
+&nbsp;</p>
+<p>
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+</p>
+<div class="container mt-5">
+<h1>
+<code class="html">Upload de Arquivos</code></h1>
+<form enctype="multipart/form-data" method="post">
+<code class="html">{% csrf_token %} {{ form.as_p }}<button class="btn btn-primary" type="submit">Enviar</button></code></form>
+</div>
+<h2>
+6. Exemplo Completo</h2>
+<p>
+Com o exemplo acima, voc&ecirc; tem:</p>
+<ul>
+<li>
+Modelo: <code>Documento</code> com <code>FileField</code> e <code>ImageField</code>.</li>
+<li>
+Formul&aacute;rio: <code>DocumentoForm</code> para gerenciar os uploads.</li>
+<li>
+View: Lida com o envio de arquivos e salva no banco de dados.</li>
+<li>
+Template: Interface do usu&aacute;rio com suporte a envio de arquivos.</li>
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

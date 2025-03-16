@@ -1,0 +1,417 @@
+{% extends 'imputs\ModelForms\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+<h1>
+    Model Forms no Django
+</h1>
+<a href="https://docs.djangoproject.com/pt-br/3.2/topics/forms/modelforms/">Documentação Oficial</a>
+<div>
+    Os Model Forms s&atilde;o uma ferramenta poderosa do Django para 
+    <strong>criar formul&aacute;rios automaticamente com base nos modelos (models) do banco de dados</strong>. 
+    Eles simplificam a cria&ccedil;&atilde;o de formul&aacute;rios relacionados a modelos, oferecendo integra&ccedil;&atilde;o 
+    direta para criar ou atualizar inst&acirc;ncias de modelos com facilidade.
+</div>
+<div>&nbsp;</div>
+<h2>Vantagens de Usar Model Forms</h2>
+<div><strong>Facilidade e Redu&ccedil;&atilde;o de C&oacute;digo:&nbsp;</strong></div>
+<ul>
+    <li>O Django gera automaticamente os campos do formul&aacute;rio com base no modelo associado.</li>
+    <li>Menos esfor&ccedil;o para valida&ccedil;&atilde;o e processamento de dados.</li>
+</ul>
+<div><strong>Valida&ccedil;&otilde;es Autom&aacute;ticas:</strong></div>
+<ul>
+    <li>Herdam as valida&ccedil;&otilde;es definidas no modelo, como max_length, blank, null, e valida&ccedil;&otilde;es personalizadas com o m&eacute;todo clean().</li>
+</ul>
+<div><strong>Integra&ccedil;&atilde;o Autom&aacute;tica com o Banco de Dados:</strong></div>
+<ul>
+    <li>Permitem criar ou atualizar inst&acirc;ncias de modelos diretamente com o m&eacute;todo save().</li>
+</ul>
+<div><strong>Flexibilidade:</strong></div>
+<ul>
+    <li>Permite personalizar campos, adicionar widgets e valida&ccedil;&otilde;es adicionais.</li>
+</ul>
+<h2>Use Model Forms sempre que:</h2>
+<ul>
+    <li>O formul&aacute;rio estiver diretamente relacionado a um modelo.</li>
+    <li>Voc&ecirc; quiser economizar tempo na cria&ccedil;&atilde;o de campos e valida&ccedil;&otilde;es.</li>
+</ul>
+<h2>Como funciona:</h2>
+			<ul data-sourcepos="9:3-12:0">
+				<li data-sourcepos="9:3-9:207">
+					<strong>Mapeamento autom&aacute;tico:</strong> O <code>ModelForm</code> mapeia os campos do seu modelo para campos de formul&aacute;rio correspondentes. Por exemplo, um campo <code>CharField</code> no modelo se torna um campo <code>CharField</code> no formul&aacute;rio.</li>
+				<li data-sourcepos="10:3-10:192">
+					<strong>Valida&ccedil;&atilde;o:</strong> A valida&ccedil;&atilde;o dos dados do formul&aacute;rio &eacute; baseada nas defini&ccedil;&otilde;es do modelo. Isso garante que os dados inseridos pelo usu&aacute;rio estejam de acordo com as regras definidas no modelo.</li>
+				<li data-sourcepos="11:3-12:0">
+					<strong>Cria&ccedil;&atilde;o e atualiza&ccedil;&atilde;o de objetos:</strong> O <code>ModelForm</code> pode ser usado tanto para criar novos objetos no banco de dados quanto para atualizar objetos existentes.</li>
+			</ul>
+            <h1>
+				Diret&oacute;rios</h1>
+			<p>
+
+<pre>
+<code>
+DIR PROJETO/
+ | 	db.sqlite3								
+ | 	manage.py								
+ | 	APLICATIVO/								
+ | 	 | 	__init__.py							
+ | 	 | 	migrations/							
+ | 	 | 	models/							
+ | 	 | 	 | 	 Model_A.py						
+ | 	 | 	 | 	__init__.py						
+ | 	 | 	templates/							
+ | 	 | 	 | 	base.html						
+ | 	 | 	 | 	inicio/						
+ | 	 | 	urls/							
+ | 	 | 	 | 	Assunto01Urls.py						
+ | 	 | 	views/							
+ | 	 | 	 | 	assunto01/						
+ | 	 | 	 | 	 | 	Capitulo01View.py					
+ | 	 | 	 | 	 | 	__init__.py					
+ | 	 | 	forms/	<---------------------------						
+ | 	 | 	 | 	Form_A.py						
+ | 	 | 	 | 	Form_B.py						
+ | 	 | 	 | 	ModelForm_A.py						
+ | 	 | 	 | 	ModelForm_B.py						
+
+</code>
+</pre>
+			<p>
+				&nbsp;</p>
+<h1>Criar um Model Form</h1>
+<h3>1. Definir o Modelo</h3>
+<div>Primeiro, defina um modelo que ser&aacute; utilizado no formul&aacute;rio.</div>
+<div>&nbsp;</div>
+<pre><code>
+<U># aplicativo\models\models.py</U>
+from django.db import models
+
+# Create your models here.
+
+class Tabela1(models.Model):
+    campo1=models.CharField(max_length=150, db_index=True)
+    campo2=models.SlugField(max_length=150, unique=True, db_index=True)
+    campo3=models.DateTimeField(auto_now_add=True)
+    campo4=models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        indexes = [
+            models.Index(fields=['campo1', 'campo2']),
+        ]
+    
+    def __str__(self):
+        return self.campo1  # Para facilitar a exibição em templates ou admin
+</code></pre>
+<div>&nbsp;</div>
+<h3>2. Criar o Model Form</h3>
+<div>Use a classe forms.ModelForm para criar o formul&aacute;rio associado ao modelo.</div>
+<pre><code>
+<U>aplicativo\forms\ModelForm.py</U>
+from django import forms
+from aplicativo.models.models import Tabela1  # Importando o modelo Tabela1
+
+class Tabela1Form(forms.ModelForm):
+    class Meta:
+        model = Tabela1  # Associa o formulário ao modelo Tabela1
+        fields = ['campo1', 'campo2']  # Seleciona os campos a serem exibidos no formulário
+        widgets = {
+            'campo1':forms.TextInput(attrs={'class':'form-control', 'placeholder':'Dig Camp1'}),
+            'campo2':forms.TextInput(attrs={'class':'form-control', 'placeholder':'Dig Camp2'}),
+        }
+</code></pre>
+
+<h3>3. Usando o Model Form em uma View</h3>
+<div>Exemplo: Criando um Objeto</div>
+<pre><code>
+from django.shortcuts import render, redirect
+from aplicativo.forms.ModelForm import Tabela1Form
+
+def ModelFormsViews_ex1(request):
+    if request.method == 'POST':
+        form = Tabela1Form(request.POST)
+        if form.is_valid():
+            form.save()  # Salva os dados no banco
+            return redirect('listar_tabela1')  # Substitua com a URL apropriada
+    else:
+        form = Tabela1Form()
+    return render(request, 'tabela1/formulario.html', {'form': form})
+    
+</code></pre>
+<h3>3.1. Templete</h3>
+<pre>
+<u>templete.html</u>
+<pre><code>
+&lt;form method="post"&gt;
+    &#123;% csrf_token %&#125;
+    &#123;&#123; form.as_p &#125;&#125;  &lt;!-- Renderiza os campos do formulário como parágrafos --&gt;
+    &lt;button type="submit"&gt;Salvar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+</pre>
+<a href="http://127.0.0.1:8000/ModelForms_ex1/">http://127.0.0.1:8000/ModelForms_ex1/</a>
+<h3>3.2. Exemplo: Atualizando um Objeto</h3>
+=======================>corrigir =======================>
+<pre><code>
+from django.shortcuts import get_object_or_404
+
+def editar_produto(request, produto_id):
+    produto = get_object_or_404(Produto, id=produto_id)
+    if request.method == 'POST':
+        form = ProdutoForm(request.POST, instance=produto)
+        if form.is_valid():
+            form.save()  # Atualiza o objeto existente
+            return redirect('lista_produtos')
+    else:
+        form = ProdutoForm(instance=produto)
+    return render(request, 'produtos/editar_produto.html', {'form': form})
+</code></pre>
+<h2>Personalizando Campos no Model Form</h2>
+<div>Voc&ecirc; pode personalizar campos do formul&aacute;rio, widgets e valida&ccedil;&otilde;es diretamente no ModelForm.</div>
+<h3>Personaliza&ccedil;&atilde;o de Campos</h3>
+<pre><code>
+class ProdutoForm(forms.ModelForm):
+    class Meta:
+        model = Produto
+        fields = ['nome', 'preco', 'descricao']
+        widgets = {
+            'nome': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nome do Produto'}),
+            'descricao': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
+        }
+</code></pre>
+<h2>Adicionando Valida&ccedil;&otilde;es Personalizadas</h2>
+<div>Voc&ecirc; pode adicionar m&eacute;todos de valida&ccedil;&atilde;o no ModelForm.</div>
+<pre><code>
+class ProdutoForm(forms.ModelForm):
+    class Meta:
+        model = Produto
+        fields = ['nome', 'preco', 'descricao']
+
+    def clean_preco(self):
+        preco = self.cleaned_data.get('preco')
+        if preco <= 0:
+            raise forms.ValidationError("O pre&ccedil;o deve ser maior que zero.")
+        return preco
+</code></pre>
+<div><h1>
+	Mapeando URLs</h1>
+<p>
+<pre>
+<code>
+# aplicativo/urls.py
+from django.urls import path
+from aplicativo.views import criar_tabela1
+
+urlpatterns = [
+    path(&#39;tabela1/criar/&#39;, criar_tabela1, name=&#39;criar_tabela1&#39;),
+]
+
+</code>
+</pre>
+<p>
+	&nbsp;</p></div>
+
+    <h1>
+        help(forms.ModelForm)</h1>
+    <h3>
+        Resumo da explica&ccedil;&atilde;o t&eacute;cnica:</h3>
+    <ul>
+        <li>
+            Classe base: Herda de BaseModelForm.</li>
+    </ul>
+    <div>
+        <strong>Fun&ccedil;&otilde;es principais:</strong></div>
+    <ul>
+        <li>
+            <strong>save(commit=True)</strong>: Salva os dados do formul&aacute;rio no banco de dados como uma inst&acirc;ncia do modelo.</li>
+        <li>
+            <strong>is_valid()</strong>: Verifica se os dados enviados no formul&aacute;rio s&atilde;o v&aacute;lidos.</li>
+        <li>
+            <strong>as_p(), as_ul(), as_table()</strong>: M&eacute;todos para renderizar os campos do formul&aacute;rio em diferentes formatos HTML.</li>
+        <li>
+            <strong>save_m2m()</strong>: Salva rela&ccedil;&otilde;es ManyToMany associadas ao modelo.</li>
+    </ul>
+    <div>
+        <strong>Atributos importantes:</strong></div>
+    <ul>
+        <li>
+            instance: A inst&acirc;ncia do modelo associada ao formul&aacute;rio.</li>
+        <li>
+            cleaned_data: Dados validados do formul&aacute;rio, dispon&iacute;veis ap&oacute;s a valida&ccedil;&atilde;o.</li>
+    </ul>
+    <div>
+        &nbsp;</div>
+        <h1>Tópicos Essenciais sobre Model Forms no Django</h1>
+        <ul>
+            <li>
+                <h2>1. Introdução aos Model Forms</h2>
+                <ul>
+                    <li>O que são Model Forms e sua relação com os models do Django.</li>
+                    <li>Vantagens de usar Model Forms em vez de Forms comuns.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>2. Configuração Básica</h2>
+                <ul>
+                    <li>Importação e criação de um Model Form usando a classe <code>forms.ModelForm</code>.</li>
+                    <li>Exemplo básico de um Model Form para um modelo.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>3. Atributos Importantes da Classe Meta</h2>
+                <ul>
+                    <li>O atributo <code>model</code> para associar o formulário a um modelo.</li>
+                    <li>O atributo <code>fields</code> para especificar quais campos incluir no formulário.</li>
+                    <li>O uso de <code>exclude</code> para omitir campos específicos.</li>
+                    <li>Personalização de rótulos e mensagens de erro com <code>labels</code>, <code>help_texts</code> e <code>error_messages</code>.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>4. Validação de Dados</h2>
+                <ul>
+                    <li>Métodos de validação no Model Form:
+                        <ul>
+                            <li><code>clean_<fieldname>()</code>: Validação de campos individuais.</li>
+                            <li><code>clean()</code>: Validação de múltiplos campos e lógica personalizada.</li>
+                        </ul>
+                    </li>
+                    <li>Erros de validação e como exibi-los no template.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>5. Salvando Dados com Model Forms</h2>
+                <ul>
+                    <li>O método <code>save()</code> e suas opções:
+                        <ul>
+                            <li>Salvando uma nova instância.</li>
+                            <li>Atualizando instâncias existentes (usando o parâmetro <code>instance</code>).</li>
+                        </ul>
+                    </li>
+                    <li>Uso do argumento <code>commit=False</code> para manipular o objeto antes de salvar.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>6. Integração com Views</h2>
+                <ul>
+                    <li>Uso de Model Forms em Function-Based Views (FBVs).</li>
+                    <li>Uso de Model Forms em Class-Based Views (CBVs):
+                        <ul>
+                            <li><code>CreateView</code> e <code>UpdateView</code>.</li>
+                        </ul>
+                    </li>
+                    <li>Manipulação de formulários enviados com <code>request.POST</code>.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>7. Personalização dos Campos do Formulário</h2>
+                <ul>
+                    <li>Adicionando widgets personalizados.</li>
+                    <li>Modificação de atributos HTML (como <code>class</code>, <code>placeholder</code>).</li>
+                    <li>Campos extras ou removidos dinamicamente.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>8. Herança e Reutilização</h2>
+                <ul>
+                    <li>Criação de Model Forms genéricos para reutilização.</li>
+                    <li>Herança de Model Forms para adicionar ou modificar campos específicos.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>9. Trabalhando com Relacionamentos</h2>
+                <ul>
+                    <li>Model Forms com campos <code>ForeignKey</code> e <code>ManyToManyField</code>.</li>
+                    <li>Widgets como <code>Select</code>, <code>SelectMultiple</code> e <code>CheckboxSelectMultiple</code>.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>10. Model Forms e Arquivos</h2>
+                <ul>
+                    <li>Trabalhando com uploads de arquivos:
+                        <ul>
+                            <li>Campos <code>FileField</code> e <code>ImageField</code>.</li>
+                            <li>Configuração de <code>MEDIA_URL</code> e <code>MEDIA_ROOT</code>.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <h2>11. Testes de Model Forms</h2>
+                <ul>
+                    <li>Escrevendo testes para garantir que o formulário valida e salva os dados corretamente.</li>
+                    <li>Uso do método <code>is_valid()</code> em testes unitários.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>12. Boas Práticas</h2>
+                <ul>
+                    <li>Evitar expor campos sensíveis no formulário.</li>
+                    <li>Divisão de formulários grandes em várias páginas ou seções.</li>
+                    <li>Usar mixins ou classes base para evitar duplicação de código.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>13. Exemplo Completo</h2>
+                <ul>
+                    <li>Exemplo prático de um Model Form totalmente funcional:
+                        <ul>
+                            <li>Definição do modelo.</li>
+                            <li>Criação do formulário.</li>
+                            <li>Integração com views e templates.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

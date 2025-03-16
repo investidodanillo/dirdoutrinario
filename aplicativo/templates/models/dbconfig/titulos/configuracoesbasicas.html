@@ -1,0 +1,175 @@
+{% extends 'models/dbconfig/titulos/base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>Configuracoes Básicas</h1>
+        <p>
+			A configura&ccedil;&atilde;o b&aacute;sica de um banco de dados no Django &eacute; feita atrav&eacute;s do dicion&aacute;rio DATABASES no arquivo settings.py.</p>
+		<p>
+			Aqui est&aacute; um exemplo de configura&ccedil;&atilde;o para os SGBDs mais comuns:</p>
+		<p>
+			</p>
+
+
+
+        <pre>
+<u>ARQUIVO: settings.py </u>
+        <code>
+            DATABASES = {
+                'default': {
+                    'ENGINE': 'django.db.backends.sqlite3',
+                    'NAME': BASE_DIR / 'db.sqlite3',
+                } 
+        </code>
+        </pre>
+
+
+    <p>
+        <p>
+			<lt-highlighter contenteditable="false" data-lt-linked="1" style="display: none;"><lt-div class="lt-highlighter__wrapper" spellcheck="false" style="overflow: visible !important; width: 1340px !important; height: 178.438px !important; transform: none !important; transform-origin: 670px 89.2188px !important; zoom: 1 !important; margin-top: 21.4375px !important; margin-left: 8px !important;"><lt-div class="lt-highlighter__scroll-element" style="top: 0px !important; left: 0px !important; width: 1340px !important; height: 178px !important;"><canvas class="lt-highlighter__canvas" height="18" style="display: none; top: 92px !important; left: 46px !important;" width="50"></canvas></lt-div></lt-div></lt-highlighter></p>
+		<h1>
+			Configura&ccedil;&otilde;es Padr&atilde;o</h1>
+		<p>
+			Nas configura&ccedil;&otilde;es padr&atilde;o, os par&acirc;metros exigidos s&atilde;o:</p>
+		<p style="margin-left:35.4pt;">
+			<strong>Engine</strong>: estabelece qual tipo de banco de dados ser&aacute; usado, como PostgreSQL, MySQL, SQLite e Oracle.</p>
+		<p style="margin-left:35.4pt;">
+			<strong>Name</strong>: define qual inst&acirc;ncia do banco de dados ser&aacute; acessada. &Eacute; o nome do banco que a aplica&ccedil;&atilde;o usar&aacute;.</p>
+		<p>
+			Al&eacute;m de engine e name existem outros par&acirc;metros que podem ajustar e n&atilde;o vem especificados por padr&atilde;o em settings.py</p>
+		<p>
+			&nbsp;</p>
+        
+    </p>
+
+    <table style="border-collapse: collapse; width: 60%; margin: 20px auto; font-family: Arial, sans-serif;">
+        <thead>
+          <tr style="background-color: #f2f2f2;">
+            <th colspan="2" style="border: 1px solid #ddd; padding: 8px; text-align: center; font-size: 1.5em;">
+              <strong>Engines de Banco de Dados</strong>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">MySQL</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">django.db.backends.mysql</td>
+          </tr>
+          <tr style="background-color: #f9f9f9;">
+            <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">Oracle</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">django.db.backends.oracle</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">PostgreSQL</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">django.db.backends.postgresql</td>
+          </tr>
+          <tr style="background-color: #f9f9f9;">
+            <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">SQLite</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">django.db.backends.sqlite3</td>
+          </tr>
+        </tbody>
+      </table>
+      <h1>EXEMPLOS</h>
+      <h4>SQLite</h4>
+      
+      <pre>
+<u>ARQUIVO: settings.py </u>
+                <code>
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / "db.sqlite3",
+    }
+}     
+                </code>
+                </pre>
+
+      <h4>MySQL</h4>
+      
+      <pre>
+<u>ARQUIVO: settings.py </u>
+                <code>
+ DATABASES = {
+      'default': {
+          'ENGINE': 'django.db.backends.mysql',
+          'NAME': 'nome_do_banco_de_dados',
+          'USER': 'usuario',
+          'PASSWORD': 'senha',
+          'HOST': 'localhost',  # Ou o endereço do servidor do banco de dados
+          'PORT': '3306',  # Porta padrão do MySQL
+      }
+  }
+                </code>
+                </pre>
+        
+                <h4>PostgreSQL</h4>
+      
+                <pre>
+<u>ARQUIVO: settings.py </u>
+                          <code>
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'nome_do_banco_de_dados',
+        'USER': 'usuario',
+        'PASSWORD': 'senha',
+        'HOST': 'localhost',  # Ou o endereço do servidor do banco de dados
+        'PORT': '5432',  # Porta padrão do PostgreSQL
+    }
+}
+
+                          </code>
+                          </pre>     
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

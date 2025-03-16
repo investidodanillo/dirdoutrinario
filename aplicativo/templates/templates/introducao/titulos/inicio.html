@@ -1,0 +1,155 @@
+{% extends 'templates\introducao\titulos\base.html' %}
+
+
+    
+{% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+   
+		<div class="container">
+			<h1>
+				Introdu&ccedil;&atilde;o aos Templates no Django</h1>
+			<p>
+				Os templates em Django s&atilde;o essenciais para a <strong>apresenta&ccedil;&atilde;o visual</strong> das p&aacute;ginas web, permitindo que a l&oacute;gica de neg&oacute;cios (nas views e models) permane&ccedil;a separada do c&oacute;digo de formata&ccedil;&atilde;o e exibi&ccedil;&atilde;o de conte&uacute;do. Essa separa&ccedil;&atilde;o segue o padr&atilde;o <strong>MVC (Model-View-Controller)</strong> que o Django adota, proporcionando um ambiente limpo e organizado para o desenvolvimento de aplica&ccedil;&otilde;es web.</p>
+			<h2>
+				Estrutura e Diret&oacute;rios</h2>
+			<p>
+				Os templates s&atilde;o geralmente armazenados em uma <strong>pasta chamada templates</strong> dentro do <strong>diret&oacute;rio principal do projeto</strong> ou nos aplicativos individuais. Um template pode ser um arquivo HTML, CSS ou at&eacute; mesmo um CSV.</p>
+			<p>
+				No arquivo <strong>settings.py</strong>, a configura&ccedil;&atilde;o <strong>TEMPLATES</strong> define onde o Django buscar&aacute; esses arquivos. O padr&atilde;o &eacute; o pr&oacute;prio diret&oacute;rio templates do projeto ou de cada aplicativo.</p>
+			<p>
+				O Django procura pelo caminho base do diret&oacute;rio templates configurado em <strong>DIRS</strong> dentro de <strong>TEMPLATES</strong> no arquivo <strong>settings.py</strong>.</p>
+			<pre>
+<u>settings.py</u>
+<code>
+TEMPLATES = [
+    &#123
+        &#39;BACKEND&#39;: &#39;django.template.backends.django.DjangoTemplates&#39;,
+        &#39;DIRS&#39;: [],
+        &#39;APP_DIRS&#39;: True,
+        &#39;OPTIONS&#39;: &#123
+            &#39;context_processors&#39;: [
+                &#39;django.template.context_processors.debug&#39;,
+                &#39;django.template.context_processors.request&#39;,
+                &#39;django.contrib.auth.context_processors.auth&#39;,
+                &#39;django.contrib.messages.context_processors.messages&#39;,
+            ],
+        &#125,
+    &#125,
+]
+</code>
+        </pre>
+			<h2>
+				Extens&otilde;es e Estrutura de Arquivo</h2>
+			<p>
+				Os templates geralmente s&atilde;o arquivos .html que permitem o uso de uma <strong>linguagem de marca&ccedil;&atilde;o similar ao HTML</strong>, mas com a adi&ccedil;&atilde;o de <strong>sintaxes especiais do Django</strong> para l&oacute;gica de apresenta&ccedil;&atilde;o.</p>
+			<h2>
+				Sintaxe de Template Tags e Filtros</h2>
+			<p>
+				Um template no Django cont&eacute;m:</p>
+			<ul>
+				<li>
+					Vari&aacute;veis que podem ser substitu&iacute;das por valores: <code>&#123&#123 variavel &#125&#125</code>.</li>
+				<li>
+					Tags que controlam a l&oacute;gica do template: <code>&#123% tag %&#125</code>.</li>
+				<li>
+					Filtros que adicionam funcionalidades ao template: <code>&#123&#123 variavel|filtro &#125&#125</code>.</li>
+				<li>
+					Coment&aacute;rios: <code>&#123# COMENTARIO #&#125</code>.</li>
+			</ul>
+			<p>
+				Os templates do Django contam com <strong>tags</strong> e <strong>filtros</strong> que permitem executar l&oacute;gica de controle e manipula&ccedil;&atilde;o de dados dentro do template.</p>
+			<h3>
+				Exemplos de Tags</h3>
+			<ul>
+				<li>
+					<strong>&#123% if %&#125 / &#123% elif %&#125 / &#123% else %&#125</strong>: Condicionais para controle de fluxo.</li>
+				<li>
+					<strong>&#123% for %&#125</strong>: Estruturas de repeti&ccedil;&atilde;o.</li>
+				<li>
+					<strong>&#123% include %&#125</strong>: Inclus&atilde;o de outro template dentro de um template.</li>
+				<li>
+					<strong>&#123% block %&#125 / &#123% endblock %&#125</strong>: Definem &aacute;reas substitu&iacute;veis em um template que estende outro template base.</li>
+			</ul>
+			<h3>
+				Filtros</h3>
+			<p>
+				Filtros (usados com <code>&#123&#123 variavel|filtro &#125&#125</code>) permitem formatar vari&aacute;veis, como <code>&#123&#123 nome|title &#125&#125</code> para colocar em mai&uacute;scula a primeira letra de cada palavra.</p>
+			<h2>
+				Heran&ccedil;a de Templates</h2>
+			<p>
+				O sistema de heran&ccedil;a do Django facilita a cria&ccedil;&atilde;o de uma estrutura de layout uniforme para um site. Com <strong>&#123% extends &#39;base.html&#39; %&#125</strong>, por exemplo, &eacute; poss&iacute;vel criar uma p&aacute;gina que herda a estrutura do base.html e, com <strong>&#123% block content %&#125</strong>, definir &aacute;reas que as p&aacute;ginas filhas poder&atilde;o sobrescrever.</p>
+			<p>
+				A heran&ccedil;a permite que apenas os elementos exclusivos de cada p&aacute;gina precisem ser modificados, mantendo a consist&ecirc;ncia no cabe&ccedil;alho, rodap&eacute; e estilos gerais.</p>
+			<h2>
+				Contexto do Template</h2>
+			<p>
+				Ao renderizar uma view, voc&ecirc; pode passar um contexto para o template com os dados que ele deve exibir. Esse contexto &eacute; um dicion&aacute;rio Python onde as chaves s&atilde;o os nomes das vari&aacute;veis e os valores s&atilde;o os dados a serem exibidos.</p>
+			<p>
+				Em uma view Django (Function-Based ou Class-Based), voc&ecirc; pode usar <code>render(request, &#39;template.html&#39;, contexto)</code> para renderizar um template com o contexto necess&aacute;rio.</p>
+			<h2>
+				Uso de include</h2>
+			<p>
+				Com <strong>&#123% include &#39;partial_template.html&#39; %&#125</strong>, &eacute; poss&iacute;vel incluir templates menores em outras partes da p&aacute;gina. Isso &eacute; &uacute;til para componentes reutiliz&aacute;veis, como menus, rodap&eacute;s ou formul&aacute;rios.</p>
+			<h2>
+				Filtros Customizados</h2>
+			<p>
+				Django permite criar filtros personalizados para aplicar transforma&ccedil;&otilde;es espec&iacute;ficas em vari&aacute;veis. Esses filtros s&atilde;o &uacute;teis quando a manipula&ccedil;&atilde;o de dados precisa ser realizada apenas no template, sem alterar a view ou o model.</p>
+			<h2>
+				Formata&ccedil;&atilde;o de Contexto com Tags de Template</h2>
+			<p>
+				Tags de template tornam poss&iacute;vel exibir dados do contexto de forma controlada. Por exemplo, voc&ecirc; pode criar uma tabela que lista itens de um queryset passado pelo contexto. A estrutura do Django evita que informa&ccedil;&otilde;es de l&oacute;gica de neg&oacute;cios entrem diretamente na camada de apresenta&ccedil;&atilde;o.</p>
+			<h2>
+				DTL - Django Template Language</h2>
+			<p>
+				A DTL &eacute; a linguagem padr&atilde;o de templates do Django. N&atilde;o &eacute; simplesmente c&oacute;digo Python embutido no HTML; o sistema de templates foi desenhado para ser a apresenta&ccedil;&atilde;o e n&atilde;o para conter l&oacute;gica!</p>
+			<p>
+				Voc&ecirc; pode definir blocos no seu template com a tag <code>&#123% block nome_do_bloco %&#125&#123% endblock %&#125</code>.</p>
+			<p>
+				O link para outras p&aacute;ginas da sua aplica&ccedil;&atilde;o &eacute; feito utilizando a tag <code>&#123% url &#39;nome_da_view&#39; parm1 parm2... %&#125</code>.</p>
+			<p>
+				Utilizamos a seguinte tag do Django para que um template estenda de outro: <code>&#123% extends &#39;caminho/para/template&#39; %&#125</code>.</p>
+		</div>
+
+
+{% endblock titudos %}
+

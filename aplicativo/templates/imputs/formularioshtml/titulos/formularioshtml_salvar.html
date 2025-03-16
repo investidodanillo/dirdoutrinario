@@ -1,0 +1,246 @@
+{% extends 'imputs\formularioshtml\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+<h1>
+    Integração com Banco de Dados e Salvar Dados via Formulários HTML nas Views (Sem ModelForm)
+</h1>
+<div>
+    Quando se trabalha com Django e formulários HTML diretamente nas views, o foco é criar um formulário manualmente no HTML, 
+    <strong>capturar os dados enviados pelo cliente</strong> (navegador) através de uma <strong>requisição HTTP POST</strong> e, em seguida, salvar esses dados no banco de dados utilizando os <strong>models do Django</strong>.
+</div>
+<div>
+    <h2>Resumo do Fluxo</h2>
+    <ul>
+        <li>O usuário preenche o formulário HTML e clica no botão "Salvar".</li>
+        <li>A view captura os dados enviados pelo formulário via request.POST.</li>
+        <li>O Django usa o modelo (<code>Tabela1</code>) para criar e salvar o objeto no banco de dados.</li>
+        <li>O usuário é redirecionado ou recebe feedback (como uma mensagem de sucesso).</li>
+    </ul>
+</div>
+<div><a href="http://127.0.0.1:8000/formularioshtml_ex3a/">formularioshtml_ex3a</a></div>
+<div>
+    <h2>MODEL</h2>
+<pre>
+<u>models.py</u>
+<code>
+from django.db import models
+# Create your models here.
+
+class Tabela1(models.Model):
+    campo1=models.CharField(max_length=150, db_index=True)
+    campo2=models.SlugField(max_length=150, unique=True, db_index=True)
+    campo3=models.DateTimeField(auto_now_add=True)
+    campo4=models.DateTimeField(auto_now=True)
+    
+    def __str__(self):
+        return self.nome
+</code>
+</pre>
+
+</div>
+
+<h2>Criando o Formulário HTML Manualmente</h2>
+<div>O formulário HTML deve ser criado com os campos correspondentes aos dados que serão salvos no banco. Por exemplo:</div>
+<div>
+    <pre><code>&lt;!-- templates/formulario.html --&gt;
+&lt;form method=&quot;POST&quot; action="&#123; url 'formularios:formularioshtml_ex3b' &#125;"&gt;
+    &#123;% csrf_token %&#125;
+    &lt;label for=&quot;campo1&quot;&gt;Campo 1:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;campo1&quot; id=&quot;campo1&quot; required&gt;
+
+    &lt;label for=&quot;campo2&quot;&gt;Campo 2:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;campo2&quot; id=&quot;campo2&quot; required&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Salvar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+</div>
+
+<ul>
+    <li>O atributo <strong>method="POST"</strong> indica que os dados serão enviados usando o método <strong>HTTP POST</strong>.</li>
+    <li><strong>&#123;% csrf_token %&#125;</strong> adiciona um token CSRF para proteção contra ataques de Cross-Site Request Forgery.</li>
+    <li>Os <strong>name dos inputs</strong> devem corresponder aos nomes usados na view para capturar os dados.</li>
+    <li>O atributo <strong>required</strong> no campo de entrada (&lt;input&gt;) instrui o navegador a verificar se o campo foi preenchido antes de enviar o formul&aacute;rio. Se o campo n&atilde;o for preenchido, o navegador exibe a mensagem de erro ! Preencha este campo, que &eacute; uma mensagem padr&atilde;o do HTML5.</li>
+
+</ul>
+
+<h2>Capturando Dados na View</h2>
+<div>
+    Na view, você pode usar o objeto <strong>request.POST</strong> para acessar os dados enviados pelo formulário. A seguir está um exemplo básico de como processar e salvar esses dados no banco de dados:
+</div>
+<pre>
+<u>views.py</u>
+<code>
+from django.shortcuts import render, redirect
+from .models import Tabela1
+
+# Renderiza o formulário inicial
+def formularioshtml_ex3a(request):
+    return render(request, 'imputs/formularioshtml/titulos/formularioshtml_ex3a.html')
+
+
+# Processa o envio do formulário, salva os dados no banco de dados.
+def formularioshtml_ex3b(request):
+    if request.method == 'POST':
+        # Captura os dados enviados pelo formulário com segurança
+        campo1 = request.POST.get('campo1', '').strip()  # Remove espaços extras
+        campo2 = request.POST.get('campo2', '').strip()
+
+        # Valida os campos antes de salvar no banco de dados
+        if campo1 and campo2:
+            try:
+                # Salva os dados no banco de dados
+                Tabela1.objects.create(campo1=campo1, campo2=campo2)
+                # Redireciona para a página de confirmação após salvar
+                return redirect('imputs:formularioshtml_ex3c')
+            except Exception as e:
+                # Retorna erro caso ocorra algo inesperado
+                return render(request, 'imputs/formularioshtml/titulos/formularioshtml_ex3b.html', 
+                {
+                    'error': f'Erro ao salvar os dados: {str(e)}',
+                    'campo1': campo1,
+                    'campo2': campo2,
+                }
+                )
+        else:
+            # Retorna o formulário com mensagem de erro
+            return render(request, 'imputs/formularioshtml/titulos/formularioshtml_ex3b.html', 
+            {
+                'error': 'Todos os campos são obrigatórios.',
+                'campo1': campo1,
+                'campo2': campo2,
+            }
+            )
+
+    # Renderiza o formulário para requisições GET
+    return render(request, 'imputs/formularioshtml/titulos/formularioshtml_ex3b.html')
+</code></pre>
+<div>
+
+
+<pre>
+<u>URLS.py</u>
+<code>
+from aplicativo.views.formularios.formularioshtmlViews import*
+from django.urls import path
+
+app_name = 'formularios'
+
+urlpatterns = [
+    path('formularioshtml_ex3a/', formularioshtml_ex3a, name='formularioshtml_ex3a'),
+    path('formularioshtml_ex3b/', formularioshtml_ex3b, name='formularioshtml_ex3b'),
+    path('formularioshtml_ex3c/', formularioshtml_ex3c, name='formularioshtml_ex3c'),
+	]
+</code>
+</pre> 
+
+</div>
+<h1>Validação Manual dos Dados</h1>
+<div>
+    Quando não se utiliza um ModelForm, a validação precisa ser feita manualmente, antes de salvar os dados no banco:
+</div>
+<pre><code>
+def salvar_dados(request):
+    if request.method == 'POST':
+        campo1 = request.POST.get('campo1')
+        campo2 = request.POST.get('campo2')
+
+        # Validação simples
+        if not campo1 or not campo2:
+            return render(request, 'formulario.html', {'erro': 'Campos são obrigatórios!'})
+
+        # Salva os dados se estiverem válidos
+        MeuModelo.objects.create(campo1=campo1, campo2=campo2)
+        return redirect('pagina_sucesso')
+
+    return render(request, 'formulario.html')
+</code></pre>
+
+<h2>Mensagem de Sucesso ou Feedback</h2>
+<div>
+    Para melhorar a experiência do usuário, você pode exibir mensagens de sucesso após salvar os dados:
+</div>
+<pre><code>
+from django.contrib import messages
+
+def salvar_dados(request):
+    if request.method == 'POST':
+        campo1 = request.POST.get('campo1')
+        campo2 = request.POST.get('campo2')
+
+        MeuModelo.objects.create(campo1=campo1, campo2=campo2)
+
+        # Adiciona mensagem de sucesso
+        messages.success(request, 'Dados salvos com sucesso!')
+        return redirect('salvar_dados')
+
+    return render(request, 'formulario.html')
+</code></pre>
+
+No template, exiba as mensagens assim:
+<pre><code>
+&#123;% if messages %&#125;
+    &lt;ul&gt;
+        &#123;% for message in messages %&#125;
+            &lt;li&gt;&#123;&#123; message &#125;&#125;&lt;/li&gt;
+        &#123;% endfor %&#125;
+    &lt;/ul&gt;
+&#123;% endif %&#125;
+</code></pre>
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

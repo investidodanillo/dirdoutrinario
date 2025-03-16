@@ -1,0 +1,144 @@
+{% extends 'introducao\statics\titulos\base.html' %}
+{% load static %}
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+<div class="container">
+    <h1>STATIC/.IMG</h1>
+    <div>&nbsp;</div>
+    <div>No Django, <strong>arquivos est&aacute;ticos</strong>, como imagens, CSS e JavaScript, s&atilde;o essenciais para exibir conte&uacute;do visual e estilizar p&aacute;ginas.</div>
+    <div>&nbsp;</div>
+    <div>
+        <pre>
+<code>
+    APLICATIVO/						
+    | 	static/					
+    | 	 | 	css/				
+    | 	 | 	 | 	 global.css			
+    | 	 | 	 | 	 home.css			
+    | 	 | 	 | 	 profile.css			
+    | 	 | 	img/				
+    | 	 | 	 | 	exemplo1.img			
+    | 	 | 	 | 	exemplo2.img			
+    | 	 | 	js/				
+    | 	 | 	 | 	example.js			
+    | 	 | 	 | 	example.js		
+</code>
+        </pre>
+    </div>
+    <div>&nbsp;</div>
+    <div>A estrutura de diret&oacute;rios que voc&ecirc; descreveu organiza esses arquivos em subpastas dentro da pasta static, separando estilos, scripts e imagens para manter o projeto organizado.</div>
+    <div>&nbsp;</div>
+    <h1>Como configurar e usar o diret&oacute;rio de imagens (img) em Django</h1>
+    <h4>Configura&ccedil;&atilde;o no <strong>settings.py</strong>:</h4>
+    <div>No seu arquivo <strong>settings.py</strong>, defina a localiza&ccedil;&atilde;o dos arquivos est&aacute;ticos usando as vari&aacute;veis:</div>
+    <div>&nbsp;</div>
+    <div>
+        <pre>
+<u>settings.py</u>
+<code>
+STATIC_URL = &#39;/static/&#39;
+STATICFILES_DIRS = [
+    BASE_DIR / &quot;static&quot;,
+]
+</code>
+        </pre>
+    </div>
+    <h4>Diret&oacute;rio de imagens (img):</h4>
+    <div>O <strong>subdiret&oacute;rio</strong> img deve conter os arquivos de imagem que voc&ecirc; quer exibir nas p&aacute;ginas do projeto, como exemplo1.img e exemplo2.img. Certifique-se de que o formato de imagem seja suportado, como .<strong>png, .jpg, ou .gif.</strong></div>
+    <div>
+        <pre>
+<code>
+    APLICATIVO/						
+    | 	static/					
+    | 	 | 	css/				
+    | 	 | 	 | 	 global.css			
+    | 	 | 	 | 	 home.css			
+    | 	 | 	 | 	 profile.css			
+    | 	 | 	img/				
+    | 	 | 	 | 	exemplo1.img			
+    | 	 | 	 | 	exemplo2.img			
+    | 	 | 	js/				
+    | 	 | 	 | 	example.js			
+    | 	 | 	 | 	example.js		
+</code>
+        </pre>
+    </div>
+    <h4>Refer&ecirc;ncia aos arquivos no HTML:</h4>
+    <div>Para incluir uma imagem em um template, voc&ecirc; deve primeiro garantir que a tag <strong>&#123;% load static %&#125;</strong> esteja no topo do arquivo HTML.</div>
+    <div>Depois, use a <strong>sintaxe &#123;% static &#39;img/exemplo1.img&#39; %&#125;</strong> para carregar a imagem:</div>
+    <div>&nbsp;</div>
+    <div>
+        <pre>
+        <code>
+        &#123;% extends &#39;introducao/statics/titulos/base.html&#39; %&#125;
+        &#123;% load static %&#125;  &lt;========= 
+        &#123;% block titudos %&#125;
+        
+        &lt;h1&gt;PAGINA.HTML&lt;/h1&gt;
+        &lt;img src=&quot;&#123;% static &#39;img/exemplo1.img&#39; %&#125;&quot; alt=&quot;Exemplo 1&quot;&gt;
+        
+        &#123;% endblock titudos %&#125;
+        </code>
+        </pre>
+        <h3>EXEMPLOS</h3>
+        <p>
+            <img src="{% static 'img\exemplo1.jpeg' %}" alt="Exemplo 1"></p>
+            <p>
+            <img src="{% static 'img\fb5190cc-2445-450b-a46f-278aa735fd5b.jpg' %}" alt="Exemplo 2"></p>
+    </div>
+    <h2>Coleta de arquivos est&aacute;ticos:</h2>
+    <div>&nbsp;</div>
+    <div>Antes de enviar o projeto para produ&ccedil;&atilde;o, execute <strong>python manage.py collectstatic</strong>. Isso coleta todos os arquivos est&aacute;ticos e os armazena em um diret&oacute;rio central para f&aacute;cil acesso pelo servidor de produ&ccedil;&atilde;o.</div>
+    <div>&nbsp;</div>
+    <div>Essa estrutura organizada facilita a manuten&ccedil;&atilde;o e o acesso aos arquivos est&aacute;ticos, garantindo que cada tipo de conte&uacute;do esteja bem separado e acess&iacute;vel para estilizar e enriquecer a interface do seu aplicativo Django.</div>
+</div>
+
+
+
+
+
+    {% endblock titudos %}
+

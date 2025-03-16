@@ -1,0 +1,154 @@
+{% extends 'templates/introducao/titulos/base.html' %}
+
+{% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>
+            Tags, &#123;% tag %&#125;
+        </h1>
+        <div>
+            Em Python e Django, nos templates, as tags de template permitem <strong>controlar a lógica de exibição de dados</strong>. Elas são envolvidas por <strong>&#123;% %&#125;</strong>, diferente das variáveis que usam &#123;&#123; &#125;&#125;. Essas tags possibilitam o uso de <strong>lógica condicional</strong>, <strong>repetição</strong> e <strong>inclusão de outros</strong> templates.
+        </div>
+
+        <h2>
+            Lógica condicional, &#123;% if %&#125; ... &#123;% endif %&#125;
+        </h2>
+        <div>
+            A tag &#123;% if %&#125; permite adicionar <strong>lógica condicional</strong> ao template, como exibir diferentes blocos de HTML com base no valor de uma variável.
+        </div>
+        <div>
+            Neste exemplo, se o usuário estiver autenticado, o template exibe uma mensagem de boas-vindas. Caso contrário, pede para o usuário fazer login.
+        </div>
+
+        <pre><code>
+&#123;% if user.is_authenticated %&#125;
+    &lt;p&gt;Bem-vindo, &#123;&#123; user.username &#125;&#125;!&lt;/p&gt;
+&#123;% else %&#125;
+    &lt;p&gt;Por favor, faça login.&lt;/p&gt;
+&#123;% endif %&#125;
+        </code></pre>
+
+        <h2>
+            Iterar sobre uma lista, &#123;% for %&#125; ... &#123;% endfor %&#125;
+        </h2>
+        <div>
+            A tag &#123;% for %&#125; permite iterar sobre uma <strong>lista</strong>, exibindo cada item dentro de um loop. É útil para exibir listas de dados, como uma lista de produtos ou posts.
+        </div>
+
+        <pre><code>
+&lt;ul&gt;
+    &#123;% for item in lista_de_itens %&#125;
+        &lt;li&gt;&#123;&#123; item &#125;&#125;&lt;/li&gt;
+    &#123;% endfor %&#125;
+&lt;/ul&gt;
+        </code></pre>
+        <div>
+            Se lista_de_itens for uma lista com valores, cada valor será exibido como um item em uma lista não ordenada.
+        </div>
+
+        <h2>
+            Include, &#123;% include %&#125;
+        </h2>
+        <div>
+            A tag &#123;% include %&#125; permite <strong>inserir um template dentro de outro</strong>, útil para <strong>componentes de interface reutilizáveis</strong>, como cabeçalhos, rodapés ou cartões de informações.
+        </div>
+        <div>
+            Esse exemplo inclui o conteúdo do template partials/footer.html no local onde a tag é usada.
+        </div>
+
+        <pre><code>
+&#123;% include 'partials/footer.html' %&#125;
+        </code></pre>
+
+        <h2>
+            Block e endblock, &#123;% block %&#125; ... &#123;% endblock %&#125;
+        </h2>
+        <div>
+            Usada principalmente com <strong>herança de templates</strong>, a tag &#123;% block %&#125; define áreas do template que podem ser substituídas em templates filhos. É ideal para criar templates base que outras páginas herdam.
+        </div>
+        <div>
+            Os templates filhos podem sobrescrever o bloco content para personalizar o conteúdo.
+        </div>
+
+        <pre><code>
+&#123;% block content %&#125;
+    &lt;p&gt;Este é o conteúdo padrão.&lt;/p&gt;
+&#123;% endblock %&#125;
+        </code></pre>
+
+        <h2>
+            Extends, &#123;% extends %&#125;
+        </h2>
+        <div>
+            A tag &#123;% extends %&#125; permite que um <strong>template herde outro</strong>, geralmente usado para <strong>definir a estrutura de uma página base</strong> que outras páginas podem reutilizar e estender.
+        </div>
+        <div>
+            Este exemplo faz com que o template atual herde a estrutura de base.html.
+        </div>
+
+        <pre><code>
+&#123;% extends 'base.html' %&#125;
+        </code></pre>
+
+        <h2>
+            With e endwith, &#123;% with %&#125; ... &#123;% endwith %&#125;
+        </h2>
+        <div>
+            A tag &#123;% with %&#125; cria um contexto temporário com variáveis, simplificando o uso de expressões complexas ou valores calculados em várias partes do template.
+        </div>
+
+        <pre><code>
+&#123;% with total=produto.preco * quantidade %&#125;
+    &lt;p&gt;Preço total: &#123;&#123; total &#125;&#125;&lt;/p&gt;
+&#123;% endwith %&#125;
+        </code></pre>
+
+        <div>
+            Aqui, total é uma variável temporária que simplifica o cálculo e a exibição do preço total.
+        </div>
+        <div>
+            Essas tags ajudam a controlar a estrutura e a lógica de exibição nos templates Django, promovendo a reutilização e a organização do código front-end.
+        </div>
+    </div>
+
+{% endblock titudos %}

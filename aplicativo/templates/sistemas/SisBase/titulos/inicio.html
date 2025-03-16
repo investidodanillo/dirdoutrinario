@@ -1,0 +1,176 @@
+{% extends 'sistemas\SisBase\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>SIS BASE</h1>
+        <h3>
+			SIS BASE</h3>
+		<ul>
+			<li>
+				Observar funcionalidades,&nbsp;</li>
+			<li>
+				Observar lacunas de entendimento</li>
+			<li>
+				Observar relacionamentos entre conceitos.</li>
+		</ul>
+		<h3>
+			T&Oacute;PICOS:&nbsp;</h3>
+		<ul>
+			<li>
+				CBVs + ModelsForms + Models (tipos e atributos) +&nbsp; um templete</li>
+			<li>
+				CBVs + ModelsForms + Models (relacionamentos) +&nbsp; um templete</li>
+			<li>
+				CBVs + ModelsForms + Models (relacionamentos) +&nbsp; um templete</li>
+		</ul>
+		<div>
+			<div>
+				&nbsp;</div>
+		</div>
+		<p>
+			Relacionamento entre duas views e um templete.</p>
+		<p>
+			&nbsp;</p>
+		<p>
+			&nbsp;</p>
+		<div>
+			&nbsp;</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			&nbsp;</div>
+      
+            <h1>Tópicos Importantes sobre Django</h1>
+        
+            <h2>1. Integração de CBVs com ModelForms e Templates</h2>
+            <ul>
+                <li>CBVs básicas e genéricas: Estudo de <code>CreateView</code>, <code>UpdateView</code>, e <code>DeleteView</code>.</li>
+                <li>Configuração de ModelForms em CBVs: Como vincular um <code>ModelForm</code> a uma CBV.</li>
+                <li>Personalização de Templates: Renderização e personalização de templates associados às CBVs.</li>
+                <li>Validações personalizadas: Uso de validações específicas em ModelForms dentro de CBVs.</li>
+            </ul>
+        
+            <h2>2. Relacionamentos entre Models e Integração com CBVs</h2>
+            <ul>
+                <li>Modelos com relacionamentos: Configuração de <code>ForeignKey</code>, <code>OneToOneField</code>, e <code>ManyToManyField</code>.</li>
+                <li>Formulários para modelos relacionados: Configuração de <code>ModelForms</code> que manipulam relacionamentos (como formulários aninhados).</li>
+                <li>Uso de CBVs para modelos relacionados: Exibição de dados de modelos relacionados em <code>DetailView</code> e <code>ListView</code>.</li>
+                <li>Customização de consultas no queryset: Aplicação de filtros personalizados em CBVs (<code>get_queryset</code>).</li>
+            </ul>
+        
+            <h2>3. Exibição e Filtragem de Dados no Template</h2>
+            <ul>
+                <li>Passagem de contexto para o template: Utilização de métodos como <code>get_context_data</code> nas CBVs.</li>
+                <li>Uso de tags e filtros no template: Exibição de dados complexos no template utilizando <code>related_name</code> e filtros customizados.</li>
+                <li>Paginação com CBVs e templates: Integração da funcionalidade de paginação com <code>ListView</code>.</li>
+                <li>Uso de templates parciais: Criação de fragmentos reutilizáveis (com <code>include</code> e <code>block</code>).</li>
+            </ul>
+        
+            <h2>4. Funcionalidades Avançadas com CBVs e ModelForms</h2>
+            <ul>
+                <li>Formsets com CBVs: Trabalhando com múltiplos formulários relacionados.</li>
+                <li>Inline Formsets: Edição de relacionamentos de modelos diretamente em um formulário.</li>
+                <li>Edição em massa (bulk editing): Alteração de múltiplos registros usando <code>ModelForms</code> e CBVs.</li>
+                <li>Ajax com CBVs e ModelForms: Validação assíncrona e envio de formulários usando JavaScript.</li>
+            </ul>
+        
+            <h2>5. Customização de Models e Interação com o ORM</h2>
+            <ul>
+                <li>Campos personalizados em Models: Criação e uso de campos customizados (como <code>PositiveIntegerField</code> ou <code>JSONField</code>).</li>
+                <li>Sinais (Signals) no Django: Uso de <code>post_save</code> ou <code>pre_save</code> para automatizar tarefas relacionadas a mudanças nos modelos.</li>
+                <li>Métodos personalizados no modelo: Criação de métodos como <code>get_absolute_url</code> para integração direta com CBVs.</li>
+                <li>Consultas otimizadas: Uso de <code>select_related</code> e <code>prefetch_related</code> em CBVs para melhorar o desempenho.</li>
+            </ul>
+        
+            <h2>6. Controle de Permissões e Autenticação</h2>
+            <ul>
+                <li>Permissões no Model: Configuração de permissões personalizadas no atributo <code>Meta</code> dos modelos.</li>
+                <li>CBVs e Mixins de autenticação: Uso de <code>LoginRequiredMixin</code>, <code>PermissionRequiredMixin</code> e outros mixins.</li>
+                <li>Personalização de formulários de login e registro: Extensão de <code>UserCreationForm</code> e <code>AuthenticationForm</code>.</li>
+                <li>Restrição de acesso a dados relacionados: Filtragem de dados em CBVs com base no usuário autenticado.</li>
+            </ul>
+        
+            <h2>7. Validações e Manipulação de Dados</h2>
+            <ul>
+                <li>Validações customizadas em Models e Forms: Uso de métodos como <code>clean_fieldname</code> e <code>clean</code> em <code>ModelForms</code>.</li>
+                <li>Métodos de salvamento personalizados: Sobrescrita de <code>save()</code> em modelos e formulários.</li>
+                <li>Pré-processamento de dados no template: Uso de métodos no contexto de CBVs para preparar os dados antes da renderização.</li>
+            </ul>
+        
+            <h2>8. Upload e Manipulação de Arquivos</h2>
+            <ul>
+                <li>Trabalhando com arquivos no Model: Uso de campos como <code>FileField</code> e <code>ImageField</code>.</li>
+                <li>Upload de arquivos com CBVs e ModelForms: Configuração de uploads em formulários e tratamento nos views.</li>
+                <li>Exibição de arquivos no template: Exibição de imagens e links para arquivos diretamente no template.</li>
+                <li>Validações de tamanho e tipo de arquivo: Adicionando regras para uploads.</li>
+            </ul>
+        
+            <h2>9. Internacionalização e Tradução</h2>
+            <ul>
+                <li>Tradução de templates: Uso de <code>&#123;% trans %&#125;</code> e <code>&#123;% blocktrans %&#125;</code> em templates.</li>
+                <li>Internacionalização de Models e CBVs: Integração de traduções em strings de modelos e formulários.</li>
+                <li>Localização de campos de formulário: Ajuste de formatos de data, hora e moeda.</li>
+            </ul>
+        
+            <h2>10. Testes Automatizados</h2>
+            <ul>
+                <li>Testes para CBVs: Criação de testes para verificar o comportamento de views baseadas em classe.</li>
+                <li>Testes para ModelForms: Validação de formulários e suas regras de validação.</li>
+                <li>Testes para Templates: Verificação de exibição de dados no template.</li>
+                <li>Uso do Client no Django: Simulação de requisições GET e POST em views.</li>
+            </ul>
+
+        
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

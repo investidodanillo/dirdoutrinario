@@ -1,0 +1,98 @@
+{% extends 'models/methods/titulos/base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>__str__()</h1>
+        <p>
+            No Django, o método <code>__str__</code> é um método especial que define a representação em string de um objeto de um modelo. Esse método é particularmente útil para tornar a representação textual de um objeto mais legível e informativa, o que pode ser especialmente útil em interfaces administrativas e na depuração.
+        </p>
+        <p>
+            Aqui está uma explicação detalhada do código:
+        </p>
+<pre>
+<code>
+def __str__(self):
+    return self.nome
+</code>
+</pre>
+        <p>
+            <strong>Retorna um Valor:</strong> O método <code>__str__</code> deve retornar uma string. No exemplo dado, ele retorna o valor do campo <code>nome</code> do modelo. Isso significa que sempre que você tentar converter um objeto desse modelo para uma string, o Django usará o valor do campo <code>nome</code>.
+        </p>
+        <p>
+            <strong>Uso na Interface Administrativa:</strong> Na interface administrativa do Django, o método <code>__str__</code> é usado para exibir uma representação do objeto nas listas e nos formulários. Se você não definir esse método, o Django exibirá a representação padrão do objeto, que pode ser menos informativa (geralmente o nome da classe e o ID do objeto).
+        </p>
+        
+<pre>
+<u>models.py</u>
+<code>
+from django.db import models
+class Produto(models.Model):
+    nome = models.CharField(max_length=100)
+    preco = models.DecimalField(max_digits=10, decimal_places=2)
+
+    def __str__(self):
+        return self.nome
+
+</code>
+</pre>
+
+
+    <p>
+        Quando você visualizar a lista de produtos na interface administrativa do Django, cada produto será exibido com o valor de seu campo nome em vez do ID ou uma representação menos informativa.
+Se você fizer algo como print(produto), onde produto é uma instância do modelo Produto, o resultado será o valor do campo nome do produto.
+    </p>
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

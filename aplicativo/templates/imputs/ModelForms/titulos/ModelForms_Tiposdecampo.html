@@ -1,0 +1,509 @@
+{% extends 'imputs\ModelForms\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+<h1>
+    forms.ModelForm: Tipos de campo</h1>
+<p>
+    No Django, quando voc&ecirc; usa um <strong>forms.ModelForm</strong>, os <strong>campos do formul&aacute;rio s&atilde;o gerados automaticamente</strong> com base nos campos do modelo especificado. Cada tipo de campo no modelo (models.Model) tem uma convers&atilde;o padr&atilde;o para um tipo de campo no formul&aacute;rio (forms.Form). A seguir, apresento uma lista das correspond&ecirc;ncias mais comuns entre os campos do modelo e seus equivalentes nos formul&aacute;rios:</p>
+<p>
+    &nbsp;</p>
+<table style="width:100%; border-collapse:collapse; text-align:left; border:1px solid #ddd; font-family:Arial, sans-serif;">
+    <thead style="background-color:#f4f4f4;">
+        <tr>
+            <th style="padding:8px; border:1px solid #ddd;">
+                Campo do Modelo</th>
+            <th style="padding:8px; border:1px solid #ddd;">
+                Campo do Formul&aacute;rio Correspondente</th>
+            <th style="padding:8px; border:1px solid #ddd;">
+                Descri&ccedil;&atilde;o</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.AutoField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                N&atilde;o representado diretamente</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Geralmente n&atilde;o inclu&iacute;do no formul&aacute;rio, pois &eacute; gerado automaticamente pelo banco de dados.</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.BigAutoField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                N&atilde;o representado diretamente</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Igual ao AutoField.</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.BigIntegerField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                forms.IntegerField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Campo para n&uacute;meros inteiros grandes.</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.BooleanField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                forms.BooleanField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Representado como uma caixa de sele&ccedil;&atilde;o.</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.CharField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                forms.CharField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Campo de texto com limite de caracteres.</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.TextField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                forms.CharField com um widget=forms.Textarea</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Campo de texto longo, renderizado como uma &aacute;rea de texto.</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.DateField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                forms.DateField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Campo para entrada de data.</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.DateTimeField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                forms.DateTimeField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Campo para entrada de data e hora.</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.DecimalField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                forms.DecimalField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Campo para valores decimais.</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.EmailField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                forms.EmailField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Campo para entrada de e-mail.</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.FileField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                forms.FileField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Campo para upload de arquivos.</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.ImageField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                forms.ImageField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Campo para upload de imagens.</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.FloatField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                forms.FloatField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Campo para n&uacute;meros de ponto flutuante.</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;">
+                models.IntegerField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                forms.IntegerField</td>
+            <td style="padding:8px; border:1px solid #ddd;">
+                Campo para n&uacute;meros inteiros.</td>
+        </tr>
+        <!-- Continuar replicando o padrão para os demais campos -->
+    </tbody>
+</table>
+<h2>
+    Detalhes Importantes</h2>
+<div>
+    <div>
+        <strong>Ordem dos Campos</strong>:A ordem dos campos no formul&aacute;rio segue a ordem especificada no atributo fields da classe Meta no ModelForm.</div>
+    <div>
+        class Meta:</div>
+    <div>
+        &nbsp; &nbsp; model = MeuModelo</div>
+    <div>
+        &nbsp; &nbsp; fields = [&#39;campo1&#39;, &#39;campo2&#39;, &#39;campo3&#39;]&nbsp; # Define a ordem dos campos no formul&aacute;rio</div>
+    <div>
+        &nbsp;</div>
+    <div>
+        <strong>Exclus&atilde;o de Campos</strong>: Caso voc&ecirc; queira excluir certos campos, pode usar o atributo exclude na classe Meta.</div>
+    <div>
+        class Meta:</div>
+    <div>
+        &nbsp; &nbsp; model = MeuModelo</div>
+    <div>
+        &nbsp; &nbsp; exclude = [&#39;campo_excluido&#39;]&nbsp; # Este campo n&atilde;o ser&aacute; exibido no formul&aacute;rio</div>
+    <div>
+        &nbsp;</div>
+    <div>
+        <strong>Personaliza&ccedil;&atilde;o de Widgets</strong>: Voc&ecirc; pode alterar o widget usado para renderizar cada campo. Por exemplo, um TextField pode ser renderizado com um RichTextEditor:</div>
+    <div>
+        &nbsp;</div>
+    <div>
+        widgets = {</div>
+    <div>
+        &nbsp; &nbsp; &#39;campo_texto&#39;: forms.Textarea(attrs={&#39;rows&#39;: 4, &#39;cols&#39;: 40}),</div>
+    <div>
+        }</div>
+    <div>
+        &nbsp;</div>
+    <div>
+        <strong>Rela&ccedil;&otilde;es entre Modelos</strong>: ForeignKey e ManyToManyField geram seletores (&lt;select&gt; ou &lt;select multiple&gt;).</div>
+    <div>
+        Voc&ecirc; pode personalizar os itens no seletor com queryset ou filtros.</div>
+</div>
+<p>
+    &nbsp;</p>
+
+
+<a href="http://127.0.0.1:8000/ModelForms_ex2/">ModelForms_ex2</a>
+
+
+<h1>
+    Campos Especiais e Atributos Gerados</h1>
+<div>
+    <div>
+        Ao usar <strong>forms.ModelForm</strong>, os campos do modelo <strong>ForeignKey</strong> e <strong>ManyToManyField</strong> s&atilde;o tratados como casos especiais, pois envolvem relacionamentos entre modelos.</div>
+    <h2>
+        Campos Especiais</h2>
+    <div>
+        <strong>ForeignKey</strong>:</div>
+    <ul>
+        <li>
+            Representado por django.forms.ModelChoiceField.</li>
+        <li>
+            Este &eacute; um ChoiceField cujas escolhas s&atilde;o baseadas em um QuerySet do modelo relacionado.</li>
+    </ul>
+    <div>
+        <div>
+            <pre>
+<code>
+class Livro(models.Model):
+    titulo = models.CharField(max_length=200)
+
+class Autor(models.Model):
+    nome = models.CharField(max_length=100)
+    livro = models.ForeignKey(Livro, on_delete=models.CASCADE)
+</code>
+</pre>
+        </div>
+    </div>
+    <div>
+        &nbsp;</div>
+    <div>
+        No formul&aacute;rio, o campo livro ser&aacute; renderizado como um <strong>&lt;select&gt;</strong> com as op&ccedil;&otilde;es baseadas no conjunto de registros do modelo Livro.</div>
+    <div>
+        &nbsp;</div>
+    <div>
+        <strong>ManyToManyField:</strong></div>
+    <div>
+        &nbsp;</div>
+    <ul>
+        <li>
+            Representado por django.forms.ModelMultipleChoiceField.</li>
+        <li>
+            Este &eacute; um MultipleChoiceField cujas escolhas s&atilde;o baseadas em um QuerySet do modelo relacionado.</li>
+    </ul>
+    <div>
+        <div>
+            <pre>
+<code>
+class Categoria(models.Model):
+nome = models.CharField(max_length=100)
+
+class Produto(models.Model):
+nome = models.CharField(max_length=100)
+categorias = models.ManyToManyField(Categoria)
+</code>
+</pre>
+        </div>
+    </div>
+    <div>
+        &nbsp;</div>
+    <div>
+        No formul&aacute;rio, o campo categorias ser&aacute; renderizado como um <strong>&lt;select multiple&gt;</strong>, permitindo a sele&ccedil;&atilde;o de v&aacute;rias categorias.</div>
+    <div>
+        &nbsp;</div>
+    <h2>
+        Atributos dos Campos Gerados</h2>
+    <div>
+        <strong>required:</strong></div>
+    <div>
+        &nbsp;</div>
+    <div>
+        Determinado pelo atributo blank do campo do modelo:</div>
+    <ul>
+        <li>
+            Se blank=True, ent&atilde;o required=False no formul&aacute;rio.</li>
+        <li>
+            Caso contr&aacute;rio, required=True.</li>
+    </ul>
+    <div>
+        Isso significa que o formul&aacute;rio validar&aacute; a obrigatoriedade do campo com base na configura&ccedil;&atilde;o do modelo.</div>
+    <div>
+        &nbsp;</div>
+    <div>
+        <strong>label:</strong></div>
+    <ul>
+        <li>
+            Definido com base no atributo verbose_name do campo do modelo.</li>
+        <li>
+            O verbose_name &eacute; convertido para mai&uacute;sculas na primeira letra para tornar o r&oacute;tulo mais leg&iacute;vel.</li>
+    </ul>
+    <div>
+        <div>
+            <pre>
+<code>
+nome = models.CharField(max_length=100, verbose_name=&quot;nome completo&quot;)
+</code>
+</pre>
+        </div>
+    </div>
+    <div>
+        &nbsp;</div>
+    <div>
+        No formul&aacute;rio, o campo ser&aacute; exibido com o r&oacute;tulo &quot;Nome completo&quot;.</div>
+    <div>
+        &nbsp;</div>
+    <div>
+        <strong>help_text:</strong></div>
+    <ul>
+        <li>
+            O texto de ajuda do campo no formul&aacute;rio &eacute; extra&iacute;do do atributo help_text do campo do modelo.</li>
+        <li>
+            Ele &eacute; exibido ao lado ou abaixo do campo para orientar o usu&aacute;rio.</li>
+    </ul>
+    <div>
+        &nbsp;</div>
+    <div>
+        <strong>widget:</strong></div>
+    <div>
+        Se o campo do modelo tiver o atributo choices definido, o Django usa automaticamente o widget Select no formul&aacute;rio.</div>
+    <div>
+        As escolhas s&atilde;o preenchidas com base no atributo choices do modelo.</div>
+    <div style="margin-left: 40px;">
+        Regras para escolhas:</div>
+    <div style="margin-left: 80px;">
+        Campo Obrigat&oacute;rio (blank=False):</div>
+    <div style="margin-left: 120px;">
+        N&atilde;o incluir&aacute; uma op&ccedil;&atilde;o em branco se um valor default expl&iacute;cito for definido.</div>
+    <div style="margin-left: 120px;">
+        Caso contr&aacute;rio, incluir&aacute; uma op&ccedil;&atilde;o em branco para for&ccedil;ar o usu&aacute;rio a selecionar algo.</div>
+    <div style="margin-left: 80px;">
+        Campo Opcional (blank=True):</div>
+    <div style="margin-left: 120px;">
+        Sempre incluir&aacute; uma escolha em branco para permitir que o campo seja deixado vazio.</div>
+    <div>
+        <div>
+            <pre>
+<code>
+status = models.CharField(
+max_length=10,
+choices=[(&#39;ativo&#39;, &#39;Ativo&#39;), (&#39;inativo&#39;, &#39;Inativo&#39;)],
+default=&#39;ativo&#39;
+</code>
+</pre>
+        </div>
+    </div>
+    <div>
+        &nbsp;</div>
+    <div>
+        No formul&aacute;rio, ser&aacute; renderizado como um menu suspenso com as op&ccedil;&otilde;es &quot;Ativo&quot; e &quot;Inativo&quot;.</div>
+    <div>
+        &nbsp;</div>
+    <h3>
+        Exemplo Pr&aacute;tico</h3>
+    <div>
+        <strong>Modelo:</strong></div>
+    <div>
+        <div>
+            <pre>
+<code>
+class Curso(models.Model):
+nome = models.CharField(max_length=100, help_text=&quot;Digite o nome do curso.&quot;)
+categoria = models.ForeignKey(&#39;Categoria&#39;, on_delete=models.CASCADE, verbose_name=&quot;Categoria do curso&quot;)
+status = models.CharField(
+max_length=10,
+choices=[(&#39;ativo&#39;, &#39;Ativo&#39;), (&#39;inativo&#39;, &#39;Inativo&#39;)],
+default=&#39;ativo&#39;
+)
+</code>
+</pre>
+        </div>
+    </div>
+    <div>
+        <strong>Formul&aacute;rio:</strong></div>
+    <div>
+        <div>
+            <pre>
+<code>
+from django import forms
+from .models import Curso
+
+class CursoForm(forms.ModelForm):
+class Meta:
+model = Curso
+fields = [&#39;nome&#39;, &#39;categoria&#39;, &#39;status&#39;]
+</code>
+</pre>
+        </div>
+    </div>
+    <div>
+        <strong>Formul&aacute;rio Renderizado:</strong></div>
+    <ul>
+        <li>
+            Campo nome: Um TextInput com help_text=&quot;Digite o nome do curso.&quot;.</li>
+        <li>
+            Campo categoria: Um Select baseado no QuerySet do modelo Categoria.</li>
+        <li>
+            Campo status: Um Select com as op&ccedil;&otilde;es &quot;Ativo&quot; e &quot;Inativo&quot;, e &quot;Ativo&quot; selecionado por padr&atilde;o.</li>
+    </ul>
+    <p>
+        &nbsp;</p>
+    <p>
+        Outro exemplo:</p>
+    <p>
+        &nbsp;</p>
+    <div>
+        <pre>
+<code>
+from django.db import models
+from django.forms import ModelForm
+
+TITLE_CHOICES = [
+(&quot;MR&quot;, &quot;Mr.&quot;),
+(&quot;MRS&quot;, &quot;Mrs.&quot;),
+(&quot;MS&quot;, &quot;Ms.&quot;),
+]
+
+
+class Author(models.Model):
+name = models.CharField(max_length=100)
+title = models.CharField(max_length=3, choices=TITLE_CHOICES)
+birth_date = models.DateField(blank=True, null=True)
+
+def __str__(self):
+return self.name
+
+
+class Book(models.Model):
+name = models.CharField(max_length=100)
+authors = models.ManyToManyField(Author)
+
+
+class AuthorForm(ModelForm):
+class Meta:
+model = Author
+fields = [&quot;name&quot;, &quot;title&quot;, &quot;birth_date&quot;]
+
+
+class BookForm(ModelForm):
+class Meta:
+model = Book
+fields = [&quot;name&quot;, &quot;authors&quot;]
+</code>
+</pre>
+    </div>
+    <p>
+        Com esses modelos, as ModelFormsubclasses acima seriam aproximadamente equivalentes a esta (a &uacute;nica diferen&ccedil;a seria o save()m&eacute;todo, que discutiremos em breve):</p>
+    <p>
+        <div>
+<pre>
+<code>
+from django import forms
+
+
+class AuthorForm(forms.Form):
+name = forms.CharField(max_length=100)
+title = forms.CharField(
+max_length=3,
+widget=forms.Select(choices=TITLE_CHOICES),
+)
+birth_date = forms.DateField(required=False)
+
+
+class BookForm(forms.Form):
+name = forms.CharField(max_length=100)
+authors = forms.ModelMultipleChoiceField(queryset=Author.objects.all())
+</code>
+</pre></p>
+    <div>
+        Esse comportamento padr&atilde;o do ModelForm facilita muito a cria&ccedil;&atilde;o de formul&aacute;rios baseados em modelos, mantendo a consist&ecirc;ncia e respeitando as configura&ccedil;&otilde;es definidas no modelo. Caso precise de personaliza&ccedil;&otilde;es, voc&ecirc; pode substituir widgets, adicionar valida&ccedil;&otilde;es ou alterar o comportamento conforme necess&aacute;rio.</div>
+</div>
+<p>
+    &nbsp;</p>
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

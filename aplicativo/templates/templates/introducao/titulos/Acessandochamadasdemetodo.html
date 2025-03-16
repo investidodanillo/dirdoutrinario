@@ -1,0 +1,133 @@
+{% extends 'templates/introducao/titulos/base.html' %}
+
+{% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+<h1>Accessing method calls</h1>
+<div>No Django, voc&ecirc; pode <strong>acessar m&eacute;todos de objeto</strong>s <strong>diretamente nos templates</strong>, permitindo chamar m&eacute;todos definidos nos <strong>modelos</strong>, nas <strong>views</strong> ou em outros objetos Python passados ao template. Isso proporciona uma forma poderosa de <strong>manipular e exibir dados diretamente na camada de apresenta&ccedil;&atilde;o</strong>, o que &eacute; &uacute;til para executar a&ccedil;&otilde;es simples de formata&ccedil;&atilde;o ou l&oacute;gica.</div>
+
+<h2>Como Funciona o Acesso a M&eacute;todos nos Templates</h2>
+<div>Quando voc&ecirc; passa um objeto para um template, &eacute; poss&iacute;vel chamar <strong>m&eacute;todos simples definidos na classe desse objeto</strong>, <strong>desde que n&atilde;o exijam par&acirc;metros adicionais</strong>. Em geral, o Django permite apenas a execu&ccedil;&atilde;o de m&eacute;todos que n&atilde;o alterem o estado do objeto (tamb&eacute;m conhecidos como &quot;<strong>m&eacute;todos seguros&quot; ou &quot;safe methods&quot;</strong>), mantendo o acesso a m&eacute;todos mais complexos limitado a fim de preservar a l&oacute;gica do sistema no backend.</div>
+
+<h2>Exemplo B&aacute;sico</h2>
+<div>Imagine um modelo Livro que possui um m&eacute;todo <strong>obter_autor_formatado()</strong> que retorna o nome do autor formatado:</div>
+
+<pre>
+<u> models.py</u>
+<code></code>
+# models.py
+from django.db import models
+
+class Livro(models.Model):
+    titulo = models.CharField(max_length=100)
+    autor = models.CharField(max_length=100)
+
+    def obter_autor_formatado(self):   #<================
+        # Retorna o nome do autor em letras maiúsculas
+        return self.autor.upper()
+
+</pre></code>
+
+<div>Se voc&ecirc; passar um objeto Livro para o template, poder&aacute; chamar <strong>obter_autor_formatado()</strong> diretamente:</div>
+
+<pre><code>
+html
+&lt;!-- livro_template.html --&gt;
+&lt;h1&gt;&#123;&#123; livro.titulo &#125;&#125;&lt;/h1&gt;
+&lt;p&gt;Autor: &#123;&#123; livro.obter_autor_formatado &#125;&#125;&lt;/p&gt;
+</pre></code>
+
+<div>No exemplo acima, &#123;&#123; livro.obter_autor_formatado &#125;&#125; chamar&aacute; o m&eacute;todo obter_autor_formatado do objeto Livro e exibir&aacute; o resultado formatado.</div>
+
+<h2>Limita&ccedil;&otilde;es de Chamadas de M&eacute;todos nos Templates</h2>
+<div>Para evitar problemas de seguran&ccedil;a e desempenho, o Django imp&otilde;e algumas <strong>restri&ccedil;&otilde;es</strong>:</div>
+
+<ul>
+  <li><strong>M&eacute;todos sem par&acirc;metros</strong>: M&eacute;todos chamados no template n&atilde;o podem receber par&acirc;metros. Eles devem ser m&eacute;todos simples, que retornem um valor sem exigir entradas.</li>
+  <li><strong>M&eacute;todos idempotentes</strong>: Em geral, &eacute; recomendado que m&eacute;todos chamados no template sejam idempotentes (sem efeitos colaterais), ou seja, que apenas retornem dados e n&atilde;o alterem o estado do objeto ou do banco de dados.</li>
+  <li><strong>Custom Template Filters</strong>: Se precisar de l&oacute;gica adicional ou de chamadas com par&acirc;metros, &eacute; melhor usar template filters personalizados para passar par&acirc;metros e manipular os dados no template de forma controlada.</li>
+</ul>
+
+<h3>Exemplo de um Template Filter para Manipular Dados</h3>
+<div>Caso precise passar argumentos ou processar dados de maneira mais complexa, <strong>considere usar um template filter</strong>. Por exemplo, se voc&ecirc; deseja transformar uma string em letras mai&uacute;sculas, pode criar um filtro personalizado:</div>
+
+<pre><code>
+&#123;# templatetags/custom_filters.py &#125;
+from django import template
+
+register = template.Library()
+
+@register.filter
+def uppercase(value):
+&nbsp;&nbsp;return value.upper()
+</pre></code>
+
+<div>Depois, registre e use o filtro no template:</div>
+
+<pre><code>
+html
+&#123;% load custom_filters %&#125;
+
+&lt;p&gt;&#123;&#123; livro.autor|uppercase &#125;&#125;&lt;/p&gt;
+</pre></code>
+
+<h2>Vantagens e Recomenda&ccedil;&otilde;es</h2>
+<div>Usar m&eacute;todos de objeto nos templates facilita a formata&ccedil;&atilde;o e exibi&ccedil;&atilde;o dos dados diretamente no frontend. No entanto, &eacute; importante:</div>
+
+<ul>
+  <li>Usar m&eacute;todos simples e de leitura (sem modificar o objeto).</li>
+  <li>Evitar l&oacute;gica complexa nos templates, mantendo o c&oacute;digo f&aacute;cil de manter e compreender.</li>
+  <li>Utilizar template filters ou inclus&atilde;o de templates para funcionalidades mais complexas, promovendo uma arquitetura mais clara e organizada.</li>
+</ul>
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

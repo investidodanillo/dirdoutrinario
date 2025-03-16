@@ -1,0 +1,410 @@
+{% extends 'models/relacionamentos/titulos/base.html' %}
+
+{% block titudos %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        max-width: 1000px;
+        margin: 20px auto;
+    }
+    h1, h2 {
+        color: #333;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap; /* Para quebras de linha automáticas */
+        font-family: 'Courier New', Courier, monospace;
+    }
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+
+<div class="container">
+    <h2>
+        ManyToManyField: Muitos para muitos. N:N</h2>
+    <p>
+        No Django, o campo <strong>ManyToManyField</strong> &eacute; usado para definir um relacionamento &quot;<strong>Muitos-para-Muitos</strong>&quot; entre dois modelos. Isso significa que cada inst&acirc;ncia de um modelo pode estar associada a v&aacute;rias inst&acirc;ncias de outro modelo e vice-versa.</p>
+    <p>
+        Este tipo de relacionamento &eacute; &uacute;til quando se lida com situa&ccedil;&otilde;es onde uma entidade pode estar relacionada a v&aacute;rias outras entidades, e essas entidades tamb&eacute;m podem estar relacionadas a v&aacute;rias outras.</p>
+    <p>
+        <strong>Exemplo</strong>: Autor e Livro. Um autor pode escrever v&aacute;rios livros, e um livro pode ser escrito por v&aacute;rios autores.</p>
+    <p>
+        No banco de dados, um relacionamento Many-to-Many &eacute; implementado atrav&eacute;s de uma tabela intermedi&aacute;ria (tamb&eacute;m chamada de join table ou through table), que armazena os IDs das duas tabelas que est&atilde;o sendo relacionadas.</p>
+    <p>
+        O ManyToManyField no Django oferece uma forma poderosa e flex&iacute;vel de definir e gerenciar relacionamentos muitos-para-muitos entre modelos. Ele facilita a adi&ccedil;&atilde;o, remo&ccedil;&atilde;o e consulta de rela&ccedil;&otilde;es complexas de maneira intuitiva usando a API ORM do Django.</p>
+    <div>
+        Um relacionamento muitos-para-muitos ocorre quando:</div>
+    <ul>
+        <li>
+            Um objeto A pode estar relacionado a v&aacute;rios objetos B.</li>
+        <li>
+            Um objeto B pode estar relacionado a v&aacute;rios objetos A.</li>
+        <li>
+            Um registro de um modelo pode estar relacionado a v&aacute;rios registros de outro modelo.</li>
+        <li>
+            Um registro do segundo modelo tamb&eacute;m pode estar relacionado a v&aacute;rios registros do primeiro modelo.</li>
+    </ul>
+    <p>
+        Por exemplo, um autor pode escrever v&aacute;rios livros, e um livro pode ter v&aacute;rios autores.</p>
+    <pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class Autor(models.Model):
+    nome = models.CharField(max_length=100)
+    def __str__(self):
+        return self.nome  
+
+class Livro(models.Model):
+    titulo = models.CharField(max_length=200)
+    autores = models.ManyToManyField(Autor)
+    def __str__(self):
+        return self.titulo
+
+</code>                        
+</pre>
+    <table border="1" cellpadding="0" cellspacing="0" style="width: 237px" width="237">
+        <colgroup>
+            <col />
+            <col />
+        </colgroup>
+        <tbody>
+            <tr height="20">
+                <td colspan="2" style="height: 20px; width: 237px; text-align: center;">
+                    Tabela Autor:</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    id</td>
+                <td>
+                    nome</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    1</td>
+                <td>
+                    Jo&atilde;o Silva</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    2</td>
+                <td>
+                    Maria Santos</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        &nbsp;</p>
+    <table border="1" cellpadding="0" cellspacing="0" style="width: 237px" width="237">
+        <colgroup>
+            <col />
+            <col />
+        </colgroup>
+        <tbody>
+            <tr height="20">
+                <td colspan="2" style="height: 20px; width: 237px; text-align: center;">
+                    Tabela Livro:</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    id</td>
+                <td>
+                    titulo</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    1</td>
+                <td>
+                    Aprendendo Django</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    2</td>
+                <td>
+                    Python Avan&ccedil;ado</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        &nbsp;</p>
+    <table border="1" cellpadding="0" cellspacing="0" style="width: 301px" width="301">
+        <colgroup>
+            <col />
+            <col />
+            <col />
+        </colgroup>
+        <tbody>
+            <tr height="20">
+                <td colspan="3" style="height: 20px; width: 301px; text-align: center;">
+                    Tabela intermedi&aacute;ria (Livro_autores):</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    id</td>
+                <td>
+                    livro_id</td>
+                <td>
+                    autor_id</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    1</td>
+                <td>
+                    1</td>
+                <td>
+                    1</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    2</td>
+                <td>
+                    1</td>
+                <td>
+                    2</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    3</td>
+                <td>
+                    2</td>
+                <td>
+                    1</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        O registro da tabela intermedi&aacute;ria conecta o livro &quot;Aprendendo Django&quot; (id=1) aos autores &quot;Jo&atilde;o Silva&quot; (id=1) e &quot;Maria Santos&quot; (id=2).</p>
+    <h2>
+        Cria&ccedil;&atilde;o Autom&aacute;tica da Tabela de Associa&ccedil;&atilde;o</h2>
+    <p>
+        O Django automaticamente cria uma tabela intermedi&aacute;ria para gerenciar o relacionamento muitos-para-muitos. Esta tabela ter&aacute; chaves estrangeiras para ambos os modelos.</p>
+    <h2>
+        Argumentos Adicionais:</h2>
+    <p style="margin-left: 40px;">
+        <strong>through</strong>: Permite especificar um modelo intermedi&aacute;rio personalizado para a rela&ccedil;&atilde;o.</p>
+    <p style="margin-left: 40px;">
+        <strong>related_name</strong>: Permite definir um nome para o relacionamento reverso.</p>
+    <pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class Autor(models.Model):
+    nome = models.CharField(max_length=100)
+
+class Livro(models.Model):
+    titulo = models.CharField(max_length=200)
+    autores = models.ManyToManyField(Autor, related_name=&#39;livros_escritos&#39;)
+</code>
+</pre>
+    <p>
+        Se voc&ecirc; n&atilde;o precisa armazenar informa&ccedil;&otilde;es adicionais na tabela intermedi&aacute;ria, n&atilde;o &eacute; necess&aacute;rio criar um ModelForm separado para ela. O Django j&aacute; gerencia esse relacionamento automaticamente no ModelForm.</p>
+    <h2>
+        Modelo Intermedi&aacute;rio Personalizado</h2>
+    <p>
+        Se precisar de informa&ccedil;&otilde;es adicionais no relacionamento, voc&ecirc; pode definir um modelo intermedi&aacute;rio personalizado:</p>
+    <pre>
+<u>models.py</u>
+<code>
+class Escrita(models.Model):
+    autor = models.ForeignKey(Autor, on_delete=models.CASCADE)
+    livro = models.ForeignKey(Livro, on_delete=models.CASCADE)
+    data_de_contribuicao = models.DateField()
+
+class Autor(models.Model):
+    nome = models.CharField(max_length=100)
+
+class Livro(models.Model):
+    titulo = models.CharField(max_length=200)
+    autores = models.ManyToManyField(Autor, through=&#39;Escrita&#39;)
+</code>
+</pre>
+    <h2>
+        Formularios com ManyToManyField</h2>
+    <ul>
+        <li>
+            Se voc&ecirc; <strong>n&atilde;o precisa armazenar informa&ccedil;&otilde;es adicionais na tabela intermedi&aacute;ria</strong>, n&atilde;o &eacute; necess&aacute;rio criar um ModelForm separado para ela. O Django j&aacute; gerencia esse relacionamento automaticamente no ModelForm de TabelaSis12.
+            <ul>
+                <li>
+                    Se voc&ecirc; quiser que o campo Campo2 seja exibido corretamente no template, certifique-se de adicionar widgets para melhor usabilidade</li>
+            </ul>
+        </li>
+    </ul>
+    <div>
+        <div>
+            <ul>
+                <li>
+<pre style="margin-left: 40px;"><h5>
+<u>models.py</u>
+<code>
+class TabelaSis11(models.Model):
+    Campo1 = models.CharField(max_length=100)
+    def __str__(self):
+        return self.Campo1
+
+class TabelaSis12(models.Model):
+    Campo1 = models.CharField(max_length=100)
+    Campo2 = models.ManyToManyField(TabelaSis11, related_name=&#39;relacionados&#39;)
+    def __str__(self):
+        return self.Campo1
+</code></h5></pre>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <ul>
+                <li>
+                    <pre style="margin-left: 40px;">
+<u>ModelsForms.py</u>
+<code>
+from django import forms
+from aplicativo.models.modelSisBase import TabelaSis11, TabelaSis12
+
+class TabelaSis11Form(forms.ModelForm):
+    class Meta:
+        model = TabelaSis11
+        fields = [&#39;Campo1&#39;]
+
+class TabelaSis12Form(forms.ModelForm):
+    class Meta:
+        model = TabelaSis12
+        fields = [&#39;Campo1&#39;, &#39;Campo2&#39;]
+        widgets = {
+            &#39;Campo2&#39;: forms.CheckboxSelectMultiple()  # Exibe checkboxes
+            }
+</code>
+</pre></li><li style="margin-left: 40px;"><a href="http://127.0.0.1:8000/sisbase01_05/">http://127.0.0.1:8000/sisbase01_05/</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div>
+        <ul>
+            <li>
+                Se precisar armazenar dados extras na rela&ccedil;&atilde;o, crie uma tabela intermedi&aacute;ria personalizada e um ModelForm para ela.&nbsp;Se no futuro voc&ecirc; precisar armazenar informa&ccedil;&otilde;es extras na rela&ccedil;&atilde;o muitos-para-muitos (por exemplo, data de associa&ccedil;&atilde;o), ent&atilde;o voc&ecirc; precisar&aacute; criar um modelo intermedi&aacute;rio e um ModelForm para ele.</li>
+        </ul>
+    </div>
+    <div>
+        <ul>
+            <li>
+                <pre style="margin-left: 40px;">
+<u>models.py</u>
+<code>
+class TabelaSis11(models.Model):
+    Campo1 = models.CharField(max_length=100)
+    def __str__(self):
+        return self.Campo1
+
+class TabelaSis12(models.Model):
+    Campo1 = models.CharField(max_length=100)
+    Campo2 = models.ManyToManyField(TabelaSis11, related_name=&#39;relacionados&#39;)
+    def __str__(self):
+        return self.Campo1
+
+class RelacaoSis(models.Model):  #tab intermedi&aacute;ria personalizada
+    tabela_sis11 = models.ForeignKey(TabelaSis11, on_delete=models.CASCADE)
+    tabela_sis12 = models.ForeignKey(TabelaSis12, on_delete=models.CASCADE)
+    data_relacao = models.DateField(auto_now_add=True)  # Ex de dado extra
+
+</code></pre>
+            </li>
+        </ul>
+    </div>
+    <div>
+        <ul>
+            <li>
+                <pre style="margin-left: 40px;">
+<u>ModelsForms.py</u>
+<code>
+from django import forms
+from aplicativo.models.modelSisBase import TabelaSis11, TabelaSis12
+
+class TabelaSis11Form(forms.ModelForm):
+    class Meta:
+        model = TabelaSis11
+        fields = [&#39;Campo1&#39;]
+
+class TabelaSis12Form(forms.ModelForm):
+    class Meta:
+        model = TabelaSis12
+        fields = [&#39;Campo1&#39;, &#39;Campo2&#39;]        
+
+class RelacaoSisForm(forms.ModelForm):
+    class Meta:
+        model = RelacaoSis
+        fields = [&#39;tabela_sis11&#39;, &#39;tabela_sis12&#39;, &#39;data_relacao&#39;]
+
+
+</code>
+</pre>
+            </li>
+        </ul>
+    </div>
+    <p>
+        &nbsp;</p>
+    <h2>
+        Consulta em Relacionamentos Muitos-para-Muitos:</h2>
+    <p>
+        Voc&ecirc; pode realizar consultas atrav&eacute;s das rela&ccedil;&otilde;es muitos-para-muitos facilmente usando a API ORM do Django.</p>
+    <pre>
+<u>SHELL</u>
+<code>
+# Adicionando autores a um livro
+autor1 = Autor.objects.create(nome=&#39;Autor 1&#39;)
+autor2 = Autor.objects.create(nome=&#39;Autor 2&#39;)
+livro = Livro.objects.create(titulo=&#39;Livro Exemplo&#39;)
+livro.autores.add(autor1, autor2)
+
+# Obtendo todos os livros de um autor espec&iacute;fico
+autor = Autor.objects.get(id=1)
+livros = autor.livro_set.all()
+
+# Obtendo todos os autores de um livro espec&iacute;fico
+livro = Livro.objects.get(id=1)
+autores = livro.autores.all()
+</code>
+</pre>
+    <p>
+        <strong>Usando o Campo de Relacionamento</strong>: Voc&ecirc; pode adicionar, remover ou definir rela&ccedil;&otilde;es usando m&eacute;todos como <code>add()</code>, <code>remove()</code>, e <code>set()</code>.</p>
+    <pre>
+<u>SHELL</u>
+<code>
+# Adicionando um autor a um livro
+livro.autores.add(autor1)
+
+# Removendo um autor de um livro
+livro.autores.remove(autor1)
+
+# Definindo uma lista de autores para um livro
+livro.autores.set([autor1, autor2])
+</code>
+</pre>
+    <p>
+        &nbsp;</p>
+</div>
+<p>
+    &nbsp;</p>
+</div>
+{% endblock titudos %}

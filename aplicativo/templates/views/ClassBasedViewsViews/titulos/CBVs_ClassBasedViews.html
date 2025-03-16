@@ -1,0 +1,176 @@
+{% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+    <h1>Class-Based Views (CBVs) no Django</h1>
+    <p>
+        As <strong>Class-Based Views (CBVs)</strong> no Django oferecem uma maneira estruturada e orientada a objetos para implementar views. 
+        Em vez de criar funções simples para lidar com requisições HTTP, como ocorre com as Function-Based Views (FBVs), 
+        as CBVs encapsulam a lógica em classes, permitindo maior organização e reutilização de código.
+    </p>
+    <h2>O Que é a Classe <code>View</code>?</h2>
+    <p>
+        A classe <code>django.views.View</code> é a classe base para todas as CBVs no Django. Ela fornece uma estrutura básica para lidar com 
+        requisições HTTP, delegando o processamento de cada método HTTP (como <code>GET</code>, <code>POST</code>, etc.) a métodos correspondentes na classe.
+    </p>
+    <h3>Estrutura Básica</h3>
+    <pre>
+<code>
+from django.views import View
+from django.http import HttpResponse
+
+class MinhaView(View):
+    def get(self, request):
+        return HttpResponse("Você fez uma requisição GET!")
+
+    def post(self, request):
+        return HttpResponse("Você fez uma requisição POST!")
+</code>
+    </pre>
+    <h2>Como Funciona a Classe <code>View</code></h2>
+    <ol>
+        <li>
+            <strong>Recepção de Requisições:</strong> Quando uma requisição chega, a classe base <code>View</code> verifica o método HTTP 
+            (<code>GET</code>, <code>POST</code>, <code>PUT</code>, etc.) usado na requisição.
+        </li>
+        <li>
+            <strong>Delegação para Métodos Específicos:</strong>
+            <ul>
+                <li>Se a requisição for do tipo <code>GET</code>, ela chama o método <code>get</code>.</li>
+                <li>Se for do tipo <code>POST</code>, chama o método <code>post</code>.</li>
+                <li>E assim por diante para outros métodos HTTP (<code>PUT</code>, <code>DELETE</code>, etc.).</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Resposta:</strong> Cada método (<code>get</code>, <code>post</code>, etc.) deve retornar um objeto 
+            <code>HttpResponse</code> (ou subclasses, como <code>JsonResponse</code>).
+        </li>
+    </ol>
+    <h3>Exemplo com Métodos Diferentes</h3>
+    <pre>
+<code>
+from django.http import HttpResponse, HttpResponseNotAllowed
+from django.views import View
+
+class MinhaView(View):
+    def get(self, request):
+        return HttpResponse("Você fez uma requisição GET!")
+
+    def post(self, request):
+        return HttpResponse("Você fez uma requisição POST!")
+
+    def put(self, request):
+        return HttpResponse("Você fez uma requisição PUT!")
+
+    def delete(self, request):
+        return HttpResponse("Você fez uma requisição DELETE!")
+</code>
+    </pre>
+    <h2>Vantagens de Usar CBVs</h2>
+    <ul>
+        <li><strong>Organização do Código:</strong> Lógica complexa é encapsulada em métodos dentro de uma classe.</li>
+        <li><strong>Reutilização:</strong> É possível criar classes base e reutilizá-las em várias views com herança.</li>
+        <li><strong>Extensibilidade:</strong> Permite sobrescrever métodos para personalizar o comportamento.</li>
+        <li><strong>Facilidade com Generic Views:</strong> As CBVs são a base para as Generic Class-Based Views (GCBVs), que fornecem lógica pronta para tarefas comuns como CRUD.</li>
+    </ul>
+    <h2>Quando Usar CBVs</h2>
+    <p>
+        Use CBVs quando você deseja organizar a lógica de forma mais estruturada, em projetos grandes onde a manutenção e a legibilidade são cruciais, 
+        ou quando há necessidade de herança e reutilização de código entre diferentes views.
+    </p>
+    <h3>Exemplo Prático</h3>
+    <p>Imagine que você precisa criar uma view para responder a uma requisição <code>GET</code> e <code>POST</code>:</p>
+    <h4>Usando CBVs</h4>
+    <pre>
+<code>
+from django.views import View
+from django.http import HttpResponse
+
+class SaudacaoView(View):
+    def get(self, request):
+        return HttpResponse("Bem-vindo! Esta é uma requisição GET.")
+
+    def post(self, request):
+        return HttpResponse("Bem-vindo! Esta é uma requisição POST.")
+</code>
+    </pre>
+    <h4>Mapeando no <code>urls.py</code></h4>
+    <pre>
+<code>
+from django.urls import path
+from .views import SaudacaoView
+
+urlpatterns = [
+    path('saudacao/', SaudacaoView.as_view(), name='saudacao'),
+]
+</code>
+    </pre>
+    <h2>Método <code>as_view()</code></h2>
+    <p>
+        O método <code>as_view()</code> é usado para transformar a classe em uma função que o Django pode usar como uma view. 
+        Ele é essencial para mapear CBVs no arquivo <code>urls.py</code>.
+    </p>
+    <h2>Conclusão</h2>
+    <p>
+        As <strong>Class-Based Views (CBVs)</strong>, baseadas na classe <code>View</code>, oferecem uma maneira poderosa e organizada de implementar lógica em Django. 
+        Elas são especialmente úteis em projetos maiores, promovendo reutilização de código e facilitando a manutenção. Embora possam ser mais complexas no início, 
+        sua estrutura orientada a objetos proporciona grande flexibilidade e escalabilidade.
+    </p>
+
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

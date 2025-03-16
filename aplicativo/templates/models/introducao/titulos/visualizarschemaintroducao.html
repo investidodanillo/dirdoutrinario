@@ -1,0 +1,80 @@
+{% extends 'models/introducao/titulos/base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>VISUALIZANDO O SCHEMA</h1>
+        <p>Você pode visualizar o schema do banco de dados gerado pelas migrações usando ferramentas como <strong>django-extensions</strong> para <strong>gerar um diagrama das tabelas</strong>.</p>
+        <p>Primeiro, instale o pacote django-extensions:</p>
+        <pre>
+            <code>pip install django-extensions</code>
+        </pre>
+        <p>Em seguida, adicione django_extensions à lista de INSTALLED_APPS no arquivo settings.py:</p>
+        <pre>
+            <code>
+        INSTALLED_APPS = [
+            # ...
+            'django_extensions',
+            # ...
+        ]
+            </code>
+        </pre>
+        <p>Agora, você pode usar o comando graph_models para gerar um diagrama do schema:</p>
+        <pre>
+            <code>python manage.py graph_models -a -o my_project_visualized.png</code>
+        </pre>
+        
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

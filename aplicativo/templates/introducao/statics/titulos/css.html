@@ -1,0 +1,322 @@
+{% extends 'introducao\statics\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+			<style type="text/css">
+body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }			</style>
+		</p>
+		<div class="container">
+			<h1>
+				Introdu&ccedil;&atilde;o ao CSS</h1>
+			<p>
+				fonte:&nbsp;https://www.w3schools.com/css/default.asp</p>
+			<h1>
+				Sintaxe CSS</h1>
+			<p>
+				<a href="https://www.w3schools.com/css/css_syntax.asp">VEJA:</a></p>
+			<div>
+				O seletor aponta para o elemento HTML que voc&ecirc; deseja estilizar. O bloco de declara&ccedil;&atilde;o cont&eacute;m uma ou mais declara&ccedil;&otilde;es separadas por ponto e v&iacute;rgula. Cada declara&ccedil;&atilde;o inclui um nome de propriedade CSS e um valor, separados por dois pontos. V&aacute;rias declara&ccedil;&otilde;es CSS s&atilde;o separadas por ponto e v&iacute;rgula, e os blocos de declara&ccedil;&atilde;o s&atilde;o cercados por chaves.</div>
+			<div>
+				Neste exemplo, todos os elementos &lt;p&gt; ser&atilde;o centralizados, com uma cor de texto vermelha:</div>
+			<pre>
+<code>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+p {
+  color: red;
+  text-align: center;
+} 
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;p&gt;Hello World!&lt;/p&gt;
+&lt;p&gt;These paragraphs are styled with CSS.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+			<ul>
+				<li>
+					<code>p &eacute; um seletor em CSS (ele aponta para o elemento HTML que voc&ecirc; deseja estilizar: &lt;p&gt;).</code></li>
+				<li>
+					<code>color &eacute; uma propriedade e red &eacute; o valor da propriedade</code></li>
+				<li>
+					<code>text-align &eacute; uma propriedade e center &eacute; o valor da propriedade</code></li>
+			</ul>
+			<h1>
+				Seletores CSS</h1>
+
+			<p>
+				Um seletor CSS seleciona o(s) elemento(s) HTML que voc&ecirc; deseja estilizar. Os seletores CSS s&atilde;o usados ​​para &quot;encontrar&quot; (ou selecionar) os elementos HTML que voc&ecirc; deseja estilizar.</p>
+			<div>
+				&nbsp;</div>
+			<div>
+				<table class="ws-table-all notranslate">
+					<tbody>
+						<tr>
+							<th style="width:20%">
+								Selector</th>
+							<th style="width:20%">
+								Example</th>
+							<th>
+								Example description</th>
+						</tr>
+						<tr>
+							<td>
+								<a href="/cssref/sel_id.asp">#<i>id</i></a></td>
+							<td class="notranslate">
+								#firstname</td>
+							<td>
+								Selects the element with id=&quot;firstname&quot;</td>
+						</tr>
+						<tr>
+							<td>
+								<a href="/cssref/sel_class.asp">.<i>class</i></a></td>
+							<td class="notranslate">
+								.intro</td>
+							<td>
+								Selects all elements with class=&quot;intro&quot;</td>
+						</tr>
+						<tr>
+							<td>
+								<a href="/cssref/sel_all.asp">*</a></td>
+							<td class="notranslate">
+								*</td>
+							<td>
+								Selects all elements</td>
+						</tr>
+						<tr>
+							<td>
+								<i><a href="/cssref/sel_element.asp">element</a></i></td>
+							<td class="notranslate">
+								p</td>
+							<td>
+								Selects all &lt;p&gt; elements</td>
+						</tr>
+						<tr>
+							<td>
+								<i><a href="/cssref/sel_element_comma.asp">element,element,..</a></i></td>
+							<td class="notranslate">
+								div, p</td>
+							<td>
+								Selects all &lt;div&gt; elements and all &lt;p&gt; elements</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div>
+				&nbsp;</div>
+			<h3>
+				O seletor de elementos CSS</h3>
+			<div>
+				<pre>
+<code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+p {
+  text-align: center;
+  color: red;
+} 
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;p&gt;Every paragraph will be affected by the style.&lt;/p&gt;
+&lt;p id=&quot;para1&quot;&gt;Me too!&lt;/p&gt;
+&lt;p&gt;And me!&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+			</div>
+			<h3>
+				O seletor de id CSS</h3>
+			<div>
+				<div>
+					O seletor id usa o atributo id de um elemento HTML para selecionar um elemento espec&iacute;fico. O id de um elemento &eacute; &uacute;nico dentro de uma p&aacute;gina, ent&atilde;o o seletor id &eacute; usado para selecionar um elemento &uacute;nico!</div>
+				<div>
+					&nbsp;</div>
+				<div>
+					Para selecionar um elemento com um id espec&iacute;fico, escreva um caractere hash (#), seguido do id do elemento.</div>
+			</div>
+			<div>
+				<pre>
+<code>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+#para1 {
+  text-align: center;
+  color: red;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;p id=&quot;para1&quot;&gt;Hello World!&lt;/p&gt;
+&lt;p&gt;This paragraph is not affected by the style.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code>
+</pre>
+			</div>
+			<p>
+				O seletor de classe CSS</p>
+			<p>
+				O seletor universal CSS</p>
+			<p>
+				O seletor de agrupamento CSS</p>
+			<h1>
+				<span style="color: rgb(51, 51, 51); font-size: 24px;">Tr&ecirc;s maneiras de inserir CSS</span></h1>
+			<div>
+				Existem tr&ecirc;s maneiras de inserir uma folha de estilo:</div>
+			<div>
+				CSS externo</div>
+			<div>
+				CSS interno</div>
+			<div>
+				CSS embutido</div>
+			<h2>
+				CSS externo</h2>
+			<div>
+				Com uma folha de estilo externa, voc&ecirc; pode mudar a apar&ecirc;ncia de um site inteiro alterando apenas um arquivo!</div>
+			<div>
+				&nbsp;</div>
+			<div>
+				Cada p&aacute;gina HTML deve incluir uma <strong>refer&ecirc;ncia ao arquivo de folha de estilo</strong> externo <strong>dentro do elemento &lt;link&gt;</strong>, dentro da <strong>se&ccedil;&atilde;o head</strong>.</div>
+			<div>
+				Os estilos externos s&atilde;o definidos dentro do elemento &lt;link&gt;, dentro da se&ccedil;&atilde;o &lt;head&gt; de uma p&aacute;gina HTML:</div>
+			<div>
+				<pre>
+<u>mystyle.css</u>
+<code>
+
+body {
+&nbsp;&nbsp;background-color: lightblue;
+}
+
+h1 {
+&nbsp;&nbsp;color: navy;
+&nbsp;&nbsp;margin-left: 20px;
+}
+
+</code>
+</pre>
+				Os estilos externos s&atilde;o definidos dentro do elemento &lt;link&gt;, dentro da se&ccedil;&atilde;o &lt;head&gt; de uma p&aacute;gina HTML:
+				<pre>
+<u>pagina.html</u>
+<code>
+
+pagina.html
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;mystyle.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;This is a heading&lt;/h1&gt;
+&lt;p&gt;This is a paragraph.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+			</div>
+			<div>
+				&nbsp;</div>
+			<h2>
+				CSS interno</h2>
+			<div>
+				Uma folha de estilo interna pode ser usada se uma &uacute;nica p&aacute;gina HTML tiver um estilo &uacute;nico. O estilo interno &eacute; definido dentro do elemento &lt;style&gt;, dentro da se&ccedil;&atilde;o head.</div>
+			<pre>
+<code>    &lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+body {
+&nbsp; background-color: linen;
+}
+
+h1 {
+&nbsp; color: maroon;
+&nbsp; margin-left: 40px;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;This is a heading&lt;/h1&gt;
+&lt;p&gt;This is a paragraph.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code>
+</pre>
+			<h1>
+				CSS embutido</h1>
+			<div>
+				Um estilo embutido pode ser usado para aplicar um estilo exclusivo para um &uacute;nico elemento. Para usar estilos inline, adicione o atributo style ao elemento relevante. O atributo style pode conter qualquer propriedade CSS.</div>
+			<pre>
+<code>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1 style=&quot;color:blue;text-align:center;&quot;&gt;This is a heading&lt;/h1&gt;
+&lt;p style=&quot;color:red;&quot;&gt;This is a paragraph.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code>
+</pre>
+			<p>
+				&nbsp;</p>
+		</div>
+		<p>
+			{% endblock titudos %}

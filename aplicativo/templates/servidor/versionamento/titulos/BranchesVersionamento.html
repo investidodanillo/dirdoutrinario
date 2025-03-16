@@ -1,0 +1,113 @@
+{% extends 'servidor\versionamento\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+    <h1>Trabalhando com Branches no Git</h1>
+
+    <h2>Criando e Trocando de Branch</h2>
+    <p><strong>Criar uma nova branch sem mudar para ela:</strong></p>
+    <pre><code>git branch minha-nova-branch</code></pre>
+
+    <p><strong>Criar uma nova branch e já mudar para ela:</strong></p>
+    <pre><code>git checkout -b minha-nova-branch</code></pre>
+    <pre><code>git switch -c minha-nova-branch</code></pre>
+
+    <p><strong>Verificar todas as branches disponíveis:</strong></p>
+    <pre><code>git branch</code></pre>
+
+    <p><strong>Mudar para uma branch existente:</strong></p>
+    <pre><code>git checkout nome-da-branch</code></pre>
+    <pre><code>git switch nome-da-branch</code></pre>
+
+    <h2>Mesclando Alterações (git merge)</h2>
+    <p><strong>Passo 1: Mudar para a branch de destino</strong></p>
+    <pre><code>git checkout main</code></pre>
+
+    <p><strong>Passo 2: Fazer o merge da outra branch</strong></p>
+    <pre><code>git merge minha-nova-branch</code></pre>
+
+    <p><strong>Excluir a branch após o merge:</strong></p>
+    <pre><code>git branch -d minha-nova-branch</code></pre>
+
+    <h2>Resolvendo Conflitos de Merge</h2>
+    <p><strong>Se houver conflitos, o Git marcará as diferenças assim:</strong></p>
+    <pre><code>
+<<<<<<< HEAD
+Código da branch principal (main)
+=======
+Código da branch que está sendo mesclada
+>>>>>>> minha-nova-branch
+    </code></pre>
+
+    <p><strong>Passos para resolver conflitos:</strong></p>
+    <ol>
+        <li>Abra o arquivo com conflito e edite para manter a versão desejada.</li>
+        <li>Marque o arquivo como resolvido:</li>
+        <pre><code>git add arquivo-com-conflito.txt</code></pre>
+        <li>Finalize o merge:</li>
+        <pre><code>git commit -m "Resolvendo conflito de merge"</code></pre>
+    </ol>
+
+    <h2>Boas Práticas para Evitar Conflitos</h2>
+    <ul>
+        <li>Mantenha sua branch atualizada: <pre><code>git pull origin main</code></pre></li>
+        <li>Faça commits pequenos e frequentes.</li>
+        <li>Comunique-se com a equipe para evitar edições no mesmo trecho de código.</li>
+    </ul>
+
+    <h2>Conclusão</h2>
+    <p>Dominar as branches no Git permite um fluxo de trabalho eficiente. Criar, trocar e mesclar branches garante que desenvolvedores possam trabalhar paralelamente sem bagunçar o código principal.</p>
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

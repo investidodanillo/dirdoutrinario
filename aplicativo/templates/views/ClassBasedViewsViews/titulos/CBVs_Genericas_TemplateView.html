@@ -1,0 +1,289 @@
+{% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+<h1>
+    TemplateView no Django</h1>
+<div class="section">
+    <h2>
+        O que &eacute; TemplateView?</h2>
+    <p>
+        A classe <code>TemplateView</code> no Django &eacute; uma <i>generic view</i> usada para renderizar p&aacute;ginas que n&atilde;o necessitam de muita l&oacute;gica no backend. &Eacute; ideal para p&aacute;ginas est&aacute;ticas ou semi-din&acirc;micas, como &quot;Sobre N&oacute;s&quot; ou &quot;Pol&iacute;tica de Privacidade&quot;.</p>
+</div>
+<div class="section">
+    <h2>
+        Exemplo Simples</h2>
+    <p>
+        Um exemplo b&aacute;sico de como usar o <code>TemplateView</code>:</p>
+        <a href="http://127.0.0.1:8000/CBVs_exemplo1_View/">CBVs_exemplo1_View</a>
+    <pre>
+<code># views.py
+from django.views.generic import TemplateView
+
+class HomePageView(TemplateView):
+    template_name = &quot;home.html&quot;
+</code>
+</pre>
+<pre>
+<code># urls.py
+from django.urls import path
+from .views import HomePageView
+app_name = 'views'
+urlpatterns = [
+
+    path('CBVs_exemplo1_View/', CBVs_exemplo1_View.as_view(), name='CBVs_exemplo1_View'),
+    ]
+</code>
+</pre>
+<pre>
+<code>&lt;!-- home.html --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;Home Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Bem-vindo &agrave; Home Page!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code>
+</pre>
+</div>
+<div class="section">
+    <h2>
+        Adicionando Dados ao Contexto</h2>
+    <p>
+        Para enviar dados ao template, sobrescreva o m&eacute;todo <code>get_context_data</code>:</p>
+    <pre>
+<code># views.py
+from django.views.generic import TemplateView
+
+class CBVs_exemplo1_View(TemplateView):
+    template_name = "views/ClassBasedViewsViews/titulos/CBVs_exemplo1_View.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['CHAVE1'] = 1+1
+        context['CHAVE2'] = "valor2"
+        return context
+</code>
+</pre>
+    <p>
+        No template, use as vari&aacute;veis do contexto:</p>
+    <pre>
+<code>&lt;h1&gt;&#123;&#123; CHAVE1 &#125;&#125;&lt;/h1&gt;
+&lt;p&gt;Usu&aacute;rio atual: &#123;&#123; CHAVE2 &#125;&#125;&lt;/p&gt;
+</code>
+</pre>
+</div>
+<div class="section">
+    <h2>
+        Configura&ccedil;&atilde;o Inline</h2>
+    <p>
+        Voc&ecirc; pode configurar o <code>TemplateView</code> diretamente no arquivo de URLs:</p>
+    <pre>
+<code># urls.py
+from django.views.generic import TemplateView
+
+urlpatterns = [
+path(&#39;sobre/&#39;, TemplateView.as_view(template_name=&quot;sobre.html&quot;), name=&#39;sobre&#39;),
+]
+</code>
+</pre>
+</div>
+<div class="section">
+    <h2>
+        Casos de Uso</h2>
+    <ul>
+        <li>
+            P&aacute;ginas est&aacute;ticas como &quot;Sobre N&oacute;s&quot; ou &quot;Contato&quot;.</li>
+        <li>
+            Landing pages simples.</li>
+        <li>
+            Prot&oacute;tipos ou mockups.</li>
+        <li>
+            P&aacute;ginas com mensagens din&acirc;micas simples.</li>
+    </ul>
+</div>
+
+
+<h2>
+    Caracter&iacute;sticas principais</h2>
+<ul>
+    <li>
+        <strong>Renderiza&ccedil;&atilde;o Simples</strong>: O prop&oacute;sito principal do TemplateView &eacute; renderizar um arquivo de template HTML especificado no atributo template_name.</li>
+    <li>
+        <strong>F&aacute;cil de Estender</strong>: Caso seja necess&aacute;rio adicionar l&oacute;gica ou dados ao contexto, voc&ecirc; pode sobrescrever o m&eacute;todo get_context_data.</li>
+    <li>
+        <strong>Configura&ccedil;&atilde;o R&aacute;pida</strong>: Ela pode ser usada diretamente com o m&eacute;todo .as_view() nas URLs, sem precisar de uma classe separada.</li>
+</ul>
+<h2>
+    Casos de Uso do TemplateView</h2>
+<ul>
+    <li>
+        <strong>P&aacute;ginas Est&aacute;ticas</strong>: P&aacute;ginas como &quot;Sobre N&oacute;s&quot;, &quot;Contato&quot; e &quot;Termos de Uso&quot;.</li>
+    <li>
+        <strong>Landing Pages Simples</strong>: Quando apenas um cabe&ccedil;alho e informa&ccedil;&otilde;es b&aacute;sicas precisam ser exibidas.</li>
+    <li>
+        <strong>Prot&oacute;tipos ou Mockups</strong>: Para criar rapidamente estruturas de p&aacute;ginas enquanto outras partes do sistema est&atilde;o sendo desenvolvidas.</li>
+    <li>
+        <strong>Pain&eacute;is ou Mensagens Din&acirc;micas</strong>: Quando precisa renderizar informa&ccedil;&otilde;es b&aacute;sicas sem opera&ccedil;&otilde;es complexas.</li>
+</ul>
+
+    <h1>Principais Atributos e Métodos da Classe <code>TemplateView</code> no Django</h1>
+    
+    <h2>1. <code>template_name</code></h2>
+    <p>Define o caminho do template que será renderizado. Este é o único atributo obrigatório em uma <code>TemplateView</code>.</p>
+    <pre><code>from django.views.generic.base import TemplateView
+
+class MinhaPaginaView(TemplateView):
+    template_name = 'minha_app/minha_pagina.html'
+</code></pre>
+
+    <h2>2. <code>extra_context</code></h2>
+    <p>Um dicionário que adiciona dados extras ao contexto do template. É útil para passar informações simples diretamente.</p>
+    <pre><code>class MinhaPaginaView(TemplateView):
+    template_name = 'minha_app/minha_pagina.html'
+    extra_context = {'titulo': 'Minha Página', 'descricao': 'Bem-vindo à página!'}
+</code></pre>
+
+    <h2>3. Métodos Importantes</h2>
+    <p>A classe <code>TemplateView</code> permite sobrescrever métodos para personalizar o comportamento.</p>
+
+    <h3><code>get_context_data(**kwargs)</code></h3>
+    <p>Adiciona ou modifica o contexto enviado ao template. O <code>kwargs</code> contém dados adicionais enviados para a view.</p>
+    <pre><code>class MinhaPaginaView(TemplateView):
+    template_name = 'minha_app/minha_pagina.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['mensagem'] = 'Bem-vindo à página dinâmica!'
+        context['numero'] = 42
+        return context
+</code></pre>
+
+    <h2>4. Exemplos de Uso</h2>
+
+    <h3>Exemplo 1: Página Simples</h3>
+    <pre><code>class SobreView(TemplateView):
+    template_name = 'sobre.html'
+</code></pre>
+
+    <h3>Exemplo 2: Adicionando Contexto com <code>extra_context</code></h3>
+    <pre><code>class ContatoView(TemplateView):
+    template_name = 'contato.html'
+    extra_context = {'email': 'contato@exemplo.com', 'telefone': '(11) 1234-5678'}
+</code></pre>
+
+    <h3>Exemplo 3: Contexto Dinâmico com <code>get_context_data</code></h3>
+    <pre><code>from datetime import datetime
+
+class HomePageView(TemplateView):
+    template_name = 'home.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['data_atual'] = datetime.now()
+        context['mensagem'] = 'Bem-vindo ao nosso site!'
+        return context
+</code></pre>
+
+    <h2>5. Uso no <code>urls.py</code></h2>
+
+    <h3>Exemplo 1: Usando uma Classe View</h3>
+    <pre><code>from django.urls import path
+from .views import HomePageView
+
+urlpatterns = [
+    path('', HomePageView.as_view(), name='home'),
+]
+</code></pre>
+
+    <h3>Exemplo 2: Usando <code>TemplateView</code> Diretamente</h3>
+    <pre><code>from django.views.generic import TemplateView
+
+urlpatterns = [
+    path('sobre/', TemplateView.as_view(template_name='sobre.html'), name='sobre'),
+]
+</code></pre>
+
+    <h2>6. Vantagens da <code>TemplateView</code></h2>
+    <ul>
+        <li>Simples de usar para renderizar páginas estáticas ou semi-estáticas.</li>
+        <li>Permite adicionar contexto ao template sem necessidade de lógica complexa.</li>
+        <li>Flexível e personalizável através do método <code>get_context_data</code>.</li>
+    </ul>
+
+    <h2>Exemplo Completo</h2>
+    <pre><code>from django.urls import path
+from django.views.generic.base import TemplateView
+from datetime import datetime
+
+class HomePageView(TemplateView):
+    template_name = 'home.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['mensagem'] = 'Bem-vindo ao Django!'
+        context['data_atual'] = datetime.now().strftime('%d/%m/%Y %H:%M:%S')
+        return context
+
+urlpatterns = [
+    path('', HomePageView.as_view(), name='home'),
+]
+</code></pre>
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

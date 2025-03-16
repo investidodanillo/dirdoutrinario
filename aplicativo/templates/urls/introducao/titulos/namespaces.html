@@ -1,0 +1,92 @@
+{% extends 'urls\introducao\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>
+			Namespaces</h1>
+		<p>
+			O Django permite o uso de namespaces para organizar URLs de diferentes apps dentro de um projeto. Isso &eacute; especialmente &uacute;til em projetos grandes onde v&aacute;rios aplicativos podem ter URLs semelhantes.</p>
+		<ul>
+			<li>
+				Um namespace &eacute; definido no <strong>urls.py do app</strong>.</li>
+			<li>
+				&Eacute; utilizado ao incluir as <strong>URLs do app</strong> no <strong>urls.py do projeto</strong> principal.</li>
+		</ul>
+		<h2>
+			<code>urls.py</code> do app</h2>
+		<pre>
+<code>
+from django.urls import path
+from . import views
+
+app_name = &#39;blog&#39;
+
+urlpatterns = [
+    path(&#39;&#39;, views.post_list, name=&#39;post_list&#39;),
+    path(&#39;<int:post_id>/&#39;, views.post_detail, name=&#39;post_detail&#39;),
+]
+    </int:post_id></code></pre>
+		<h2>
+			URLs do projeto principal:</h2>
+		<pre>
+<code>
+from django.urls import path, include
+
+urlpatterns = [
+    path(&#39;admin/&#39;, admin.site.urls),
+    path(&#39;blog/&#39;, include(&#39;blog.urls&#39;)),
+]
+    </code></pre>
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

@@ -1,0 +1,158 @@
+{% extends 'views/functionbasedviewsViews/titulos/base.html' %}
+
+{% block titudos %}  <!-- Corrigi o nome do bloco para "titulos" -->
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        max-width: 1000px;
+        margin: 1px auto;
+    }
+    h1 {
+        color: #333;
+        font-size: 24px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap; /* Para quebras de linha automáticas */
+        font-family: 'Courier New', Courier, monospace;
+    }
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+
+<div class="container">
+    <p>
+        <lt-highlighter contenteditable="false" data-lt-linked="1" style="display: none;"><lt-div class="lt-highlighter__wrapper" spellcheck="false" style="overflow: visible !important; width: 1490.69px !important; height: 213.906px !important; transform: none !important; transform-origin: 745.347px 106.953px !important; zoom: 1 !important; margin-top: 21.4236px !important; margin-left: 7.98611px !important;"><lt-div class="lt-highlighter__scroll-element" style="top: 0px !important; left: 0px !important; width: 1490.69px !important; height: 213.906px !important;"><canvas class="lt-highlighter__canvas" height="182" style="display: none; top: 0px !important; left: 0px !important;" width="399"></canvas></lt-div></lt-div></lt-highlighter></p>
+    <h1>
+        Function-Based Views (FBVs) no Django</h1>
+    <p>
+        Function-Based Views (FBVs) s&atilde;o uma abordagem cl&aacute;ssica para definir views no Django, onde uma view &eacute; simplesmente uma fun&ccedil;&atilde;o Python que <strong>recebe uma requisi&ccedil;&atilde;o HTTP</strong> e retorna uma <strong>resposta HTTP</strong>. Essa abordagem &eacute; direta e f&aacute;cil de entender, o que a torna adequada para iniciantes e para casos onde a l&oacute;gica de view &eacute; relativamente simples.</p>
+    <h2>
+        Estrutura de uma FBV</h2>
+    <p>
+        Uma FBV &eacute; uma <strong>fun&ccedil;&atilde;o regular do Python</strong>. Ela recebe como par&acirc;metro um objeto<strong> <code>HttpRequest</code></strong> e retorna um objeto<strong> <code>HttpResponse</code></strong> ou um derivado dele, como <strong><code>HttpResponseRedirect</code></strong>.</p>
+<pre>
+<code>
+from django.http import <span style="color:#ee82ee;"><strong>HttpResponse</strong></span>
+
+def my_view(request):
+    return <span style="color:#ee82ee;"><strong>HttpResponse(</strong></span>&quot;Hello, World!&quot;<span style="color:#dda0dd;"><strong>)</strong></span></code></pre>
+                
+    <a href='http://127.0.0.1:8000/my_view/'>http://127.0.0.1:8000/my_view/</a>
+    <p>Aqui, a função <code>my_view</code> recebe um <code>request</code> e retorna uma resposta com o texto "Hello, World!".</p>
+
+    <h2>Usando Templates em FBVs</h2>
+    <p>Você pode renderizar templates em FBVs utilizando a função <span style="color:#5a5a06;"><strong>render</strong></span> do Django, que combina um template com um contexto e retorna um <code>HttpResponse</code>.</p>
+    <pre>
+<u>my_view2.py</u><code>
+from django.shortcuts import <span style="color:#ffff00;"><strong>render</strong></span>
+
+def my_view2(request):
+    <strong><span style="color:#dda0dd;">context</span></strong> = {&#39;<span style="color:#eb8b53;">CHAVE&#39;</span>: &#39;valor&#39;}
+    return <strong><span style="color:#ffff00;">render(</span></strong>request, &#39;my_template.html&#39;, <strong><span style="color:#dda0dd;">context</span><span style="color:#ffff00;">)</span></strong></code></pre>
+                <div>
+<pre><u>urls.py</u><code>
+from aplicativo.views.viewsViews.functionbasedviewsViews import my_view2
+app_name = 'views'
+
+urlpatterns = [
+    path('my_view2/', my_view2),
+    ]</code></pre></div>
+<pre><code><u>my_template.html</u>
+   
+        
+            &lt;h1&gt;&#123;&#123; <span style="color:#eb8b53;">CHAVE </span>&#125;&#125;&lt;/h1&gt;
+         
+    </code></pre>
+    <a href='http://127.0.0.1:8000/my_view2/'>http://127.0.0.1:8000/my_view2/</a>
+    <p>Neste exemplo, o template <code>my_template.html</code> será renderizado com o contexto fornecido.</p>
+    <h2>
+        Objeto request</h2>
+    <p>
+        o objeto request &eacute; essencial. Aqui alguns atributos desse objeto que provavelmente ser&atilde;o os mais utilizados por voc&ecirc;:</p>
+    <ul>
+        <li>
+            request.scheme: String representando o esquema (se veio por uma conex&atilde;o HTTP ou HTTPS).</li>
+        <li>
+            request.path: String com o caminho da p&aacute;gina requisitada exemplo: /cursos/curso-de-python/detalhes.</li>
+        <li>
+            request.method: Conforme citamos, cont&eacute;m o m&eacute;todo HTTP da requisi&ccedil;&atilde;o (GET, POST, UPDATE, OPTION, etc).</li>
+        <li>
+            request.content_type: Representa o tipo MIME da requisi&ccedil;&atilde;o - text/plain para texto plano, image/png para arquivos .PNG, por exemplo - saiba mais clicando aqui.</li>
+        <li>
+            request.GET: Um dict contendo os par&acirc;metros GET da requisi&ccedil;&atilde;o.  request.POST: Um dict contendo os par&acirc;metros do corpo de uma requisi&ccedil;&atilde;o POST.</li>
+        <li>
+            request.FILES: Caso seja uma p&aacute;gina de upload, cont&eacute;m os arquivos que foram enviados. S&oacute; cont&eacute;m dados se for uma requisi&ccedil;&atilde;o do tipo POST e o &lt;form&gt; da p&aacute;gina HTML tenha o par&acirc;metro enctype=&quot;multipart/form-data&quot;.</li>
+        <li>
+            request.COOKIES: Dict contendo todos os COOKIES no formato de string.</li>
+    </ul>
+        <h2>Tratamento de Diferentes Métodos HTTP</h2>
+    <p>FBVs podem lidar com diferentes métodos HTTP (como <code>GET</code> e <code>POST</code>) dentro da própria função:</p>
+    <pre><code>from django.http import HttpResponse
+
+def my_view(request):
+    if request.method == 'GET':
+        return HttpResponse("This is a GET request")
+    elif request.method == 'POST':
+        return HttpResponse("This is a POST request")</code></pre>
+
+    <h2>Vantagens das FBVs</h2>
+    <ul>
+        <li><strong>Simplicidade</strong>: Como são funções regulares do Python, são fáceis de entender e implementar, especialmente para pequenas funcionalidades.</li>
+        <li><strong>Flexibilidade</strong>: Você tem total controle sobre o que a função faz, o que facilita a personalização e o manuseio de diferentes cenários.</li>
+    </ul>
+
+    <h2>Desvantagens das FBVs</h2>
+    <ul>
+        <li><strong>Complexidade para funcionalidades avançadas</strong>: Conforme a lógica da view cresce, as FBVs podem se tornar difíceis de manter e testar.</li>
+        <li><strong>Menor Reutilização de Código</strong>: FBVs tendem a misturar diferentes responsabilidades dentro da mesma função, o que pode dificultar a reutilização de código.</li>
+    </ul>
+
+    <h2>Comparação com Class-Based Views (CBVs)</h2>
+    <p>O Django também suporta Class-Based Views (CBVs), que permitem estruturar views como classes, proporcionando maior reutilização de código e organização, especialmente em projetos maiores.</p>
+    <p>Enquanto FBVs são ideais para casos simples, CBVs são mais apropriadas para aplicações complexas onde se deseja aproveitar herança e mixins para evitar repetição de código.</p>
+    <p>Se você está começando no Django, as FBVs são uma excelente maneira de aprender os conceitos básicos antes de avançar para CBVs.</p>
+
+    <h2>Métodos HTTP</h2>
+    <ul>
+        <li><strong>GET</strong>: Usado para solicitar dados de um recurso específico. Quando uma view recebe uma requisição GET, geralmente retorna uma página HTML ou um dado específico.</li>
+        <li><strong>POST</strong>: Usado para enviar dados ao servidor, como informações de um formulário. Normalmente, quando uma view recebe uma requisição POST, processa os dados recebidos e retorna uma resposta que pode incluir uma página de confirmação ou um redirecionamento.</li>
+        <li><strong>PUT</strong>: Usado para atualizar completamente um recurso existente no servidor. Diferente do POST, que geralmente cria um novo recurso, o PUT substitui completamente os dados de um recurso específico.</li>
+        <li><strong>PATCH</strong>: Usado para fazer atualizações parciais em um recurso. Enquanto o PUT substitui completamente o recurso, o PATCH permite que você altere apenas certos atributos ou campos.</li>
+        <li><strong>DELETE</strong>: Utilizado para remover um recurso existente no servidor. Ele é idempotente, o que significa que múltiplas requisições DELETE para o mesmo recurso devem resultar no mesmo estado (o recurso não existe mais).</li>
+        <li><strong>HEAD</strong>: Semelhante ao GET, mas não retorna o corpo da resposta, apenas os cabeçalhos. Ele é usado principalmente para verificar se um recurso existe ou para obter informações sobre ele sem transferir todo o conteúdo.</li>
+        <li><strong>OPTIONS</strong>: Utilizado para descrever as opções de comunicação com o recurso, listando os métodos HTTP permitidos ou outras capacidades do servidor.</li>
+        <li><strong>TRACE</strong>: Usado para diagnosticar o caminho que uma requisição HTTP percorre até chegar ao servidor.</li>
+    </ul>
+
+    <pre><u>models.py</u>
+<code>
+    # Seu código aqui
+</code></pre>
+
+    <p>texto2 xxxxxxxxxxxx</p>
+</div>
+
+{% endblock titudos %}

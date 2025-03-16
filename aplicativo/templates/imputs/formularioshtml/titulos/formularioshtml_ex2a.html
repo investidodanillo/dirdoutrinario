@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>formularioshtml_ex2</title>
+</head>
+<body>
+    <h1>Preencha o formulário</h1>
+    <form method="POST" action="{% url 'imputs:formularioshtml_ex2a' %}">
+        {% csrf_token %}
+        <label for="name">Nome:</label>
+        <input type="text" id="name" name="name" required>
+        <br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <br>
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>
+

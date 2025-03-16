@@ -1,0 +1,143 @@
+{% extends 'introducao\statics\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+
+
+<h1>
+	Arquivos Est&aacute;ticos
+</h1>
+<div>
+	No Django, arquivos como <strong>CSS</strong>, imagens (<strong>img</strong>) e JavaScript (<strong>js</strong>) s&atilde;o <strong>considerados arquivos est&aacute;ticos</strong> e, por isso, s&atilde;o organizados em diret&oacute;rios espec&iacute;ficos dentro do aplicativo. Eles s&atilde;o essenciais para a camada de apresenta&ccedil;&atilde;o, permitindo a <strong>estiliza&ccedil;&atilde;o</strong>, <strong>interatividade</strong> e <strong>personaliza&ccedil;&atilde;o visual do conte&uacute;do renderizado</strong>. No Django, a configura&ccedil;&atilde;o e organiza&ccedil;&atilde;o desses arquivos s&atilde;o feitas com cuidado, visando efici&ecirc;ncia e f&aacute;cil manuten&ccedil;&atilde;o.
+</div>
+<div>
+	Organizar CSS, imagens e JavaScript em um diret&oacute;rio estruturado facilita a manuten&ccedil;&atilde;o, o desenvolvimento modular e a organiza&ccedil;&atilde;o dos arquivos no Django. Ao configurar corretamente e seguir as melhores pr&aacute;ticas, voc&ecirc; garante uma camada de apresenta&ccedil;&atilde;o consistente e eficiente.
+</div>
+<div>&nbsp;</div>
+<h2>Estrutura de Diret&oacute;rios de Arquivos Est&aacute;ticos</h2>
+<pre><code>
+    APLICATIVO/					
+    | 	static/				
+    | 	 | 	css/			
+    | 	 | 	 | 	 global.css		
+    | 	 | 	 | 	 home.css		
+    | 	 | 	 | 	 profile.css		
+    | 	 | 	img/			
+    | 	 | 	 | 	exemplo1.img		
+    | 	 | 	 | 	exemplo2.img		
+    | 	 | 	js/			
+    | 	 | 	 | 	example.js		
+    | 	 | 	 | 	example.js		
+   
+</code></pre>
+<div>Nesta organiza&ccedil;&atilde;o, temos:</div>
+<ul>
+	<li><strong>css</strong>: armazena os arquivos de estilo CSS para o site, como styles.css, layout.css, etc. Arquivos como global.css, home.css e profile.css permitem organizar estilos por fun&ccedil;&atilde;o ou p&aacute;gina,</li>
+	<li><strong>img:</strong> armazena as imagens (JPEG, PNG, SVG, etc.) usadas no site.</li>
+	<li><strong>js</strong>: armazena os arquivos JavaScript, que podem incluir scripts personalizados, bibliotecas de terceiros ou outras funcionalidades de intera&ccedil;&atilde;o no frontend.</li>
+</ul>
+<h2>Configura&ccedil;&atilde;o e Uso de Arquivos Est&aacute;ticos no Django</h2>
+<div>Para que o Django sirva esses arquivos est&aacute;ticos corretamente, algumas configura&ccedil;&otilde;es e pr&aacute;ticas s&atilde;o necess&aacute;rias:</div>
+<div>&nbsp;</div>
+<h3><strong>Configura&ccedil;&atilde;o do STATICFILES_DIRS</strong>:</h3>
+<div>No arquivo <strong>settings.py</strong>, &eacute; poss&iacute;vel definir o caminho para onde o Django procurar&aacute; arquivos est&aacute;ticos adicionais (caso sejam compartilhados por mais de um aplicativo).</div>
+<div>&nbsp;</div>
+<pre><code>
+# Static files (CSS, JavaScript, Images)
+# https://docs.djangoproject.com/en/4.1/howto/static-files/
+
+STATIC_URL = &#39;static/&#39;
+</code></pre>
+<div>&nbsp;</div>
+<div>
+	Para ambientes de produ&ccedil;&atilde;o, o Django geralmente usa o comando collectstatic para coletar todos os arquivos est&aacute;ticos de diferentes aplicativos e coloc&aacute;-los em um &uacute;nico diret&oacute;rio. Isso facilita o servi&ccedil;o de arquivos est&aacute;ticos atrav&eacute;s de um servidor especializado (como NGINX ou S3).
+</div>
+<div>
+	Em ambientes de produ&ccedil;&atilde;o, &eacute; necess&aacute;rio configurar a vari&aacute;vel STATIC_ROOT para especificar o diret&oacute;rio onde o comando collectstatic colocar&aacute; todos os arquivos est&aacute;ticos.
+</div>
+<div>&nbsp;</div>
+<h3>Carregar arquivos est&aacute;ticos nos templates:</h3>
+<div>Em cada <strong>template HTML</strong> onde voc&ecirc; deseja usar arquivos est&aacute;ticos, carregue primeiro a tag &#123;&#123; static &#125;&#125; para referenciar o caminho correto dos arquivos.</div>
+<pre><code>
+&#123;&#123; load static &#125;&#125;
+</code></pre>
+<h3>Incluir CSS, JavaScript e imagens nos templates:</h3>
+<div>Com a tag &#123;&#123; static &#125;&#125;, &eacute; poss&iacute;vel incluir facilmente arquivos CSS, imagens e JavaScript em qualquer template:</div>
+<div>&nbsp;</div>
+<h4>CSS:</h4>
+<pre><code>
+&lt;link rel=&quot;stylesheet&quot; href=&quot;&#123;&#123; static 'website/css/styles.css' &#125;&#125;&quot;&gt;
+</code></pre>
+<div>&nbsp;</div>
+<h4>Imagens:</h4>
+<pre><code>
+&lt;img src=&quot;&#123;&#123; static 'website/img/logo.png' &#125;&#125;&quot; alt=&quot;Logo&quot;&gt;
+</code></pre>
+<h4>JavaScript:</h4>
+<pre><code>
+&lt;script src=&quot;&#123;&#123; static 'website/js/main.js' &#125;&#125;&quot;&gt;&lt;/script&gt;
+</code></pre>
+<h2>Melhor Pr&aacute;tica na Organiza&ccedil;&atilde;o de Arquivos Est&aacute;ticos</h2>
+<ul>
+	<li><strong>Modulariza&ccedil;&atilde;o por aplicativo</strong>: Manter arquivos est&aacute;ticos espec&iacute;ficos de cada aplicativo no respectivo diret&oacute;rio facilita a manuten&ccedil;&atilde;o e evita conflitos entre arquivos de diferentes partes do projeto.</li>
+	<li><strong>Compacta&ccedil;&atilde;o e minifica&ccedil;&atilde;o</strong>: Em ambientes de produ&ccedil;&atilde;o, &eacute; uma boa pr&aacute;tica compactar e minificar os arquivos CSS e JavaScript para melhorar o desempenho.</li>
+	<li><strong>Vers&otilde;es de arquivos</strong>: Para lidar com o cache, voc&ecirc; pode adicionar uma vers&atilde;o ao nome dos arquivos est&aacute;ticos ou usar uma abordagem de cache busting.</li>
+</ul>
+<div>&nbsp;</div>
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

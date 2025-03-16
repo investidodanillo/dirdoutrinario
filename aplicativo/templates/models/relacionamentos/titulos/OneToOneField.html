@@ -1,0 +1,217 @@
+{% extends 'models/relacionamentos/titulos/base.html' %}
+
+{% block titudos %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        max-width: 1000px;
+        margin: 10px auto;
+    }
+    h1 {
+        color: #333;
+        font-size: 24px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap;
+        font-family: 'Courier New', Courier, monospace;
+    }
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+
+<div class="container">
+    <h1>OneToOneField: Um para um</h1>
+    <p>No Django, o campo <strong>OneToOneField</strong> é usado para definir um relacionamento "Um-para-Um" entre dois modelos. Isso significa que cada instância de um modelo está relacionada a exatamente uma instância de outro modelo e vice-versa.</p>
+    <p>É uma maneira de criar uma <strong>relação exclusiva</strong>, onde cada item de um modelo tem <strong>uma correspondência direta e única com um item de outro modelo.</strong></p>
+    <div>
+        &Eacute; uma rela&ccedil;&atilde;o onde cada registro em uma tabela est&aacute; diretamente associado a um registro em outra tabela.</div>
+    <div>
+        Por exemplo, cada User pode ter no m&aacute;ximo um Perfil associado, e vice-versa.</div>
+    <pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class User(models.Model):  
+    nome = models.TextField(blank=True)
+
+class Perfil(models.Model):
+    usuario = models.OneToOneField(User, on_delete=models.CASCADE)
+    bio = models.TextField(blank=True)
+    avatar = models.ImageField(upload_to=&#39;avatars/&#39;, null=True, blank=True)
+
+</code></pre>
+    <table border="1" cellpadding="0" cellspacing="0" style="width: 164px" width="164">
+        <colgroup>
+            <col />
+            <col />
+        </colgroup>
+        <tbody>
+            <tr height="20">
+                <td colspan="2" style="height: 20px; width: 164px; text-align: center;">
+                    Tabela User:</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    id</td>
+                <td>
+                    nome</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    1</td>
+                <td>
+                    Jo&atilde;o</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    2</td>
+                <td>
+                    Maria</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        &nbsp;</p>
+    <table border="1" cellpadding="0" cellspacing="0" style="width: 351px" width="350">
+        <colgroup>
+            <col />
+            <col />
+            <col />
+            <col />
+        </colgroup>
+        <tbody>
+            <tr height="20">
+                <td colspan="4" style="height: 20px; width: 351px; text-align: center;">
+                    Tabela Perfil:</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    id</td>
+                <td>
+                    usuario_id</td>
+                <td>
+                    bio</td>
+                <td>
+                    avatar</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    1</td>
+                <td>
+                    1</td>
+                <td>
+                    Desenvolvedor</td>
+                <td>
+                    avatars/joao.png</td>
+            </tr>
+            <tr height="20">
+                <td height="20" style="height:20px;">
+                    2</td>
+                <td>
+                    2</td>
+                <td>
+                    Artista</td>
+                <td>
+                    avatars/maria.png</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        cada User pode ter no m&aacute;ximo um Perfil associado, e vice-versa.</p>
+        <p>
+			Outro exemplo:</p>
+		<div>
+			<pre>
+<code>
+from django.db import models
+
+class <span style="color:#dda0dd;"><strong>TabelaSis3</strong></span>(models.Model):
+    Campo1 = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.Campo1
+
+class <span style="color:#dda0dd;"><strong>TabelaSis4</strong></span>(models.Model):
+    Campo1 = models.CharField(max_length=200)
+    Campo2 = models.<span style="color:#f0f8ff;"><strong>OneToOneField</strong></span>(<span style="color:#fff0f5;"><strong>TabelaSis3</strong></span>, on_delete=models.CASCADE, <span style="color:#ffffe0;"><strong>related_name</strong></span>=&#39;relacionados_TabelaSis4&#39;)
+
+    def __str__(self):
+        return self.Campo1
+    
+class <span style="color:#dda0dd;"><strong>TabelaSis5</strong></span>(models.Model):
+    Campo1 = models.CharField(max_length=200)
+    Campo2 = models.<span style="color:#f0f8ff;"><strong>OneToOneField</strong></span>(<span style="color:#fff0f5;"><strong>TabelaSis3</strong></span>, on_delete=models.CASCADE, <span style="color:#ffffe0;"><strong>related_name</strong></span>=&#39;relacionados_TabelaSis5&#39;)
+
+    def __str__(self):
+        return self.Campo1
+
+class <span style="color:#dda0dd;"><strong>TabelaSis6</strong></span>(models.Model):
+    Campo1 = models.CharField(max_length=200)
+    Campo2 = models.<span style="color:#f0f8ff;"><strong>OneToOneField</strong></span>(<span style="color:#fff0f5;"><strong>TabelaSis3</strong></span>, on_delete=models.CASCADE, <span style="color:#ffffe0;"><strong>related_name</strong></span>=&#39;relacionados_TabelaSis6&#39;)
+
+    def __str__(self):
+        return self.Campo1
+</code>
+</pre>
+		</div>
+        <ul>
+			<li>
+				Relacionamento &Uacute;nico: Se TabelaSis3 j&aacute; estiver relacionada a um registro em TabelaSis4, n&atilde;o poder&aacute; ser relacionada a TabelaSis5 ou TabelaSis6. Isso ocorre porque OneToOneField funciona como uma chave prim&aacute;ria compartilhada entre as tabelas relacionadas. Cada inst&acirc;ncia de TabelaSis4, TabelaSis5 e TabelaSis6 estar&aacute; vinculada a exatamente uma inst&acirc;ncia de TabelaSis3, e vice-versa (gra&ccedil;as ao related_name &uacute;nico).</li>
+			<li>
+				N&atilde;o Repeti&ccedil;&atilde;o: O Django garante que uma mesma inst&acirc;ncia de TabelaSis3 n&atilde;o possa ser vinculada a mais de uma inst&acirc;ncia da mesma tabela relacionada (por exemplo, duas TabelaSis4 n&atilde;o podem apontar para a mesma TabelaSis3).</li>
+		</ul>
+<a href="http://127.0.0.1:8000/sisbase01_03/">http://127.0.0.1:8000/sisbase01_03/</a>
+    <h2>Uso Comum do OneToOneField</h2>
+    <p>O OneToOneField é frequentemente usado para estender modelos. No Django, por exemplo, pode-se usar o OneToOneField para adicionar mais informações a um modelo de usuário padrão sem modificar o modelo original.</p>
+    <p><strong>Exemplo</strong>: Dois modelos, Perfil e Usuário.</p>
+    <p>Um usuário pode ter um perfil associado que contém informações adicionais.</p>
+
+    <h2>Detalhes do OneToOneField</h2>
+    <p style="margin-left: 40px;"><strong>Relacionamento Exclusivo</strong>: Cada instância de um modelo está vinculada a uma e apenas uma instância do modelo relacionado.</p>
+    <p style="margin-left: 40px;"><strong>Chave Estrangeira Única</strong>: OneToOneField é essencialmente uma chave estrangeira com uma restrição de unicidade, garantindo que cada valor seja exclusivo.</p>
+
+    <h2>Consultas e Acesso a Dados:</h2>
+    <p>Com o OneToOneField, você pode acessar diretamente a instância relacionada usando atributos. Por exemplo, perfil.usuario retorna a instância do usuário associada ao perfil.</p>
+
+    <pre><u>SHELL</u>
+    <code>
+# Criando um perfil para um usuário existente
+usuario = User.objects.create(username='usuario1')
+perfil = Perfil.objects.create(usuario=usuario, bio='Bio do usuário')
+
+# Acessando o perfil através do usuário
+perfil_do_usuario = usuario.perfil
+print(perfil_do_usuario.bio)
+
+# Acessando o usuário através do perfil
+usuario_do_perfil = perfil.usuario
+print(usuario_do_perfil.username)
+    </code></pre>
+
+    
+</div>
+
+{% endblock titudos %}

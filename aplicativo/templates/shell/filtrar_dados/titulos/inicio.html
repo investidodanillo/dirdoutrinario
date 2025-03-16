@@ -1,0 +1,22 @@
+{% extends 'shell/filtrar_dados/titulos/base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <h1>
+        Filtros</h1>
+    <pre>
+
+funcionarios = Funcionario.objetos 
+.exclude(name=&quot;Marcos&quot;) 
+.filter(tempo_de_servico__gt=3) 
+.filter(remuneracao__lt=5000.00) 
+.all()
+</pre>
+
+
+
+    {% endblock titudos %}
+

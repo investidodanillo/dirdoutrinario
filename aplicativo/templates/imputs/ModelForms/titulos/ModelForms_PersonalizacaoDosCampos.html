@@ -1,0 +1,142 @@
+{% extends 'imputs\ModelForms\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+<h1>
+    Personaliza&ccedil;&atilde;o dos Campos do Formul&aacute;rio no Django</h1>
+<p>
+    O Django fornece v&aacute;rias maneiras de personalizar os campos de formul&aacute;rios, permitindo que voc&ecirc; modifique a apar&ecirc;ncia e o comportamento dos campos de entrada de forma simples. A seguir, veremos como adicionar widgets personalizados, modificar atributos HTML e lidar com campos din&acirc;micos.</p>
+<h2>
+    1. Adicionando Widgets Personalizados</h2>
+<p>
+    <strong>Widgets</strong> s&atilde;o respons&aacute;veis por renderizar a apresenta&ccedil;&atilde;o dos campos de formul&aacute;rio. Voc&ecirc; pode criar ou personalizar widgets para <strong>controlar a apar&ecirc;ncia de cada campo</strong>.</p>
+<pre>
+<code class="python">
+from django import forms
+
+class MyForm(forms.Form):
+name = forms.CharField(widget=forms.TextInput(attrs={&#39;class&#39;: &#39;my-class&#39;, &#39;placeholder&#39;: &#39;Enter your name&#39;}))
+email = forms.EmailField(widget=forms.EmailInput(attrs={&#39;class&#39;: &#39;email-class&#39;, &#39;placeholder&#39;: &#39;Enter your email&#39;}))
+</code></pre>
+<h2>
+    2. Modifica&ccedil;&atilde;o de Atributos HTML (como class, placeholder)</h2>
+<p>
+    Voc&ecirc; pode modificar diretamente os atributos HTML dos campos de formul&aacute;rio usando o par&acirc;metro <code>attrs</code> dentro do widget.</p>
+<ul>
+    <li>
+        <strong>class</strong>: Para adicionar ou modificar a classe CSS de um campo.</li>
+    <li>
+        <strong>placeholder</strong>: Para definir um texto que ser&aacute; exibido no campo at&eacute; que o usu&aacute;rio insira algum valor.</li>
+</ul>
+<pre>
+<code class="python">
+class CustomForm(forms.Form):
+username = forms.CharField(
+max_length=100, 
+widget=forms.TextInput(attrs={&#39;class&#39;: &#39;form-control&#39;, &#39;placeholder&#39;: &#39;Enter username&#39;})
+)
+password = forms.CharField(
+widget=forms.PasswordInput(attrs={&#39;class&#39;: &#39;form-control&#39;, &#39;placeholder&#39;: &#39;Enter password&#39;})
+)
+</code></pre>
+<h2>
+    3. Campos Extras ou Removidos Dinamicamente</h2>
+<p>
+    Voc&ecirc; pode adicionar ou remover campos de um formul&aacute;rio dinamicamente, com base em condi&ccedil;&otilde;es do backend ou intera&ccedil;&otilde;es do frontend (como JavaScript).</p>
+<p>
+    No Django, a cria&ccedil;&atilde;o de campos dinamicamente pode ser feita dentro da fun&ccedil;&atilde;o __init__() do formul&aacute;rio.</p>
+<h3>
+    Adicionar Campo Condicionalmente</h3>
+<pre>
+<code class="python">
+class DynamicForm(forms.Form):
+name = forms.CharField()
+email = forms.EmailField()
+
+def __init__(self, *args, **kwargs):
+show_phone = kwargs.pop(&#39;show_phone&#39;, False)
+super().__init__(*args, **kwargs)
+
+if show_phone:
+    self.fields[&#39;phone&#39;] = forms.CharField()
+</code></pre>
+<h3>
+    Remover Campo</h3>
+<pre>
+<code class="python">
+class DynamicForm(forms.Form):
+name = forms.CharField()
+email = forms.EmailField()
+phone = forms.CharField()
+
+def __init__(self, *args, **kwargs):
+super().__init__(*args, **kwargs)
+# Remover o campo phone
+del self.fields[&#39;phone&#39;]
+</code></pre>
+<!-- Optionally add a footer or other content -->
+<footer class="mt-5">
+    <h2>
+        Resumo</h2>
+    <div>
+        Widgets personalizados ajudam a controlar a apar&ecirc;ncia dos campos.</div>
+    <div>
+        A modifica&ccedil;&atilde;o de atributos HTML permite personalizar o comportamento e estilo visual dos campos (como class e placeholder).</div>
+    <div>
+        Campos podem ser adicionados ou removidos dinamicamente dentro do formul&aacute;rio com base em condi&ccedil;&otilde;es espec&iacute;ficas, proporcionando flexibilidade.</div>
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

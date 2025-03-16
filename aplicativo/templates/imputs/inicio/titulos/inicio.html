@@ -1,0 +1,147 @@
+{% extends 'imputs\inicio\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+<h1>Formas de Capturar Dados</h1>
+    <p>Aqui estão todas as formas de capturar dados introduzidos pelo usuário:</p>
+
+    <h2>1. Usando Formulários Django (Recomendado)</h2>
+    <p>
+        <code>forms.Form</code> e <code>forms.ModelForm</code> são os dois tipos principais de formulários no Django:
+    </p>
+    <p><strong>django import forms</strong></p>
+    <p>
+        Todos os formulários do Django (sejam Form, ModelForm, FormSet ou derivados) utilizam o módulo forms. Ele é o núcleo do sistema de formulários no Django, fornecendo as classes, métodos e ferramentas para lidar com qualquer tipo de formulário, seja vinculado a modelos ou não.
+    </p>
+    <ul>
+        <li><strong>forms.Form:</strong> Personalização total dos campos.</li>
+        <li><strong>forms.ModelForm:</strong> Automação com base em modelos.</li>
+        <li><strong>Vantagens:</strong> Validação automática, integração com modelos, segurança.</li>
+    </ul>
+
+    <h2>2. Usando Formsets</h2>
+    <ul>
+        <li>Captura múltiplos formulários de uma só vez. Exemplo: quando o usuário precisa preencher informações sobre vários itens.</li>
+    </ul>
+
+    <h2>3. Captura Manual</h2>
+    <p>
+        Utilizando <code>request.POST</code> ou <code>request.GET</code> sem o uso de <code>forms.Form</code> ou <code>forms.ModelForm</code>:
+    </p>
+    <ul>
+        <li>Usando HTML puro e capturando manualmente os dados enviados.</li>
+        <li><strong>Vantagens:</strong> Controle total sobre o formulário HTML.</li>
+        <li><strong>Desvantagens:</strong> Validação manual necessária.</li>
+        <li>Essa abordagem exige mais trabalho e cuidado para evitar vulnerabilidades.</li>
+    </ul>
+
+    <h2>4. APIs e Captura via AJAX</h2>
+    <ul>
+        <li>Para capturar dados enviados por chamadas AJAX, você pode usar <code>request.POST</code> ou <code>request.body</code> (em JSON).</li>
+    </ul>
+
+    <h2>Tabela Comparativa</h2>
+    <table border="1" style="width:100%; border-collapse: collapse; text-align: center;">
+        <thead>
+            <tr>
+                <th>Método</th>
+                <th>Baseado em forms?</th>
+                <th>Validação Automática</th>
+                <th>Integração com Models</th>
+                <th>Facilidade de Uso</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>forms.Form</td>
+                <td>Sim</td>
+                <td>Sim</td>
+                <td>Não</td>
+                <td>Alta</td>
+            </tr>
+            <tr>
+                <td>forms.ModelForm</td>
+                <td>Sim</td>
+                <td>Sim</td>
+                <td>Sim</td>
+                <td>Alta</td>
+            </tr>
+            <tr>
+                <td>Formsets</td>
+                <td>Sim</td>
+                <td>Sim</td>
+                <td>Opcional</td>
+                <td>Média</td>
+            </tr>
+            <tr>
+                <td>Inline Formsets</td>
+                <td>Sim</td>
+                <td>Sim</td>
+                <td>Sim</td>
+                <td>Média</td>
+            </tr>
+            <tr>
+                <td>Formulário Manual</td>
+                <td>Não</td>
+                <td>Não</td>
+                <td>Não</td>
+                <td>Baixa</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

@@ -1,0 +1,169 @@
+{% extends 'introducao\diretorios\titulos\base.html' %}
+
+{% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+  
+<h1>
+    Estrutura de Diret&oacute;rios no Django: Organiza&ccedil;&atilde;o Modular</h1>
+<p>
+    Quando criamos um novo projeto no Django, usamos o comando <code>django-admin startproject PROJETO</code>. Esse comando gera a estrutura b&aacute;sica de diret&oacute;rios e arquivos necess&aacute;rios para o funcionamento da aplica&ccedil;&atilde;o.</p>
+<p>
+    Exemplo de comando para criar o projeto:</p>
+<pre>
+<code>django-admin startproject PROJETO</code></pre>
+<p>
+    Al&eacute;m disso, ao desenvolver funcionalidades espec&iacute;ficas, criamos aplicativos dentro do projeto, conhecidos como &quot;apps&quot;. Cada app &eacute; uma unidade modular que pode ser reutilizada em diferentes projetos. Para criar um novo app, usamos o seguinte comando:</p>
+<pre>
+<code>python manage.py startapp NOME_DO_APP</code></pre>
+<h1>
+    Estrutura B&aacute;sica de Diret&oacute;rios</h1>
+<p>
+    Quando criamos um projeto e aplicativos no Django, obtemos a seguinte estrutura b&aacute;sica:</p>
+<pre>
+<code>
+<strong>DIR PROJETO/</strong>		
+|  	<strong>PROJETO/</strong>	
+|  	 |  	__init__.py         
+|  	 |  	settings.py         
+|  	 |  	urls.py               
+|  	 |  	asgi.py               
+|  	 |  	wsgi.py
+|  	manage.py             	
+|  	venv	
+|  	requirements.txt	
+
+|  	<strong>APLICATIVO/</strong>	
+|  	 |  	__init__.py         
+|  	 |  	admin.py
+|  	 |  	apps.py
+|  	 |  	models.py
+|  	 |  	views.py
+|  	 |  	tests.py
+|  	 |  	migrations/
+            *ARQUIVOS ADICIONAIS
+|  	 |  	signals.py
+|  	 |  	forms.py
+|  	 |  	templates/
+|  	 |  	static/
+
+</code></pre>
+<h1>
+    Estrutura Mais Escal&aacute;vel</h1>
+<p>
+    Para projetos mais complexos, &eacute; recomend&aacute;vel organizar a estrutura dos diret&oacute;rios de forma a melhorar a modularidade e a escalabilidade. Um exemplo de estrutura escal&aacute;vel de diret&oacute;rios &eacute; mostrado abaixo:</p>
+<pre>
+<code>
+<strong>DIR_PROJETO/</strong>					
+| 	.gitignore				
+| 	manage.py				
+| 	Procfile				
+| 	requirements.txt				
+| 	<strong>APLICATIVO/</strong>				
+| 	 | 	admin.py			
+| 	 | 	apps.py			
+| 	 | 	__init__.py			
+| 	 | 	forms/			
+| 	 | 	 | 	Form_A.py		
+| 	 | 	 | 	Form_B.py		
+| 	 | 	migrations			
+| 	 | 	models/			
+| 	 | 	 | 	 Model_A.py		
+| 	 | 	 | 	 Model_B.py		
+| 	 | 	 | 	 Model_C.py		
+| 	 | 	 | 	 __init__.py		
+| 	 | 	static/			
+| 	 | 	 | 	css/		
+| 	 | 	 | 	 | 	 global.css	
+| 	 | 	 | 	 | 	 home.css	
+| 	 | 	 | 	 | 	 profile.css	
+| 	 | 	templates/			
+| 	 | 	 | 	 base.html		
+| 	 | 	 | 	auth  		
+| 	 | 	 | 	 | 	 auth.html	
+| 	 | 	 | 	 | 	 recovery.html	
+| 	 | 	 | 	home		
+| 	 | 	 | 	 | 	 home.html	
+| 	 | 	tests/			
+| 	 | 	 | 	test_A.py		
+| 	 | 	 | 	test_B.py		
+| 	 | 	 | 	test_C.py		
+| 	 | 	 | 	__init__.py		
+| 	 | 	urls			
+| 	 | 	 | 	urls_A.py		
+| 	 | 	 | 	urls_B.py		
+| 	 | 	 | 	urls_C.py		
+| 	 | 	 | 	__init__.py		
+| 	 | 	views			
+| 	 | 	 | 	views_A.py		
+| 	 | 	 | 	views_B.py		
+| 	 | 	 | 	views_C.py		
+| 	 | 	 | 	__init__.py		
+| 	<strong>PROJETO/</strong>				
+| 	 | 	  asgi.py			
+| 	 | 	  db.sqlite3			
+| 	 | 	  urls.py			
+| 	 | 	  wsgi.py			
+| 	 | 	  __init__.py			
+| 	 | 	media			
+| 	 | 	 | 	 BG7xVKEG.jpg		
+| 	 | 	 | 	 foto.png		
+| 	 | 	settings			
+| 	 | 	 | 	 development.py		
+| 	 | 	 | 	 production.py		
+| 	 | 	 | 	 settings.py		
+| 	 | 	 | 	 testing.py		
+| 	 | 	 | 	 __init__.py		
+
+</code></pre>
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

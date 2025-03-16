@@ -1,0 +1,232 @@
+{% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+<h1>
+    DetailView&nbsp;</h1>
+<p>
+    A <strong>DetailView</strong> no Django &eacute; uma <i>generic view</i> usada para <strong>exibir os detalhes de uma &uacute;nica inst&acirc;ncia de um modelo</strong>. &Eacute; especialmente &uacute;til quando voc&ecirc; deseja mostrar informa&ccedil;&otilde;es detalhadas sobre um objeto, como um artigo, produto ou perfil de usu&aacute;rio.</p>
+<h2>
+    Caracter&iacute;sticas Principais</h2>
+<ul>
+    <li>
+        <strong>Objetivo Principal:</strong> Exibe os detalhes de uma &uacute;nica inst&acirc;ncia de um modelo.</li>
+    <li>
+        <strong>Busca Autom&aacute;tica do Objeto:</strong> Utiliza o par&acirc;metro passado na <strong>URL para buscar o objeto no banco de dados.</strong></li>
+    <li>
+        <strong>Facilidade de Configura&ccedil;&atilde;o:</strong> Requer apenas o modelo associado (<code>model</code>) e um template para renderizar os dados.</li>
+</ul>
+<h2>
+    Estrutura B&aacute;sica</h2>
+    <div>
+        <pre>
+<code>
+<u>views.py_______________________________</u>
+
+from django.views.generic import DetailView
+from .models import Produto
+
+class ProdutoDetailView(DetailView):
+    model = Produto
+    template_name = &quot;produto_detail.html&quot;  # Template que ser&aacute; renderizado
+    <strong><span style="color:#faebd7;">context_object_name</span></strong> = &quot;<strong><span style="color:#fff0f5;">produto</span></strong>&quot;        # Nome da vari&aacute;vel no contexto (opcional)
+..................................................................................
+<u>urls.py_______________________________</u>
+
+from django.urls import path
+from .views import ProdutoDetailView
+
+urlpatterns = [
+    path(&#39;produto/&lt;<span style="color:#fff0f5;"><strong>int:pk</strong></span>&gt;/&#39;, ProdutoDetailView.as_view(), name=&#39;produto_detail&#39;),
+]	
+..................................................................................
+<u>produto_detail.html_______________________________</u>
+
+&lt;body&gt;
+&nbsp;&nbsp;&nbsp; &lt;h1&gt;Detalhes do Produto&lt;/h1&gt;
+&nbsp;&nbsp;&nbsp; &lt;p&gt;&lt;strong&gt;Nome:&lt;/strong&gt; &#123;&#123; <span style="color:#fff0f5;"><strong>produto</strong></span>.nome &#125;&#125;&lt;/p&gt;
+&nbsp;&nbsp;&nbsp; &lt;p&gt;&lt;strong&gt;Pre&ccedil;o:&lt;/strong&gt; R$ &#123;&#123; <span style="color:#fff0f5;"><strong>produto</strong></span>.preco &#125;&#125;&lt;/p&gt;
+&nbsp;&nbsp;&nbsp; &lt;p&gt;&lt;strong&gt;Descri&ccedil;&atilde;o:&lt;/strong&gt; &#123;&#123; <span style="color:#fff0f5;"><strong style="color: #fff0f5;">produto</strong></span>.descricao &#125;&#125;&lt;/p&gt;
+&lt;/body&gt;
+
+</code></pre>
+    </div>
+
+<div>
+    Inclua a view na configura&ccedil;&atilde;o de URLs, geralmente com o identificador do objeto na URL (ex.: <strong>ID ou slug</strong>).</div>
+
+
+
+<div>
+    
+    &nbsp;&nbsp;&nbsp;<a href="http://127.0.0.1:8000/CBVs_Tabela1DetailView_ex2/30/"> http://127.0.0.1:8000/CBVs_Tabela1DetailView_ex2/30/</a></div>
+<h2>
+    Explica&ccedil;&atilde;o do Funcionamento</h2>
+<ul>
+    <li>
+        <strong>Busca do Objeto:</strong> O <code>DetailView</code> utiliza o valor passado na URL (geralmente <code>pk</code> ou <code>slug</code>) para buscar o objeto correspondente no banco de dados.</li>
+    <li>
+        <strong>Vari&aacute;vel de Contexto:</strong>
+        <ul>
+            <li>
+                Por padr&atilde;o, o objeto buscado &eacute; disponibilizado no contexto como <code>&lt;model_name&gt;</code>. No exemplo acima, o objeto ser&aacute; acess&iacute;vel como <code>produto</code>.</li>
+            <li>
+                Se voc&ecirc; definir o atributo <code>context_object_name</code>, o nome da vari&aacute;vel muda.</li>
+        </ul>
+    </li>
+</ul>
+<h2>
+    Personaliza&ccedil;&otilde;es Comuns</h2>
+<h3>
+    1. Usando <code>slug</code> em vez de <code>pk</code></h3>
+<div>
+    Se voc&ecirc; quiser identificar o objeto por um slug em vez de um pk, basta especificar o campo no atributo slug_field e no slug_url_kwarg:</div>
+<pre>
+<code>
+from django.views.generic import DetailView
+from aplicativo.models.models import Tabela1
+
+class CBVs_Tabela2DetailView_ex3(DetailView):
+    model = Tabela1
+    template_name = &quot;views/ClassBasedViewsViews/titulos/CBVs_Tabela2DetailView_ex3.html&quot;
+    slug_field = &quot;campo2&quot;  # Campo no modelo, Campo usado como slug
+    slug_url_kwarg = &quot;slug&quot;  # Nome do par&acirc;metro na URL
+</code>
+</pre>
+<p>
+    No arquivo de URLs:</p>
+<pre>
+<code>path(&#39;CBVs_Tabela2DetailView_ex3/&lt;slug:slug&gt;/&#39;, CBVs_Tabela2DetailView_ex3.as_view(), name=&#39;CBVs_Tabela2DetailView_ex3&#39;),</code>
+</pre>
+<div>
+    <pre>
+<u>CBVs_Tabela2DetailView_ex3</u>
+<code>
+&lt;h1&gt;Detalhes do item: {{ object }}&lt;/h1&gt;  &lt;!-- Exibe a representa&ccedil;&atilde;o do objeto --&gt;
+&lt;h2&gt;Informa&ccedil;&otilde;es do objeto&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; {{ object.id }}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; {{ object.campo1 }}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; {{ object.campo2 }}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; {{ object.campo3 }}&lt;/p&gt;  
+&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; {{ object.campo4 }}&lt;/p&gt;   
+</code>&nbsp;</pre>
+</div>
+<div>
+    <a href="http://127.0.0.1:8000/CBVs_Tabela1DetailView_ex3/df/">http://127.0.0.1:8000/CBVs_Tabela1DetailView_ex3/df/</a></div>
+<div>
+    &nbsp;</div>
+<h2>
+    2. Adicionando Dados ao Contexto</h2>
+<p>
+    Se voc&ecirc; precisar adicionar informa&ccedil;&otilde;es extras ao contexto, sobrescreva o m&eacute;todo <strong>get_context_data:</strong></p>
+<pre>
+<code>
+from django.views.generic import DetailView
+from aplicativo.models.models import Tabela1
+
+class ProdutoDetailView(DetailView):
+    model = Produto
+    template_name = &quot;produto_detail.html&quot;
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context[&#39;mensagem&#39;] = &quot;Detalhes do produto selecionado&quot;
+        return context
+</code>
+</pre>
+<p>
+    No template:</p>
+<pre>
+<code>&lt;p&gt;&#123;&#123; mensagem &#125;&#125;&lt;/p&gt;</code>
+</pre>
+<h3>
+    3. Tratamento de Objeto N&atilde;o Encontrado</h3>
+<p>
+    Por padr&atilde;o, o DetailView retorna uma p&aacute;gina 404 se o objeto n&atilde;o for encontrado. Voc&ecirc; pode personalizar isso sobrescrevendo o m&eacute;todo get_object:</p>
+<pre>
+<code>
+from django.http import Http404
+
+class ProdutoDetailView(DetailView):
+    model = Produto
+    template_name = &quot;produto_detail.html&quot;
+
+    def get_object(self, queryset=None):
+        obj = super().get_object(queryset)
+        if not obj.ativo:  # Exemplo: verifica se o produto est&aacute; ativo
+            raise Http404(&quot;Produto n&atilde;o encontrado ou indispon&iacute;vel.&quot;)
+        return obj</code>
+</pre>
+<h2>
+    Casos de Uso</h2>
+<ul>
+    <li>
+        Detalhes de um produto em um e-commerce.</li>
+    <li>
+        P&aacute;gina de visualiza&ccedil;&atilde;o de um artigo ou post de blog.</li>
+    <li>
+        Exibi&ccedil;&atilde;o de um perfil de usu&aacute;rio.</li>
+    <li>
+        P&aacute;gina com informa&ccedil;&otilde;es detalhadas sobre eventos ou reservas.</li>
+</ul>
+<h2>
+    Conclus&atilde;o</h2>
+<p>
+    A <strong>DetailView</strong> &eacute; uma ferramenta poderosa e f&aacute;cil de usar no Django para exibir detalhes de um &uacute;nico objeto. Ela oferece um alto n&iacute;vel de abstra&ccedil;&atilde;o, economizando tempo ao criar p&aacute;ginas detalhadas e permitindo personaliza&ccedil;&otilde;es para atender &agrave;s necessidades do seu projeto.</p>
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

@@ -1,0 +1,265 @@
+{% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+            
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+<h1>
+    CBVs Gen&eacute;ricas (Generic Class-Based Views)</h1>
+<p>
+    As CBVs gen&eacute;ricas s&atilde;o views pr&eacute;-constru&iacute;das que o Django oferece para lidar com tarefas comuns, como exibir detalhes de um objeto, listar objetos, criar, atualizar e deletar objetos, lidar com formul&aacute;rios e redirecionar para outras URLs. Elas simplificam muito o desenvolvimento, economizando tempo e esfor&ccedil;o.</p>
+<h2>
+    Vis&atilde;o geral das CBVs gen&eacute;ricas:</h2>
+<p>
+    As CBVs gen&eacute;ricas se dividem em algumas categorias principais:</p>
+<ul>
+    <li>
+        <strong>Display views (Views de exibi&ccedil;&atilde;o):</strong> Para exibir dados.</li>
+    <li>
+        <strong>Editing views (Model based Views) (Views de edi&ccedil;&atilde;o baseadas em modelos):</strong> Para criar, atualizar e deletar objetos do banco de dados.</li>
+    <li>
+        <strong>Date views (Views de data):</strong> Para exibir dados com base em datas.</li>
+    <li>
+        <strong>FormView:</strong> Para lidar com formul&aacute;rios gen&eacute;ricos.</li>
+    <li>
+        <strong>RedirectView:</strong> Para redirecionamentos.</li>
+</ul>
+<h2>
+    Display views (Views de exibi&ccedil;&atilde;o):</h2>
+<ul>
+    <li>
+        <h3>
+            <code>TemplateView</code>:&nbsp;</h3>
+        <p>
+            Renderiza um template simples. &Uacute;til para p&aacute;ginas est&aacute;ticas ou com conte&uacute;do m&iacute;nimo que n&atilde;o exige acesso ao banco de dados.</p>
+        <pre>
+<code>
+from django.views.generic import TemplateView
+
+class HomePageView(TemplateView):
+    template_name = &quot;home.html&quot;
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context[&#39;mensagem&#39;] = &#39;Bem-vindo &agrave; p&aacute;gina inicial!&#39;
+        return context
+    </code></pre>
+    </li>
+    <li>
+        <h3>
+            <code>DetailView</code>:</h3>
+        <p>
+            Exibe os detalhes de um &uacute;nico objeto. Requer um modelo e um identificador (chave prim&aacute;ria ou slug) para buscar o objeto.</p>
+        <pre>
+<code>
+from django.views.generic import DetailView
+from .models import Produto
+
+class ProdutoDetailView(DetailView):
+    model = Produto
+    context_object_name = &#39;produto&#39;
+    </code></pre>
+    </li>
+    <li>
+        <h3>
+            <code>ListView</code>:</h3>
+        <p>
+            Exibe uma lista de objetos. Requer um modelo ou um QuerySet.</p>
+        <pre>
+<code>
+from django.views.generic import ListView
+from .models import Postagem
+
+class PostagemListView(ListView):
+    model = Postagem
+    context_object_name = &#39;postagens&#39;
+    ordering = [&#39;-data_publicacao&#39;]
+    paginate_by = 10
+    </code></pre>
+    </li>
+</ul>
+<h2>
+    Editing views (Model based Views):</h2>
+<ul>
+    <li>
+        <h3>
+            <code>CreateView</code>:</h3>
+        <p>
+            Cria um novo objeto.</p>
+        <pre>
+<code>
+from django.views.generic import CreateView
+from .models import Autor
+from .forms import AutorForm
+
+class AutorCreateView(CreateView):
+    model = Autor
+    form_class = AutorForm
+    success_url = &#39;/autores/&#39;
+        </code></pre>
+    </li>
+    <li>
+        <h3>
+            <code>UpdateView</code>:</h3>
+        <p>
+            Edita um objeto existente.</p>
+        <pre>
+<code>
+from django.views.generic import UpdateView
+from .models import Livro
+from .forms import LivroForm
+
+class LivroUpdateView(UpdateView):
+    model = Livro
+    form_class = LivroForm
+    success_url = &#39;/livros/&#39;
+        </code></pre>
+    </li>
+    <li>
+        <h3>
+            <code>DeleteView</code>:</h3>
+        <p>
+            Deleta um objeto.</p>
+        <pre>
+<code>
+from django.views.generic import DeleteView
+from .models import Cliente
+from django.urls import reverse_lazy
+
+class ClienteDeleteView(DeleteView):
+    model = Cliente
+    success_url = reverse_lazy(&#39;lista_clientes&#39;)
+
+        </code></pre>
+    </li>
+</ul>
+<div>
+    <p data-sourcepos="108:1-108:31">
+        <strong>Date views (Views de data):</strong></p>
+    <p data-sourcepos="110:1-110:268">
+        As views de data s&atilde;o usadas para exibir objetos com base em datas. Elas s&atilde;o menos comuns, mas &uacute;teis para arquivos, blogs e outros conte&uacute;dos organizados por data. Exemplos:&nbsp;<code>ArchiveIndexView</code>,&nbsp;<code>ArchiveYearView</code>,&nbsp;<code>ArchiveMonthView</code>,&nbsp;<code>ArchiveDayView</code>,&nbsp;<code>TodayArchiveView</code>.</p>
+</div>
+<h2>
+    <code>FormView</code>:</h2>
+<p>
+    Lida com formul&aacute;rios gen&eacute;ricos que n&atilde;o est&atilde;o necessariamente ligados a um modelo.</p>
+<pre>
+<code>
+from django.views.generic import FormView
+from .forms import ContatoForm
+from django.urls import reverse_lazy
+from django.http import HttpResponse
+
+class ContatoView(FormView):
+    template_name = &#39;contato.html&#39;
+    form_class = ContatoForm
+    success_url = reverse_lazy(&#39;contato_sucesso&#39;)
+
+    def form_valid(self, form):
+        nome = form.cleaned_data[&#39;nome&#39;]
+        email = form.cleaned_data[&#39;email&#39;]
+        mensagem = form.cleaned_data[&#39;mensagem&#39;]
+        return HttpResponse(&quot;Email enviado com sucesso&quot;)
+</code></pre>
+<h2>
+    <code>RedirectView</code>:</h2>
+<p>
+    Redireciona para outra URL.</p>
+<pre>
+<code>
+from django.views.generic import RedirectView
+from django.urls import reverse_lazy
+
+class MeuRedirectView(RedirectView):
+url = &#39;/nova_pagina/&#39;
+
+def get_redirect_url(self, *args, **kwargs):
+return super().get_redirect_url(*args, **kwargs)
+</code></pre>
+<h2>
+    &nbsp;</h2>
+<h2>
+    Conven&ccedil;&otilde;es de Nomenclatura de Templates:</h2>
+<p>
+    Por padr&atilde;o, as CBVs gen&eacute;ricas procuram templates seguindo uma conven&ccedil;&atilde;o:</p>
+<ul>
+    <li>
+        <code>DetailView</code>: <code>&lt;nome_do_app&gt;/&lt;nome_do_modelo&gt;_detail.html</code></li>
+    <li>
+        <code>ListView</code>: <code>&lt;nome_do_app&gt;/&lt;nome_do_modelo&gt;_list.html</code></li>
+    <li>
+        <code>CreateView</code>/<code>UpdateView</code>: <code>&lt;nome_do_app&gt;/&lt;nome_do_modelo&gt;_form.html</code></li>
+    <li>
+        <code>DeleteView</code>: <code>&lt;nome_do_app&gt;/&lt;nome_do_modelo&gt;_confirm_delete.html</code></li>
+</ul>
+<h2>
+    Contexto do Template:</h2>
+<p>
+    As CBVs gen&eacute;ricas tamb&eacute;m fornecem vari&aacute;veis de contexto para o template:</p>
+<ul>
+    <li>
+        <code>DetailView</code>: <code>object</code></li>
+    <li>
+        <code>ListView</code>: <code>object_list</code></li>
+    <li>
+        FormViews: `form`</li>
+</ul>
+<h2>
+    <code>success_url</code>:</h2>
+<p>
+    O atributo&nbsp;<code>success_url</code>&nbsp;define para qual URL o usu&aacute;rio ser&aacute; redirecionado ap&oacute;s uma opera&ccedil;&atilde;o bem-sucedida (cria&ccedil;&atilde;o, atualiza&ccedil;&atilde;o, dele&ccedil;&atilde;o ou envio de formul&aacute;rio). Voc&ecirc; pode usar uma URL fixa, um nome de URL com&nbsp;<code>reverse_lazy</code>&nbsp;ou sobrescrever o m&eacute;todo&nbsp;<code>get_success_url()</code>&nbsp;para uma l&oacute;gica mais complexa.</p>
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

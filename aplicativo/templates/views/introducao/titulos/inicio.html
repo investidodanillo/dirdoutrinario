@@ -1,0 +1,128 @@
+{% extends 'views/introducao/titulos/base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        
+        <h1>
+			VIEWS: Introdu&ccedil;&atilde;o</h1>
+		<p>
+			As <strong>views em Django </strong>s&atilde;o uma <strong>parte central do framework</strong>, respons&aacute;veis por processar as <strong>requisi&ccedil;&otilde;es HTTP</strong> e retornar as <strong>respostas adequadas</strong>. Elas atuam como a <strong>camada intermedi&aacute;ria</strong> entre os modelos (que tratam dos dados) e os templates (que tratam da apresenta&ccedil;&atilde;o).</p>
+		<p>
+			No Django, as views s&atilde;o respons&aacute;veis por <strong>receber requisi&ccedil;&otilde;es HTTP</strong>, process&aacute;-las e <strong>devolver uma resposta</strong> ao cliente.</p>
+		<p>
+			Django oferece diferentes tipos de views para atender diferentes necessidades.</p>
+		<p>
+			&nbsp;</p>
+<pre>
+<u>views.py</u>
+<code>
+from django.http import HttpResponse
+
+def views_Introducao_ex1(request):
+    x = 'asdfasdf'
+    return HttpResponse(x)
+</code>
+</pre>
+
+
+<h1>
+    Tipos de Views em Django</h1>
+<h2>
+    1. Tipos Tradicionais de Views</h2>
+<ul>
+    <li>
+        <strong>Function-Based Views (FBVs):</strong> Views tradicionais baseadas em fun&ccedil;&otilde;es.</li>
+    <li>
+        <strong>Class-Based Views (CBVs):</strong> Views estruturadas em classes, proporcionando uma organiza&ccedil;&atilde;o orientada a objetos.</li>
+    <li>
+        <strong>Method-Based Views (MBVs):</strong> Views baseadas em m&eacute;todos HTTP dentro de classes, geralmente mais espec&iacute;ficas para controle do tipo de requisi&ccedil;&atilde;o.</li>
+    <li>
+        <strong>Function-Based View Decorators (FBVDs):</strong> Decoradores aplicados a FBVs para adicionar funcionalidades (como autentica&ccedil;&atilde;o ou cache).</li>
+</ul>
+<h2>
+    2. Views Gen&eacute;ricas</h2>
+<ul>
+    <li>
+        <strong>Generic Class-Based Views (GCBVs):</strong> Views que oferecem comportamento pronto para tarefas comuns, como CRUD, listas e detalhes.</li>
+    <li>
+        <strong>TemplateView:</strong> GCBV para renderizar um template, geralmente para exibir p&aacute;ginas est&aacute;ticas ou din&acirc;micas com dados contextuais.</li>
+    <li>
+        <strong>RedirectView (RedirectVs):</strong> GCBV usada para redirecionar URLs de forma simples e configur&aacute;vel.</li>
+    <li>
+        <strong>FormView (FormVs):</strong> GCBV para trabalhar com formul&aacute;rios, tanto para exibi&ccedil;&atilde;o quanto para processamento.</li>
+</ul>
+<h2>
+    3. Views para APIs</h2>
+<ul>
+    <li>
+        <strong>Viewsets para Django REST Framework (RestVs):</strong> Views baseadas em classes no Django REST Framework, simplificando a cria&ccedil;&atilde;o de APIs.</li>
+    <li>
+        <strong>Model ViewSet (MVSs):</strong> Viewsets baseados em modelos, permitindo opera&ccedil;&otilde;es CRUD autom&aacute;ticas em recursos.</li>
+    <li>
+        <strong>Generic ViewSets (GVS):</strong> Viewsets gen&eacute;ricos que oferecem suporte para opera&ccedil;&otilde;es RESTful, podendo ser usados com modelos ou outras fontes de dados.</li>
+    <li>
+        <strong>API Views (APIVs):</strong> Views criadas especificamente para retornar respostas em formatos como JSON, com foco em APIs RESTful.</li>
+</ul>
+<h2>
+    4. Outras Views</h2>
+<ul>
+    <li>
+        <strong>JsonResponse Views (JRVs):</strong> Views dedicadas a retornar respostas no formato JSON, geralmente usadas em APIs ou em intera&ccedil;&otilde;es AJAX.</li>
+    <li>
+        <strong>Outros:</strong> Categoria para views que n&atilde;o se encaixam diretamente nas categorias anteriores, possivelmente incluindo implementa&ccedil;&otilde;es personalizadas ou menos comuns.</li>
+</ul>
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

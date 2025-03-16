@@ -1,0 +1,170 @@
+{% extends 'autenticacao\login_required\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+<h1>Facilitando o uso de login_required no Django</h1>
+    
+    <h2>1. Usar Middleware Global</h2>
+    <p>
+        Você pode criar um middleware personalizado para aplicar a verificação de autenticação em todas as views por padrão, exceto aquelas explicitamente definidas como públicas.
+    </p>
+    
+    <h3>Exemplo de Middleware:</h3>
+    <pre>
+from django.conf import settings
+from django.shortcuts import redirect
+from django.urls import reverse
+
+class LoginRequiredMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        public_urls = [reverse('login'), reverse('signup'), reverse('password_reset')]
+        
+        if not request.user.is_authenticated and not any(request.path.startswith(url) for url in public_urls):
+            return redirect(settings.LOGIN_URL)
+        
+        return self.get_response(request)
+    </pre>
+
+    <h3>Como usar:</h3>
+    <ol>
+        <li>Adicione o middleware no arquivo <code>settings.py</code>:</li>
+        <pre>
+MIDDLEWARE = [
+    ...
+    'meuprojeto.middleware.LoginRequiredMiddleware',
+    ...
+]
+        </pre>
+        <li>Defina URLs públicas no middleware (como a página de login e cadastro).</li>
+    </ol>
+    <p>Com isso, todas as views privadas exigirão autenticação automaticamente.</p>
+    
+    <h2>2. Aplicar Login em Classes de Views (CBVs)</h2>
+    <p>
+        Se você estiver usando <strong>Class-Based Views (CBVs)</strong>, pode aplicar a autenticação de forma mais fácil usando o <code>LoginRequiredMixin</code>.
+    </p>
+
+    <h3>Exemplo:</h3>
+    <pre>
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.generic import ListView
+from .models import Produto
+
+class ListaProdutosView(LoginRequiredMixin, ListView):
+    model = Produto
+    template_name = 'produtos/lista.html'
+    </pre>
+
+    <h2>3. Aplicar Login em URLs com Decorators</h2>
+    <p>
+        Se você deseja proteger todas as views de um arquivo <code>urls.py</code>, pode usar o decorator <code>login_required</code> diretamente nas rotas.
+    </p>
+
+    <h3>Exemplo:</h3>
+    <pre>
+from django.contrib.auth.decorators import login_required
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('produtos/', login_required(views.lista_produtos), name='lista_produtos'),
+    path('clientes/', login_required(views.lista_clientes), name='lista_clientes'),
+]
+    </pre>
+
+    <h3>Aplicação Global:</h3>
+    <pre>
+from django.contrib.auth.decorators import login_required
+from django.urls import path
+from django.utils.decorators import method_decorator
+from . import views
+
+@method_decorator(login_required, name='dispatch')
+def aplicar_login_required():
+    # Todas as rotas do arquivo
+    </pre>
+
+    <h2>4. Usar uma Classe Base para Views</h2>
+    <p>
+        Se você usa <strong>Function-Based Views (FBVs)</strong> ou CBVs, pode criar uma função ou classe base que já inclui o <code>login_required</code>.
+    </p>
+
+    <h3>Para FBVs:</h3>
+    <pre>
+from django.contrib.auth.decorators import login_required
+
+def login_required_view(func):
+    return login_required(func)
+    </pre>
+
+    <h3>Para CBVs:</h3>
+    <pre>
+from django.contrib.auth.mixins import LoginRequiredMixin
+
+class BaseLoginRequiredView(LoginRequiredMixin):
+    login_url = '/login/'
+    redirect_field_name = 'redirect_to'
+    </pre>
+    <p>Agora, basta herdar <code>BaseLoginRequiredView</code> em qualquer CBV.</p>
+
+    <h2>5. Usar Middleware de Autenticação Personalizado</h2>
+    <p>
+        Se o projeto for grande, você pode criar um sistema que verifica autenticação com permissões para facilitar.
+    </p>
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

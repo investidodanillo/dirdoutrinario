@@ -1,0 +1,17 @@
+<h1>problema com o campo 2</h1>
+<pre>
+    <u>models.py</u>
+    <code>
+        from django.db import models
+        # Create your models here.
+        
+        class Tabela1(models.Model):
+            campo1=models.CharField(max_length=150, db_index=True)
+            campo2=models.SlugField(max_length=150, unique=True, db_index=True)
+            campo3=models.DateTimeField(auto_now_add=True)
+            campo4=models.DateTimeField(auto_now=True)
+            
+            def __str__(self):
+                return self.nome
+    </code>
+    </pre>

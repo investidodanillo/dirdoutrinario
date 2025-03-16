@@ -1,0 +1,630 @@
+{% extends 'imputs\inicio\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+        <h1>
+			Formas de Capturar Dados&nbsp;</h1>
+		<p>
+			Aqui est&atilde;o todas as formas de capturar dados introduzidos pelo usu&aacute;rio:</p>
+		<div>
+			&nbsp;</div>
+		<div>
+			<strong>1. Usando Formul&aacute;rios Django (Recomendado)</strong></div>
+		<ul>
+			<li>
+				<strong>forms.Form</strong>: Personaliza&ccedil;&atilde;o total dos campos.</li>
+			<li>
+				<strong>forms.ModelForm</strong>: Automatiza&ccedil;&atilde;o com base em modelos.</li>
+			<li>
+				<strong>Vantagens</strong>: Valida&ccedil;&atilde;o autom&aacute;tica, integra&ccedil;&atilde;o com modelos, seguran&ccedil;a.</li>
+		</ul>
+		<div>
+			<strong>2. Usando Formsets</strong></div>
+		<ul>
+			<li>
+				Captura m&uacute;ltiplos formul&aacute;rios de uma s&oacute; vez. Exemplo: Quando o usu&aacute;rio precisa preencher informa&ccedil;&otilde;es sobre v&aacute;rios itens.</li>
+		</ul>
+		<div>
+			<strong>3. Captura Manual (request.POST)</strong></div>
+		<ul>
+			<li>
+				Usando HTML puro e capturando manualmente os dados enviados.</li>
+			<li>
+				Vantagens: Controle total sobre o formul&aacute;rio HTML.</li>
+			<li>
+				Desvantagens: Valida&ccedil;&atilde;o manual necess&aacute;ria.</li>
+			<li>
+				Capturar manualmente com request.POST, mas essa abordagem exige mais trabalho e cuidado para evitar vulnerabilidades</li>
+		</ul>
+		<div>
+			&nbsp;</div>
+		<div>
+			<strong>4. APIs e Captura via AJAX</strong></div>
+		<ul>
+			<li>
+				Para capturar dados enviados por chamadas AJAX, voc&ecirc; pode usar request.POST ou request.body (em JSON).</li>
+		</ul>
+		<p>
+			&nbsp;</p>
+		<h2>
+			Tabela Comparativa</h2>
+		<table border="0" cellpadding="0" cellspacing="0" style="width:757px;" width="758">
+			<colgroup>
+				<col />
+				<col />
+				<col />
+				<col />
+				<col />
+			</colgroup>
+			<tbody>
+				<tr height="20">
+					<td height="20" style="height:20px;width:155px;">
+						M&eacute;todo</td>
+					<td style="width:137px;">
+						Baseado em forms?</td>
+					<td style="width:156px;">
+						Valida&ccedil;&atilde;o Autom&aacute;tica</td>
+					<td style="width:179px;">
+						Integra&ccedil;&atilde;o com Models</td>
+					<td style="width:131px;">
+						Facilidade de Uso</td>
+				</tr>
+				<tr height="20">
+					<td height="20" style="height:20px;">
+						forms.Form</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						Alta</td>
+				</tr>
+				<tr height="20">
+					<td height="20" style="height:20px;">
+						forms.ModelForm</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+					<td>
+						Alta</td>
+				</tr>
+				<tr height="20">
+					<td height="20" style="height:20px;">
+						Formsets</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+					<td>
+						Opcional</td>
+					<td>
+						M&eacute;dia</td>
+				</tr>
+				<tr height="20">
+					<td height="20" style="height:20px;">
+						Inline Formsets</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+					<td>
+						M&eacute;dia</td>
+				</tr>
+				<tr height="20">
+					<td height="20" style="height:20px;">
+						Formul&aacute;rio Manual</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						Baixa</td>
+				</tr>
+			</tbody>
+		</table>
+		<div>
+			&nbsp;</div>
+		<h2>
+			Tipos de Formul&aacute;rios:</h2>
+		<div>
+			forms.Form e forms.ModelForm s&atilde;o os dois tipos principais de formul&aacute;rios no Django.</div>
+		<div>
+			Al&eacute;m deles, existem ferramentas derivadas como Formsets e Inline Formsets.</div>
+		<ul>
+			<li>
+				Formul&aacute;rios Baseados em <strong>forms.Form</strong></li>
+			<li>
+				Formul&aacute;rios Baseados em <strong>forms.ModelForm</strong></li>
+		</ul>
+		<h2>
+			Formul&aacute;rios Manuais (Sem forms.Form ou forms.ModelForm)</h2>
+		<div>
+			<div>
+				&nbsp;Captura Manual com request.POST</div>
+			<ul>
+				<li>
+					Defini&ccedil;&atilde;o: Criar formul&aacute;rios HTML manualmente e capturar os dados enviados usando request.POST.</li>
+				<li>
+					Vantagens: Maior controle sobre o HTML.</li>
+				<li>
+					Desvantagens: Nenhuma valida&ccedil;&atilde;o autom&aacute;tica.</li>
+			</ul>
+		</div>
+		<p>
+			&nbsp;</p>
+		<h1>
+			Formul&aacute;rios em Python e Django</h1>
+		<div>
+			Formul&aacute;rios em Python e Django s&atilde;o uma poderosa ferramenta para processar e validar <strong>entradas de usu&aacute;rios</strong>. Eles permitem que voc&ecirc; crie, exiba e valide formul&aacute;rios HTML de forma estruturada e segura. O Django oferece uma API robusta para trabalhar com formul&aacute;rios, dividida em <strong>Formul&aacute;rios Simples</strong> e <strong>Model Forms</strong>.</div>
+		<div>
+			Com formul&aacute;rios, o Django combina simplicidade e flexibilidade, ajudando a criar aplica&ccedil;&otilde;es seguras e funcionais.</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			<div>
+				<strong><em>from django import forms</em></strong></div>
+			<div>
+				Widgets</div>
+			<div>
+				3. Formul&aacute;rios Inline (inlineformset_factory)</div>
+			<div>
+				4. Formul&aacute;rios Din&acirc;micos</div>
+			<div>
+				3. Formsets</div>
+			<h2>
+				forms.py</h2>
+		</div>
+		<div>
+			Arquivos como forms.py s&atilde;o usados para centralizar a defini&ccedil;&atilde;o e a l&oacute;gica dos formul&aacute;rios, mantendo o c&oacute;digo organizado e separado de outras funcionalidades, como views ou models.</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			<pre>
+<u>APLICATIVO/</u>
+<code>
+│
+├── forms.py   # Defini&ccedil;&otilde;es de formul&aacute;rios.
+├── models.py  # Defini&ccedil;&otilde;es de modelos.
+├── views.py   # L&oacute;gica de apresenta&ccedil;&atilde;o e processamento.
+├── urls.py    # Configura&ccedil;&atilde;o de URLs.
+├── templates/ # Templates HTML.
+
+</code>
+</pre>
+		</div>
+		<h2>
+			from django import forms</h2>
+		<p>
+			A declara&ccedil;&atilde;o <strong>from django import forms</strong> &eacute; utilizada para importar a biblioteca de formul&aacute;rios do Django. Essa biblioteca fornece uma base para criar, validar e renderizar formul&aacute;rios HTML de forma eficiente e integrada com o framework.</p>
+		<p>
+			Todos os formul&aacute;rios do Django (sejam <strong>Form, ModelForm, FormSet ou derivados</strong>) utilizam o m&oacute;dulo forms. Ele &eacute; o n&uacute;cleo do sistema de formul&aacute;rios no Django, fornecendo as classes, m&eacute;todos e ferramentas para lidar com qualquer tipo de formul&aacute;rio, seja vinculado a modelos ou n&atilde;o.</p>
+		<div>
+			O m&oacute;dulo forms no Django permite:</div>
+		<ul>
+			<li>
+				<strong>Definir formul&aacute;rios</strong>: Criar classes que representam formul&aacute;rios HTML, definindo os campos e suas propriedades.</li>
+			<li>
+				<strong>Validar entradas</strong>: Garantir que os dados enviados pelo usu&aacute;rio atendam a crit&eacute;rios espec&iacute;ficos (e.g., tipo de dado, limites de comprimento).</li>
+			<li>
+				<strong>Gerar formul&aacute;rios HTML</strong>: Renderizar formul&aacute;rios automaticamente no HTML com base nas defini&ccedil;&otilde;es feitas no Python.</li>
+			<li>
+				<strong>Processar dados do formul&aacute;rio</strong>: Facilitar o envio, valida&ccedil;&atilde;o e recupera&ccedil;&atilde;o de dados enviados pelo usu&aacute;rio.</li>
+			<li>
+				<strong>Integra&ccedil;&atilde;o com Models</strong>: Facilitar o trabalho com modelos de banco de dados atrav&eacute;s de ModelForm.</li>
+		</ul>
+		<h2>
+			Tipos de Formul&aacute;rios</h2>
+		<div>
+			Os formul&aacute;rios em Django s&atilde;o divididos em dois tipos principais:</div>
+		<ul>
+			<li>
+				Formul&aacute;rios Simples (forms.Form)</li>
+			<li>
+				Formul&aacute;rios Baseados em Modelos (forms.ModelForm)</li>
+		</ul>
+		<div>
+			&nbsp;</div>
+		<h4>
+			1. Formul&aacute;rios Simples (Form)</h4>
+		<div>
+			<ul>
+				<li>
+					N&atilde;o est&atilde;o vinculados a nenhuma model do banco de dados.</li>
+				<li>
+					S&atilde;o usados para processar dados arbitr&aacute;rios, como formul&aacute;rios de contato, pesquisas, etc.</li>
+				<li>
+					Requerem a defini&ccedil;&atilde;o expl&iacute;cita de todos os campos.</li>
+			</ul>
+		</div>
+		<div>
+			<div>
+				Quando usar?</div>
+			<ul>
+				<li>
+					Para formul&aacute;rios n&atilde;o relacionados a modelos.</li>
+				<li>
+					Para validar dados que n&atilde;o ser&atilde;o armazenados diretamente no banco.</li>
+			</ul>
+			<div>
+				&nbsp;</div>
+		</div>
+		<pre>
+<u>forms.py</u>
+<code>   
+from django import forms
+
+class FormularioSimples(forms.Form):
+    nome = forms.CharField(max_length=100, label=&quot;Seu nome&quot;)
+    email = forms.EmailField(label=&quot;Seu e-mail&quot;)
+    mensagem = forms.CharField(widget=forms.Textarea, label=&quot;Sua mensagem&quot;)
+    
+    # Valida&ccedil;&atilde;o personalizada
+    def clean_nome(self):
+        nome = self.cleaned_data.get(&#39;nome&#39;)
+        if len(nome) &lt; 3:
+            raise forms.ValidationError(&quot;O nome deve ter pelo menos 3 caracteres.&quot;)
+        return nome
+
+</code></pre>
+		<div>
+			No exemplo acima:</div>
+		<ul>
+			<li>
+				<code>CharField</code> &eacute; um campo de texto simples.</li>
+			<li>
+				<code>EmailField</code> valida entradas de e-mail.</li>
+			<li>
+				<code>Textarea</code> altera o widget HTML para uma &aacute;rea de texto.</li>
+		</ul>
+		<h4>
+			2. Model Forms</h4>
+		<div>
+			Formul&aacute;rios <strong>baseados em modelos do banco de dados</strong>, usados quando voc&ecirc; deseja <strong>criar ou atualizar objetos de um modelo</strong>.</div>
+		<div>
+			<ul>
+				<li>
+					Vinculados diretamente a uma model do banco de dados.</li>
+				<li>
+					Criam automaticamente campos correspondentes aos atributos da model.</li>
+				<li>
+					Permitem criar, editar e validar objetos do banco de dados de maneira simplificada.</li>
+			</ul>
+		</div>
+		<div>
+			<div>
+				Quando usar?</div>
+			<ul>
+				<li>
+					Para criar ou atualizar objetos diretamente de um formul&aacute;rio.</li>
+				<li>
+					Quando quiser associar automaticamente os campos do formul&aacute;rio com os campos de uma model.</li>
+			</ul>
+			<div>
+				&nbsp;</div>
+		</div>
+		<pre>
+<u>forms.py</u>
+<code>
+from django import forms
+from .models import Contato
+
+class ContatoModelForm(forms.ModelForm):
+class Meta:
+    model = Contato
+    fields = [&#39;nome&#39;, &#39;email&#39;, &#39;mensagem&#39;]
+</code></pre>
+		<div>
+			No exemplo acima:</div>
+		<ul>
+			<li>
+				O formul&aacute;rio &eacute; vinculado ao modelo <code>Contato</code>.</li>
+			<li>
+				<code>fields</code> especifica os campos que devem aparecer no formul&aacute;rio.</li>
+		</ul>
+		<h2>
+			Campos Comuns em Formul&aacute;rios:&nbsp;</h2>
+		<p>
+			Principais Classes de Campo (forms.Field)</p>
+		<table border="0" cellpadding="0" cellspacing="0" style="width:429px">
+			<tbody>
+				<tr>
+					<td>
+						CAMPO____________</td>
+					<td>
+						DESCRI&Ccedil;&Atilde;O_________________________</td>
+					<td>
+						USO___________________________________________________</td>
+				</tr>
+				<tr>
+					<td>
+						Campo</td>
+					<td>
+						Descri&ccedil;&atilde;o</td>
+					<td>
+						Uso</td>
+				</tr>
+				<tr>
+					<td>
+						CharField</td>
+					<td>
+						Entrada de texto (campo simples).</td>
+					<td>
+						forms.CharField(max_length=100)</td>
+				</tr>
+				<tr>
+					<td>
+						EmailField</td>
+					<td>
+						Valida entradas de email.</td>
+					<td>
+						forms.EmailField()</td>
+				</tr>
+				<tr>
+					<td>
+						IntegerField</td>
+					<td>
+						Valida n&uacute;meros inteiros.</td>
+					<td>
+						forms.IntegerField(min_value=1)</td>
+				</tr>
+				<tr>
+					<td>
+						DateField</td>
+					<td>
+						Entrada de datas.</td>
+					<td>
+						forms.DateField(widget=forms.DateInput(attrs={&#39;type&#39;: &#39;date&#39;}))</td>
+				</tr>
+				<tr>
+					<td>
+						DateTimeField</td>
+					<td>
+						Entrada de data e hora.</td>
+					<td>
+						forms.DateTimeField()</td>
+				</tr>
+				<tr>
+					<td>
+						BooleanField</td>
+					<td>
+						Caixa de sele&ccedil;&atilde;o para valores booleanos.</td>
+					<td>
+						forms.BooleanField()</td>
+				</tr>
+				<tr>
+					<td>
+						ChoiceField</td>
+					<td>
+						Campo de sele&ccedil;&atilde;o de op&ccedil;&otilde;es.</td>
+					<td>
+						forms.ChoiceField(choices=[(&#39;op1&#39;, &#39;Op&ccedil;&atilde;o 1&#39;), (&#39;op2&#39;, &#39;Op&ccedil;&atilde;o 2&#39;)])</td>
+				</tr>
+				<tr>
+					<td>
+						FileField</td>
+					<td>
+						Entrada para upload de arquivos.</td>
+					<td>
+						forms.FileField()</td>
+				</tr>
+				<tr>
+					<td>
+						ImageField</td>
+					<td>
+						Entrada para upload de imagens.</td>
+					<td>
+						forms.ImageField()</td>
+				</tr>
+				<tr>
+					<td>
+						DecimalField</td>
+					<td>
+						Campo para n&uacute;meros decimais.</td>
+					<td>
+						forms.DecimalField(max_digits=5, decimal_places=2)</td>
+				</tr>
+				<tr>
+					<td>
+						SlugField</td>
+					<td>
+						Campo para slugs.</td>
+					<td>
+						forms.SlugField()</td>
+				</tr>
+				<tr>
+					<td>
+						MultipleChoiceField</td>
+					<td>
+						Sele&ccedil;&atilde;o m&uacute;ltipla de op&ccedil;&otilde;es.</td>
+					<td>
+						forms.MultipleChoiceField()</td>
+				</tr>
+			</tbody>
+		</table>
+		<div>
+			&nbsp;</div>
+		<h2>
+			M&eacute;todos Importantes de forms</h2>
+		<div>
+			<strong>is_valid():</strong></div>
+		<ul>
+			<li>
+				Verifica se o formul&aacute;rio &eacute; v&aacute;lido.</li>
+			<li>
+				Retorna True se todos os campos forem v&aacute;lidos.</li>
+		</ul>
+		<div>
+			<strong>cleaned_data:</strong></div>
+		<ul>
+			<li>
+				Cont&eacute;m os dados validados ap&oacute;s a chamada de is_valid().</li>
+		</ul>
+		<div>
+			<strong>errors:</strong></div>
+		<ul>
+			<li>
+				Lista os erros encontrados durante a valida&ccedil;&atilde;o.</li>
+		</ul>
+		<div>
+			<strong>save() (em ModelForm):</strong></div>
+		<ul>
+			<li>
+				Salva os dados do formul&aacute;rio no banco de dados (cria ou atualiza um objeto).</li>
+		</ul>
+		<h2>
+			&nbsp;</h2>
+		<h2>
+			2. Renderiza&ccedil;&atilde;o em Templates</h2>
+		<div>
+			Voc&ecirc; pode renderizar formul&aacute;rios no template HTML usando <strong>{{ form }}</strong> ou <strong>{{ form.as_p }}</strong>, <strong>{{ form.as_table }}</strong> e <strong>{{ form.as_ul }}</strong>.</div>
+		<div>
+			Exemplo de renderiza&ccedil;&atilde;o:</div>
+		<pre>
+<code>
+&lt;form method=&quot;post&quot;&gt;
+{{ csrf_token }}
+{{ form.as_p }}
+&lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+		<h2>
+			3. Valida&ccedil;&atilde;o de Dados</h2>
+		<div>
+			Django valida automaticamente os dados de entrada de acordo com o <strong>tipo de campo</strong>. Voc&ecirc; tamb&eacute;m pode criar valida&ccedil;&otilde;es personalizadas.</div>
+		<h4>
+			Valida&ccedil;&atilde;o Padr&atilde;o</h4>
+		<ul>
+			<li>
+				Campos como <code>EmailField</code> e <code>IntegerField</code> possuem valida&ccedil;&atilde;o embutida.</li>
+		</ul>
+		<h4>
+			Valida&ccedil;&atilde;o Personalizada</h4>
+		<pre>
+<code>
+class ContatoForm(forms.Form):
+nome = forms.CharField(max_length=100)
+email = forms.EmailField()
+
+def clean_email(self):
+    email = self.cleaned_data.get(&#39;email&#39;)
+    if not email.endswith(&#39;@meudominio.com&#39;):
+        raise forms.ValidationError(&quot;O e-mail deve ser do dom&iacute;nio &#39;@meudominio.com&#39;.&quot;)
+    return email
+</code></pre>
+		<h2>
+			4. Processamento de Formul&aacute;rios</h2>
+		<div>
+			Geralmente, o processamento de formul&aacute;rios ocorre em uma <strong>view</strong>. A l&oacute;gica t&iacute;pica &eacute;:</div>
+		<ul>
+			<li>
+				Exibir o formul&aacute;rio em uma requisi&ccedil;&atilde;o GET.</li>
+			<li>
+				Processar os dados em uma requisi&ccedil;&atilde;o POST.</li>
+		</ul>
+		<div>
+			Exemplo de <strong>Function-Based View (FBV)</strong>:</div>
+		<pre>
+<code>
+from django.shortcuts import render
+from .forms import ContatoForm
+
+def contato_view(request):
+if request.method == &#39;POST&#39;:
+    form = ContatoForm(request.POST)
+    if form.is_valid():
+        # Processa os dados
+        nome = form.cleaned_data[&#39;nome&#39;]
+        email = form.cleaned_data[&#39;email&#39;]
+        mensagem = form.cleaned_data[&#39;mensagem&#39;]
+        # L&oacute;gica adicional
+else:
+    form = ContatoForm()
+return render(request, &#39;contato.html&#39;, {&#39;form&#39;: form})
+</code></pre>
+		<h2>
+			5. Estilizando Formul&aacute;rios</h2>
+		<div>
+			Para personalizar os estilos, voc&ecirc; pode adicionar classes CSS ou widgets aos campos.</div>
+		<pre>
+<code>
+class ContatoForm(forms.Form):
+nome = forms.CharField(widget=forms.TextInput(attrs={&#39;class&#39;: &#39;form-control&#39;}))
+email = forms.EmailField(widget=forms.EmailInput(attrs={&#39;class&#39;: &#39;form-control&#39;}))
+</code></pre>
+		<h2>
+			6. Recursos Avan&ccedil;ados</h2>
+		<h3>
+			a. Campos Din&acirc;micos</h3>
+		<pre>
+<code>
+form.fields[&#39;campo_extra&#39;] = forms.CharField(required=False)
+</code></pre>
+		<h3>
+			b. Formsets</h3>
+		<div>
+			Permitem criar m&uacute;ltiplos formul&aacute;rios relacionados:</div>
+		<pre>
+<code>
+from django.forms import formset_factory
+
+ContatoFormSet = formset_factory(ContatoForm, extra=2)
+</code></pre>
+		<p>
+			&nbsp;</p>
+
+    {% endblock titudos %}
+

@@ -1,0 +1,374 @@
+{% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+<div class="container">
+    <h1>
+        A Classe Gen&eacute;rica View no Django</h1>
+    <p>
+        A classe <code>View</code>, importada de <code>django.views</code>, &eacute; a classe gen&eacute;rica mais b&aacute;sica do Django para criar <strong>Class-Based Views (CBVs)</strong>. Ela fornece uma estrutura organizada para lidar com requisi&ccedil;&otilde;es HTTP, permitindo definir m&eacute;todos espec&iacute;ficos para diferentes tipos de requisi&ccedil;&atilde;o, como <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>, entre outros.</p>
+    <p>
+        A classe <code>View</code> &eacute; a base das <strong>Class-Based</strong> Views no Django. Ela organiza o c&oacute;digo, separa m&eacute;todos HTTP e permite reuso de l&oacute;gica. Para funcionalidades mais espec&iacute;ficas, o Django oferece CBVs como <strong><code>ListView</code></strong>, <strong><code>CreateView</code></strong> e <strong><code>UpdateView</code></strong>, mas <strong><code>View</code></strong> continua sendo uma op&ccedil;&atilde;o flex&iacute;vel e poderosa.</p>
+    <h2>
+        1. Caracter&iacute;sticas da Classe View</h2>
+    <ul>
+        <li>
+            <h4>
+                Separa&ccedil;&atilde;o de M&eacute;todos HTTP</h4>
+            <ul>
+                <li>
+                    <pre>
+from django.http import HttpResponse
+from django.views.generic import View
+
+class ExemploView(View):
+    def get(self, request):
+        return HttpResponse(&quot;Resposta para GET&quot;)
+
+    def post(self, request):
+        return HttpResponse(&quot;Resposta para POST&quot;)
+</pre>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <h4>
+                Evita uso de if/else dentro da fun&ccedil;&atilde;o</h4>
+            <ul>
+                <li>
+                    <pre>
+def exemplo_view(request):
+if request.method == &quot;GET&quot;:
+return HttpResponse(&quot;Resposta para GET&quot;)
+elif request.method == &quot;POST&quot;:
+return HttpResponse(&quot;Resposta para POST&quot;)
+</pre>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <h4>
+                Heran&ccedil;a e Reutiliza&ccedil;&atilde;o</h4>
+        </li>
+    </ul>
+    <p style="margin-left: 80px;">
+        A classe <code>View</code> pode ser estendida para criar <strong>CBVs mais especializadas</strong>, permitindo reutiliza&ccedil;&atilde;o de c&oacute;digo.</p>
+    <ul>
+        <li>
+            <h4>
+                Fornece Controle de Permiss&otilde;es</h4>
+        </li>
+    </ul>
+    <p style="margin-left: 80px;">
+        Voc&ecirc; pode sobrescrever o m&eacute;todo <code>dispatch()</code> para adicionar verifica&ccedil;&otilde;es personalizadas antes de processar a requisi&ccedil;&atilde;o.</p>
+    <h2>
+        2. Como Funciona a View?</h2>
+    <p>
+        A classe <code>View</code> &eacute; respons&aacute;vel por <strong>direcionar a requisi&ccedil;&atilde;o para o m&eacute;todo correspondente</strong> (<code>get()</code>, <code>post()</code>, etc.).</p>
+    <pre>
+class MinhaView(View):
+def get(self, request):
+    return HttpResponse(&quot;GET request processado&quot;)
+
+def post(self, request):
+    return HttpResponse(&quot;POST request processado&quot;)
+</pre>
+    <h2>
+        3. O M&eacute;todo dispatch()</h2>
+    <p>
+        O m&eacute;todo <strong><code>dispatch()</code></strong> da <code>View</code> &eacute; respons&aacute;vel por:</p>
+    <ol>
+        <li>
+            Determinar o m&eacute;todo da requisi&ccedil;&atilde;o (<code>GET</code>, <code>POST</code>, <code>PUT</code>, etc.).</li>
+        <li>
+            Chamar o m&eacute;todo correspondente dentro da CBV.</li>
+        <li>
+            Lan&ccedil;ar erro <code>405 Method Not Allowed</code> caso o m&eacute;todo n&atilde;o seja implementado.</li>
+    </ol>
+    <pre>
+class CustomView(View):
+def <strong><span style="color:#e6e6fa;">dispatch(</span></strong>self, request, *args, **kwargs):
+    print(&quot;Interceptando requisi&ccedil;&atilde;o antes do processamento&quot;)
+    return super().dispatch(request, *args, **kwargs)
+
+def get(self, request):
+    return HttpResponse(&quot;GET processado&quot;)
+
+def post(self, request):
+    return HttpResponse(&quot;POST processado&quot;)
+</pre>
+    <h2>
+        4. Compara&ccedil;&atilde;o entre View e TemplateView</h2>
+    <p>
+        Se a CBV precisa apenas renderizar um template, <code>TemplateView</code> &eacute; uma op&ccedil;&atilde;o melhor.</p>
+    <ul>
+        <li>
+            <h3>
+                Com View:</h3>
+            <ul>
+                <li>
+                    <pre>
+class MinhaView(View):
+def get(self, request):
+    return render(request, &#39;meu_template.html&#39;, {&#39;mensagem&#39;: &#39;Ol&aacute;, Django!&#39;})
+</pre>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <h3>
+                Com TemplateView (mais simples):</h3>
+            <ul>
+                <li>
+                    <pre>
+from django.views.generic import TemplateView
+
+class MinhaTemplateView(TemplateView):
+template_name = &#39;meu_template.html&#39;
+
+def get_context_data(self, **kwargs):
+    context = super().get_context_data(**kwargs)
+    context[&#39;mensagem&#39;] = &#39;Ol&aacute;, Django!&#39;
+    return context
+</pre>
+                </li>
+            </ul>
+        </li>
+    </ul>
+    <h2>
+        5. Quando Usar View?</h2>
+    <ul>
+        <li>
+            Quando a CBV precisa lidar com <strong>m&uacute;ltiplos m&eacute;todos HTTP</strong> (<code>GET</code>, <code>POST</code>, etc.).</li>
+        <li>
+            Quando &eacute; necess&aacute;rio adicionar l&oacute;gica personalizada no <code>dispatch()</code>.</li>
+        <li>
+            Quando a funcionalidade n&atilde;o se encaixa bem em CBVs mais especializadas como <code>CreateView</code>, <code>UpdateView</code>, <code>TemplateView</code>, etc.</li>
+    </ul>
+    <h2>
+        Conjuntos de formul&aacute;rios sejam exibidos corretamente na mesma p&aacute;gina</h2>
+    <p>
+        Para garantir que os dois <strong>conjuntos de formul&aacute;rios</strong> sejam exibidos corretamente na mesma p&aacute;gina (sisbase01_03.html) e que cada um seja tratado separadamente, a melhor abordagem &eacute; combinar as duas views em uma &uacute;nica classe.</p>
+    <div>
+        Solu&ccedil;&atilde;o Proposta:</div>
+    <div>
+        Crie uma &uacute;nica view que gerencie os dois formul&aacute;rios.</div>
+    <div>
+        Distinguir qual formul&aacute;rio foi enviado no m&eacute;todo post usando um campo oculto ou verificando os dados da requisi&ccedil;&atilde;o.</div>
+    <div>
+        Renderizar ambos os formul&aacute;rios no template sisbase01_03.html.</div>
+    <div>
+        <pre>
+<code>
+from django.shortcuts import render, redirect
+from django.views import View
+from django.urls import reverse_lazy
+from .forms import TabelaSis3Form, TabelaSis4Form, TabelaSis5Form, TabelaSis6Form
+from .models import TabelaSis3
+
+class MultiFormView(View):
+template_name = &#39;sistemas/SisBase/titulos/sisbase01_03.html&#39;
+
+def get(self, request):
+context = {
+&#39;form_3&#39;: TabelaSis3Form(),  # Formul&aacute;rio da SisBase03CreateView
+&#39;form_4&#39;: TabelaSis4Form(),
+&#39;form_5&#39;: TabelaSis5Form(),
+&#39;form_6&#39;: TabelaSis6Form(),
+}
+return render(request, self.template_name, context)
+
+def post(self, request):
+&quot;&quot;&quot;Verifica qual formul&aacute;rio foi enviado e o salva individualmente&quot;&quot;&quot;
+if &#39;save_form_3&#39; in request.POST:
+form_3 = TabelaSis3Form(request.POST)
+if form_3.is_valid():
+    form_3.save()
+return redirect(reverse_lazy(&#39;sistemas:sisbase01_03&#39;))
+
+elif &#39;save_multi_forms&#39; in request.POST:
+form_4 = TabelaSis4Form(request.POST)
+form_5 = TabelaSis5Form(request.POST)
+form_6 = TabelaSis6Form(request.POST)
+
+if form_4.is_valid():
+    form_4.save()
+if form_5.is_valid():
+    form_5.save()
+if form_6.is_valid():
+    form_6.save()
+
+return redirect(reverse_lazy(&#39;sistemas:sisbase01_03&#39;))
+
+return redirect(reverse_lazy(&#39;sistemas:sisbase01_03&#39;))
+
+</code>
+</pre>
+    </div>
+    <p>
+        &nbsp;</p>
+    <h1>
+        Tr&ecirc;s ModelForms em um &uacute;nico template usando CBVs View no Django</h1>
+    <div>
+        &Eacute; poss&iacute;vel renderizar tr&ecirc;s ModelForms em um &uacute;nico template usando CreateView no Django. Para isso, voc&ecirc; pode utilizar uma &uacute;nica CBV personalizada que combine os tr&ecirc;s formul&aacute;rios ou utilizar m&uacute;ltiplas views e passar os formul&aacute;rios manualmente para o template.</div>
+    <h3>
+        1. Solu&ccedil;&atilde;o com uma &uacute;nica CBV personalizada</h3>
+    <div>
+        Se deseja salvar os tr&ecirc;s formul&aacute;rios ao mesmo tempo. Aqui, criamos uma &uacute;nica View baseada em classe (View) e tratamos manualmente os tr&ecirc;s ModelForms.</div>
+    <div>
+        <pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class ModelA(models.Model):
+nome = models.CharField(max_length=100)
+
+class ModelB(models.Model):
+email = models.EmailField()
+
+class ModelC(models.Model):
+idade = models.IntegerField()
+
+</code>
+</pre>
+    </div>
+    <div>
+        <pre>
+<u>forms.py</u>
+<code>
+from django import forms
+from .models import ModelA, ModelB, ModelC
+
+class ModelAForm(forms.ModelForm):
+class Meta:
+model = ModelA
+fields = [&#39;nome&#39;]
+
+class ModelBForm(forms.ModelForm):
+class Meta:
+model = ModelB
+fields = [&#39;email&#39;]
+
+class ModelCForm(forms.ModelForm):
+class Meta:
+model = ModelC
+fields = [&#39;idade&#39;]
+
+</code>
+</pre>
+    </div>
+    <div>
+        <pre>
+<u>views.py</u>
+<code>
+from django.shortcuts import render, redirect
+from django.views import View
+from .forms import ModelAForm, ModelBForm, ModelCForm
+
+class MultiCreateView(View):
+def get(self, request):
+form_a = ModelAForm()
+form_b = ModelBForm()
+form_c = ModelCForm()
+return render(request, &#39;multi_form.html&#39;, {&#39;form_a&#39;: form_a, &#39;form_b&#39;: form_b, &#39;form_c&#39;: form_c})
+
+def post(self, request):
+form_a = ModelAForm(request.POST)
+form_b = ModelBForm(request.POST)
+form_c = ModelCForm(request.POST)
+
+if form_a.is_valid():
+form_a.save()
+if form_b.is_valid():
+form_b.save()
+if form_c.is_valid():
+form_c.save()
+
+return redirect(&#39;sucesso&#39;)  # Redireciona para uma p&aacute;gina de sucesso
+
+</code>
+</pre>
+    </div>
+    <div>
+        <pre>
+<u>Urls.py</u>
+<code>
+from django.urls import path
+from .views import MultiCreateView
+
+urlpatterns = [
+path(&#39;multi-create/&#39;, MultiCreateView.as_view(), name=&#39;multi_create&#39;),
+]
+
+</code>
+</pre>
+    </div>
+    <div>
+        <pre>
+<u>template: multi_form.html</u>
+<code>
+&lt;form method=&quot;post&quot;&gt;
+{% csrf_token %}
+
+&lt;h2&gt;Formul&aacute;rio A&lt;/h2&gt;
+{{ form_a.as_p }}
+
+&lt;h2&gt;Formul&aacute;rio B&lt;/h2&gt;
+{{ form_b.as_p }}
+
+&lt;h2&gt;Formul&aacute;rio C&lt;/h2&gt;
+{{ form_c.as_p }}
+
+&lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</code>
+</pre>
+    </div>
+    <h3>
+        &nbsp;</h3>
+</div>
+<p>
+    {% endblock titudos %}

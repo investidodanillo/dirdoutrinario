@@ -1,0 +1,128 @@
+{% extends 'models/methods/titulos/base.html' %}
+
+{% block titudos %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        max-width: 1000px;
+        margin: 1px auto;
+    }
+    h1 {
+        color: #333;
+        font-size: 24px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap; /* Para quebras de linha automáticas */
+        font-family: 'Courier New', Courier, monospace;
+    }
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+<div class="container">
+    <h1>Método create()</h1>
+    <p>
+        No Django, o método <strong>create()</strong> é usado para criar e salvar novos registros em uma tabela de banco de dados de forma simplificada.
+    </p>
+    <p>
+        O método <strong>create()</strong> pertence ao <strong>QuerySet</strong> e é uma maneira conveniente de adicionar um novo objeto à base de dados em uma única linha de código, sem precisar chamar o método <strong>save()</strong> explicitamente. Este método aceita os mesmos argumentos que a criação de uma instância de um modelo e retorna a instância recém-criada.
+    </p>
+    <pre>
+<u>models.py</u>
+<code>
+from myapp.models import Produto
+
+# Criação de um novo produto
+produto = Produto.objects.create(
+    nome='Notebook',
+    preco=4200.00,
+    desconto=10.0
+)
+</code>
+    </pre>
+    <h2>Validações Personalizadas:</h2>
+    <p>
+        Se você precisa realizar validações ou outras lógicas antes de salvar o objeto, talvez seja melhor criar uma instância do modelo e chamar o <strong>método save()</strong> explicitamente.
+    </p>
+    <h2>Exemplos de Uso</h2>
+    <p>
+        <strong>Em uma View:</strong> Você pode usar o método <strong>create()</strong> dentro de uma view para criar um novo objeto quando uma requisição é feita:
+    </p>
+    <pre>
+<u>views.py</u>
+<code>
+from django.shortcuts import render
+from myapp.models import Produto
+
+def criar_produto(request):
+    if request.method == 'POST':
+        nome = request.POST['nome']
+        preco = request.POST['preco']
+        desconto = request.POST['desconto']
+        
+        # Criação do produto usando o método create()
+        Produto.objects.create(
+            nome=nome,
+            preco=preco,
+            desconto=desconto
+        )
+        return render(request, 'produto_criado.html')
+    
+    return render(request, 'criar_produto.html')
+</code>
+    </pre>
+    <p>
+        <strong>Em um Form:</strong> Você pode usar <strong>create()</strong> ao processar um formulário para criar um novo registro:
+    </p>
+    <pre>
+<u>forms.py</u>
+<code>
+from django import forms
+from django.shortcuts import redirect
+from myapp.models import Produto
+
+class ProdutoForm(forms.ModelForm):
+    class Meta:
+        model = Produto
+        fields = ['nome', 'preco', 'desconto']
+
+def criar_produto(request):
+    if request.method == 'POST':
+        form = ProdutoForm(request.POST)
+        if form.is_valid():
+            Produto.objects.create(
+                nome=form.cleaned_data['nome'],
+                preco=form.cleaned_data['preco'],
+                desconto=form.cleaned_data['desconto']
+            )
+            return redirect('produto_criado')
+    else:
+        form = ProdutoForm()
+    
+    return render(request, 'criar_produto.html', {'form': form})
+</code>
+    </pre>
+</div>
+{% endblock titudos %}

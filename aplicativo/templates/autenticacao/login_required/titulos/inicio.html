@@ -1,0 +1,208 @@
+{% extends 'autenticacao\login_required\titulos\base.html' %}
+
+{% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>login_required no Django</h1>
+
+        <p>No Django, o decorator <code>login_required</code> é usado para garantir que uma determinada view seja acessível apenas por usuários autenticados. Quando um usuário não autenticado tenta acessar uma view protegida, ele é redirecionado para a página de login definida na configuração do Django.</p>
+    <p>Se você não incluir o decorator login_required em uma view no seu projeto Django, qualquer usuário, autenticado ou não, poderá acessar essa view. Isso pode trazer consequências dependendo do tipo de dados e operações que a view permite acessar ou realizar.</p>
+        <h2>1. Uso Básico</h2>
+        <p>O <code>login_required</code> é um decorator que pode ser aplicado a uma função de view para restringir o acesso. Quando aplicado, o Django verifica se o usuário está autenticado antes de permitir o acesso à view. Se o usuário não estiver autenticado, ele será redirecionado para a página de login.</p>
+    
+        <pre>
+            <code>
+    from django.contrib.auth.decorators import login_required
+    from django.shortcuts import render
+    
+    @login_required
+    def minha_view(request):
+        return render(request, 'minha_template.html')
+            </code>
+        </pre>
+    
+        <p>No exemplo acima, a view <code>minha_view</code> só será acessível por usuários autenticados. Se o usuário não estiver autenticado, ele será redirecionado para a URL configurada como <code>LOGIN_URL</code> no arquivo <code>settings.py</code>.</p>
+    
+        <h2>2. Configuração do LOGIN_URL</h2>
+        <p>Por padrão, o Django redireciona o usuário para a URL definida na configuração <code>LOGIN_URL</code> quando ele tenta acessar uma view protegida pelo <code>login_required</code> e não está autenticado. Se não for definida uma URL, o Django usa a URL padrão <code>/accounts/login/</code>.</p>
+    
+        <pre>
+            <code>
+    # Definindo a URL de login
+    LOGIN_URL = '/login/'
+            </code>
+        </pre>
+    
+        <h2>3. Uso em Views Baseadas em Classe (CBVs)</h2>
+        <p>O <code>login_required</code> também pode ser usado em views baseadas em classe (CBVs) usando a mixin <code>LoginRequiredMixin</code>.</p>
+    
+        <pre>
+            <code>
+    from django.contrib.auth.mixins import LoginRequiredMixin
+    from django.views.generic import TemplateView
+    
+    class MinhaView(LoginRequiredMixin, TemplateView):
+        template_name = 'minha_template.html'
+            </code>
+        </pre>
+    
+        <p>Neste caso, a view <code>MinhaView</code> será protegida e exigirá que o usuário esteja autenticado para acessá-la.</p>
+    
+        <h2>4. Redirecionamento Após o Login</h2>
+        <p>Quando o usuário é redirecionado para a página de login, o Django armazena a URL que ele estava tentando acessar (antes de ser redirecionado) e, após o login, o usuário é redirecionado de volta para essa URL. Esse comportamento é controlado por meio da variável de consulta <code>next</code>.</p>
+    
+        <p>Para que o Django faça esse redirecionamento, você deve incluir um campo <code>next</code> no formulário de login. O Django faz isso automaticamente na view de login:</p>
+    
+        <div>
+            <pre>
+            <code>
+            &lt;form method="post"&gt;
+                &#123;% csrf_token %&#125;
+                &#123;&#123; form.as_p &#125;&#125;
+                &lt;input type="hidden" name="next" value="{{ next }}"&gt;
+                &lt;button type="submit">Login&lt;/button&gt;
+            &lt;/form&gt;
+            </code>
+            </pre>
+            </div>
+    
+        <h2>5. Exceção</h2>
+        <p>Se você não quiser que a página de login seja acessada por usuários autenticados (por exemplo, para evitar que um usuário logado acesse a página de login), pode usar o decorator <code>@user_passes_test</code>.</p>
+    
+        <pre>
+            <code>
+    from django.contrib.auth.decorators import user_passes_test
+    
+    @user_passes_test(lambda u: not u.is_authenticated)
+    def login_view(request):
+        # Código da view de login
+        pass
+            </code>
+        </pre>
+    
+        <h2>Conclusão</h2>
+        <p>O <code>login_required</code> é uma ferramenta poderosa no Django para proteger páginas que exigem autenticação. Ele pode ser usado tanto em views baseadas em função (FBVs) quanto em views baseadas em classe (CBVs) e oferece uma maneira simples de garantir que os usuários só possam acessar certas páginas se estiverem logados.</p>
+        <h1>Tópicos essenciais sobre o login_required no Django</h1>
+
+        <h2>1. O que é login_required?</h2>
+        <p>
+            login_required é um decorator que restringe o acesso a uma view no Django, permitindo que apenas usuários autenticados possam acessar determinada página ou funcionalidade. Se um usuário não autenticado tentar acessar a página, será redirecionado para a página de login.
+        </p>
+    
+        <h2>2. Como usar login_required em views baseadas em função (FBVs)?</h2>
+        <p>
+            O decorator login_required pode ser aplicado diretamente em funções de view. Ao ser aplicado, o Django verifica se o usuário está autenticado, e se não estiver, redireciona para a página de login.
+        </p>
+        <pre>
+            from django.contrib.auth.decorators import login_required
+    
+            @login_required
+            def minha_view(request):
+                # lógica da view
+                return render(request, 'meu_template.html')
+        </pre>
+    
+        <h2>3. Configuração da URL de login (LOGIN_URL)</h2>
+        <p>
+            Quando um usuário não autenticado tenta acessar uma página protegida, o Django o redireciona para a URL de login definida na configuração LOGIN_URL. Por padrão, o Django utiliza a URL /accounts/login/, mas você pode definir uma URL personalizada no arquivo settings.py.
+        </p>
+        <pre>
+            # settings.py
+            LOGIN_URL = '/minha-pagina-de-login/'
+        </pre>
+    
+        <h2>4. Uso de LOGIN_REDIRECT_URL para redirecionamento pós-login</h2>
+        <p>
+            Após o login bem-sucedido, o Django pode redirecionar o usuário para uma URL específica. A configuração LOGIN_REDIRECT_URL define a URL para a qual o usuário será redirecionado depois de fazer login.
+        </p>
+        <pre>
+            # settings.py
+            LOGIN_REDIRECT_URL = '/pagina-inicial/'
+        </pre>
+    
+        <h2>5. Redirecionamento para a URL original após login (Parâmetro next)</h2>
+        <p>
+            Quando um usuário não autenticado tenta acessar uma view protegida, o Django redireciona para a página de login e adiciona um parâmetro de consulta next com a URL original que o usuário tentou acessar. Após o login, o Django redireciona automaticamente para essa URL.
+        </p>
+        <pre>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <input type="hidden" name="next" value="{{ next }}">
+                <button type="submit">Login</button>
+            </form>
+        </pre>
+    
+        <h2>6. Uso do LoginRequiredMixin em Views Baseadas em Classe (CBVs)</h2>
+        <p>
+            Para views baseadas em classe, o Django fornece o LoginRequiredMixin, que é usado para proteger a view e garantir que apenas usuários autenticados possam acessá-la.
+        </p>
+        <pre>
+            from django.contrib.auth.mixins import LoginRequiredMixin
+            from django.views.generic import TemplateView
+    
+            class MinhaView(LoginRequiredMixin, TemplateView):
+                template_name = 'meu_template.html'
+        </pre>
+    
+        <h2>7. Evitar o acesso ao login por usuários autenticados</h2>
+        <p>
+            Em alguns casos, você pode querer evitar que usuários autenticados acessem a página de login. Para isso, pode-se usar o decorator user_passes_test para garantir que apenas usuários não autenticados possam acessar o login.
+        </p>
+        <pre>
+            from django.contrib.auth.decorators import user_passes_test
+    
+            @user_passes_test(lambda u: not u.is_authenticated)
+            def login_view(request):
+                # lógica da view de login
+                pass
+        </pre>
+    
+        <h2>8. Exceções e erros</h2>
+        <p>
+            Em algumas situações, o login_required pode não funcionar como esperado. Por exemplo, se a configuração de URLs de login (LOGIN_URL) não estiver corretamente definida ou se o next não for passado para a view de login corretamente, o usuário pode ser redirecionado para uma página incorreta.
+        </p>
+
+
+    </div>
+{% endblock titudos %}

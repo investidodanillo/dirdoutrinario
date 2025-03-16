@@ -1,0 +1,399 @@
+{% extends 'servidor\deploy\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+       
+			<h1>
+				Deploy</h1>
+			<p>
+				<strong>Deploy</strong> &eacute; o processo de publicar uma aplica&ccedil;&atilde;o em um ambiente de produ&ccedil;&atilde;o (servidor) para torn&aacute;-la acess&iacute;vel a usu&aacute;rios finais.</p>
+			<p>
+				<strong>Imagine o deploy como a mudan&ccedil;a da sua aplica&ccedil;&atilde;o para sua nova casa:</strong>Voc&ecirc; n&atilde;o apenas joga os m&oacute;veis l&aacute;, mas precisa montar tudo, conectar os servi&ccedil;os e garantir que a casa esteja pronta para morar, certo?</p>
+			<p>
+				Por que &eacute; necess&aacute;rio?</p>
+			<ul>
+				<li>
+					<strong>Disponibilidade:</strong> Permite que a aplica&ccedil;&atilde;o seja acessada por usu&aacute;rios na web.</li>
+				<li>
+					<strong>Seguran&ccedil;a:</strong> O ambiente de produ&ccedil;&atilde;o precisa de configura&ccedil;&otilde;es mais seguras.</li>
+				<li>
+					<strong>Desempenho:</strong> Melhor configura&ccedil;&atilde;o do servidor garante tempo de resposta r&aacute;pido.</li>
+				<li>
+					<strong>Escalabilidade:</strong> Permite que a aplica&ccedil;&atilde;o suporte m&uacute;ltiplos acessos simult&acirc;neos.</li>
+			</ul>
+			<h2>
+				Contextualiza&ccedil;&atilde;o e Objetivos</h2>
+			<div>
+				<ul>
+					<li>
+						<strong>Finalidade</strong>: Tornar a aplica&ccedil;&atilde;o acess&iacute;vel ao p&uacute;blico-alvo, garantindo performance, seguran&ccedil;a e confiabilidade.</li>
+					<li>
+						<strong>Ambientes envolvidos</strong>:
+						<ul>
+							<li>
+								<strong>Desenvolvimento</strong>: Local onde os desenvolvedores codificam e testam funcionalidades.</li>
+							<li>
+								<strong>Testes/Staging</strong>: Ambiente id&ecirc;ntico &agrave; produ&ccedil;&atilde;o para valida&ccedil;&atilde;o de funcionalidades, desempenho e seguran&ccedil;a.</li>
+							<li>
+								<strong>Produ&ccedil;&atilde;o</strong>: Ambiente final, acess&iacute;vel aos usu&aacute;rios.</li>
+						</ul>
+					</li>
+				</ul>
+				<div>
+					<h2>
+						Componentes Essenciais do Deploy</h2>
+					<ul>
+						<li>
+							<strong>Configura&ccedil;&atilde;o de Infraestrutura</strong>:
+							<ul>
+								<li>
+									Provisionamento de servidores (f&iacute;sicos, virtuais ou em nuvem).</li>
+								<li>
+									Configura&ccedil;&atilde;o de redes, balanceadores de carga e firewalls.</li>
+								<li>
+									Defini&ccedil;&atilde;o de vari&aacute;veis de ambiente (ex: chaves de API, credenciais).</li>
+							</ul>
+						</li>
+						<li>
+							<strong>Depend&ecirc;ncias</strong>: Instala&ccedil;&atilde;o de bibliotecas, frameworks e servi&ccedil;os externos (ex: bancos de dados, filas de mensagens).</li>
+						<li>
+							<strong>Banco de Dados</strong>: Migra&ccedil;&otilde;es de schema, backups e sincroniza&ccedil;&atilde;o de dados entre ambientes.</li>
+						<li>
+							<strong>Seguran&ccedil;a</strong>: Certificados SSL, pol&iacute;ticas de acesso e hardening de servidores.</li>
+					</ul>
+				</div>
+				<h2>
+					Etapas do Deploy</h2>
+				<h4 data-pm-slice="1 3 []">
+					1. Prepara&ccedil;&atilde;o do Ambiente de Produ&ccedil;&atilde;o</h4>
+				<p>
+					Antes de iniciar o deploy, &eacute; necess&aacute;rio garantir que o ambiente de produ&ccedil;&atilde;o esteja devidamente configurado. Isso inclui:</p>
+				<ul>
+					<li>
+						<strong>Escolha do servidor</strong>: Definir se a aplica&ccedil;&atilde;o ser&aacute; hospedada em um servidor f&iacute;sico, em um ambiente em nuvem (AWS, Azure, Google Cloud) ou em containers (Docker, Kubernetes).</li>
+					<li>
+						<strong>Instala&ccedil;&atilde;o de depend&ecirc;ncias</strong>: Configura&ccedil;&atilde;o de bibliotecas e frameworks necess&aacute;rios para o funcionamento correto da aplica&ccedil;&atilde;o.</li>
+					<li>
+						<strong>Configura&ccedil;&atilde;o do banco de dados</strong>: Ajustes de permiss&otilde;es, cria&ccedil;&atilde;o de tabelas e, se necess&aacute;rio, migra&ccedil;&atilde;o dos dados do ambiente de desenvolvimento para produ&ccedil;&atilde;o.</li>
+				</ul>
+				<h4>
+					2. Build (Compila&ccedil;&atilde;o/Empacotamento)</h4>
+				<p>
+					O c&oacute;digo-fonte precisa ser convertido em um formato adequado para execu&ccedil;&atilde;o no ambiente de produ&ccedil;&atilde;o. Essa etapa inclui:</p>
+				<ul>
+					<li>
+						<strong>Compila&ccedil;&atilde;o do c&oacute;digo-fonte</strong>: Transforma&ccedil;&atilde;o do c&oacute;digo em artefatos execut&aacute;veis, como arquivos JAR (Java) ou bin&aacute;rios compactados.</li>
+					<li>
+						<strong>Empacotamento de arquivos</strong>: Inclus&atilde;o de arquivos est&aacute;ticos (CSS, JavaScript, imagens) necess&aacute;rios para o funcionamento correto da aplica&ccedil;&atilde;o.</li>
+					<li>
+						<strong>Cria&ccedil;&atilde;o de imagens Docker</strong> (se aplic&aacute;vel): Facilita a execu&ccedil;&atilde;o padronizada da aplica&ccedil;&atilde;o em diferentes ambientes.</li>
+				</ul>
+				<h4>
+					3. Testes Automatizados</h4>
+				<p>
+					Antes da implanta&ccedil;&atilde;o, a aplica&ccedil;&atilde;o deve ser validada por meio de diferentes tipos de testes:</p>
+				<ul>
+					<li>
+						<strong>Testes unit&aacute;rios</strong>: Verificam a funcionalidade de partes isoladas do c&oacute;digo.</li>
+					<li>
+						<strong>Testes de integra&ccedil;&atilde;o</strong>: Avaliam a comunica&ccedil;&atilde;o entre diferentes m&oacute;dulos.</li>
+					<li>
+						<strong>Testes end-to-end</strong>: Simulam o comportamento real do usu&aacute;rio para detectar poss&iacute;veis falhas.</li>
+					<li>
+						<strong>Verifica&ccedil;&atilde;o de vulnerabilidades</strong>: Ferramentas como Snyk e SonarQube ajudam a identificar poss&iacute;veis falhas de seguran&ccedil;a.</li>
+				</ul>
+				<h4>
+					4. Versionamento :</h4>
+				<p>
+					O versionamento do c&oacute;digo permite um melhor controle sobre as vers&otilde;es implantadas. Algumas pr&aacute;ticas comuns incluem:</p>
+				<ul>
+					<li>
+						<strong>Uso de tags no Git</strong>: Marcar vers&otilde;es espec&iacute;ficas (ex: <code>v1.2.0-prod</code>).</li>
+					<li>
+						<strong>Gerenciamento de releases</strong>: Manter um hist&oacute;rico organizado das vers&otilde;es para facilitar rollback em caso de falhas.</li>
+				</ul>
+				<h4>
+					5. Transfer&ecirc;ncia para o Servidor e Configura&ccedil;&atilde;o</h4>
+				<p>
+					Ap&oacute;s os testes e versionamento, a aplica&ccedil;&atilde;o deve ser enviada ao servidor de produ&ccedil;&atilde;o e configurada corretamente:</p>
+				<ul>
+					<li>
+						<strong>Transfer&ecirc;ncia do pacote da aplica&ccedil;&atilde;o</strong>: Uso de SCP, FTP ou CI/CD para mover os arquivos para o servidor.</li>
+					<li>
+						<strong>Configura&ccedil;&atilde;o do servidor web</strong>: Ajustes em servidores como Nginx ou Apache para gerenciar requisi&ccedil;&otilde;es HTTP.</li>
+					<li>
+						<strong>Configura&ccedil;&atilde;o do servidor de aplica&ccedil;&atilde;o</strong>: Ajustes em Gunicorn, uWSGI ou outro servidor adequado para executar a aplica&ccedil;&atilde;o.</li>
+				</ul>
+				<h4>
+					6. Estrat&eacute;gias de Implanta&ccedil;&atilde;o</h4>
+				<p>
+					A implanta&ccedil;&atilde;o pode ser feita de diferentes formas, dependendo da necessidade de minimizar downtime e riscos:</p>
+				<ul>
+					<li>
+						<strong>Blue-Green Deployment</strong>: Mant&eacute;m duas vers&otilde;es id&ecirc;nticas da aplica&ccedil;&atilde;o (produ&ccedil;&atilde;o e standby) e alterna entre elas sem interrup&ccedil;&otilde;es.</li>
+					<li>
+						<strong>Canary Deployment</strong>: Libera a nova vers&atilde;o para um pequeno grupo de usu&aacute;rios antes da implanta&ccedil;&atilde;o completa.</li>
+					<li>
+						<strong>Rolling Update</strong>: Atualiza a aplica&ccedil;&atilde;o gradualmente, substituindo inst&acirc;ncias antigas uma por uma.</li>
+				</ul>
+				<h4>
+					7. Testes P&oacute;s-Deploy</h4>
+				<p>
+					Ap&oacute;s a implanta&ccedil;&atilde;o, &eacute; essencial realizar testes adicionais para garantir que a aplica&ccedil;&atilde;o est&aacute; funcionando corretamente em produ&ccedil;&atilde;o:</p>
+				<ul>
+					<li>
+						<strong>Smoke Tests</strong>: Verifica&ccedil;&otilde;es r&aacute;pidas para confirmar que a aplica&ccedil;&atilde;o responde corretamente.</li>
+					<li>
+						<strong>Testes de carga</strong>: Avalia&ccedil;&atilde;o do desempenho sob tr&aacute;fego real.</li>
+				</ul>
+				<h4>
+					8. Monitoramento P&oacute;s-Deploy</h4>
+				<p>
+					O monitoramento cont&iacute;nuo &eacute; fundamental para detectar problemas e garantir a estabilidade da aplica&ccedil;&atilde;o:</p>
+				<ul>
+					<li>
+						<strong>Coleta de m&eacute;tricas</strong>: Uso de ferramentas como Prometheus ou New Relic para medir lat&ecirc;ncia, consumo de CPU, tempo de resposta, entre outros.</li>
+					<li>
+						<strong>Centraliza&ccedil;&atilde;o de logs</strong>: Utiliza&ccedil;&atilde;o de stacks como ELK (Elasticsearch, Logstash, Kibana) ou Splunk para identificar e corrigir erros rapidamente.</li>
+					<li>
+						<strong>Alertas autom&aacute;ticos</strong>: Configura&ccedil;&atilde;o de notifica&ccedil;&otilde;es para falhas ou degrada&ccedil;&atilde;o do desempenho.</li>
+				</ul>
+			</div>
+			<h2 data-sourcepos="33:1-33:18">
+				Tipos de Deploy</h2>
+			<p data-sourcepos="35:1-35:85">
+				Existem diferentes estrat&eacute;gias de deploy, cada uma com suas vantagens e desvantagens:</p>
+			<ul data-sourcepos="37:1-40:0">
+				<li data-sourcepos="37:1-37:116">
+					<strong>Deploy cont&iacute;nuo</strong>: Automatiza todo o processo de deploy, desde o commit do c&oacute;digo at&eacute; a implanta&ccedil;&atilde;o em produ&ccedil;&atilde;o.</li>
+				<li data-sourcepos="38:1-38:112">
+					<strong>Deploy gradual</strong>: Libera a aplica&ccedil;&atilde;o para um pequeno grupo de usu&aacute;rios antes de disponibiliz&aacute;-la para todos.</li>
+				<li data-sourcepos="39:1-40:0">
+					<strong>Blue/Green deploy</strong>: Mant&eacute;m duas vers&otilde;es da aplica&ccedil;&atilde;o em produ&ccedil;&atilde;o (azul e verde) e alterna o tr&aacute;fego entre elas.</li>
+			</ul>
+			<h2 data-sourcepos="41:1-41:24">
+				<strong data-end="245" data-start="204">Automatiza&ccedil;&atilde;o e Ferramentas de Deploy</strong></h2>
+			<p data-end="568" data-start="249">
+				A automa&ccedil;&atilde;o do processo de deploy &eacute; essencial para garantir que as aplica&ccedil;&otilde;es sejam disponibilizadas de forma r&aacute;pida, segura e eficiente. Com o uso de ferramentas especializadas, &eacute; poss&iacute;vel reduzir falhas humanas, melhorar a escalabilidade e garantir a consist&ecirc;ncia dos ambientes de desenvolvimento, teste e produ&ccedil;&atilde;o.</p>
+			<p data-end="568" data-start="249">
+				A automa&ccedil;&atilde;o do deploy, por meio de CI/CD, containeriza&ccedil;&atilde;o e infraestrutura como c&oacute;digo, reduz erros, acelera o ciclo de desenvolvimento e melhora a confiabilidade do sistema. Ferramentas modernas permitem que equipes foquem na inova&ccedil;&atilde;o, enquanto a infraestrutura e os processos de entrega s&atilde;o gerenciados de forma eficiente.</p>
+			<h4 data-end="630" data-start="570">
+				<strong data-end="628" data-start="573">1. Integra&ccedil;&atilde;o Cont&iacute;nua (CI) e Entrega Cont&iacute;nua (CD)</strong></h4>
+			<ul>
+				<li data-end="889" data-start="632">
+					<strong data-end="673" data-start="645">Integra&ccedil;&atilde;o Cont&iacute;nua (CI)</strong> automatiza a execu&ccedil;&atilde;o de testes e a constru&ccedil;&atilde;o do projeto a cada nova altera&ccedil;&atilde;o no c&oacute;digo. Ferramentas como <strong data-end="800" data-start="782">GitHub Actions</strong> e <strong data-end="814" data-start="803">Jenkins</strong> permitem rodar testes automatizados e gerar builds de forma consistente.</li>
+				<li data-end="1201" data-start="891">
+					<strong data-end="921" data-start="896">Entrega Cont&iacute;nua (CD)</strong> vai al&eacute;m, automatizando o deploy da aplica&ccedil;&atilde;o para um ambiente de produ&ccedil;&atilde;o ou homologa&ccedil;&atilde;o ap&oacute;s a aprova&ccedil;&atilde;o. Plataformas como <strong data-end="1060" data-start="1047">GitLab CI</strong> e <strong data-end="1081" data-start="1063">AWS CodeDeploy</strong> oferecem suporte a pipelines completos de deploy automatizado, reduzindo o tempo de entrega de novas funcionalidades.</li>
+			</ul>
+			<h4 data-end="1245" data-start="1203">
+				<strong data-end="1243" data-start="1206">2. Containeriza&ccedil;&atilde;o e Orquestra&ccedil;&atilde;o</strong></h4>
+			<p data-end="1538" data-start="1247">
+				A <strong data-end="1268" data-start="1249">containeriza&ccedil;&atilde;o</strong> permite encapsular a aplica&ccedil;&atilde;o e suas depend&ecirc;ncias em um ambiente isolado e port&aacute;til, garantindo que ela funcione da mesma forma em qualquer servidor. O <strong data-end="1432" data-start="1422">Docker</strong> &eacute; uma das principais tecnologias nesse campo, proporcionando maior consist&ecirc;ncia e facilidade no deploy.</p>
+			<p data-end="1853" data-start="1540">
+				Para aplica&ccedil;&otilde;es mais complexas e distribu&iacute;das, &eacute; necess&aacute;rio um sistema de <strong data-end="1645" data-start="1614">orquestra&ccedil;&atilde;o de cont&ecirc;ineres</strong>. O <strong data-end="1663" data-start="1649">Kubernetes</strong> &eacute; a solu&ccedil;&atilde;o mais popular, permitindo gerenciar e escalar aplica&ccedil;&otilde;es de forma autom&aacute;tica. Alternativas como <strong data-end="1787" data-start="1771">Docker Swarm</strong> tamb&eacute;m podem ser usadas para orquestra&ccedil;&atilde;o em ambientes menores.</p>
+			<h4 data-end="1899" data-start="1855">
+				<strong data-end="1897" data-start="1858">3. Infraestrutura como C&oacute;digo (IaC)</strong></h4>
+			<p data-end="2119" data-start="1901">
+				A <strong data-end="1939" data-start="1903">Infraestrutura como C&oacute;digo (IaC)</strong> permite provisionar servidores, redes e bancos de dados automaticamente, garantindo que a infraestrutura seja reproduz&iacute;vel e versionada como o pr&oacute;prio c&oacute;digo-fonte da aplica&ccedil;&atilde;o.</p>
+			<p data-end="2340" data-start="2121">
+				Ferramentas como <strong data-end="2151" data-start="2138">Terraform</strong> e <strong data-end="2176" data-start="2154">AWS CloudFormation</strong> permitem criar e gerenciar a infraestrutura de forma declarativa, evitando configura&ccedil;&otilde;es manuais suscet&iacute;veis a erros e facilitando a escalabilidade dos sistemas.</p>
+			<h4 data-end="2384" data-start="2342">
+				<strong data-end="2382" data-start="2345">4. Plataformas de Deploy na Nuvem</strong></h4>
+			<p data-end="2474" data-start="2386">
+				Existem diversas solu&ccedil;&otilde;es que simplificam e automatizam o processo de deploy na nuvem:</p>
+			<ul data-end="2856" data-start="2476">
+				<li data-end="2594" data-start="2476">
+					<strong data-end="2503" data-start="2478">AWS Elastic Beanstalk</strong>: Plataforma gerenciada que automatiza o provisionamento e o deploy de aplica&ccedil;&otilde;es na AWS.</li>
+				<li data-end="2740" data-start="2595">
+					<strong data-end="2607" data-start="2597">Heroku</strong>: Oferece um servi&ccedil;o de deploy simplificado, permitindo que desenvolvedores foquem no c&oacute;digo sem se preocupar com a infraestrutura.</li>
+				<li data-end="2856" data-start="2741">
+					<strong data-end="2764" data-start="2743">Google App Engine</strong>: Plataforma escal&aacute;vel do Google Cloud que facilita o deploy e a manuten&ccedil;&atilde;o de aplica&ccedil;&otilde;es.</li>
+			</ul>
+			<h2 data-end="2876" data-start="2858">
+				Boas Pr&aacute;ticas</h2>
+			<ul>
+				<li>
+					<strong>Rollback</strong>: Capacidade de reverter para uma vers&atilde;o est&aacute;vel em caso de falha.</li>
+				<li>
+					<strong>Documenta&ccedil;&atilde;o</strong>: Registro claro de etapas, configura&ccedil;&otilde;es e depend&ecirc;ncias.</li>
+				<li>
+					<strong>Ambientes Reprodut&iacute;veis</strong>: Garantir que desenvolvimento, staging e produ&ccedil;&atilde;o sejam id&ecirc;nticos (ex: usando Docker Compose).</li>
+				<li>
+					<strong>Colabora&ccedil;&atilde;o</strong>: Comunica&ccedil;&atilde;o entre desenvolvedores, DevOps e equipe de opera&ccedil;&otilde;es.</li>
+			</ul>
+			<h2 data-end="2876" data-start="2858">
+				Deploy e Exemplo de Fluxo em Cen&aacute;rio Real</h2>
+			<div>
+				Um deploy eficiente minimiza falhas, reduz tempo de inatividade e melhora a experi&ecirc;ncia do usu&aacute;rio. Para alcan&ccedil;ar esses objetivos, s&atilde;o utilizadas t&eacute;cnicas como Integra&ccedil;&atilde;o Cont&iacute;nua (CI), Entrega Cont&iacute;nua (CD), containeriza&ccedil;&atilde;o, orquestra&ccedil;&atilde;o e monitoramento.</div>
+			<div>
+				&nbsp;</div>
+			<div>
+				<strong>1. Commit do C&oacute;digo</strong></div>
+			<div>
+				Tudo come&ccedil;a com um desenvolvedor implementando novas funcionalidades, corre&ccedil;&otilde;es ou melhorias na aplica&ccedil;&atilde;o.</div>
+			<div>
+				Ap&oacute;s revisar e testar localmente, ele faz um commit no reposit&oacute;rio Git, que pode estar hospedado no GitHub, GitLab ou Bitbucket.</div>
+			<div>
+				&nbsp;</div>
+			<div>
+				<strong>2. Execu&ccedil;&atilde;o de Testes e Gera&ccedil;&atilde;o da Imagem Docker (CI - Integra&ccedil;&atilde;o Cont&iacute;nua)</strong></div>
+			<div>
+				Assim que o c&oacute;digo &eacute; enviado ao reposit&oacute;rio, um pipeline de CI (Continuous Integration) &eacute; acionado para garantir que a nova vers&atilde;o do software esteja funcional.</div>
+			<div>
+				As etapas incluem:</div>
+			<ul>
+				<li>
+					<strong>Testes unit&aacute;rios</strong>: Verificam partes individuais do c&oacute;digo.</li>
+				<li>
+					<strong>Testes de integra&ccedil;&atilde;o</strong>: Avaliam a comunica&ccedil;&atilde;o entre diferentes m&oacute;dulos.</li>
+				<li>
+					<strong>Verifica&ccedil;&atilde;o est&aacute;tica de c&oacute;digo</strong>: Ferramentas como SonarQube analisam padr&otilde;es de c&oacute;digo e vulnerabilidades.</li>
+				<li>
+					<strong>Constru&ccedil;&atilde;o da aplica&ccedil;&atilde;o</strong>: Se todos os testes passarem, a aplica&ccedil;&atilde;o &eacute; empacotada em uma imagem Docker, garantindo um ambiente padronizado.</li>
+			</ul>
+			<div>
+				Ferramentas como GitHub Actions, GitLab CI, Jenkins ou CircleCI podem ser usadas para esse processo.</div>
+			<div>
+				&nbsp;</div>
+			<div>
+				<strong>3. Armazenamento da Imagem Docker em um Registro</strong></div>
+			<div>
+				Ap&oacute;s a cria&ccedil;&atilde;o da imagem Docker, ela &eacute; enviada para um registro de containers, como:</div>
+			<div style="margin-left: 40px;">
+				Docker Hub</div>
+			<div style="margin-left: 40px;">
+				Amazon Elastic Container Registry (ECR)</div>
+			<div style="margin-left: 40px;">
+				Google Container Registry (GCR)</div>
+			<div style="margin-left: 40px;">
+				Azure Container Registry (ACR)</div>
+			<div>
+				Isso permite que a imagem seja acessada facilmente por diferentes ambientes, garantindo reprodutibilidade e consist&ecirc;ncia.</div>
+			<div>
+				&nbsp;</div>
+			<div>
+				<strong>4. Implanta&ccedil;&atilde;o em Ambiente de Staging (CD - Entrega Cont&iacute;nua)</strong></div>
+			<div>
+				Uma ferramenta de CD (Continuous Deployment/Delivery) &eacute; respons&aacute;vel por implantar a imagem em um ambiente de staging (homologa&ccedil;&atilde;o), que simula a produ&ccedil;&atilde;o e permite valida&ccedil;&otilde;es adicionais antes da libera&ccedil;&atilde;o final.</div>
+			<div>
+				O deploy em staging pode ser gerenciado por um orquestrador de containers, como:</div>
+			<div style="margin-left: 40px;">
+				Kubernetes (K8s)</div>
+			<div style="margin-left: 40px;">
+				Docker Swarm</div>
+			<div style="margin-left: 40px;">
+				AWS ECS (Elastic Container Service)</div>
+			<div>
+				Nesse est&aacute;gio, a aplica&ccedil;&atilde;o &eacute; testada manualmente por QA (Quality Assurance) e pelo time de desenvolvimento para garantir que tudo funcione corretamente.</div>
+			<div>
+				&nbsp;</div>
+			<div>
+				<strong>5. Aprova&ccedil;&atilde;o e Libera&ccedil;&atilde;o para Produ&ccedil;&atilde;o via Canary Deployment</strong></div>
+			<div>
+				Se a aplica&ccedil;&atilde;o for validada em staging, a mesma imagem Docker &eacute; liberada em produ&ccedil;&atilde;o. Para minimizar riscos, utiliza-se a estrat&eacute;gia de Canary Deployment, que consiste em:</div>
+			<div style="margin-left: 40px;">
+				Implantar a nova vers&atilde;o para apenas uma pequena parcela dos usu&aacute;rios.</div>
+			<div style="margin-left: 40px;">
+				Monitorar m&eacute;tricas como lat&ecirc;ncia, taxa de erro e consumo de recursos.</div>
+			<div style="margin-left: 40px;">
+				Caso nenhum problema seja detectado, aumentar gradualmente o tr&aacute;fego para a nova vers&atilde;o at&eacute; atingir 100% dos usu&aacute;rios.</div>
+			<div style="margin-left: 40px;">
+				Ferramentas como ArgoCD e Spinnaker podem ser utilizadas para gerenciar esse processo.</div>
+			<div>
+				&nbsp;</div>
+			<div>
+				<strong>6. Monitoramento e Rollback Autom&aacute;tico</strong></div>
+			<div>
+				Ap&oacute;s a libera&ccedil;&atilde;o em produ&ccedil;&atilde;o, ferramentas de monitoramento entram em a&ccedil;&atilde;o para garantir que tudo esteja funcionando conforme esperado.</div>
+			<div style="margin-left: 40px;">
+				Coleta de m&eacute;tricas: Ferramentas como Prometheus, Datadog ou New Relic medem lat&ecirc;ncia, uso de CPU, tempo de resposta, etc.</div>
+			<div style="margin-left: 40px;">
+				Centraliza&ccedil;&atilde;o de logs: Stacks como ELK (Elasticsearch, Logstash, Kibana) ou Splunk analisam os registros do sistema.</div>
+			<div style="margin-left: 40px;">
+				Alertas autom&aacute;ticos: Se houver aumento na taxa de erro, ferramentas como Grafana e PagerDuty disparam notifica&ccedil;&otilde;es para os engenheiros.</div>
+			<div>
+				&nbsp;</div>
+			<div>
+				Caso o monitoramento identifique falhas cr&iacute;ticas (ex: pico de erros 500), um rollback autom&aacute;tico &eacute; acionado, revertendo para a vers&atilde;o anterior da aplica&ccedil;&atilde;o sem impactar os usu&aacute;rios.</div>
+			<h2 data-end="2876" data-start="2858">
+				Conclus&atilde;o</h2>
+			<p data-sourcepos="51:1-51:201">
+				O deploy &eacute; uma etapa fundamental no ciclo de vida de uma aplica&ccedil;&atilde;o. Um deploy bem-sucedido garante que sua aplica&ccedil;&atilde;o esteja dispon&iacute;vel para os usu&aacute;rios, funcionando corretamente e com alta performance.</p>
+			<p data-sourcepos="53:1-53:207">
+				Lembre-se que o deploy &eacute; um processo que pode variar dependendo da sua aplica&ccedil;&atilde;o e infraestrutura. &Eacute; importante entender as diferentes etapas e escolher as ferramentas e estrat&eacute;gias adequadas para cada caso.</p>
+			<p data-sourcepos="55:1-55:90">
+				Espero que este contexto expandido tenha sido &uacute;til! Se tiver mais d&uacute;vidas, pode perguntar.</p>
+			<h2 data-sourcepos="55:1-55:90">
+				Evolu&ccedil;&atilde;o do Conceito</h2>
+			<p>
+				Com a ado&ccedil;&atilde;o de microsservi&ccedil;os, serverless (ex: AWS Lambda) e GitOps, o deploy tornou-se mais modular e descentralizado, permitindo atualiza&ccedil;&otilde;es frequentes com impacto m&iacute;nimo (ex: m&uacute;ltiplos deploys por dia).</p>
+			<p>
+				Esse contexto abrange desde fundamentos at&eacute; complexidades modernas, preparando voc&ecirc; para entender o deploy como um processo multidisciplinar e cont&iacute;nuo. Precisa de esclarecimentos em algum t&oacute;pico?</p>
+			<p data-sourcepos="55:1-55:90">
+				&nbsp;</p>
+			<p data-sourcepos="55:1-55:90">
+				&nbsp;</p>
+			<p data-sourcepos="55:1-55:90">
+				&nbsp;</p>
+			<p data-sourcepos="55:1-55:90">
+				&nbsp;</p>
+			<p data-sourcepos="55:1-55:90">
+				&nbsp;</p>
+			<p data-sourcepos="55:1-55:90">
+				&nbsp;</p>
+		</div>
+		<p>
+			&nbsp;</p>
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

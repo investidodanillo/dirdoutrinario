@@ -1,0 +1,373 @@
+{% extends 'servidor\introducao\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+
+<h1>Escolhendo e Configurando o Servidor</h1>
+<p data-end="341" data-start="53">
+    Para disponibilizar uma aplica&ccedil;&atilde;o Django para usu&aacute;rios, &eacute; essencial escolher e configurar corretamente um servidor. Esse processo envolve definir onde a aplica&ccedil;&atilde;o ser&aacute; executada, como ela ser&aacute; acessada e quais ferramentas ser&atilde;o usadas para garantir seguran&ccedil;a, desempenho e escalabilidade.</p>
+<hr data-end="346" data-start="343" />
+<h3 data-end="413" data-start="348">
+    <strong data-end="411" data-start="352">O que &eacute; um servidor web e como ele interage com Django?</strong></h3>
+<p data-end="608" data-start="415">
+    Um <strong data-end="434" data-start="418">servidor web</strong> &eacute; um <strong>software que recebe requisi&ccedil;&otilde;es HTTP dos usu&aacute;rios e retorna respostas</strong>, geralmente na forma de p&aacute;ginas HTML, arquivos JSON (para APIs) ou outros recursos da aplica&ccedil;&atilde;o.</p>
+<p data-end="918" data-start="610">
+    Django, por padr&atilde;o, vem com um servidor de desenvolvimento integrado (<code data-end="708" data-start="680">python manage.py runserver</code>), mas esse servidor n&atilde;o &eacute; adequado para produ&ccedil;&atilde;o. Em um ambiente real, Django precisa de um <strong data-end="826" data-start="801">servidor de aplica&ccedil;&atilde;o</strong> para processar requisi&ccedil;&otilde;es e um <strong data-end="875" data-start="859">servidor web</strong> para gerenciar conex&otilde;es com os clientes.</p>
+<p data-end="985" data-start="920">
+    A comunica&ccedil;&atilde;o entre esses componentes ocorre da seguinte forma:</p>
+<ol data-end="1362" data-start="987">
+    <li data-end="1074" data-start="987">
+        O <strong data-end="1008" data-start="992">servidor web</strong> (como Nginx ou Apache) recebe as requisi&ccedil;&otilde;es HTTP dos usu&aacute;rios.</li>
+    <li data-end="1216" data-start="1075">
+        O servidor web encaminha as requisi&ccedil;&otilde;es ao <strong data-end="1146" data-start="1121">servidor de aplica&ccedil;&atilde;o</strong> (Gunicorn, uWSGI, Daphne, Uvicorn), que executa a l&oacute;gica do Django.</li>
+    <li data-end="1305" data-start="1217">
+        O servidor de aplica&ccedil;&atilde;o processa a requisi&ccedil;&atilde;o e retorna a resposta ao servidor web.</li>
+    <li data-end="1362" data-start="1306">
+        O servidor web entrega a resposta final ao usu&aacute;rio.</li>
+</ol>
+<p data-end="1447" data-start="1364">
+    Essa separa&ccedil;&atilde;o melhora o desempenho, a seguran&ccedil;a e a escalabilidade da aplica&ccedil;&atilde;o.</p>
+<hr data-end="1452" data-start="1449" />
+<h3 data-end="1532" data-start="1454">
+    <strong data-end="1530" data-start="1458">Diferen&ccedil;a entre servidor local (desenvolvimento) e remoto (produ&ccedil;&atilde;o)</strong></h3>
+<ul>
+    <li data-end="1792" data-start="1534">
+        No <strong>desenvolvimento</strong>, a aplica&ccedil;&atilde;o Django roda em um <strong>ambiente local</strong>, usando ferramentas como <code data-end="1635" data-start="1624">runserver</code>, SQLite e configura&ccedil;&otilde;es flex&iacute;veis.</li>
+    <li data-end="1792" data-start="1534">
+        No <strong>ambiente de produ&ccedil;&atilde;o</strong>, o servidor precisa lidar com acessos simult&acirc;neos, maior seguran&ccedil;a e otimiza&ccedil;&atilde;o de recursos.</li>
+</ul>
+<table data-end="2249" data-start="1794">
+    <thead data-end="1841" data-start="1794">
+        <tr data-end="1841" data-start="1794">
+            <th data-end="1811" data-start="1794" style="background-color: rgb(255, 153, 0); border-color: rgb(102, 255, 0);">
+                Caracter&iacute;stica</th>
+            <th data-end="1829" data-start="1811" style="background-color: rgb(255, 153, 0); border-color: rgb(102, 255, 0);">
+                Desenvolvimento</th>
+            <th data-end="1841" data-start="1829" style="background-color: rgb(255, 153, 0); border-color: rgb(102, 255, 0);">
+                Produ&ccedil;&atilde;o</th>
+        </tr>
+    </thead>
+    <tbody data-end="2249" data-start="1889">
+        <tr data-end="1957" data-start="1889">
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                Servidor</th>
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                <code data-end="1913" data-start="1902">runserver</code> do Django</th>
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                Nginx + Gunicorn/uWSGI/Daphne</th>
+        </tr>
+        <tr data-end="2048" data-start="1958">
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                Seguran&ccedil;a</th>
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                <code data-end="1986" data-start="1972">DEBUG = True</code> (mostrar erros)</th>
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                <code data-end="2020" data-start="2005">DEBUG = False</code>, proteger dados sens&iacute;veis</th>
+        </tr>
+        <tr data-end="2096" data-start="2049">
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                Banco de Dados</th>
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                SQLite</th>
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                PostgreSQL, MySQL</th>
+        </tr>
+        <tr data-end="2178" data-start="2097">
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                Arquivos Est&aacute;ticos</th>
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                Servidos pelo pr&oacute;prio Django</th>
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                Servidos por Nginx ou CDN</th>
+        </tr>
+        <tr data-end="2249" data-start="2179">
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                Escalabilidade</th>
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                Uso local</th>
+            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                Suporta m&uacute;ltiplos acessos simult&acirc;neos</th>
+        </tr>
+    </tbody>
+</table>
+<p>
+    &nbsp;</p>
+<hr data-end="2254" data-start="2251" />
+<h3 data-end="2303" data-start="2256">
+    <strong data-end="2301" data-start="2260">Componentes essenciais de um servidor</strong></h3>
+<p data-end="2377" data-start="2305">
+    Para configurar um servidor Django, alguns elementos s&atilde;o fundamentais:</p>
+<ol data-end="2998" data-start="2379">
+    <li data-end="2537" data-start="2379">
+        <p data-end="2415" data-start="2382">
+            <strong data-end="2413" data-start="2382">Sistema Operacional (Linux)</strong></p>
+        <ul data-end="2537" data-start="2419">
+            <li data-end="2537" data-start="2419">
+                A maioria dos servidores roda distribui&ccedil;&otilde;es Linux, como Ubuntu Server e Debian, devido &agrave; estabilidade e seguran&ccedil;a.</li>
+        </ul>
+    </li>
+    <li data-end="2799" data-start="2539">
+        <p data-end="2570" data-start="2542">
+            <strong data-end="2568" data-start="2542">Firewall, Portas e SSH</strong></p>
+        <ul data-end="2799" data-start="2574">
+            <li data-end="2640" data-start="2574">
+                O firewall controla quais conex&otilde;es s&atilde;o permitidas no servidor.</li>
+            <li data-end="2715" data-start="2644">
+                Portas comuns: 80 (HTTP), 443 (HTTPS), 22 (SSH para acesso remoto).</li>
+            <li data-end="2799" data-start="2719">
+                O SSH permite acesso seguro ao servidor para gerenciar arquivos e processos.</li>
+        </ul>
+    </li>
+    <li data-end="2998" data-start="2801">
+        <p data-end="2853" data-start="2804">
+            <strong data-end="2851" data-start="2804">Dom&iacute;nio Personalizado e Configura&ccedil;&atilde;o de DNS</strong></p>
+        <ul data-end="2998" data-start="2857">
+            <li data-end="2921" data-start="2857">
+                O dom&iacute;nio (<code data-end="2883" data-start="2870">meusite.com</code>) precisa ser vinculado ao servidor.</li>
+            <li data-end="2998" data-start="2925">
+                O DNS (Domain Name System) mapeia nomes de dom&iacute;nio para endere&ccedil;os IP.</li>
+        </ul>
+    </li>
+</ol>
+<hr data-end="3003" data-start="3000" />
+<h3 data-end="3034" data-start="3005">
+    <strong data-end="3032" data-start="3009">Tipos de Servidores</strong></h3>
+<p data-end="3136" data-start="3036">
+    Django pode ser hospedado em diferentes tipos de servidores, cada um com vantagens e desvantagens:</p>
+<ol data-end="4057" data-start="3138">
+    <li data-end="3369" data-start="3138">
+        <p data-end="3171" data-start="3141">
+            <strong data-end="3169" data-start="3141">Hospedagem Compartilhada</strong></p>
+        <ul data-end="3369" data-start="3175">
+            <li data-end="3221" data-start="3175">
+                V&aacute;rias aplica&ccedil;&otilde;es rodam no mesmo servidor.</li>
+            <li data-end="3288" data-start="3225">
+                Baixo custo, mas pouca flexibilidade e desempenho limitado.</li>
+            <li data-end="3369" data-start="3292">
+                N&atilde;o recomendado para Django, pois pode n&atilde;o suportar servidores WSGI/ASGI.</li>
+        </ul>
+    </li>
+    <li data-end="3568" data-start="3371">
+        <p data-end="3410" data-start="3374">
+            <strong data-end="3408" data-start="3374">VPS (Servidor Virtual Privado)</strong></p>
+        <ul data-end="3568" data-start="3414">
+            <li data-end="3466" data-start="3414">
+                Recursos dedicados dentro de um servidor f&iacute;sico.</li>
+            <li data-end="3514" data-start="3470">
+                Oferece controle total sobre o ambiente.</li>
+            <li data-end="3568" data-start="3518">
+                Op&ccedil;&otilde;es populares: DigitalOcean, Linode, Vultr.</li>
+        </ul>
+    </li>
+    <li data-end="3692" data-start="3570">
+        <p data-end="3599" data-start="3573">
+            <strong data-end="3597" data-start="3573">Servidores Dedicados</strong></p>
+        <ul data-end="3692" data-start="3603">
+            <li data-end="3649" data-start="3603">
+                M&aacute;quina f&iacute;sica exclusiva para a aplica&ccedil;&atilde;o.</li>
+            <li data-end="3692" data-start="3653">
+                Alto desempenho, mas custo elevado.</li>
+        </ul>
+    </li>
+    <li data-end="3877" data-start="3694">
+        <p data-end="3742" data-start="3697">
+            <strong data-end="3740" data-start="3697">Cloud (AWS, Google Cloud, DigitalOcean)</strong></p>
+        <ul data-end="3877" data-start="3746">
+            <li data-end="3798" data-start="3746">
+                Infraestrutura escal&aacute;vel e servi&ccedil;os gerenciados.</li>
+            <li data-end="3877" data-start="3802">
+                Pode ser mais complexo de configurar, mas oferece grande flexibilidade.</li>
+        </ul>
+    </li>
+    <li data-end="4057" data-start="3879">
+        <p data-end="3930" data-start="3882">
+            <strong data-end="3928" data-start="3882">Plataformas PaaS (Heroku, Railway, Render)</strong></p>
+        <ul data-end="4057" data-start="3934">
+            <li data-end="3991" data-start="3934">
+                Plataformas que gerenciam servidores automaticamente.</li>
+            <li data-end="4057" data-start="3995">
+                F&aacute;cil de usar, mas pode ter limita&ccedil;&otilde;es e custos vari&aacute;veis.</li>
+        </ul>
+    </li>
+</ol>
+<hr data-end="4062" data-start="4059" />
+<h3 data-end="4104" data-start="4064">
+    <strong data-end="4102" data-start="4068">Servidores Web mais Utilizados</strong></h3>
+<p data-end="4180" data-start="4106">
+    O servidor web recebe requisi&ccedil;&otilde;es HTTP e pode encaminh&aacute;-las para Django:</p>
+<ol data-end="4454" data-start="4182">
+    <li data-end="4319" data-start="4182">
+        <p data-end="4211" data-start="4185">
+            <strong data-end="4194" data-start="4185">Nginx</strong> (mais popular)</p>
+        <ul data-end="4319" data-start="4215">
+            <li data-end="4261" data-start="4215">
+                R&aacute;pido, eficiente e suporta proxy reverso.</li>
+            <li data-end="4319" data-start="4265">
+                Combinado com Gunicorn ou uWSGI para rodar Django.</li>
+        </ul>
+    </li>
+    <li data-end="4384" data-start="4321">
+        <p data-end="4336" data-start="4324">
+            <strong data-end="4334" data-start="4324">Apache</strong></p>
+        <ul data-end="4384" data-start="4340">
+            <li data-end="4384" data-start="4340">
+                Mais flex&iacute;vel, mas pode ser mais pesado.</li>
+        </ul>
+    </li>
+    <li data-end="4454" data-start="4386">
+        <p data-end="4400" data-start="4389">
+            <strong data-end="4398" data-start="4389">Caddy</strong></p>
+        <ul data-end="4454" data-start="4404">
+            <li data-end="4454" data-start="4404">
+                Configura&ccedil;&atilde;o simples e suporte nativo a HTTPS.</li>
+        </ul>
+    </li>
+</ol>
+<hr data-end="4459" data-start="4456" />
+<h3 data-end="4506" data-start="4461">
+    <strong data-end="4504" data-start="4465">Servidores de Aplica&ccedil;&atilde;o para Django</strong></h3>
+<p data-end="4580" data-start="4508">
+    Django precisa de um servidor de aplica&ccedil;&atilde;o para processar requisi&ccedil;&otilde;es:</p>
+<ol data-end="4925" data-start="4582">
+    <li data-end="4691" data-start="4582">
+        <p data-end="4599" data-start="4585">
+            <strong data-end="4597" data-start="4585">Gunicorn</strong></p>
+        <ul data-end="4691" data-start="4603">
+            <li data-end="4642" data-start="4603">
+                O mais utilizado com Django e WSGI.</li>
+            <li data-end="4691" data-start="4646">
+                F&aacute;cil de configurar e integrado ao Nginx.</li>
+        </ul>
+    </li>
+    <li data-end="4770" data-start="4693">
+        <p data-end="4707" data-start="4696">
+            <strong data-end="4705" data-start="4696">uWSGI</strong></p>
+        <ul data-end="4770" data-start="4711">
+            <li data-end="4770" data-start="4711">
+                Alternativa ao Gunicorn, com mais op&ccedil;&otilde;es de otimiza&ccedil;&atilde;o.</li>
+        </ul>
+    </li>
+    <li data-end="4864" data-start="4772">
+        <p data-end="4787" data-start="4775">
+            <strong data-end="4785" data-start="4775">Daphne</strong></p>
+        <ul data-end="4864" data-start="4791">
+            <li data-end="4864" data-start="4791">
+                Necess&aacute;rio para aplica&ccedil;&otilde;es ass&iacute;ncronas (WebSockets, Django Channels).</li>
+        </ul>
+    </li>
+    <li data-end="4925" data-start="4866">
+        <p data-end="4882" data-start="4869">
+            <strong data-end="4880" data-start="4869">Uvicorn</strong></p>
+        <ul data-end="4925" data-start="4886">
+            <li data-end="4925" data-start="4886">
+                Leve e r&aacute;pido para aplica&ccedil;&otilde;es ASGI.</li>
+        </ul>
+    </li>
+</ol>
+<hr data-end="4930" data-start="4927" />
+<h3 data-end="4970" data-start="4932">
+    <strong data-end="4968" data-start="4936">Escolhendo entre WSGI e ASGI</strong></h3>
+<p data-end="5028" data-start="4972">
+    Django suporta dois tipos de interfaces de servidores:</p>
+    <table data-end="5338" data-start="5030">
+        <thead data-end="5073" data-start="5030">
+            <tr data-end="5073" data-start="5030">
+                <th data-end="5042" data-start="5030" style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                    Interface</th>
+                <th data-end="5048" data-start="5042" style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                    Uso</th>
+                <th data-end="5073" data-start="5048" style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                    Servidor de Aplica&ccedil;&atilde;o</th>
+            </tr>
+        </thead>
+        <tbody data-end="5338" data-start="5116">
+            <tr data-end="5220" data-start="5116">
+                <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                    <strong data-end="5126" data-start="5118">WSGI</strong> (Web Server Gateway Interface)</th>
+                <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                    Aplica&ccedil;&otilde;es s&iacute;ncronas Django tradicionais</th>
+                <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                    Gunicorn, uWSGI</th>
+            </tr>
+            <tr data-end="5338" data-start="5221">
+                <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                    <strong data-end="5231" data-start="5223">ASGI</strong> (Asynchronous Server Gateway Interface)</th>
+                <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                    Suporte a WebSockets, aplica&ccedil;&otilde;es ass&iacute;ncronas</th>
+                <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 255, 0);">
+                    Daphne, Uvicorn</th>
+            </tr>
+        </tbody>
+    </table>
+    
+    
+<ul data-end="5514" data-start="5340">
+    <li data-end="5430" data-start="5340">
+        Se a aplica&ccedil;&atilde;o for uma API simples ou site tradicional &rarr; <strong data-end="5427" data-start="5399">WSGI (Gunicorn ou uWSGI)</strong>.</li>
+    <li data-end="5514" data-start="5431">
+        Se houver WebSockets ou requisi&ccedil;&otilde;es ass&iacute;ncronas &rarr; <strong data-end="5511" data-start="5483">ASGI (Daphne ou Uvicorn)</strong>.</li>
+</ul>
+<hr data-end="5519" data-start="5516" />
+<h3 data-end="5540" data-start="5521">
+    <strong data-end="5538" data-start="5525">Conclus&atilde;o</strong></h3>
+<p data-end="5798" data-start="5542">
+    A escolha e configura&ccedil;&atilde;o do servidor s&atilde;o essenciais para o desempenho e seguran&ccedil;a de uma aplica&ccedil;&atilde;o Django. A decis&atilde;o entre WSGI e ASGI, a escolha do tipo de hospedagem e o uso de servidores web como Nginx afetam diretamente a escalabilidade da aplica&ccedil;&atilde;o.</p>
+<p data-end="5932" data-is-last-node="" data-start="5800">
+    Nos pr&oacute;ximos t&oacute;picos, ser&aacute; abordado o processo de <strong data-end="5860" data-start="5850">deploy</strong> e como colocar a aplica&ccedil;&atilde;o Django no ar de forma segura e eficiente.&nbsp;</p>
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

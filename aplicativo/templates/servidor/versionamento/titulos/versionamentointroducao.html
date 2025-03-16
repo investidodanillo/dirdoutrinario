@@ -1,0 +1,397 @@
+{% extends 'servidor\versionamento\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>
+			Introdu&ccedil;&atilde;o ao Versionamento e Git</h1>
+		<h2>
+			O que &eacute; Versionamento?</h2>
+		<p>
+			Versionamento &eacute; o processo de gerenciar altera&ccedil;&otilde;es em arquivos ou c&oacute;digo ao longo do tempo. Imagine que voc&ecirc; est&aacute; escrevendo um livro ou desenvolvendo um software. Durante o desenvolvimento, voc&ecirc; pode fazer v&aacute;rias modifica&ccedil;&otilde;es no c&oacute;digo ou texto, corrigir erros, adicionar novas funcionalidades, etc. Sem um sistema de versionamento, seria muito dif&iacute;cil acompanhar todas essas mudan&ccedil;as manualmente.</p>
+		<p>
+			Por exemplo:</p>
+		<ul>
+			<li>
+				Voc&ecirc; fez uma altera&ccedil;&atilde;o no c&oacute;digo, mas depois percebeu que aquela altera&ccedil;&atilde;o causou um problema.</li>
+			<li>
+				Voc&ecirc; quer voltar para uma vers&atilde;o anterior do c&oacute;digo, mas n&atilde;o tem como recuper&aacute;-la porque n&atilde;o salvou separadamente.</li>
+		</ul>
+		<p>
+			O versionamento resolve esses problemas permitindo que voc&ecirc;:</p>
+		<ol>
+			<li>
+				Registre cada mudan&ccedil;a feita no projeto.</li>
+			<li>
+				Volte a vers&otilde;es anteriores do c&oacute;digo quando necess&aacute;rio.</li>
+			<li>
+				Colabore com outras pessoas no mesmo projeto sem sobrescrever o trabalho uns dos outros.</li>
+		</ol>
+		<h2>
+			O que &eacute; Git?</h2>
+		<p>
+			Git &eacute; uma <strong>ferramenta de versionamento distribu&iacute;do</strong> amplamente usada no desenvolvimento de software. Ele foi criado por <strong>Linus Torvalds</strong> (o mesmo criador do Linux) em 2005 e se tornou o padr&atilde;o da ind&uacute;stria para controle de vers&atilde;o.</p>
+		<p>
+			Com o Git, voc&ecirc; pode:</p>
+		<ul>
+			<li>
+				Criar &quot;snapshots&quot; (fotos) do estado atual do seu projeto.</li>
+			<li>
+				Rastrear quem fez quais altera&ccedil;&otilde;es e quando.</li>
+			<li>
+				Trabalhar em diferentes &quot;ramos&quot; (branches) do projeto sem afetar o c&oacute;digo principal.</li>
+			<li>
+				Compartilhar seu c&oacute;digo com outras pessoas usando plataformas como GitHub, GitLab ou Bitbucket.</li>
+		</ul>
+		<p>
+			N&atilde;o confunda com:</p>
+		<ul>
+			<li>
+				<p>
+					GitHub/GitLab/Bitbucket: s&atilde;o plataformas que armazenam seus projetos com Git (como &quot;nuvens&quot; para reposit&oacute;rios Git)</p>
+			</li>
+		</ul>
+		<h2>
+			Conceitos B&aacute;sicos do Git</h2>
+		<h3>
+			1. Reposit&oacute;rio<strong style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; color: rgb(64, 64, 64); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif; font-size: 16.002px;">(repo)</strong></h3>
+		<p>
+			Um reposit&oacute;rio &eacute; simplesmente um diret&oacute;rio (pasta) onde o <strong>Git armazena todo o hist&oacute;rico de altera&ccedil;&otilde;es do seu projeto</strong>. Ele cont&eacute;m todos os arquivos do projeto, al&eacute;m de informa&ccedil;&otilde;es sobre as mudan&ccedil;as feitas ao longo do tempo.</p>
+		<p>
+			Um reposit&oacute;rio pode ser local (no seu computador) ou remoto (em um servidor, como o GitHub).</p>
+		<h3>
+			2. Commit</h3>
+		<p>
+			Um &quot;salvamento&quot; de uma vers&atilde;o espec&iacute;fica do c&oacute;digo.&nbsp;Um commit &eacute; como uma &quot;foto&quot; do estado atual do seu projeto. Cada vez que voc&ecirc; faz um commit, voc&ecirc; est&aacute; salvando uma vers&atilde;o do seu c&oacute;digo com uma mensagem explicando o que foi alterado.</p>
+		<p>
+			Exemplo de <strong>mensagem de commi</strong>t: &quot;Adicionado formul&aacute;rio de login&quot;</p>
+		<h3>
+			3. Branch (Ramo)</h3>
+		<p>
+			Um branch &eacute; uma <strong>linha separada de desenvolvimento</strong>.&nbsp;Vers&atilde;o paralela do projeto para desenvolver features sem afetar o c&oacute;digo principal. Voc&ecirc; pode criar branches para trabalhar em novas funcionalidades ou corre&ccedil;&otilde;es sem afetar o c&oacute;digo principal (branch main ou master).</p>
+		<p>
+			Por exemplo, voc&ecirc; pode criar um branch chamado adicionar-login para implementar um formul&aacute;rio de login, enquanto o branch principal (main) continua funcionando normalmente.</p>
+		<h3>
+			4. Merge</h3>
+		<p>
+			<strong>Juntar mudan&ccedil;as de diferentes branches</strong>.&nbsp;Depois que voc&ecirc; terminar de trabalhar em um branch, pode &quot;fundir&quot; (merge) suas altera&ccedil;&otilde;es de volta ao branch principal. Isso combina as mudan&ccedil;as feitas no branch secund&aacute;rio com o c&oacute;digo principal.</p>
+		<h3>
+			5. Clone</h3>
+		<p>
+			Clonar significa copiar um reposit&oacute;rio remoto (por exemplo, do GitHub) <strong>para o seu computador</strong>. Isso permite que voc&ecirc; trabalhe localmente no projeto.</p>
+		<h3>
+			6. Pull e Push</h3>
+		<ul>
+			<li>
+				Pull: Baixar as &uacute;ltimas altera&ccedil;&otilde;es do reposit&oacute;rio remoto para o seu reposit&oacute;rio local.</li>
+			<li>
+				Push: Enviar suas altera&ccedil;&otilde;es locais para o reposit&oacute;rio remoto.</li>
+		</ul>
+		<h2>
+			Por que Usar Git no Desenvolvimento Python e Django?</h2>
+		<p>
+			No desenvolvimento de sistemas com Python e Django, o Git &eacute; essencial por v&aacute;rios motivos:</p>
+		<ul>
+			<li>
+				<strong>Controle de Vers&atilde;o</strong>: Voc&ecirc; pode rastrear todas as altera&ccedil;&otilde;es feitas no c&oacute;digo ao longo do tempo. Isso &eacute; especialmente &uacute;til quando algo d&aacute; errado e voc&ecirc; precisa voltar a uma vers&atilde;o anterior.</li>
+			<li>
+				<strong>Colabora&ccedil;&atilde;o</strong>: Se voc&ecirc; estiver trabalhando em equipe, o Git permite que v&aacute;rias pessoas contribuam para o mesmo projeto sem conflitos. Cada desenvolvedor pode trabalhar em seu pr&oacute;prio branch e, depois, mesclar suas altera&ccedil;&otilde;es.</li>
+			<li>
+				<strong>Backup</strong>: Ao usar plataformas como GitHub, GitLab ou Bitbucket, voc&ecirc; tem um backup remoto do seu c&oacute;digo. Mesmo que algo aconte&ccedil;a com o seu computador, o c&oacute;digo estar&aacute; seguro no reposit&oacute;rio remoto.</li>
+			<li>
+				<strong>Hist&oacute;rico de Altera&ccedil;&otilde;e</strong>s: O Git mant&eacute;m um registro detalhado de todas as altera&ccedil;&otilde;es feitas no projeto, incluindo quem fez cada mudan&ccedil;a e quando. Isso facilita a depura&ccedil;&atilde;o e a revis&atilde;o de c&oacute;digo.</li>
+		</ul>
+		<h2>
+			Como Come&ccedil;ar com Git?</h2>
+		<h3>
+			1. Instalar o Git</h3>
+		<p>
+			Antes de tudo, voc&ecirc; precisa instalar o Git no seu computador. Para isso:</p>
+		<ul>
+			<li>
+				No Windows: Baixe o instalador no site oficial do Git (<a href="https://git-scm.com/">git-scm.com</a>).</li>
+			<li>
+				No macOS: Use o Homebrew (brew install git) ou baixe no site oficial.</li>
+			<li>
+				No Linux: Use o gerenciador de pacotes (sudo apt install git no Ubuntu, por exemplo).</li>
+		</ul>
+		<h3>
+			2. Configurar o Git</h3>
+		<p>
+			Ap&oacute;s instalar o Git, configure seu nome e e-mail. Essas informa&ccedil;&otilde;es ser&atilde;o usadas para identificar quem fez cada commit.</p>
+		<pre>
+git config --global user.name &quot;Seu Nome&quot;
+git config --global user.email &quot;seuemail@example.com&quot;
+    </pre>
+		<h3>
+			3. Criar um Reposit&oacute;rio</h3>
+		<p>
+			Voc&ecirc; pode criar um novo reposit&oacute;rio ou clonar um existente.</p>
+		<ul>
+			<li>
+				Criar um novo reposit&oacute;rio:
+				<pre>
+mkdir meu-projeto
+cd meu-projeto
+git init
+            </pre>
+			</li>
+			<li>
+				Clonar um reposit&oacute;rio existente:
+				<pre>
+git clone https://github.com/usuario/repositorio.git
+            </pre>
+			</li>
+		</ul>
+		<h3>
+			4. Fazer Altera&ccedil;&otilde;es e Commit</h3>
+		<p>
+			Depois de fazer altera&ccedil;&otilde;es no seu projeto, voc&ecirc; pode adicion&aacute;-las ao Git e fazer um commit.</p>
+		<pre>
+# Adicionar todos os arquivos modificados
+git add .
+
+# Fazer um commit com uma mensagem
+git commit -m &quot;Mensagem explicando as altera&ccedil;&otilde;es&quot;
+    </pre>
+		<h3>
+			5. Enviar Altera&ccedil;&otilde;es para o Reposit&oacute;rio Remoto</h3>
+		<p>
+			Se voc&ecirc; estiver usando um reposit&oacute;rio remoto (como o GitHub), pode enviar suas altera&ccedil;&otilde;es com o comando push.</p>
+		<pre>
+git push origin main
+    </pre>
+		<h3>
+			6. Baixar Altera&ccedil;&otilde;es do Reposit&oacute;rio Remoto</h3>
+		<p>
+			Se outra pessoa fez altera&ccedil;&otilde;es no reposit&oacute;rio remoto, voc&ecirc; pode baix&aacute;-las com o comando pull.</p>
+		<pre>
+git pull origin main
+    </pre>
+		<h2>
+			Fluxo de Trabalho B&aacute;sico com Git</h2>
+		<ol>
+			<li>
+				<strong>Criar um Branch</strong>: Antes de come&ccedil;ar a trabalhar em uma nova funcionalidade ou corre&ccedil;&atilde;o, crie um novo branch.
+				<pre>
+git checkout -b nome-do-branch
+            </pre>
+			</li>
+			<li>
+				<strong>Fazer Altera&ccedil;&otilde;es</strong>: Edite os arquivos do seu projeto.</li>
+			<li>
+				<strong>Adicionar Altera&ccedil;&otilde;es</strong>: Adicione as altera&ccedil;&otilde;es ao Git.
+				<pre>
+git add .
+            </pre>
+			</li>
+			<li>
+				<strong>Commit</strong>: Salve as altera&ccedil;&otilde;es com uma mensagem descritiva.
+				<pre>
+git commit -m &quot;Descri&ccedil;&atilde;o das altera&ccedil;&otilde;es&quot;
+            </pre>
+			</li>
+			<li>
+				<strong>Mesclar Branches</strong>: Quando terminar, volte ao branch principal (main) e fa&ccedil;a o <strong>merge</strong>.
+				<pre>
+git checkout main
+git merge nome-do-branch
+            </pre>
+			</li>
+			<li>
+				<strong>Enviar Altera&ccedil;&otilde;es</strong>: Envie suas altera&ccedil;&otilde;es para o reposit&oacute;rio remoto.
+				<pre>
+git push origin main
+            </pre>
+			</li>
+		</ol>
+		<div>
+
+			<h2>
+				Workflow T&iacute;pico para Django</h2>
+			<h4>
+				<span style="font-size: var(--ds-md-font-size);">Crie um&nbsp;</span><code style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; font-size: 0.875em; font-weight: var(--ds-font-weight-strong); font-family: var(--ds-font-family-code); border-radius: 4px; padding: 0.15rem 0.3rem;">.gitignore</code><span style="font-size: var(--ds-md-font-size);">&nbsp;para excluir:</span></h4>
+				<div>
+<pre style="margin-left: 40px;">
+<code>
+# Arquivos que NÃO devem ser versionados
+	__pycache__/
+	*.pyc
+	*.sqlite3
+	.env
+	venv/
+	*.log
+	db.sqlite3
+</code>
+</pre>
+</div>
+		</div>
+		<h4>
+			Estruture seu reposit&oacute;rio</h4>
+		<div>
+			<pre style="margin-left: 40px;">
+<code>projeto_django/
+├── .gitignore
+├── requirements.txt
+├── manage.py
+├── app1/
+├── app2/
+└── projeto/
+    ├── settings.py
+    ├── urls.py
+    └── ...
+</code>
+</pre>
+		</div>
+		<h4>
+			Primeiro commit</h4>
+		<div>
+			<pre style="margin-left: 40px;">
+<code>
+git add .
+git commit -m &quot;Initial commit: setup b&aacute;sico do projeto Django&quot;	</code></pre>
+		</div>
+		<div>
+			&nbsp;</div>
+		<h2>
+			Plataformas de Hospedagem de Reposit&oacute;rios</h2>
+		<p>
+			Al&eacute;m de usar o Git localmente, voc&ecirc; pode hospedar seus reposit&oacute;rios em plataformas online, como:</p>
+		<ul>
+			<li>
+				<strong>GitHub</strong>: A mais popular, com recursos avan&ccedil;ados como issues, pull requests e integra&ccedil;&atilde;o com CI/CD.</li>
+			<li>
+				<strong>GitLab</strong>: Similar ao GitHub, mas com op&ccedil;&otilde;es de hospedagem privada.</li>
+			<li>
+				<strong>Bitbucket</strong>: Focado em times corporativos.</li>
+		</ul>
+		<h2>
+			Conclus&atilde;o</h2>
+		<p>
+			<strong>O versionamento &eacute; uma habilidade essencial para qualquer desenvolvedor</strong>, e o Git &eacute; a ferramenta mais usada para isso. Com o Git, voc&ecirc; pode controlar as altera&ccedil;&otilde;es no seu c&oacute;digo, colaborar com outras pessoas e manter um hist&oacute;rico detalhado de tudo o que foi feito no projeto.</p>
+		<p>
+			Comece praticando com pequenos projetos e, aos poucos, voc&ecirc; se sentir&aacute; mais confort&aacute;vel com os conceitos e comandos do Git. Boa sorte!&nbsp;</p>
+	
+
+
+			<h1>Guia Essencial de Git</h1>
+    
+			<h2>1. Fundamentos do Git</h2>
+			<ul>
+				<li>O que é Git e por que utilizá-lo?</li>
+				<li>Instalação e configuração do Git (<code>git config</code>)</li>
+				<li>Conceitos principais: Repositório, Commit, Branch, Merge, Pull, Push</li>
+			</ul>
+			
+			<h2>2. Configuração Inicial do Git</h2>
+			<ul>
+				<li>Criando um repositório Git (<code>git init</code>)</li>
+				<li>Clonando um repositório existente (<code>git clone</code>)</li>
+				<li>Arquivo <code>.gitignore</code> para projetos Django</li>
+			</ul>
+			
+			<h2>3. Fluxo Básico de Trabalho no Git</h2>
+			<ul>
+				<li>Adicionando arquivos ao controle de versão (<code>git add</code>)</li>
+				<li>Criando commits (<code>git commit -m "mensagem"</code>)</li>
+				<li>Visualizando o histórico de commits (<code>git log</code>)</li>
+			</ul>
+			
+			<h2>4. Trabalhando com Branches</h2>
+			<ul>
+				<li>Criando e trocando de branch (<code>git branch</code>, <code>git checkout -b</code>)</li>
+				<li>Mesclando alterações (<code>git merge</code>)</li>
+				<li>Resolvendo conflitos de merge</li>
+			</ul>
+			
+			<h2>5. Repositórios Remotos e Colaboração</h2>
+			<ul>
+				<li>Adicionando um repositório remoto (<code>git remote add origin</code>)</li>
+				<li>Enviando alterações para o repositório remoto (<code>git push</code>)</li>
+				<li>Obtendo atualizações (<code>git pull</code>, <code>git fetch</code>)</li>
+			</ul>
+			
+			<h2>6. Controle e Reversão de Alterações</h2>
+			<ul>
+				<li>Verificando o status do repositório (<code>git status</code>)</li>
+				<li>Revertendo alterações (<code>git checkout --</code>, <code>git reset</code>, <code>git revert</code>)</li>
+				<li>Stashing: Salvando mudanças temporariamente (<code>git stash</code>)</li>
+			</ul>
+			
+			<h2>7. Trabalhando com Tags e Releases</h2>
+			<ul>
+				<li>Criando e listando tags (<code>git tag</code>)</li>
+				<li>Versionamento com tags e releases (<code>git tag -a v1.0 -m "Versão 1.0"</code>)</li>
+			</ul>
+			
+			<h2>8. Git em Ambientes Django</h2>
+			<ul>
+				<li>Mantendo arquivos sensíveis fora do versionamento (<code>.env</code>, <code>settings.py</code>)</li>
+				<li>Configuração do <code>.gitignore</code> para Django (<code>*.pyc</code>, <code>__pycache__/</code>, <code>db.sqlite3</code>, <code>venv/</code>)</li>
+				<li>Uso de branches para desenvolvimento e produção</li>
+			</ul>
+			
+			<h2>9. GitHub, GitLab e Bitbucket</h2>
+			<ul>
+				<li>Criando e gerenciando repositórios remotos</li>
+				<li>Pull Requests e Code Review</li>
+				<li>Workflows e integração contínua (CI/CD)</li>
+			</ul>
+			
+			<h2>10. Automação e Melhores Práticas</h2>
+			<ul>
+				<li>Usando <code>pre-commit hooks</code> para qualidade de código</li>
+				<li>Commit messages semânticas e boas práticas</li>
+				<li>Fluxos de trabalho: Git Flow, GitHub Flow e Trunk-Based Development</li>
+			</ul>
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

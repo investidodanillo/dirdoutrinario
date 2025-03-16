@@ -1,0 +1,140 @@
+{% extends 'models/methods/titulos/base.html' %}
+
+{% block titudos %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        max-width: 1000px;
+        margin: 1px auto;
+    }
+    h1 {
+        color: #333;
+        font-size: 24px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap; /* Para quebras de linha automáticas */
+        font-family: 'Courier New', Courier, monospace;
+    }
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+
+<div class="container">
+    <h1>6. Model Methods</h1>
+
+    <div style="margin-left: 40px;">
+        Definindo métodos no Model
+    </div>
+    <div style="margin-left: 40px;">
+        Métodos comuns (save, delete, etc.)
+    </div>
+    <div style="margin-left: 40px;">
+        Métodos personalizados
+    </div>
+    <div style="margin-left: 40px;">
+        &nbsp;
+    </div>
+
+    <p>
+        Os <strong>Model Methods</strong> em Django são métodos definidos dentro de uma classe de modelo, que podem ser usados para interagir com instâncias de modelos. Esses métodos ajudam a encapsular a lógica de negócios relacionada a um modelo específico, tornando o código mais organizado e reutilizável.
+    </p>
+    <h2>
+        Definindo Métodos no Model
+    </h2>
+    <p>
+        Para definir métodos em um modelo Django, basta adicionar métodos dentro da classe de modelo. Esses métodos podem ser usados para realizar operações específicas em instâncias de modelos, como cálculos, formatação de dados, ou manipulações mais complexas.
+    </p>
+    <pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class Produto(models.Model):
+    nome = models.CharField(max_length=100)
+    preco = models.DecimalField(max_digits=10, decimal_places=2)
+    desconto = models.DecimalField(max_digits=5, decimal_places=2, default=0.0)
+
+    def preco_com_desconto(self):
+        return self.preco * (1 - self.desconto / 100)
+</code>
+    </pre>
+    <p>
+        No exemplo acima, <code>preco_com_desconto</code> é um método definido no modelo <code>Produto</code> que calcula o preço do produto após aplicar um desconto.
+    </p>
+
+    <p>
+        Django fornece métodos padrão para operações comuns com modelos, como salvar e excluir registros. Esses métodos podem ser sobrescritos para adicionar lógica personalizada antes ou depois da operação padrão.
+    </p>
+    <p style="margin-left: 40px;">
+        save()
+    </p>
+    <p style="margin-left: 40px;">
+        delete()
+    </p>
+    <p>
+        Pode definir métodos personalizados para encapsular lógica de negócios específica.
+    </p>
+    <p style="margin-left: 40px;">
+        Métodos Personalizados
+    </p>
+    <p style="margin-left: 40px;">
+        &nbsp;
+    </p>
+
+    <h1>
+        Benefícios de Definir Métodos no Modelo
+    </h1>
+    <h3>
+        Encapsulamento da Lógica de Negócios:
+    </h3>
+    <p style="margin-left: 40px;">
+        Mantém a lógica relacionada a um modelo específica dentro da própria classe do modelo, promovendo um design mais limpo e modular.
+    </p>
+    <h3>
+        Reutilização:&nbsp;
+    </h3>
+    <p style="margin-left: 40px;">
+        Métodos definidos no modelo podem ser facilmente reutilizados em diferentes partes da aplicação, como views, forms, e templates.
+    </p>
+    <h3>
+        Manutenção:
+    </h3>
+    <p style="margin-left: 40px;">
+        Facilita a manutenção e atualização da lógica de negócios, pois a lógica está centralizada e não espalhada pelo código.
+    </p>
+    <h3>
+        Facilitação do Teste:
+    </h3>
+    <p style="margin-left: 40px;">
+        Métodos de modelo podem ser facilmente testados de forma isolada, facilitando a escrita de testes automatizados.
+    </p>
+    <p>
+        &nbsp;
+    </p>
+
+</div>
+
+{% endblock titudos %}

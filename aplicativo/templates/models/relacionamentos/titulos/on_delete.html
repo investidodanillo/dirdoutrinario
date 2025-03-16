@@ -1,0 +1,257 @@
+{% extends 'models/relacionamentos/titulos/base.html' %}
+
+{% block titudos %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        max-width: 1000px;
+        margin: 20px auto;
+    }
+
+    h1 {
+        color: #333;
+        font-size: 24px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap;
+        /* Para quebras de linha automáticas */
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+
+<div class="container">
+    <h1>
+        on_delete</h1>
+    <p>
+        Em Django, o argumento <strong>on_delete</strong> &eacute; usado para definir o comportamento de um campo
+        <strong>ForeignKey</strong> ou <strong>OneToOneField</strong> quando o objeto relacionado &eacute; deletado.</p>
+    <p>
+        O valor do <strong>argumento on_delete</strong> define <strong>o que deve acontecer</strong> com os objetos
+        relacionados na tabela de refer&ecirc;ncia quando o objeto referenciado &eacute; removido.</p>
+    <p>
+        Essa op&ccedil;&atilde;o &eacute; crucial para manter a <strong>integridade dos dados</strong> e gerenciar
+        relacionamentos entre modelos.</p>
+    <p>
+        A op&ccedil;&atilde;o <strong>on_delete</strong> &eacute; definida em campos <strong>ForeignKey</strong>, que
+        estabelecem uma rela&ccedil;&atilde;o entre dois modelos. Quando o objeto referenciado &eacute; deletado, a
+        op&ccedil;&atilde;o <strong>on_delete</strong> determina o que deve acontecer com o objeto que cont&eacute;m a
+        chave estrangeira.</p>
+    <pre>
+<u>models.py</u>
+<code>
+
+from django.db import models
+
+class Tabela1(models.Model):
+    t1campo1 = models.CharField(max_length=100)
+    t1campo2 = models.IntegerField()
+
+class Tabela2(models.Model):
+    t2campo1 = models.ForeignKey(Tabela1, on_delete=models.CASCADE)
+    t2campo2 = models.CharField(max_length=100)
+</code>
+</pre>
+    <p>
+        Se um registro em Tabela1 for deletado, todos os registros em Tabela2 que referenciam esse registro
+        tamb&eacute;m ser&atilde;o deletados.</p>
+    <p>
+        Tabela1 &eacute; um modelo simples com dois campos:</p>
+    <ul>
+        <li style="margin-left: 35.4pt;">
+            <strong>t1campo1</strong>: Um campo de texto (CharField).
+        </li>
+        <li style="margin-left: 35.4pt;">
+            <strong>t1campo2</strong>: Um campo inteiro (IntegerField).
+        </li>
+    </ul>
+    <p>
+        Tabela2 &eacute; um modelo que tem uma chave estrangeira (ForeignKey) para Tabela1:</p>
+    <ul>
+        <li style="margin-left: 35.4pt;">
+            <strong>t2campo1</strong>: Uma chave estrangeira (<strong><span
+                    style="color:#006400;"><u>ForeignKey</u></span></strong>) que referencia Tabela1.
+        </li>
+        <li style="margin-left: 35.4pt;">
+            <strong>t2campo2</strong>: Um campo de texto (CharField).
+        </li>
+    </ul>
+    <p style="margin-left: 35.4pt;">
+        &nbsp;</p>
+    <h1>
+        on_delete=models.EFEITO</h1>
+    <ul>
+        <li>
+            <span style="color:#0000cd;">CASCADE: on_delete=models.CASCADE</span>
+        </li>
+        <li>
+            <span style="color:#0000cd;">PROTECT: on_delete=models.PROTECT</span>
+        </li>
+        <li>
+            <span style="color:#0000cd;">SET_NULL: on_delete=models.SET_NULL</span>
+        </li>
+        <li>
+            <span style="color:#0000cd;">SET_DEFAULT: on_delete=models.SET_DEFAULT</span>
+        </li>
+        <li>
+            <span style="color:#0000cd;">SET(): on_delete=models.SET</span>
+        </li>
+        <li>
+            <span style="color:#0000cd;">DO_NOTHING: on_delete=models.DO_NOTHING</span>
+        </li>
+    </ul>
+    <h3>
+        CASCADE: on_delete=models.CASCADE</h3>
+    <p>
+        Quando o objeto referenciado &eacute; deletado, todos os objetos que o referenciam tamb&eacute;m s&atilde;o
+        deletados. Isso &eacute; &uacute;til quando voc&ecirc; deseja que a exclus&atilde;o de um objeto principal
+        resulte na exclus&atilde;o autom&aacute;tica de todos os objetos dependentes.</p>
+    <p>
+        Neste exemplo, se um Author for deletado, todos os Book associados a ele tamb&eacute;m ser&atilde;o deletados.
+    </p>
+    <pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    author = models.ForeignKey(Author, on_delete=models.CASCADE)</code>
+</pre>
+    <h3>
+        PROTECT: on_delete=models.PROTECT</h3>
+    <p>
+        Impede a exclus&atilde;o do objeto referenciado se houver objetos que o referenciem. Uma exce&ccedil;&atilde;o
+        (<strong>ProtectedError</strong>) ser&aacute; lan&ccedil;ada se tentar deletar um objeto que ainda est&aacute;
+        sendo referenciado por outros.</p>
+    <p>
+        Neste caso, se tentar deletar um Author que est&aacute; sendo referenciado por algum Book, a
+        opera&ccedil;&atilde;o ser&aacute; bloqueada.</p>
+    <pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    author = models.ForeignKey(Author, on_delete=models.PROTECT)
+</code>
+</pre>
+    <h3>
+        SET_NULL: on_delete=models.SET_NULL</h3>
+    <p>
+        Quando o objeto referenciado &eacute; deletado, o campo que o referencia &eacute; definido como NULL. Isso
+        requer que o campo seja nullable (<code>null=True</code>).</p>
+    <p>
+        Aqui, se um Author for deletado, o campo <code>author</code> no Book ser&aacute; definido como NULL.</p>
+    <pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    author = models.ForeignKey(Author, null=True, on_delete=models.SET_NULL)
+</code>
+</pre>
+    <h3>
+        SET_DEFAULT: on_delete=models.SET_DEFAULT</h3>
+    <p>
+        Quando o objeto referenciado &eacute; deletado, o campo que o referencia &eacute; definido para seu valor
+        padr&atilde;o.</p>
+    <p>
+        Neste exemplo, se um Author for deletado, o campo <code>author</code> no Book ser&aacute; definido para um valor
+        padr&atilde;o, neste caso, <code>1</code>.</p>
+    <pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    author = models.ForeignKey(Author, on_delete=models.SET_DEFAULT, default=1)</code>
+</pre>
+    <h3>
+        SET(): on_delete=models.SET</h3>
+    <p>
+        Quando o objeto referenciado &eacute; deletado, o campo que o referencia &eacute; definido para o valor passado
+        para <code>SET()</code>.</p>
+    <p>
+        Neste exemplo, se um Author for deletado, o campo <code>author</code> no Book ser&aacute; definido para um valor
+        retornado pela fun&ccedil;&atilde;o passada para <code>SET</code>.</p>
+    <pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    author = models.ForeignKey(Author, on_delete=models.SET(lambda: some_author))
+</code>
+</pre>
+    <h3>
+        DO_NOTHING: on_delete=models.DO_NOTHING</h3>
+    <p>
+        N&atilde;o faz nada quando o objeto referenciado &eacute; deletado. Isso pode ser &uacute;til quando voc&ecirc;
+        quer implementar a l&oacute;gica de dele&ccedil;&atilde;o manualmente, mas geralmente deve ser evitado, pois
+        pode resultar em inconsist&ecirc;ncias no banco de dados.</p>
+    <p>
+        Aqui, se um Author for deletado, nada acontece com os Book que o referenciam.</p>
+    <pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    author = models.ForeignKey(Author, on_delete=models.DO_NOTHING)
+</code>
+</pre>
+</div>
+<p>
+    {% endblock titudos %}

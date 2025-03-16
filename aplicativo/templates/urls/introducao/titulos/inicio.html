@@ -1,0 +1,210 @@
+{% extends 'urls/introducao/titulos/base.html' %}
+
+{% block titudos %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        max-width: 1000px;
+        margin: 1px auto;
+    }
+    h1 {
+        color: #333;
+        font-size: 24px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap; /* Para quebras de linha automáticas */
+        font-family: 'Courier New', Courier, monospace;
+    }
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+
+<div class="container">
+    <h1>
+        Sistema de URLs</h1>
+    <p>
+        O sistema de URLs no Django &eacute; respons&aacute;vel por rotear as solicita&ccedil;&otilde;es HTTP (requests) para as views apropriadas.</p>
+    <p>
+        No Django, o sistema de URLs &eacute; fundamental para o roteamento e <strong>mapeamento de requisi&ccedil;&otilde;es HTTP para views correspondentes</strong>. Ele permite definir o comportamento das URLs e quais partes do c&oacute;digo Python s&atilde;o executadas ao acessar uma URL espec&iacute;fica.</p>
+    <p>
+        Para definir uma URL no Django, usa-se a fun&ccedil;&atilde;o <code>path()</code> ou <code>re_path()</code> dentro de uma lista chamada <code>urlpatterns</code>. Cada item da lista &eacute; uma rota que cont&eacute;m o caminho da URL e a view que ser&aacute; chamada.</p>
+        <ul>
+			<li>
+				<strong>re_path()</strong> &eacute; uma fun&ccedil;&atilde;o no Django usada para definir rotas de URL que utilizam express&otilde;es regulares (<strong>regex</strong>) para fazer o mapeamento.&nbsp;</li>
+			<li>
+				<strong>path()</strong> &eacute; mais simples e adequada para a maioria dos casos, o re_path() permite criar padr&otilde;es de URL mais complexos e flex&iacute;veis.</li>
+		</ul> 
+        
+        
+        <h2>
+			path(route, view, kwargs=None, name=None)</h2>
+		<div>
+			<p>Define uma rota para ser usada no roteamento de URLs do Django.</p></div>
+		<div>
+			<strong>Par&acirc;metros:</strong></div>
+		<ul>
+			<li>
+				<strong>route (str)</strong>: Uma string representando o padr&atilde;o de URL. Pode incluir conversores de path (exemplo: &#39;&lt;int:id&gt;/&#39;) e partes fixas (exemplo: &#39;detalhes/&#39;).</li>
+			<li>
+				<strong>view (callable):</strong> Uma fun&ccedil;&atilde;o, classe ou outro objeto cham&aacute;vel que ser&aacute; executado quando a URL correspondente for acessada. Normalmente, &eacute; uma view do Django.</li>
+			<li>
+				<strong>kwargs (dict, opcional)</strong>: Um dicion&aacute;rio de argumentos adicionais que ser&atilde;o passados &agrave; view como par&acirc;metros.</li>
+			<li>
+				<strong>name (str, opcional)</strong>: Um nome opcional para a URL. &Eacute; &uacute;til para criar refer&ecirc;ncias a URLs no c&oacute;digo e templates (usando o nome da URL ao inv&eacute;s de sua string diretamente).</li>
+		</ul>
+        <h2>
+			re_path(route, view, kwargs=None, name=None)</h2>
+		<div>
+			&nbsp; &nbsp; Define uma rota de URL usando express&otilde;es regulares.</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			<strong>Par&acirc;metros:</strong></div>
+		<ul>
+			<li>
+				<strong>route (str)</strong>: Uma string representando uma express&atilde;o regular que define o padr&atilde;o de URL.</li>
+			<li>
+				<strong>view (callable)</strong>: Uma fun&ccedil;&atilde;o, classe ou outro objeto cham&aacute;vel que ser&aacute; executado quando a URL correspondente for acessada. Normalmente, &eacute; uma view do Django.</li>
+			<li>
+				<strong>kwargs (dict, opcional)</strong>: Um dicion&aacute;rio de argumentos adicionais que ser&atilde;o passados &agrave; view como par&acirc;metros.</li>
+			<li>
+				<strong>name (str, opcional)</strong>: Um nome opcional para a URL. &Eacute; &uacute;til para criar refer&ecirc;ncias a URLs no c&oacute;digo e templates.</li>
+		</ul>
+        <h2>
+        Arquivo urls.py</h2>
+    <p>
+        Em um projeto Django, o arquivo principal de URLs &eacute; geralmente chamado de <strong>urls.py</strong>. Nele voc&ecirc; define as rotas (URLs) e mapeia essas rotas para as views.</p>
+   
+        <h2>Exemplo b&aacute;sico:</h2>
+<pre>
+<code>
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path(&#39;&#39;, views.index, name=&#39;index&#39;),
+    path(&#39;about/&#39;, views.about, name=&#39;about&#39;),
+    path(&#39;contact/&#39;, views.contact, name=&#39;contact&#39;),
+    path(&#39;detalhe/&lt;int:id&gt;/&#39;, views.detalhe, name=&#39;detalhe&#39;),  # URL com par&acirc;metro din&acirc;mico
+]
+</code></pre>
+    <ul>
+        <li>
+            <strong>path</strong> &eacute; uma fun&ccedil;&atilde;o que mapeia uma URL para uma view, definindo o caminho da URL. Recebe o caminho (string), a view associada e opcionalmente o nome da URL para uso em templates.</li>
+        <li>
+            <strong>&#39;&#39;</strong> indica a URL raiz.</li>
+        <li>
+            <strong>views.index, views.about, e views.contact</strong> s&atilde;o <strong>fun&ccedil;&otilde;es de view</strong> que ser&atilde;o chamadas quando a URL correspondente for acessada.</li>
+        <li>
+            <strong>name</strong> &eacute; um nome opcional atribu&iacute;do &agrave; URL, &uacute;til para referenci&aacute;-la em outras partes do c&oacute;digo ou em <strong>templates</strong>.</li>
+        <li>
+            <strong>Par&acirc;metros Din&acirc;micos</strong>: Dentro de <code>path()</code>, voc&ecirc; pode definir par&acirc;metros din&acirc;micos entre colchetes angulares <code>&lt;&gt;</code>. Por exemplo, <code>&lt;int:id&gt;</code> captura um n&uacute;mero inteiro da URL e o passa como argumento para a view.</li>
+    </ul>
+    <h2>
+        Namespaces</h2>
+    <p>
+        O Django permite o uso de namespaces para organizar URLs de diferentes apps dentro de um projeto. Isso &eacute; especialmente &uacute;til em projetos grandes onde v&aacute;rios aplicativos podem ter URLs semelhantes.</p>
+    <ul>
+        <li>
+            Um namespace &eacute; definido no <strong>urls.py do app</strong>.</li>
+        <li>
+            &Eacute; utilizado ao incluir as <strong>URLs do app</strong> no <strong>urls.py do projeto</strong> principal.</li>
+    </ul>
+    <h2>
+        <code>urls.py</code> do app</h2>
+    <pre>
+<code>
+from django.urls import path
+from . import views
+
+app_name = &#39;blog&#39;
+
+urlpatterns = [
+path(&#39;&#39;, views.post_list, name=&#39;post_list&#39;),
+path(&#39;<int:post_id>/&#39;, views.post_detail, name=&#39;post_detail&#39;),
+]
+</int:post_id></code></pre>
+    <h2>
+        URLs do projeto principal:</h2>
+    <pre>
+<code>
+from django.urls import path, include
+
+urlpatterns = [
+path(&#39;admin/&#39;, admin.site.urls),
+path(&#39;blog/&#39;, include(&#39;blog.urls&#39;)),
+]
+</code></pre>
+    <h2>
+        Incluindo URLs</h2>
+    <p>
+        <strong>include</strong> &eacute; utilizado para referenciar outras configura&ccedil;&otilde;es de URLs, geralmente vindas de apps instalados. Ele permite modularidade e separa&ccedil;&atilde;o de preocupa&ccedil;&otilde;es, facilitando a defini&ccedil;&atilde;o de URLs pr&oacute;prias para cada app.</p>
+    <h2>
+        Express&otilde;es Regulares</h2>
+    <p>
+        <strong>re_path()</strong> permite o uso de express&otilde;es regulares nas URLs, o que pode ser &uacute;til em casos complexos. No entanto, para URLs mais simples, <code>path()</code> &eacute; recomendado por ser mais leg&iacute;vel e f&aacute;cil de manter.</p>
+    <pre>
+<code>
+from django.urls import re_path
+from . import views
+
+urlpatterns = [
+re_path(r&#39;^detalhe/(?P&lt;slug&gt;[-\w]+)/$&#39;, views.detalhe, name=&#39;detalhe_slug&#39;),
+]
+</code></pre>
+    <h2>
+        Converters</h2>
+    <p>
+        Converters s&atilde;o tipos de rota predefinidos que podem ser usados no Django, como <strong>int, str, slug, uuid, e path</strong>. Aqui est&aacute; um exemplo:</p>
+    <pre>
+<code>
+from django.urls import path
+from . import views
+
+urlpatterns = [
+path(&#39;article/<int:year>/&#39;, views.year_archive),
+]
+</int:year></code></pre>
+    <p>
+        Neste caso, a URL <strong>/article/2023/</strong> capturaria 2023 como um inteiro e o passaria como argumento para a fun&ccedil;&atilde;o de view <strong>year_archive</strong>.</p>
+    <h2>
+        Redirecionamento com <code>reverse()</code></h2>
+<pre>
+<code>
+from django.urls import reverse
+from django.http import HttpResponseRedirect
+
+def redirecionar_para_detalhe(request, id):
+    url = reverse(&#39;detalhe&#39;, args=[id])  # Construindo a URL usando o nome &#39;detalhe&#39;
+    return HttpResponseRedirect(url)
+</code></pre>
+    <h2>
+        Boas Pr&aacute;ticas</h2>
+    <p>
+        Nomear suas URLs: Sempre use o par&acirc;metro <strong>name</strong> na fun&ccedil;&atilde;o <strong>path()</strong> para facilitar o uso de URLs nos templates e redirecionamentos.</p>
+</div>
+<p>
+    &nbsp;</p>
+{% endblock titudos %}

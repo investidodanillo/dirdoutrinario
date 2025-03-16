@@ -1,0 +1,140 @@
+{% extends 'djangoadmin/introducao/titulos/base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>
+			Configura&ccedil;&atilde;o Inicial</h1>
+		<p>
+			O Django Admin &eacute; habilitado por padr&atilde;o quando voc&ecirc; cria um projeto. Para acess&aacute;-lo:</p>
+		<div>
+			<h2>
+				Ativando o Django Admin em <span style="color:#800080;"><strong>settings.py.</strong></span></h2>
+			<ul>
+				<li>
+					Adicionar <span style="color:#800080;"><strong>django.contrib.admin</strong></span> &agrave; lista de <span style="color:#800080;"><strong>INSTALLED_APPS</strong></span> no settings.py.</li>
+                    <div>
+                        <pre>
+                        <code>
+<u>projeto\settings.py_______________________________</u>
+# Application definition
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+</code>
+</pre>
+</div>
+                    <li>
+					Incluir a <strong><span style="color:#008000;">URL do admin</span></strong> no arquivo <strong>urls.py do projeto</strong>: <strong><span style="color:#006400;">path(&#39;admin/&#39;, admin.site.urls).</span></strong></li>
+                    <div>
+                        <pre>
+        <code>
+<u>dirprojeto\projeto\urls.py_______________________________</u>
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path(&#39;admin/&#39;, admin.site.urls),
+    ]</code>
+</pre>
+                    </div>
+                </ul>
+			
+			<h2>
+				Registrando Modelos</h2>
+			<div>
+				Para que seus modelos apare&ccedil;am no Django Admin, voc&ecirc; precisa registr&aacute;-los. Isso &eacute; feito no arquivo admin.py do aplicativo:</div>
+			<div>
+				<pre>
+<code>
+<u>aplicativo\admin.py_______________________________</u>
+from django.contrib import admin
+from .models import MeuModelo, Produto2, Loja, Endereco, Funcionario, Conta, Cliente
+
+admin.site.register(MeuModelo)
+admin.site.register(Produto2)
+admin.site.register(Loja)
+admin.site.register(Endereco)
+admin.site.register(Funcionario)
+admin.site.register(Conta)
+admin.site.register(Cliente)
+</code>
+</pre>
+			</div>
+			<h2>
+				Criando um <strong><span style="color:#4b0082;">Superusu&aacute;rio, um administrador</span></strong>:</h2>
+			<ul>
+				<li>
+					$$ <span style="color:#000080;">python manage.py createsuperuser</span> para criar um administrador.</li>
+			</ul>
+			<p>
+				Verificando o admin.</p>
+			<ul>
+				<li>
+					python manage.py runserver</li>
+			</ul>
+			<p>
+				Acessando o admin.</p>
+			<ul>
+				<li>
+					http://localhost:8000/admin</li>
+			</ul>
+			<p>
+				[]</p>
+			<h2>
+				&nbsp;</h2>
+		
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

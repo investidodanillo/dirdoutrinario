@@ -1,0 +1,168 @@
+{% extends 'imputs\ModelForms\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+<h1>
+    Integra&ccedil;&atilde;o com Views</h1>
+<p>
+    Os <code>ModelForms</code> podem ser usados tanto em <strong>Function-Based Views (FBVs)</strong> quanto em <strong>Class-Based Views (CBVs)</strong>, permitindo uma integra&ccedil;&atilde;o eficaz para criar e atualizar dados no Django. Abaixo, exploramos como usar <code>ModelForms</code> em ambos os contextos.</p>
+<h2>
+    1. Uso de Model Forms em Function-Based Views (FBVs)</h2>
+<p>
+    Em uma FBV, o <code>ModelForm</code> pode ser utilizado para processar dados enviados pelo cliente e salvar ou atualizar registros no banco de dados.</p>
+<h3>
+    Exemplo: Criando um registro com FBV</h3>
+<pre>
+<code>
+from django.shortcuts import render, redirect
+from .forms import Tabela1Form
+
+def criar_tabela1(request):
+    if request.method == &#39;POST&#39;:
+        form = Tabela1Form(request.POST)
+        if form.is_valid():
+            form.save()  # Salva a nova inst&acirc;ncia no banco de dados
+            return redirect(&#39;sucesso&#39;)
+    else:
+        form = Tabela1Form()
+    return render(request, &#39;tabela1_form.html&#39;, {&#39;form&#39;: form})
+</code></pre>
+<h3>
+    Exemplo: Atualizando um registro com FBV</h3>
+<pre>
+<code>from django.shortcuts import get_object_or_404
+
+def atualizar_tabela1(request, id):
+    instancia = get_object_or_404(Tabela1, id=id)
+    if request.method == &#39;POST&#39;:
+        form = Tabela1Form(request.POST, instance=instancia)
+        if form.is_valid():
+            form.save()  # Atualiza a inst&acirc;ncia existente
+        return redirect(&#39;sucesso&#39;)
+    else:
+        form = Tabela1Form(instance=instancia)
+    return render(request, &#39;tabela1_form.html&#39;, {&#39;form&#39;: form})
+</code></pre>
+<h2>
+    2. Uso de Model Forms em Class-Based Views (CBVs)</h2>
+<p>
+    CBVs como <code>CreateView</code> e <code>UpdateView</code> fornecem uma abordagem simplificada para lidar com <code>ModelForms</code>, encapsulando boa parte da l&oacute;gica padr&atilde;o de cria&ccedil;&atilde;o e atualiza&ccedil;&atilde;o.</p>
+<h3>
+    Exemplo: Usando <code>CreateView</code></h3>
+<pre>
+<code>
+from django.views.generic.edit import CreateView
+from .models import Tabela1
+from .forms import Tabela1Form
+
+class Tabela1CreateView(CreateView):
+    model = Tabela1
+    form_class = Tabela1Form
+    template_name = &#39;tabela1_form.html&#39;
+    success_url = &#39;/sucesso/&#39;
+</code></pre>
+<h3>
+    Exemplo: Usando <code>UpdateView</code></h3>
+<pre>
+<code>
+from django.views.generic.edit import UpdateView
+
+class Tabela1UpdateView(UpdateView):
+    model = Tabela1
+    form_class = Tabela1Form
+    template_name = &#39;tabela1_form.html&#39;
+    success_url = &#39;/sucesso/&#39;
+</code></pre>
+<h2>
+    3. Manipula&ccedil;&atilde;o de Formul&aacute;rios Enviados com <code>request.POST</code></h2>
+<p>
+    Seja em FBVs ou CBVs, os dados do formul&aacute;rio s&atilde;o enviados via <code>POST</code> e processados conforme o exemplo abaixo:</p>
+<h3>
+    Passos Gerais:</h3>
+<ol>
+    <li>
+        Verifique se o m&eacute;todo da requisi&ccedil;&atilde;o &eacute; <code>POST</code>.</li>
+    <li>
+        Crie uma inst&acirc;ncia do formul&aacute;rio com os dados de <code>request.POST</code>.</li>
+    <li>
+        Valide o formul&aacute;rio com <code>is_valid()</code>.</li>
+    <li>
+        Salve o formul&aacute;rio ou retorne erros, conforme necess&aacute;rio.</li>
+</ol>
+<h3>
+    Exemplo com <code>request.POST</code></h3>
+<pre>
+<code>
+def processar_formulario(request):
+    if request.method == &#39;POST&#39;:
+        form = Tabela1Form(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect(&#39;sucesso&#39;)
+        else:
+            return render(request, &#39;tabela1_form.html&#39;, {&#39;form&#39;: form})
+    else:
+        form = Tabela1Form()
+    return render(request, &#39;tabela1_form.html&#39;, {&#39;form&#39;: form})
+</code></pre>
+<h2>
+    Resumo</h2>
+<p>
+    Os <code>ModelForms</code> oferecem uma integra&ccedil;&atilde;o fluida com FBVs e CBVs, tornando o desenvolvimento de formul&aacute;rios baseado em modelos mais eficiente e menos repetitivo. Usar as CBVs &eacute; especialmente &uacute;til para projetos que seguem uma estrutura consistente e se beneficiam da reutiliza&ccedil;&atilde;o de l&oacute;gica padr&atilde;o.</p>
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

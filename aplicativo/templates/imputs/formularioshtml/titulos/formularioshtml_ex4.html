@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listar Tabelas</title>
+</head>
+<body>
+    <h1>Listar Tabelas do Banco de Dados</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Exibir Tabelas</button>
+    </form>
+
+    {% if tables %}
+        <h2>Tabelas no Banco de Dados:</h2>
+        <ul>
+            {% for table in tables %}
+                <li>{{ table }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Nenhuma tabela exibida. Clique no botão para carregar.</p>
+    {% endif %}
+</body>
+</html>

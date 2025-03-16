@@ -1,0 +1,77 @@
+{% extends 'shell\introducao\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+        <h1>
+			Consultas Complexas</h1>
+		<p>
+			A API do ORM do Django permite a execu&ccedil;&atilde;o de consultas mais complexas, como buscas por rela&ccedil;&otilde;es, agrega&ccedil;&otilde;es e anota&ccedil;&otilde;es:</p>
+
+<pre>
+<u>TERMINAL</u>
+<U>python manage.py shell</U>
+<code>
+from django.db.models import Count
+
+result = MyModel.objects.annotate(num_related=Count('related_field')).filter(num_related__gt=0)
+    
+</code>
+</pre>
+
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

@@ -1,0 +1,318 @@
+{% extends 'imputs/FormulariosSimples/titulos/base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+<h1 data-sourcepos="1:1-1:315">
+    <strong style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; box-sizing: border-box; font-family: Arial, sans-serif; background-color: rgb(255, 255, 255);">Renderizando Formul&aacute;rios no Template</strong></h1>
+<p data-sourcepos="1:1-1:315">
+    Em Python com Django, a renderiza&ccedil;&atilde;o de formul&aacute;rios em templates &eacute; o processo de exibir o formul&aacute;rio HTML na p&aacute;gina web para que o usu&aacute;rio possa interagir com ele. Quando voc&ecirc; trabalha com formul&aacute;rios simples (<code>forms.Form</code>) no Django, existem v&aacute;rias maneiras de renderizar esses formul&aacute;rios nos seus templates HTML.</p>
+<h2 data-sourcepos="3:1-3:41">
+    <strong>Renderizando Formul&aacute;rios no Template:</strong></h2>
+<p data-sourcepos="5:1-5:174">
+    O processo b&aacute;sico envolve passar a inst&acirc;ncia do formul&aacute;rio da sua view para o template e, em seguida, usar tags de template do Django para renderizar os campos do formul&aacute;rio.</p>
+<p data-sourcepos="7:1-7:45">
+    <strong>1. Passando o Formul&aacute;rio para o Template:</strong></p>
+<p data-sourcepos="9:1-9:108">
+    Na sua view (arquivo <code>views.py</code>), voc&ecirc; instancia o formul&aacute;rio e o passa para o template atrav&eacute;s do contexto:</p>
+<div _ngcontent-ng-c3526685799="" class="code-block ng-tns-c3526685799-98 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_b07ae81417ed7f80&quot;,&quot;c_8441741a4b6c865c&quot;,null,&quot;rc_352f98ed2c767e87&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]">
+    <div _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-98 formatted-code-block-internal-container">
+        <div _ngcontent-ng-c3526685799="" class="animated-opacity ng-tns-c3526685799-98">
+           <div>
+<pre>
+<u>views.py</u>
+<code>
+from django.shortcuts import render
+from .forms import MeuFormulario
+
+def minha_view(request):
+    if request.method == &#39;POST&#39;:
+        form = MeuFormulario(request.POST)  # Formul&aacute;rio enviado
+        if form.is_valid():
+            # Processar os dados do formul&aacute;rio
+            # Exemplo: salvar no banco de dados ou enviar um email
+            pass
+    else:
+        <strong><span style="color:#afeeee;">form</span></strong> = MeuFormulario()  # Novo formul&aacute;rio em branco
+
+    <strong><span style="color:#add8e6;">return</span></strong> render(request, &#39;meu_template.html&#39;, {&#39;form&#39;: <strong><span style="color:#afeeee;">form</span></strong>})
+
+</code>
+</pre>
+            </div>
+        </div>
+    </div>
+</div>
+<p data-sourcepos="26:1-26:31">
+    <strong><h2>2. Uso de Tags de Template:</h2></strong></p>
+    <a href="http://127.0.0.1:8000/formulariossimples_ex4/">http://127.0.0.1:8000/formulariossimples_ex4/</a>"
+<p data-sourcepos="28:1-28:104">
+    Dentro do seu template HTML (<code>meu_template.html</code>), voc&ecirc; tem algumas op&ccedil;&otilde;es para renderizar o formul&aacute;rio:</p>
+<ul data-sourcepos="30:1-92:0">
+    <li data-sourcepos="30:1-39:0">
+        <div data-sourcepos="30:5-30:161">
+            <strong><span style="font-size:16px;"><code>&#123;&#123; form.as_p }}</code></span>:</strong> Renderiza cada campo do formul&aacute;rio dentro de um par&aacute;grafo (<code>&lt;p&gt;</code>). Esta &eacute; a maneira mais r&aacute;pida e simples para formul&aacute;rios b&aacute;sicos.</div>
+        <response-element ng-version="0.0.0-PLACEHOLDER"><code-block _nghost-ng-c3526685799="" class="ng-tns-c3526685799-99 ng-star-inserted">
+        <div _ngcontent-ng-c3526685799="" class="code-block ng-tns-c3526685799-99 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_b07ae81417ed7f80&quot;,&quot;c_8441741a4b6c865c&quot;,null,&quot;rc_352f98ed2c767e87&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]">
+            <div _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-99 formatted-code-block-internal-container">
+                <div _ngcontent-ng-c3526685799="" class="animated-opacity ng-tns-c3526685799-99">
+                    <pre _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-99">
+<code _ngcontent-ng-c3526685799="" class="code-container ng-tns-c3526685799-99 formatted" data-sourcepos="32:5-38:14" data-test-id="code-content" role="text">&lt;form method=&quot;post&quot;&gt;
+&#123;% csrf_token %&#125; &#123;# Token CSRF obrigat&oacute;rio #&#125;
+&#123;&#123; form.as_p &#125;&#125;
+&lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+                </div>
+            </div>
+        </div>
+        </code-block></response-element></li>
+    <li data-sourcepos="40:1-51:0">
+        <p data-sourcepos="40:5-40:127">
+            <span style="font-size:16px;"><strong><code>&#123;&#123; form.as_ul }}</code>:</strong></span> Renderiza cada campo do formul&aacute;rio dentro de um item de lista n&atilde;o ordenada (<code>&lt;ul&gt;</code> e <code>&lt;li&gt;</code>).</p>
+        <response-element ng-version="0.0.0-PLACEHOLDER"><code-block _nghost-ng-c3526685799="" class="ng-tns-c3526685799-100 ng-star-inserted">
+        <div _ngcontent-ng-c3526685799="" class="code-block ng-tns-c3526685799-100 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_b07ae81417ed7f80&quot;,&quot;c_8441741a4b6c865c&quot;,null,&quot;rc_352f98ed2c767e87&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]">
+            <div _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-100 formatted-code-block-internal-container">
+                <div _ngcontent-ng-c3526685799="" class="animated-opacity ng-tns-c3526685799-100">
+                    <pre _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-100">
+<code _ngcontent-ng-c3526685799="" class="code-container ng-tns-c3526685799-100 formatted" data-sourcepos="42:5-50:14" data-test-id="code-content" role="text">&lt;form method=&quot;post&quot;&gt;
+&#123;% csrf_token %}
+&lt;ul&gt;
+&#123;&#123; form.as_ul }}
+&lt;/ul&gt;
+&lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+                </div>
+            </div>
+        </div>
+        </code-block></response-element></li>
+    <li data-sourcepos="52:1-63:0">
+        <p data-sourcepos="52:5-52:123">
+            <strong><span style="font-size:16px;"><code>&#123;&#123; form.as_table }}</code></span>:</strong> Renderiza cada campo do formul&aacute;rio dentro de uma linha de tabela (<code>&lt;table&gt;</code> e <code>&lt;tr&gt;</code>).</p>
+        <response-element ng-version="0.0.0-PLACEHOLDER"><code-block _nghost-ng-c3526685799="" class="ng-tns-c3526685799-101 ng-star-inserted">
+        <div _ngcontent-ng-c3526685799="" class="code-block ng-tns-c3526685799-101 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_b07ae81417ed7f80&quot;,&quot;c_8441741a4b6c865c&quot;,null,&quot;rc_352f98ed2c767e87&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]">
+            <div _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-101 formatted-code-block-internal-container">
+                <div _ngcontent-ng-c3526685799="" class="animated-opacity ng-tns-c3526685799-101">
+                    <pre _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-101">
+<code _ngcontent-ng-c3526685799="" class="code-container ng-tns-c3526685799-101 formatted" data-sourcepos="54:5-62:14" data-test-id="code-content" role="text">&lt;form method=&quot;post&quot;&gt;
+&#123;% csrf_token %}
+&lt;table&gt;
+&#123;&#123; form.as_table }}
+&lt;/table&gt;
+&lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+                </div>
+            </div>
+        </div>
+        </code-block></response-element></li>
+    <li data-sourcepos="64:1-92:0">
+        <div data-sourcepos="64:5-64:137">
+            <span style="font-size:16px;"><strong>Renderiza&ccedil;&atilde;o Manual (Mais Controle):</strong></span> Voc&ecirc; pode renderizar cada campo individualmente para ter controle total sobre o layout HTML.</div>
+        <response-element ng-version="0.0.0-PLACEHOLDER"><code-block _nghost-ng-c3526685799="" class="ng-tns-c3526685799-102 ng-star-inserted">
+        <div _ngcontent-ng-c3526685799="" class="code-block ng-tns-c3526685799-102 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_b07ae81417ed7f80&quot;,&quot;c_8441741a4b6c865c&quot;,null,&quot;rc_352f98ed2c767e87&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]">
+            <div _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-102 formatted-code-block-internal-container">
+                <div _ngcontent-ng-c3526685799="" class="animated-opacity ng-tns-c3526685799-102">
+                    <pre _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-102">
+<code _ngcontent-ng-c3526685799="" class="code-container ng-tns-c3526685799-102 formatted" data-sourcepos="66:5-84:14" data-test-id="code-content" role="text">&lt;form method=&quot;post&quot;&gt;
+&#123;% csrf_token %}
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label for=&quot;&#123;&#123; form.nome.id_for_label }}&quot;&gt;&#123;&#123; form.nome.label }}&lt;/label&gt;
+&#123;&#123; form.nome }}
+&#123;% if form.nome.errors %}
+    &lt;div class=&quot;alert alert-danger&quot;&gt;
+        &#123;&#123; form.nome.errors }}
+    &lt;/div&gt;
+&#123;% endif %}
+&lt;/div&gt;
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label for=&quot;&#123;&#123; form.email.id_for_label }}&quot;&gt;&#123;&#123; form.email.label }}&lt;/label&gt;
+&#123;&#123; form.email }}
+&lt;/div&gt;
+&lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+                </div>
+            </div>
+        </div>
+        </code-block></response-element>
+        <p data-sourcepos="86:5-86:41">
+            Neste exemplo de renderiza&ccedil;&atilde;o manual:</p>
+        <ul data-sourcepos="88:5-92:0">
+            <li data-sourcepos="88:5-88:86">
+                <strong><code>&#123;&#123; form.nome }}</code></strong> renderiza o campo <code>nome</code> com seu widget HTML correspondente.</li>
+            <li data-sourcepos="89:5-89:60">
+                <strong><code>&#123;&#123; form.nome.label }}</code> </strong>renderiza o r&oacute;tulo do campo.</li>
+            <li data-sourcepos="90:5-90:88">
+                <strong><code>&#123;&#123; form.nome.errors }}</code></strong> renderiza quaisquer erros de valida&ccedil;&atilde;o para esse campo.</li>
+            <li data-sourcepos="91:5-92:0">
+                <strong><code>&#123;&#123; form.nome.id_for_label }}</code> </strong>gera o ID correto para o atributo <code>for</code> do elemento <code>&lt;label&gt;</code>, garantindo a acessibilidade.</li>
+        </ul>
+    </li>
+</ul>
+<p data-sourcepos="93:1-93:65">
+    <strong><h2>3. Personaliza&ccedil;&atilde;o da Renderiza&ccedil;&atilde;o de Formul&aacute;rios no Template:</h2></strong></p>
+<p data-sourcepos="95:1-95:129">
+    A renderiza&ccedil;&atilde;o manual oferece a maior flexibilidade para personalizar a apar&ecirc;ncia do seu formul&aacute;rio. Aqui est&atilde;o algumas t&eacute;cnicas:</p>
+<ul data-sourcepos="97:1-104:0">
+    <li data-sourcepos="97:1-98:0">
+        <p data-sourcepos="97:5-97:381">
+            <strong>Adicionando Classes CSS:</strong> Voc&ecirc; pode adicionar classes CSS diretamente aos elementos renderizados usando atributos HTML nos widgets do formul&aacute;rio (como visto na resposta anterior) ou adicionando classes diretamente no template, envolvendo o campo em uma <code>div</code> e aplicando a classe nela. A primeira op&ccedil;&atilde;o &eacute; mais recomendada, pois mant&eacute;m a l&oacute;gica de apresenta&ccedil;&atilde;o no formul&aacute;rio.</p>
+    </li>
+    <li data-sourcepos="99:1-100:0">
+        <p data-sourcepos="99:5-99:230">
+            <strong>Estrutura HTML Personalizada:</strong> Voc&ecirc; tem controle total sobre a estrutura HTML ao renderizar os campos manualmente. Pode usar <code>div</code>s, <code>span</code>s, tabelas ou qualquer outro elemento HTML para organizar o formul&aacute;rio como desejar.</p>
+    </li>
+    <li data-sourcepos="101:1-102:0">
+        <p data-sourcepos="101:5-101:290">
+            <strong>Tratamento de Erros:</strong> Exibir mensagens de erro de forma clara &eacute; crucial para a experi&ecirc;ncia do usu&aacute;rio. O exemplo de renderiza&ccedil;&atilde;o manual acima demonstra como exibir erros de um campo espec&iacute;fico. Voc&ecirc; tamb&eacute;m pode exibir erros globais do formul&aacute;rio usando <code>&#123;&#123; form.non_field_errors }}</code>.</p>
+    </li>
+    <li data-sourcepos="103:1-104:0">
+        <p data-sourcepos="103:5-103:224">
+            <strong>Usando <code>&#123;&#123; form.hidden_fields }}</code>:</strong> Para campos ocultos no seu formul&aacute;rio, use <code>&#123;&#123; form.hidden_fields }}</code> para renderiz&aacute;-los. Isso &eacute; importante para o funcionamento correto do Django, principalmente para o token CSRF.</p>
+    </li>
+</ul>
+<p data-sourcepos="105:1-105:39">
+    <strong><h2>Exemplo Completo (Combinando tudo):</h2></strong></p>
+<p data-sourcepos="107:1-107:15">
+    <strong><code>forms.py</code>:</strong></p>
+<div _ngcontent-ng-c3526685799="" class="code-block ng-tns-c3526685799-103 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_b07ae81417ed7f80&quot;,&quot;c_8441741a4b6c865c&quot;,null,&quot;rc_352f98ed2c767e87&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]">
+    <div _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-103 formatted-code-block-internal-container">
+        <div _ngcontent-ng-c3526685799="" class="animated-opacity ng-tns-c3526685799-103">
+            <pre _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-103">
+<code _ngcontent-ng-c3526685799="" class="code-container ng-tns-c3526685799-103 formatted" data-sourcepos="109:1-116:122" data-test-id="code-content" role="text"><span class="hljs-keyword"><span class="citation-0">from</span></span><span class="citation-0"> django </span><span class="hljs-keyword"><span class="citation-0">import</span></span><span class="citation-0"> forms
+
+</span><span class="hljs-class"><span class="hljs-keyword"><span class="citation-0">class</span></span><span class="citation-0"> </span><span class="hljs-title"><span class="citation-0">ContatoForm</span></span><span class="citation-0">(</span><span class="hljs-params"><span class="citation-0">forms.Form</span></span><span class="citation-0">):</span></span><span class="citation-0">
+nome = forms.CharField(label=</span><span class="hljs-string"><span class="citation-0">&#39;Nome&#39;</span></span><span class="citation-0">, widget=forms.</span><span class="citation-0 citation-1">TextInput(attrs=&#123;</span><span class="hljs-string"><span class="citation-0 citation-1">&#39;class&#39;</span></span><span class="citation-0 citation-1 citation-end-0">:</span><span class="citation-1"> </span><span class="hljs-string"><span class="citation-1">&#39;form-control&#39;</span></span><span class="citation-1">}))
+email = forms.EmailField(label=</span><span class="hljs-string"><span class="citation-1">&#39;Email&#39;</span></span><span class="citation-1">, widget=forms.EmailInput(attrs=&#123;</span><span class="hljs-string"><span class="citation-1">&#39;class&#39;</span></span><span class="citation-1">: </span><span class="hljs-string"><span class="citation-1">&#39;form-control&#39;</span></span><span class="citation-1 citation-end-1">}))
+mensagem</span> = forms.CharField(label=<span class="hljs-string">&#39;Mensagem&#39;</span>, widget=forms.Textarea(attrs=&#123;<span class="hljs-string">&#39;class&#39;</span>: <span class="hljs-string">&#39;form-control&#39;</span>, <span class="hljs-string">&#39;rows&#39;</span>: <span class="hljs-number">4</span>}))
+</code></pre>
+        </div>
+    </div>
+</div>
+<p data-sourcepos="118:1-118:15">
+    <strong><code>views.py</code>:</strong></p>
+<div _ngcontent-ng-c3526685799="" class="code-block ng-tns-c3526685799-104 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_b07ae81417ed7f80&quot;,&quot;c_8441741a4b6c865c&quot;,null,&quot;rc_352f98ed2c767e87&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]">
+    <div _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-104 formatted-code-block-internal-container">
+        <div _ngcontent-ng-c3526685799="" class="animated-opacity ng-tns-c3526685799-104">
+            <pre _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-104">
+<code _ngcontent-ng-c3526685799="" class="code-container ng-tns-c3526685799-104 formatted" data-sourcepos="120:1-133:58" data-test-id="code-content" role="text"><span class="hljs-keyword">from</span> django.shortcuts <span class="hljs-keyword">import</span> render
+<span class="hljs-keyword"><span class="citation-2">from</span></span><span class="citation-2"> .forms </span><span class="hljs-keyword"><span class="citation-2">import</span></span><span class="citation-2"> ContatoForm
+
+</span><span class="hljs-function"><span class="hljs-keyword"><span class="citation-2">def</span></span><span class="citation-2"> </span><span class="hljs-title"><span class="citation-2">contato</span></span><span class="citation-2">(</span><span class="hljs-params"><span class="citation-2">request</span></span><span class="citation-2">):</span></span><span class="citation-2">
+</span><span class="hljs-keyword"><span class="citation-2">if</span></span><span class="citation-2"> request.method == </span><span class="hljs-string"><span class="citation-2">&#39;POST&#39;</span></span><span class="citation-2">:
+form = ContatoForm(request.POST)
+</span><span class="hljs-keyword"><span class="citation-2">if</span></span><span class="citation-2 citation-end-2"> form.is_valid():</span>
+    <span class="hljs-comment"># Processar os dados</span>
+    <span class="hljs-keyword">pass</span>
+<span class="hljs-keyword">else</span>:
+form = ContatoForm()
+<span class="hljs-keyword">return</span> render(request, <span class="hljs-string">&#39;contato.html&#39;</span>, &#123;<span class="hljs-string">&#39;form&#39;</span>: form})
+</code></pre>
+        </div>
+    </div>
+</div>
+<p data-sourcepos="135:1-135:19">
+    <strong><code>contato.html</code>:</strong></p>
+<div _ngcontent-ng-c3526685799="" class="code-block ng-tns-c3526685799-105 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_b07ae81417ed7f80&quot;,&quot;c_8441741a4b6c865c&quot;,null,&quot;rc_352f98ed2c767e87&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]">
+    <div _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-105 formatted-code-block-internal-container">
+        <div _ngcontent-ng-c3526685799="" class="animated-opacity ng-tns-c3526685799-105">
+            <pre _ngcontent-ng-c3526685799="" class="ng-tns-c3526685799-105">
+<code _ngcontent-ng-c3526685799="" class="code-container ng-tns-c3526685799-105 formatted" data-sourcepos="137:1-175:10" data-test-id="code-content" role="text">&lt;h1&gt;Formul&aacute;rio de Contato&lt;/h1&gt;
+&lt;<span class="citation-3 citation-end-3">form method=&quot;post&quot;&gt;
+&#123;% csrf_token %}
+&#123;% if form.non_field_errors %}
+&lt;div class=&quot;alert alert-danger&quot;&gt;
+    &#123;&#123; form.non_field_errors }}
+&lt;/div&gt;
+&#123;% endif %}
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label for=&quot;&#123;&#123; form.nome.id_for_label</span> }}&quot;&gt;Nome:&lt;/label&gt;
+&#123;&#123; form.nome }}
+&#123;% if form.nome.errors %}
+    &lt;div class=&quot;alert alert-danger&quot;&gt;
+        &#123;&#123; form.nome.errors }}
+    &lt;/div&gt;
+&#123;% endif %}
+&lt;/div&gt;
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label for=&quot;&#123;&#123; form.email.id_for_label }}&quot;&gt;Email:&lt;/label&gt;
+&#123;&#123; form.email }}
+ &#123;% if form.email.errors %}
+    &lt;div class=&quot;alert alert-danger&quot;&gt;
+        &#123;&#123; form.email.errors }}
+    &lt;/div&gt;
+&#123;% endif %}
+&lt;/div&gt;
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label for=&quot;&#123;&#123; form.mensagem.id_for_label }}&quot;&gt;Mensagem:&lt;/label&gt;
+&#123;&#123; form.mensagem }}
+ &#123;% if form.mensagem.errors %}
+    &lt;div class=&quot;alert alert-danger&quot;&gt;
+        &#123;&#123; form.mensagem.errors }}
+    &lt;/div&gt;
+&#123;% endif %}
+&lt;/div&gt;
+&lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+        </div>
+    </div>
+</div>
+<p>
+    <response-element ng-version="0.0.0-PLACEHOLDER"><code-block _nghost-ng-c3526685799="" class="ng-tns-c3526685799-98 ng-star-inserted"></code-block></response-element><response-element ng-version="0.0.0-PLACEHOLDER"><code-block _nghost-ng-c3526685799="" class="ng-tns-c3526685799-103 ng-star-inserted"></code-block></response-element><response-element ng-version="0.0.0-PLACEHOLDER"><code-block _nghost-ng-c3526685799="" class="ng-tns-c3526685799-104 ng-star-inserted"></code-block></response-element><response-element ng-version="0.0.0-PLACEHOLDER"><code-block _nghost-ng-c3526685799="" class="ng-tns-c3526685799-105 ng-star-inserted"></code-block></response-element></p>
+<p data-sourcepos="177:1-177:280">
+    Este exemplo demonstra a renderiza&ccedil;&atilde;o manual com tratamento de erros espec&iacute;ficos de campo e erros n&atilde;o relacionados a campos espec&iacute;ficos (<code>form.non_field_errors</code>). Usando essas t&eacute;cnicas, voc&ecirc; pode criar formul&aacute;rios com layouts personalizados e uma &oacute;tima experi&ecirc;ncia para o usu&aacute;rio.</p>
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

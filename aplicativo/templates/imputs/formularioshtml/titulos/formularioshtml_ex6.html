@@ -1,0 +1,45 @@
+<!-- FORMULÁRIO DE BUSCA -->
+<form method="POST" action="">
+    {% csrf_token %}
+    <label for="campo1_id"><h1>Campo 1:</h1></label>
+    <input type="text" id="campo1_id" name="campo1_name" placeholder="Digite o termo para buscar" required>   
+    <button type="submit">BUSCAR</button>
+</form>
+<!-- FIM DO FORMULÁRIO -->
+
+<!-- RESULTADO DA BUSCA -->
+<h1>Registros Filtrados</h1>
+<p>Exibindo registros onde o campo <strong>campo1</strong> contém o termo pesquisado.</p>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Campo 1</th>
+            <th scope="col">Campo 2</th>
+            <th scope="col">Campo 3</th>
+            <th scope="col">Campo 4</th>
+            <th scope="col">DETALHES</th>
+            <th scope="col">EDITAR</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if registros %}
+            {% for registro in registros %}
+            <tr>
+                <td>{{ registro.id }}</td>
+                <td>{{ registro.campo1 }}</td>
+                <td>{{ registro.campo2 }}</td>
+                <td>{{ registro.campo3 }}</td>
+                <td>{{ registro.campo4 }}</td>
+                <td><a href="{% url 'imputs:formularioshtml_ex7b' registro.id %}">Detalhar</a></td>
+                <td><a href="{% url 'imputs:formularioshtml_ex8' registro.id %}">Editar</a></td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="5" style="text-align: center;">Nenhum registro encontrado.</td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>

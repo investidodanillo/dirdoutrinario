@@ -1,0 +1,145 @@
+{% extends 'urls\converters\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+<h1>
+    CONVERTERS em URLs, Personalizados
+</h1>
+<div><p>
+    No Django, os converters s&atilde;o usados em URLs para capturar e validar segmentos de URLs de acordo com determinados tipos de dados. Eles s&atilde;o parte importante do sistema de roteamento de URLs, que permite ao framework capturar dados nas URLs e pass&aacute;-los como par&acirc;metros para as views. O Django j&aacute; fornece alguns <strong>converters embutidos como int, slug, str, e uuid</strong>. Por&eacute;m, em alguns casos, pode ser necess&aacute;rio criar <strong>converters personalizados</strong>, especialmente quando voc&ecirc; precisa de um formato ou valida&ccedil;&atilde;o mais espec&iacute;fica que n&atilde;o &eacute; coberta pelos converters padr&otilde;es.
+</p>
+</div>
+<div><p>
+    Os converters personalizados oferecem flexibilidade e controle sobre como os par&acirc;metros de URL s&atilde;o tratados no Django. Eles s&atilde;o uma excelente solu&ccedil;&atilde;o quando voc&ecirc; precisa de uma valida&ccedil;&atilde;o mais espec&iacute;fica ou deseja capturar dados em formatos n&atilde;o suportados pelos converters padr&atilde;o. Utiliz&aacute;-los permite criar URLs mais limpas e eficientes, al&eacute;m de melhorar a organiza&ccedil;&atilde;o e legibilidade do c&oacute;digo.
+</p></div>
+<div>
+    &nbsp;
+</div>
+<h2>
+    Como Criar Converters Personalizados
+</h2>
+<div>
+    Se voc&ecirc; precisar de um converter personalizado, o Django permite <strong>criar um novo tipo de converter</strong> e <strong>registr&aacute;-lo</strong> usando a fun&ccedil;&atilde;o <strong>register_converter</strong>. O processo envolve duas etapas:
+</div>
+<div>
+    &nbsp;
+</div>
+<div>
+    <strong>Criar a Classe do Converter</strong>: A classe do converter deve definir dois m&eacute;todos:
+</div>
+<ul>
+    <li>
+        <strong>to_python(value)</strong>: Define como o valor da URL ser&aacute; convertido para um objeto Python. Isso geralmente envolve validar ou manipular o valor antes de pass&aacute;-lo para a view.
+    </li>
+    <li>
+        <strong>to_url(value)</strong>: Define como o valor do objeto Python ser&aacute; convertido de volta para uma string quando for utilizado na URL.
+    </li>
+</ul>
+<div>
+    <strong>Registrar o Converter</strong>: Ap&oacute;s criar a classe do converter, voc&ecirc; precisa registr&aacute;-la usando a fun&ccedil;&atilde;o register_converter do Django, associando o nome do converter ao tipo de dados que ele manipula.
+</div>
+<div>
+    &nbsp;
+</div>
+<h2>
+    Exemplo:
+</h2>
+<div><p>
+    Suponha que voc&ecirc; esteja criando um sistema que precisa capturar um ano no formato YYYY em uma URL. O converter personalizado pode ser usado para validar e capturar esse ano:
+</p></div>
+<div>
+    <p>Coloque o registro do converter no início do arquivo urls.py, antes da definição das urlpatterns. Isso garante que o converter seja registrado e esteja disponível quando as rotas forem processadas.</p>
+</div>
+<div>
+<pre>
+<u>urls.py</u>
+<code>
+from django.urls import register_converter, path
+import re
+from . import views
+
+# Passo 1: Criar a classe do converter personalizado
+class YearConverter:
+    # Valida se o valor da URL é um ano válido (quatro dígitos)
+    regex = r'\d&#123;4&#125;'
+
+    def to_python(self, value):
+        # Converte o valor para um inteiro
+        return int(value)
+
+    def to_url(self, value):
+        # Converte o valor de volta para uma string (usado nas URLs)
+        return str(value)
+
+# Passo 2: Registrar o converter
+register_converter(YearConverter, 'year')
+
+# Definir as rotas com o converter personalizado
+urlpatterns = [
+    path('documentos/&lt;year:ano&gt;/', views.visualizar_documento, name='visualizar_documento'),
+]
+
+</code></pre>
+</div>
+
+
+<div>
+    <p>O ano ser&aacute; capturado e validado pela classe YearConverter, que s&oacute; aceitar&aacute; valores de quatro d&iacute;gitos. Caso o ano n&atilde;o tenha o formato correto, o Django retornar&aacute; um erro 404.
+</p></div>
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

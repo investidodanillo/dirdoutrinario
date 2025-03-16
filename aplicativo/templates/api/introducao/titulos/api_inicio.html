@@ -1,0 +1,279 @@
+{% extends 'api\introducao\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+ 
+<h1>
+    API, Application Programming Interface</h1>
+<div>
+    (do ingl&ecirc;s Application Programming Interface, ou Interface de Programa&ccedil;&atilde;o de Aplica&ccedil;&otilde;es) &eacute; um <strong>conjunto de regras</strong>, <strong>protocolos</strong> e <strong>ferramentas</strong> que permite que diferentes sistemas ou componentes de <strong>software se comuniquem entre si</strong>. Ela <strong>define como um programa pode solicitar servi&ccedil;os de outro programa</strong>, como dados devem ser formatados e quais a&ccedil;&otilde;es s&atilde;o permitidas.</div>
+<div>
+    Uma API &eacute; como uma ponte que permite que softwares troquem informa&ccedil;&otilde;es e funcionalidades de forma padronizada e segura. &Eacute; essencial para a integra&ccedil;&atilde;o de sistemas modernos e a cria&ccedil;&atilde;o de ecossistemas digitais interconectados</div>
+<div>
+    &nbsp;</div>
+<div>
+    Exemplo Pr&aacute;tico:</div>
+<div>
+    Imagine que voc&ecirc; est&aacute; em um restaurante:</div>
+<ul>
+    <li>
+        Voc&ecirc; (cliente): Faz um pedido ao gar&ccedil;om.</li>
+    <li>
+        Gar&ccedil;om (API): Leva seu pedido &agrave; cozinha (servidor) e traz a comida pronta de volta para voc&ecirc;.</li>
+    <li>
+        Cozinha (sistema interno): Prepara o pedido, mas voc&ecirc; n&atilde;o precisa saber como isso &eacute; feito.</li>
+</ul>
+<div>
+    A API age como o &quot;gar&ccedil;om&quot; entre sistemas, facilitando a comunica&ccedil;&atilde;o sem expor detalhes internos.</div>
+<div>
+    &nbsp;</div>
+<h2>
+    Como Funciona?</h2>
+<ul>
+    <li>
+        <strong>Requisi&ccedil;&atilde;o (Request)</strong>: Um sistema (cliente) envia uma solicita&ccedil;&atilde;o para a API.
+        <ul>
+            <li>
+                Ex: Um app de clima pede dados de temperatura a uma API de meteorologia.</li>
+        </ul>
+    </li>
+    <li>
+        <strong>Resposta (Response)</strong>: A API processa a solicita&ccedil;&atilde;o, interage com o servidor e retorna uma resposta.
+        <ul>
+            <li>
+                Ex: A API retorna { &quot;temp&quot;: 25, &quot;unit&quot;: &quot;Celsius&quot; }.</li>
+        </ul>
+    </li>
+</ul>
+<h2>
+    Principais Objetivos:</h2>
+<ul>
+    <li>
+        <strong>Integra&ccedil;&atilde;o</strong>: Conectar sistemas diferentes (ex: app mobile com servidor).</li>
+    <li>
+        <strong>Abstra&ccedil;&atilde;o</strong>: Esconder complexidade interna (ex: voc&ecirc; usa o login do Google sem saber como ele funciona).</li>
+    <li>
+        <strong>Automa&ccedil;&atilde;o</strong>: Permitir que m&aacute;quinas realizem tarefas automaticamente (ex: enviar e-mails via API do Gmail).</li>
+    <li>
+        <strong>Escalabilidade</strong>: Facilitar o crescimento de sistemas (ex: adicionar novos recursos sem reescrever tudo).</li>
+    <li>
+        <strong>Seguran&ccedil;a</strong>: Controlar acesso a dados (ex: usar tokens de autentica&ccedil;&atilde;o).</li>
+</ul>
+<h2>
+    Exemplos de APIs no Dia a Dia:</h2>
+<ul>
+    <li>
+        Websites de clima: Usam APIs para buscar dados de previs&atilde;o do tempo.</li>
+    <li>
+        Redes sociais: APIs do Twitter, Facebook ou Instagram para compartilhar posts.</li>
+    <li>
+        Pagamentos online: APIs do PayPal ou Stripe para processar transa&ccedil;&otilde;es.</li>
+    <li>
+        Mapas: API do Google Maps para exibir localiza&ccedil;&otilde;es.</li>
+</ul>
+<h2>
+    Tipos de APIs:</h2>
+<h3>
+    1 APIs Web (REST, GraphQL, SOAP)</h3>
+<div style="margin-left: 80px;">
+    Usadas para comunica&ccedil;&atilde;o entre sistemas via internet. Exemplo: Um site busca dados de previs&atilde;o do tempo de um servi&ccedil;o externo.</div>
+<ul>
+    <li>
+        <strong>REST (RESTful):</strong>
+        <ul>
+            <li>
+                Usa HTTP (<strong>GET, POST, PUT, DELETE</strong>).</li>
+            <li>
+                Dados em formato <strong>JSON ou XML</strong>.</li>
+            <li>
+                Ex: API do Twitter para buscar tweets.</li>
+        </ul>
+    </li>
+    <li>
+        <strong>2 SOAP</strong>:
+        <ul>
+            <li>
+                Protocolo mais antigo, com estrutura XML r&iacute;gida.</li>
+            <li>
+                Ex: Sistemas corporativos legados.</li>
+        </ul>
+    </li>
+    <li>
+        <strong>3 GraphQL</strong>:
+        <ul>
+            <li>
+                Permite ao cliente definir exatamente quais dados quer receber.</li>
+            <li>
+                Ex: APIs do Facebook e GitHub.</li>
+        </ul>
+    </li>
+</ul>
+<h3>
+    2 APIs de Sistema</h3>
+<div style="margin-left: 80px;">
+    Permitem que um software acesse recursos do sistema operacional. Exemplo: Um programa acessa arquivos do Windows via API do sistema.</div>
+<div>
+    &nbsp;</div>
+<h3>
+    3 APIs de Bibliotecas e Frameworks</h3>
+<div style="margin-left: 80px;">
+    Fornecem funcionalidades prontas para desenvolvedores. Exemplo: Django tem APIs para manipula&ccedil;&atilde;o de bancos de dados com ORM.</div>
+<h2>
+    Componentes de uma API:</h2>
+<ul>
+    <li>
+        <strong>Endpoint</strong>: URL que recebe as requisi&ccedil;&otilde;es (ex: https://api.clima.com/temperatura).</li>
+    <li>
+        <strong>M&eacute;todos HTTP</strong>: A&ccedil;&otilde;es como GET (ler), POST (criar), PUT (atualizar), DELETE (remover).</li>
+    <li>
+        <strong>Par&acirc;metros</strong>: Filtros ou dados enviados na requisi&ccedil;&atilde;o (ex: ?cidade=S&atilde;o Paulo).</li>
+    <li>
+        <strong>Headers</strong>: Metadados (ex: tipo de autentica&ccedil;&atilde;o).</li>
+    <li>
+        <strong>Corpo (Body)</strong>: Dados enviados (ex: em uma requisi&ccedil;&atilde;o POST).</li>
+</ul>
+<h2>
+    Por que APIs s&atilde;o importantes?</h2>
+<ul>
+    <li>
+        Permitem que apps, sites e servi&ccedil;os trabalhem juntos.</li>
+    <li>
+        Facilitam a inova&ccedil;&atilde;o: empresas exp&otilde;em APIs para desenvolvedores criarem novos produtos.</li>
+    <li>
+        Reduzem retrabalho: n&atilde;o &eacute; preciso reinventar a roda (ex: usar API de pagamento em vez de criar um sistema pr&oacute;prio).</li>
+</ul>
+<div>
+    <h1>
+        Exemplo de API REST em Django</h1>
+    <div>
+        Se voc&ecirc; quiser criar uma API com Django Rest Framework (DRF):</div>
+    <div>
+        &nbsp;</div>
+</div>
+<div>
+    <div>
+        <pre>
+<u>view.py</u>
+<code>
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+class HelloAPI(APIView):
+def get(self, request):
+return Response({&quot;mensagem&quot;: &quot;Ol&aacute;, esta &eacute; uma API!&quot;})
+
+</code>
+</pre>
+    </div>
+</div>
+
+    <h1>Tópicos Essenciais sobre API</h1>
+    
+    <h2>📌 Fundamentos das APIs</h2>
+    <ul>
+        <li>O que é uma API?</li>
+        <li>Diferença entre API e Web Service</li>
+        <li>Tipos de APIs:</li>
+        <ul>
+            <li>APIs Locais</li>
+            <li>APIs Web (REST, SOAP, GraphQL)</li>
+            <li>APIs de Sistema</li>
+            <li>APIs de Bibliotecas e Frameworks</li>
+        </ul>
+        <li>Como as APIs funcionam? (requisições e respostas)</li>
+        <li>Protocolos usados em APIs (HTTP, WebSockets, RPC)</li>
+    </ul>
+    
+    <h2>🌐 Web Services e APIs Web</h2>
+    <ul>
+        <li>REST API (Representational State Transfer)</li>
+        <li>SOAP API (Simple Object Access Protocol)</li>
+        <li>GraphQL API</li>
+    </ul>
+    
+    <h2>🛠 Construção de APIs</h2>
+    <ul>
+        <li>Como criar uma API no Django com Django Rest Framework (DRF)</li>
+        <li>Serializers no DRF</li>
+        <li>ViewSets e roteamento automático no DRF</li>
+        <li>Autenticação e autorização em APIs Django</li>
+    </ul>
+    
+    <h2>🔗 Consumo de APIs</h2>
+    <ul>
+        <li>Como consumir APIs usando Python (requests)</li>
+        <li>Como consumir APIs em JavaScript (fetch, Axios)</li>
+        <li>Como consumir APIs com Postman ou cURL</li>
+    </ul>
+    
+    <h2>🔒 Segurança em APIs</h2>
+    <ul>
+        <li>API Keys e Tokens</li>
+        <li>CORS (Cross-Origin Resource Sharing)</li>
+        <li>Rate Limiting</li>
+        <li>Proteção contra ataques</li>
+    </ul>
+    
+    <h2>🚀 APIs na Prática</h2>
+    <ul>
+        <li>Como integrar uma API de terceiros</li>
+        <li>Como testar APIs</li>
+        <li>Cache em APIs</li>
+        <li>Monitoramento e logging de APIs</li>
+    </ul>
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

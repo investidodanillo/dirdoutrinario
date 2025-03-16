@@ -1,0 +1,214 @@
+{% extends 'imputs\ModelForms\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>
+            Valida&ccedil;&atilde;o de Dados no ModelForm
+        </h1>
+        <div>
+            A valida&ccedil;&atilde;o de dados &eacute; uma das etapas mais importantes ao trabalhar com formul&aacute;rios. No Django, o ModelForm oferece <strong>m&eacute;todos para garantir que os dados inseridos pelo usu&aacute;rio sejam v&aacute;lidos</strong>, tanto em <strong>n&iacute;vel de campo</strong> quanto em <strong>n&iacute;vel de formul&aacute;rio</strong>.
+        </div>
+        <div>&nbsp;</div>
+        
+        <h2>1. M&eacute;todos de Valida&ccedil;&atilde;o no ModelForm</h2>
+        <div>O Django fornece dois m&eacute;todos principais para validar os dados em um ModelForm:</div>
+        <div>&nbsp;</div>
+        
+        <h3>1.1 clean_&lt;campo&gt;(): Valida&ccedil;&atilde;o de Campos Individuais</h3>
+        <div>
+            Este m&eacute;todo permite validar e limpar os dados de um campo espec&iacute;fico. Ele segue a conven&ccedil;&atilde;o <strong>clean_&lt;nome_do_campo&gt;()</strong> e &eacute; chamado automaticamente pelo Django durante a valida&ccedil;&atilde;o do formul&aacute;rio.
+        </div>
+        <div>&nbsp;</div>
+        
+        <pre><code>
+        class Tabela1Form(forms.ModelForm):
+            class Meta:
+                model = Tabela1
+                fields = ['campo1', 'campo2']
+        
+            def clean_campo1(self):
+                valor = self.cleaned_data.get('campo1')
+                if len(valor) &lt; 5:
+                    raise forms.ValidationError('O campo1 deve ter pelo menos 5 caracteres.')
+                return valor  # Sempre retorne o valor limpo e validado
+        </code></pre>
+        
+        <div>
+            Quando usar? Sempre que precisar validar ou manipular o valor de um campo individualmente, como verificar comprimento, formato ou valores espec&iacute;ficos.
+        </div>
+        <div>&nbsp;</div>
+        
+        <h3>1.2 clean(): Valida&ccedil;&atilde;o de M&uacute;ltiplos Campos e L&oacute;gica Personalizada</h3>
+        <div>
+            O m&eacute;todo clean() &eacute; usado para validar e manipular os dados de v&aacute;rios campos ou para aplicar l&oacute;gica de valida&ccedil;&atilde;o que depende de mais de um campo. Ele &eacute; executado ap&oacute;s a valida&ccedil;&atilde;o de cada campo individual.
+        </div>
+        <div>&nbsp;</div>
+        
+        <pre><code>
+        class Tabela1Form(forms.ModelForm):
+            class Meta:
+                model = Tabela1
+                fields = ['campo1', 'campo2']
+        
+            def clean(self):
+                dados = super().clean()
+                campo1 = dados.get('campo1')
+                campo2 = dados.get('campo2')
+        
+                if campo1 and campo2 and campo1 == campo2:
+                    raise forms.ValidationError('Os campos "campo1" e "campo2" n&atilde;o podem ser iguais.')
+        
+                return dados  # Sempre retorne os dados limpos
+        </code></pre>
+        
+        <div>&nbsp;</div>
+        <div>Quando usar? Quando as valida&ccedil;&otilde;es dependem de mais de um campo ou envolvem l&oacute;gica mais complexa, como compara&ccedil;&atilde;o entre campos.</div>
+        <div>&nbsp;</div>
+        
+        <h2>2. Erros de Valida&ccedil;&atilde;o e Exibi&ccedil;&atilde;o no Template</h2>
+        <div>
+            Quando uma valida&ccedil;&atilde;o falha, o Django adiciona mensagens de erro automaticamente ao formul&aacute;rio. Esses erros podem ser acessados no template atrav&eacute;s do atributo errors.
+        </div>
+        <div>&nbsp;</div>
+        
+        <h3>Exibindo Erros de Campos Espec&iacute;ficos</h3>
+        <div>
+            Os erros para campos individuais podem ser acessados no template como:
+        </div>
+        
+        <pre><code>
+        &lt;form method="post"&gt;
+            &#123;&#123; csrf_token &#125;&#125;
+            &#123;&#123; form.as_p &#125;&#125;
+        
+            &#123;% if form.campo1.errors %&#125;
+                &lt;ul&gt;
+                    &#123;% for erro in form.campo1.errors %&#125;
+                        &lt;li&gt;&#123;&#123; erro &#125;&#125;&lt;/li&gt;
+                    &#123;% endfor %&#125;
+                &lt;/ul&gt;
+            &#123;% endif %&#125;
+        &lt;/form&gt;
+        </code></pre>
+        
+        <div>&nbsp;</div>
+        
+        <h3>Exibindo Erros Gerais</h3>
+        <div>
+            Os erros gerados pelo m&eacute;todo clean() ou outros erros n&atilde;o relacionados a campos espec&iacute;ficos podem ser acessados com:
+        </div>
+        
+        <pre><code>
+        &#123;% if form.non_field_errors %&#125;
+            &lt;ul&gt;
+                &#123;% for erro in form.non_field_errors %&#125;
+                    &lt;li&gt;&#123;&#123; erro &#125;&#125;&lt;/li&gt;
+                &#123;% endfor %&#125;
+            &lt;/ul&gt;
+        &#123;% endif %&#125;
+        </code></pre>
+        
+        <h3>Exibindo Todos os Erros</h3>
+        <div>Para exibir todos os erros do formul&aacute;rio de forma geral:</div>
+        
+        <pre><code>
+        &#123;% if form.errors %&#125;
+            &lt;ul&gt;
+                &#123;% for campo, erros in form.errors.items %&#125;
+                    &lt;li&gt;&#123;&#123; campo &#125;&#125;:
+                        &lt;ul&gt;
+                            &#123;% for erro in erros %&#125;
+                                &lt;li&gt;&#123;&#123; erro &#125;&#125;&lt;/li&gt;
+                            &#123;% endfor %&#125;
+                        &lt;/ul&gt;
+                    &lt;/li&gt;
+                &#123;% endfor %&#125;
+            &lt;/ul&gt;
+        &#123;% endif %&#125;
+        </code></pre>
+        
+        <h2>3. Dicas Importantes</h2>
+        <div>
+            Personalizando Mensagens de Erro: Voc&ecirc; pode usar o atributo error_messages na classe Meta para mensagens espec&iacute;ficas.
+        </div>
+        
+        <pre><code>
+        class Meta:
+            model = Tabela1
+            fields = '__all__'
+            error_messages = {
+                'campo1': {
+                    'required': 'Este campo &eacute; obrigat&oacute;rio.',
+                    'max_length': 'Este campo excedeu o tamanho m&aacute;ximo.',
+                },
+            }
+        </code></pre>
+        
+        <h1>
+			Resumo</h1>
+		<ul>
+			<li>
+				Use clean_&lt;campo&gt;() para validar dados individuais de um campo.</li>
+			<li>
+				Use clean() para valida&ccedil;&otilde;es que envolvem m&uacute;ltiplos campos ou l&oacute;gica mais complexa.</li>
+			<li>
+				Os erros s&atilde;o exibidos automaticamente no template, mas voc&ecirc; pode personalizar sua exibi&ccedil;&atilde;o.</li>
+			<li>
+				Combine valida&ccedil;&otilde;es no formul&aacute;rio com as valida&ccedil;&otilde;es do modelo (full_clean()) para garantir que os dados estejam sempre corretos.</li>
+			<li>
+				Essas ferramentas tornam o processo de valida&ccedil;&atilde;o no Django robusto e pr&aacute;tico, reduzindo o esfor&ccedil;o de valida&ccedil;&atilde;o manual e mantendo o c&oacute;digo organizado!</li>
+		</ul>
+        
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

@@ -1,0 +1,101 @@
+{% extends 'introducao/Settings/titulos/base.html' %}
+
+{% block titudos %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        max-width: 1000px;
+        margin: 1px auto;
+    }
+    h1 {
+        color: #333;
+        font-size: 24px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap;
+        font-family: 'Courier New', Courier, monospace;
+    }
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+
+<div class="container">
+    <h1>INICIO: settings.py</h1>
+    <div>&nbsp;</div>
+    <div>O arquivo <strong>settings.py</strong> no Django é essencial para configurar e gerenciar as definições do projeto, centralizando as configurações que influenciam desde o comportamento do servidor até o armazenamento de dados e segurança.</div>
+    <div>&nbsp;</div>
+    <h2>Estrutura Geral</h2>
+    <div>O <strong>settings.py</strong> é criado automaticamente com o comando <strong>django-admin startproject</strong> e possui várias configurações padrão, que podem ser ajustadas ou expandidas conforme a necessidade do projeto.</div>
+    <div>&nbsp;</div>
+    <h2>Principais Configurações</h2>
+    <h4>BASE_DIR:</h4>
+    <div>BASE_DIR = Path(__file__).resolve().parent.parent</div>
+    <div>Define o diretório base do projeto, servindo como ponto de referência para outros diretórios e facilitando o uso de caminhos relativos.</div>
+    <div>&nbsp;</div>
+    <h4>SECRET_KEY:</h4>
+    <div>SECRET_KEY = 'sua-chave-secreta'</div>
+    <div>Esta é uma chave criptográfica usada pelo Django para operações seguras (como tokens de sessão e <strong>CSRF</strong>). <strong>Em produção, deve ser mantida em segredo</strong>.</div>
+    <div>&nbsp;</div>
+    <h4>DEBUG:</h4>
+    <div>DEBUG = True</div>
+    <div>Controla o modo de depuração. Quando True, ativa a exibição de erros detalhados (ideal para desenvolvimento). <strong>Em produção, deve ser False</strong> para evitar exposição de informações sensíveis.</div>
+    <div>&nbsp;</div>
+    <h4>ALLOWED_HOSTS:</h4>
+    <div>ALLOWED_HOSTS = ['example.com', 'localhost']</div>
+    <div>Lista de hosts que o Django permite para o acesso ao projeto em produção. Para ambientes de desenvolvimento local, costuma-se usar ['*'] ou incluir apenas localhost.</div>
+    <div>&nbsp;</div>
+    <h4>INSTALLED_APPS:</h4>
+    <div>INSTALLED_APPS = ['django.contrib.admin', 'django.contrib.auth', 'meu_aplicativo']</div>
+    <div>Contém uma lista de todos os aplicativos que o Django carrega. O Django precisa saber quais apps devem estar ativos para poder registrar modelos, configurar URLs e acessar funcionalidades.</div>
+    <div>&nbsp;</div>
+    <h4>MIDDLEWARE:</h4>
+    <div>MIDDLEWARE = ['django.middleware.security.SecurityMiddleware', 'django.contrib.sessions.middleware.SessionMiddleware']</div>
+    <div>Lista de middlewares processados em cada requisição e resposta. Eles oferecem uma série de funcionalidades, como segurança (CSRF), sessões e autenticação.</div>
+    <div>&nbsp;</div>
+    <h4>ROOT_URLCONF:</h4>
+    <div>ROOT_URLCONF = 'meuprojeto.urls'</div>
+    <div>Define o arquivo principal de URLs do projeto. O Django começa a busca de URLs a partir desse ponto.</div>
+    <div>&nbsp;</div>
+    <h4>TEMPLATES:</h4>
+    <div>TEMPLATES = [{'BACKEND': 'django.template.backends.django.DjangoTemplates', 'DIRS': [BASE_DIR / 'templates']}]</div>
+    <div>Configura os diretórios de templates e o sistema de templates usado no projeto. O diretório DIRS normalmente inclui o caminho onde os templates HTML estão armazenados.</div>
+    <div>&nbsp;</div>
+    <h4>DATABASES:</h4>
+    <div>DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': BASE_DIR / 'db.sqlite3'}}</div>
+    <div>Define o banco de dados para o projeto, incluindo tipo e configurações específicas de conexão. O Django suporta SQLite, PostgreSQL, MySQL e outros bancos.</div>
+    <div>&nbsp;</div>
+    <h4>LANGUAGE_CODE e TIME_ZONE:</h4>
+    <div>LANGUAGE_CODE = 'pt-br'</div>
+    <div>TIME_ZONE = 'America/Sao_Paulo'</div>
+    <div>Define o idioma e o fuso horário do projeto, influenciando como o Django exibe datas, horários e formatação de textos.</div>
+    <div>&nbsp;</div>
+    <h4>STATIC_URL e MEDIA_URL:</h4>
+    <div>STATIC_URL = '/static/'</div>
+    <div>MEDIA_URL = '/media/'</div>
+    <div>Configura as URLs para acessar arquivos estáticos e de mídia.</div>
+</div>
+
+{% endblock titudos %}

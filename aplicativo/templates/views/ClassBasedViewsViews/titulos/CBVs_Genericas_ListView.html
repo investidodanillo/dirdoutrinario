@@ -1,0 +1,339 @@
+{% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+<h1>
+    ListView no Django</h1>
+<p>
+    A <strong>ListView</strong> no Django &eacute; uma <i>generic view</i> baseada em classe (Class-Based View - CBV) usada para exibir uma lista de objetos de um modelo. &Eacute; ideal para criar p&aacute;ginas como listas de produtos, postagens de blog, ou qualquer outro tipo de conjunto de dados.</p>
+<h2>
+    Caracter&iacute;sticas Principais</h2>
+<ul>
+    <li>
+        <strong>Objetivo Principal:</strong> Exibir uma <strong>lista de objetos de um modelo</strong>.</li>
+    <li>
+        <strong>Consulta Autom&aacute;tica:</strong> Busca automaticamente todos os objetos do modelo especificado.</li>
+    <li>
+        <strong>Facilidade de Pagina&ccedil;&atilde;o:</strong> Inclui suporte integrado para paginar os resultados.</li>
+    <li>
+        <strong>Altamente Personaliz&aacute;vel:</strong> Permite filtrar, ordenar e modificar os dados antes de envi&aacute;-los ao template.</li>
+</ul>
+<h2>
+    Estrutura B&aacute;sica</h2>
+<h3>
+    1. Importa&ccedil;&atilde;o</h3>
+<pre>
+<code>from django.views.generic import ListView</code></pre>
+<h3>
+    2. Configura&ccedil;&atilde;o em <code>views.py</code></h3>
+<p>
+    Voc&ecirc; precisa especificar o modelo associado e o template.</p>
+<pre>
+<code>
+from django.views.generic import ListView
+from aplicativo.models.models import Tabela1, Tabela2
+
+class ProdutoListView(ListView):
+    model = Tabela1
+    template_name = &quot;produto_list.html&quot;
+    context_object_name = &quot;produtos&quot;
+    paginate_by = 10
+</code></pre>
+
+
+
+<h3>
+    3. Configura&ccedil;&atilde;o em <code>urls.py</code></h3>
+<pre>
+<code>
+from django.urls import path
+from .views import ProdutoListView
+
+urlpatterns = [
+path(&#39;produtos/&#39;, ProdutoListView.as_view(), name=&#39;produto_list&#39;),
+]
+</code></pre>
+<h3>
+4. Cria&ccedil;&atilde;o do Template</h3>
+<div>
+<pre>
+<u>produto_list.html</u>
+<code>
+&lt;h1&gt;Lista de Produtos&lt;/h1&gt;
+&lt;ul&gt;
+    &#123;% for produto in produtos %&#125;
+        &lt;li&gt;&#123;&#123; produto.nome &#125;&#125; - R$ &#123;&#123; produto.preco &#125;&#125;&lt;/li&gt;
+    &#123;% endfor %&#125;
+&lt;/ul&gt;
+
+&lt;!-- Paginação --&gt;
+&lt;div&gt;
+    &#123;% if is_paginated %&#125;
+        &#123;% if page_obj.has_previous %&#125;
+            &lt;a href="?page=&#123;&#123; page_obj.previous_page_number &#125;&#125;"&gt;Anterior&lt;/a&gt;
+        &#123;% endif %&#125;
+        
+        &lt;span&gt;Página &#123;&#123; page_obj.number &#125;&#125; de &#123;&#123; page_obj.paginator.num_pages &#125;&#125;&lt;/span&gt;
+        
+        &#123;% if page_obj.has_next %&#125;
+            &lt;a href="?page=&#123;&#123; page_obj.next_page_number &#125;&#125;"&gt;Próxima&lt;/a&gt;
+        &#123;% endif %&#125;
+    &#123;% endif %&#125;
+&lt;/div&gt;</code></pre>
+    </div>
+
+<a href="http://127.0.0.1:8000/CBVs_Tabela1ListView_ex4/">http://127.0.0.1:8000/CBVs_Tabela1ListView_ex4/</a>
+<br>
+<a href="http://127.0.0.1:8000/CBVs_Tabela2ListView_ex5/">http://127.0.0.1:8000/CBVs_Tabela2ListView_ex5/</a>    
+</p>
+<p>
+<title></title>
+</p>
+<h1>
+Explica&ccedil;&atilde;o do Funcionamento</h1>
+<ul>
+<li>
+<strong>Busca Autom&aacute;tica:</strong> A <code>ListView</code> utiliza o modelo especificado no atributo <code>model</code> para buscar todos os objetos do banco de dados.</li>
+<li>
+<strong>Vari&aacute;vel de Contexto:</strong>
+<ul>
+<li>
+    Por padr&atilde;o, a lista de objetos &eacute; disponibilizada no template como <code>&lt;model_name&gt;_list</code>.</li>
+<li>
+    Voc&ecirc; pode alterar o nome da vari&aacute;vel usando o atributo <code>context_object_name</code>.</li>
+</ul>
+</li>
+</ul>
+<h2>
+Personaliza&ccedil;&otilde;es Comuns</h2>
+<h3>
+1. Filtrar Objetos</h3>
+<pre>
+<code>
+class ProdutoListView(ListView):
+    model = Produto
+    template_name = &quot;produto_list.html&quot;
+
+    def get_queryset(self):
+        return Produto.objects.filter(preco__gt=100)
+</code></pre>
+<h3>
+2. Adicionar Contexto Extra</h3>
+<pre>
+<code>
+class ProdutoListView(ListView):
+    model = Produto
+    template_name = &quot;produto_list.html&quot;
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context[&#39;mensagem&#39;] = &quot;Bem-vindo &agrave; lista de produtos!&quot;
+        return context
+</code></pre>
+<p>
+No template:</p>
+<pre>
+<code>&lt;p&gt;{{ mensagem }}&lt;/p&gt;</code></pre>
+<h3>
+3. Ordenar Objetos</h3>
+<pre>
+<code>
+class ProdutoListView(ListView):
+model = Produto
+template_name = &quot;produto_list.html&quot;
+
+def get_queryset(self):
+return Produto.objects.order_by(&#39;-preco&#39;)
+</code></pre>
+<h3>
+4. Pagina&ccedil;&atilde;o Personalizada</h3>
+<pre>
+<code>
+class ProdutoListView(ListView):
+model = Produto
+template_name = &quot;produto_list.html&quot;
+paginate_by = 5
+</code></pre>
+<h2>
+Casos de Uso</h2>
+<ul>
+<li>
+Listar produtos em uma loja virtual.</li>
+<li>
+Exibir postagens de blog em ordem cronol&oacute;gica.</li>
+<li>
+Mostrar uma lista de usu&aacute;rios ou perfis.</li>
+<li>
+Exibir registros filtrados, como eventos futuros ou tarefas pendentes.</li>
+</ul>
+<h2>
+&nbsp;</h2>
+<h1>
+Atributos da Classe ProdutoListView (ListView)</h1>
+<h2>
+Principais Atributos</h2>
+<ul>
+<li>
+<strong>model</strong>: Define o modelo que ser&aacute; utilizado para listar os objetos.<br />
+<em>Exemplo:</em>
+<pre>
+model = Produto</pre>
+</li>
+<li>
+<strong>template_name</strong>: Especifica o caminho do template que ser&aacute; renderizado.<br />
+<em>Exemplo:</em>
+<pre>
+template_name = &quot;produto_list.html&quot;</pre>
+</li>
+<li>
+<strong>context_object_name</strong>: Nome da vari&aacute;vel que ser&aacute; usada no template para acessar a lista de objetos.<br />
+<em>Exemplo:</em>
+<pre>
+context_object_name = &quot;produtos&quot;</pre>
+</li>
+<li>
+<strong>paginate_by</strong>: Habilita a pagina&ccedil;&atilde;o e define o n&uacute;mero de itens por p&aacute;gina.<br />
+<em>Exemplo:</em>
+<pre>
+paginate_by = 10</pre>
+</li>
+<li>
+<strong>ordering</strong>: Define a ordem dos objetos na listagem.<br />
+<em>Exemplo:</em>
+<pre>
+ordering = [&quot;nome&quot;]</pre>
+</li>
+<li>
+<strong>queryset</strong>: Define manualmente um conjunto de dados personalizado para a listagem.<br />
+<em>Exemplo:</em>
+<pre>
+queryset = Produto.objects.filter(ativo=True)</pre>
+</li>
+<li>
+<strong>allow_empty</strong>: Define se a view permite uma lista vazia.<br />
+<em>Exemplo:</em>
+<pre>
+allow_empty = False</pre>
+</li>
+<li>
+<strong>paginate_orphans</strong>: Define o n&uacute;mero de itens &quot;&oacute;rf&atilde;os&quot; na pagina&ccedil;&atilde;o.<br />
+<em>Exemplo:</em>
+<pre>
+paginate_orphans = 2</pre>
+</li>
+<li>
+<strong>extra_context</strong>: Permite passar dados adicionais para o template.<br />
+<em>Exemplo:</em>
+<pre>
+extra_context = {&quot;titulo&quot;: &quot;Lista de Produtos&quot;}</pre>
+</li>
+</ul>
+<h2>
+M&eacute;todos Personaliz&aacute;veis</h2>
+<ul>
+<li>
+<strong>get_queryset()</strong>: Sobrescreve o conjunto de dados retornado pela view.<br />
+<em>Exemplo:</em>
+<pre>
+def get_queryset(self):
+return Produto.objects.filter(ativo=True)
+</pre>
+</li>
+<li>
+<strong>get_context_data(**kwargs)</strong>: Adiciona dados extras ao contexto do template.<br />
+<em>Exemplo:</em>
+<pre>
+def get_context_data(self, **kwargs):
+context = super().get_context_data(**kwargs)
+context[&quot;titulo&quot;] = &quot;Lista de Produtos&quot;
+return context
+</pre>
+</li>
+<li>
+<strong>get_template_names()</strong>: Altera dinamicamente o nome do template.<br />
+<em>Exemplo:</em>
+<pre>
+def get_template_names(self):
+if self.request.user.is_staff:
+return [&quot;produto_list_staff.html&quot;]
+return [&quot;produto_list.html&quot;]
+</pre>
+</li>
+<li>
+<strong>get_paginate_by(queryset)</strong>: Altera dinamicamente o n&uacute;mero de itens por p&aacute;gina.<br />
+<em>Exemplo:</em>
+<pre>
+def get_paginate_by(self, queryset):
+return self.request.GET.get(&quot;itens_por_pagina&quot;, 10)
+</pre>
+</li>
+<li>
+<strong>get_ordering()</strong>: Define dinamicamente a ordena&ccedil;&atilde;o dos objetos.<br />
+<em>Exemplo:</em>
+<pre>
+def get_ordering(self):
+return self.request.GET.get(&quot;ordenar_por&quot;, &quot;nome&quot;)
+</pre>
+</li>
+</ul>
+<h2>
+Conclus&atilde;o</h2>
+<p>
+A <strong>ListView</strong> &eacute; uma ferramenta eficiente e flex&iacute;vel no Django para exibir listas de objetos. Ela abstrai boa parte do trabalho de configurar consultas ao banco de dados e suporta pagina&ccedil;&atilde;o e personaliza&ccedil;&atilde;o avan&ccedil;ada, tornando-se ideal para criar rapidamente p&aacute;ginas de listagem no seu projeto.</p>
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

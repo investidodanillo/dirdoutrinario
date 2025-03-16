@@ -1,0 +1,365 @@
+{% extends 'servidor\introducao\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>
+			Interfaces de Comunica&ccedil;&atilde;o e WSGI em Python e Django</h1>
+		<h2>
+			O que &eacute; WSGI?</h2>
+		<p>
+			<strong>WSGI (Web Server Gateway Interface)</strong> &eacute; um padr&atilde;o que define como servidores web e aplica&ccedil;&otilde;es Python devem se comunicar. Ele foi criado para padronizar essa intera&ccedil;&atilde;o e facilitar a implementa&ccedil;&atilde;o de aplica&ccedil;&otilde;es web em Python.</p>
+		<ul>
+			<li>
+				O WSGI permite que <strong>servidores web</strong> (como Nginx ou Apache) passem requisi&ccedil;&otilde;es HTTP para aplica&ccedil;&otilde;es Python/Django.</li>
+			<li>
+				Ele tamb&eacute;m permite que <strong>aplica&ccedil;&otilde;es Django</strong> enviem respostas HTTP de volta ao servidor, que ent&atilde;o repassa para o usu&aacute;rio final.</li>
+		</ul>
+		<p>
+			Em aplica&ccedil;&otilde;es web, uma interface de comunica&ccedil;&atilde;o define como o servidor (como Nginx ou Apache) se comunica com a aplica&ccedil;&atilde;o (como Django). Ela padroniza a troca de dados entre servidores e aplica&ccedil;&otilde;es, permitindo que diferentes componentes funcionem juntos sem incompatibilidades.</p>
+		<p>
+			O Django &eacute; uma aplica&ccedil;&atilde;o WSGI por padr&atilde;o. Quando voc&ecirc; cria um projeto, o arquivo&nbsp;wsgi.py&nbsp;&eacute; gerado automaticamente e atua como o ponto de entrada WSGI:</p>
+		<h2>
+			Como o WSGI Funciona?</h2>
+		<p>
+			A arquitetura WSGI funciona em duas partes principais:</p>
+		<ol>
+			<li>
+				<strong>Servidor WSGI</strong>: Respons&aacute;vel por receber requisi&ccedil;&otilde;es HTTP, process&aacute;-las e repass&aacute;-las para a aplica&ccedil;&atilde;o Python. Exemplos incluem <strong>Gunicorn</strong> e <strong>uWSGI</strong>.</li>
+			<li>
+				<strong>Aplica&ccedil;&atilde;o WSGI</strong>: Implementada em frameworks como Django ou Flask, que recebem as requisi&ccedil;&otilde;es do servidor WSGI e retornam respostas.</li>
+		</ol>
+		<p>
+			No Django, o arquivo de entrada para WSGI geralmente &eacute; chamado de <span style="color:#b22222;"><strong><code>wsgi.py</code>:</strong></span></p>
+		<pre>
+import os
+from django.core.wsgi import get_wsgi_application
+
+os.environ.setdefault(&quot;DJANGO_SETTINGS_MODULE&quot;, &quot;meuprojeto.settings&quot;)
+application = get_wsgi_application()
+    </pre>
+		<div>
+			<ul>
+				<li>
+					<strong>DJANGO_SETTINGS_MODULE</strong>: Define qual m&oacute;dulo de configura&ccedil;&otilde;es o Django usar&aacute;.</li>
+				<li>
+					<strong>application</strong>: Uma fun&ccedil;&atilde;o ou objeto que o servidor WSGI chama para processar cada requisi&ccedil;&atilde;o.</li>
+			</ul>
+		</div>
+		<h2>
+			Rela&ccedil;&atilde;o Entre WSGI e ASGI</h2>
+		<p>
+			Com a evolu&ccedil;&atilde;o das aplica&ccedil;&otilde;es web, surgiu o <strong>ASGI (Asynchronous Server Gateway Interface)</strong>, que suporta aplica&ccedil;&otilde;es ass&iacute;ncronas.</p>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						Compara&ccedil;&atilde;o</th>
+					<th>
+						WSGI</th>
+					<th>
+						ASGI</th>
+				</tr>
+				<tr>
+					<td>
+						Suporte a requisi&ccedil;&otilde;es ass&iacute;ncronas</td>
+					<td>
+						❌ N&atilde;o suporta</td>
+					<td>
+						✅ Suporta</td>
+				</tr>
+				<tr>
+					<td>
+						Melhor para APIs WebSockets, SSE</td>
+					<td>
+						❌ N&atilde;o recomendado</td>
+					<td>
+						✅ Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Exemplos de servidores</td>
+					<td>
+						Gunicorn, uWSGI</td>
+					<td>
+						Daphne, Uvicorn</td>
+				</tr>
+			</tbody>
+		</table>
+		<div>
+			&nbsp;</div>
+		<h2>
+			Fluxo de uma Requisi&ccedil;&atilde;o com WSGI</h2>
+		<ol start="1">
+			<li>
+				Cliente &rarr; Envia uma requisi&ccedil;&atilde;o HTTP.</li>
+			<li>
+				Servidor Web (ex: Nginx) &rarr; Recebe a requisi&ccedil;&atilde;o e a repassa para o servidor WSGI.</li>
+			<li>
+				Servidor WSGI (ex: Gunicorn) &rarr; Chama a aplica&ccedil;&atilde;o Django (application em wsgi.py).</li>
+			<li>
+				Django &rarr; Processa a requisi&ccedil;&atilde;o, executa views, retorna uma resposta.</li>
+			<li>
+				Resposta &rarr; Via reversa pelo WSGI e servidor web at&eacute; o cliente.</li>
+		</ol>
+		<div>
+			<h2>
+				Servidores WSGI Comuns</h2>
+			<div>
+				Para executar o Django em produ&ccedil;&atilde;o, voc&ecirc; precisa de um servidor WSGI. Exemplos populares:</div>
+			<ul>
+				<li>
+					<strong>Gunicorn</strong>: Simples e eficiente para projetos Django.</li>
+				<li>
+					uWSGI: Altamente configur&aacute;vel e suporta protocolos al&eacute;m de HTTP.</li>
+				<li>
+					mod_wsgi: Integra Django com Apache.</li>
+			</ul>
+		</div>
+		<h2>
+			Conclus&atilde;o</h2>
+		<p>
+			O <strong>WSGI</strong> &eacute; a principal interface de comunica&ccedil;&atilde;o entre aplica&ccedil;&otilde;es Django e servidores web, garantindo que as requisi&ccedil;&otilde;es HTTP sejam processadas corretamente. Para aplica&ccedil;&otilde;es mais modernas e que exigem processamento ass&iacute;ncrono, <strong>ASGI</strong> pode ser uma melhor escolha.</p>
+		<h1>
+			O Arquivo <code>wsgi.py</code> em Projetos Django</h1>
+		<h2>
+			1. O que &eacute; o <code>wsgi.py</code>?</h2>
+		<p>
+			O <code>wsgi.py</code> &eacute; um arquivo gerado automaticamente ao criar um projeto Django. Ele define uma <strong>aplica&ccedil;&atilde;o WSGI</strong>, servindo como ponte entre servidores web (como Gunicorn ou Apache) e o c&oacute;digo Django.</p>
+		<ul>
+			<li>
+				<strong>Localiza&ccedil;&atilde;o</strong>: Raiz do projeto (ex: <code>meu_projeto/wsgi.py</code>).</li>
+			<li>
+				<strong>Prop&oacute;sito</strong>: Configurar e expor a aplica&ccedil;&atilde;o Django para servidores WSGI.</li>
+		</ul>
+		<h2>
+			2. Estrutura do <code>wsgi.py</code></h2>
+		<pre>
+<code>import os
+from django.core.wsgi import get_wsgi_application
+
+os.environ.setdefault(&#39;DJANGO_SETTINGS_MODULE&#39;, &#39;meu_projeto.settings&#39;)
+application = get_wsgi_application()
+    </code></pre>
+		<h3>
+			Partes-chave:</h3>
+		<ul>
+			<li>
+				<strong><code>DJANGO_SETTINGS_MODULE</code></strong>: Define o m&oacute;dulo de configura&ccedil;&otilde;es (ex: <code>meu_projeto.settings</code>).</li>
+			<li>
+				<strong><code>application</code></strong>: Objeto WSGI criado por <code>get_wsgi_application()</code>.</li>
+		</ul>
+		<h2>
+			3. Como o <code>wsgi.py</code> &eacute; usado?</h2>
+		<h3>
+			Em desenvolvimento:</h3>
+		<p>
+			O servidor embutido (<code>runserver</code>) n&atilde;o usa <code>wsgi.py</code> diretamente.</p>
+		<h3>
+			Em produ&ccedil;&atilde;o:</h3>
+		<p>
+			Servidores WSGI como Gunicorn usam o arquivo:</p>
+		<pre style="margin-left: 40px;">
+<code>gunicorn meu_projeto.wsgi:application --bind 0.0.0.0:8000</code></pre>
+		<h2>
+			4. Personalizando o <code>wsgi.py</code></h2>
+		<p>
+			Exemplo de customiza&ccedil;&atilde;o:</p>
+		<pre>
+<code>
+import os
+from django.core.wsgi import get_wsgi_application
+
+os.environ.setdefault(&#39;DJANGO_SETTINGS_MODULE&#39;, &#39;meu_projeto.settings.production&#39;)
+
+application = get_wsgi_application()
+
+# Middleware personalizado
+class MeuMiddleware:
+    def __init__(self, application):
+        self.application = application
+
+    def __call__(self, environ, start_response):
+        return self.application(environ, start_response)
+
+application = MeuMiddleware(application)
+    </code></pre>
+		<h2>
+			5. Rela&ccedil;&atilde;o com ASGI</h2>
+		<p>
+			Para opera&ccedil;&otilde;es ass&iacute;ncronas (WebSockets), o Django usa <code>asgi.py</code> (padr&atilde;o ASGI), enquanto o <code>wsgi.py</code> &eacute; focado em HTTP tradicional.</p>
+		<h2>
+			6. Erros comuns</h2>
+		<ul>
+			<li>
+				<strong>M&oacute;dulo de configura&ccedil;&otilde;es n&atilde;o definido</strong>: Causa <code>ImproperlyConfigured</code>.</li>
+			<li>
+				<strong>Usar <code>wsgi.py</code> em desenvolvimento</strong>: Desnecess&aacute;rio, pois o <code>runserver</code> j&aacute; resolve.</li>
+		</ul>
+		<h2>
+			Conclus&atilde;o</h2>
+		<p>
+			O <code>wsgi.py</code> &eacute; essencial para implanta&ccedil;&atilde;o em produ&ccedil;&atilde;o, conectando o Django a servidores web. Seu entendimento &eacute; crucial para otimiza&ccedil;&atilde;o e depura&ccedil;&atilde;o.</p>
+	
+<h1>
+			Gunicorn e wsgi.py</h1>
+		<h2>
+			O que &eacute; Gunicorn?</h2>
+		<p>
+			<strong>Gunicorn (Green Unicorn)</strong> &eacute; um <strong>servidor de aplica&ccedil;&atilde;o WSGI</strong> para aplica&ccedil;&otilde;es Python. Ele atua como um intermedi&aacute;rio entre o servidor web (Nginx) e a aplica&ccedil;&atilde;o Django.</p>
+		<h3>
+			Fun&ccedil;&atilde;o do Gunicorn</h3>
+		<ul>
+			<li>
+				Recebe as requisi&ccedil;&otilde;es do Nginx e as encaminha para a aplica&ccedil;&atilde;o Django.</li>
+			<li>
+				Executa m&uacute;ltiplos processos para lidar com requisi&ccedil;&otilde;es simult&acirc;neas.</li>
+			<li>
+				Utiliza o <strong>arquivo wsgi.py</strong> para carregar e executar a aplica&ccedil;&atilde;o Django.</li>
+		</ul>
+		<h3>
+			Como o Gunicorn se encaixa no fluxo da aplica&ccedil;&atilde;o?</h3>
+		<ol>
+			<li>
+				O Nginx recebe a requisi&ccedil;&atilde;o do navegador.</li>
+			<li>
+				O Nginx repassa a requisi&ccedil;&atilde;o para o Gunicorn.</li>
+			<li>
+				O Gunicorn executa o Django usando o <strong>wsgi.py</strong>.</li>
+			<li>
+				O Django processa a requisi&ccedil;&atilde;o e retorna a resposta.</li>
+			<li>
+				O Gunicorn pega essa resposta e a devolve ao Nginx.</li>
+			<li>
+				O Nginx envia a resposta ao cliente.</li>
+		</ol>
+		<h2>
+			O que &eacute; wsgi.py?</h2>
+		<p>
+			O <strong>wsgi.py</strong> &eacute; um arquivo dentro do projeto Django que define como a aplica&ccedil;&atilde;o Django se comunica com servidores WSGI, como o Gunicorn.</p>
+		<h3>
+			Fun&ccedil;&atilde;o do wsgi.py</h3>
+		<ul>
+			<li>
+				Cont&eacute;m a vari&aacute;vel <strong>application</strong>, que &eacute; a entrada principal para o servidor WSGI.</li>
+			<li>
+				Permite que o Gunicorn carregue e execute a aplica&ccedil;&atilde;o Django.</li>
+			<li>
+				Sem o wsgi.py, o Gunicorn n&atilde;o conseguiria iniciar o Django corretamente.</li>
+		</ul>
+		<h3>
+			Exemplo de um arquivo wsgi.py</h3>
+		<pre>
+import os
+from django.core.wsgi import get_wsgi_application
+
+os.environ.setdefault(&quot;DJANGO_SETTINGS_MODULE&quot;, &quot;meuprojeto.settings&quot;)
+
+application = get_wsgi_application()
+    </pre>
+		<h2>
+			Diferen&ccedil;a Resumida</h2>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th style="background-color: rgb(255, 0, 0); border-color: rgb(102, 204, 0);">
+						Gunicorn</th>
+					<th style="background-color: rgb(255, 0, 0); border-color: rgb(102, 204, 0);">
+						wsgi.py</th>
+				</tr>
+				<tr>
+					<th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						&Eacute; um <strong>servidor WSGI</strong> que executa aplica&ccedil;&otilde;es Django.</th>
+					<th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						&Eacute; um <strong>arquivo Python</strong> que define a interface WSGI do Django.</th>
+				</tr>
+				<tr>
+					<th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						Controla processos e gerencia requisi&ccedil;&otilde;es.</th>
+					<th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						Apenas exp&otilde;e a aplica&ccedil;&atilde;o Django para servidores WSGI.</th>
+				</tr>
+				<tr>
+					<th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						Pode rodar m&uacute;ltiplas inst&acirc;ncias da aplica&ccedil;&atilde;o para melhor desempenho.</th>
+					<th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						Apenas configura como Django ser&aacute; iniciado.</th>
+				</tr>
+				<tr>
+					<th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						Precisa do wsgi.py para funcionar com Django.</th>
+					<th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						Sem Gunicorn, o wsgi.py n&atilde;o recebe requisi&ccedil;&otilde;es.</th>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			Exemplo Pr&aacute;tico</h2>
+		<p>
+			Para rodar uma aplica&ccedil;&atilde;o Django com Gunicorn, voc&ecirc; usaria o seguinte comando:</p>
+		<pre>
+gunicorn --bind 0.0.0.0:8000 meuprojeto.wsgi:application
+    </pre>
+		<h3>
+			Conclus&atilde;o</h3>
+		<ul>
+			<li>
+				<strong>Gunicorn</strong> &eacute; o servidor WSGI que processa requisi&ccedil;&otilde;es e gerencia m&uacute;ltiplas conex&otilde;es.</li>
+			<li>
+				<strong>wsgi.py</strong> &eacute; apenas um arquivo que exp&otilde;e a aplica&ccedil;&atilde;o Django para o Gunicorn.</li>
+			<li>
+				Gunicorn <strong>depende</strong> do wsgi.py para saber como iniciar o Django.</li>
+		</ul>
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

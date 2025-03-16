@@ -1,0 +1,123 @@
+{% extends 'djangoadmin/introducao/titulos/base.html' %}
+{% load static %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>
+			Criando um <strong><span style="color:#4b0082;">Superusu&aacute;rio, um administrador</span></strong>:</h1>
+		<div>
+            <p>
+                Para acessar o painel administrativo, voc&ecirc; precisa de um superusu&aacute;rio. Crie um com o comando:</p>
+                <p>Siga as instru&ccedil;&otilde;es para definir o nome de usu&aacute;rio, e-mail e senha.</p>
+			<ul>
+				<li>    
+					$$ <span style="color:#000080;">python manage.py createsuperuser</span> para criar um administrador.</li>
+			</ul>
+
+			<p>
+				Verificando o admin.</p>
+			<ul>
+				<li>
+					python manage.py runserver</li>
+			</ul>
+			<p>
+				Acessando o admin.</p>
+			<ul>
+				<li>
+					<a href="http://localhost:8000/admin">http://localhost:8000/admin</a></li>
+			</ul>
+			<p>
+				<img src="{% static 'img\djangoadmin\DjangoAdministrationLogin.png' %}" alt="Exemplo 1"></p>
+			<h2>
+				&nbsp;</h2>
+
+
+                <h1>Lista de Usuários</h1>
+
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>	id	</th>
+
+
+<th>	is_superuser	</th>
+<th>	username	</th>
+<th>	first_name	</th>
+<th>	last_name	</th>
+<th>	email	</th>
+<th>	is_active	</th>
+<th>	date_joined	</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{	user.id	}}</td>
+
+<td>{{	user.is_superuser	}}</td>
+<td>{{	user.username	}}</td>
+<td>{{	user.first_name	}}</td>
+<td>{{	user.last_name	}}</td>
+<td>{{	user.email	}}</td>
+<td>{{	user.is_active	}}</td>
+<td>{{	user.date_joined	}}</td>
+
+                            
+                            
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

@@ -1,0 +1,323 @@
+{% extends 'imputs\formularioshtml\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+<h1>
+    Update: Atualizar Dados Existentes no Sistema</h1>
+<div>
+    No contexto de Python e Django, o processo de Update refere-se &agrave; atualiza&ccedil;&atilde;o de dados j&aacute; existentes no banco de dados. Essa opera&ccedil;&atilde;o &eacute; crucial para sistemas que precisam modificar registros previamente armazenados, mantendo-os atualizados com informa&ccedil;&otilde;es mais recentes.</div>
+<div>
+    &nbsp;</div>
+<h2>
+    Atualizando Registros com Formul&aacute;rios HTML Diretos nas Views</h2>
+<div>
+    Essa abordagem consiste em criar formul&aacute;rios HTML diretamente no template e processar os dados manualmente na view. Embora seja mais manual do que utilizar classes de formul&aacute;rio do Django, ela proporciona maior controle sobre o fluxo de dados.</div>
+<div>
+    O Django oferece ferramentas eficientes para realizar opera&ccedil;&otilde;es de atualiza&ccedil;&atilde;o, tanto em views baseadas em fun&ccedil;&otilde;es (<strong>Function-Based Views, FBVs</strong>) quanto em views baseadas em classes (Class-Based Views, CBVs).</div>
+<div>
+    <div>
+        A opera&ccedil;&atilde;o de Update no Django pode ser feita de maneira eficiente usando:</div>
+    <div>
+        &nbsp;</div>
+    <div>
+        <li>get() para carregar e atualizar registros individualmente.</li>
+        <li>filter() com update() para operações em lote.</li>
+    
+    </div>
+    
+    <div>
+        <p>Formul&aacute;rios HTML simples, quando desejamos maior controle sobre o fluxo de dados. 
+        A escolha entre essas abordagens depende da necessidade do projeto e da escala das opera&ccedil;&otilde;es de atualiza&ccedil;&atilde;o.</p></div>
+</div>
+<div>
+    <h1>
+        Usando get() para Atualizar</h1>
+    <p>
+        A opera&ccedil;&atilde;o de update em Django com <strong>get()</strong> para carregar o registro a ser atualizado e <strong>POST</strong> para salvar as mudan&ccedil;as.</p>
+    <div>
+        O m&eacute;todo <strong>get()</strong> &eacute; utilizado para recuperar um objeto &uacute;nico do banco de dados com base em crit&eacute;rios de consulta. Ap&oacute;s recuperar o objeto, os campos podem ser modificados diretamente e, em seguida, salvos com o m&eacute;todo <strong>save().</strong></div>
+    <div>
+        &nbsp;</div>
+    <div>
+        <div>
+            <pre>
+<u>VIEWS.PY</u>
+<code>
+from django.shortcuts import render, get_object_or_404
+from django.http import HttpResponseRedirect
+from .models import Tabela1
+
+def formularioshtml_ex8(request, id):
+    # Recupera o objeto ou retorna erro 404 se n&atilde;o encontrado
+    registro = get_object_or_404(Tabela1, id=id)
+
+    if request.method == &#39;POST&#39;:
+        # Recebe os dados do formul&aacute;rio e atualiza os campos
+        registro.campo1 = request.POST.get(&#39;campo1&#39;)
+        registro.campo2 = request.POST.get(&#39;campo2&#39;)
+        registro.save()  # Salva as altera&ccedil;&otilde;es no banco de dados
+        return HttpResponseRedirect(&#39;/formularioshtml_ex5/&#39;)  # Redireciona ap&oacute;s atualizar
+
+    # Renderiza o formul&aacute;rio com os dados atuais do registro
+    return render(request, formularioshtml_ex8.html, &#123;&#39;registro&#39;: registro&#125;)
+</code>
+</pre>
+        </div>
+    </div>
+    <div>
+        &nbsp;</div>
+    <ul>
+        <li>
+            O m&eacute;todo HTTP POST &eacute; usado para receber os dados do formul&aacute;rio HTML.</li>
+        <li>
+            O objeto &eacute; recuperado com get_object_or_404().</li>
+        <li>
+            Os campos s&atilde;o atualizados com os valores recebidos do formul&aacute;rio.</li>
+        <li>
+            Ap&oacute;s a atualiza&ccedil;&atilde;o, o m&eacute;todo save() persiste as mudan&ccedil;as no banco de dados.</li>
+    </ul>
+    <div>
+        <div>
+            Exemplo de Template HTML para o Formul&aacute;rio</div>
+        <div>
+            No template, criamos um formul&aacute;rio HTML que pr&eacute;-popula os campos com os dados do objeto.</div>
+        <div>
+            &nbsp;</div>
+        <div>
+            <pre>
+<u>pagina.html</u>
+<code>
+&lt;form method=&quot;POST&quot;&gt;
+{% csrf_token %}
+&lt;label for=&quot;campo1&quot;&gt;Campo 1:&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;campo1&quot; name=&quot;campo1&quot; value=&quot;{{ registro.campo1 }}&quot;&gt;
+&lt;br&gt;
+&lt;label for=&quot;campo2&quot;&gt;Campo 2:&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;campo2&quot; name=&quot;campo2&quot; value=&quot;{{ registro.campo2 }}&quot;&gt;
+&lt;br&gt;
+&lt;button type=&quot;submit&quot;&gt;Atualizar&lt;/button&gt;
+&lt;/form&gt;
+</code>
+</pre>
+        </div>
+        <ul>
+            <li>
+                O value=&quot;{{ registro.campo1 }}&quot; e value=&quot;{{ registro.campo2 }}&quot; preenchem o formul&aacute;rio com os valores existentes.</li>
+            <li>
+                O {% csrf_token %} &eacute; necess&aacute;rio para proteger contra ataques CSRF.</li>
+            
+        </ul>
+        <a href="http://127.0.0.1:8000/formularioshtml_ex8/1/">http://127.0.0.1:8000/formularioshtml_ex8/1/</a><br>
+        <a href="http://127.0.0.1:8000/formularioshtml_ex5/">http://127.0.0.1:8000/formularioshtml_ex5/</a>
+         <h1>
+            Atualizando Registros com filter() e update()</h1>
+        <div>
+            <div>
+                Quando a l&oacute;gica n&atilde;o exige que o objeto seja carregado na mem&oacute;ria, podemos usar o m&eacute;todo <strong>filter()</strong> com <strong>update()</strong>. Isso &eacute; &uacute;til para atualizar v&aacute;rios registros ao mesmo tempo.</div>
+            <div>
+<div>
+<pre>
+  <u>views.html</u>
+  <code>
+  from .models import Tabela1
+  
+  def atualizar_multiplos_registros():
+      Tabela1.objects.filter(campo1='valor_antigo').update(campo1='valor_novo')        
+  </code>
+</div>
+<p>Exemplo completo abaixo. Basicamente, o formulario atualiza vários registros. A views seleciona em campo1 e faz um filtro para um critério de seleção. Depois atualiza todos os valores encontrados. Atualiza em lote</p>
+                <pre>
+<u>views.html</u>
+<code>
+from django.shortcuts import render
+from django.http import HttpResponse
+from .models import Tabela1
+
+def formularioshtml_ex9(request):
+    if request.method == 'POST':
+        # Captura os valores enviados pelo formulário
+        valor_antigo = request.POST.get('valor_antigo', '').strip()
+        valor_novo = request.POST.get('valor_novo', '').strip()
+
+        # Valida se os valores foram fornecidos
+        if not valor_antigo or not valor_novo:
+            return HttpResponse("Os campos não podem estar vazios.", status=400)
+
+        # Atualiza os registros que correspondem ao filtro
+        registros_atualizados = Tabela1.objects.filter(campo1=valor_antigo).update(campo1=valor_novo)
+
+        # Verifica se houve alguma atualização
+        if registros_atualizados > 0:
+            return HttpResponse(f"{registros_atualizados} registro(s) atualizado(s) com sucesso.")
+        else:
+            return HttpResponse("Nenhum registro encontrado para o valor fornecido.", status=404)
+
+    # Exibe o formulário caso o método seja GET
+    return render(request, 'atualizar_registros.html')
+
+</code>
+</pre>
+            </div>
+            <div>
+                &nbsp;</div>
+            <ul>
+                <li>
+                    Todos os registros em que campo1 tem o valor &#39;valor_antigo&#39; ser&atilde;o atualizados para &#39;valor_novo&#39;.</li>
+                <li>
+                    Essa abordagem &eacute; mais eficiente do que carregar objetos individuais na mem&oacute;ria.</li>
+            </ul>
+<pre>
+<u>pagina.html</u>
+<code>
+
+   &lt;h1&gt;Atualizar Registros&lt;/h1&gt;
+   &lt;form method="post"&gt;
+       &#123;&#123; csrf_token &#125;&#125;
+       &lt;label for="valor_antigo"&gt;Valor Antigo:&lt;/label&gt;
+       &lt;input type="text" id="valor_antigo" name="valor_antigo" required&gt;
+       &lt;br&gt;&lt;br&gt;
+       &lt;label for="valor_novo"&gt;Valor Novo:&lt;/label&gt;
+       &lt;input type="text" id="valor_novo" name="valor_novo" required&gt;
+       &lt;br&gt;&lt;br&gt;
+       &lt;button type="submit"&gt;Atualizar&lt;/button&gt;
+   &lt;/form&gt;
+</code>
+</pre>
+          <div><ul>
+			<li>
+				Passo 1: A query filter(campo1=&#39;valor_antigo&#39;) identifica todos os registros onde o campo campo1 tem o valor &#39;valor_antigo&#39;.</li>
+			<li>
+				Passo 2: O m&eacute;todo update(campo1=&#39;valor_novo&#39;) aplica a altera&ccedil;&atilde;o diretamente no banco de dados.</li>
+			<li>
+				Resultado: Todos os registros que atendem ao filtro ter&atilde;o o campo campo1 atualizado para &#39;valor_novo&#39;.</li>
+		</ul></div>      
+            <h1>
+                Considera&ccedil;&otilde;es de Valida&ccedil;&atilde;o e Seguran&ccedil;a</h1>
+            <div>
+                Ao processar dados diretamente nas views:</div>
+            <ul>
+                <li>
+                    Valide os dados: Use fun&ccedil;&otilde;es como str.isdigit() ou bibliotecas como django.core.validators para garantir que os dados est&atilde;o no formato esperado.</li>
+                <li>
+                    Proteja contra CSRF: Sempre inclua {% csrf_token %} em formul&aacute;rios para evitar ataques CSRF.</li>
+                <li>
+                    Evite sobrecarga de consultas: Prefira filter() e update() quando poss&iacute;vel, especialmente ao trabalhar com conjuntos de dados grandes.</li>
+                <li>
+                    &nbsp;</li>
+            </ul>
+            <a href="http://127.0.0.1:8000/formularioshtml_ex9/">http://127.0.0.1:8000/formularioshtml_ex9/</a>
+            <h1>
+                Exemplo Avan&ccedil;ado: Valida&ccedil;&atilde;o Manual no Update</h1>
+            <div>
+                Se precisarmos validar os dados recebidos antes de salvar, podemos implementar l&oacute;gica adicional na view.</div>
+            <div>
+                &nbsp;</div>
+            <div>
+                <pre>
+<u>views.html</u>
+<code>
+from django.shortcuts import render, get_object_or_404
+from django.http import HttpResponseRedirect
+from .models import Tabela1
+
+def atualizar_com_validacao(request, id):
+    # Obtém o registro ou retorna 404 se não existir
+    registro = get_object_or_404(Tabela1, id=id)
+
+    if request.method == 'POST':
+        # Obtém os dados do formulário
+        novo_campo1 = request.POST.get('campo1')
+        novo_campo2 = request.POST.get('campo2')
+
+        # Validação: Não permitir campos vazios
+        if not novo_campo1 or not novo_campo2:
+            return render(request, 'atualizar_tabela1.html', {
+                'registro': registro,
+                'erro': 'Todos os campos são obrigatórios.',
+            })
+
+        # Atualiza o registro com os novos valores
+        registro.campo1 = novo_campo1
+        registro.campo2 = novo_campo2
+        registro.save()
+
+        # Redireciona após salvar
+        return HttpResponseRedirect('/tabela1/')
+
+    # Exibe o formulário com os dados atuais
+    return render(request, 'atualizar_tabela1.html', &#123;'registro': registro&#125;)
+
+</code>
+</pre>
+            </div>
+            <div>
+                &nbsp;</div>
+            <div>
+                &nbsp;</div>
+            <div>
+                No template, exibimos a mensagem de erro, se houver:</div>
+            <div>
+                <pre>
+<u>pagina.html</u>
+<code>
+{% if erro %}
+&lt;p style=&quot;color: red;&quot;&gt;{{ erro }}&lt;/p&gt;
+{% endif %}
+</code>
+</pre>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+
+
+    {% endblock titudos %}
+

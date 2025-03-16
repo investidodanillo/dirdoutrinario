@@ -1,0 +1,272 @@
+{% extends 'urls\converters\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+<h1>
+    CONVERTERS em URLs,&nbsp;path
+</h1>
+<div>
+    Os converters em URLs do Django s&atilde;o ferramentas poderosas que permitem capturar e validar segmentos espec&iacute;ficos das URLs com base em tipos de dados. Isso &eacute; feito de forma autom&aacute;tica e integrada ao sistema de roteamento do framework, facilitando o desenvolvimento e garantindo robustez nas aplica&ccedil;&otilde;es.
+</div>
+<div>
+    O path: &eacute; uma solu&ccedil;&atilde;o vers&aacute;til para casos onde segmentos complexos de URLs devem ser tratados sem restri&ccedil;&otilde;es.
+</div>
+<h2>
+    Converter path:
+</h2>
+<div>
+    O converter path: &eacute; projetado para <strong>capturar qualquer sequ&ecirc;ncia</strong> de caracteres que possa aparecer em uma URL, incluindo <strong>barras (/)</strong>. Ele &eacute; uma <strong>varia&ccedil;&atilde;o mais flex&iacute;vel do str</strong>:, pois este &uacute;ltimo para de capturar quando encontra uma barra na URL.
+</div>
+<div>
+    O path: &eacute; definido no caminho como <strong>&lt;path:parametro&gt;.</strong>
+</div>
+<div>
+    Ele permite capturar trechos de caminhos completos ou segmentos de URLs que contenham barras.
+</div>
+<div>
+    &nbsp;
+</div>
+<div>
+    Exemplo
+</div>
+<pre><code>
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path(&#39;documentos/&lt;path:subdiretorio&gt;/&#39;, views.visualizar_documento, name=&#39;visualizar_documento&#39;),
+]
+</code></pre>
+<div>
+    &nbsp;
+</div>
+<div>
+    Neste caso, se a URL acessada for: http://127.0.0.1:8000/documentos/relatorios/financeiro/2024/
+</div>
+<div>
+    O par&acirc;metro subdiretorio capturar&aacute;: relatorios/financeiro/2024/
+</div>
+<div>
+    &nbsp;
+</div>
+<h2>
+    Utilidades do Converter path:
+</h2>
+<ul>
+    <li>
+        <strong>Capturar Caminhos Completos</strong>: &Eacute; especialmente &uacute;til em casos onde o par&acirc;metro de uma URL pode conter subdiret&oacute;rios, como caminhos de arquivos ou hierarquias de pastas.
+    </li>
+    <li>
+        <strong>Flexibilidade em URLs Din&acirc;micas</strong>: Quando o formato das URLs &eacute; din&acirc;mico e pode conter barras adicionais, o path: permite capturar tudo sem quebrar o roteamento.
+    </li>
+    <li>
+        <strong>Integra&ccedil;&atilde;o com Servi&ccedil;os de Arquivos</strong>: Muito usado para rotas que servem arquivos armazenados em sistemas de diret&oacute;rios complexos.
+    </li>
+    <li>
+        <strong>URLs Amig&aacute;veis para Navega&ccedil;&atilde;o de Diret&oacute;rios</strong>: Essencial para aplica&ccedil;&otilde;es que simulam navegadores de arquivos ou gerenciam documentos armazenados em subpastas.
+    </li>
+    <li>
+        <strong>API RESTful</strong>: Ajuda a criar APIs que trabalham com identificadores que incluem hierarquias ou agrupamentos.
+    </li>
+</ul>
+<h2>
+    Exemplo Pr&aacute;tico Completo
+</h2>
+<div>
+    1. Modelagem de Dados
+</div>
+<pre><code>
+from django.db import models
+
+class Documento(models.Model):
+    caminho = models.TextField()  # Armazena o caminho completo do documento
+    nome = models.CharField(max_length=255)
+    conteudo = models.TextField()
+
+    def __str__(self):
+        return self.nome
+</code></pre>
+<div>
+    &nbsp;
+</div>
+<div>
+    2. View (L&oacute;gica)
+</div>
+<pre><code>
+from django.shortcuts import render, get_object_or_404
+from .models import Documento
+
+def visualizar_documento(request, subdiretorio):
+    # Busca um documento pelo caminho
+    documento = get_object_or_404(Documento, caminho=subdiretorio)
+    return render(request, &#39;documento.html&#39;, {&#39;documento&#39;: documento})
+</code></pre>
+<div>
+    &nbsp;
+</div>
+<div>
+    3. URLs
+</div>
+<pre><code>
+from django.urls import path
+from .views import visualizar_documento
+
+urlpatterns = [
+    path(&#39;documentos/&lt;path:subdiretorio&gt;/&#39;, visualizar_documento, name=&#39;visualizar_documento&#39;),
+]
+</code></pre>
+<div>
+    &nbsp;
+</div>
+<div>
+    4. Template
+</div>
+<div>
+    Arquivo: documento.html
+</div>
+<pre><code>
+&lt;h1&gt;&#123;&#123; documento.nome &#125;&#125;&lt;/h1&gt;
+&lt;p&gt;Caminho: &#123;&#123; documento.caminho &#125;&#125;&lt;/p&gt;
+&lt;pre&gt;&#123;&#123; documento.conteudo &#125;&#125;&lt;/pre&gt;
+</code></pre>
+<div>
+    &nbsp;
+</div>
+<h2>
+    Diferencia&ccedil;&atilde;o do path: com Outros Converters
+</h2>
+<table border="1" cellpadding="1" cellspacing="1" style="width: 500px">
+    <tbody>
+        <tr>
+            <td>
+                Converter
+            </td>
+            <td>
+                Captura
+            </td>
+            <td>
+                Aceita Barras?
+            </td>
+        </tr>
+        <tr>
+            <td>
+                int:
+            </td>
+            <td>
+                N&uacute;meros inteiros
+            </td>
+            <td>
+                n&atilde;o
+            </td>
+        </tr>
+        <tr>
+            <td>
+                str:
+            </td>
+            <td>
+                Qualquer sequ&ecirc;ncia de caracteres
+            </td>
+            <td>
+                n&atilde;o
+            </td>
+        </tr>
+        <tr>
+            <td>
+                slug:
+            </td>
+            <td>
+                Letras, n&uacute;meros, h&iacute;fens, e sublinhados
+            </td>
+            <td>
+                n&atilde;o
+            </td>
+        </tr>
+        <tr>
+            <td>
+                uuid:
+            </td>
+            <td>
+                Identificadores UUID v&aacute;lidos
+            </td>
+            <td>
+                n&atilde;o
+            </td>
+        </tr>
+        <tr>
+            <td>
+                path:
+            </td>
+            <td>
+                Qualquer sequ&ecirc;ncia, incluindo /
+            </td>
+            <td>
+                SIM
+            </td>
+        </tr>
+    </tbody>
+</table>
+<div>
+    &nbsp;
+</div>
+<div>
+    &nbsp;
+</div>
+<div>
+    O path: &eacute; uma solu&ccedil;&atilde;o vers&aacute;til para casos onde segmentos complexos de URLs devem ser tratados sem restri&ccedil;&otilde;es.
+</div>
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

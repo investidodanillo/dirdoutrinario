@@ -1,0 +1,123 @@
+{% extends 'servidor\versionamento\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+    <h1>Git em Ambientes Django</h1>
+
+    <h2>1. Mantendo arquivos sensíveis fora do versionamento</h2>
+    <p>Em projetos Django, é essencial proteger informações sensíveis, como credenciais de banco de dados e chaves secretas. Para isso:</p>
+    <ul>
+        <li>Utilize um arquivo <code>.env</code> para armazenar variáveis de ambiente e evite versioná-lo.</li>
+        <li>Modifique o <code>settings.py</code> para carregar as variáveis do <code>.env</code> usando a biblioteca <code>dotenv</code>.</li>
+        <li>Adicione <code>settings.py</code> ao <code>.gitignore</code> se ele contiver informações sensíveis ou crie um <code>settings_template.py</code> como referência.</li>
+    </ul>
+    <p>Exemplo de uso do <code>.env</code> no <code>settings.py</code>:</p>
+    <pre>
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+DEBUG = os.getenv("DEBUG") == "True"
+DATABASE_PASSWORD = os.getenv("DATABASE_PASSWORD")
+    </pre>
+
+    <h2>2. Configuração do <code>.gitignore</code> para Django</h2>
+    <p>O arquivo <code>.gitignore</code> define quais arquivos não devem ser versionados. Para um projeto Django, inclua:</p>
+    <pre>
+# Arquivos Python compilados
+*.pyc
+__pycache__/
+
+# Banco de dados SQLite
+db.sqlite3
+
+# Virtual environment
+venv/
+
+# Arquivos de configuração sensíveis
+.env
+settings.py
+    </pre>
+
+    <h2>3. Uso de Branches para Desenvolvimento e Produção</h2>
+    <p>Manter um fluxo de trabalho organizado com branches ajuda a garantir estabilidade no projeto. Um modelo comum é:</p>
+    <ul>
+        <li><strong>main</strong> ou <strong>master</strong> → Branch principal, contendo código estável e pronto para produção.</li>
+        <li><strong>develop</strong> → Branch para desenvolvimento ativo, onde novas features são integradas antes de irem para <code>main</code>.</li>
+        <li><strong>Branches de feature</strong> (<code>feature/nome-da-feature</code>) → Criadas para novas funcionalidades e depois mescladas em <code>develop</code>.</li>
+        <li><strong>Branches de hotfix</strong> (<code>hotfix/nome-do-hotfix</code>) → Criadas para correções urgentes em produção, depois mescladas em <code>main</code> e <code>develop</code>.</li>
+    </ul>
+
+    <h3>Exemplo de fluxo de trabalho:</h3>
+    <ol>
+        <li>Criar uma nova branch para uma feature:</li>
+        <pre>git checkout -b feature/nova-feature</pre>
+        <li>Após desenvolver, adicionar e commitar mudanças:</li>
+        <pre>
+git add .
+git commit -m "Adiciona nova feature X"
+        </pre>
+        <li>Enviar para o repositório remoto:</li>
+        <pre>git push origin feature/nova-feature</pre>
+        <li>Criar um Pull Request (PR) para mesclar com <code>develop</code>.</li>
+        <li>Quando testado e aprovado, mesclar <code>develop</code> em <code>main</code> para deploy.</li>
+    </ol>
+
+    <p>Esse fluxo mantém o código organizado e reduz riscos de erros em produção. 🚀</p>
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

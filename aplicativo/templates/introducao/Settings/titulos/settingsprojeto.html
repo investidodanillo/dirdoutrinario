@@ -1,0 +1,167 @@
+{% extends 'introducao/Settings/titulos/base.html' %}
+
+{% block titudos %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        max-width: 1000px;
+        margin: 1px auto;
+    }
+    h1 {
+        color: #333;
+        font-size: 24px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap;
+        font-family: 'Courier New', Courier, monospace;
+    }
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+
+<div class="container">
+    <h1>SETTINGS DO PROJETO</h1>
+    <p>&Eacute; poss&iacute;vel criar melhores especifica&ccedil;&otilde;es para settings.py e o projeto como um todo.</p>
+    <p>&Eacute; interessante montar o projeto com quatro arquivos de configura&ccedil;&atilde;o, sendo um deles o arquivo base, que conter&aacute; tudo que &eacute; necess&aacute;rio em qualquer ambiente de projeto.</p>
+    <p>Uma estrutura com m&uacute;ltiplos arquivos de configura&ccedil;&atilde;o, como settings.py, development.py, production.py, e testing.py, &eacute; excelente para separar e gerenciar configura&ccedil;&otilde;es espec&iacute;ficas de cada ambiente no Django. Dessa forma, facilita-se o processo de deploy e testes, al&eacute;m de permitir que cada ambiente tenha configura&ccedil;&otilde;es de seguran&ccedil;a e desempenho adequadas.</p>
+    <p>Um bom exemplo &eacute; o banco de dados. Geralmente, usamos o sqlite localmente (inclusive faremos isso no livro), mas em teste &eacute; comum termos um banco de dados relacional mais robusto, como MySQL ou Postgre, enquanto em produ&ccedil;&atilde;o costumamos ter outro banco de dados, assim os dados de teste n&atilde;o se misturam com os dados de produ&ccedil;&atilde;o. Para fazermos esse tipo de separa&ccedil;&atilde;o, colocar&iacute;amos as configura&ccedil;&otilde;es do banco de dados em seus respectivos arquivos ( development.py , testing.py e production.py ).</p>
+    
+    <pre><code>
+PROJETO/		
+| 	settings/	
+| 	 | 	settings.py ou base.py #  Configura&ccedil;&otilde;es comuns a todos os ambientes
+| 	 | 	development.py # Configura&ccedil;&otilde;es espec&iacute;ficas para desenvolvimento
+| 	 | 	production.py # Configura&ccedil;&otilde;es espec&iacute;ficas para produ&ccedil;&atilde;o
+| 	 | 	testing.py # Configura&ccedil;&otilde;es espec&iacute;ficas para testes
+| 	 | 	__init__.py
+    </code></pre>
+
+    <h2>Arquivo Base (settings.py ou base.py)</h2>
+    <div>Este arquivo conter&aacute; as configura&ccedil;&otilde;es comuns a todos os ambientes, como:</div>
+    <ul>
+        <li>Aplicativos instalados (INSTALLED_APPS)</li>
+        <li>Configura&ccedil;&otilde;es de middleware (MIDDLEWARE)</li>
+        <li>Defini&ccedil;&otilde;es de diret&oacute;rio (BASE_DIR)</li>
+        <li>Configura&ccedil;&otilde;es de templates (TEMPLATES)</li>
+        <li>Configura&ccedil;&otilde;es de localiza&ccedil;&atilde;o (LANGUAGE_CODE, TIME_ZONE)</li>
+    </ul>
+
+    <pre><code>
+# settings/base.py
+
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    # outros apps
+]
+
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    # outros middlewares
+]
+
+LANGUAGE_CODE = 'pt-br'
+TIME_ZONE = 'America/Sao_Paulo'
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [BASE_DIR / 'templates'],
+        'APP_DIRS': True,
+    },
+]
+    </code></pre>
+
+    <h2>Configura&ccedil;&atilde;o para Desenvolvimento (development.py)</h2>
+    <div>Este arquivo importa <strong>base.py</strong> e adiciona configura&ccedil;&otilde;es espec&iacute;ficas para o ambiente de desenvolvimento, como o DEBUG=True, configura&ccedil;&otilde;es de banco de dados local e ALLOWED_HOSTS.</div>
+
+    <pre><code>
+# settings/development.py
+from .base import *
+
+DEBUG = True
+
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+    </code></pre>
+
+    <h2>Configura&ccedil;&atilde;o para Produ&ccedil;&atilde;o (production.py)</h2>
+    <div>Para produ&ccedil;&atilde;o, voc&ecirc; pode desativar o modo de depura&ccedil;&atilde;o, adicionar ALLOWED_HOSTS com o dom&iacute;nio do site e configurar um banco de dados de produ&ccedil;&atilde;o.</div>
+
+    <pre><code>
+# settings/production.py
+from .base import *
+
+DEBUG = False
+
+ALLOWED_HOSTS = ['www.example.com']
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'prod_db',
+        'USER': 'prod_user',
+        'PASSWORD': 'senha_segura',
+        'HOST': 'localhost',
+        'PORT': '5432',
+    }
+}
+    </code></pre>
+
+    <h2>Configura&ccedil;&atilde;o para Testes (testing.py)</h2>
+    <div>O arquivo de configura&ccedil;&atilde;o de testes pode incluir ajustes para execu&ccedil;&atilde;o de testes automatizados.</div>
+
+    <pre><code>
+# settings/testing.py
+from .base import *
+
+DEBUG = False
+ALLOWED_HOSTS = ['testserver']
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': ':memory:',  # Banco de dados em mem&oacute;ria para testes r&aacute;pidos
+    }
+}
+    </code></pre>
+
+    <h2>Escolhendo a Configura&ccedil;&atilde;o no manage.py e wsgi.py</h2>
+    <div>&Eacute; poss&iacute;vel configurar o ambiente no manage.py e wsgi.py para que o Django utilize o arquivo correto para cada ambiente.</div>
+</div>
+
+{% endblock titudos %}

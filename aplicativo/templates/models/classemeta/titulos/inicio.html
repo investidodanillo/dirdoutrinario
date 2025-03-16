@@ -1,0 +1,186 @@
+{% extends 'models/classemeta/titulos/base.html' %}
+
+{% block titudos %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        max-width: 1000px;
+        margin: 1px auto;
+    }
+    h1 {
+        color: #333;
+        font-size: 24px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap; /* Para quebras de linha automáticas */
+        font-family: 'Courier New', Courier, monospace;
+    }
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+
+<div class="container">
+    <h1>Classe Meta em Django</h1>
+    <p>
+        No Django, a classe <code>Meta</code> é uma classe interna usada dentro de um modelo para fornecer metadados que configuram o comportamento do modelo. Esses metadados não são campos do modelo, mas sim opções que afetam a maneira como o modelo se comporta e é tratado pelo Django. Aqui estão alguns dos principais atributos e opções que você pode definir na classe <code>Meta</code>:
+    </p>
+
+    <h2>Principais Atributos da Classe Meta</h2>
+
+    <h3>verbose_name e verbose_name_plural</h3>
+    <p>
+        <strong>verbose_name:</strong> Define o nome singular do modelo no admin e em mensagens de erro. Exemplo: <code>"Autor"</code>.
+    </p>
+    <p>
+        <strong>verbose_name_plural:</strong> Define o nome plural do modelo no admin e em mensagens de erro. Exemplo: <code>"Autores"</code>.
+    </p>
+
+    <pre class="code-block">
+class Livro(models.Model):
+    titulo = models.CharField(max_length=100)
+
+    class Meta:
+        verbose_name = "Livro"
+        verbose_name_plural = "Livros"
+    </pre>
+
+    <h3>db_table</h3>
+    <p>
+        Especifica o nome da tabela no banco de dados para o modelo. Por padrão, o Django usa o nome da aplicação e o nome do modelo para criar o nome da tabela.
+    </p>
+
+    <pre class="code-block">
+class Livro(models.Model):
+    titulo = models.CharField(max_length=100)
+
+    class Meta:
+        db_table = 'livros'
+    </pre>
+
+    <h3>ordering</h3>
+    <p>
+        Define a ordem padrão dos objetos quando recuperados do banco de dados. Aceita uma lista de campos a serem usados na ordenação. Prefixe os campos com <code>-</code> para ordenação decrescente.
+    </p>
+
+    <pre class="code-block">
+class Livro(models.Model):
+    titulo = models.CharField(max_length=100)
+    data_publicacao = models.DateField()
+
+    class Meta:
+        ordering = ['data_publicacao', 'titulo']
+    </pre>
+
+    <h3>unique_together</h3>
+    <p>
+        Define uma restrição de unicidade composta para um grupo de campos. Garante que a combinação desses campos seja única no banco de dados.
+    </p>
+
+    <pre class="code-block">
+class Livro(models.Model):
+    titulo = models.CharField(max_length=100)
+    autor = models.CharField(max_length=100)
+
+    class Meta:
+        unique_together = ('titulo', 'autor')
+    </pre>
+
+    <h3>indexes</h3>
+    <p>
+        Define índices adicionais a serem criados para o modelo. Útil para melhorar a performance das consultas. Aceita uma lista de instâncias de <code>Index</code> ou <code>UniqueConstraint</code>.
+    </p>
+
+    <pre class="code-block">
+from django.db.models import Index
+
+class Livro(models.Model):
+    titulo = models.CharField(max_length=100)
+
+    class Meta:
+        indexes = [
+            Index(fields=['titulo']),
+        ]
+    </pre>
+
+    <h3>constraints</h3>
+    <p>
+        Define restrições adicionais que devem ser aplicadas no nível do banco de dados. Pode incluir <code>UniqueConstraint</code>, <code>CheckConstraint</code>, entre outros.
+    </p>
+
+    <pre class="code-block">
+from django.db.models import CheckConstraint, Q
+
+class Livro(models.Model):
+    titulo = models.CharField(max_length=100)
+    ano_publicacao = models.PositiveIntegerField()
+
+    class Meta:
+        constraints = [
+            CheckConstraint(check=Q(ano_publicacao__gte=1900), name='ano_publicacao_positivo'),
+        ]
+    </pre>
+
+    <h3>default_related_name</h3>
+    <p>
+        Define o nome padrão para a relação reversa quando um modelo tem uma relação <code>ForeignKey</code> com este modelo. Ajuda a evitar conflitos de nomes em relações reversas.
+    </p>
+
+    <pre class="code-block">
+class Autor(models.Model):
+    nome = models.CharField(max_length=100)
+
+    class Meta:
+        default_related_name = 'autores'
+    </pre>
+
+    <h2>Exemplo Completo</h2>
+    <p>
+        Aqui está um exemplo de um modelo com diversos atributos da classe <code>Meta</code>:
+    </p>
+
+    <pre class="code-block">
+<code>
+class Livro(models.Model):
+    titulo = models.CharField(max_length=100)
+    autor = models.CharField(max_length=100)
+    data_publicacao = models.DateField()
+
+    class Meta:
+        verbose_name = "Livro"
+        verbose_name_plural = "Livros"
+        db_table = 'livros'
+        ordering = ['data_publicacao', 'titulo']
+        unique_together = ('titulo', 'autor')
+        indexes = [
+            Index(fields=['titulo']),
+            ]
+        constraints = [
+            CheckConstraint(check=Q(data_publicacao__year__gte=1900), name='data_publicacao_valida'),
+            ]
+</code> </pre>
+</div>
+
+{% endblock titudos %}

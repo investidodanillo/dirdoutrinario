@@ -1,0 +1,195 @@
+{% extends 'models/relacionamentos/titulos/base.html' %}
+
+{% block titudos %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        max-width: 1000px;
+        margin: 1px auto;
+    }
+    h1 {
+        color: #333;
+        font-size: 24px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap; /* Para quebras de linha automáticas */
+        font-family: 'Courier New', Courier, monospace;
+    }
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+
+<div class="container">
+    <h1>Relacionamento ForeignKey(): Um para muitos 1:N</h1>
+    <p>Ocorre quando um registro de uma tabela pode conter vários registros associados a outras tabelas.</p>
+    <p style="margin-left: 40px;">Ex: um pedido possui vários itens.</p>
+    <p>No Django, o campo <strong>ForeignKey</strong> é usado para definir um relacionamento "Um-para-Muitos" entre dois modelos. Isso significa que cada instância do modelo que contém a chave estrangeira pode estar associada a uma instância de outro modelo, enquanto a instância referenciada pode estar associada a muitas instâncias do modelo que contém a chave estrangeira.</p>
+    <p>Quando existe especificação do <strong>ForeignKey()</strong> no model, o atributo <strong>on_delete</strong> é obrigatório.</p>
+
+    <pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class ModeloPai(models.Model):
+    nome = models.CharField(max_length=100)
+
+class ModeloFilho(models.Model):
+    nome = models.CharField(max_length=100)
+    pai = models.ForeignKey(ModeloPai, on_delete=models.CASCADE) 
+</code>
+    </pre>
+    <div><table align="center" border="1" cellpadding="0" cellspacing="0" style="width:279px">
+        <tbody>
+            <tr>
+                <td colspan="3" style="text-align: center;">Tabela ModeloPai:</td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">id</td>
+                <td>nome</td>
+                <td>descricao</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Pai 1</td>
+                <td>Descri&ccedil;&atilde;o do Pai 1</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Pai 2</td>
+                <td>Descri&ccedil;&atilde;o do Pai 2</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <p>&nbsp;</p>
+    
+    <table align="center" border="1" cellpadding="0" cellspacing="0" style="width:279px">
+        <tbody>
+            <tr>
+                <td colspan="3" style="text-align: center;">Tabela ModeloFilho:</td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">id</td>
+                <td>nome</td>
+                <td>pai_id</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Filho 1</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Filho 2</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Filho 3</td>
+                <td>2</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2>Componentes do ForeignKey</h2>
+    <p><strong>Referência do Modelo</strong>: O primeiro argumento passado para ForeignKey é o modelo ao qual ele está se referindo. No exemplo acima, pai em ModeloFilho é uma chave estrangeira que referencia o modelo ModeloPai.</p>
+
+    <p><strong>on_delete</strong>: Este argumento define o comportamento a ser adotado quando o objeto referenciado é deletado. Alguns dos valores comuns para on_delete são:</p>
+    <ol style="margin-left: 40px;">
+        <li><strong>models.CASCADE</strong>: Deleta todas as instâncias que possuem a chave estrangeira referenciando o objeto deletado.</li>
+        <li><strong>models.PROTECT</strong>: Impede a deleção do objeto referenciado se houver objetos que o referenciem, lançando uma exceção ProtectedError.</li>
+        <li><strong>models.SET_NULL</strong>: Define o campo que referencia o objeto deletado como NULL. Requer que o campo permita valores nulos (null=True).</li>
+        <li><strong>models.SET_DEFAULT</strong>: Define o campo que referencia o objeto deletado para seu valor padrão.</li>
+        <li><strong>models.DO_NOTHING</strong>: Não faz nada, permitindo que o desenvolvedor trate manualmente a deleção e qualquer consequência.</li>
+    </ol>
+    <div>
+        <pre>
+<code>
+class <strong><span style="color:#e6e6fa;">TabelaSis7</span></strong>(models.Model):
+    Campo1 = models.CharField(max_length=100)
+    def __str__(self):
+        return self.Campo1
+
+class TabelaSis8(models.Model):
+    Campo1 = models.CharField(max_length=200)
+    Campo2 = models.<strong><span style="color:#fff0f5;">ForeignKey</span></strong>(<span style="color:#e6e6fa;"><strong>TabelaSis7</strong></span>, on_delete=models.CASCADE, related_name=&#39;relacionados_TabelaSis8&#39;)
+    def __str__(self):
+        return self.Campo1
+
+class TabelaSis9(models.Model):
+    Campo1 = models.CharField(max_length=200)
+    Campo2 = models.<strong><span style="color:#fff0f5;">ForeignKey</span></strong>(<span style="color:#e6e6fa;">TabelaSis7</span>, on_delete=models.CASCADE, related_name=&#39;relacionados_TabelaSis9&#39;)
+    def __str__(self):
+        return self.Campo1
+
+class TabelaSis10(models.Model):
+    Campo1 = models.CharField(max_length=200)
+    Campo2 = models.<strong><span style="color:#e6e6fa;">ForeignKey</span></strong>(<strong><span style="color:#e6e6fa;">TabelaSis7</span></strong>, on_delete=models.CASCADE, related_name=&#39;relacionados_TabelaSis10&#39;)
+    def __str__(self):
+        return self.Campo1
+
+
+</code>
+</pre>
+    </div>
+    <p>
+        <a href="http://127.0.0.1:8000/sisbase01_04/">http://127.0.0.1:8000/sisbase01_04/</a></p>
+    <p>
+        &nbsp;</p>
+    <h2>Consultas com ForeignKey</h2>
+<pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    author = models.ForeignKey(Author, on_delete=models.CASCADE)</code></pre>
+
+    <p>Você pode usar consultas para navegar pelas <strong>relações de chaves estrangeiras</strong>. Por exemplo:</p>
+    <p>No primeiro exemplo, <strong>autor.book_set.all()</strong> retorna todos os livros associados ao autor com id=1.</p>
+    <p>No segundo exemplo, post.author retorna o autor do post com id=1.</p>
+
+    <pre>
+<code>
+# Obtendo todos os livros de um autor específico
+autor = Author.objects.get(id=1)
+books = autor.book_set.all()
+
+# Obtendo o autor de um livro específico
+book = Book.objects.get(id=1)
+autor = book.author
+
+</code>
+    </pre>
+</div>
+
+{% endblock titudos %}

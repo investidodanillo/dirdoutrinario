@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TABELA</title>
+    <style>
+        /* Estilos gerais */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* Estilos da tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        td {
+            font-size: 14px;
+            color: #555;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+            cursor: pointer;
+        }
+
+        /* Links dentro da tabela */
+        a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #0056b3;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            tr {
+                border: 1px solid #ccc;
+                margin-bottom: 10px;
+            }
+
+            td {
+                border: none;
+                border-bottom: 1px solid #eee;
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+
+            td:before {
+                content: attr(data-label);
+                position: absolute;
+                left: 10px;
+                font-weight: bold;
+                text-transform: uppercase;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>TABELA</h1>
+    <a href="{% url 'imputs:formularioshtml_ex12' %}" class="btn-voltar">CRUD</a>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Campo 1</th>
+                <th>Campo 2</th>
+                <th>Campo 3</th>
+                <th>Campo 4</th>
+                <th>Detalhar</th>
+                <th>Editar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for Campo in Campos %}
+                <tr>
+                    <td data-label="ID">{{ Campo.id }}</td>
+                    <td data-label="Campo 1">{{ Campo.campo1 }}</td>
+                    <td data-label="Campo 2">{{ Campo.campo2 }}</td>
+                    <td data-label="Campo 3">{{ Campo.campo3 }}</td>
+                    <td data-label="Campo 4">{{ Campo.campo4 }}</td>
+                    <td data-label="Detalhar"><a href="{% url 'imputs:formularioshtml_ex7b' Campo.id %}">Detalhar</a></td>
+                    <td data-label="Editar"><a href="{% url 'imputs:formularioshtml_ex8' Campo.id %}">Editar</a></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

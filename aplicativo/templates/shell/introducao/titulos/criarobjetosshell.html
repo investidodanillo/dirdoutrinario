@@ -1,0 +1,218 @@
+{% extends 'shell/introducao/titulos/base.html' %}
+
+{% block titudos %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        max-width: 1000px;
+        margin: 1px auto;
+    }
+    h1 {
+        color: #333;
+        font-size: 24px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap; /* Para quebras de linha automáticas */
+        font-family: 'Courier New', Courier, monospace;
+    }
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+
+<div class="container">
+    <h1>
+        NOVOS OBJETOS</h1>
+    <p>
+        Voc&ecirc; pode criar novos objetos e salv&aacute;-los no banco de dados.</p>
+    <p>
+        Em Python e no Django, voc&ecirc; pode criar e salvar objetos no banco de dados usando m&eacute;todos como save() e create()</p>
+    <p>
+        &nbsp;</p>
+    <pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+# Create your models here.
+
+class Tabela1(models.Model):
+campo1=models.CharField(max_length=150, db_index=True)
+campo2=models.SlugField(max_length=150, unique=True, db_index=True)
+campo3=models.DateTimeField(auto_now_add=True)
+campo4=models.DateTimeField(auto_now=True)
+
+class Meta:
+    indexes = [
+        models.Index(fields=[&#39;campo1&#39;, &#39;campo2&#39;]),
+    ]
+
+def __str__(self):
+    return self.campo1  # Para facilitar a exibi&ccedil;&atilde;o em templates ou admin
+</code>
+</pre>
+    <h1>
+        SALVAR OBEJETOS: m&eacute;todo save()</h1>
+    <p>
+        Para adicionar um novo registro, basta criar uma inst&acirc;ncia do modelo e chamar o <strong>m&eacute;todo save()</strong>.</p>
+    <p>
+        O m&eacute;todo save() &eacute; usado quando voc&ecirc; cria uma inst&acirc;ncia de um modelo e deseja salv&aacute;-la explicitamente no banco de dados. Voc&ecirc; pode adicionar valores aos campos individualmente antes de salvar.</p>
+    <p>
+        Para adicionar um novo registro, basta criar uma inst&acirc;ncia do seu modelo e chamar o m&eacute;todo save().</p>
+    <div>
+        &nbsp;</div>
+    <pre>
+TERMINAL
+python manage.py shell
+<code>
+from app.models import Modelxxxx
+obj = Modelxxxx(campo1=&#39;value1&#39;, campo2=&#39;value2&#39;)
+obj.save()
+</code>
+</pre>
+    <p>
+        Exemplo:</p>
+    <pre>
+<u>TERMINAL</u>
+<code>
+# Iniciar o shell do Django
+python manage.py shell
+
+# Importar a model
+from app.models import Tabela1  # Substitua &quot;app&quot; pelo nome do seu aplicativo
+
+# Criar uma inst&acirc;ncia do modelo
+obj = Tabela1(
+campo1=&quot;Exemplo Campo 1&quot;,
+campo2=&quot;exemplo-campo-1&quot;
+)
+
+# A inst&acirc;ncia ainda n&atilde;o foi salva no banco de dados
+print(obj.pk)  # Isso imprimir&aacute; &quot;None&quot;, porque o objeto ainda n&atilde;o tem um ID
+
+# Salvar o objeto no banco de dados
+obj.save()
+
+# Agora o objeto foi salvo e recebeu um ID do banco
+print(obj.pk)  # Isso imprimir&aacute; o ID atribu&iacute;do
+
+</code>Exemplo:</pre>
+    <p>
+        O Funcion&aacute;rio Marcos da Silva ser&aacute; salvo no seu banco.</p>
+    <p>
+        A API de busca de dados &eacute; ainda mais completa! Nela, voc&ecirc; constr&oacute;i sua query a n&iacute;vel de objeto!</p>
+    <pre>
+TERMINAL
+python manage.py shell
+<code>
+from helloworld.models import Funcionario
+
+funcionario = Funcionario( 
+nome=&#39;Marcos&#39;, 
+sobrenome=&#39;da Silva&#39;, 
+cpf=&#39;015.458.895-50&#39;, 
+tempo_de_servico=5, 
+remuneracao=10500.00
+) 
+funcionario.save()
+</code>
+</pre>
+    <h3>
+        Vantagens do save():</h3>
+    <ul>
+        <li>
+            Permite criar objetos passo a passo, especialmente se voc&ecirc; precisar modificar ou adicionar dados antes de salvar.</li>
+        <li>
+            Pode ser combinado com l&oacute;gica personalizada antes ou depois do salvamento (por exemplo, sinais ou m&eacute;todos na model).</li>
+    </ul>
+    <p>
+        &nbsp;</p>
+    <h1>
+        CRIAR OBEJETOS: m&eacute;todo create()</h1>
+    <p>
+        O m&eacute;todo create() &eacute; um atalho para criar e salvar um objeto em uma &uacute;nica etapa. Ele &eacute; &uacute;til quando voc&ecirc; j&aacute; possui todos os valores necess&aacute;rios e n&atilde;o precisa realizar manipula&ccedil;&otilde;es adicionais.</p>
+    <pre>
+<u>TERMINAL</u>
+<code>
+# Usando o m&eacute;todo create
+obj = Tabela1.objects.create(
+campo1=&quot;Outro Exemplo&quot;,
+campo2=&quot;outro-exemplo&quot;
+)
+
+# O objeto j&aacute; est&aacute; salvo no banco de dados, com um ID atribu&iacute;do
+print(obj.pk)  # Isso imprimir&aacute; o ID atribu&iacute;do
+
+</code>
+</pre>
+    <h3>
+        Vantagens do create():</h3>
+    <ul>
+        <li>
+            Mais conciso, ideal para situa&ccedil;&otilde;es em que n&atilde;o &eacute; necess&aacute;rio nenhum processamento adicional antes do salvamento.</li>
+        <li>
+            Permite criar e salvar objetos diretamente no banco de dados em uma &uacute;nica linha.</li>
+    </ul>
+    <p>
+        &nbsp;</p>
+    <h1>
+        Compara&ccedil;&atilde;o entre save() e create()</h1>
+    <table border="1" cellpadding="1" cellspacing="1" style="width: 500px">
+        <tbody>
+            <tr>
+                <td>
+                    &nbsp;</td>
+                <td>
+                    Quando usar?</td>
+                <td>
+                    Caracter&iacute;sticas principais</td>
+            </tr>
+            <tr>
+                <td>
+                    save()</td>
+                <td>
+                    Quando precisar manipular o objeto antes de salvar</td>
+                <td>
+                    Requer uma inst&acirc;ncia do objeto; salva explicitamente no banco de dados</td>
+            </tr>
+            <tr>
+                <td>
+                    create()</td>
+                <td>
+                    Quando j&aacute; tiver todos os valores para criar o objeto</td>
+                <td>
+                    Cria e salva em uma &uacute;nica etapa</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        &nbsp;</p>
+    <p>
+        &nbsp;</p>
+</div>
+
+
+
+{% endblock titudos %}

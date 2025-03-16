@@ -1,0 +1,113 @@
+{% extends 'views/functionbasedviewsViews/titulos/base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+        <h1>Método HTTP DELETE</h1>
+<p>
+    No Django, ao trabalhar com <strong>Function-Based Views (FBVs)</strong>, o <strong>método HTTP DELETE</strong> é usado para <strong>remover um recurso</strong> existente no servidor. Implementar uma view que lide com DELETE em uma FBV envolve verificar o método da requisição e processar a exclusão do recurso correspondente.
+</p>
+<p>
+    Ao usar Function-Based Views (FBVs) em Django, o método HTTP DELETE é implementado de forma a <strong>garantir que recursos sejam removidos de forma segura e eficiente</strong>. A manipulação adequada dos métodos HTTP e dos <strong>códigos de status</strong> garante que sua aplicação lide corretamente com a exclusão de dados.
+</p>
+<h2>Implementando DELETE em uma Function-Based View</h2>
+<p>Aqui está um exemplo de uma FBV que manipula uma requisição DELETE:</p>
+<pre>
+<code>
+from django.http import HttpResponse, HttpResponseNotAllowed, HttpResponseNotFound
+from .models import MeuModelo
+
+def deletar_recurso(request, id):
+    if request.method == 'DELETE':
+        try:
+            # Tenta buscar o recurso com o ID fornecido
+            recurso = MeuModelo.objects.get(pk=id)
+            recurso.delete()  # Exclui o recurso do banco de dados
+            return HttpResponse(status=204)  # Retorna status 204 No Content
+        except MeuModelo.DoesNotExist:
+            return HttpResponseNotFound('Recurso não encontrado')  # Retorna status 404
+    else:
+        return HttpResponseNotAllowed(['DELETE'])  # Retorna status 405 se não for DELETE
+</code>
+</pre>
+
+<h2>Explicação do Exemplo</h2>
+<p><strong>Verificação do Método:</strong></p>
+<ul>
+    <li>A view verifica se o método da requisição é DELETE usando <code>if request.method == 'DELETE'</code>.</li>
+    <li>Se o método for diferente de DELETE, a view retorna um status 405 (Método Não Permitido) usando <code>HttpResponseNotAllowed</code>.</li>
+</ul>
+<p><strong>Busca e Exclusão do Recurso:</strong></p>
+<ul>
+    <li>A view tenta buscar o recurso correspondente ao <code>id</code> fornecido usando <code>MeuModelo.objects.get(pk=id)</code>.</li>
+    <li>Se o recurso existir, ele é deletado usando <code>recurso.delete()</code>.</li>
+    <li>Se o recurso não for encontrado, a view retorna um status 404 (Não Encontrado) usando <code>HttpResponseNotFound</code>.</li>
+</ul>
+<p><strong>Resposta de Sucesso:</strong></p>
+<ul>
+    <li>Se a exclusão for bem-sucedida, a view retorna um status 204 (No Content), indicando que a operação foi realizada com sucesso, mas sem incluir conteúdo no corpo da resposta.</li>
+</ul>
+
+<h2>Considerações sobre DELETE em FBVs</h2>
+<p><strong>Autenticação e Autorização:</strong> Como o DELETE remove dados, é crucial garantir que apenas usuários autorizados possam realizar essa operação. Normalmente, você usaria decoradores como <code>@login_required</code> ou implementaria verificações personalizadas para garantir que o usuário tenha permissão para deletar o recurso.</p>
+<p><strong>Idempotência:</strong> O método DELETE deve ser idempotente, o que significa que, mesmo se a requisição for enviada várias vezes, o estado do recurso não mudará após a primeira exclusão.</p>
+
+<h2>HTTP Status Codes:</h2>
+<ul>
+    <li><strong>204 No Content:</strong> Usado para indicar que a exclusão foi bem-sucedida e não há conteúdo para retornar.</li>
+    <li><strong>404 Not Found:</strong> Usado quando o recurso a ser deletado não é encontrado.</li>
+    <li><strong>405 Method Not Allowed:</strong> Usado quando a requisição não é do método DELETE.</li>
+</ul>
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

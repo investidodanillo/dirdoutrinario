@@ -1,0 +1,214 @@
+{% extends 'urls\converters\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>CONVERTERS em URLs, int:</h1>
+        <p>
+           
+            <div>
+                <p>Em python e dnverters do Django &quot;int&quot; <strong>captura n&uacute;meros inteiros</strong>. Apenas n&uacute;meros inteiros positivos s&atilde;o permitidos, e o <strong>valor &eacute; convertido</strong> automaticamente para int. Captura n&uacute;meros inteiros. Apenas n&uacute;meros inteiros positivos s&atilde;o permitidos, e o valor &eacute; convertido automaticamente para int.&nbsp;</p>
+            
+            <p>O <strong>converter int:</strong> &eacute; particularmente &uacute;til para capturar n&uacute;meros inteiros em rotas, convertendo-os automaticamente para o tipo int em views</p>
+            </div>
+            <div>
+                &nbsp;
+            </div>
+            <h4>Integra&ccedil;&atilde;o com Views</h4>
+            <p>Os valores capturados pelo converter s&atilde;o passados automaticamente como argumentos para as views, j&aacute; no formato esperado.</p>
+            <div>
+<pre>
+<u>aplicativo&#92;urls&#92;UrlsUrls.py</u>
+<code>
+from django.urls import path
+app_name = &#39;urls&#39;
+
+urlpatterns = [
+    path(&#39;tabela/&lt;int:produto_id&gt;/&#39;, UrlsUrls_ex1, name=&#39;UrlsUrls_ex1&#39;),
+]
+</code>
+</pre>
+            </div>
+            <div>
+                <p>
+                    Os valores capturados pelo converter são passados automaticamente como argumentos para as views, já no formato esperado.
+                </p>
+            </div>
+            <div>
+<pre>
+<u>aplicativo&#92;views&#92;urls&#92;UrlsView.py</u>
+<code>
+from django.http import HttpResponse
+
+def UrlsUrls_ex1(request, produto_id):
+    return HttpResponse(f&#34;O ID do produto &eacute; &#123;produto_id&#125;&#34;)
+</code></pre>
+            </div>
+            <div>
+                <div>
+                    &nbsp;
+                </div>
+            </div>
+            
+            <a href="http://127.0.0.1:8000/UrlsUrls_ex1/123/">UrlsUrls_ex1</a>
+            
+            
+            <p>Uso: A URL /produto/123/ chamará views.produto_detalhe(request, id=123).</p>
+            <h4>
+                Integra&ccedil;&atilde;o com views e models</h4>
+            <p>
+                O int: &eacute; particularmente &uacute;til para buscar registros de banco de dados com base em um identificador num&eacute;rico, como IDs em tabelas. Ele simplifica a l&oacute;gica, pois j&aacute; fornece o valor no tipo correto para consulta.</p>
+            <div>
+        <pre>
+<u>aplicativo\models\models.py</u>
+<code>
+from django.db import models
+
+class Tabela1(models.Model):
+    campo1=models.CharField(max_length=150, db_index=True)
+    campo2=models.SlugField(max_length=150, unique=True, db_index=True)
+    campo3=models.DateTimeField(auto_now_add=True)
+    campo4=models.DateTimeField(auto_now=True)
+
+class Meta:
+    indexes = [
+        models.Index(fields=[&#39;campo1&#39;, &#39;campo2&#39;]),
+    ]
+
+def __str__(self):
+    return self.campo1  # Para facilitar a exibi&ccedil;&atilde;o em templates ou admin
+</code>
+</pre>
+            </div>
+            <div>
+                <p>
+                    VIEWS:</p>
+                <ul>
+                    <li>
+                        Capturar o par&acirc;metro Tabela1_id corretamente.</li>
+                    <li>
+                        Usado get_object_or_404 para lidar com casos em que o ID n&atilde;o existe na tabela, retornando automaticamente uma p&aacute;gina de erro 404.</li>
+                    <li>
+                        Passado o objeto encontrado (single_object) para o template, get_object_or_404(Tabela1, id=Tabela1_id)</li>
+                </ul>
+            </div>
+            <div>
+<pre>
+<u>aplicativo\views\urls\UrlsView.py</u>
+<code>
+from django.shortcuts import render, get_object_or_404
+from aplicativo.models.models import Tabela1
+
+def UrlsUrls_ex2(request, Tabela1_id):
+    # Busca o registro pelo ID ou retorna um 404 se n&atilde;o encontrado
+    single_object = get_object_or_404(Tabela1, id=Tabela1_id)
+    return render(request, &#39;urls/introducao/titulos/UrlsUrls_ex2.html&#39;, {&#39;single_object&#39;: single_object})
+</code>
+</pre>
+            </div>
+            <div>
+                <p>
+                    URL</p>
+                <ul>
+                    <li>
+                        Adicionado o caminho correto para a fun&ccedil;&atilde;o view (UrlsUrls_ex2).</li>
+                    <li>
+                        Garantido que a rota captura o ID como um inteiro din&acirc;mico (&lt;int:Tabela1_id&gt;).</li>
+                </ul>
+            </div>
+            <div>
+        <pre>
+<u>aplicativo\urls\UrlsUrls.py</u>
+<code>
+from django.urls import path
+from aplicativo.views.urls.UrlsView import UrlsUrls_ex2
+
+app_name = &#39;urls&#39;
+
+urlpatterns = [
+    path(&#39;UrlsUrls_ex2/&lt;int:tabela1_id&gt;/&#39;, UrlsUrls_ex2, name=&#39;UrlsUrls_ex2&#39;),
+]
+
+</code>
+</pre>
+            </div>
+            <p>
+                Página html</p>
+            <div>
+<pre>
+<u>aplicativo\templates\urls\introducao\titulos\UrlsUrls_ex2.html</u>
+<code>
+&lt;p&gt;Campo 1: &#123;&#123; single_object.campo1 &#125&#125&lt;/p&gt;
+&lt;p&gt;Campo 2: &#123;&#123; single_object.campo2 &#125&#125&lt;/p&gt;
+&lt;p&gt;Data de cria&ccedil;&atilde;o: &#123;&#123; single_object.campo3 &#125&#125&lt;/p&gt;
+&lt;p&gt;Ultima modifica&ccedil;&atilde;o: &#123;&#123; single_object.campo4 &#125&#125&lt;/p&gt;
+</code>
+</pre>
+            </div>
+            <p>
+                <a href="http://127.0.0.1:8000/UrlsUrls_ex2/1/">UrlsUrls_ex2</a></p></p>        </p>
+<pre>
+<u>models.py</u>
+<code>
+    código
+</code>
+</pre>
+
+
+    <p>
+        texto2 xxxxxxxxxxxx
+    </p>
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

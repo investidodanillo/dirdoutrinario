@@ -1,0 +1,164 @@
+{% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+    <h1>RedirectView em Django</h1>
+    <p>
+        A <code>RedirectView</code> é uma <strong>Class-Based View</strong> (CBV) em Django que facilita a criação de redirecionamentos HTTP. 
+        Ela é usada quando você precisa redirecionar o usuário para outra URL, seja uma URL estática ou dinâmica, sem a necessidade de muita lógica adicional.
+    </p>
+
+    <h2>Estrutura Básica do RedirectView</h2>
+    <p>O <code>RedirectView</code> é uma subclasse de <code>View</code> e oferece atributos e métodos prontos para configurar redirecionamentos. Aqui está um exemplo básico:</p>
+    <pre><code>
+from django.views.generic.base import RedirectView
+
+class MeuRedirectView(RedirectView):
+    url = '/nova-url/'  # URL para redirecionar
+    </code></pre>
+
+    <h2>Atributos Principais</h2>
+    <ul>
+        <li><strong>url</strong>: Define a URL de destino para o redirecionamento. Pode ser uma URL estática ou dinâmica (gerada em tempo de execução).</li>
+        <li><strong>pattern_name</strong>: Permite usar o nome de uma URL no <code>urls.py</code> como destino. Útil para evitar hardcoding de URLs.</li>
+        <li><strong>query_string</strong>: Quando configurado como <code>True</code>, preserva a string de consulta (query string) da URL original no redirecionamento. Padrão: <code>False</code>.</li>
+        <li><strong>permanent</strong>: Define se o redirecionamento será permanente (código HTTP 301) ou temporário (código HTTP 302). Padrão: <code>True</code> (301).</li>
+    </ul>
+
+    <h2>Exemplo de Uso</h2>
+
+    <h3>1. Redirecionamento Estático</h3>
+    <pre><code>
+from django.views.generic.base import RedirectView
+from django.urls import path
+
+class RedirecionamentoEstaticoView(RedirectView):
+    url = 'https://www.exemplo.com/'
+
+urlpatterns = [
+    path('redirecionar/', RedirecionamentoEstaticoView.as_view(), name='redirecionar_estatico'),
+]
+    </code></pre>
+
+    <h3>2. Redirecionamento Dinâmico com pattern_name</h3>
+    <pre><code>
+from django.views.generic.base import RedirectView
+from django.urls import path
+
+class RedirecionamentoDinamicoView(RedirectView):
+    pattern_name = 'nova_pagina'
+
+urlpatterns = [
+    path('redirecionar-dinamico/', RedirecionamentoDinamicoView.as_view(), name='redirecionar_dinamico'),
+    path('nova-pagina/', SomeView.as_view(), name='nova_pagina'),
+]
+    </code></pre>
+
+    <h3>3. Preservando Query String</h3>
+    <pre><code>
+class RedirecionarComQueryString(RedirectView):
+    url = '/destino/'
+    query_string = True
+
+urlpatterns = [
+    path('redirecionar-query/', RedirecionarComQueryString.as_view(), name='redirecionar_query'),
+]
+    </code></pre>
+
+    <h3>4. Redirecionamento Temporário</h3>
+    <pre><code>
+class RedirecionamentoTemporarioView(RedirectView):
+    url = '/pagina-temporaria/'
+    permanent = False  # Usará código HTTP 302
+
+urlpatterns = [
+    path('redirecionar-temporario/', RedirecionamentoTemporarioView.as_view(), name='redirecionar_temporario'),
+]
+    </code></pre>
+
+    <h2>Sobrescrevendo Métodos</h2>
+    <p>Você pode sobrescrever o método <code>get_redirect_url()</code> para gerar URLs dinamicamente com base nos parâmetros da requisição.</p>
+    <pre><code>
+class RedirecionamentoPersonalizadoView(RedirectView):
+    def get_redirect_url(self, *args, **kwargs):
+        # Gera uma URL com base em argumentos ou lógica personalizada
+        id_usuario = kwargs.get('id_usuario')
+        return f'/perfil/{id_usuario}/'
+
+urlpatterns = [
+    path('redirecionar/<int:id_usuario>/', RedirecionamentoPersonalizadoView.as_view(), name='redirecionar_personalizado'),
+]
+    </code></pre>
+
+    <h2>Quando Usar o RedirectView?</h2>
+    <p>Use o <code>RedirectView</code> em situações como:</p>
+    <ul>
+        <li>Criar redirecionamentos simples (estáticos ou dinâmicos).</li>
+        <li>Migrar URLs de páginas antigas para novas.</li>
+        <li>Implementar atalhos ou links de redirecionamento temporário.</li>
+        <li>Preservar query strings ou manipular parâmetros dinâmicos.</li>
+    </ul>
+
+    <h2>Benefícios do RedirectView</h2>
+    <ul>
+        <li><strong>Praticidade</strong>: Redirecionamentos podem ser configurados com apenas alguns atributos.</li>
+        <li><strong>Flexibilidade</strong>: Suporta redirecionamentos dinâmicos ao sobrescrever o método <code>get_redirect_url</code>.</li>
+        <li><strong>Código Limpo</strong>: Evita a necessidade de escrever lógica de redirecionamento manual em views convencionais.</li>
+    </ul>
+
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

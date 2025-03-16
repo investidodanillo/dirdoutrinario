@@ -1,0 +1,320 @@
+{% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+    <h1>UpdateView no Django</h1>
+    <p>A <strong>UpdateView</strong> em Django é uma Class-Based View (CBV) genérica que facilita a criação de interfaces para edição (atualização) de objetos no banco de dados. Ela exibe um formulário pré-preenchido com os dados do objeto que será editado, permite que o usuário faça alterações e salva essas alterações no banco de dados quando o formulário é enviado com sucesso.</p>
+
+    <h2>Como Funciona</h2>
+    <p>A <code>UpdateView</code> herda de <code>django.views.generic.edit.FormMixin</code> e <code>django.views.generic.edit.ModelFormMixin</code>. Ela já vem com comportamentos pré-configurados para lidar com formulários e interagir com modelos.</p>
+
+    <h2>Parâmetros Importantes</h2>
+    <ul>
+        <li><strong><code>model</code></strong>: Define o modelo associado à view.</li>
+        <li><strong><code>fields</code></strong>: Lista de campos do modelo que serão exibidos no formulário. Alternativamente, você pode usar o atributo <code>form_class</code> para especificar um formulário customizado.</li>
+        <li><strong><code>template_name</code></strong>: Nome do template usado para renderizar o formulário.</li>
+        <li><strong><code>success_url</code></strong>: URL de redirecionamento após o sucesso da atualização.</li>
+        <li><strong><code>pk_url_kwarg</code></strong>: Nome do parâmetro na URL que contém a chave primária do objeto a ser atualizado (por padrão, <code>pk</code>).</li>
+    </ul>
+
+    <h2>Exemplo Simples</h2>
+
+    <h3>Modelo (<code>models.py</code>)</h3>
+    <pre>
+<code>from django.db import models
+
+class Produto(models.Model):
+    nome = models.CharField(max_length=100)
+    preco = models.DecimalField(max_digits=10, decimal_places=2)
+    descricao = models.TextField()
+
+    def __str__(self):
+        return self.nome</code>
+    </pre>
+
+    <h3>View (<code>views.py</code>)</h3>
+    <pre>
+<code>from django.views.generic.edit import UpdateView
+from django.urls import reverse_lazy
+from .models import Produto
+
+class ProdutoUpdateView(UpdateView):
+    model = Produto
+    fields = ['nome', 'preco', 'descricao']
+    template_name = 'produto_form.html'
+    success_url = reverse_lazy('produto-list')</code>
+    </pre>
+
+    <h3>Template (<code>produto_form.html</code>)</h3>
+    <pre>
+<code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Editar Produto&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Editar Produto&lt;/h1&gt;
+    &lt;form method="post"&gt;
+        {% csrf_token %}
+        {{ form.as_p }}
+        &lt;button type="submit"&gt;Salvar&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code>
+    </pre>
+
+    <h3>URLs (<code>urls.py</code>)</h3>
+    <pre>
+<code>from django.urls import path
+from .views import ProdutoUpdateView
+
+urlpatterns = [
+    path('produto/&lt;int:pk&gt;/editar/', ProdutoUpdateView.as_view(), name='produto-editar'),
+]</code>
+    </pre>
+<a href="http://127.0.0.1:8000/CBVs_Tabela1UpdateView_ex7/25/">http://127.0.0.1:8000/CBVs_Tabela1UpdateView_ex7/25/</a>
+    <h2>Customizando Comportamento</h2>
+    <p>Você pode sobrescrever métodos da <code>UpdateView</code> para personalizar seu comportamento. Alguns métodos importantes incluem:</p>
+    <ul>
+        <li><code>get_queryset()</code>: Para restringir quais objetos podem ser editados.</li>
+        <li><code>form_valid(form)</code>: Para adicionar lógica personalizada antes de salvar o objeto.</li>
+        <li><code>form_invalid(form)</code>: Para lidar com casos em que o formulário é inválido.</li>
+    </ul>
+
+    <h3>Exemplo com <code>form_valid</code></h3>
+    <pre>
+<code>class ProdutoUpdateView(UpdateView):
+    model = Produto
+    fields = ['nome', 'preco', 'descricao']
+    template_name = 'produto_form.html'
+    success_url = reverse_lazy('produto-list')
+
+    def form_valid(self, form):
+        produto = form.save(commit=False)
+        produto.nome = produto.nome.upper()  # Exemplo: Transformar o nome em maiúsculas
+        produto.save()
+        return super().form_valid(form)</code>
+    </pre>
+
+    <h2>Dicas para Usar UpdateView</h2>
+    <ul>
+        <li><strong>Permissões</strong>: Certifique-se de proteger a view para evitar que usuários não autorizados editem objetos. Use mixins como <code>LoginRequiredMixin</code> e <code>UserPassesTestMixin</code>.
+            <pre>
+<code>from django.contrib.auth.mixins import LoginRequiredMixin
+
+class ProdutoUpdateView(LoginRequiredMixin, UpdateView):
+    model = Produto
+    fields = ['nome', 'preco', 'descricao']
+    template_name = 'produto_form.html'
+    success_url = reverse_lazy('produto-list')</code>
+            </pre>
+        </li>
+        <li><strong>Customização Avançada</strong>: Para usar um formulário customizado, defina o atributo <code>form_class</code> em vez de <code>fields</code>.
+            <pre>
+<code>from django import forms
+
+class ProdutoForm(forms.ModelForm):
+    class Meta:
+        model = Produto
+        fields = ['nome', 'preco', 'descricao']
+
+class ProdutoUpdateView(UpdateView):
+    model = Produto
+    form_class = ProdutoForm
+    template_name = 'produto_form.html'
+    success_url = reverse_lazy('produto-list')</code>
+            </pre>
+        </li>
+    </ul>
+
+    <h2>Quando Usar UpdateView</h2>
+    <p>Use a <code>UpdateView</code> quando você precisar de uma interface simples e eficiente para permitir que os usuários editem objetos no banco de dados. Ela é especialmente útil para manter o código organizado e seguir o padrão DRY (Don't Repeat Yourself).</p>
+
+        <h1>Principais Atributos e Métodos da Classe <code>UpdateView</code> no Django</h1>
+        
+        <h2>1. <code>model</code></h2>
+        <p>Define o modelo associado à view. O Django utiliza este atributo para buscar o objeto a ser editado, baseando-se na chave primária fornecida na URL ou no contexto.</p>
+        <pre><code>class MeuObjetoUpdateView(UpdateView):
+        model = MeuObjeto
+        fields = ['nome', 'descricao']
+    </code></pre>
+    
+        <h2>2. <code>form_class</code></h2>
+        <p>Especifica um formulário personalizado para a view. Substitui o formulário gerado automaticamente pelo atributo <code>model</code>.</p>
+        <pre><code>from .forms import MeuFormularioPersonalizado
+    
+    class MeuObjetoUpdateView(UpdateView):
+        model = MeuObjeto
+        form_class = MeuFormularioPersonalizado
+    </code></pre>
+    
+        <h2>3. <code>fields</code></h2>
+        <p>Lista de campos do modelo que serão exibidos no formulário. Usado somente se você não definir o <code>form_class</code>.</p>
+        <pre><code>class MeuObjetoUpdateView(UpdateView):
+        model = MeuObjeto
+        fields = ['campo1', 'campo2']
+    </code></pre>
+    
+        <h2>4. <code>template_name</code></h2>
+        <p>Define o caminho do template que será renderizado pela view. Se não for especificado, o Django usa o padrão <code>&lt;app_name&gt;/&lt;model_name&gt;_form.html</code>.</p>
+        <pre><code>class MeuObjetoUpdateView(UpdateView):
+        model = MeuObjeto
+        template_name = 'meu_app/meu_formulario.html'
+    </code></pre>
+    
+        <h2>5. <code>success_url</code></h2>
+        <p>Define para onde o usuário será redirecionado após a edição bem-sucedida do objeto. Pode ser uma URL fixa ou uma função/método que retorna a URL dinamicamente.</p>
+        <pre><code>class MeuObjetoUpdateView(UpdateView):
+        model = MeuObjeto
+        success_url = '/meu_objeto/lista/'
+    </code></pre>
+    
+        <h3>Exemplo de redirecionamento dinâmico:</h3>
+        <pre><code>class MeuObjetoUpdateView(UpdateView):
+        model = MeuObjeto
+        fields = ['campo1', 'campo2']
+    
+        def get_success_url(self):
+            return reverse('meu_app:detalhes', kwargs={'pk': self.object.pk})
+    </code></pre>
+    
+        <h2>6. <code>context_object_name</code></h2>
+        <p>Define o nome do objeto que será passado para o template. O Django usa o nome do modelo por padrão (por exemplo, <code>meuobjeto</code>), mas você pode definir um nome mais amigável.</p>
+        <pre><code>class MeuObjetoUpdateView(UpdateView):
+        model = MeuObjeto
+        context_object_name = 'meu_objeto'
+    </code></pre>
+    
+        <h2>7. <code>initial</code></h2>
+        <p>Um dicionário que fornece valores iniciais para o formulário. Isso pode ser útil para fornecer valores padrão quando o formulário é carregado.</p>
+        <pre><code>class MeuObjetoUpdateView(UpdateView):
+        model = MeuObjeto
+        fields = ['campo1', 'campo2']
+        initial = {'campo1': 'Valor Inicial'}
+    </code></pre>
+    
+        <h2>8. <code>extra_context</code></h2>
+        <p>Permite adicionar um dicionário de dados extras ao contexto do template.</p>
+        <pre><code>class MeuObjetoUpdateView(UpdateView):
+        model = MeuObjeto
+        extra_context = {'titulo': 'Editar Objeto'}
+    </code></pre>
+    
+        <h2>9. Métodos Importantes</h2>
+    
+        <h3><code>form_valid(form)</code></h3>
+        <p>Chamado quando o formulário é validado com sucesso. Você pode adicionar lógica personalizada antes de salvar o objeto.</p>
+        <pre><code>def form_valid(self, form):
+        form.instance.usuario = self.request.user
+        return super().form_valid(form)
+    </code></pre>
+    
+        <h3><code>form_invalid(form)</code></h3>
+        <p>Chamado quando o formulário contém erros de validação. Você pode personalizar a resposta a erros aqui.</p>
+        <pre><code>def form_invalid(self, form):
+        return super().form_invalid(form)
+    </code></pre>
+    
+        <h3><code>get_object()</code></h3>
+        <p>Permite obter o objeto que será editado. Esse método é útil caso você precise personalizar a forma como o objeto é recuperado, como filtrá-lo ou adicionar alguma lógica antes de obter o objeto.</p>
+        <pre><code>def get_object(self, queryset=None):
+        obj = super().get_object(queryset)
+        # Lógica adicional, por exemplo, garantir que o usuário tenha permissão para editar o objeto
+        return obj
+    </code></pre>
+    
+        <h2>Exemplo Completo</h2>
+        <pre><code>from django.urls import reverse_lazy
+    from django.views.generic.edit import UpdateView
+    from .models import MeuObjeto
+    from .forms import MeuFormularioPersonalizado
+    
+    class MeuObjetoUpdateView(UpdateView):
+        model = MeuObjeto
+        form_class = MeuFormularioPersonalizado
+        template_name = 'meu_app/editar_objeto.html'
+        success_url = reverse_lazy('meu_app:lista_objetos')
+    
+        def form_valid(self, form):
+            form.instance.usuario = self.request.user  # Atribuindo o usuário atual ao objeto
+            return super().form_valid(form)
+    
+        def get_context_data(self, **kwargs):
+            context = super().get_context_data(**kwargs)
+            context['titulo'] = 'Editar Objeto'
+            return context
+    </code></pre>
+    
+        <h2>Uso no <code>urls.py</code></h2>
+        <pre><code>from django.urls import path
+    from .views import MeuObjetoUpdateView
+    
+    urlpatterns = [
+        path('editar/<int:pk>/', MeuObjetoUpdateView.as_view(), name='editar_objeto'),
+    ]
+    </code></pre>
+    
+        <h2>Vantagens da <code>UpdateView</code></h2>
+        <ul>
+            <li>Facilita a criação de formulários para edição de objetos.</li>
+            <li>Garante que o objeto seja buscado corretamente com base na chave primária na URL.</li>
+            <li>Suporta validação, customização do formulário e redirecionamento após sucesso.</li>
+            <li>Permite personalizar a lógica de manipulação dos dados com os métodos <code>form_valid</code>, <code>form_invalid</code> e <code>get_object</code>.</li>
+        </ul>
+
+    
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

@@ -1,0 +1,139 @@
+{% extends 'introducao/introducao/titulos/base.html' %}
+
+{% block titudos %}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+        <h1>APLICATIVO</h1>
+        <p>No Django, um <strong>aplicativo (app)</strong> é uma unidade modular que agrupa funcionalidades específicas, como uma seção de blog, fórum ou catálogo de produtos. Cada app contém componentes (como modelos, views e templates) que tratam de uma funcionalidade independente, tornando o projeto escalável e organizado.</p>
+        <p>Um projeto Django pode ter vários apps, que podem ser reutilizados em diferentes projetos.</p>
+
+        <h2>Criando um App: Comando python manage.py startapp APLICATIVO</h2>
+        <pre>
+            <u>TERMINAL</u>
+            <code>python manage.py startapp APLICATIVO</code>
+        </pre>
+        <p>Esse comando gera uma estrutura de diretórios e arquivos necessários para começar a desenvolver o app. Ele cria uma pasta com o nome do app no diretório do projeto, contendo:</p>
+
+        <table border="0" cellpadding="4" cellspacing="0" style="width:100%; font-family: Arial, sans-serif;">
+            <caption style="font-weight: bold; font-size: 1.2em; padding-bottom: 8px;">Estrutura de um Aplicativo Django</caption>
+            <tbody>
+                <tr>
+                    <td>|</td>
+                    <td colspan="2" style="font-weight: bold;">APLICATIVO/</td>
+                    <td>Diretório do aplicativo, que armazena seus arquivos principais e subpastas.</td>
+                </tr>
+                <tr>
+                    <td>|</td>
+                    <td>|</td>
+                    <td style="font-weight: bold;">__init__.py</td>
+                    <td>Transforma o diretório em um módulo Python, possibilitando importações do app.</td>
+                </tr>
+                <tr>
+                    <td>|</td>
+                    <td>|</td>
+                    <td style="font-weight: bold;">admin.py</td>
+                    <td>Configura o Django Admin, onde modelos podem ser registrados para gestão.</td>
+                </tr>
+                <tr>
+                    <td>|</td>
+                    <td>|</td>
+                    <td style="font-weight: bold;">apps.py</td>
+                    <td>Define a configuração do aplicativo e seu nome em <code>INSTALLED_APPS</code>.</td>
+                </tr>
+                <tr>
+                    <td>|</td>
+                    <td>|</td>
+                    <td style="font-weight: bold;">models.py</td>
+                    <td>Define os modelos de dados do app como classes, que representam tabelas no banco de dados.</td>
+                </tr>
+                <tr>
+                    <td>|</td>
+                    <td>|</td>
+                    <td style="font-weight: bold;">views.py</td>
+                    <td>Contém funções e classes que lidam com requisições e enviam respostas (HTML ou JSON).</td>
+                </tr>
+                <tr>
+                    <td>|</td>
+                    <td>|</td>
+                    <td style="font-weight: bold;">tests.py</td>
+                    <td>Armazena testes automatizados para verificar o funcionamento correto do app.</td>
+                </tr>
+                <tr>
+                    <td>|</td>
+                    <td>|</td>
+                    <td style="font-weight: bold;">migrations/</td>
+                    <td>Pasta que armazena arquivos de migração para atualizar o banco de dados conforme mudanças no modelo.</td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="padding-top: 8px; font-weight: bold;">Outros arquivos e pastas comuns:</td>
+                </tr>
+                <tr>
+                    <td>|</td>
+                    <td>|</td>
+                    <td style="font-weight: bold;">signals.py</td>
+                    <td>Define sinais para que o app reaja automaticamente a eventos, como salvar um modelo.</td>
+                </tr>
+                <tr>
+                    <td>|</td>
+                    <td>|</td>
+                    <td style="font-weight: bold;">forms.py</td>
+                    <td>Define formulários para o app, facilitando a entrada e validação de dados.</td>
+                </tr>
+                <tr>
+                    <td>|</td>
+                    <td>|</td>
+                    <td style="font-weight: bold;">templates/</td>
+                    <td>Armazena os templates HTML específicos para o app, promovendo organização e reutilização de código.</td>
+                </tr>
+                <tr>
+                    <td>|</td>
+                    <td>|</td>
+                    <td style="font-weight: bold;">static/</td>
+                    <td>Diretório para arquivos estáticos (CSS, JavaScript, imagens) usados no app.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Registrando o App</h2>
+        <p>Para que o Django reconheça o app, ele deve ser adicionado em <code>INSTALLED_APPS</code> no <code>settings.py</code> do projeto. Assim, o app fica integrado ao projeto e pode usar todos os recursos do Django, como o ORM, Admin, middleware e outros módulos.</p>
+    </div>
+{% endblock %}

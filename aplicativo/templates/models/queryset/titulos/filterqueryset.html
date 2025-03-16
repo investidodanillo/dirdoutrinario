@@ -1,0 +1,79 @@
+{% extends 'models/queryset/titulos/base.html' %}
+
+{% block titudos %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        max-width: 1000px;
+        margin: 1px auto;
+    }
+    h1 {
+        color: #333;
+        font-size: 24px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap; /* Para quebras de linha automáticas */
+        font-family: 'Courier New', Courier, monospace;
+    }
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+
+<div class="container">
+    <h1>Título</h1>
+    <h1>Filtrando objetos filter()</h1>
+    <p>Filtrando objetos:</p>
+    <pre><code>filtered_entries = Entry.objects.filter(pub_date__year=2023)</code></pre>
+    <p>Outro exemplo:</p>
+    <pre><code>
+from main.models import Produto
+
+Produto.objects.all()
+Produto.objects.filter(disponível=True)
+Produto.objects.exclude(disponível=True)
+Produto.objects.filter(disponível=False)
+Produto.objects.filter(disponível=True).exclude(estoque=0)
+    </code></pre>
+
+    <h2>Slice[ : ]</h2>
+    <p>É possível utilizar slice ao resultado obtido.</p>
+    <p>Exemplo: selecionar os cinco últimos produtos retornados pelo filtro:</p>
+    <pre><code>Produto.objects.filter(disponível=True)[:5]</code></pre>
+
+    <h2>Valor específico</h2>
+    <pre><code>Produto.objects.filter(disponível=valor)</code></pre>
+
+    <pre>
+<u>models.py</u>
+<code>
+    código
+</code>
+</pre>
+
+    <p>texto2 xxxxxxxxxxxx</p>
+</div>
+
+{% endblock titudos %}

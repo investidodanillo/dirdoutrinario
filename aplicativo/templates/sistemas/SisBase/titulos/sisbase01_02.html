@@ -1,0 +1,270 @@
+{% extends 'sistemas\SisBase\titulos\base.html' %}
+
+
+
+
+{% block titudos %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        max-width: 1000px;
+        margin: 1px auto;
+    }
+
+    h1 {
+        color: #333;
+        font-size: 24px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #666;
+        line-height: 1.6;
+    }
+
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow: auto;
+        white-space: pre-wrap;
+        /* Para quebras de linha automáticas */
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    code {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>
+
+<div class="container">
+    <h1>Título</h1>
+    <p>
+        texto1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    </p>
+    <pre>
+<u>models.py</u>
+<code>
+# Exemplo de relacionamento OneToOneField (Um para Um)
+class TabelaSis2(models.Model):  
+    Campo1 = models.TextField(blank=True)
+    Campo2 = models.TextField(blank=True)
+
+    def __str__(self):
+        return f"TabelaSis2: {self.Campo1}"
+
+class TabelaSis3(models.Model):
+    Campo1 = models.OneToOneField('TabelaSis2', on_delete=models.CASCADE, related_name='relacionado')
+    Campo2 = models.TextField()
+
+    def __str__(self):
+        return f"TabelaSis3 relacionada a {self.Campo1.Campo1}"
+</code>
+</pre>
+
+
+    <p>
+        texto2 xxxxxxxxxxxx
+    </p>
+
+        <h1>FORMULÁRIO</h1>
+        <form method="post">
+            {% csrf_token %}
+            <table border="1" cellpadding="5" cellspacing="0" style="width:100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Formulário</th>
+                        <th>Relacionamento e Tipo</th>
+                        <th>Campo do Modelo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ form.campo1 }}</td>
+                        <td>CharField</td>
+                        <td>models.CharField(max_length=100)</td>
+                    </tr>
+                    <tr>
+                        <td>{{ form.campo2 }}</td>
+                        <td>OneToOneField</td>
+                        <td>models.OneToOneField('TabelaSis1', on_delete=models.CASCADE, related_name='relacionado')</td>
+                    </tr>
+                </tbody>
+            </table>
+            <button type="submit">Salvar</button>
+        </form>
+
+.......................
+    <h1>
+        OneToOneField</h1>
+    <h3 style="box-sizing: border-box; font-family: Arial, sans-serif;">
+        Observar como funciona junto:&nbsp;</h3>
+    <ul style="box-sizing: border-box; font-family: Arial, sans-serif;">
+        <li style="box-sizing: border-box;">
+            <strong>Um templete e dois formul&aacute;rios:&nbsp;</strong>
+            <ul>
+                <li style="box-sizing: border-box;">
+                    <strong>Um </strong>Formul&aacute;rio principa para tabela com PK para OneToOneField</li>
+                <li style="box-sizing: border-box;">
+                    <strong>diversos formularios:&nbsp;</strong>Formul&aacute;rios 4, 5 e 6 (MultiCreateView) campos OneToOneField</li>
+            </ul>
+        </li>
+        <li style="box-sizing: border-box;">
+            <strong style="box-sizing: border-box;">Class-Based Views (CBVs)</strong></li>
+        <li style="box-sizing: border-box;">
+            <strong style="box-sizing: border-box;">ModelsForms:&nbsp;</strong>
+            <ul>
+                <li style="box-sizing: border-box;">
+                    <strong style="box-sizing: border-box;">​</strong>Tres ModelForms</li>
+            </ul>
+        </li>
+        <li style="box-sizing: border-box;">
+            <strong style="box-sizing: border-box;">Models</strong>&nbsp;==&gt; varios compos com relacionamentos:
+            <ul style="box-sizing: border-box;">
+                <li style="box-sizing: border-box;">
+                    1 tabela PK para OneToOneField&nbsp;</li>
+                <li style="box-sizing: border-box;">
+                    v&aacute;rias tabelas com campos OneToOneField</li>
+            </ul>
+        </li>
+    </ul>
+<p>
+    <a href="http://127.0.0.1:8000/sisbase01_03/">http://127.0.0.1:8000/sisbase01_03/</a></p>
+<div>
+<pre><u>models.py</u>
+<code>
+from django.db import models
+
+class <span style="color:#dda0dd;"><strong>TabelaSis3</strong></span>(models.Model):
+    Campo1 = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.Campo1
+
+class <span style="color:#dda0dd;"><strong>TabelaSis4</strong></span>(models.Model):
+    Campo1 = models.CharField(max_length=200)
+    Campo2 = models.<span style="color:#f0f8ff;"><strong>OneToOneField</strong></span>(<span style="color:#fff0f5;"><strong>TabelaSis3</strong></span>, on_delete=models.CASCADE, <span style="color:#ffffe0;"><strong>related_name</strong></span>=&#39;relacionados_TabelaSis4&#39;)
+
+    def __str__(self):
+        return self.Campo1
+    
+class <span style="color:#dda0dd;"><strong>TabelaSis5</strong></span>(models.Model):
+    Campo1 = models.CharField(max_length=200)
+    Campo2 = models.<span style="color:#f0f8ff;"><strong>OneToOneField</strong></span>(<span style="color:#fff0f5;"><strong>TabelaSis3</strong></span>, on_delete=models.CASCADE, <span style="color:#ffffe0;"><strong>related_name</strong></span>=&#39;relacionados_TabelaSis5&#39;)
+
+    def __str__(self):
+        return self.Campo1
+
+class <span style="color:#dda0dd;"><strong>TabelaSis6</strong></span>(models.Model):
+    Campo1 = models.CharField(max_length=200)
+    Campo2 = models.<span style="color:#f0f8ff;"><strong>OneToOneField</strong></span>(<span style="color:#fff0f5;"><strong>TabelaSis3</strong></span>, on_delete=models.CASCADE, <span style="color:#ffffe0;"><strong>related_name</strong></span>=&#39;relacionados_TabelaSis6&#39;)
+
+    def __str__(self):
+        return self.Campo1
+</code>
+</pre>
+</div>
+.
+<div>
+    <pre>
+<u>Views.py</u>
+<code>
+from django.shortcuts import render, redirect
+from django.views import View
+from django.urls import reverse_lazy
+from .forms import TabelaSis3Form, TabelaSis4Form, TabelaSis5Form, TabelaSis6Form
+from .models import TabelaSis3
+
+class MultiFormView(View):
+    template_name = &#39;sistemas/SisBase/titulos/sisbase01_03.html&#39;
+    def get(self, request):
+        context = {
+            &#39;form_3&#39;: TabelaSis3Form(), # Formul&aacute;rio 
+            &#39;form_4&#39;: TabelaSis4Form(), # Formul&aacute;rio
+            &#39;form_5&#39;: TabelaSis5Form(), # Formul&aacute;rio
+            &#39;form_6&#39;: TabelaSis6Form(), # Formul&aacute;rio
+            }
+        return render(request, self.template_name, context)
+
+    def post(self, request):
+            &quot;&quot;&quot;Verifica qual formul&aacute;rio foi enviado e o salva individualmente&quot;&quot;&quot;
+            if &#39;save_form_3&#39; in request.POST:
+                form_3 = TabelaSis3Form(request.POST)
+                if form_3.is_valid():
+                    form_3.save()
+                return redirect(reverse_lazy(&#39;sistemas:sisbase01_03&#39;))
+
+            elif &#39;save_multi_forms&#39; in request.POST:
+                form_4 = TabelaSis4Form(request.POST)
+                form_5 = TabelaSis5Form(request.POST)
+                form_6 = TabelaSis6Form(request.POST)
+
+                if form_4.is_valid():
+                   form_4.save()
+               if form_5.is_valid():
+                   form_5.save()
+                if form_6.is_valid():
+                   form_6.save()
+
+                return redirect(reverse_lazy(&#39;sistemas:sisbase01_03&#39;))
+
+        return redirect(reverse_lazy(&#39;sistemas:sisbase01_03&#39;))
+
+</code>
+</pre>
+</div>
+<p>
+    .</p>
+<div>
+    <pre>
+<code>
+from django import forms
+from aplicativo.models.modelSisBase import(
+    TabelaSis1, TabelaSis2,
+    TabelaSis3, TabelaSis4, TabelaSis5, TabelaSis6,
+    )
+class TabelaSis3Form(forms.ModelForm):
+    class Meta:
+        model = TabelaSis3
+        fields = [&#39;Campo1&#39;]
+
+class TabelaSis4Form(forms.ModelForm):
+    class Meta:
+        model = TabelaSis4
+        fields = [&#39;Campo1&#39;, &#39;Campo2&#39;]
+class TabelaSis5Form(forms.ModelForm):
+    class Meta:
+        model = TabelaSis5
+        fields = [&#39;Campo1&#39;, &#39;Campo2&#39;]
+class TabelaSis6Form(forms.ModelForm):
+    class Meta:
+        model = TabelaSis6
+        fields = [&#39;Campo1&#39;, &#39;Campo2&#39;]
+
+
+</code>
+</pre>
+</div>
+<p>
+    &nbsp;</p>
+
+</div>
+
+
+
+
+{% endblock titudos %}

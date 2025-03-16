@@ -1,0 +1,492 @@
+{% extends 'servidor\introducao\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+
+            <h1>Introdução</h1>
+        
+            <h2>O que significa disponibilizar uma aplicação Django para usuários?</h2>
+            <p>Disponibilizar uma aplicação Django para usuários significa torná-la acessível pela internet ou por uma rede local, permitindo que qualquer pessoa interaja com suas funcionalidades por meio de um navegador ou API.</p>
+            <p>Isso envolve configurar um servidor para rodar a aplicação, garantir que ela esteja segura, rápida e escalável, além de manter atualizações frequentes e um controle eficiente do código.</p>
+            <p>Quando uma aplicação é desenvolvida localmente, ela roda em um ambiente controlado pelo próprio desenvolvedor. Para que outras pessoas possam acessá-la, é necessário implantá-la (deploy) em um servidor adequado e garantir que todas as suas dependências estejam corretamente configuradas.</p>
+        
+            <h2>Diferença entre ambiente de desenvolvimento e produção</h2>
+        
+            <h3>1. Desenvolvimento</h3>
+            <ul>
+                <li>Usado pelos programadores para criar, testar e ajustar o código.</li>
+                <li>Configurações flexíveis, como <code>DEBUG = True</code>, que facilita a depuração.</li>
+                <li>Banco de dados geralmente simples, como SQLite.</li>
+                <li>Arquivos estáticos servidos automaticamente pelo próprio Django.</li>
+                <li>Segurança não é uma grande preocupação porque o ambiente não está acessível ao público.</li>
+            </ul>
+        
+            <h3>2. Produção</h3>
+            <ul>
+                <li>Usado para disponibilizar a aplicação para os usuários finais.</li>
+                <li>Configurações mais rigorosas, como <code>DEBUG = False</code>, para evitar vazamento de informações sensíveis.</li>
+                <li>Uso de servidores web e banco de dados robustos, como PostgreSQL ou MySQL.</li>
+                <li>Arquivos estáticos (CSS, JS, imagens) são servidos por um servidor dedicado (Nginx, AWS S3, etc.).</li>
+                <li>Segurança reforçada, incluindo proteção contra ataques como SQL Injection e Cross-Site Scripting (XSS).</li>
+            </ul>
+        
+            <p>A transição entre esses ambientes exige configurações específicas para garantir que a aplicação funcione corretamente sem comprometer a segurança e a performance.</p>
+        
+            <h2>Visão geral dos processos envolvidos: servidor, deploy, hospedagem e versionamento</h2>
+        
+            <h3>
+                Servidor</h3>
+            <p>
+                &Eacute; o computador ou servi&ccedil;o na nuvem onde a aplica&ccedil;&atilde;o ser&aacute; executada. O servidor &eacute; respons&aacute;vel por processar as requisi&ccedil;&otilde;es dos usu&aacute;rios e retornar respostas adequadas.</p>
+            <p>
+                Pode ser:</p>
+            <ul>
+                <li>
+                    Servidor f&iacute;sico</li>
+                <li>
+                    m&aacute;quina virtual (VPS)&nbsp;</li>
+                <li>
+                    servi&ccedil;o gerenciado na nuvem (Heroku, AWS, DigitalOcean).</li>
+            </ul>
+        
+      
+            <h3>Deploy</h3>
+            <p>O processo de transferir a aplicação do ambiente de desenvolvimento para o ambiente de produção. Isso inclui configurar o servidor, instalar dependências, migrar bancos de dados, coletar arquivos estáticos e garantir que o servidor web e de aplicação estejam corretamente configurados.</p>
+        
+            <h3>Hospedagem</h3>
+            <p>O serviço que fornece infraestrutura para manter a aplicação no ar. Pode ser uma hospedagem compartilhada, VPS, servidor dedicado ou um serviço na nuvem. A escolha depende de fatores como desempenho, escalabilidade e custo.</p>
+        
+            <h3>Versionamento</h3>
+            <p>Utilização de um sistema de controle de versões (como Git) para gerenciar mudanças no código-fonte. O versionamento facilita o trabalho colaborativo, permite reverter alterações problemáticas e é essencial para integrar a aplicação com processos de deploy automatizado (CI/CD).</p>
+        
+            <p>Esses conceitos formam a base para disponibilizar uma aplicação Django de maneira eficiente, segura e escalável. Nos próximos tópicos, cada um desses processos será abordado em detalhes.</p>
+            <h1>Entendendo Servidores</h1>
+            <section id="servidores">
+                <table>
+                    <tbody>
+                        <tr>
+                            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                                Tipo de Servidor</th>
+                            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                                Descri&ccedil;&atilde;o</th>
+                        </tr>
+                        <tr>
+                            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                                VPS</th>
+                            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                                Servidor Virtual Privado (ex: DigitalOcean)</th>
+                        </tr>
+                        <tr>
+                            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                                Cloud</th>
+                            <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                                Hospedagem escal&aacute;vel (ex: AWS)</th>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            <section id="preparacao">
+                <h2>Preparando o Projeto para Deploy</h2>
+                <article>
+                    <h3>
+                        Configura&ccedil;&otilde;es de produ&ccedil;&atilde;o</h3>
+                    <pre>
+    <code class="language-python"># settings.py
+    DEBUG = False
+    ALLOWED_HOSTS = [&#39;meusite.com&#39;, &#39;IP-DO-SERVIDOR&#39;]</code></pre>
+                </article>
+            </section>
+            <section id="deploy">
+                <h2>
+                    Deploy da Aplica&ccedil;&atilde;o</h2>
+                <article>
+                    <h3>
+                        Arquitetura b&aacute;sica</h3>
+                    <p>
+                        Usu&aacute;rio &rarr; Nginx &rarr; Gunicorn &rarr; Aplica&ccedil;&atilde;o Django</p>
+                    <!-- Inserir diagrama aqui --></article>
+            </section>
+            <section id="checklist">
+                <h2>
+                    Checklist para Deploy</h2>
+                <ul>
+                    <li>
+                        [ ] DEBUG = False</li>
+                    <li>
+                        [ ] ALLOWED_HOSTS configurado</li>
+                    <li>
+                        [ ] Arquivos est&aacute;ticos coletados</li>
+                </ul>
+            </section>
+            <section id="recursos">
+                <h2>
+                    Links &Uacute;teis</h2>
+                <ul>
+                    <li>
+                        <a href="https://docs.djangoproject.com/" target="_blank">Documenta&ccedil;&atilde;o Django</a></li>
+                    <li>
+                        <a href="https://nginx.org/" target="_blank">Documenta&ccedil;&atilde;o Nginx</a></li>
+                </ul>
+            </section>
+            <h1>
+                Como Aplica&ccedil;&otilde;es Web Python Interagem com Servidores</h1>
+            <h2>
+                1. Fluxo B&aacute;sico de uma Requisi&ccedil;&atilde;o HTTP</h2>
+            <ul>
+                <li>
+                    <strong>O usu&aacute;rio faz uma requisi&ccedil;&atilde;o HTTP:</strong> Exemplo: acessa &quot;https://meusite.com&quot; no navegador.</li>
+                <li>
+                    <strong>O servidor web recebe a requisi&ccedil;&atilde;o:</strong> Servidores como Nginx ou Apache processam a requisi&ccedil;&atilde;o e a repassam para a aplica&ccedil;&atilde;o Django.</li>
+                <li>
+                    <strong>A aplica&ccedil;&atilde;o Django processa a requisi&ccedil;&atilde;o:</strong> Mapeia a URL, executa c&oacute;digo Python e acessa o banco de dados.</li>
+                <li>
+                    <strong>O servidor web retorna a resposta:</strong> O navegador recebe e exibe a p&aacute;gina HTML.</li>
+            </ul>
+            <h2>
+                &nbsp;</h2>
+<pre>Cliente (Navegador) &rarr; Servidor Web (Nginx/Apache) &rarr; Servidor de Aplica&ccedil;&atilde;o (WSGI/ASGI) &rarr; Aplica&ccedil;&atilde;o Django &rarr; Resposta</pre>
+            <h3 style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; font-weight: var(--ds-font-weight-strong); font-size: calc(var(--ds-md-zoom)*16px); line-height: 1.5; margin: calc(var(--ds-md-zoom)*16px)0 calc(var(--ds-md-zoom)*12px)0; color: rgb(64, 64, 64); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif;">
+                &nbsp;</h3>
+            <h3 style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; font-weight: var(--ds-font-weight-strong); font-size: calc(var(--ds-md-zoom)*16px); line-height: 1.5; margin: calc(var(--ds-md-zoom)*16px)0 calc(var(--ds-md-zoom)*12px)0; color: rgb(64, 64, 64); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif;">
+                &nbsp;</h3>
+            <h3 style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; font-weight: var(--ds-font-weight-strong); font-size: calc(var(--ds-md-zoom)*16px); line-height: 1.5; margin: calc(var(--ds-md-zoom)*16px)0 calc(var(--ds-md-zoom)*12px)0; color: rgb(64, 64, 64); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif;">
+                &nbsp;</h3>
+            <table style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-color: #fff; --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-offset-width: 0px; --tw-ring-shadow: 0 0 #0000; --tw-rotate: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-scroll-snap-strictness: proximity; --tw-shadow-colored: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-skew-x: 0; --tw-skew-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; border-collapse: collapse; font-family: inter, system-ui, -apple-system, blinkmacsystemfont, &quot;segoe ui&quot;, roboto, &quot;noto sans&quot;, ubuntu, cantarell, &quot;helvetica neue&quot;, oxygen, &quot;open sans&quot;, sans-serif; font-size: 16.002px;">
+                <thead>
+                    <tr>
+                        <th style="background-color:rgb(255, 102, 0); border-color:rgb(102, 204, 0); text-align:left">
+                            Componente</th>
+                        <th style="background-color:rgb(255, 102, 0); border-color:rgb(102, 204, 0); text-align:left">
+                            Fun&ccedil;&atilde;o</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0); text-align:left">
+                            <strong>Servidor Web</strong></th>
+                        <th style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0); text-align:left">
+                            Recebe requisi&ccedil;&otilde;es HTTP/HTTPS (ex: Nginx, Apache)</th>
+                    </tr>
+                    <tr>
+                        <th style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0); text-align:left">
+                            <strong>Servidor de Aplica&ccedil;&atilde;o</strong></th>
+                        <th style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0); text-align:left">
+                            Executa o c&oacute;digo Python/Django (ex: Gunicorn, uWSGI, Daphne)</th>
+                    </tr>
+                    <tr>
+                        <th style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0); text-align:left">
+                            <strong>Aplica&ccedil;&atilde;o Django</strong></th>
+                        <th style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0); text-align:left">
+                            Processa a l&oacute;gica de neg&oacute;cio (views, models, templates)</th>
+                    </tr>
+                    <tr>
+                        <th style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0); text-align:left">
+                            <strong>Banco de Dados</strong></th>
+                        <th style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0); text-align:left">
+                            Armazena e recupera dados (ex: PostgreSQL, MySQL)</th>
+                    </tr>
+                </tbody>
+            </table>
+            <h2>
+                2. O Papel do Servidor Web</h2>
+            <p>
+                O servidor web gerencia requisi&ccedil;&otilde;es HTTP, arquivos est&aacute;ticos e a seguran&ccedil;a da aplica&ccedil;&atilde;o.</p>
+            <p>
+                rvidores populares:</p>
+            <ul>
+                <li>
+                    <strong>Nginx:</strong> Usado como proxy reverso com Gunicorn ou uWSGI.</li>
+                <li>
+                    <strong>Apache:</strong> Usa o m&oacute;dulo mod_wsgi para rodar aplica&ccedil;&otilde;es Django.</li>
+                <li>
+                    <strong>Caddy:</strong> Simples e suporta HTTPS automaticamente.</li>
+            </ul>
+            <h2>
+                3. Interfaces de Comunica&ccedil;&atilde;o: WSGI e ASGI</h2>
+            <h3>
+                WSGI (Web Server Gateway Interface)</h3>
+            <ul>
+                <li>
+                    Padr&atilde;o para aplica&ccedil;&otilde;es s&iacute;ncronas.</li>
+                <li>
+                    Funciona com Gunicorn e uWSGI.</li>
+            </ul>
+            <h3>
+                ASGI (Asynchronous Server Gateway Interface)</h3>
+            <ul>
+                <li>
+                    Suporta WebSockets e tarefas ass&iacute;ncronas.</li>
+                <li>
+                    Funciona com Daphne e Uvicorn.</li>
+            </ul>
+            <h2>
+                4. Servidores de Aplica&ccedil;&atilde;o para Django</h2>
+            <table border="1">
+                <tbody>
+                    <tr>
+                        <th style="background-color: rgb(255, 102, 0); border-color: rgb(102, 204, 0);">
+                            Servidor</th>
+                        <th style="background-color: rgb(255, 102, 0); border-color: rgb(102, 204, 0);">
+                            Interface</th>
+                        <th style="background-color: rgb(255, 102, 0); border-color: rgb(102, 204, 0);">
+                            Caracter&iacute;sticas</th>
+                    </tr>
+                    <tr>
+                        <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                            Gunicorn</th>
+                        <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                            WSGI</th>
+                        <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                            F&aacute;cil de configurar</th>
+                    </tr>
+                    <tr>
+                        <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                            uWSGI</th>
+                        <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                            WSGI</th>
+                        <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                            Alto desempenho</th>
+                    </tr>
+                    <tr>
+                        <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                            Daphne</th>
+                        <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                            ASGI</th>
+                        <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                            Suporte a WebSockets</th>
+                    </tr>
+                    <tr>
+                        <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                            Uvicorn</th>
+                        <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                            ASGI</th>
+                        <th style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+                            R&aacute;pido e indicado para APIs ass&iacute;ncronas</th>
+                    </tr>
+                </tbody>
+            </table>
+            <h2>
+                5. Exemplo de Configura&ccedil;&atilde;o de Deploy</h2>
+            <h3>
+                Passo 1: Instalar Gunicorn</h3>
+            <pre>
+    <code>pip install gunicorn</code></pre>
+            <h3>
+                Passo 2: Rodar o Django com Gunicorn</h3>
+            <pre>
+    <code>gunicorn --bind 0.0.0.0:8000 meu_projeto.wsgi</code></pre>
+            <h3>
+                Passo 3: Configurar Nginx</h3>
+            <pre>
+    <code>server {
+        listen 80;
+        server_name meusite.com;
+        location / {
+            proxy_pass http://127.0.0.1:8000;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+        }
+    }</code></pre>
+            <h2>
+                Conclus&atilde;o</h2>
+            <p>
+                Django interage com servidores web atrav&eacute;s de WSGI ou ASGI. Servidores de aplica&ccedil;&atilde;o como Gunicorn e Uvicorn s&atilde;o usados para rodar a aplica&ccedil;&atilde;o, enquanto Nginx pode atuar como proxy reverso.</p>
+        
+
+                <h1>
+                    Fluxo de uma Requisi&ccedil;&atilde;o no Django</h1>
+                <ul>
+                    <li>
+                        1️⃣ <strong>Cliente (Navegador)</strong> :O usu&aacute;rio acessa uma URL no navegador, por exemplo:
+                        <ul>
+                            <li>
+                                https://meusite.com/produtos/</li>
+                        </ul>
+                    </li>
+                    <li>
+                        2️⃣ <strong>Servidor Web</strong>: O servidor web (como Nginx ou Apache) recebe a requisi&ccedil;&atilde;o HTTP e a encaminha para o servidor de aplica&ccedil;&atilde;o.</li>
+                    <li>
+                        3️⃣<strong> Servidor de Aplica&ccedil;&atilde;o (WSGI)</strong>: O WSGI conecta o servidor web ao Django. Exemplo do arquivo wsgi.py:
+                        <ul>
+                            <li>
+                                <pre>
+        import os
+        from django.core.wsgi import get_wsgi_application
+        
+        os.environ.setdefault(&#39;DJANGO_SETTINGS_MODULE&#39;, &#39;meuprojeto.settings&#39;)
+        application = get_wsgi_application()
+            </pre>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        4️⃣ <strong>Middleware</strong>: A requisi&ccedil;&atilde;o passa pelos middlewares definidos no <code>settings.py</code>:
+                        <ul>
+                            <li>
+                                <pre>
+        MIDDLEWARE = [
+            &#39;django.middleware.security.SecurityMiddleware&#39;,
+            &#39;django.middleware.common.CommonMiddleware&#39;,
+            &#39;django.middleware.csrf.CsrfViewMiddleware&#39;,
+            &#39;django.middleware.clickjacking.XFrameOptionsMiddleware&#39;,
+        ]
+            </pre>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        5️⃣ <strong>URLs (urls.py)</strong>: O Django verifica a URL requisitada e chama a view correspondente:
+                        <ul>
+                            <li>
+                                <pre>
+        from django.urls import path
+        from .views import listar_produtos
+        
+        urlpatterns = [
+            path(&#39;produtos/&#39;, listar_produtos, name=&#39;listar_produtos&#39;),
+        ]
+            </pre>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        6️⃣<strong> View</strong>: A view processa a l&oacute;gica da aplica&ccedil;&atilde;o e consulta o banco de dados:
+                        <ul>
+                            <li>
+                                <pre>
+        from django.shortcuts import render
+        from .models import Produto
+        
+        def listar_produtos(request):
+            produtos = Produto.objects.all()
+            return render(request, &#39;produtos/lista.html&#39;, {&#39;produtos&#39;: produtos})
+            </pre>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        7️⃣ <strong>Banco de Dados</strong>: Modelo de dados no Django ORM:
+                        <ul>
+                            <li>
+                                <pre>
+        from django.db import models
+        
+        class Produto(models.Model):
+            nome = models.CharField(max_length=100)
+            preco = models.DecimalField(max_digits=10, decimal_places=2)
+            </pre>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        8️⃣ <strong>Template</strong>: O template exibe os produtos:
+                        <ul>
+                            <li>
+                                <pre>
+        &lt;!DOCTYPE html&gt;
+        &lt;html&gt;
+        &lt;head&gt;
+            &lt;title&gt;Lista de Produtos&lt;/title&gt;
+        &lt;/head&gt;
+        &lt;body&gt;
+            &lt;h1&gt;Produtos Dispon&iacute;veis&lt;/h1&gt;
+            &lt;ul&gt;
+                {% for produto in produtos %}
+                    &lt;li&gt;{{ produto.nome }} - R$ {{ produto.preco }}&lt;/li&gt;
+                {% endfor %}
+            &lt;/ul&gt;
+        &lt;/body&gt;
+        &lt;/html&gt;
+            </pre>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        9️⃣ <strong>Middleware (de sa&iacute;da)</strong>: Antes da resposta ser enviada, ela passa novamente pelos middlewares.</li>
+                    <li>
+                        🔟 <strong>Resposta</strong>: O Django retorna uma resposta HTTP ao servidor web, que a repassa ao navegador:
+                        <ul>
+                            <li>
+                                <pre>
+        HTTP/1.1 200 OK
+        Content-Type: text/html; charset=utf-8
+            </pre>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <h2>
+                    Resumo do Fluxo</h2>
+                <ol>
+                    <li>
+                        Cliente acessa <code>https://meusite.com/produtos/</code></li>
+                    <li>
+                        Servidor Web recebe a requisi&ccedil;&atilde;o</li>
+                    <li>
+                        Servidor de Aplica&ccedil;&atilde;o passa para o Django via WSGI</li>
+                    <li>
+                        Middleware processa a requisi&ccedil;&atilde;o</li>
+                    <li>
+                        Django encontra a URL e chama a View</li>
+                    <li>
+                        View consulta o Banco de Dados</li>
+                    <li>
+                        View renderiza um Template</li>
+                    <li>
+                        Middleware processa a resposta</li>
+                    <li>
+                        Resposta HTTP &eacute; enviada ao navegador</li>
+                </ol>
+
+            
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>MultiFormulários</title>
+</head>
+<body>
+    <h1>Formulários Unificados</h1>
+    <h3>Formulário principal</h3>
+    <!-- Formulário 3 (SisBase03CreateView) -->
+    <form method="post">
+        {% csrf_token %}
+        <h2>Formulário 3</h2>
+        {{ form_3.as_p }}
+        <button type="submit" name="save_form_3">Salvar Formulário 3</button>
+    </form>
+
+    <hr>
+    <h3>Formulários 4, 5 e 6 (MultiCreateView)</h3>
+    <!-- Formulários 4, 5 e 6 (MultiCreateView) -->
+    <form method="post">
+        {% csrf_token %}
+        <h2>Formulário A</h2>
+        {{ form_4.as_p }}
+
+        <h2>Formulário B</h2>
+        {{ form_5.as_p }}
+
+        <h2>Formulário C</h2>
+        {{ form_6.as_p }}
+
+        <button type="submit" name="save_multi_forms">Salvar Todos</button>
+    </form>
+
+</body>
+</html>
+

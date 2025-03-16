@@ -1,0 +1,445 @@
+{% extends 'servidor\introducao\titulos\base.html' %}
+
+
+
+
+{% block titudos %}
+
+<style>
+	body {
+		font-family: Arial, sans-serif;
+		background-color: #f4f4f4;
+		margin: 0;
+		padding: 20px;
+	}
+
+	.container {
+		background-color: #fff;
+		border-radius: 8px;
+		box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+		padding: 10px;
+		max-width: 1000px;
+		margin: 1px auto;
+	}
+
+	h1 {
+		color: #333;
+		font-size: 24px;
+		border-bottom: 2px solid #ddd;
+		padding-bottom: 10px;
+	}
+
+	p {
+		font-size: 18px;
+		color: #666;
+		line-height: 1.6;
+	}
+
+	pre {
+		background-color: #272822;
+		color: #f8f8f2;
+		padding: 15px;
+		border-radius: 5px;
+		overflow: auto;
+		white-space: pre-wrap;
+		/* Para quebras de linha automáticas */
+		font-family: 'Courier New', Courier, monospace;
+	}
+
+	code {
+		font-family: 'Courier New', Courier, monospace;
+	}
+</style>
+
+<div class="container">
+	<h1>
+		Interfaces de Comunica&ccedil;&atilde;o e ASGI no Django</h1>
+	<h2>
+		O que &eacute; ASGI?</h2>
+	<p>
+		<strong>ASGI</strong> (Asynchronous Server Gateway Interface) &eacute; um padr&atilde;o que define como
+		servidores web devem se comunicar com aplica&ccedil;&otilde;es Python ass&iacute;ncronas. O Django introduziu
+		suporte nativo ao ASGI a partir da vers&atilde;o 3.0.
+	</p>
+	<p>
+		Ele expande as funcionalidades do WSGI, permitindo que aplica&ccedil;&otilde;es suportem:</p>
+	<ul>
+		<li>
+			WebSockets (para chat em tempo real, notifica&ccedil;&otilde;es instant&acirc;neas, etc.).</li>
+		<li>
+			HTTP/2 (para comunica&ccedil;&atilde;o mais eficiente entre cliente e servidor).</li>
+		<li>
+			Protocolos ass&iacute;ncronos (como MQTT, AMQP, etc.).</li>
+	</ul>
+	<p>
+		O ASGI expande as capacidades do Django, permitindo que ele suporte aplica&ccedil;&otilde;es ass&iacute;ncronas,
+		como WebSockets e HTTP/2. Embora WSGI ainda seja suficiente para muitas aplica&ccedil;&otilde;es, projetos que
+		necessitam de comunica&ccedil;&atilde;o em tempo real podem se beneficiar do ASGI.</p>
+	<div>
+		<ul>
+			<li>
+				ASGI &eacute; a interface padr&atilde;o para aplica&ccedil;&otilde;es ass&iacute;ncronas em Django.</li>
+			<li>
+				Use-o quando precisar de WebSockets, HTTP/2/3 ou alta concorr&ecirc;ncia.</li>
+			<li>
+				O arquivo asgi.py &eacute; t&atilde;o importante quanto o wsgi.py para projetos modernos.</li>
+			<li>
+				Combinar Django Channels com ASGI abre portas para funcionalidades avan&ccedil;adas em tempo real.</li>
+		</ul>
+	</div>
+	<h2>
+		Como o ASGI funciona?</h2>
+	<ol>
+		<li>
+			O servidor recebe uma requisi&ccedil;&atilde;o HTTP ou WebSocket.</li>
+		<li>
+			Se for uma requisi&ccedil;&atilde;o HTTP tradicional, o ASGI pode trat&aacute;-la como um pedido
+			s&iacute;ncrono.</li>
+		<li>
+			Se for um WebSocket ou outro protocolo ass&iacute;ncrono, o ASGI gerencia m&uacute;ltiplas conex&otilde;es
+			simult&acirc;neas sem bloquear processos.</li>
+	</ol>
+	<h2>
+		O Arquivo asgi.py no Django</h2>
+	<p>
+		&nbsp;</p>
+	<pre>
+<code>import os
+from django.core.asgi import get_asgi_application
+
+os.environ.setdefault(&#39;DJANGO_SETTINGS_MODULE&#39;, &#39;meuprojeto.settings&#39;)
+application = get_asgi_application()       </code>
+    </pre>
+	<h2>
+		Servidores Compat&iacute;veis com ASGI</h2>
+	<ul>
+		<li>
+			Daphne (usado pelo Django Channels para WebSockets).</li>
+		<li>
+			Uvicorn (leve e r&aacute;pido, ideal para aplica&ccedil;&otilde;es ass&iacute;ncronas).</li>
+		<li>
+			Hypercorn (alternativa a Uvicorn).</li>
+	</ul>
+	<h2>
+		Quando Usar ASGI no Django?</h2>
+	<ul>
+		<li>
+			Se sua aplica&ccedil;&atilde;o precisar de WebSockets.</li>
+		<li>
+			Se quiser suporte a HTTP/2.</li>
+		<li>
+			Se precisar trabalhar com tarefas em segundo plano.</li>
+		<li>
+			Aplica&ccedil;&otilde;es com WebSockets (ex: chats ao vivo).</li>
+		<li>
+			APIs que requerem concorr&ecirc;ncia alta (ex: milhares de conex&otilde;es simult&acirc;neas).</li>
+		<li>
+			Projetos usando&nbsp;<strong>Django Channels</strong>&nbsp;para processamento ass&iacute;ncrono.</li>
+		<li>
+			Implementa&ccedil;&otilde;es que precisam de HTTP/2 ou HTTP/3.</li>
+	</ul>
+	<h2>
+		Diferen&ccedil;a entre WSGI e ASGI</h2>
+	<table border="1">
+		<tbody>
+			<tr>
+				<th>
+					Caracter&iacute;stica</th>
+				<th>
+					WSGI</th>
+				<th>
+					ASGI</th>
+			</tr>
+			<tr>
+				<td>
+					Suporte a requisi&ccedil;&otilde;es HTTP</td>
+				<td>
+					Sim</td>
+				<td>
+					Sim</td>
+			</tr>
+			<tr>
+				<td>
+					Suporte a WebSockets</td>
+				<td>
+					N&atilde;o</td>
+				<td>
+					Sim</td>
+			</tr>
+			<tr>
+				<td>
+					Execu&ccedil;&atilde;o ass&iacute;ncrona</td>
+				<td>
+					N&atilde;o</td>
+				<td>
+					Sim</td>
+			</tr>
+			<tr>
+				<td>
+					Compat&iacute;vel com Django padr&atilde;o</td>
+				<td>
+					Sim</td>
+				<td>
+					Sim</td>
+			</tr>
+		</tbody>
+	</table>
+	<h2>
+		&nbsp;</h2>
+	<table border="1">
+		<tbody>
+			<tr>
+				<th>
+					ASGI</th>
+				<th>
+					WSGI</th>
+			</tr>
+			<tr>
+				<td>
+					<div>
+						Ass&iacute;ncrono (suporta&nbsp;async/await)</div>
+				</td>
+				<td>
+					<div>
+						S&iacute;ncrono</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div>
+						Suporta WebSockets, HTTP/2/3</div>
+				</td>
+				<td>
+					<div>
+						Focado em HTTP/1.1</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div>
+						Ideal para aplica&ccedil;&otilde;es em tempo real</div>
+				</td>
+				<td>
+					<div>
+						Recomendado para aplica&ccedil;&otilde;es tradicionais</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div>
+						Usa servidores como Daphne, Uvicorn</div>
+				</td>
+				<td>
+					<div>
+						Usa Gunicorn, uWSGI</div>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<h2>
+		Como o Django usa o ASGI?</h2>
+	<p>
+		Em projetos Django, o arquivo&nbsp;<strong><code>asgi.py</code></strong>&nbsp;&eacute; gerado automaticamente e
+		funciona como o ponto de entrada para servidores ASGI. Ele configura a aplica&ccedil;&atilde;o para
+		opera&ccedil;&otilde;es ass&iacute;ncronas:</p>
+	<pre>
+<code>
+# asgi.py (no projeto Django)
+import os
+from django.core.asgi import get_asgi_application
+
+os.environ.setdefault(&#39;DJANGO_SETTINGS_MODULE&#39;, &#39;meu_projeto.settings&#39;)
+application = get_asgi_application()
+    </code></pre>
+	<h3>
+		Componentes-chave:</h3>
+	<ul>
+		<li>
+			<code>DJANGO_SETTINGS_MODULE</code>: Define as configura&ccedil;&otilde;es do projeto.
+		</li>
+		<li>
+			<code>application</code>: Objeto ASGI que gerencia o ciclo de vida das requisi&ccedil;&otilde;es.
+		</li>
+	</ul>
+	<h2>
+		Configura&ccedil;&atilde;o Pr&aacute;tica com ASGI</h2>
+	<p>
+		Para executar o Django com ASGI em produ&ccedil;&atilde;o:</p>
+	<ol>
+		<li>
+			Instale um servidor ASGI (ex:&nbsp;<code>pip install uvicorn</code>).</li>
+		<li>
+			Execute a aplica&ccedil;&atilde;o:
+			<pre>
+<code>uvicorn meu_projeto.asgi:application --host 0.0.0.0 --port 8000</code></pre>
+		</li>
+		<li>
+			Combine com o Django Channels para WebSockets:
+			<pre>
+<code>
+# asgi.py modificado para suportar Channels
+import os
+from django.core.asgi import get_asgi_application
+from channels.routing import ProtocolTypeRouter
+
+os.environ.setdefault(&#39;DJANGO_SETTINGS_MODULE&#39;, &#39;meu_projeto.settings&#39;)
+
+application = ProtocolTypeRouter({
+    &quot;http&quot;: get_asgi_application(),
+    &quot;websocket&quot;: AuthMiddlewareStack(MinhaAppWebSocket.as_asgi()),
+})
+            </code></pre>
+		</li>
+	</ol>
+	<h2>
+		Erros Comuns</h2>
+	<ul>
+		<li>
+			Misturar c&oacute;digo s&iacute;ncrono e ass&iacute;ncrono sem cuidado (ex: bloquear a event loop).</li>
+		<li>
+			N&atilde;o usar servidores compat&iacute;veis com ASGI (ex: tentar rodar ASGI com Gunicorn sem workers
+			ass&iacute;ncronos).</li>
+	</ul>
+	<h2>
+		Conclus&atilde;o</h2>
+	<p>
+		O ASGI &eacute; a evolu&ccedil;&atilde;o natural do WSGI para aplica&ccedil;&otilde;es Django modernas,
+		oferecendo suporte a opera&ccedil;&otilde;es ass&iacute;ncronas e protocolos avan&ccedil;ados. Enquanto o WSGI
+		ainda &eacute; &uacute;til para projetos simples, o ASGI &eacute; essencial para aplica&ccedil;&otilde;es em
+		tempo real e alta concorr&ecirc;ncia.</p>
+
+
+
+	<h1>
+		O Arquivo <code>asgi.py</code> em Projetos Django</h1>
+	<h2>
+		1. O que &eacute; o <code>asgi.py</code>?</h2>
+	<p>
+		O <code>asgi.py</code> &eacute; o ponto de entrada para aplica&ccedil;&otilde;es Django que usam o padr&atilde;o
+		<strong>ASGI</strong> (Asynchronous Server Gateway Interface). Ele permite suporte a opera&ccedil;&otilde;es
+		ass&iacute;ncronas, WebSockets e protocolos modernos como HTTP/2 e HTTP/3.</p>
+	<ul>
+		<li>
+			<strong>Localiza&ccedil;&atilde;o</strong>: Raiz do projeto (ex: <code>meu_projeto/asgi.py</code>).
+		</li>
+		<li>
+			<strong>Prop&oacute;sito</strong>: Configurar a aplica&ccedil;&atilde;o para comunica&ccedil;&atilde;o
+			ass&iacute;ncrona e tempo real.
+		</li>
+	</ul>
+	<h2>
+		2. Estrutura do <code>asgi.py</code></h2>
+	<pre>
+	<code>
+	import os
+	from django.core.asgi import get_asgi_application
+	
+	os.environ.setdefault(&#39;DJANGO_SETTINGS_MODULE&#39;, &#39;meu_projeto.settings&#39;)
+	application = get_asgi_application()
+		</code></pre>
+	<h3>
+		Componentes principais:</h3>
+	<ul>
+		<li>
+			<strong><code>DJANGO_SETTINGS_MODULE</code></strong>: Define o m&oacute;dulo de configura&ccedil;&otilde;es
+			do Django.
+		</li>
+		<li>
+			<strong><code>application</code></strong>: Objeto ASGI criado por <code>get_asgi_application()</code>.
+		</li>
+	</ul>
+	<h2>
+		4. Modificando o <code>asgi.py</code> para WebSockets</h2>
+	<pre>
+	<code>
+	import os
+	from django.core.asgi import get_asgi_application
+	from channels.routing import ProtocolTypeRouter, URLRouter
+	from channels.auth import AuthMiddlewareStack
+	from minha_app import routing
+	
+	os.environ.setdefault(&#39;DJANGO_SETTINGS_MODULE&#39;, &#39;meu_projeto.settings&#39;)
+	
+	application = ProtocolTypeRouter({
+		&quot;http&quot;: get_asgi_application(),
+		&quot;websocket&quot;: AuthMiddlewareStack(
+			URLRouter(routing.websocket_urlpatterns)
+		),
+	})
+		</code></pre>
+	<h3>
+		Explica&ccedil;&atilde;o:</h3>
+	<ul>
+		<li>
+			<strong>ProtocolTypeRouter</strong>: Direciona requisi&ccedil;&otilde;es por protocolo (HTTP/WebSocket).
+		</li>
+		<li>
+			<strong>AuthMiddlewareStack</strong>: Adiciona autentica&ccedil;&atilde;o a WebSockets.
+		</li>
+		<li>
+			<strong>URLRouter</strong>: Define rotas para WebSockets (como em <code>routing.py</code>).
+		</li>
+	</ul>
+	<h2>
+		5. Como executar a aplica&ccedil;&atilde;o com ASGI?</h2>
+	<p>
+		Exemplo com Uvicorn:</p>
+	<pre>
+	<code>uvicorn meu_projeto.asgi:application --host 0.0.0.0 --port 8000</code></pre>
+	<h3>
+		Para produ&ccedil;&atilde;o (com Gunicorn):</h3>
+	<pre>
+	<code>gunicorn -k uvicorn.workers.UvicornWorker meu_projeto.asgi:application</code></pre>
+	<h2>
+		6. ASGI vs WSGI</h2>
+	<table border="1">
+		<tbody>
+			<tr>
+				<th>
+					ASGI</th>
+				<th>
+					WSGI</th>
+			</tr>
+			<tr>
+				<td>
+					Ass&iacute;ncrono (<code>async/await</code>)</td>
+				<td>
+					S&iacute;ncrono</td>
+			</tr>
+			<tr>
+				<td>
+					Suporta WebSockets, HTTP/2/3</td>
+				<td>
+					Focado em HTTP/1.1</td>
+			</tr>
+			<tr>
+				<td>
+					Servidores: Uvicorn, Daphne</td>
+				<td>
+					Servidores: Gunicorn, uWSGI</td>
+			</tr>
+		</tbody>
+	</table>
+	<h2>
+		7. Erros comuns</h2>
+	<ul>
+		<li>
+			Chamar fun&ccedil;&otilde;es s&iacute;ncronas em contextos ass&iacute;ncronos sem adapta&ccedil;&atilde;o.
+		</li>
+		<li>
+			Usar servidores n&atilde;o compat&iacute;veis (ex: Gunicorn sem workers ass&iacute;ncronos).</li>
+		<li>
+			N&atilde;o configurar o Django Channels para WebSockets.</li>
+	</ul>
+	<h2>
+		Conclus&atilde;o</h2>
+	<p>
+		O <code>asgi.py</code> &eacute; essencial para aplica&ccedil;&otilde;es Django modernas com funcionalidades em
+		tempo real. Ele substitui o <code>wsgi.py</code> em cen&aacute;rios ass&iacute;ncronos, permitindo
+		integra&ccedil;&atilde;o com WebSockets e alta concorr&ecirc;ncia.</p>
+	< </div>
+
+
+
+
+		{% endblock titudos %}

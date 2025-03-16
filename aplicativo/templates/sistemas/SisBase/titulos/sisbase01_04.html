@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>MultiFormulários</title>
+</head>
+<body>
+    
+    <h3>Formulário principal</h3>
+    <form method="post">
+        {% csrf_token %}
+        <h2>Formulário 7</h2>
+        {{ form_7.as_p }}
+        <button type="submit" name="save_form_7">Salvar Formulário</button>
+    </form>
+
+    <hr>
+    <h3>Formulários 8, 9 e 10 </h3>
+    
+    <form method="post">
+        {% csrf_token %}
+        <h2>Formulário A</h2>
+        {{ form_8.as_p }}
+
+        <h2>Formulário B</h2>
+        {{ form_9.as_p }}
+
+        <h2>Formulário C</h2>
+        {{ form_10.as_p }}
+
+        <button type="submit" name="save_multi_forms2">Salvar Todos</button>
+    </form>
+
+</body>

@@ -1,0 +1,259 @@
+{% extends 'imputs\formularioshtml\titulos\base.html' %}
+
+    
+
+    
+    {% block titudos %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            max-width: 1000px;
+            margin: 1px auto;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            white-space: pre-wrap; /* Para quebras de linha automáticas */
+            font-family: 'Courier New', Courier, monospace;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+    <div class="container">
+<h1>
+    Delete: Deletar ou remover dados do sistema.
+</h1>
+<div>
+    Para deletar registros no Django diretamente utilizando formul&#225;rios HTML e views, podemos criar uma abordagem simples e funcional.
+</div>
+<h2>
+    Como funciona o Delete no Django
+</h2>
+<div>
+    O Django permite deletar registros no banco de dados utilizando o <strong>m&#233;todo .delete()</strong>, que &#233; aplicado a um objeto ou conjunto de objetos recuperados do banco.
+</div>
+<div>
+    Passos b&#225;sicos:
+</div>
+<ul>
+    <li>
+        Recuperar o registro que deve ser deletado utilizando uma consulta (get() ou filter()).
+    </li>
+    <li>
+        Chamar o m&#233;todo .delete() no registro.
+        <ul>
+            <li>
+                Se for um &#250;nico registro, ele ser&#225; exclu&#237;do.
+            </li>
+            <li>
+                Se for um conjunto de registros (por exemplo, com filter()), todos os registros correspondentes ser&#227;o exclu&#237;dos.
+            </li>
+        </ul>
+    </li>
+</ul>
+<h3>
+    Exemplo de Delete com um formul&#225;rio HTML simples
+</h3>
+<div>
+    Formul&#225;rio para Confirmar Exclus&#227;o
+</div>
+<div>
+    Vamos criar um formul&#225;rio HTML onde o usu&#225;rio pode enviar o ID do registro que deseja excluir. Para proteger a requisi&#231;&#227;o, usamos o csrf_token.
+</div>
+<div>
+    Template: deletar_registro.html
+</div>
+<pre><code>
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Deletar Registro&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Deletar Registro&lt;/h1&gt;
+    &lt;form method=&quot;post&quot;&gt;
+        &#123;&#123; csrf_token &#125;&#125;
+        &lt;label for=&quot;registro_id&quot;&gt;ID do Registro:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;registro_id&quot; name=&quot;registro_id&quot; required&gt;
+        &lt;br&gt;&lt;br&gt;
+        &lt;button type=&quot;submit&quot;&gt;Deletar&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2>
+    Criando a View para o Delete
+</h2>
+<div>
+    No arquivo views.py, a l&#243;gica para processar o formul&#225;rio e excluir o registro ser&#225; implementada.
+</div>
+<div>
+    Exemplo de View:
+</div>
+<pre><code>
+from django.shortcuts import render
+from django.http import HttpResponse
+from .models import Tabela1
+
+def formularioshtml_ex10(request):
+    if request.method == &#39;POST&#39;:
+        # Captura o ID do registro enviado pelo formul&#225;rio
+        registro_id = request.POST.get(&#39;registro_id&#39;, &#39;&#39;).strip()
+        try:
+            # Tenta buscar o registro pelo ID
+            registro = Tabela1.objects.get(id=registro_id)
+            # Exclui o registro
+            registro.delete()
+            # Retorna uma mensagem de sucesso
+            return HttpResponse(f&quot;Registro com ID {registro_id} foi deletado com sucesso.&quot;)
+        except Tabela1.DoesNotExist:
+            # Retorna mensagem de erro se o registro n&#227;o for encontrado
+            return HttpResponse(f&quot;Registro com ID {registro_id} n&#227;o encontrado.&quot;, status=404)
+
+    # Renderiza o formul&#225;rio HTML em caso de GET
+    return render(request, &#39;formularioshtml_ex10.html&#39;)
+</code></pre>
+<h2>
+    Configurando a URL
+</h2>
+<div>
+    Adicione a URL correspondente no arquivo urls.py para que a View possa ser acessada.
+</div>
+<pre><code>
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path(&#39;deletar_registro/&#39;, views.deletar_registro, name=&#39;deletar_registro&#39;),
+]
+</code></pre>
+<a href="http://127.0.0.1:8000/formularioshtml_ex10/">http://127.0.0.1:8000/formularioshtml_ex10/</a>
+<h2>
+    Funcionamento</h2>
+<div>
+    <strong>GET Request:</strong></div>
+<ul>
+    <li>
+        Quando o usu&aacute;rio acessa a URL /deletar_registro/, o formul&aacute;rio HTML &eacute; exibido.</li>
+</ul>
+<div>
+    <strong>POST Request:</strong></div>
+<ul>
+    <li>
+        O usu&aacute;rio informa o ID do registro que deseja excluir e envia o formul&aacute;rio.</li>
+    <li>
+        A View tenta localizar o registro com o ID fornecido.
+        <ul>
+            <li>
+                Se encontrado, o registro &eacute; deletado do banco e uma mensagem de sucesso &eacute; exibida.</li>
+            <li>
+                Se n&atilde;o encontrado, uma mensagem de erro &eacute; retornada ao usu&aacute;rio.</li>
+        </ul>
+    </li>
+</ul>
+<div>
+    ssssssssssssssssssssssssssssss
+    <br>
+
+    <a href="http://127.0.0.1:8000/formularioshtml_ex11a/7/">http://127.0.0.1:8000/formularioshtml_ex11a/7/</a>
+
+    <br>
+    <a href="http://127.0.0.1:8000/formularioshtml_ex11b/7/">http://127.0.0.1:8000/formularioshtml_ex11b/7/</a>
+
+    <br>
+     ssssssssssssssssssssssssssssssss
+
+</div>
+<h2>
+    Seguran&ccedil;a e Valida&ccedil;&otilde;es</h2>
+<ul>
+    <li>
+        <strong>Valida&ccedil;&atilde;o de Entrada</strong>: Certifique-se de que o ID &eacute; v&aacute;lido (por exemplo, um n&uacute;mero inteiro) antes de tentar localizar o registro.</li>
+    <li>
+        <strong>Confirma&ccedil;&atilde;o de Exclus&atilde;o</strong>: Voc&ecirc; pode adicionar uma p&aacute;gina intermedi&aacute;ria para confirmar se o usu&aacute;rio realmente deseja deletar o registro.</li>
+    <li>
+        <strong>Prote&ccedil;&atilde;o com CSRF</strong>: Sempre inclua {% csrf_token %} nos formul&aacute;rios para proteger contra ataques CSRF.</li>
+    <li>
+        <strong>Controle de Permiss&otilde;es</strong>: Garanta que apenas usu&aacute;rios autorizados possam excluir registros. Use o sistema de autentica&ccedil;&atilde;o e permiss&otilde;es do Django.</li>
+</ul>
+<h2>
+    Exemplo com filter() e delete() para m&uacute;ltiplos registros</h2>
+<div>
+    Se voc&ecirc; deseja deletar v&aacute;rios registros que atendem a uma condi&ccedil;&atilde;o espec&iacute;fica, use o m&eacute;todo filter() antes de chamar .delete().</div>
+<div>
+    &nbsp;</div>
+<div>
+    Exemplo:</div>
+<div>
+    <pre>
+<u>views.html</u>
+<code>
+def deletar_multiplos_registros(request):
+if request.method == &#39;POST&#39;:
+valor = request.POST.get(&#39;valor&#39;, &#39;&#39;).strip()
+
+# Deletar todos os registros onde campo1 cont&eacute;m o valor fornecido
+registros_deletados = Tabela1.objects.filter(campo1=valor).delete()
+
+# Retorna o n&uacute;mero de registros deletados
+return HttpResponse(f&quot;{registros_deletados[0]} registro(s) deletado(s).&quot;)
+
+return render(request, &#39;deletar_registros.html&#39;)
+
+</code>
+</pre>
+</div>
+<div>
+    &nbsp;</div>
+<div>
+    Com essa abordagem, voc&ecirc; implementa uma funcionalidade de exclus&atilde;o que combina formul&aacute;rios HTML e processamento direto na View, oferecendo flexibilidade para deletar registros individualmente ou em massa no banco de dados.</div>
+<div>
+    &nbsp;</div>
+<div>
+    &nbsp;</div>
+<div>
+    &nbsp;</div>
+<div>
+    &nbsp;</div>
+<div>
+    &nbsp;</div>
+<div>
+    &nbsp;</div>
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+
