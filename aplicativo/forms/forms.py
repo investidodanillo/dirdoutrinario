@@ -51,4 +51,6 @@ class Formulario4Form(forms.Form):
     genero = forms.ChoiceField(choices=[('M','Masculino'),('F','Feminino')],required=True, label="Gênero")
     nascimento = forms.DateField(input_formats=['%d/%m/%Y'], label="Data de Nascimento", help_text="formato de data: dd/mm/aaaa")
     senha = forms.CharField(widget=forms.PasswordInput(), label="Senha")
-    aceita_termos = forms.BooleanField(label="Aceito os Termos de Uso.", required=True)    
+    aceita_termos = forms.BooleanField(label="Aceito os Termos de Uso.", required=True)
+
+

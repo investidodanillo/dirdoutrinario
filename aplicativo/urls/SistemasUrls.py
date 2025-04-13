@@ -1,5 +1,9 @@
 from django.urls import path
-from aplicativo.views.Sistemas.SistemasViews import sistemas_index, sistemas_inicio
+from aplicativo.views.Sistemas.SistemasViews import (
+    sistemas_index,
+    sistemas_inicio,
+    SistemastestesView
+)
 from aplicativo.views.Sistemas.SisEscolarViews import SisEscolarInicioTemplateView
 from aplicativo.views.Sistemas.SisBaseViews import (
      sisbase_inicio,  
@@ -10,6 +14,8 @@ from aplicativo.views.Sistemas.SisBaseViews import (
      MultiForm3View,
 
      MultiForm4View
+
+
      
      )
 
@@ -41,19 +47,15 @@ urlpatterns = [
    path('sisbase01_05/', MultiForm3View.as_view(), name='sisbase01_05'),
    path('sisbase01_06/', MultiForm4View.as_view(), name='sisbase01_06'),
    
-
-
    #...........     fim SIS BASE      .............................
 
    
-
-
-
-
-
-
-
    #========== SIS ESCOLAR          ===========================
-   path('SisEscolarInicioTemplateView/', SisEscolarInicioTemplateView.as_view(), name='SisEscolarInicioTemplateView'),
+   path('SisEscolarInicioTemplate/', SisEscolarInicioTemplateView.as_view(), name='SisEscolarInicioTemplate'),
    #...........FIM SIS ESCOLAR     .............................
+
+
+#TESTES
+    path('Sistemastestes/',SistemastestesView.as_view(), name='Sistemastestes'),
+
 ]

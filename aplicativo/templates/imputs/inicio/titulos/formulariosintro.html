@@ -1,49 +1,12 @@
 {% extends 'imputs\inicio\titulos\base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
 
-    
 
-    
-    {% block titudos %}
+{% block titudos %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
         <h1>
@@ -431,121 +394,80 @@ fields = [&#39;nome&#39;, &#39;email&#39;, &#39;mensagem&#39;]
         <p>
             Principais Classes de Campo (forms.Field)</p>
         <table border="0" cellpadding="0" cellspacing="0" style="width:429px">
-            <tbody>
-                <tr>
-                    <td>
-                        CAMPO____________</td>
-                    <td>
-                        DESCRI&Ccedil;&Atilde;O_________________________</td>
-                    <td>
-                        USO___________________________________________________</td>
-                </tr>
-                <tr>
-                    <td>
-                        Campo</td>
-                    <td>
-                        Descri&ccedil;&atilde;o</td>
-                    <td>
-                        Uso</td>
-                </tr>
-                <tr>
-                    <td>
-                        CharField</td>
-                    <td>
-                        Entrada de texto (campo simples).</td>
-                    <td>
-                        forms.CharField(max_length=100)</td>
-                </tr>
-                <tr>
-                    <td>
-                        EmailField</td>
-                    <td>
-                        Valida entradas de email.</td>
-                    <td>
-                        forms.EmailField()</td>
-                </tr>
-                <tr>
-                    <td>
-                        IntegerField</td>
-                    <td>
-                        Valida n&uacute;meros inteiros.</td>
-                    <td>
-                        forms.IntegerField(min_value=1)</td>
-                </tr>
-                <tr>
-                    <td>
-                        DateField</td>
-                    <td>
-                        Entrada de datas.</td>
-                    <td>
-                        forms.DateField(widget=forms.DateInput(attrs={&#39;type&#39;: &#39;date&#39;}))</td>
-                </tr>
-                <tr>
-                    <td>
-                        DateTimeField</td>
-                    <td>
-                        Entrada de data e hora.</td>
-                    <td>
-                        forms.DateTimeField()</td>
-                </tr>
-                <tr>
-                    <td>
-                        BooleanField</td>
-                    <td>
-                        Caixa de sele&ccedil;&atilde;o para valores booleanos.</td>
-                    <td>
-                        forms.BooleanField()</td>
-                </tr>
-                <tr>
-                    <td>
-                        ChoiceField</td>
-                    <td>
-                        Campo de sele&ccedil;&atilde;o de op&ccedil;&otilde;es.</td>
-                    <td>
-                        forms.ChoiceField(choices=[(&#39;op1&#39;, &#39;Op&ccedil;&atilde;o 1&#39;), (&#39;op2&#39;, &#39;Op&ccedil;&atilde;o 2&#39;)])</td>
-                </tr>
-                <tr>
-                    <td>
-                        FileField</td>
-                    <td>
-                        Entrada para upload de arquivos.</td>
-                    <td>
-                        forms.FileField()</td>
-                </tr>
-                <tr>
-                    <td>
-                        ImageField</td>
-                    <td>
-                        Entrada para upload de imagens.</td>
-                    <td>
-                        forms.ImageField()</td>
-                </tr>
-                <tr>
-                    <td>
-                        DecimalField</td>
-                    <td>
-                        Campo para n&uacute;meros decimais.</td>
-                    <td>
-                        forms.DecimalField(max_digits=5, decimal_places=2)</td>
-                </tr>
-                <tr>
-                    <td>
-                        SlugField</td>
-                    <td>
-                        Campo para slugs.</td>
-                    <td>
-                        forms.SlugField()</td>
-                </tr>
-                <tr>
-                    <td>
-                        MultipleChoiceField</td>
-                    <td>
-                        Sele&ccedil;&atilde;o m&uacute;ltipla de op&ccedil;&otilde;es.</td>
-                    <td>
-                        forms.MultipleChoiceField()</td>
-                </tr>
-            </tbody>
-        </table>
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(102, 204, 0); border-color:rgb(102, 204, 0)">CAMPO____________</td>
+			<td style="background-color:rgb(102, 204, 0); border-color:rgb(102, 204, 0)">DESCRI&Ccedil;&Atilde;O_________________________</td>
+			<td style="background-color:rgb(102, 204, 0); border-color:rgb(102, 204, 0)">USO___________________________________________________</td>
+		</tr>
+		<tr>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Campo</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Descri&ccedil;&atilde;o</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Uso</td>
+		</tr>
+		<tr>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">CharField</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Entrada de texto (campo simples).</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">forms.CharField(max_length=100)</td>
+		</tr>
+		<tr>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">EmailField</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Valida entradas de email.</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">forms.EmailField()</td>
+		</tr>
+		<tr>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">IntegerField</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Valida n&uacute;meros inteiros.</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">forms.IntegerField(min_value=1)</td>
+		</tr>
+		<tr>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">DateField</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Entrada de datas.</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">forms.DateField(widget=forms.DateInput(attrs={&#39;type&#39;: &#39;date&#39;}))</td>
+		</tr>
+		<tr>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">DateTimeField</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Entrada de data e hora.</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">forms.DateTimeField()</td>
+		</tr>
+		<tr>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">BooleanField</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Caixa de sele&ccedil;&atilde;o para valores booleanos.</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">forms.BooleanField()</td>
+		</tr>
+		<tr>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">ChoiceField</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Campo de sele&ccedil;&atilde;o de op&ccedil;&otilde;es.</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">forms.ChoiceField(choices=[(&#39;op1&#39;, &#39;Op&ccedil;&atilde;o 1&#39;), (&#39;op2&#39;, &#39;Op&ccedil;&atilde;o 2&#39;)])</td>
+		</tr>
+		<tr>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">FileField</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Entrada para upload de arquivos.</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">forms.FileField()</td>
+		</tr>
+		<tr>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">ImageField</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Entrada para upload de imagens.</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">forms.ImageField()</td>
+		</tr>
+		<tr>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">DecimalField</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Campo para n&uacute;meros decimais.</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">forms.DecimalField(max_digits=5, decimal_places=2)</td>
+		</tr>
+		<tr>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">SlugField</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Campo para slugs.</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">forms.SlugField()</td>
+		</tr>
+		<tr>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">MultipleChoiceField</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">Sele&ccedil;&atilde;o m&uacute;ltipla de op&ccedil;&otilde;es.</td>
+			<td style="background-color:rgb(255, 204, 0); border-color:rgb(102, 204, 0)">forms.MultipleChoiceField()</td>
+		</tr>
+	</tbody>
+</table>
+
         <div>
             &nbsp;</div>
         <h2>

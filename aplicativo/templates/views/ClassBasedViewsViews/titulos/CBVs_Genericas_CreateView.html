@@ -1,49 +1,12 @@
 {% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
 
-    
 
-    
-    {% block titudos %}
+{% block titudos %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
 <h1>
@@ -129,6 +92,122 @@ urlpatterns = [
     <li>
         <strong>Valida&ccedil;&atilde;o de Dados:</strong> A <code>CreateView</code> inclui valida&ccedil;&otilde;es de formul&aacute;rio autom&aacute;ticas com base nas restri&ccedil;&otilde;es do modelo, como campos obrigat&oacute;rios e valida&ccedil;&otilde;es de tipo.</li>
 </ul>
+<h2>FORMULARIO COM ESTILIZAÇÃO DE ModelForms</h2>
+        <div>
+<pre>
+<u>models.py</u>
+<code>
+from django.db import models
+
+class Tabela2(models.Model):
+    campo1 = models.CharField(max_length=100, db_index=True, verbose_name="campo1, verbose_name: Nome completo", help_text="help_text: Informe um e-mail válido")
+    campo2 = models.SlugField(max_length=100, db_index=True, verbose_name="campo2, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo3 = models.TextField(blank=True, verbose_name="campo3, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo4 = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="campo4, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo5 = models.BooleanField(default=True, verbose_name="campo5, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo6 = models.PositiveIntegerField(verbose_name="campo6, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo7 = models.DateTimeField(auto_now_add=True, verbose_name="campo7, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo8 = models.DateTimeField(auto_now=True, verbose_name="campo8, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo9 = models.ImageField(upload_to='imagens-produtos' , blank=True, verbose_name="campo9, verbose_name:xxxx", help_text="help_text: xxxxx")
+
+    def __str__(self):
+        return self.campo1
+</code>
+</pre>
+</div>
+
+<div>
+<pre>
+<u>Views.py</u>
+<code>
+from django.views.generic.edit import CreateView
+from django.urls import reverse_lazy
+from .models import Tabela2
+from .forms import Tabela2Form  # importação do form personalizado
+
+class CBVs_Tabela1CreateView_ex61(CreateView):
+    model = Tabela2
+    form_class = Tabela2Form
+    template_name = "views/ClassBasedViewsViews/titulos/CBVs_Tabela1CreateView_ex61.html"
+    success_url = reverse_lazy('views:CBVs_Tabela1CreateView_ex61')
+
+<u>Urls.py</u>
+from django.urls import path
+from .views import SistemastestesView
+
+urlpatterns = [
+    path("teste/", SistemastestesView.as_view(), name="sistema_teste"),
+]
+
+
+
+
+</code>
+</pre>
+</div>
+
+<div>
+<pre>
+<u>forms.py</u>
+<code>
+from django import forms
+from .models import Tabela2
+
+class Tabela2Form(forms.ModelForm):
+    class Meta:
+        model = Tabela2
+        fields = '__all__'
+        widgets = {
+            'campo1': forms.TextInput(attrs=&#123;'class': 'form-input'&#125;),
+            'campo2': forms.TextInput(attrs=&#123;'class': 'form-input'&#125;),
+            'campo3': forms.Textarea(attrs=&#123;'class': 'form-input form-textarea'&#125;}),
+            'campo4': forms.NumberInput(attrs=&#123;'class': 'form-input'&#125;),
+            'campo5': forms.CheckboxInput(attrs=&#123;'class': 'form-checkbox'&#125;),
+            'campo6': forms.NumberInput(attrs=&#123;'class': 'form-input'}),
+            'campo9': forms.ClearableFileInput(attrs=&#123;'class': 'form-input'&#125;),
+        }
+</code>
+</pre>
+</div>
+
+<div>
+<pre>
+<u>CBVs_Tabela1CreateView_ex61.html</u>
+<code>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-br"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Cadastro - Tabela2&lt;/title&gt;
+    &#123;% load static %&#125;
+    &lt;link rel="stylesheet" type="text/css" href="&#123;% static 'css/forms.css' %&#125;"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class="form-container"&gt;
+    &lt;div class="form-header"&gt;
+        &lt;h1&gt;Cadastro - TABELA2&lt;/h1&gt;
+    &lt;/div&gt;
+
+    &lt;form method="post" enctype="multipart/form-data"&gt;
+        &#123;% csrf_token %&#125;
+        &lt;div class="form-group"&gt;
+            &#123;&#123; form.as_p &#125;&#125;
+        &lt;/div&gt;
+        &lt;div class="form-actions"&gt;
+            &lt;button type="submit" class="btn btn-primary"&gt;Salvar&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+
+
+</body>
+</html>
+
+</code>
+</pre>
+</div>
+
 <h2>
     Personaliza&ccedil;&otilde;es Comuns</h2>
 <h3>

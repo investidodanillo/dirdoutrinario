@@ -34,8 +34,6 @@ def sisbase_inicio(request):
     return render(request, 'sistemas/SisBase/titulos/inicio.html')
 
 
-
-
 #sisbase01_01
 class TabelaSis1CreateView(CreateView):
     model = TabelaSis1
@@ -43,9 +41,7 @@ class TabelaSis1CreateView(CreateView):
     template_name = 'sistemas/SisBase/titulos/sisbase01_01.html'
     success_url = reverse_lazy('sistemas:sisbase01_01')
 
-    
 
-# 
 #sisbase01_02
 class TabelaSis2CreateView(CreateView):
     model = TabelaSis2

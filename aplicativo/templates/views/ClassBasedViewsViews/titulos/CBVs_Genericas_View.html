@@ -1,49 +1,12 @@
 {% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
 
-    
 
-    
-    {% block titudos %}
+{% block titudos %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 <div class="container">
     <h1>
         A Classe Gen&eacute;rica View no Django</h1>
@@ -80,10 +43,10 @@ class ExemploView(View):
                 <li>
                     <pre>
 def exemplo_view(request):
-if request.method == &quot;GET&quot;:
-return HttpResponse(&quot;Resposta para GET&quot;)
-elif request.method == &quot;POST&quot;:
-return HttpResponse(&quot;Resposta para POST&quot;)
+    if request.method == &quot;GET&quot;:
+        return HttpResponse(&quot;Resposta para GET&quot;)
+    elif request.method == &quot;POST&quot;:
+        return HttpResponse(&quot;Resposta para POST&quot;)
 </pre>
                 </li>
             </ul>
@@ -189,6 +152,7 @@ def get_context_data(self, **kwargs):
     </ul>
     <h2>
         Conjuntos de formul&aacute;rios sejam exibidos corretamente na mesma p&aacute;gina</h2>
+    <a href="http://127.0.0.1:8000/sisbase01_03/">http://127.0.0.1:8000/sisbase01_03/</a>
     <p>
         Para garantir que os dois <strong>conjuntos de formul&aacute;rios</strong> sejam exibidos corretamente na mesma p&aacute;gina (sisbase01_03.html) e que cada um seja tratado separadamente, a melhor abordagem &eacute; combinar as duas views em uma &uacute;nica classe.</p>
     <div>
@@ -206,43 +170,45 @@ from django.shortcuts import render, redirect
 from django.views import View
 from django.urls import reverse_lazy
 from .forms import TabelaSis3Form, TabelaSis4Form, TabelaSis5Form, TabelaSis6Form
-from .models import TabelaSis3
 
 class MultiFormView(View):
-template_name = &#39;sistemas/SisBase/titulos/sisbase01_03.html&#39;
+    template_name = 'sistemas/SisBase/titulos/sisbase01_03.html'
 
-def get(self, request):
-context = {
-&#39;form_3&#39;: TabelaSis3Form(),  # Formul&aacute;rio da SisBase03CreateView
-&#39;form_4&#39;: TabelaSis4Form(),
-&#39;form_5&#39;: TabelaSis5Form(),
-&#39;form_6&#39;: TabelaSis6Form(),
-}
-return render(request, self.template_name, context)
+    def get(self, request):
+        context = {
+            'form_3': TabelaSis3Form(),
+            'form_4': TabelaSis4Form(),
+            'form_5': TabelaSis5Form(),
+            'form_6': TabelaSis6Form(),
+        }
+        return render(request, self.template_name, context)
 
-def post(self, request):
-&quot;&quot;&quot;Verifica qual formul&aacute;rio foi enviado e o salva individualmente&quot;&quot;&quot;
-if &#39;save_form_3&#39; in request.POST:
-form_3 = TabelaSis3Form(request.POST)
-if form_3.is_valid():
-    form_3.save()
-return redirect(reverse_lazy(&#39;sistemas:sisbase01_03&#39;))
+    def post(self, request):
+        """Verifica qual formulário foi enviado e o salva individualmente"""
 
-elif &#39;save_multi_forms&#39; in request.POST:
-form_4 = TabelaSis4Form(request.POST)
-form_5 = TabelaSis5Form(request.POST)
-form_6 = TabelaSis6Form(request.POST)
+        if 'save_form_3' in request.POST:
+            form_3 = TabelaSis3Form(request.POST)
+            if form_3.is_valid():
+                form_3.save()
+            return redirect(reverse_lazy('sistemas:sisbase01_03'))
 
-if form_4.is_valid():
-    form_4.save()
-if form_5.is_valid():
-    form_5.save()
-if form_6.is_valid():
-    form_6.save()
+        elif 'save_multi_forms' in request.POST:
+            form_4 = TabelaSis4Form(request.POST)
+            form_5 = TabelaSis5Form(request.POST)
+            form_6 = TabelaSis6Form(request.POST)
 
-return redirect(reverse_lazy(&#39;sistemas:sisbase01_03&#39;))
+            if form_4.is_valid():
+                form_4.save()
+            if form_5.is_valid():
+                form_5.save()
+            if form_6.is_valid():
+                form_6.save()
 
-return redirect(reverse_lazy(&#39;sistemas:sisbase01_03&#39;))
+            return redirect(reverse_lazy('sistemas:sisbase01_03'))
+
+        # Caso nenhum botão seja reconhecido, recarrega a página com os formulários
+        return self.get(request)
+
 
 </code>
 </pre>
@@ -351,16 +317,16 @@ path(&#39;multi-create/&#39;, MultiCreateView.as_view(), name=&#39;multi_create&
 <u>template: multi_form.html</u>
 <code>
 &lt;form method=&quot;post&quot;&gt;
-{% csrf_token %}
+&#123;% csrf_token %&#125;
 
 &lt;h2&gt;Formul&aacute;rio A&lt;/h2&gt;
-{{ form_a.as_p }}
+&#123;&#123; form_a.as_p &#125;&#125;
 
 &lt;h2&gt;Formul&aacute;rio B&lt;/h2&gt;
-{{ form_b.as_p }}
+&#123;&#123; form_b.as_p &#125;&#125;
 
 &lt;h2&gt;Formul&aacute;rio C&lt;/h2&gt;
-{{ form_c.as_p }}
+&#123;&#123; form_c.as_p &#125;&#125;
 
 &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
 &lt;/form&gt;

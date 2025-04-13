@@ -1,3 +1,8 @@
+
+
+
+
+
 <h1>{{ CHAVE1 }}</h1>
 <h1>{{ CHAVE2 }}</h1>
 <h1>{{ CHAVE3 }}</h1>
@@ -21,16 +26,22 @@ class CBVs_exemplo1_View(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['CHAVE1'] = "valor1"
+        context['CHAVE1'] = 1+1
         context['CHAVE2'] = "valor2"
+        valor3=1
+        for i in range(1, 10):
+            valor3 += i
+        context['CHAVE3'] = valor3
         return context
 </code>
 </pre>
 <p>
     No template, use as vari&aacute;veis do contexto:</p>
 <pre>
-<code>&lt;h1&gt;&#123;&#123; CHAVE1 &#125;&#125;&lt;/h1&gt;
- &#123;&#123; CHAVE2 &#125;&#125;
+<code>
+&#123;&#123; CHAVE1 &#125;&#125;
+&#123;&#123; CHAVE2 &#125;&#125;
+&#123;&#123; CHAVE3 &#125;&#125;
 </code>
 </pre>
 </div>

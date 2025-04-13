@@ -154,6 +154,135 @@
 			Conclus&atilde;o</h2>
 		<p>
 			O <strong>Nginx</strong> &eacute; essencial para rodar aplica&ccedil;&otilde;es Django em produ&ccedil;&atilde;o. Ele atua como <strong>proxy reverso</strong>, <strong>melhora a seguran&ccedil;a</strong> e <strong>gerencia arquivos est&aacute;ticos</strong>.</p>
+		<hr />
+		<h1>
+			<u>4 Configura&ccedil;&atilde;o de Arquivos Est&aacute;ticos e M&iacute;dia no Nginx</u></h1>
+		<p>
+			Quando usamos Django em produ&ccedil;&atilde;o com Nginx, devemos configurar corretamente a forma como os arquivos <strong>est&aacute;ticos</strong> e <strong>de m&iacute;dia</strong> s&atilde;o servidos.</p>
+		<h2>
+			Configura&ccedil;&atilde;o da Diretiva location no Nginx</h2>
+		<p>
+			No arquivo de configura&ccedil;&atilde;o do Nginx, adicionamos dois blocos <code>location</code> para servir arquivos est&aacute;ticos e de m&iacute;dia:</p>
+		<pre>
+server {
+    listen 80;
+    server_name exemplo.com www.exemplo.com;
+
+    location /static/ {
+        alias /caminho/para/staticfiles/;
+    }
+
+    location /media/ {
+        alias /caminho/para/media/;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}
+    </pre>
+		<h2>
+			O Comando collectstatic do Django</h2>
+		<p>
+			Para mover todos os arquivos est&aacute;ticos para um diret&oacute;rio central, utilizamos:</p>
+		<pre>
+python manage.py collectstatic
+    </pre>
+		<h2>
+			&nbsp;</h2>
+		<h2>
+			Permiss&otilde;es e Propriedade de Arquivos</h2>
+		<p>
+			Quando os arquivos est&atilde;o localizados em diret&oacute;rios onde o usu&aacute;rio que executa o Nginx n&atilde;o tem permiss&otilde;es. O Nginx precisa ter permiss&otilde;es para acessar os diret&oacute;rios:</p>
+		<pre>
+sudo chown -R www-data:www-data /home/user/projeto/staticfiles/
+sudo chown -R www-data:www-data /home/user/projeto/media/
+    </pre>
+		<p>
+			Isso <strong data-end="889" data-start="809">mudou o propriet&aacute;rio dos arquivos para o usu&aacute;rio e grupo do Nginx (www-data)</strong>, permitindo que o Nginx acesse esses arquivos sem problemas.</p>
+		<p>
+			Garantindo permiss&otilde;es corretas:</p>
+		<pre>
+sudo chmod -R 755 /home/user/projeto/staticfiles/
+sudo chmod -R 755 /home/user/projeto/media/
+    </pre>
+		<p data-end="1451" data-start="1403">
+			<strong data-end="1451" data-start="1403">Configura&ccedil;&atilde;o de Diret&oacute;rio Est&aacute;tico no Nginx:</strong></p>
+		<p data-end="1451" data-start="1403">
+			Em seguida, ajustamos o arquivo de configura&ccedil;&atilde;o do Nginx (normalmente encontrado em <code data-end="1570" data-start="1541">/etc/nginx/sites-available/</code> ou <code data-end="1597" data-start="1574">/etc/nginx/nginx.conf</code>) para garantir que o Nginx soubesse onde encontrar os arquivos est&aacute;ticos. A configura&ccedil;&atilde;o do bloco <code data-end="1706" data-start="1696">location</code> foi modificada para algo assim:</p>
+		<p data-end="1451" data-start="1403">
+			&nbsp;</p>
+		<div>
+			<pre>
+<u>nano /etc/nginx/sites-available/django</u>
+<code>
+server {
+    listen 80;
+    server_name 177.153.60.142;
+
+    location /static/ {
+        alias /var/www/html/staticfiles/;
+    }
+
+    location /media/ {
+        alias /home/user/projeto/media/;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}
+</code>
+</pre>
+		</div>
+		<p>
+			O par&acirc;metro <code data-end="1871" data-start="1864">alias</code> diz ao Nginx para buscar os arquivos est&aacute;ticos no diret&oacute;rio <code data-end="1970" data-start="1932">/staticfiles/</code> sempre que algu&eacute;m acessar URLs com o prefixo <code data-end="2026" data-start="2016">/static/</code>.</p>
+		<h2>
+			Configura&ccedil;&atilde;o no&nbsp;<code>settings.py</code>:</h2>
+		<p>
+			<strong>Configura&ccedil;&atilde;o no&nbsp;<code>settings.py</code>&nbsp;para arquivos enviados pelos usu&aacute;rios:</strong></p>
+		<pre style="margin-left: 40px;">
+STATIC_ROOT = &quot;/home/user/projeto/staticfiles/&quot;
+STATIC_URL = &quot;/static/&quot;</pre>
+		<div>
+			<strong>Configura&ccedil;&atilde;o de Arquivos de M&iacute;dia no Django</strong></div>
+		<pre style="margin-left: 40px;">
+MEDIA_ROOT = &quot;/home/user/projeto/media/&quot;
+MEDIA_URL = &quot;/media/&quot;</pre>
+		<h2>
+			&nbsp;</h2>
+		<h2>
+			Reiniciando o Nginx</h2>
+		<p>
+			Ap&oacute;s configurar tudo, reiniciamos o Nginx:</p>
+		<pre>
+sudo systemctl restart nginx
+    </pre>
+		<h2>
+			Resumo</h2>
+		<ul>
+			<li>
+				O Django n&atilde;o serve arquivos est&aacute;ticos em produ&ccedil;&atilde;o.</li>
+			<li>
+				O comando <code>collectstatic</code> re&uacute;ne todos os arquivos est&aacute;ticos.</li>
+			<li>
+				O Nginx usa <code>alias</code> para servir arquivos.</li>
+			<li>
+				Arquivos de m&iacute;dia s&atilde;o armazenados separadamente.</li>
+			<li>
+				&Eacute; necess&aacute;rio ajustar permiss&otilde;es para o Nginx.</li>
+			<li>
+				Reinicie o Nginx para aplicar as configura&ccedil;&otilde;es.</li>
+		</ul>
+		<p>
+			&nbsp;</p>
+		<hr />
 		<h3 data-end="166" data-start="134">
 			<strong data-end="164" data-start="138">1. Introdu&ccedil;&atilde;o ao Nginx</strong></h3>
 		<ul data-end="293" data-start="167">

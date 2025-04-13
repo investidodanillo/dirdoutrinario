@@ -1,51 +1,11 @@
 {% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
 
-    
 
-    
-    {% block titudos %}
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
-
-    <div class="container">
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+<div class="container">
 
 <h1>
     DetailView&nbsp;</h1>
@@ -61,10 +21,9 @@
     <li>
         <strong>Facilidade de Configura&ccedil;&atilde;o:</strong> Requer apenas o modelo associado (<code>model</code>) e um template para renderizar os dados.</li>
 </ul>
-<h2>
-    Estrutura B&aacute;sica</h2>
-    <div>
-        <pre>
+<h2>Estrutura B&aacute;sica</h2>
+<div>
+<pre>
 <code>
 <u>views.py_______________________________</u>
 
@@ -149,11 +108,11 @@ class CBVs_Tabela2DetailView_ex3(DetailView):
 <code>
 &lt;h1&gt;Detalhes do item: {{ object }}&lt;/h1&gt;  &lt;!-- Exibe a representa&ccedil;&atilde;o do objeto --&gt;
 &lt;h2&gt;Informa&ccedil;&otilde;es do objeto&lt;/h2&gt;
-&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; {{ object.id }}&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; {{ object.campo1 }}&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; {{ object.campo2 }}&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; {{ object.campo3 }}&lt;/p&gt;  
-&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; {{ object.campo4 }}&lt;/p&gt;   
+&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; &#123;&#123; object.id }}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; &#123;&#123; object.campo1 &#125;&#125;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; &#123;&#123; object.campo2 &#125;&#125;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; &#123;&#123; object.campo3 &#125;&#125;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Campo 2 (Slug):&lt;/strong&gt; &#123;&#123; object.campo4 &#125;&#125;&lt;/p&gt;
 </code>&nbsp;</pre>
 </div>
 <div>

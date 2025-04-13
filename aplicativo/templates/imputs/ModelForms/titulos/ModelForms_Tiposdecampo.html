@@ -1,51 +1,9 @@
 {% extends 'imputs\ModelForms\titulos\base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
-    
-
-    
-    {% block titudos %}
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
-
-    <div class="container">
+<div class="container">
 <h1>
     forms.ModelForm: Tipos de campo</h1>
 <p>
@@ -222,7 +180,46 @@
 <p>
     &nbsp;</p>
 
+<div>
+<pre><code>
+<u>view.py</u>
+from django.shortcuts import render, redirect
+from aplicativo.forms.ModelForm import Tabela1Form, Tabela2Form
 
+def ModelForms_ex2(request):
+    if request.method == 'POST':
+        form = Tabela2Form(request.POST)
+        if form.is_valid():
+            form.save()  # Salva os dados no banco
+            return redirect('views:CBVs_Tabela2ListView_ex5')  # Substitua com a URL apropriada
+    else:
+        form = Tabela2Form()
+    return render(request, 'imputs/ModelForms/titulos/ModelForms_ex2.html', {'form': form})
+</code>
+</pre>
+</div>
+<div>
+<pre><code>
+<u>view.py</u>
+from django import forms
+from aplicativo.models.models import Tabela1
+
+class Tabela2Form(forms.ModelForm):
+    class Meta:
+        model = Tabela2  # Associa o formulário ao modelo Tabela2
+        fields = ['campo1', 'campo2', 'campo3', 'campo4', 'campo5', 'campo6', 'campo9']  # Seleciona os campos a serem exibidos no formulário
+        widgets = {
+            'campo1': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Digite o valor de Campo 1'}),
+            'campo2': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Digite o valor de Campo 2'}),
+            'campo3': forms.Textarea(attrs={'class': 'form-control', 'placeholder': 'Digite o valor de Campo 3'}),
+            'campo4': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Digite o valor de Campo 4'}),
+            'campo5': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'campo6': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Digite o valor de Campo 6'}),
+            'campo9': forms.FileInput(attrs={'class': 'form-control', 'placeholder': 'Digite o valor de Campo 9'}),
+        }
+</code>
+</pre>
+</div>
 <a href="http://127.0.0.1:8000/ModelForms_ex2/">ModelForms_ex2</a>
 
 

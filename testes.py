@@ -1,7 +1,5 @@
-def impress():
-    print('Teste')
-impress()
+from django.shortcuts import render
 
-impress()
-for i in range(10):
-    impress()
+def my_view(request):
+    context={'CHAVE':'valor'}
+    return print(context)

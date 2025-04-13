@@ -1,49 +1,7 @@
 {% extends 'imputs\ModelForms\titulos\base.html' %}
-
-    
-
-    
-    {% block titudos %}
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
 <h1>
@@ -63,17 +21,17 @@
 from django.db import models
 
 class <strong><span style="color:#006400;">Categoria</span></strong>(models.Model):
-nome = models.CharField(max_length=100)
+    nome = models.CharField(max_length=100)
 
-def __str__(self):
-return self.nome
+	def __str__(self):
+		return self.nome
 
 class Produto(models.Model):
-nome = models.CharField(max_length=100)
-categoria = models.<strong><span style="color:#b22222;">ForeignKey</span></strong>(<strong><span style="color:#006400;">Categoria</span></strong>, on_delete=models.CASCADE)
+	nome = models.CharField(max_length=100)
+	categoria = models.<strong><span style="color:#b22222;">ForeignKey</span></strong>(<strong><span style="color:#006400;">Categoria</span></strong>, on_delete=models.CASCADE)
 
-def __str__(self):
-return self.nome
+	def __str__(self):
+		return self.nome
 </code></pre>
 <p>
     Neste exemplo, o modelo <code>Produto</code> tem um campo <code>ForeignKey</code> que se refere ao modelo <code>Categoria</code>. Isso indica que cada produto pertence a uma categoria.</p>
@@ -227,7 +185,278 @@ return render(request, &#39;criar_produto.html&#39;, {&#39;form&#39;: form})
         Customiza&ccedil;&atilde;o: &Eacute; poss&iacute;vel personalizar ainda mais o comportamento e apar&ecirc;ncia desses widgets com atributos como class, style, e placeholder.</li>
 </ul>
 
+<h1>
+			Model, ModelForm e Renderiza&ccedil;&atilde;o de Formul&aacute;rios em Django</h1>
+		<h3 style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; font-weight: var(--ds-font-weight-strong); font-size: calc(var(--ds-md-zoom)*16px); line-height: 1.5; margin: calc(var(--ds-md-zoom)*16px)0 calc(var(--ds-md-zoom)*12px)0; color: rgb(64, 64, 64); font-family: DeepSeek-CJK-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif;">
+			<strong style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ;">Hierarquia de Elementos na Renderiza&ccedil;&atilde;o</strong></h3>
+		<p style="margin-left: 40px;">
+			<strong><span style="color:#0000cd;"><span style="font-family: var(--ds-font-family-code); font-size: 12.573px;">Model </span><span class="token punctuation" style="font-family: var(--ds-font-family-code); font-size: 12.573px; --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ;">(</span><span style="font-family: var(--ds-font-family-code); font-size: 12.573px;">BD</span><span class="token punctuation" style="font-family: var(--ds-font-family-code); font-size: 12.573px; --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ;">)</span><span style="font-family: var(--ds-font-family-code); font-size: 12.573px;"> &rarr; ModelForm </span><span class="token punctuation" style="font-family: var(--ds-font-family-code); font-size: 12.573px; --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ;">(</span><span style="font-family: var(--ds-font-family-code); font-size: 12.573px;">Campos</span><span class="token punctuation" style="font-family: var(--ds-font-family-code); font-size: 12.573px; --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ;">)</span><span style="font-family: var(--ds-font-family-code); font-size: 12.573px;"> &rarr; Widgets </span><span class="token punctuation" style="font-family: var(--ds-font-family-code); font-size: 12.573px; --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ;">(</span><span style="font-family: var(--ds-font-family-code); font-size: 12.573px;">HTML</span><span class="token punctuation" style="font-family: var(--ds-font-family-code); font-size: 12.573px; --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ;">)</span></span></strong></p>
+		<h2>
+			1. O que define o Model (models.Model)?</h2>
+		<p>
+			O <code>Model</code> representa uma <strong>tabela do banco de dados</strong>. Al&eacute;m de armazenar dados, ele tamb&eacute;m define como o formul&aacute;rio pode ser gerado automaticamente com <code>ModelForm</code>.</p>
+		<h3>
+			Campos &uacute;teis nos models para formul&aacute;rios:</h3>
+		<ul>
+			<li>
+				<strong>verbose_name</strong>: Nome leg&iacute;vel do campo</li>
+			<li>
+				<strong>help_text</strong>: Texto explicativo abaixo do campo</li>
+			<li>
+				<strong>blank</strong>: Define se o campo &eacute; obrigat&oacute;rio</li>
+			<li>
+				<strong>choices</strong>: Cria um campo select (dropdown)</li>
+		</ul>
+		<h4>
+			Exemplo:</h4>
+		<pre>
+from django.db import models
 
+class Cliente(models.Model):
+    nome = models.CharField(
+        max_length=100,
+        <strong><span style="color:#00ff00;">verbose_name</span></strong>=&quot;Define o r&oacute;tulo (label) do campo no formul&aacute;rio&quot;,
+        <strong><span style="color:#ffff00;">help_text</span></strong>=&quot;Texto de ajuda exibido abaixo do campo&quot;,
+        blank=False
+    )
+    email = models.EmailField(
+        verbose_name=&quot;E-mail de contato&quot;,
+        help_text=&quot;Ser&aacute; usado para envio de notifica&ccedil;&otilde;es&quot;
+    )
+    </pre>
+		<h2>
+			2. O papel do ModelForm (forms.ModelForm)</h2>
+		<p>
+			O <code>ModelForm</code> &eacute; usado para <strong>gerar um formul&aacute;rio </strong>automaticamente com base no modelo, mas permite customiza&ccedil;&otilde;es adicionais.</p>
+		<h3>
+			Exemplo com widgets e placeholder:</h3>
+		<pre>
+from django import forms
+from .models import Cliente
+
+class ClienteForm(forms.ModelForm):
+    class Meta:
+        model = Cliente
+        fields = [&#39;nome&#39;, &#39;email&#39;]
+        widgets = {
+            &#39;nome&#39;: forms.TextInput(attrs={
+                &#39;class&#39;: &#39;form-control&#39;,
+                &#39;<span style="color:#dda0dd;"><strong>placeholder</strong></span>&#39;: &#39;Texto exibido dentro do campo (dica tempor&aacute;ria)&#39;
+            }),
+            &#39;email&#39;: forms.EmailInput(attrs={
+                &#39;class&#39;: &#39;form-control&#39;,
+                &#39;<span style="color:#dda0dd;"><strong>placeholder</strong></span>&#39;: &#39;Texto exibido dentro do campo (dica tempor&aacute;ria)&#39;
+            }),
+        }
+    </pre>
+		<h2>
+			3. Como Model e ModelForm se complementam?</h2>
+		<table border="1" cellpadding="6">
+			<thead>
+				<tr>
+					<th style="background-color: rgb(102, 204, 0); border-color: rgb(102, 204, 0);">
+						Elemento</th>
+					<th style="background-color: rgb(102, 204, 0); border-color: rgb(102, 204, 0);">
+						Definido em</th>
+					<th style="background-color: rgb(102, 204, 0); border-color: rgb(102, 204, 0);">
+						Fun&ccedil;&atilde;o</th>
+					<th style="background-color: rgb(102, 204, 0); border-color: rgb(102, 204, 0);">
+						Vis&iacute;vel ao usu&aacute;rio?</th>
+					<th style="background-color: rgb(102, 204, 0); border-color: rgb(102, 204, 0);">
+						Exemplo</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						<strong>verbose_name</strong></td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						<code>models.Model</code></td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						Define o r&oacute;tulo (label) do campo no formul&aacute;rio</td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						✅ Sim</td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						<code>nome = models.CharField(verbose_name=&quot;Nome completo&quot;)</code></td>
+				</tr>
+				<tr>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						<strong>help_text</strong></td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						<code>models.Model</code></td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						Texto de ajuda exibido abaixo do campo</td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						✅ Sim</td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						<code>email = models.EmailField(help_text=&quot;Informe um e-mail v&aacute;lido&quot;)</code></td>
+				</tr>
+				<tr>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						<strong>placeholder</strong></td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						<code>forms.ModelForm</code></td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						Texto exibido dentro do campo (dica tempor&aacute;ria)</td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						✅ Sim</td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						<code>&#39;nome&#39;: forms.TextInput(attrs={&#39;placeholder&#39;: &#39;Ex: Jo&atilde;o da Silva&#39;})</code></td>
+				</tr>
+				<tr>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						<strong>widget</strong></td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						<code>forms.ModelForm</code></td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						Define o tipo do campo HTML (input, textarea, select, etc.) e seus atributos</td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						✅ Sim</td>
+					<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">
+						<code>&#39;email&#39;: forms.EmailInput(attrs={&#39;class&#39;: &#39;form-control&#39;})</code></td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<strong>Importante:</strong> <code>placeholder</code> n&atilde;o substitui o <code>help_text</code>, e vice-versa. Eles s&atilde;o complementares.</p>
+
+
+<div>
+<pre><code>
+<u>models.py</u>
+from django.db import models
+class Tabela2(models.Model):
+    campo1 = models.CharField(max_length=100, db_index=True, verbose_name="campo1, verbose_name: Nome completo", help_text="help_text: Informe um e-mail válido")
+    campo2 = models.SlugField(max_length=100, db_index=True, verbose_name="campo2, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo3 = models.TextField(blank=True, verbose_name="campo3, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo4 = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="campo4, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo5 = models.BooleanField(default=True, verbose_name="campo5, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo6 = models.PositiveIntegerField(verbose_name="campo6, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo7 = models.DateTimeField(auto_now_add=True, verbose_name="campo7, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo8 = models.DateTimeField(auto_now=True, verbose_name="campo8, verbose_name:xxxx", help_text="help_text: xxxxx")
+    campo9 = models.ImageField(upload_to='imagens-produtos' , blank=True, verbose_name="campo9, verbose_name:xxxx", help_text="help_text: xxxxx")
+
+    def __str__(self):
+        return self.campo1
+</code>
+</pre>
+</div>
+<div>
+<pre><code>
+<u>view.py</u>
+from django import forms
+from aplicativo.models.models import Tabela1
+
+class Tabela2Form(forms.ModelForm):
+    class Meta:
+        model = Tabela2  # Associa o formulário ao modelo Tabela2
+        fields = ['campo1', 'campo2', 'campo3', 'campo4', 'campo5', 'campo6', 'campo9']  # Seleciona os campos a serem exibidos no formulário
+        widgets = {
+            'campo1': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'placeholder: Digite o valor de Campo 1'}),
+            'campo2': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'placeholder: placeholder: Digite o valor de Campo 2'}),
+            'campo3': forms.Textarea(attrs={'class': 'form-control', 'placeholder': 'placeholder: Digite o valor de Campo 3'}),
+            'campo4': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'placeholder: Digite o valor de Campo 4'}),
+            'campo5': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'campo6': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'placeholder: Digite o valor de Campo 6'}),
+            'campo9': forms.FileInput(attrs={'class': 'form-control', 'placeholder': 'placeholder: Digite o valor de Campo 9'}),
+        }
+</code>
+</pre>
+</div>
+<a href="http://127.0.0.1:8000/ModelForms_ex2/">http://127.0.0.1:8000/ModelForms_ex2/</a>
+
+
+
+		<h2>
+			4. Boas pr&aacute;ticas para renderizar formul&aacute;rios</h2>
+		<ul>
+			<li>
+				Use o <strong>Model</strong> para definir estrutura, labels e ajuda.</li>
+			<li>
+				Use o <strong>ModelForm</strong> para controlar apar&ecirc;ncia e comportamento HTML.</li>
+		</ul>
+		<h2>
+			5. Exemplo completo com Model, ModelForm e Template</h2>
+		<h3>
+			models.py</h3>
+		<pre>
+class Cliente(models.Model):
+    nome = models.CharField(
+        max_length=100,
+        verbose_name=&quot;Nome completo&quot;,
+        help_text=&quot;Digite o nome completo do cliente&quot;
+    )
+    email = models.EmailField(
+        verbose_name=&quot;Email&quot;,
+        help_text=&quot;Ser&aacute; usado para notifica&ccedil;&otilde;es&quot;
+    )
+    </pre>
+		<h3>
+			forms.py</h3>
+		<pre>
+class ClienteForm(forms.ModelForm):
+    class Meta:
+        model = Cliente
+        fields = [&#39;nome&#39;, &#39;email&#39;]
+        widgets = {
+            &#39;nome&#39;: forms.TextInput(attrs={
+                &#39;class&#39;: &#39;form-control&#39;,
+                &#39;placeholder&#39;: &#39;Jo&atilde;o da Silva&#39;
+            }),
+            &#39;email&#39;: forms.EmailInput(attrs={
+                &#39;class&#39;: &#39;form-control&#39;,
+                &#39;placeholder&#39;: &#39;joao@email.com&#39;
+            }),
+        }
+    </pre>
+		<h3>
+			template.html</h3>
+		<pre>
+&lt;form method=&quot;post&quot;&gt;
+    {% csrf_token %}
+    {% for field in form %}
+        &lt;div&gt;
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.help_text %}
+                &lt;small&gt;{{ field.help_text }}&lt;/small&gt;
+            {% endif %}
+            {% for error in field.errors %}
+                &lt;div&gt;{{ error }}&lt;/div&gt;
+            {% endfor %}
+        &lt;/div&gt;
+    {% endfor %}
+    &lt;button type=&quot;submit&quot;&gt;Salvar&lt;/button&gt;
+&lt;/form&gt;
+    </pre>
+		<h2>
+			6. Conceitos adicionais &uacute;teis</h2>
+		<ul>
+			<li>
+				<code>form.as_p</code>: Renderiza com campos dentro de par&aacute;grafos</li>
+			<li>
+				<code>form.as_table</code>: Renderiza como tabela</li>
+			<li>
+				<code>form.as_ul</code>: Renderiza como lista</li>
+			<li>
+				<code>form[&#39;campo&#39;]</code>: Acesso direto a um campo</li>
+			<li>
+				<code>initial={}</code>: Define valores iniciais</li>
+			<li>
+				<code>label</code>, <code>required</code>: Podem ser sobrescritos no ModelForm</li>
+		</ul>
+		<h2>
+			7. Conclus&atilde;o</h2>
+		<ul>
+			<li>
+				<strong>Model</strong> define a estrutura dos dados e sugest&otilde;es globais de exibi&ccedil;&atilde;o.</li>
+			<li>
+				<strong>ModelForm</strong> cuida da experi&ecirc;ncia visual e atributos HTML.</li>
+			<li>
+				<strong>help_text</strong> e <strong>placeholder</strong> s&atilde;o complementares.</li>
+			<li>
+				A renderiza&ccedil;&atilde;o ideal depende do contexto: use <code>form.as_p</code> para simplicidade ou um loop com controle total.</li>
+		</ul>
 
 
     </div>

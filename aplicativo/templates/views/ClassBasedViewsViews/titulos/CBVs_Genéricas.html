@@ -247,8 +247,118 @@ return super().get_redirect_url(*args, **kwargs)
     <li>
         FormViews: `form`</li>
 </ul>
-<h2>
-    <code>success_url</code>:</h2>
+        <h1>
+			O que &eacute; o contexto do template?</h1>
+		<p>
+			No Django, o <strong>contexto</strong> &eacute; um dicion&aacute;rio de dados passado ao template HTML. Ele permite acessar vari&aacute;veis no HTML usando a sintaxe <code>&#123;&#123; &#125;&#125;</code>.</p>
+		<pre>
+<code>context = &#123;&#39;CHAVE&#39;: &#39;valor&#39;&#125;
+return render(request, &#39;pagina.html&#39;, context)</code></pre>
+		<p>
+			No template, voc&ecirc; usaria:</p>
+		<pre>
+<code>&#123;&#123; CHAVE &#125;&#125;</code></pre>
+		<p>
+			Na p&aacute;gina html, ser&aacute; exibido :</p>
+		<p>
+			valor</p>
+		<hr />
+		<h2>
+			1. DetailView</h2>
+		<p>
+			Usada para exibir detalhes de um &uacute;nico objeto.</p>
+		<pre>
+<code>from django.views.generic.detail import DetailView
+from .models import Tabela
+
+class ProdutoDetailView(DetailView):
+    model = Tabela
+    template_name = &quot;tabela_detalhe.html&quot;</code></pre>
+		<p>
+			<strong>Vari&aacute;veis dispon&iacute;veis no template:</strong></p>
+		<ul>
+			<li>
+				<code>object</code> &ndash; o objeto da view</li>
+			<li>
+				<code>registro</code> &ndash; se usar <code>context_object_name = &quot;registro&quot;</code></li>
+		</ul>
+		<p>
+			<strong>Exemplo no template:</strong></p>
+		<pre>
+<code>&lt;h1&gt;&#123;&#123; object.nome &#125;&#125;&lt;/h1&gt;
+&lt;!-- ou --&gt;
+&lt;h1&gt;&#123;&#123; registro.nome &#125;&#125;&lt;/h1&gt;</code></pre>
+		<hr />
+		<h2>
+			2. ListView</h2>
+		<p>
+			Usada para exibir uma lista de objetos.</p>
+		<pre>
+<code>from django.views.generic.list import ListView
+from .models import Produto
+
+class ProdutoListView(ListView):
+    model = Produto
+    template_name = &quot;produto_lista.html&quot;</code></pre>
+		<p>
+			<strong>Vari&aacute;veis dispon&iacute;veis:</strong></p>
+		<ul>
+			<li>
+				<code>object_list</code> &ndash; lista de objetos</li>
+			<li>
+				<code>produtos</code> &ndash; se usar <code>context_object_name = &quot;produtos&quot;</code></li>
+		</ul>
+		<p>
+			<strong>Exemplo no template:</strong></p>
+		<pre>
+<code>&lt;ul&gt;
+  &#123;% for item in object_list %}
+    &lt;li&gt;&#123;&#123; item.nome &#125;&#125;&lt;/li&gt;
+  &#123;% endfor %}
+&lt;/ul&gt;
+
+&lt;!-- ou com nome customizado --&gt;
+&#123;% for produto in produtos %&#125;
+  &lt;li&gt;&#123;&#123; produto.nome &#125;&#125;&lt;/li&gt;
+&#123;% endfor %}</code></pre>
+		<hr />
+		<h2>
+			3. FormViews (CreateView, UpdateView, etc.)</h2>
+		<p>
+			Usadas para lidar com formul&aacute;rios. Elas disponibilizam a vari&aacute;vel <code>form</code> no contexto.</p>
+		<pre>
+<code>from django.views.generic.edit import CreateView
+from .models import Produto
+from .forms import ProdutoForm
+
+class ProdutoCreateView(CreateView):
+    model = Produto
+    form_class = ProdutoForm
+    template_name = &quot;produto_form.html&quot;
+    success_url = &quot;/produtos/&quot;</code></pre>
+		<p>
+			<strong>Exemplo no template:</strong></p>
+		<pre>
+<code>&lt;form method=&quot;post&quot;&gt;
+  &#123;% csrf_token %&#125;
+  &#123;&#123; form.as_p &#125;&#125;
+  &lt;button type=&quot;submit&quot;&gt;Salvar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+		<hr />
+		<h2>
+			Como personalizar o contexto?</h2>
+		<p>
+			Voc&ecirc; pode alterar o nome das vari&aacute;veis com:</p>
+		<pre>
+<code>context_object_name = &quot;meu_nome&quot;</code></pre>
+		<p>
+			Ou adicionar mais vari&aacute;veis com <code>get_context_data()</code>:</p>
+		<pre>
+<code>def get_context_data(self, **kwargs):
+    context = super().get_context_data(**kwargs)
+    context[&quot;titulo&quot;] = &quot;Cadastro de Produtos&quot;
+    return context</code></pre>
+<h2>success_url</h2>
 <p>
     O atributo&nbsp;<code>success_url</code>&nbsp;define para qual URL o usu&aacute;rio ser&aacute; redirecionado ap&oacute;s uma opera&ccedil;&atilde;o bem-sucedida (cria&ccedil;&atilde;o, atualiza&ccedil;&atilde;o, dele&ccedil;&atilde;o ou envio de formul&aacute;rio). Voc&ecirc; pode usar uma URL fixa, um nome de URL com&nbsp;<code>reverse_lazy</code>&nbsp;ou sobrescrever o m&eacute;todo&nbsp;<code>get_success_url()</code>&nbsp;para uma l&oacute;gica mais complexa.</p>
 

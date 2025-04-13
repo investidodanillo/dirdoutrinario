@@ -4,11 +4,14 @@ from django.http import HttpResponse
 from django.http import Http404
 from django.urls import reverse_lazy
 from django.contrib import messages
+from datetime import datetime
 from django.views.generic import TemplateView, DetailView, ListView, CreateView, UpdateView, DeleteView
 from aplicativo.models.models import Tabela1, Tabela2
 from aplicativo.models.modelSisEscolar import*
 from aplicativo.forms.SisEscolarForms import*
+from aplicativo.forms.ModelForm import*
 from aplicativo.forms.forms import FormularioForm
+
 
 #INTRODUÇÃO
 def Views_ClassBasedViews_inicio(request):
@@ -47,13 +50,15 @@ def CBVs_Genericas_FormView(request):
 def CBVs_Genericas_RedirectView(request):    
     return render(request, 'views/ClassBasedViewsViews/titulos/CBVs_Genericas_RedirectView.html')
 
+def CBVs_Genericas_CombinacaoView(request):
+    return render(request, 'views/ClassBasedViewsViews/titulos/CBVs_Genericas_CombinacaoView.html')
+
 #EXEMPLOS
 
 # TemplateViews
 
 class CBVs_exemplo1_View(TemplateView):
-    template_name = "views/ClassBasedViewsViews/titulos/CBVs_exemplo1_View.html"
-
+    template_name = "views/ClassBasedViewsViews/titulos/CBVs_exemplo_1_1_View.html"
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['CHAVE1'] = 1+1
@@ -62,8 +67,22 @@ class CBVs_exemplo1_View(TemplateView):
         for i in range(1, 10):
             valor3 += i
         context['CHAVE3'] = valor3
+
+
         return context
 
+
+class CBVs_exemplo_1_1_View(TemplateView):
+    template_name = 'views/ClassBasedViewsViews/titulos/CBVs_exemplo_1_1_View.html'
+    extra_context = {'titulo': 'Minha Página', 'descricao': 'Bem-vindo à página!'}
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['mensagem'] = 'Bem-vindo ao Django!'
+        context['data_atual'] = datetime.now().strftime('%d/%m/%Y %H:%M:%S')
+        context['CHAVE3'] = 'valor3'
+        context['CHAVE4'] ='valor4'
+        return context
 
 class CBVs_Tabela1DetailView_ex2(DetailView):
     model = Tabela1
@@ -136,9 +155,19 @@ class CBVs_Tabela1CreateView_ex6(CreateView):
     
 class CBVs_Tabela1CreateView_ex61(CreateView):
     model = Tabela2
-    fields =  '__all__' #todos os campos
+    form_class = Tabela2Form
     template_name = "views/ClassBasedViewsViews/titulos/CBVs_Tabela1CreateView_ex61.html"
     success_url = reverse_lazy('views:CBVs_Tabela1CreateView_ex61')
+    extra_context = {'titulo': 'Criar Novo Objeto'}
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['mensagem'] = 'Bem-vindo ao formulário de criação!'
+        return context
+
+    def form_valid(self, form):
+        form.instance.criado_por = self.request.user
+        return super().form_valid(form)
 
 # aplicativo\views\viewsViews\ClassBasedViewsViews.py
 class CBVs_Tabela1UpdateView_ex7(UpdateView):

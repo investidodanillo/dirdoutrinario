@@ -40,8 +40,10 @@ from aplicativo.views.viewsViews.ClassBasedViewsViews import(
     CBVs_Genericas_DeleteView,
     CBVs_Genericas_FormView,
     CBVs_Genericas_RedirectView,
+    CBVs_Genericas_CombinacaoView,
 
     CBVs_exemplo1_View,
+    CBVs_exemplo_1_1_View,
     CBVs_Tabela1DetailView_ex2,
     CBVs_Tabela1DetailView_ex3,
     CBVs_Tabela1ListView_ex4,
@@ -69,9 +71,10 @@ urlpatterns = [
     path('views_fbvsormfunctionbasedviewsviews/', views_fbvsormfunctionbasedviewsviews, name='views_fbvsormfunctionbasedviewsviews'),
     path('views_metodohttpgetfunctionbasedviewsviews/', views_metodohttpgetfunctionbasedviewsviews, name='views_metodohttpgetfunctionbasedviewsviews'),
     path('views_metodohttppostfunctionbasedviewsviews/', views_metodohttppostfunctionbasedviewsviews, name='views_metodohttppostfunctionbasedviewsviews'),
-    path('views_metodohttpdeletefunctionbasedviewsviewss/', views_metodohttpdeletefunctionbasedviewsviews, name='views_metodohttpdeletefunctionbasedviewsviews'),
+    path('views_metodohttpdeletefunctionbasedviewsviews/', views_metodohttpdeletefunctionbasedviewsviews, name='views_metodohttpdeletefunctionbasedviewsviews'),
     path('views_metodohttppatchfunctionbasedviewsviews/', views_metodohttppatchfunctionbasedviewsviews, name='views_metodohttppatchfunctionbasedviewsviews'),
-
+# Combinação de Class-Based Views (CBVs) no Django
+    path('CBVs_Genericas_CombinacaoView', CBVs_Genericas_CombinacaoView, name='CBVs_Genericas_CombinacaoView'),
 
 
 ## exemplos
@@ -101,6 +104,7 @@ urlpatterns = [
 
 
     path('CBVs_exemplo1_View/', CBVs_exemplo1_View.as_view(), name='CBVs_exemplo1_View'),
+    path('CBVs_exemplo_1_1_View', CBVs_exemplo_1_1_View.as_view(), name='CBVs_exemplo_1_1_View'),
     path('CBVs_Tabela1DetailView_ex2/<int:pk>/', CBVs_Tabela1DetailView_ex2.as_view(), name='CBVs_Tabela1DetailView_ex2'),
     path('CBVs_Tabela1DetailView_ex3/<slug:slug>/', CBVs_Tabela1DetailView_ex3.as_view(), name='CBVs_Tabela1DetailView_ex3'),
     path('CBVs_Tabela1ListView_ex4/', CBVs_Tabela1ListView_ex4.as_view(), name='CBVs_Tabela1ListView_ex4'),

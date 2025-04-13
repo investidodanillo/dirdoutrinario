@@ -11,4 +11,4 @@ def introducao_projeto(request):
     return render(request, 'introducao/introducao/titulos/projeto.html')
 
 def introducao_aplicativo(request):
-    return render(request, 'introducao/statics/titulos/JavaScript.html')
+    return render(request, 'introducao/introducao/titulos/aplicativos.html')

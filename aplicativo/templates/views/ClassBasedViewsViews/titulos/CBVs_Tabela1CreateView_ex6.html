@@ -1,24 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Criar Produto</title>
+    <title>CRUD - Django</title>
+    {% load static %}  <!-- Carregar arquivos estáticos -->
+    <!-- Link para o arquivo CSS externo -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/forms.css' %}">
 </head>
 <body>
-    {% if messages %}
-    <ul>
-        {% for message in messages %}
-            <li>{{ message }}</li>
-        {% endfor %}
-    </ul>
-{% endif %}
+    <div class="form-container">
+        {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
 
-    <h1>Criar Produto</h1>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Salvar</button>
-    </form>
+        <div class="form-header">
+            <h1>Criar Produto</h1>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <!-- Aplicando classes do CSS ao formulário -->
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Salvar</button>
+            </div>
+        </form>
+    </div>
 </body>
 </html>
