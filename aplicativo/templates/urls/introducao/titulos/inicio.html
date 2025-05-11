@@ -1,45 +1,8 @@
 {% extends 'urls/introducao/titulos/base.html' %}
-
+{% load static %}  <!-- Carregar arquivos estáticos -->
 {% block titudos %}
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f4f4;
-        margin: 0;
-        padding: 20px;
-    }
-    .container {
-        background-color: #fff;
-        border-radius: 8px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        padding: 10px;
-        max-width: 1000px;
-        margin: 1px auto;
-    }
-    h1 {
-        color: #333;
-        font-size: 24px;
-        border-bottom: 2px solid #ddd;
-        padding-bottom: 10px;
-    }
-    p {
-        font-size: 18px;
-        color: #666;
-        line-height: 1.6;
-    }
-    pre {
-        background-color: #272822;
-        color: #f8f8f2;
-        padding: 15px;
-        border-radius: 5px;
-        overflow: auto;
-        white-space: pre-wrap; /* Para quebras de linha automáticas */
-        font-family: 'Courier New', Courier, monospace;
-    }
-    code {
-        font-family: 'Courier New', Courier, monospace;
-    }
-</style>
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
 <div class="container">
     <h1>
@@ -98,18 +61,24 @@
         Em um projeto Django, o arquivo principal de URLs &eacute; geralmente chamado de <strong>urls.py</strong>. Nele voc&ecirc; define as rotas (URLs) e mapeia essas rotas para as views.</p>
    
         <h2>Exemplo b&aacute;sico:</h2>
-<pre>
-<code>
-from django.urls import path
-from . import views
+<div>
 
-urlpatterns = [
-    path(&#39;&#39;, views.index, name=&#39;index&#39;),
-    path(&#39;about/&#39;, views.about, name=&#39;about&#39;),
-    path(&#39;contact/&#39;, views.contact, name=&#39;contact&#39;),
-    path(&#39;detalhe/&lt;int:id&gt;/&#39;, views.detalhe, name=&#39;detalhe&#39;),  # URL com par&acirc;metro din&acirc;mico
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<code style="color: #f8f8f2;">
+<span style="color: #66d9ef; font-weight: bold;">from</span> django.urls <span style="color: #66d9ef; font-weight: bold;">import</span> path
+<span style="color: #66d9ef; font-weight: bold;">from</span> . <span style="color: #66d9ef; font-weight: bold;">import</span> views
+
+<span style="color: #f196d6;">urlpatterns</span> = [
+    path(<span style="color: #e6db74;">''</span>, views.index, name=<span style="color: #e6db74;">'index'</span>),
+    path(<span style="color: #e6db74;">'about/'</span>, views.about, name=<span style="color: #e6db74;">'about'</span>),
+    path(<span style="color: #e6db74;">'contact/'</span>, views.contact, name=<span style="color: #e6db74;">'contact'</span>),
+    path(<span style="color: #e6db74;">'detalhe/&lt;int:id&gt;/'</span>, views.detalhe, name=<span style="color: #e6db74;">'detalhe'</span>),  <span style="color: #75715e; font-style: italic;"># URL com parâmetro dinâmico</span>
 ]
-</code></pre>
+</code>
+</pre>
+
+</div>
+
     <ul>
         <li>
             <strong>path</strong> &eacute; uma fun&ccedil;&atilde;o que mapeia uma URL para uma view, definindo o caminho da URL. Recebe o caminho (string), a view associada e opcionalmente o nome da URL para uso em templates.</li>
@@ -125,7 +94,7 @@ urlpatterns = [
     <h2>
         Namespaces</h2>
     <p>
-        O Django permite o uso de namespaces para organizar URLs de diferentes apps dentro de um projeto. Isso &eacute; especialmente &uacute;til em projetos grandes onde v&aacute;rios aplicativos podem ter URLs semelhantes.</p>
+        O Django permite o uso de namespaces para organizar <strong>URLs de diferentes apps dentro de um projeto</strong>. Isso &eacute; especialmente &uacute;til em projetos grandes onde v&aacute;rios aplicativos podem ter URLs semelhantes.</p>
     <ul>
         <li>
             Um namespace &eacute; definido no <strong>urls.py do app</strong>.</li>
@@ -134,29 +103,36 @@ urlpatterns = [
     </ul>
     <h2>
         <code>urls.py</code> do app</h2>
-    <pre>
-<code>
-from django.urls import path
-from . import views
+<div>
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<code style="color: #f8f8f2;">
+<span style="color: #66d9ef; font-weight: bold;">from</span> django.urls <span style="color: #66d9ef; font-weight: bold;">import</span> path
+<span style="color: #66d9ef; font-weight: bold;">from</span> . <span style="color: #66d9ef; font-weight: bold;">import</span> views
 
-app_name = &#39;blog&#39;
+<span style="color: #f196d6;">app_name</span> = <span style="color: #e6db74;">'blog'</span>
 
 urlpatterns = [
-path(&#39;&#39;, views.post_list, name=&#39;post_list&#39;),
-path(&#39;<int:post_id>/&#39;, views.post_detail, name=&#39;post_detail&#39;),
+    path(<span style="color: #e6db74;">''</span>, views.post_list, name=<span style="color: #e6db74;">'post_list'</span>),
+    path(<span style="color: #e6db74;">'<int:post_id>/'</span>, views.post_detail, name=<span style="color: #e6db74;">'post_detail'</span>),
 ]
-</int:post_id></code></pre>
+</code>
+</pre>
+</div>
+
     <h2>
         URLs do projeto principal:</h2>
-    <pre>
-<code>
-from django.urls import path, include
+<div>
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<code style="color: #f8f8f2;">
+<span style="color: #66d9ef; font-weight: bold;">from</span> django.urls <span style="color: #66d9ef; font-weight: bold;">import</span> path, include
 
-urlpatterns = [
-path(&#39;admin/&#39;, admin.site.urls),
-path(&#39;blog/&#39;, include(&#39;blog.urls&#39;)),
+<span style="color: #f196d6;">urlpatterns</span> = [
+    path(<span style="color: #e6db74;">'admin/'</span>, admin.site.urls),
+    path(<span style="color: #e6db74;">'blog/'</span>, include(<span style="color: #e6db74;">'blog.urls'</span>)),
 ]
-</code></pre>
+</code>
+</pre>
+</div>
     <h2>
         Incluindo URLs</h2>
     <p>
@@ -189,22 +165,128 @@ path(&#39;article/<int:year>/&#39;, views.year_archive),
 </int:year></code></pre>
     <p>
         Neste caso, a URL <strong>/article/2023/</strong> capturaria 2023 como um inteiro e o passaria como argumento para a fun&ccedil;&atilde;o de view <strong>year_archive</strong>.</p>
-    <h2>
-        Redirecionamento com <code>reverse()</code></h2>
-<pre>
-<code>
-from django.urls import reverse
-from django.http import HttpResponseRedirect
+    <h1>
+        Redirecionamento com <code>reverse()</code></h1>
+<div>
+<div>
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<code style="color: #f8f8f2;">
+<span style="color: #66d9ef; font-weight: bold;">from</span> django.urls <span style="color: #66d9ef; font-weight: bold;">import</span> reverse
+<span style="color: #66d9ef; font-weight: bold;">from</span> django.http <span style="color: #66d9ef; font-weight: bold;">import</span> HttpResponseRedirect
 
-def redirecionar_para_detalhe(request, id):
-    url = reverse(&#39;detalhe&#39;, args=[id])  # Construindo a URL usando o nome &#39;detalhe&#39;
-    return HttpResponseRedirect(url)
-</code></pre>
+<span style="color: #66d9ef; font-weight: bold;">def</span> redirecionar_para_detalhe(request, id):
+    <span style="color: #eb69d9; font-weight: bold;">url = reverse('detalhe', args=[id])</span>  <span style="color: #75715e; font-style: italic;"># Construindo a URL usando o nome 'detalhe'</span>
+    <span style="color: #66d9ef; font-weight: bold;">return</span> HttpResponseRedirect(url)
+</code>
+</pre>
+</div>
+</div>
+
+    <h2>Exemplo Django: reverse() e redirecionamento</h2>
+
+<div>
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<code style="color: #f8f8f2;">
+<span style="color: #66d9ef; font-weight: bold;"><u>📁 models.py</u></span>
+<span style="color: #66d9ef; font-weight: bold;">from</span> django.db <span style="color: #66d9ef; font-weight: bold;">import</span> models
+
+<span style="color: #66d9ef; font-weight: bold;">class</span> Artigo(models.Model):
+    titulo = models.CharField(max_length=<span style="color: #ae81ff;">200</span>)
+    conteudo = models.TextField()
+
+    <span style="color: #66d9ef; font-weight: bold;">def</span> __str__(self):
+        <span style="color: #66d9ef; font-weight: bold;">return</span> self.titulo
+</code>
+</pre>
+</div> 
+
+<div>
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<u style="color: #66d9ef;">📁 forms.py</u>
+<code style="color: #f8f8f2;">
+<span style="color: #66d9ef; font-weight: bold;">from</span> django <span style="color: #66d9ef; font-weight: bold;">import</span> forms
+<span style="color: #66d9ef; font-weight: bold;">from</span> .models <span style="color: #66d9ef; font-weight: bold;">import</span> Artigo
+
+<span style="color: #66d9ef; font-weight: bold;">class</span> ArtigoForm(forms.ModelForm):
+    <span style="color: #66d9ef; font-weight: bold;">class</span> Meta:
+        model = Artigo
+        fields = [<span style="color: #e6db74;">'titulo'</span>, <span style="color: #e6db74;">'conteudo'</span>]
+</code>
+</pre>
+
+</div>
+<div>
+<!--📁 views.py-->
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<u style="color: #66d9ef;">📁 views.py</u>
+<code style="color: #f8f8f2;">
+<span style="color: #66d9ef; font-weight: bold;">from</span> django.shortcuts <span style="color: #66d9ef; font-weight: bold;">import</span> render, get_object_or_404
+<span style="color: #66d9ef; font-weight: bold;">from</span> django.http <span style="color: #66d9ef; font-weight: bold;">import</span> HttpResponseRedirect
+<span style="color: #66d9ef; font-weight: bold;">from</span> django.urls <span style="color: #66d9ef; font-weight: bold;">import</span> reverse
+<span style="color: #66d9ef; font-weight: bold;">from</span> .models <span style="color: #66d9ef; font-weight: bold;">import</span> Artigo
+<span style="color: #66d9ef; font-weight: bold;">from</span> .forms <span style="color: #66d9ef; font-weight: bold;">import</span> ArtigoForm
+
+<span style="color: #66d9ef; font-weight: bold;">def </span><span style="color: #f54881; font-weight: bold;">criar_artigo</span>(request): 
+    <span style="color: #66d9ef; font-weight: bold;">if</span> request.method == <span style="color: #e6db74;">'POST'</span>:
+        form = ArtigoForm(request.POST)
+        <span style="color: #66d9ef; font-weight: bold;">if</span> form.is_valid():
+            artigo = form.save()
+            <span style="color: #f180a6; font-weight: bold;" >url = reverse('detalhe_artigo', args=[artigo.id])</span>
+            <span style="color: #66d9ef; font-weight: bold;">return</span> HttpResponseRedirect(url)
+    <span style="color: #66d9ef; font-weight: bold;">else</span>:
+        form = ArtigoForm()
+    <span style="color: #66d9ef; font-weight: bold;">return</span> render(request, <span style="color: #e6db74;">'criar_artigo.html'</span>, {<span style="color: #e6db74;">'form'</span>: form})
+
+
+
+<span style="color: #66d9ef; font-weight: bold;">def</span><span style="color: #f54881; font-weight: bold;"> detalhe_artigo</span>(request, id):
+    artigo = get_object_or_404(Artigo, id=id)
+    <span style="color: #66d9ef; font-weight: bold;">return</span> render(request, <span style="color: #e6db74;">'detalhe_artigo.html'</span>, {<span style="color: #e6db74;">'artigo'</span>: artigo})
+</code>
+</pre>
+</div>
+ 
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<u style="color: #66d9ef;">📁 urls.py</u>
+<code style="color: #f8f8f2;">
+<span style="color: #66d9ef; font-weight: bold;">from</span> django.urls <span style="color: #66d9ef; font-weight: bold;">import</span> path
+<span style="color: #66d9ef; font-weight: bold;">from</span> . <span style="color: #66d9ef; font-weight: bold;">import</span> views
+
+urlpatterns = [
+    path(<span style="color: #e6db74;">'artigos/novo/'</span>, <span style="color: #f54881; font-weight: bold;">views.criar_artigo,</span> name=<span style="color: #e6db74;">'criar_artigo'</span>),
+    path(<span style="color: #e6db74;">'artigos/&lt;int:id&gt;/'</span>, <span style="color: #f54881; font-weight: bold;">views.detalhe_artigo,</span> name=<span style="color: #e6db74;">'detalhe_artigo'</span>),
+]
+</code>
+</pre>
+</div>
+
+    <h2>📁 templates/criar_artigo.html</h2>
+    <pre>
+&lt;h2&gt;Criar novo artigo&lt;/h2&gt;
+&lt;form method="post"&gt;
+&#123;% csrf_token %&#125;
+&#123;&#123; form.as_p &#125;&#125;
+    &lt;button type="submit"&gt;Salvar&lt;/button&gt;
+&lt;/form&gt;
+    </pre>
+
+    <h2>📁 templates/detalhe_artigo.html</h2>
+    <pre>
+&lt;h2&gt;&#123;&#123; artigo.titulo &#125;&#125;&lt;/h2&gt;
+&lt;p&gt;&#123;&#123; artigo.conteudo &#125;&#125;&lt;/p&gt;
+&lt;a href="&#123;% url 'criar_artigo' %&#125;"&gt;Criar outro artigo&lt;/a&gt;
+    </pre>
+
+    <h2>✅ Explicação</h2>
+    <ul>
+        <li>O usuário acessa <code>/artigos/novo/</code> para criar um artigo.</li>
+        <li>Após o envio do formulário, a view salva o artigo e redireciona usando <code>reverse()</code>.</li>
+        <li>Isso gera uma URL como <code>/artigos/1/</code>, e o navegador é redirecionado para essa página.</li>
+        <li>Na tela de detalhe, o conteúdo do artigo é exibido.</li>
+    </ul>
     <h2>
         Boas Pr&aacute;ticas</h2>
     <p>
         Nomear suas URLs: Sempre use o par&acirc;metro <strong>name</strong> na fun&ccedil;&atilde;o <strong>path()</strong> para facilitar o uso de URLs nos templates e redirecionamentos.</p>
-</div>
-<p>
-    &nbsp;</p>
+
 {% endblock titudos %}

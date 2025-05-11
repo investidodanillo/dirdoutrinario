@@ -1,6 +1,10 @@
 #dirprojeto\aplicativo\views\assunto01\capitulo01View.py
 from django.shortcuts import render
 from aplicativo.models.modelModelsViewsFBV import *
+from django.views.generic import TemplateView
+from aplicativo.models.sumario.Estudos_modelModel import TabelaEstudosTitulos
+from aplicativo.models.modelModelsViewsFBV import Produto3
+
 
 def model_index(request):
     return render(request, 'models/index.html')
@@ -123,3 +127,17 @@ def exemplo3_orm(request):
     return render(request, 'models/djangoorm/titulos/exemplo3_orm.html', {'produto3': produtoid1})
 
 
+
+
+#pesquisar os campos da tabela.
+class CamposDoModeloView(TemplateView):
+    template_name = 'estudos/sumario/titulos/campos_modelo.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        # Pegando os nomes dos campos do modelo
+        campos = [field.name for field in TabelaEstudosTitulos._meta.get_fields()]
+        context['campos'] = campos
+
+        return context

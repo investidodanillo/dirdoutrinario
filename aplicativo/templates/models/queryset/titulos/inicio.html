@@ -1,46 +1,8 @@
 {% extends 'models/queryset/titulos/base.html' %}
-
+{% load static %}  <!-- Carregar arquivos estáticos -->
 {% block titudos %}
-
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f4f4;
-        margin: 0;
-        padding: 20px;
-    }
-    .container {
-        background-color: #fff;
-        border-radius: 8px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        padding: 10px;
-        max-width: 1000px;
-        margin: 20px auto;
-    }
-    h1 {
-        color: #333;
-        font-size: 24px;
-        border-bottom: 2px solid #ddd;
-        padding-bottom: 10px;
-    }
-    p {
-        font-size: 18px;
-        color: #666;
-        line-height: 1.6;
-    }
-    pre {
-        background-color: #272822;
-        color: #f8f8f2;
-        padding: 15px;
-        border-radius: 5px;
-        overflow: auto;
-        white-space: pre-wrap; /* Para quebras de linha automáticas */
-        font-family: 'Courier New', Courier, monospace;
-    }
-    code {
-        font-family: 'Courier New', Courier, monospace;
-    }
-</style>
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
 <div class="container">
     <h1>QuerySet</h1>
@@ -49,46 +11,52 @@
     <h1>Criação de QuerySets</h1>
     
     <h3>Obtendo todos os objetos:</h3>
-    <pre>
-<code>
+    <pre style="background-color: #f4f4f4; color: #333; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<code style="color: #333;"></code>
+<span style="color: #008000; font-weight: bold;"># Obtendo todos os objetos do modelo Entry</span>
 all_entries = Entry.objects.all()
 </code>
     </pre>
 
     <h3>Filtrando objetos:</h3>
-    <pre>
-<code>
-filtered_entries = Entry.objects.filter(pub_date__year=2023)
+    <pre style="background-color: #f4f4f4; color: #333; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<code style="color: #333;">
+<span style="color: #008000; font-weight: bold;"># Filtrando objetos publicados no ano de 2023</span>
+filtered_entries = Entry.objects.filter(<span style="color: #0000FF;">pub_date__year</span>=<span style="color: #800000;">2023</span>)
 </code>
     </pre>
 
     <h3>Excluindo objetos:</h3>
-    <pre>
-<code>
-exclude_entries = Entry.objects.exclude(pub_date__year=2023)
+    <pre style="background-color: #f4f4f4; color: #333; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<code style="color: #333;">
+<span style="color: #008000; font-weight: bold;"># Excluindo objetos publicados no ano de 2023</span>
+exclude_entries = Entry.objects.exclude(<span style="color: #0000FF;">pub_date__year</span>=<span style="color: #800000;">2023</span>)
 </code>
     </pre>
 
     <h3>Obtendo um único objeto:</h3>
-    <pre>
-<code>
-single_entry = Entry.objects.get(id=1)
+    <pre style="background-color: #f4f4f4; color: #333; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<code style="color: #333;">
+<span style="color: #008000; font-weight: bold;"># Obtendo um único objeto pelo ID</span>
+single_entry = Entry.objects.get(<span style="color: #0000FF;">id</span>=<span style="color: #800000;">1</span>)
 </code>
     </pre>
 
     <h1>Métodos de QuerySet</h1>
     
     <p><strong>filter():</strong> Retorna um novo QuerySet contendo objetos que correspondem aos parâmetros fornecidos.</p>
-    <pre>
-<code>
-Entry.objects.filter(author__name='John')
+    <pre style="background-color: #f4f4f4; color: #333; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<code style="color: #333;"></code>
+<span style="color: #008000; font-weight: bold;"># Filtrando objetos pelo nome do autor</span>
+filtered_entries = Entry.objects.filter(<span style="color: #0000FF;">author__name</span>=<span style="color: #800000;">'John'</span>)
 </code>
     </pre>
 
     <p><strong>exclude():</strong> Retorna um novo QuerySet contendo objetos que não correspondem aos parâmetros fornecidos.</p>
-    <pre>
-<code>
-Entry.objects.exclude(author__name='John')
+    <pre style="background-color: #f4f4f4; color: #333; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<code style="color: #333;">
+<span style="color: #008000; font-weight: bold;"># Excluindo objetos pelo nome do autor</span>
+exclude_entries = Entry.objects.exclude(<span style="color: #0000FF;">author__name</span>=<span style="color: #800000;">'John'</span>)
 </code>
     </pre>
 
@@ -151,15 +119,15 @@ Entry.objects.filter(pub_date__year=2023).exists()
 
     <h1>Lazy Evaluation</h1>
     <p>Os QuerySets são avaliados de maneira "lazy", o que significa que a consulta ao banco de dados não é executada até que os dados sejam realmente acessados. Isso permite encadear várias operações no QuerySet sem incorrer em múltiplas consultas desnecessárias.</p>
-    <pre>
-<code>
-# Encadeando múltiplas operações
+    <pre style="background-color: #f4f4f4; color: #333; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<code style="color: #333;"></code>
+<span style="color: #008000; font-weight: bold;"># Encadeando múltiplas operações</span>
 entries = Entry.objects.filter(pub_date__year=2023).exclude(author__name='John').order_by('pub_date')
 
-# Obtendo os cinco primeiros resultados
+<span style="color: #008000; font-weight: bold;"># Obtendo os cinco primeiros resultados</span>
 first_five_entries = Entry.objects.all()[:5]
 
-# Verificando se há entradas publicadas em 2023
+<span style="color: #008000; font-weight: bold;"># Verificando se há entradas publicadas em 2023</span>
 has_entries_in_2023 = Entry.objects.filter(pub_date__year=2023).exists()
 </code>
     </pre>

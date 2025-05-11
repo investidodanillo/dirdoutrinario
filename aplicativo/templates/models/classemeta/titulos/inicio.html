@@ -1,46 +1,9 @@
 {% extends 'models/classemeta/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
 
 {% block titudos %}
 
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f4f4;
-        margin: 0;
-        padding: 20px;
-    }
-    .container {
-        background-color: #fff;
-        border-radius: 8px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        padding: 10px;
-        max-width: 1000px;
-        margin: 1px auto;
-    }
-    h1 {
-        color: #333;
-        font-size: 24px;
-        border-bottom: 2px solid #ddd;
-        padding-bottom: 10px;
-    }
-    p {
-        font-size: 18px;
-        color: #666;
-        line-height: 1.6;
-    }
-    pre {
-        background-color: #272822;
-        color: #f8f8f2;
-        padding: 15px;
-        border-radius: 5px;
-        overflow: auto;
-        white-space: pre-wrap; /* Para quebras de linha automáticas */
-        font-family: 'Courier New', Courier, monospace;
-    }
-    code {
-        font-family: 'Courier New', Courier, monospace;
-    }
-</style>
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
 <div class="container">
     <h1>Classe Meta em Django</h1>
@@ -159,28 +122,25 @@ class Autor(models.Model):
     <h2>Exemplo Completo</h2>
     <p>
         Aqui está um exemplo de um modelo com diversos atributos da classe <code>Meta</code>:
-    </p>
+    
 
-    <pre class="code-block">
+<pre class="code-block">
 <code>
-class Livro(models.Model):
-    titulo = models.CharField(max_length=100)
-    autor = models.CharField(max_length=100)
-    data_publicacao = models.DateField()
+<span style="color: #569CD6;">class</span> <span style="color:#dda0dd;">Livro</span>(models.Model):
+   <span style="color:#e6e6fa;"> titulo</span> = models.CharField(max_length=<span style="color: #B5CEA8;">100</span>)
+    <span style="color:#e6e6fa;">autor</span> = models.CharField(max_length=<span style="color: #B5CEA8;">100</span>)
+   <span style="color:#e6e6fa;"> data_publicacao</span> = models.DateField()
 
-    class Meta:
-        verbose_name = "Livro"
-        verbose_name_plural = "Livros"
-        db_table = 'livros'
-        ordering = ['data_publicacao', 'titulo']
-        unique_together = ('titulo', 'autor')
-        indexes = [
-            Index(fields=['titulo']),
-            ]
-        constraints = [
-            CheckConstraint(check=Q(data_publicacao__year__gte=1900), name='data_publicacao_valida'),
-            ]
-</code> </pre>
+    <span style="color: #569CD6;">class</span> Meta:
+        <span style="color:#00ff00;"><strong>verbose_name</strong></span> = <span style="color: #D69D85;">&quot;Livro&quot;</span>
+        <strong><span style="color:#00ff00;">verbose_name_plural</span></strong> = <span style="color: #D69D85;">&quot;Livros&quot;</span>
+        <strong><span style="color:#00ff00;">db_table</span></strong> = <span style="color: #D69D85;">&#39;livros&#39;</span>
+        <strong><span style="color:#00ff00;">ordering</span></strong> = [<span style="color: #D69D85;">&#39;data_publicacao&#39;</span>, <span style="color: #D69D85;">&#39;titulo&#39;</span>]
+        <span style="color:#00ff00;">unique_together</span> = (<span style="color: #D69D85;">&#39;titulo&#39;</span>, <span style="color: #D69D85;">&#39;autor&#39;</span>)
+        <strong><span style="color:#00ff00;">indexes</span></strong> = [Index(fields=[<span style="color: #D69D85;">&#39;titulo&#39;</span>]),]
+        <strong><span style="color:#00ff00;">constraints</span></strong> = [CheckConstraint(check=Q(data_publicacao__year__gte=<span style="color: #B5CEA8;">1900</span>), name=<span style="color: #D69D85;">&#39;data_publicacao_valida&#39;</span>),]
+</code>
+</pre>
 </div>
 
 {% endblock titudos %}

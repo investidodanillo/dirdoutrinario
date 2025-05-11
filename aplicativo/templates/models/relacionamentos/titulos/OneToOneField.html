@@ -13,20 +13,20 @@
         &Eacute; uma rela&ccedil;&atilde;o onde cada registro em uma tabela est&aacute; diretamente associado a um registro em outra tabela.</div>
     <div>
         Por exemplo, cada User pode ter no m&aacute;ximo um Perfil associado, e vice-versa.</div>
-    <pre>
+<pre>
 <u>models.py</u>
 <code>
-from django.db import models
+<span style="color:#dda0dd;">from</span> django.db <span style="color:#dda0dd;">import</span> models
 
-class User(models.Model):  
-    nome = models.TextField(blank=True)
+<span style="color:#dda0dd;">class</span> <span style="color:#dda0dd;">User</span>(models.Model):  
+    nome = models.TextField(blank=<span style="color:#dda0dd;">True</span>)
 
-class Perfil(models.Model):
+<span style="color:#dda0dd;">class</span> <span style="color:#dda0dd;">Perfil</span>(models.Model):
     usuario = models.OneToOneField(User, on_delete=models.CASCADE)
-    bio = models.TextField(blank=True)
-    avatar = models.ImageField(upload_to=&#39;avatars/&#39;, null=True, blank=True)
-
-</code></pre>
+    bio = models.TextField(blank=<span style="color:#dda0dd;">True</span>)
+    avatar = models.ImageField(upload_to=<span style="color:#dda0dd;">'avatars/'</span>, null=<span style="color:#dda0dd;">True</span>, blank=<span style="color:#dda0dd;">True</span>)
+</code>
+</pre>
     <table border="1" cellpadding="0" cellspacing="0" style="width: 164px" width="164">
         <colgroup>
             <col />
@@ -107,40 +107,41 @@ class Perfil(models.Model):
         cada User pode ter no m&aacute;ximo um Perfil associado, e vice-versa.</p>
         <p>
 			Outro exemplo:</p>
-		<div>
-			<pre>
+        <div>
+<pre>
 <code>
-from django.db import models
+<span style="color:#dda0dd;">from</span> django.db <span style="color:#dda0dd;">import</span> models
 
-class <span style="color:#dda0dd;"><strong>TabelaSis3</strong></span>(models.Model):
-    Campo1 = models.CharField(max_length=100)
+<span style="color:#dda0dd;">class</span> <span style="color:#f0e68c;"><strong>TabelaSis3</strong></span>(models.Model):
+    Campo1 = models.CharField(max_length=<span style="color:#87cefa;">100</span>)
 
-    def __str__(self):
-        return self.Campo1
+    <span style="color:#dda0dd;">def</span> __str__(self):
+        <span style="color:#dda0dd;">return</span> self.Campo1
 
-class <span style="color:#dda0dd;"><strong>TabelaSis4</strong></span>(models.Model):
-    Campo1 = models.CharField(max_length=200)
-    Campo2 = models.<span style="color:#f0f8ff;"><strong>OneToOneField</strong></span>(<span style="color:#fff0f5;"><strong>TabelaSis3</strong></span>, on_delete=models.CASCADE, <span style="color:#ffffe0;"><strong>related_name</strong></span>=&#39;relacionados_TabelaSis4&#39;)
+<span style="color:#dda0dd;">class</span> <span style="color:#f0e68c;"><strong>TabelaSis4</strong></span>(models.Model):
+    Campo1 = models.CharField(max_length=<span style="color:#87cefa;">200</span>)
+    Campo2 = models.<span style="color:#dda0dd;">OneToOneField</span>(<span style="color:#f0e68c;">TabelaSis3</span>, on_delete=models.CASCADE, <span style="color:#dda0dd;">related_name</span>=<span style="color:#ffa07a;">'relacionados_TabelaSis4'</span>)
 
-    def __str__(self):
-        return self.Campo1
+    <span style="color:#dda0dd;">def</span> __str__(self):
+        <span style="color:#dda0dd;">return</span> self.Campo1
     
-class <span style="color:#dda0dd;"><strong>TabelaSis5</strong></span>(models.Model):
-    Campo1 = models.CharField(max_length=200)
-    Campo2 = models.<span style="color:#f0f8ff;"><strong>OneToOneField</strong></span>(<span style="color:#fff0f5;"><strong>TabelaSis3</strong></span>, on_delete=models.CASCADE, <span style="color:#ffffe0;"><strong>related_name</strong></span>=&#39;relacionados_TabelaSis5&#39;)
+<span style="color:#dda0dd;">class</span> <span style="color:#f0e68c;"><strong>TabelaSis5</strong></span>(models.Model):
+    Campo1 = models.CharField(max_length=<span style="color:#87cefa;">200</span>)
+    Campo2 = models.<span style="color:#dda0dd;">OneToOneField</span>(<span style="color:#f0e68c;">TabelaSis3</span>, on_delete=models.CASCADE, <span style="color:#dda0dd;">related_name</span>=<span style="color:#ffa07a;">'relacionados_TabelaSis5'</span>)
 
-    def __str__(self):
-        return self.Campo1
+    <span style="color:#dda0dd;">def</span> __str__(self):
+        <span style="color:#dda0dd;">return</span> self.Campo1
 
-class <span style="color:#dda0dd;"><strong>TabelaSis6</strong></span>(models.Model):
-    Campo1 = models.CharField(max_length=200)
-    Campo2 = models.<span style="color:#f0f8ff;"><strong>OneToOneField</strong></span>(<span style="color:#fff0f5;"><strong>TabelaSis3</strong></span>, on_delete=models.CASCADE, <span style="color:#ffffe0;"><strong>related_name</strong></span>=&#39;relacionados_TabelaSis6&#39;)
+<span style="color:#dda0dd;">class</span> <span style="color:#f0e68c;"><strong>TabelaSis6</strong></span>(models.Model):
+    Campo1 = models.CharField(max_length=<span style="color:#87cefa;">200</span>)
+    Campo2 = models.<span style="color:#dda0dd;">OneToOneField</span>(<span style="color:#f0e68c;">TabelaSis3</span>, on_delete=models.CASCADE, <span style="color:#dda0dd;">related_name</span>=<span style="color:#ffa07a;">'relacionados_TabelaSis6'</span>)
 
-    def __str__(self):
-        return self.Campo1
+    <span style="color:#dda0dd;">def</span> __str__(self):
+        <span style="color:#dda0dd;">return</span> self.Campo1
 </code>
 </pre>
-		</div>
+        </div>
+		
         <ul>
 			<li>
 				Relacionamento &Uacute;nico: Se TabelaSis3 j&aacute; estiver relacionada a um registro em TabelaSis4, n&atilde;o poder&aacute; ser relacionada a TabelaSis5 ou TabelaSis6. Isso ocorre porque OneToOneField funciona como uma chave prim&aacute;ria compartilhada entre as tabelas relacionadas. Cada inst&acirc;ncia de TabelaSis4, TabelaSis5 e TabelaSis6 estar&aacute; vinculada a exatamente uma inst&acirc;ncia de TabelaSis3, e vice-versa (gra&ccedil;as ao related_name &uacute;nico).</li>
@@ -160,20 +161,18 @@ class <span style="color:#dda0dd;"><strong>TabelaSis6</strong></span>(models.Mod
     <h2>Consultas e Acesso a Dados:</h2>
     <p>Com o OneToOneField, você pode acessar diretamente a instância relacionada usando atributos. Por exemplo, perfil.usuario retorna a instância do usuário associada ao perfil.</p>
 
-    <pre><u>SHELL</u>
-    <code>
-# Criando um perfil para um usuário existente
-usuario = User.objects.create(username='usuario1')
-perfil = Perfil.objects.create(usuario=usuario, bio='Bio do usuário')
-
-# Acessando o perfil através do usuário
-perfil_do_usuario = usuario.perfil
+<pre><u>SHELL</u>
+<code>
+<span style="color:#dda0dd;"># Criando um perfil para um usuário existente</span>
+<span style="color:#dda0dd;">usuario</span> = User.objects.create(username=<span style="color:#ffa07a;">'usuario1'</span>)
+<span style="color:#dda0dd;">perfil</span> = Perfil.objects.create(usuario=usuario, bio=<span style="color:#ffa07a;">'Bio do usuário'</span>)
+<span style="color:#dda0dd;"># Acessando o perfil através do usuário</span>
+<span style="color:#dda0dd;">perfil_do_usuario</span> = usuario.perfil
 print(perfil_do_usuario.bio)
-
-# Acessando o usuário através do perfil
-usuario_do_perfil = perfil.usuario
+<span style="color:#dda0dd;"># Acessando o usuário através do perfil</span>
+<span style="color:#dda0dd;">usuario_do_perfil</span> = perfil.usuario
 print(usuario_do_perfil.username)
-    </code></pre>
+</code></pre>
 
     
 </div>

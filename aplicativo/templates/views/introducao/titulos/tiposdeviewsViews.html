@@ -14,21 +14,21 @@
 
 <p>No Django, as views são responsáveis por receber requisições HTTP, processá-las e devolver uma resposta ao cliente. Django oferece diferentes tipos de views para atender a diferentes necessidades. Aqui estão os principais tipos:</p>
 
-<ul>
-    <li>1. Function-Based Views (FBVs)</li>
-    <li>2. Class-Based Views (CBVs)</li>
-    <li>3. Generic Class-Based Views (GCBVs)</li>
-    <li>4. TemplateView</li>
-    <li>5. RedirectView(RedirectVs)</li>
-    <li>6. FormView(FornVs)</li>
-    <li>7. Viewsets, para Django REST Framework (RestVs)</li>
-    <li>8. Model ViewSet (MVSs)</li>
-    <li>9. Generic ViewSets(GVS)</li>
-    <li>10. JsonResponse Views (JRVs)</li>
-    <li>11. Method-Based Views(MBVs)</li>
-    <li>12. Function-Based View Decorators(FBVDs)</li>
-    <li>13. API Views(APIVs)</li>
-    <li>14. Outros</li>
+<ul style="background-color: #0f0000; padding: 18px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+    <li style="color: #007acc;">1. Function-Based Views (FBVs)</li>
+    <li style="color: #ff5722;">2. Class-Based Views (CBVs)</li>
+    <li style="color: #ff9800;">3. Generic Class-Based Views (GCBVs)</li>
+    <li style="color: #4caf50;">4. TemplateView</li>
+    <li style="color: #007acc;">5. RedirectView (RedirectVs)</li>
+    <li style="color: #ff5722;">6. FormView (FormVs)</li>
+    <li style="color: #ff9800;">7. Viewsets, para Django REST Framework (RestVs)</li>
+    <li style="color: #4caf50;">8. Model ViewSet (MVSs)</li>
+    <li style="color: #007acc;">9. Generic ViewSets (GVS)</li>
+    <li style="color: #ff5722;">10. JsonResponse Views (JRVs)</li>
+    <li style="color: #ff9800;">11. Method-Based Views (MBVs)</li>
+    <li style="color: #4caf50;">12. Function-Based View Decorators (FBVDs)</li>
+    <li style="color: #007acc;">13. API Views (APIVs)</li>
+    <li style="color: #ff5722;">14. Outros</li>
 </ul>
 <h3><a href="https://mapify.so/share-link/qxMuZzjs8a" target="_blank">Tipos de Views</a></h3>
 
@@ -41,11 +41,11 @@
 
 <p>Exemplo:</p>
 
-<pre>
-from django.http import HttpResponse
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); overflow-x: auto;">
+<span style="color: #66d9ef;">from</span> django.http <span style="color: #66d9ef;">import</span> HttpResponse
 
-def my_view(request):
-    return HttpResponse("Hello, World!")
+<span style="color: #66d9ef;">def</span> my_view(request):
+    <span style="color: #f92672;">return</span> HttpResponse(<span style="color: #e6db74;">"Hello, World!"</span>)
 </pre>
 
 <h3>2. Class-Based Views (CBVs)</h3>
@@ -56,13 +56,13 @@ def my_view(request):
 
 <p>Exemplo:</p>
 
-<pre>
-from django.views import View
-from django.http import HttpResponse
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); overflow-x: auto;">
+<span style="color: #66d9ef;">from</span> django.views <span style="color: #66d9ef;">import</span> View
+<span style="color: #66d9ef;">from</span> django.http <span style="color: #66d9ef;">import</span> HttpResponse
 
-class MyView(View):
-    def get(self, request):
-        return HttpResponse("Hello, World!")
+<span style="color: #66d9ef;">class</span> MyView(View):
+    <span style="color: #66d9ef;">def</span> get(self, request):
+        <span style="color: #f92672;">return</span> HttpResponse(<span style="color: #e6db74;">"Hello, World!"</span>)
 </pre>
 
 <h3>3. Generic Class-Based Views</h3>
@@ -73,13 +73,13 @@ class MyView(View):
 
 <p>Exemplo:</p>
 
-<pre>
-from django.views.generic import ListView
-from .models import MyModel
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); overflow-x: auto;">
+<span style="color: #66d9ef;">from</span> django.views.generic <span style="color: #66d9ef;">import</span> ListView
+<span style="color: #66d9ef;">from</span> .models <span style="color: #66d9ef;">import</span> MyModel
 
-class MyModelListView(ListView):
+<span style="color: #66d9ef;">class</span> MyModelListView(ListView):
     model = MyModel
-    template_name = 'myapp/my_model_list.html'
+    template_name = <span style="color: #e6db74;">'myapp/my_model_list.html'</span>
 </pre>
 
 <h3>4. TemplateView</h3>
@@ -138,29 +138,18 @@ class MyFormView(FormView):
 
 <p>Exemplo:</p>
 
-<pre>
-from rest_framework import viewsets
-from .models import MyModel
-from .serializers import MyModelSerializer
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); overflow-x: auto;">
+<span style="color: #66d9ef;">from</span> rest_framework <span style="color: #66d9ef;">import</span> viewsets
+<span style="color: #66d9ef;">from</span> .models <span style="color: #66d9ef;">import</span> MyModel
+<span style="color: #66d9ef;">from</span> .serializers <span style="color: #66d9ef;">import</span> MyModelSerializer
 
-class MyModelViewSet(viewsets.ModelViewSet):
+<span style="color: #66d9ef;">class</span> MyModelViewSet(viewsets.ModelViewSet):
     queryset = MyModel.objects.all()
     serializer_class = MyModelSerializer
 </pre>
 
 <p>Cada tipo de view tem suas vantagens, e a escolha depende das necessidades do projeto. Django também permite combinar Function-Based Views e Class-Based Views para maior flexibilidade.</p>
 
-<pre>
-<u>models.py</u>
-<code>
-    código
-</code>
-</pre>
-
-
-    <p>
-        texto2 xxxxxxxxxxxx
-    </p>
 
 
 

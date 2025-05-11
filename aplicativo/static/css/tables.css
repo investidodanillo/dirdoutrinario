@@ -1,77 +1,170 @@
- body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background-color: #f9f9f9;
-            color: #333;
-        }
+/* tables.css */
 
-        h1 {
-            text-align: center;
-            color: #444;
-        }
+/* ================================
+   Estilo Geral das Tabelas
+=================================== */
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            background-color: #fff;
-        }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background-color: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
 
-        table thead {
-            background-color: #007BFF;
-            color: #fff;
-        }
+table thead {
+    background-color: #007BFF;
+    color: #fff;
+}
 
-        table thead th {
-            padding: 10px;
-            text-align: left;
-        }
+table thead th {
+    padding: 4px 6px;
+    font-size: 0.9rem;
+    text-align: left;
+}
 
-        table tbody tr:nth-child(even) {
-            background-color: #f2f2f2;
-        }
+table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
 
-        table tbody tr:hover {
-            background-color: #e9ecef;
-        }
+table tbody tr:hover {
+    background-color: #e9ecef;
+}
 
-        table td {
-            padding: 10px;
-            text-align: left;
-            border: 1px solid #ddd;
-        }
+table td {
+    padding: 4px 6px;
+    font-size: 0.7rem;
+    text-align: left;
+    border: 1px solid #ddd;
+}
 
-        .pagination {
-            text-align: center;
-            margin-top: 20px;
-        }
+/* Variante compacta */
+table.compact td,
+table.compact th {
+    padding: 3px 5px;
+    font-size: 0.65rem;
+}
 
-        .pagination a {
-            text-decoration: none;
-            padding: 8px 16px;
-            margin: 0 4px;
-            border: 1px solid #007BFF;
-            color: #007BFF;
-            border-radius: 4px;
-            transition: background-color 0.3s, color 0.3s;
-        }
+/* Tabela específica */
+table.tabela-principal {
+    background-color: #fdfdfd;
+    border-collapse: collapse;
+    width: 100%;
+}
 
-        .pagination a:hover {
-            background-color: #007BFF;
-            color: #fff;
-        }
+table.tabela-principal td,
+table.tabela-principal th {
+    border: 1px solid #ccc;
+    padding: 8px;
+}
 
-        .pagination span {
-            padding: 8px 16px;
-            margin: 0 4px;
-            background-color: #007BFF;
-            color: #fff;
-            border-radius: 4px;
-        }
 
-        .no-data {
-            text-align: center;
-            color: #999;
-            font-style: italic;
+/* ================================
+   Containers e Formulários
+=================================== */
+
+.crud-container,
+.details-container {
+    margin: 10px auto;
+    padding: 15px;
+    max-width: 800px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.crud-form fieldset {
+    border: 1px solid #ecebeb;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.crud-form legend {
+    font-weight: normal;
+    color: #aaa6a6;
+    padding: 0 4px;
+    font-size: 0.65rem;
+}
+
+
+/* ================================
+   Tipografia
+=================================== */
+
+h1 {
+    text-align: center;
+    color: #444;
+    margin-bottom: 16px;
+    font-size: 1rem;
+}
+
+p {
+    font-size: 0.90rem;
+    line-height: 1.4;
+    margin-bottom: 16px;
+}
+
+.no-data {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    font-size: 0.75rem;
+}
+
+
+/* ================================
+   Paginação
+=================================== */
+
+.pagination {
+    text-align: center;
+    margin-top: 16px;
+}
+
+.pagination a {
+    text-decoration: none;
+    padding: 6px 12px;
+    margin: 0 3px;
+    border: 1px solid #007BFF;
+    color: #007BFF;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.pagination a:hover {
+    background-color: #007BFF;
+    color: #fff;
+}
+
+.pagination span {
+    padding: 6px 12px;
+    margin: 0 3px;
+    background-color: #007BFF;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 0.7rem;
+}
+
+
+/* ================================
+   Ícones Font Awesome
+=================================== */
+
+.fa-file-alt {
+    color: #ff9100;          /* cor laranja */
+    font-size: 25px;
+    margin-right: 6px;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.fa-edit {
+    color: #007BFF;          /* cor azul */
+    font-size: 25px;
+    margin-right: 6px;
+    vertical-align: middle;
+    text-align: center;
+}

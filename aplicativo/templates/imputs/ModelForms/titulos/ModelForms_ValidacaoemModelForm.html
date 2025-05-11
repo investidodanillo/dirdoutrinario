@@ -1,49 +1,7 @@
 {% extends 'imputs\ModelForms\titulos\base.html' %}
-
-    
-
-    
-    {% block titudos %}
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
         <h1>
@@ -64,18 +22,21 @@
         </div>
         <div>&nbsp;</div>
         
-        <pre><code>
-        class Tabela1Form(forms.ModelForm):
-            class Meta:
-                model = Tabela1
-                fields = ['campo1', 'campo2']
-        
-            def clean_campo1(self):
-                valor = self.cleaned_data.get('campo1')
-                if len(valor) &lt; 5:
-                    raise forms.ValidationError('O campo1 deve ter pelo menos 5 caracteres.')
-                return valor  # Sempre retorne o valor limpo e validado
-        </code></pre>
+<pre><code>
+from django import forms
+from aplicativo.models.models import Tabela1    
+
+<span style="color: #bff1bf;">class</span> <span style="color: #bcbce6;">Tabela1Form</span>(forms.ModelForm):
+    <span style="color: #bff1bf">class</span> <span style="color: #bcbce6;">Meta</span>:
+        model = Tabela1
+        fields = [<span style="color: #BA2121;">'campo1'</span>, <span style="color: #BA2121;">'campo2'</span>]
+    
+    <span style="color: #bff1bf">def</span> <span style="color: #bcbce6;">clean_campo1</span>(self):
+        valor = self.cleaned_data.get(<span style="color: #BA2121;">'campo1'</span>)
+        <span style="color: #bff1bf">if</span> <span style="color: #bcbce6;">len</span>(valor) < 5:
+            <span style="color: #bff1bf">raise</span> forms.ValidationError(<span style="color: #c3c7a4;">'O campo1 deve ter pelo menos 5 caracteres.'</span>)
+        <span style="color: #bff1bf">return</span> valor  <span style="color: #6A5ACD;"># Sempre retorne o valor limpo e validado</span>
+</code></pre>
         
         <div>
             Quando usar? Sempre que precisar validar ou manipular o valor de um campo individualmente, como verificar comprimento, formato ou valores espec&iacute;ficos.

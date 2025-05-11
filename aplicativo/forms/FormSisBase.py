@@ -30,6 +30,13 @@ class TabelaSis2Form(forms.ModelForm):
         model = TabelaSis2
         # Liste apenas os campos que deseja exibir no formulário
         fields = '__all__'
+#------
+class TabelaSis2Form_b(forms.ModelForm):
+    class Meta:
+        model = TabelaSis2
+        # Liste apenas os campos que deseja exibir no formulário
+        fields = '__all__'
+
 
 # ==========================OneToOneField==========================
 

@@ -1,0 +1,98 @@
+{% load static %}
+
+{% block titudos %}
+
+<!-- Link para o CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/tables.css' %}">
+<!-- Título principal -->
+<div class="crud-container">
+    <h1 class="crud-title">CADASTRO DE TÍTULOS</h1>
+</div>
+
+
+
+<!-- Tabela de Produtos -->
+<a href="{% url 'estudos:titulo_cadastro' %}" class="btn-voltar">CADASTRO DE TÍTULOS</a>
+<p>{{ mensagem }}</p>
+<table class="tabela-form">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>N Assunto</th>
+            <th>N Capítulo</th>
+            <th>N Título</th>
+            <th>Título</th>
+            <th>Descrição</th>
+            <th>Ler</th>
+            <th>Colorir</th>
+            <th>Ler 3x</th>
+            <th>Voz</th>
+            <th>Relevância</th>
+            <th>Metacognicao</th>
+            <th>Escrever</th>
+            <th>Feynman</th>
+            <th>Projeto</th>
+            <th>Revisao</th>
+            <th>url</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        {% for Campo in TabelaEstudosTitulos_list %}
+        <tr>
+            <td data-label="ID">{{ Campo.id }}</td>
+            <td data-label="Campo 1">{{ Campo.numero_titulo}}</td>
+            <td data-label="Campo 1">{{ Campo.nome_capitulo}}</td>
+            <td data-label="Campo 1">{{ Campo.nome_titulo}}</td>
+            <td data-label="Campo 1">{{ Campo.descricao_titulo}}</td>
+
+            <td data-label="Campo 1">{{ Campo.ler}}</td>
+            <td data-label="Campo 1">{{ Campo.ler_3x}}</td>
+            <td data-label="Campo 1">{{ Campo.colorir}}</td>
+
+            <td data-label="Campo 1">{{ Campo.metacognicao}}</td>
+            <td data-label="Campo 1">{{ Campo.escrever}}</td>
+            <td data-label="Campo 1">{{ Campo.feynman}}</td>
+
+            <td data-label="Campo 1">{{ Campo.micro_projeto}}</td>
+            <td data-label="Campo 1">{{ Campo.revisar}}</td>
+            <td data-label="Campo 1">{{ Campo.relevancia}}</td>
+            <td data-label="Campo 3" style="font-size: 0.5rem;">{{ Campo.url }}</td>
+
+            <td data-label="Editar"><a href="{% url 'estudos:titulo_UpdateDelete' Campo.id %}">Editar</a></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="no-data">Nenhum produto encontrado.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Paginação -->
+<div class="pagination">
+    {% if is_paginated %}
+    {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+    {% endif %}
+
+    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Próxima</a>
+    {% endif %}
+    {% endif %}
+</div>
+
+
+<!-- Fim do conteúdo -->
+
+
+
+
+</div>
+
+
+
+
+{% endblock titudos %}

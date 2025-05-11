@@ -28,64 +28,71 @@
     Estrutura B&aacute;sica</h2>
 <h3>
     1. Importa&ccedil;&atilde;o</h3>
-<pre>
-<code>from django.views.generic import ListView</code></pre>
+<pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
+<code>
+<span style="color: #569CD6;">from</span> django.views.generic <span style="color: #569CD6;">import</span> ListView
+</code>
+</pre>
 <h3>
     2. Configura&ccedil;&atilde;o em <code>views.py</code></h3>
 <p>
     Voc&ecirc; precisa especificar o modelo associado e o template.</p>
-<pre>
+<pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
 <code>
-from django.views.generic import ListView
-from aplicativo.models.models import Tabela1, Tabela2
+<span style="color: #FFD700;">from</span> django.views.generic <span style="color: #FFD700;">import</span> ListView
+<span style="color: #FFD700;">from</span> aplicativo.models.models <span style="color: #FFD700;">import</span> Tabela1, Tabela2
 
-class ProdutoListView(ListView):
-    model = Tabela1
-    template_name = &quot;produto_list.html&quot;
-    context_object_name = &quot;produtos&quot;
-    paginate_by = 10
-</code></pre>
+<span style="color: #00FFFF;">class</span> ProdutoListView(ListView):
+    <span style="color: #00FFFF;">model</span> = Tabela1
+    <span style="color: #00FFFF;">template_name</span> = <span style="color: #FF4500;">"produto_list.html"</span>
+    <span style="color: #00FFFF;">context_object_name</span> = <span style="color: #FF4500;">"produtos"</span>
+    <span style="color: #00FFFF;">paginate_by</span> = <span style="color: #7FFF00;">10</span>
+</code>
+</pre>
 
 
 
 <h3>
     3. Configura&ccedil;&atilde;o em <code>urls.py</code></h3>
-<pre>
+<pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
 <code>
-from django.urls import path
-from .views import ProdutoListView
+<span style="color: #FFD700;">from</span> django.urls <span style="color: #FFD700;">import</span> path
+<span style="color: #FFD700;">from</span> .views <span style="color: #FFD700;">import</span> ProdutoListView
 
 urlpatterns = [
-path(&#39;produtos/&#39;, ProdutoListView.as_view(), name=&#39;produto_list&#39;),
+    path(<span style="color: #00FF00;">'produtos/'</span>, ProdutoListView.as_view(), name=<span style="color: #00FF00;">'produto_list'</span>),
 ]
-</code></pre>
+</code>
+</pre>
 <h3>
 4. Cria&ccedil;&atilde;o do Template</h3>
 <div>
-<pre>
+<pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
 <u>produto_list.html</u>
 <code>
-&lt;h1&gt;Lista de Produtos&lt;/h1&gt;
-&lt;ul&gt;
+<span style="color: #FFD700;">&lt;h1&gt;</span>Lista de Produtos<span style="color: #FFD700;">&lt;/h1&gt;</span>
+<span style="color: #00FFFF;">&lt;ul&gt;</span>
     &#123;% for produto in produtos %&#125;
-        &lt;li&gt;&#123;&#123; produto.nome &#125;&#125; - R$ &#123;&#123; produto.preco &#125;&#125;&lt;/li&gt;
+        <span style="color: #569CD6;">&lt;li&gt;</span>&#123;&#123; produto.nome &#125;&#125; - R$ &#123;&#123; produto.preco &#125;&#125;<span style="color: #569CD6;">&lt;/li&gt;</span>
     &#123;% endfor %&#125;
-&lt;/ul&gt;
+<span style="color: #569CD6;">&lt;/ul&gt;</span>
 
-&lt;!-- Paginação --&gt;
-&lt;div&gt;
+<span style="color: #569CD6;">&lt;!-- Paginação --&gt;</span>
+<span style="color: #569CD6;">&lt;div&gt;</span>
     &#123;% if is_paginated %&#125;
         &#123;% if page_obj.has_previous %&#125;
-            &lt;a href="?page=&#123;&#123; page_obj.previous_page_number &#125;&#125;"&gt;Anterior&lt;/a&gt;
+            <span style="color: #569CD6;">&lt;a href="?page=&#123;&#123; page_obj.previous_page_number &#125;&#125;"&gt;</span>Anterior<span style="color: #569CD6;">&lt;/a&gt;</span>
         &#123;% endif %&#125;
         
-        &lt;span&gt;Página &#123;&#123; page_obj.number &#125;&#125; de &#123;&#123; page_obj.paginator.num_pages &#125;&#125;&lt;/span&gt;
+        <span style="color: #D69D85;">&lt;span&gt;</span>Página &#123;&#123; page_obj.number &#125;&#125; de &#123;&#123; page_obj.paginator.num_pages &#125;&#125;<span style="color: #D69D85;">&lt;/span&gt;</span>
         
         &#123;% if page_obj.has_next %&#125;
-            &lt;a href="?page=&#123;&#123; page_obj.next_page_number &#125;&#125;"&gt;Próxima&lt;/a&gt;
+            <span style="color: #569CD6;">&lt;a href="?page=&#123;&#123; page_obj.next_page_number &#125;&#125;"&gt;</span>Próxima<span style="color: #569CD6;">&lt;/a&gt;</span>
         &#123;% endif %&#125;
     &#123;% endif %&#125;
-&lt;/div&gt;</code></pre>
+<span style="color: #569CD6;">&lt;/div&gt;</span>
+</code>
+</pre>
     </div>
 
 <a href="http://127.0.0.1:8000/CBVs_Tabela1ListView_ex4/">http://127.0.0.1:8000/CBVs_Tabela1ListView_ex4/</a>
@@ -114,52 +121,59 @@ Explica&ccedil;&atilde;o do Funcionamento</h1>
 Personaliza&ccedil;&otilde;es Comuns</h2>
 <h3>
 1. Filtrar Objetos</h3>
-<pre>
+<pre style="background-color: black; color: #ffffff; padding: 10px; border-radius: 5px;">
 <code>
-class ProdutoListView(ListView):
-    model = Produto
-    template_name = &quot;produto_list.html&quot;
+<span style="color: #ffcc00;">class</span> ProdutoListView(ListView):
+    <span style="color: #ffcc00;">model</span> = Produto
+    <span style="color: #ffcc00;">template_name</span> = <span style="color: #ffa07a;">"produto_list.html"</span>
 
-    def get_queryset(self):
-        return Produto.objects.filter(preco__gt=100)
-</code></pre>
+    <span style="color: #ffcc00;">def</span> get_queryset(self):
+        <span style="color: #ffcc00;">return</span> Produto.objects.filter(preco__gt=<span style="color: #98fb98;">100</span>)
+</code>
+</pre>
 <h3>
 2. Adicionar Contexto Extra</h3>
-<pre>
+<pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
 <code>
-class ProdutoListView(ListView):
-    model = Produto
-    template_name = &quot;produto_list.html&quot;
+<span style="color: #FFD700;">class</span> ProdutoListView(ListView):
+    <span style="color: #00FFFF;">model</span> = Produto
+    <span style="color: #00FFFF;">template_name</span> = <span style="color: #FF4500;">"produto_list.html"</span>
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context[&#39;mensagem&#39;] = &quot;Bem-vindo &agrave; lista de produtos!&quot;
-        return context
-</code></pre>
+    <span style="color: #FFD700;">def</span> get_context_data(self, **kwargs):
+        context = <span style="color: #FFD700;">super</span>().get_context_data(**kwargs)
+        context[<span style="color: #FF4500;">'mensagem'</span>] = <span style="color: #FF4500;">"Bem-vindo à lista de produtos!"</span>
+        <span style="color: #FFD700;">return</span> context
+</code>
+</pre>
 <p>
 No template:</p>
-<pre>
-<code>&lt;p&gt;{{ mensagem }}&lt;/p&gt;</code></pre>
+<pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
+<code>
+<span style="color: #FFD700;">&lt;p&gt;</span><span style="color: #00FF00;">&#123;&#123; mensagem &#125;&#125;</span><span style="color: #FFD700;">&lt;/p&gt;</span>
+</code>
+</pre>
 <h3>
 3. Ordenar Objetos</h3>
-<pre>
+<pre style="background-color: black; color: #f8f8f2; padding: 10px; border-radius: 5px;">
 <code>
-class ProdutoListView(ListView):
-model = Produto
-template_name = &quot;produto_list.html&quot;
+<span style="color: #66d9ef;">class</span> ProdutoListView(ListView):
+    <span style="color: #a6e22e;">model</span> = Produto
+    <span style="color: #a6e22e;">template_name</span> = <span style="color: #e6db74;">"produto_list.html"</span>
 
-def get_queryset(self):
-return Produto.objects.order_by(&#39;-preco&#39;)
-</code></pre>
+    <span style="color: #66d9ef;">def</span> get_queryset(self):
+        <span style="color: #66d9ef;">return</span> Produto.objects.order_by(<span style="color: #e6db74;">'-preco'</span>)
+</code>
+</pre>
 <h3>
 4. Pagina&ccedil;&atilde;o Personalizada</h3>
-<pre>
+<pre style="background-color: black; color: #f8f8f2; padding: 10px; border-radius: 5px;">
 <code>
-class ProdutoListView(ListView):
-model = Produto
-template_name = &quot;produto_list.html&quot;
-paginate_by = 5
-</code></pre>
+<span style="color: #66d9ef;">class</span> ProdutoListView(ListView):
+    <span style="color: #a6e22e;">model</span> = Produto
+    <span style="color: #a6e22e;">template_name</span> = <span style="color: #e6db74;">"produto_list.html"</span>
+    <span style="color: #a6e22e;">paginate_by</span> = <span style="color: #ae81ff;">5</span>
+</code>
+</pre>
 <h2>
 Casos de Uso</h2>
 <ul>
@@ -172,8 +186,6 @@ Mostrar uma lista de usu&aacute;rios ou perfis.</li>
 <li>
 Exibir registros filtrados, como eventos futuros ou tarefas pendentes.</li>
 </ul>
-<h2>
-&nbsp;</h2>
 <h1>
 Atributos da Classe ProdutoListView (ListView)</h1>
 <h2>
@@ -240,45 +252,55 @@ M&eacute;todos Personaliz&aacute;veis</h2>
 <li>
 <strong>get_queryset()</strong>: Sobrescreve o conjunto de dados retornado pela view.<br />
 <em>Exemplo:</em>
-<pre>
-def get_queryset(self):
-return Produto.objects.filter(ativo=True)
+<pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
+<code>
+<span style="color: #66d9ef;">def</span> get_queryset(self):
+    <span style="color: #66d9ef;">return</span> Produto.objects.filter(<span style="color: #a6e22e;">ativo=True</span>)
+</code>
 </pre>
 </li>
 <li>
 <strong>get_context_data(**kwargs)</strong>: Adiciona dados extras ao contexto do template.<br />
 <em>Exemplo:</em>
-<pre>
-def get_context_data(self, **kwargs):
-context = super().get_context_data(**kwargs)
-context[&quot;titulo&quot;] = &quot;Lista de Produtos&quot;
-return context
+<pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
+<code>
+<span style="color: #66d9ef;">def</span> get_context_data(self, **kwargs):
+    context = <span style="color: #66d9ef;">super</span>().get_context_data(**kwargs)
+    context[<span style="color: #e6db74;">"titulo"</span>] = <span style="color: #e6db74;">"Lista de Produtos"</span>
+    <span style="color: #66d9ef;">return</span> context
+</code>
 </pre>
 </li>
 <li>
 <strong>get_template_names()</strong>: Altera dinamicamente o nome do template.<br />
 <em>Exemplo:</em>
-<pre>
-def get_template_names(self):
-if self.request.user.is_staff:
-return [&quot;produto_list_staff.html&quot;]
-return [&quot;produto_list.html&quot;]
+<pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
+<code>
+<span style="color: #66d9ef;">def</span> get_template_names(self):
+    <span style="color: #66d9ef;">if</span> self.request.user.is_staff:
+        <span style="color: #66d9ef;">return</span> [<span style="color: #e6db74;">"produto_list_staff.html"</span>]
+    <span style="color: #66d9ef;">return</span> [<span style="color: #e6db74;">"produto_list.html"</span>]
+</code>
 </pre>
 </li>
 <li>
 <strong>get_paginate_by(queryset)</strong>: Altera dinamicamente o n&uacute;mero de itens por p&aacute;gina.<br />
 <em>Exemplo:</em>
-<pre>
-def get_paginate_by(self, queryset):
-return self.request.GET.get(&quot;itens_por_pagina&quot;, 10)
+<pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
+<code>
+<span style="color: #66d9ef;">def</span> get_paginate_by(self, queryset):
+    <span style="color: #66d9ef;">return</span> self.request.GET.get(<span style="color: #e6db74;">"itens_por_pagina"</span>, <span style="color: #ae81ff;">10</span>)
+</code>
 </pre>
 </li>
 <li>
 <strong>get_ordering()</strong>: Define dinamicamente a ordena&ccedil;&atilde;o dos objetos.<br />
 <em>Exemplo:</em>
-<pre>
-def get_ordering(self):
-return self.request.GET.get(&quot;ordenar_por&quot;, &quot;nome&quot;)
+<pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
+<code>
+<span style="color: #66d9ef;">def</span> get_ordering(self):
+    <span style="color: #66d9ef;">return</span> self.request.GET.get(<span style="color: #e6db74;">"ordenar_por"</span>, <span style="color: #e6db74;">"nome"</span>)
+</code>
 </pre>
 </li>
 </ul>
@@ -287,9 +309,22 @@ Conclus&atilde;o</h2>
 <p>
 A <strong>ListView</strong> &eacute; uma ferramenta eficiente e flex&iacute;vel no Django para exibir listas de objetos. Ela abstrai boa parte do trabalho de configurar consultas ao banco de dados e suporta pagina&ccedil;&atilde;o e personaliza&ccedil;&atilde;o avan&ccedil;ada, tornando-se ideal para criar rapidamente p&aacute;ginas de listagem no seu projeto.</p>
 
+<pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
+<code>
+<span style="color: #66d9ef;">class</span> ProdutoListView(ListView):
+    <span style="color: #a6e22e;">model</span> = Produto
+    <span style="color: #a6e22e;">template_name</span> = <span style="color: #e6db74;">"produto_list.html"</span>
+    <span style="color: #a6e22e;">paginate_by</span> = <span style="color: #ae81ff;">10</span>
 
+    <span style="color: #66d9ef;">def</span> get_queryset(self):
+        <span style="color: #66d9ef;">return</span> Produto.objects.filter(preco__gt=<span style="color: #ae81ff;">100</span>)
 
-
+    <span style="color: #66d9ef;">def</span> get_context_data(self, **kwargs):
+        context = <span style="color: #66d9ef;">super</span>().get_context_data(**kwargs)
+        context[<span style="color: #e6db74;">'mensagem'</span>] = <span style="color: #e6db74;">"Bem-vindo à lista de produtos!"</span>
+        <span style="color: #66d9ef;">return</span> context
+</code>
+</pre>
 
     </div>
 

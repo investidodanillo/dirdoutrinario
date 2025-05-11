@@ -28,32 +28,174 @@ body {
    Títulos e Parágrafos
    ================================== */
 h1 {
-    color: #333;
-    font-size: 24px;
+    color: #000000;
+    font-size: 40px;
     border-bottom: 2px solid #ddd;
     padding-bottom: 10px;
+}
+h2 {
+    color: #000000;
+    font-size: 28px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    text-decoration: underline; /* Sublinha o texto */
+}
+h3 {
+    color: #000000;
+    font-size: 20px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-weight: bold; /* Deixa o texto em negrito */
+    
 }
 
 p {
     font-size: 18px;
-    color: #666;
+    color: #000000;
     line-height: 1.6;
+    margin-bottom: 10px;
+}
+p.strong {
+    color: #1631cf;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+/* ==================================
+   Estilo para ul com classe list-group
+   ================================== */
+ul {
+    margin-left: 20px;
+    padding-left: 20px;
+   }
+
+   ul.list-group {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+ul.list-group li {
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-align: center;
+}
+
+ul.list-group li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+ul.list-group li a {
+    text-decoration: none;
+    color: #007bff;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+ul.list-group li a:hover {
+    text-decoration: underline;
+    color: #0056b3;
+}
+/* Opção extra: destacar números de passos */
+li strong::before {
+    content: "👉 ";
+    color: #27ae60; /* Verde para ícones de passos */
+}
+/* Destaques em negrito */
+strong {
+    color: #c0392b; /* Um vermelho bonito */
+    font-weight: bold;
+}
+
+/* Linhas de quebra */
+br {
+    margin-bottom: 10px;
 }
 
 /* ==================================
    Estilo para Códigos e Pré-formatação
    ================================== */
-pre {
+   pre {
     background-color: #272822;
     color: #f8f8f2;
     padding: 15px;
     border-radius: 5px;
     overflow: auto;
-    white-space: pre-wrap; /* Para quebras de linha automáticas */
+    white-space: pre-wrap;
     font-family: 'Courier New', Courier, monospace;
-    width: 100%; /* Garante que ocupe toda a largura do container */
+    width: 100%;
+    font-size: 16px; /* AUMENTE aqui (ex: de 12px para 16px) */
+    line-height: 1.6;
 }
 
 code {
     font-family: 'Courier New', Courier, monospace;
+    font-size: inherit; /* Herdar do <pre> */
 }
+
+
+/* ==================================
+   Estilo para Botões
+   ================================== */
+.myButton {
+	box-shadow: 0px 0px 0px 2px #9fb4f2;
+	background:linear-gradient(to bottom, #7892c2 5%, #476e9e 100%);
+	background-color:#7892c2;
+	border-radius:10px;
+	border:1px solid #4e6096;
+	display:inline-block;
+	cursor:pointer;
+	color:#ffffff;
+	font-family:Arial;
+	font-size:19px;
+	padding:12px 37px;
+	text-decoration:none;
+	text-shadow:0px 1px 0px #283966;
+}
+.myButton:hover {
+	background:linear-gradient(to bottom, #476e9e 5%, #7892c2 100%);
+	background-color:#476e9e;
+}
+.myButton:active {
+	position:relative;
+	top:1px;
+}
+.btn-abrirmodal {
+    background-color: #33B5E5; /* Verde */
+    border: none;
+    color: rgb(255, 255, 255);
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+.bt_fecharmodal {
+    background-color: #f44336; /* Vermelho */
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+.fa-file-alt {
+    color: #ff9100;        /* cor azul */
+    font-size: 30px;       /* tamanho do ícone */
+    margin-right: 6px;     /* espaço entre o ícone e o texto */
+    vertical-align: middle;/* alinha melhor com o texto */
+  }
+
+  

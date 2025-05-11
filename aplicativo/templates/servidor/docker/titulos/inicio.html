@@ -1,0 +1,298 @@
+<!--aplicativo/templates/servidor/docker/titulos/inicio.html-->
+{% extends 'servidor\docker\titulos\base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+
+{% block titudos %}
+<!-- CSS específico para tabelas -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/tables.css' %}">
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+
+
+
+<div class="container">
+<h1>🐳 O que &eacute; o Docker?</h1>
+			<div>
+				<p>
+					<strong>Docker</strong> &eacute; uma plataforma que permite empacotar, distribuir e executar aplica&ccedil;&otilde;es em <strong>containers</strong>.</p>
+				<ul>
+					<li>
+						O <strong data-end="19" data-start="9">Docker</strong> &eacute; uma plataforma que permite empacotar, distribuir e executar aplica&ccedil;&otilde;es de forma isolada por meio de <strong data-end="136" data-start="122">containers</strong>.</li>
+					<li>
+						Ele &eacute; amplamente usado no desenvolvimento e na produ&ccedil;&atilde;o de software por facilitar a cria&ccedil;&atilde;o de ambientes padronizados, <strong>independentes do sistema operacional</strong>.</li>
+				</ul>
+				<h2>
+					Conceitos B&aacute;sicos</h2>
+				<p>
+					<strong>1 Container:</strong> &eacute; como uma &quot;<strong>caixinha</strong>&quot; isolada que cont&eacute;m <strong><em>tudo o que uma aplica&ccedil;&atilde;o precisa</em></strong> para funcionar:</p>
+				<ul>
+					<li>
+						Sistema operacional m&iacute;nimo</li>
+					<li>
+						C&oacute;digo da aplica&ccedil;&atilde;o</li>
+					<li>
+						Bibliotecas e depend&ecirc;ncias</li>
+					<li>
+						Ferramentas e configura&ccedil;&otilde;es</li>
+				</ul>
+				<p>
+					<strong>2. Imagem (Image):&nbsp;</strong>Modelo imut&aacute;vel usado para criar containers.</p>
+				<ul>
+					<li>
+						Cont&eacute;m o sistema operacional, softwares e configura&ccedil;&otilde;es necess&aacute;rios para rodar uma aplica&ccedil;&atilde;o.</li>
+					<li>
+						Exemplo: nginx, redis, python:3.11.</li>
+				</ul>
+				<div>
+					<strong>3. Dockerfile:&nbsp;</strong></div>
+				<ul>
+					<li>
+						Arquivo de texto com instru&ccedil;&otilde;es para montar uma imagem personalizada.</li>
+					<li>
+						Comandos como FROM, RUN, COPY, CMD s&atilde;o usados nele.</li>
+				</ul>
+				<div>
+					<strong>4. docker-compose.yml</strong></div>
+				<ul>
+					<li>
+						Arquivo usado para definir m&uacute;ltiplos servi&ccedil;os (containers), volumes, redes, etc.</li>
+					<li>
+						&Uacute;til para orquestrar aplica&ccedil;&otilde;es com v&aacute;rios componentes (ex: frontend + backend + banco de dados).</li>
+				</ul>
+				<div>
+					<strong>5. Volumes</strong></div>
+				<ul>
+					<li>
+						Mecanismo para persistir dados gerados por containers.</li>
+				</ul>
+				<div>
+					<strong>6. Redes</strong></div>
+				<ul>
+					<li>
+						Permite comunica&ccedil;&atilde;o entre containers.</li>
+				</ul>
+				<h2>
+					Por que usar Docker?</h2>
+				<p>
+					Sem Docker, voc&ecirc; depende do sistema operacional, bibliotecas, vers&otilde;es de Python, etc. Com Docker, a <strong>aplica&ccedil;&atilde;o roda igual em qualquer lugar</strong>:</p>
+				<ul>
+					<li>
+						No seu computador</li>
+					<li>
+						No servidor</li>
+					<li>
+						Na m&aacute;quina de outra pessoa</li>
+					<li>
+						Em um servi&ccedil;o de nuvem (AWS, Azure, etc.)</li>
+				</ul>
+				<h2>
+					Diferen&ccedil;a entre Container e M&aacute;quina Virtual</h2>
+
+
+
+
+	<table class="table">
+  <thead>
+    <tr>
+      <th>Característica</th>
+      <th>Máquina Virtual</th>
+      <th>Docker (Container)</th>
+    </tr>
+  </thead>
+	<tbody>
+
+		<tr>
+			<td>Peso</td>
+			<td>Pesada (em GBs)</td>
+			<td>Leve (em MBs)</td>
+		</tr>
+		<tr>
+			<td>Inicializa&ccedil;&atilde;o</td>
+			<td>Lenta (em minutos)</td>
+			<td>R&aacute;pida (segundos)</td>
+		</tr>
+		<tr>
+			<td>Sistema Operacional</td>
+			<td>Completo</td>
+			<td>Compartilha o kernel</td>
+		</tr>
+		<tr>
+			<td>Uso de recursos</td>
+			<td>Alto</td>
+			<td>Baixo</td>
+		</tr>
+	</tbody>
+</table>
+
+
+
+
+				<h2>
+					O que d&aacute; pra fazer com Docker?</h2>
+				<ul>
+					<li>
+						<strong>Rodar servidores</strong> (Nginx, Apache)</li>
+					<li>
+						<strong>Usar banco de dados </strong>(PostgreSQL, MySQL, MongoDB&hellip;)</li>
+					<li>
+						<strong>Criar ambientes de desenvolvimento</strong> (como para Python, Django, Node, etc.)</li>
+					<li>
+						<strong>Automatizar testes e deploys</strong></li>
+					<li>
+						<strong>Reproduzir ambientes de produ&ccedil;&atilde;o no seu computador</strong></li>
+				</ul>
+				<h2>
+					&nbsp;Vantagens&nbsp;usar Docker?</h2>
+				<div>
+					<ul>
+						<li>
+							<strong>Portabilidade</strong> : Os containers funcionam da mesma forma em qualquer sistema.</li>
+						<li>
+							<strong>Isolamento</strong> : Cada container &eacute; isolado, sem interferir no sistema hospedeiro ou em outros containers.</li>
+						<li>
+							<strong>Reprodutibilidade</strong> : Garante que o ambiente de desenvolvimento, teste e produ&ccedil;&atilde;o sejam id&ecirc;nticos.</li>
+						<li>
+							<strong>Escalabilidade</strong> : &Eacute; f&aacute;cil escalar aplica&ccedil;&otilde;es com m&uacute;ltiplos containers.</li>
+						<li>
+							<strong>Efici&ecirc;ncia</strong> : Containers s&atilde;o mais leves que m&aacute;quinas virtuais (n&atilde;o precisam de um sistema operacional completo).</li>
+					</ul>
+				</div>
+				<h2>
+					Comandos B&aacute;sicos do Docker</h2>
+				<div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Comando</th>
+            <th>Descrição</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>docker --version</code></td>
+            <td>Verifica a versão instalada do Docker.</td>
+        </tr>
+        <tr>
+            <td><code>docker run hello-world</code></td>
+            <td>Roda um container exemplo para testar a instalação.</td>
+        </tr>
+        <tr>
+            <td><code>docker build -t nome-da-imagem .</code></td>
+            <td>Constrói uma imagem a partir do Dockerfile no diretório atual.</td>
+        </tr>
+        <tr>
+            <td><code>docker run -d -p 80:80 nome-da-imagem</code></td>
+            <td>Inicia um container em modo detached e mapeia a porta 80 local à do container.</td>
+        </tr>
+        <tr>
+            <td><code>docker ps</code></td>
+            <td>Lista todos os containers ativos no momento.</td>
+        </tr>
+        <tr>
+            <td><code>docker images</code></td>
+            <td>Exibe todas as imagens baixadas ou construídas localmente.</td>
+        </tr>
+        <tr>
+            <td><code>docker stop &lt;id-container&gt;</code></td>
+            <td>Para um container que está em execução.</td>
+        </tr>
+        <tr>
+            <td><code>docker rm &lt;id-container&gt;</code></td>
+            <td>Remove um container parado.</td>
+        </tr>
+        <tr>
+            <td><code>docker rmi &lt;id-imagem&gt;</code></td>
+            <td>Remove uma imagem do sistema local.</td>
+        </tr>
+        <tr>
+            <td><code>docker logs &lt;id-container&gt;</code></td>
+            <td>Visualiza os logs gerados pelo container especificado.</td>
+        </tr>
+    </tbody>
+</table>
+
+				</div>
+				<h2>
+					Exemplo pr&aacute;tico</h2>
+				<div>
+					<p>
+						Com Docker, voc&ecirc; pode rodar uma aplica&ccedil;&atilde;o Django + PostgreSQL sem instalar Python ou o banco de dados na sua m&aacute;quina. Tudo funciona dentro de containers, com um simples comando:</p>
+					<div>
+						<pre>
+<code>
+docker-compose up
+</code>
+</pre>
+					</div>
+					<p>
+						Suponha que voc&ecirc; quer rodar um servidor web NGINX:</p>
+					<div>
+						<pre>
+<code>
+docker-compose up</code>
+</pre>
+					</div>
+				</div>
+				<h2>
+					&nbsp;Vantagens&nbsp;usar Docker?</h2>
+				<ul>
+					<li>
+						<strong>Portabilidade</strong> : Os containers funcionam da mesma forma em qualquer sistema.</li>
+					<li>
+						<strong>Isolamento</strong> : Cada container &eacute; isolado, sem interferir no sistema hospedeiro ou em outros containers.</li>
+					<li>
+						<strong>Reprodutibilidade</strong> : Garante que o ambiente de desenvolvimento, teste e produ&ccedil;&atilde;o sejam id&ecirc;nticos.</li>
+					<li>
+						<strong>Escalabilidade</strong> : &Eacute; f&aacute;cil escalar aplica&ccedil;&otilde;es com m&uacute;ltiplos containers.</li>
+					<li>
+						<strong>Efici&ecirc;ncia</strong> : Containers s&atilde;o mais leves que m&aacute;quinas virtuais (n&atilde;o precisam de um sistema operacional completo).</li>
+				</ul>
+				<h2>
+					Exemplo de Dockerfile</h2>
+				<pre><code class="language-python">
+<span style="color: #87CEEB; font-weight: bold;"># Usa uma imagem base do Python</span>
+<span style="color: #50FA7B;">FROM</span> <span style="color: #FFB86C;">python:3.11</span>
+
+<span style="color: #87CEEB; font-weight: bold;"># Define o diretório de trabalho dentro do container</span>
+<span style="color: #50FA7B;">WORKDIR</span> <span style="color: #FFB86C;">/app</span>
+
+<span style="color: #87CEEB; font-weight: bold;"># Copia os arquivos locais para dentro do container</span>
+<span style="color: #50FA7B;">COPY</span> <span style="color: #FFB86C;">.</span> <span style="color: #FFB86C;">.</span>
+
+<span style="color: #87CEEB; font-weight: bold;"># Instala dependências</span>
+<span style="color: #50FA7B;">RUN</span> <span style="color: #FFB86C;">pip install -r requirements.txt</span>
+
+<span style="color: #87CEEB; font-weight: bold;"># Define a porta que a app vai usar</span>
+<span style="color: #50FA7B;">EXPOSE</span> <span style="color: #FFB86C;">5000</span>
+
+<span style="color: #87CEEB; font-weight: bold;"># Comando para rodar a aplicação</span>
+<span style="color: #50FA7B;">CMD</span> <span style="color: #FFB86C;">["python", "app.py"]</span>
+</code></pre>
+				<h2>
+					Exemplo de docker-compose.yml</h2>
+				<pre>
+	<code>
+<span style="color: #50FA7B; font-weight: bold;">version:</span> <span style="color: #FF79C6;">'3'</span>
+<span style="color: #50FA7B; font-weight: bold;">services:</span>
+  <span style="color: #8BE9FD;">web:</span>
+	<span style="color: #50FA7B; font-weight: bold;">build:</span> <span style="color: #FF79C6;">.</span>
+	<span style="color: #50FA7B; font-weight: bold;">ports:</span>
+	  <span style="color: #FFB86C;">- "5000:5000"</span>
+  <span style="color: #8BE9FD;">redis:</span>
+	<span style="color: #50FA7B; font-weight: bold;">image:</span> <span style="color: #FF79C6;">redis</span>
+	</code>
+</pre>
+				<p>
+					Para rodar tudo:</p>
+				<pre>
+docker-compose up</pre>
+
+
+
+				
+			</div>
+	</div>
+
+
+
+{% endblock titudos %}

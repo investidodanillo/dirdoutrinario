@@ -11,6 +11,8 @@ from aplicativo.models.modelSisBase import(
 from aplicativo.forms.FormSisBase import(
     TabelaSis1Form,
     TabelaSis2Form,
+    TabelaSis2Form_b,
+    
 
     TabelaSis3Form,
     TabelaSis4Form,
@@ -41,6 +43,13 @@ class TabelaSis1CreateView(CreateView):
     template_name = 'sistemas/SisBase/titulos/sisbase01_01.html'
     success_url = reverse_lazy('sistemas:sisbase01_01')
 
+#sisbase01_01_b
+class TabelaSis1CreateView_b(CreateView):
+    model = TabelaSis1
+    form_class = TabelaSis2Form_b
+    template_name = 'sistemas/SisBase/titulos/sisbase01_01_b.html'
+    success_url = reverse_lazy('sistemas:sisbase01_01')
+    extra_context ={'chave':'valor'}
 
 #sisbase01_02
 class TabelaSis2CreateView(CreateView):

@@ -28,21 +28,19 @@
     </h2>
     <p>
         Para definir métodos em um modelo Django, basta adicionar métodos dentro da classe de modelo. Esses métodos podem ser usados para realizar operações específicas em instâncias de modelos, como cálculos, formatação de dados, ou manipulações mais complexas.
-    </p>
-    <pre>
-<u>models.py</u>
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<u style="color: #66d9ef;">models.py</u>
 <code>
-from django.db import models
-
-class Produto(models.Model):
-    nome = models.CharField(max_length=100)
-    preco = models.DecimalField(max_digits=10, decimal_places=2)
-    desconto = models.DecimalField(max_digits=5, decimal_places=2, default=0.0)
-
-    def preco_com_desconto(self):
-        return self.preco * (1 - self.desconto / 100)
+<span style="color: #66d9ef;">from</span> django.db <span style="color: #66d9ef;">import</span> models
+<span style="color: #66d9ef;">class</span> Produto(models.Model):
+    nome = models.CharField(max_length=<span style="color: #ae81ff;">100</span>)
+    preco = models.DecimalField(max_digits=<span style="color: #ae81ff;">10</span>, decimal_places=<span style="color: #ae81ff;">2</span>)
+    desconto = models.DecimalField(max_digits=<span style="color: #ae81ff;">5</span>, decimal_places=<span style="color: #ae81ff;">2</span>, default=<span style="color: #ae81ff;">0.0</span>)
+    
+    <span style="color: #66d9ef;">def</span> preco_com_desconto(self):
+        <span style="color: #66d9ef;">return</span> self.preco * (<span style="color: #ae81ff;">1</span> - self.desconto / <span style="color: #ae81ff;">100</span>)
 </code>
-    </pre>
+</pre>
     <p>
         No exemplo acima, <code>preco_com_desconto</code> é um método definido no modelo <code>Produto</code> que calcula o preço do produto após aplicar um desconto.
     </p>

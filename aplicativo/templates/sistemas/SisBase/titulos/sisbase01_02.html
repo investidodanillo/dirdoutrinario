@@ -10,27 +10,29 @@
     <h1>Título</h1>
     <p>
         texto1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-    </p>
     <pre>
-<u>models.py</u>
-<code>
-# Exemplo de relacionamento OneToOneField (Um para Um)
-class TabelaSis2(models.Model):  
-    Campo1 = models.TextField(blank=True)
-    Campo2 = models.TextField(blank=True)
+    <u>models.py</u>
+    <code>
+    <span style="color:#569cd6;"># Exemplo de relacionamento OneToOneField (Um para Um)</span>
+    <span style="color:#4ec9b0;">class</span> <span style="color:#dcdcaa;">TabelaSis2</span>(models.Model):  
+        <span style="color:#9cdcfe;">Campo1</span> = models.TextField(blank=<span style="color:#569cd6;">True</span>)
+        <span style="color:#9cdcfe;">Campo2</span> = models.TextField(blank=<span style="color:#569cd6;">True</span>)
 
-    def __str__(self):
-        return f"TabelaSis2: {self.Campo1}"
+        <span style="color:#4ec9b0;">def</span> <span style="color:#dcdcaa;">__str__</span>(<span style="color:#9cdcfe;">self</span>):
+            <span style="color:#569cd6;">return</span> <span style="color:#ce9178;">f"TabelaSis2: {self.Campo1}"</span>
 
-class TabelaSis3(models.Model):
-    Campo1 = models.OneToOneField('TabelaSis2', on_delete=models.CASCADE, related_name='relacionado')
-    Campo2 = models.TextField()
+    <span style="color:#4ec9b0;">class</span> <span style="color:#dcdcaa;">TabelaSis3</span>(models.Model):
+        <span style="color:#9cdcfe;">Campo1</span> = models.OneToOneField(
+            <span style="color:#ce9178;">'TabelaSis2'</span>, 
+            on_delete=models.CASCADE, 
+            related_name=<span style="color:#ce9178;">'relacionado'</span>
+        )
+        <span style="color:#9cdcfe;">Campo2</span> = models.TextField()
 
-    def __str__(self):
-        return f"TabelaSis3 relacionada a {self.Campo1.Campo1}"
-</code>
-</pre>
-
+        <span style="color:#4ec9b0;">def</span> <span style="color:#dcdcaa;">__str__</span>(<span style="color:#9cdcfe;">self</span>):
+            <span style="color:#569cd6;">return</span> <span style="color:#ce9178;">f"TabelaSis3 relacionada a {self.Campo1.Campo1}"</span>
+    </code>
+    </pre>
 
     <p>
         texto2 xxxxxxxxxxxx
@@ -99,125 +101,126 @@ class TabelaSis3(models.Model):
     </ul>
 <p>
     <a href="http://127.0.0.1:8000/sisbase01_03/">http://127.0.0.1:8000/sisbase01_03/</a></p>
-<div>
-<pre><u>models.py</u>
+    <div>
+        <pre>
+<u>models.py</u>
 <code>
-from django.db import models
+<span style="color:#569cd6;">from</span> django.db <span style="color:#569cd6;">import</span> models
 
-class <span style="color:#dda0dd;"><strong>TabelaSis3</strong></span>(models.Model):
-    Campo1 = models.CharField(max_length=100)
+<span style="color:#4ec9b0;">class</span> <span style="color:#dcdcaa;">TabelaSis3</span>(models.Model):
+    Campo1 = models.CharField(max_length=<span style="color:#b5cea8;">100</span>)
 
-    def __str__(self):
-        return self.Campo1
+    <span style="color:#4ec9b0;">def</span> <span style="color:#dcdcaa;">__str__</span>(<span style="color:#9cdcfe;">self</span>):
+        <span style="color:#569cd6;">return</span> <span style="color:#ce9178;">self.Campo1</span>
 
-class <span style="color:#dda0dd;"><strong>TabelaSis4</strong></span>(models.Model):
-    Campo1 = models.CharField(max_length=200)
-    Campo2 = models.<span style="color:#f0f8ff;"><strong>OneToOneField</strong></span>(<span style="color:#fff0f5;"><strong>TabelaSis3</strong></span>, on_delete=models.CASCADE, <span style="color:#ffffe0;"><strong>related_name</strong></span>=&#39;relacionados_TabelaSis4&#39;)
+<span style="color:#4ec9b0;">class</span> <span style="color:#dcdcaa;">TabelaSis4</span>(models.Model):
+    Campo1 = models.CharField(max_length=<span style="color:#b5cea8;">200</span>)
+    Campo2 = models.<strong><span style="color:#ff0000;">OneToOneField</span></strong>(<span style="color:#dcdcaa;">TabelaSis3</span>, on_delete=models.CASCADE, elated_name=<span style="color:#ce9178;">&#39;relacionados_TabelaSis4&#39;</span>)
 
-    def __str__(self):
-        return self.Campo1
-    
-class <span style="color:#dda0dd;"><strong>TabelaSis5</strong></span>(models.Model):
-    Campo1 = models.CharField(max_length=200)
-    Campo2 = models.<span style="color:#f0f8ff;"><strong>OneToOneField</strong></span>(<span style="color:#fff0f5;"><strong>TabelaSis3</strong></span>, on_delete=models.CASCADE, <span style="color:#ffffe0;"><strong>related_name</strong></span>=&#39;relacionados_TabelaSis5&#39;)
+    <span style="color:#4ec9b0;">def</span> <span style="color:#dcdcaa;">__str__</span>(<span style="color:#9cdcfe;">self</span>):
+        <span style="color:#569cd6;">return</span> <span style="color:#ce9178;">self.Campo1</span>
 
-    def __str__(self):
-        return self.Campo1
+<span style="color:#4ec9b0;">class</span> <span style="color:#dcdcaa;">TabelaSis5</span>(models.Model):
+    Campo1 = models.CharField(max_length=<span style="color:#b5cea8;">200</span>)
+    Campo2 = models.<strong><span style="color:#ff0000;">OneToOneField</span></strong>( <span style="color:#dcdcaa;">TabelaSis3</span>, on_delete=models.CASCADE, related_name=<span style="color:#ce9178;">&#39;relacionados_TabelaSis5&#39;</span>)
 
-class <span style="color:#dda0dd;"><strong>TabelaSis6</strong></span>(models.Model):
-    Campo1 = models.CharField(max_length=200)
-    Campo2 = models.<span style="color:#f0f8ff;"><strong>OneToOneField</strong></span>(<span style="color:#fff0f5;"><strong>TabelaSis3</strong></span>, on_delete=models.CASCADE, <span style="color:#ffffe0;"><strong>related_name</strong></span>=&#39;relacionados_TabelaSis6&#39;)
+    <span style="color:#4ec9b0;">def</span> <span style="color:#dcdcaa;">__str__</span>(<span style="color:#9cdcfe;">self</span>):
+        <span style="color:#569cd6;">return</span> <span style="color:#ce9178;">self.Campo1</span>
 
-    def __str__(self):
-        return self.Campo1
+<span style="color:#4ec9b0;">class</span> <span style="color:#dcdcaa;">TabelaSis6</span>(models.Model):
+    Campo1 = models.CharField(max_length=<span style="color:#b5cea8;">200</span>)
+    Campo2 = models.<strong><span style="color:#ff0000;">OneToOneField</span></strong>(<span style="color:#dcdcaa;">TabelaSis3</span>, on_delete=models.CASCADE, related_name=<span style="color:#ce9178;">&#39;relacionados_TabelaSis6&#39;</span>)
+
+    <span style="color:#4ec9b0;">def</span> <span style="color:#dcdcaa;">__str__</span>(<span style="color:#9cdcfe;">self</span>):
+        <span style="color:#569cd6;">return</span> <span style="color:#ce9178;">self.Campo1</span>
 </code>
 </pre>
-</div>
+    </div>
 .
 <div>
     <pre>
 <u>Views.py</u>
 <code>
-from django.shortcuts import render, redirect
-from django.views import View
-from django.urls import reverse_lazy
-from .forms import TabelaSis3Form, TabelaSis4Form, TabelaSis5Form, TabelaSis6Form
-from .models import TabelaSis3
+<span style="color:#569cd6;">from</span> django.shortcuts <span style="color:#569cd6;">import</span> render, redirect
+<span style="color:#569cd6;">from</span> django.views <span style="color:#569cd6;">import</span> View
+<span style="color:#569cd6;">from</span> django.urls <span style="color:#569cd6;">import</span> reverse_lazy
+<span style="color:#569cd6;">from</span> .forms <span style="color:#569cd6;">import</span> TabelaSis3Form, TabelaSis4Form, TabelaSis5Form, TabelaSis6Form
+<span style="color:#569cd6;">from</span> .models <span style="color:#569cd6;">import</span> TabelaSis3
 
-class MultiFormView(View):
-    template_name = &#39;sistemas/SisBase/titulos/sisbase01_03.html&#39;
-    def get(self, request):
+<span style="color:#4ec9b0;">class</span> <span style="color:#dcdcaa;">MultiFormView</span>(View):
+    template_name = <span style="color:#ce9178;">'sistemas/SisBase/titulos/sisbase01_03.html'</span>
+
+    <span style="color:#4ec9b0;">def</span> <span style="color:#dcdcaa;">get</span>(<span style="color:#9cdcfe;">self</span>, request):
         context = {
-            &#39;form_3&#39;: TabelaSis3Form(), # Formul&aacute;rio 
-            &#39;form_4&#39;: TabelaSis4Form(), # Formul&aacute;rio
-            &#39;form_5&#39;: TabelaSis5Form(), # Formul&aacute;rio
-            &#39;form_6&#39;: TabelaSis6Form(), # Formul&aacute;rio
-            }
-        return render(request, self.template_name, context)
+            <span style="color:#ce9178;">'form_3'</span>: TabelaSis3Form(),  <span style="color:#6a9955;"># Formulário</span>
+            <span style="color:#ce9178;">'form_4'</span>: TabelaSis4Form(),  <span style="color:#6a9955;"># Formulário</span>
+            <span style="color:#ce9178;">'form_5'</span>: TabelaSis5Form(),  <span style="color:#6a9955;"># Formulário</span>
+            <span style="color:#ce9178;">'form_6'</span>: TabelaSis6Form(),  <span style="color:#6a9955;"># Formulário</span>
+        }
+        <span style="color:#569cd6;">return</span> render(request, <span style="color:#9cdcfe;">self</span>.template_name, context)
 
-    def post(self, request):
-            &quot;&quot;&quot;Verifica qual formul&aacute;rio foi enviado e o salva individualmente&quot;&quot;&quot;
-            if &#39;save_form_3&#39; in request.POST:
-                form_3 = TabelaSis3Form(request.POST)
-                if form_3.is_valid():
-                    form_3.save()
-                return redirect(reverse_lazy(&#39;sistemas:sisbase01_03&#39;))
+    <span style="color:#4ec9b0;">def</span> <span style="color:#dcdcaa;">post</span>(<span style="color:#9cdcfe;">self</span>, request):
+        <span style="color:#6a9955;">"""Verifica qual formulário foi enviado e o salva individualmente"""</span>
+        <span style="color:#569cd6;">if</span> <span style="color:#ce9178;">'save_form_3'</span> <span style="color:#569cd6;">in</span> request.POST:
+            form_3 = TabelaSis3Form(request.POST)
+            <span style="color:#569cd6;">if</span> form_3.is_valid():
+                form_3.save()
+            <span style="color:#569cd6;">return</span> redirect(reverse_lazy(<span style="color:#ce9178;">'sistemas:sisbase01_03'</span>))
 
-            elif &#39;save_multi_forms&#39; in request.POST:
-                form_4 = TabelaSis4Form(request.POST)
-                form_5 = TabelaSis5Form(request.POST)
-                form_6 = TabelaSis6Form(request.POST)
+        <span style="color:#569cd6;">elif</span> <span style="color:#ce9178;">'save_multi_forms'</span> <span style="color:#569cd6;">in</span> request.POST:
+            form_4 = TabelaSis4Form(request.POST)
+            form_5 = TabelaSis5Form(request.POST)
+            form_6 = TabelaSis6Form(request.POST)
 
-                if form_4.is_valid():
-                   form_4.save()
-               if form_5.is_valid():
-                   form_5.save()
-                if form_6.is_valid():
-                   form_6.save()
+            <span style="color:#569cd6;">if</span> form_4.is_valid():
+                form_4.save()
+            <span style="color:#569cd6;">if</span> form_5.is_valid():
+                form_5.save()
+            <span style="color:#569cd6;">if</span> form_6.is_valid():
+                form_6.save()
 
-                return redirect(reverse_lazy(&#39;sistemas:sisbase01_03&#39;))
+            <span style="color:#569cd6;">return</span> redirect(reverse_lazy(<span style="color:#ce9178;">'sistemas:sisbase01_03'</span>))
 
-        return redirect(reverse_lazy(&#39;sistemas:sisbase01_03&#39;))
-
+        <span style="color:#569cd6;">return</span> redirect(reverse_lazy(<span style="color:#ce9178;">'sistemas:sisbase01_03'</span>))
 </code>
 </pre>
 </div>
-<p>
-    .</p>
+
+
 <div>
     <pre>
 <code>
-from django import forms
-from aplicativo.models.modelSisBase import(
+<span style="color:#569cd6;">from</span> django <span style="color:#569cd6;">import</span> forms
+<span style="color:#569cd6;">from</span> aplicativo.models.modelSisBase <span style="color:#569cd6;">import</span> (
     TabelaSis1, TabelaSis2,
     TabelaSis3, TabelaSis4, TabelaSis5, TabelaSis6,
-    )
-class TabelaSis3Form(forms.ModelForm):
-    class Meta:
+)
+
+<span style="color:#4ec9b0;">class</span> <span style="color:#dcdcaa;">TabelaSis3Form</span>(forms.ModelForm):
+    <span style="color:#4ec9b0;">class</span> Meta:
         model = TabelaSis3
-        fields = [&#39;Campo1&#39;]
+        fields = [<span style="color:#ce9178;">'Campo1'</span>]
 
-class TabelaSis4Form(forms.ModelForm):
-    class Meta:
+<span style="color:#4ec9b0;">class</span> <span style="color:#dcdcaa;">TabelaSis4Form</span>(forms.ModelForm):
+    <span style="color:#4ec9b0;">class</span> Meta:
         model = TabelaSis4
-        fields = [&#39;Campo1&#39;, &#39;Campo2&#39;]
-class TabelaSis5Form(forms.ModelForm):
-    class Meta:
+        fields = [<span style="color:#ce9178;">'Campo1'</span>, <span style="color:#ce9178;">'Campo2'</span>]
+
+<span style="color:#4ec9b0;">class</span> <span style="color:#dcdcaa;">TabelaSis5Form</span>(forms.ModelForm):
+    <span style="color:#4ec9b0;">class</span> Meta:
         model = TabelaSis5
-        fields = [&#39;Campo1&#39;, &#39;Campo2&#39;]
-class TabelaSis6Form(forms.ModelForm):
-    class Meta:
+        fields = [<span style="color:#ce9178;">'Campo1'</span>, <span style="color:#ce9178;">'Campo2'</span>]
+
+<span style="color:#4ec9b0;">class</span> <span style="color:#dcdcaa;">TabelaSis6Form</span>(forms.ModelForm):
+    <span style="color:#4ec9b0;">class</span> Meta:
         model = TabelaSis6
-        fields = [&#39;Campo1&#39;, &#39;Campo2&#39;]
-
-
+        fields = [<span style="color:#ce9178;">'Campo1'</span>, <span style="color:#ce9178;">'Campo2'</span>]
 </code>
 </pre>
 </div>
-<p>
-    &nbsp;</p>
-
 </div>
+
+
 
 
 

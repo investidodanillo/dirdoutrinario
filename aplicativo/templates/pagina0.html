@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>PYTHON e DJANGO</title>
+{% endblock %}
+
+{% block content %}
+
+<!-- Link para o CSS da página -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+
+<div class="container">
+    <h1>PÁGINA</h1>
+
+    <p>INDEX principal da página</p>
+
+    <pre class="code-block">
+<u>proimpt para colorir</u>
+<code>
+Preciso que essa parte selecionada seja colorida com cores claras para melhor leitura do código. Eu preciso que o código python fique beautify, formatado e colorido para identificar melhor os elementos do código. semelhante ao que o site https://codebeautify.org/python-formatter-beautifier faz
+</code>
+    </pre>
+
+    <pre class="code-block">
+<u>views</u>
+<code>
+
+</code>
+    </pre>
+
+    <p>Texto adicional</p>
+
+    <div>
+        <a href="{% url 'estudos:sumario_inicio_View' %}" class="myButton">TABELA</a>
+    </div>
+</div>
+
+<!-- Botão flutuante no canto inferior direito -->
+<div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+    <button onclick="abrirModal()">Abrir Modal</button>
+</div>
+
+<!-- O Modal -->
+<div id="meuModal" style="display:none; position:fixed; top:20%; left:30%; width:40%; padding:20px; background:white; border:1px solid black; box-shadow: 0px 0px 10px gray; z-index: 999;">
+    <h2>TREINE O CÓDIGO</h2>
+    <form>
+        <textarea id="message" name="message" rows="10" cols="70"></textarea>
+    </form>
+    <br>
+    <button onclick="fecharModal()">Fechar</button>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/modal.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,371 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'shell\ShellPlus\titulos\base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+
+{% block titudos %}
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+
+<div class="container">
+    <h1>
+        Django Shell Plus e IPython</h1>
+    <div class="container">
+        <p>
+            O <strong>Django </strong>&nbsp;&eacute; uma extens&atilde;o do Django fornecida pelo pacote <strong>django-extensions</strong>. Ele melhora a experi&ecirc;ncia de intera&ccedil;&atilde;o com o shell do Django, oferecendo alguns recursos adicionais que n&atilde;o est&atilde;o dispon&iacute;veis no shell padr&atilde;o do Django.&nbsp;</p>
+        <h3>
+            Shell Plus:</h3>
+        <p>
+            &Eacute; uma extens&atilde;o do Django fornecida pelo pacote <strong data-end="297" data-start="276">django-extensions</strong>. Ele melhora a experi&ecirc;ncia de intera&ccedil;&atilde;o com o shell do Django, oferecendo alguns recursos adicionais que n&atilde;o est&atilde;o dispon&iacute;veis no shell padr&atilde;o do Django. Aqui est&atilde;o alguns dos principais benef&iacute;cios:</p>
+        <ul>
+            <li>
+                <strong>Importa&ccedil;&atilde;o Autom&aacute;tica de Modelos</strong>: Quando voc&ecirc; usa o <strong>shell_plus</strong>, n&atilde;o precisa importar manualmente seus modelos e outras classes. Isso economiza tempo, pois todos os modelos definidos em seu projeto s&atilde;o carregados automaticamente.</li>
+            <li>
+                <strong>Acesso Direto ao Banco de Dados</strong>: Assim que voc&ecirc; entra no shell, voc&ecirc; j&aacute; pode interagir com o banco de dados, executar consultas, inserir e editar dados de maneira r&aacute;pida.</li>
+            <li>
+                <strong>Suporte a Comandos de Linha de Comando</strong>: O <strong>shell_plus</strong> tamb&eacute;m oferece a capacidade de usar comandos de linha de comando diretamente dentro do shell, o que facilita a execu&ccedil;&atilde;o de tarefas administrativas.</li>
+        </ul>
+        <h3>
+            IPython:&nbsp;</h3>
+        <p>
+            &Eacute; um shell interativo para Python que oferece uma s&eacute;rie de recursos avan&ccedil;ados para desenvolvedores. Quando combinado com o Django, ele torna o shell muito mais poderoso, proporcionando um ambiente mais rico e f&aacute;cil de usar.</p>
+        <ul>
+            <li>
+                <strong>Comandos M&aacute;gicos</strong>: O IPython oferece comandos m&aacute;gicos (prefixados com % ou %%), que permitem executar tarefas de forma mais simples. Por exemplo, o comando %run permite executar scripts diretamente no shell.</li>
+            <li>
+                <strong>Hist&oacute;rico Interativo</strong>: O IPython mant&eacute;m um hist&oacute;rico completo das sess&otilde;es de comando, facilitando a navega&ccedil;&atilde;o e repeti&ccedil;&atilde;o de comandos anteriores.</li>
+            <li>
+                <strong>Autocompletar e Sugest&otilde;es de C&oacute;digo</strong>: O IPython possui um sistema de autocompletar muito mais eficiente, o que facilita a escrita de c&oacute;digo sem erros, especialmente em sess&otilde;es interativas.</li>
+            <li>
+                <strong>Melhor Formata&ccedil;&atilde;o de Sa&iacute;das</strong>: Ele formata melhor as sa&iacute;das, tornando-as mais leg&iacute;veis, como por exemplo, ao imprimir objetos ou listas complexas.</li>
+        </ul>
+        <h2>
+            Como usar</h2>
+        <h3>
+            Instalar&nbsp;<strong>Django Shell Plus</strong>:</h3>
+        <ol>
+            <li>
+                Instale o <strong>django-extensions</strong>:
+                <pre>
+<code>pip install django-extensions</code></pre>
+            </li>
+            <li>
+                Adicione <strong>&#39;django_extensions&#39;</strong> ao seu <code>INSTALLED_APPS</code> no <code>settings.py</code> do seu projeto:
+                <pre>
+<code>INSTALLED_APPS = [
+# outros apps
+&#39;django_extensions&#39;,
+]</code></pre>
+            </li>
+            <li>
+                Agora, no terminal, voc&ecirc; pode usar o comando <strong>python manage.py shell_plus</strong> para iniciar o shell com todas as funcionalidades aprimoradas.</li>
+        </ol>
+        <h3>
+            Instalar IPython</h3>
+        <ol>
+            <li>
+                Instale o <strong>IPython</strong>:
+                <pre>
+<code>pip install ipython</code></pre>
+            </li>
+            <li>
+                Ap&oacute;s a instala&ccedil;&atilde;o, ao rodar <code>python manage.py shell_plus</code>, o Django usar&aacute; o <strong>IPython</strong> como backend do shell, proporcionando todos os recursos avan&ccedil;ados.</li>
+        </ol>
+        <h2>
+            Ambiente shell_plus:</h2>
+        <p>
+            No shell interativo (<code data-end="280" data-start="256">python manage.py shell</code> ou <code data-end="296" data-start="284">shell_plus</code>), <strong data-end="343" data-start="299">voc&ecirc; deve digitar apenas comandos Python</strong>,</p>
+        <div>
+            <pre>
+<u>TERMINAL</u>
+<code>
+python manage.py shell_plus
+</code>
+</pre>
+        </div>
+        <h2>
+            Ambiente IPython</h2>
+        <div>
+            <pre>
+<u>TERMINAL</u>
+<code>
+python manage.py shell -i ipython</code></pre>
+        </div>
+        <p>
+            Esse comando inicia um shell interativo com todos os seus models e configura&ccedil;&otilde;es Django j&aacute; importados automaticamente, o que facilita bastante o desenvolvimento e testes r&aacute;pidos.</p>
+        <h2>
+            Aambiente P<strong data-end="53" data-start="24"><code data-end="38" data-start="26">shell_plus</code> com IPython`</strong>, use:</h2>
+        <div>
+            <pre>
+<u>TERMINAL</u>
+<code>
+python manage.py shell_plus --ipython
+</code>
+</pre>
+        </div>
+        <ul>
+            <li data-end="258" data-start="124">
+                <p data-end="258" data-start="126">
+                    <strong>shell_plus &rarr;</strong> ativa o shell interativo do pacote django-extensions, que importa automaticamente os models e outras conveni&ecirc;ncias.</p>
+            </li>
+            <li data-end="398" data-start="259">
+                <p data-end="398" data-start="261">
+                    <strong>--ipython &rarr;</strong> especifica que o shell deve usar o IPython como interpretador, com recursos como autocompletar, cores e hist&oacute;rico avan&ccedil;ado.</p>
+            </li>
+        </ul>
+        <p>
+            &nbsp;</p>
+        <h2>
+            <strong data-end="1376" data-start="1321">Criar scripts <code data-end="1342" data-start="1337">.py</code> em vez de digitar tudo no shell</strong></h2>
+        <p data-end="1436" data-start="1377">
+            Crie um arquivo como <code data-end="1408" data-start="1398">teste.py</code> dentro da pasta do projeto:</p>
+        <div>
+            <pre style="background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto;">
+    <u style="color: #007acc; font-weight: bold;">python manage.py shell -i ipython</u>
+    <code style="color: #333;">
+    <span style="color: #008000; font-weight: bold;">from</span> aplicativo.models.models <span style="color: #008000; font-weight: bold;">import</span> Tabela1
+
+    <span style="color: #0000ff; font-weight: bold;">for</span> item <span style="color: #008000; font-weight: bold;">in</span> Tabela1.objects.all():
+        <span style="color: #0000ff;">print</span>(item)
+    </code>
+    </pre>
+        </div>
+        </div>
+        <p data-end="1436" data-start="1377">
+            <u>E execute com:</u></p>
+        <div>
+<pre style="background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto; color: #333;">
+<code style="color: #333;">
+<span style="color: #008000; font-weight: bold;">python</span> manage.py shell &lt; teste.py
+</code>
+</pre>
+        </div>
+        <div>
+            &Eacute; um comando de terminal, usado fora do shell do Python &mdash; ou seja, ele deve ser digitado diretamente no PowerShell, CMD, terminal Linux ou similar, e n&atilde;o dentro do shell do Django.</div>
+        <h2>
+            Como usar um script <code data-end="740" data-start="735">.py</code> com comandos Django</h2>
+        <div>
+            Crie um arquivo chamado <code data-end="799" data-start="789">teste.py</code> com o seguinte conte&uacute;do:</div>
+        <div>
+            &nbsp;</div>
+<div>
+<pre style="background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto; color: #333;">
+<u style="color: #007acc; font-weight: bold;">python manage.py shell_plus</u>
+<code style="color: #333;">
+<span style="color: #008000; font-weight: bold;">from</span> aplicativo.models <span style="color: #008000; font-weight: bold;">import</span> TabelaEstudosAssunto
+
+tabela = TabelaEstudosAssunto.objects.all()
+<span style="color: #0000ff; font-weight: bold;">for</span> item <span style="color: #008000; font-weight: bold;">in</span> tabela:
+    <span style="color: #0000ff;">print</span>(item)
+</code>
+</pre>
+</div>
+        <h2>
+            Conclus&atilde;o</h2>
+        <p>
+            Combinando o <strong>Django Shell Plus</strong> com o <strong>IPython</strong>, voc&ecirc; tem uma ferramenta poderosa para interagir com seu projeto Django. O <strong>Shell Plus</strong> elimina a necessidade de importar manualmente modelos e classes, enquanto o <strong>IPython</strong> oferece uma interface interativa rica, com recursos como autocompletar e hist&oacute;rico, tornando o desenvolvimento no Django mais eficiente e agrad&aacute;vel.</p>
+  
+    <p>
+        &nbsp;</p>
+    <h3 data-end="222" data-start="156">
+        📌 T&oacute;picos Essenciais sobre <code data-end="200" data-start="188">shell_plus</code> e <code data-end="212" data-start="203">IPython</code> no Django</h3>
+    <ol data-end="1992" data-start="224">
+        <li data-end="366" data-start="224">
+            <p data-end="256" data-start="227">
+                <strong data-end="254" data-start="227">O que &eacute; o <code data-end="251" data-start="239">shell_plus</code>?</strong></p>
+            <ul data-end="366" data-start="260">
+                <li data-end="315" data-start="260">
+                    <p data-end="315" data-start="262">
+                        Introdu&ccedil;&atilde;o ao comando <code data-end="313" data-start="284">python manage.py shell_plus</code></p>
+                </li>
+                <li data-end="366" data-start="319">
+                    <p data-end="366" data-start="321">
+                        Diferen&ccedil;a entre <code data-end="344" data-start="337">shell</code> padr&atilde;o e <code data-end="366" data-start="354">shell_plus</code></p>
+                </li>
+            </ul>
+        </li>
+        <li data-end="592" data-start="368">
+            <p data-end="402" data-start="371">
+                <strong data-end="400" data-start="371">Vantagens do <code data-end="398" data-start="386">shell_plus</code></strong></p>
+            <ul data-end="592" data-start="406">
+                <li data-end="459" data-start="406">
+                    <p data-end="459" data-start="408">
+                        Importa&ccedil;&atilde;o autom&aacute;tica de modelos e outros objetos</p>
+                </li>
+                <li data-end="521" data-start="463">
+                    <p data-end="521" data-start="465">
+                        Suporte a IPython, BPython e outros shells interativos</p>
+                </li>
+                <li data-end="592" data-start="525">
+                    <p data-end="592" data-start="527">
+                        Facilidade para testar c&oacute;digo e fazer consultas no banco de dados</p>
+                </li>
+            </ul>
+        </li>
+        <li data-end="733" data-start="594">
+            <p data-end="636" data-start="597">
+                <strong data-end="634" data-start="597">Instala&ccedil;&atilde;o do <code data-end="632" data-start="613">django-extensions</code></strong></p>
+            <ul data-end="733" data-start="640">
+                <li data-end="684" data-start="640">
+                    <p data-end="684" data-start="642">
+                        Comando: <code data-end="682" data-start="651">pip install django-extensions</code></p>
+                </li>
+                <li data-end="733" data-start="688">
+                    <p data-end="733" data-start="690">
+                        Adi&ccedil;&atilde;o em <code data-end="716" data-start="700">INSTALLED_APPS</code> no <code data-end="733" data-start="720">settings.py</code></p>
+                </li>
+            </ul>
+        </li>
+        <li data-end="865" data-start="735">
+            <p data-end="762" data-start="738">
+                <strong data-end="760" data-start="738">O que &eacute; o IPython?</strong></p>
+            <ul data-end="865" data-start="766">
+                <li data-end="807" data-start="766">
+                    <p data-end="807" data-start="768">
+                        Shell interativo avan&ccedil;ado para Python</p>
+                </li>
+                <li data-end="865" data-start="811">
+                    <p data-end="865" data-start="813">
+                        Suporte a autocompletar, hist&oacute;rico e formata&ccedil;&atilde;o rica</p>
+                </li>
+            </ul>
+        </li>
+        <li data-end="984" data-start="867">
+            <p data-end="897" data-start="870">
+                <strong data-end="895" data-start="870">Instala&ccedil;&atilde;o do IPython</strong></p>
+            <ul data-end="984" data-start="901">
+                <li data-end="935" data-start="901">
+                    <p data-end="935" data-start="903">
+                        Comando: <code data-end="933" data-start="912">pip install ipython</code></p>
+                </li>
+                <li data-end="984" data-start="939">
+                    <p data-end="984" data-start="941">
+                        Reconhecimento autom&aacute;tico pelo <code data-end="984" data-start="972">shell_plus</code></p>
+                </li>
+            </ul>
+        </li>
+        <li data-end="1129" data-start="986">
+            <p data-end="1030" data-start="989">
+                <strong data-end="1028" data-start="989">Autocompletar e navega&ccedil;&atilde;o com <code data-end="1026" data-start="1021">Tab</code></strong></p>
+            <ul data-end="1129" data-start="1034">
+                <li data-end="1087" data-start="1034">
+                    <p data-end="1087" data-start="1036">
+                        Como usar <code data-end="1051" data-start="1046">Tab</code> para explorar atributos e m&eacute;todos</p>
+                </li>
+                <li data-end="1129" data-start="1091">
+                    <p data-end="1129" data-start="1093">
+                        Acesso r&aacute;pido &agrave; estrutura do projeto</p>
+                </li>
+            </ul>
+        </li>
+        <li data-end="1268" data-start="1131">
+            <p data-end="1168" data-start="1134">
+                <strong data-end="1166" data-start="1134">Execu&ccedil;&atilde;o de scripts no shell</strong></p>
+            <ul data-end="1268" data-start="1172">
+                <li data-end="1215" data-start="1172">
+                    <p data-end="1215" data-start="1174">
+                        Uso do comando m&aacute;gico <code data-end="1202" data-start="1196">%run</code> do IPython</p>
+                </li>
+                <li data-end="1268" data-start="1219">
+                    <p data-end="1268" data-start="1221">
+                        Execu&ccedil;&atilde;o de arquivos <code data-end="1247" data-start="1242">.py</code> diretamente no shell</p>
+                </li>
+            </ul>
+        </li>
+        <li data-end="1421" data-start="1270">
+            <p data-end="1315" data-start="1273">
+                <strong data-end="1313" data-start="1273">Consultas e testes no banco de dados</strong></p>
+            <ul data-end="1421" data-start="1319">
+                <li data-end="1380" data-start="1319">
+                    <p data-end="1380" data-start="1321">
+                        Uso de <code data-end="1349" data-start="1328">Model.objects.all()</code>, <code data-end="1362" data-start="1351">.filter()</code>, <code data-end="1372" data-start="1364">.get()</code>, etc.</p>
+                </li>
+                <li data-end="1421" data-start="1384">
+                    <p data-end="1421" data-start="1386">
+                        Testes r&aacute;pidos de regras de neg&oacute;cio</p>
+                </li>
+            </ul>
+        </li>
+        <li data-end="1538" data-start="1423">
+            <p data-end="1462" data-start="1426">
+                <strong data-end="1460" data-start="1426">Depura&ccedil;&atilde;o e testes interativos</strong></p>
+            <ul data-end="1538" data-start="1466">
+                <li data-end="1497" data-start="1466">
+                    <p data-end="1497" data-start="1468">
+                        Testar fun&ccedil;&otilde;es isoladamente</p>
+                </li>
+                <li data-end="1538" data-start="1501">
+                    <p data-end="1538" data-start="1503">
+                        Ver resultados de forma incremental</p>
+                </li>
+            </ul>
+        </li>
+        <li data-end="1732" data-start="1540">
+            <p data-end="1581" data-start="1544">
+                <strong data-end="1579" data-start="1544">Dicas pr&aacute;ticas de produtividade</strong></p>
+            <ul data-end="1732" data-start="1586">
+                <li data-end="1630" data-start="1586">
+                    <p data-end="1630" data-start="1588">
+                        Usar <code data-end="1605" data-start="1593">shell_plus</code> como sandbox de testes</p>
+                </li>
+                <li data-end="1680" data-start="1635">
+                    <p data-end="1680" data-start="1637">
+                        Salvar trechos de c&oacute;digo &uacute;teis para reuso</p>
+                </li>
+                <li data-end="1732" data-start="1685">
+                    <p data-end="1732" data-start="1687">
+                        Uso com <code data-end="1703" data-start="1695">dotenv</code> ou configura&ccedil;&otilde;es de ambiente</p>
+                </li>
+            </ul>
+        </li>
+        <li data-end="1897" data-start="1734">
+            <p data-end="1772" data-start="1738">
+                <strong data-end="1770" data-start="1738">Erros comuns e como resolver</strong></p>
+            <ul data-end="1897" data-start="1777">
+                <li data-end="1807" data-start="1777">
+                    <p data-end="1807" data-start="1779">
+                        Problemas com depend&ecirc;ncias</p>
+                </li>
+                <li data-end="1861" data-start="1812">
+                    <p data-end="1861" data-start="1814">
+                        <code data-end="1859" data-start="1814">django.core.exceptions.ImproperlyConfigured</code></p>
+                </li>
+                <li data-end="1897" data-start="1866">
+                    <p data-end="1897" data-start="1868">
+                        Conflitos no <code data-end="1897" data-start="1881">INSTALLED_APPS</code></p>
+                </li>
+            </ul>
+        </li>
+        <li data-end="1992" data-start="1899">
+            <p data-end="1943" data-start="1903">
+                <strong data-end="1941" data-start="1903">Alternativas ao IPython (opcional)</strong></p>
+            <ul data-end="1992" data-start="1948">
+                <li data-end="1959" data-start="1948">
+                    <p data-end="1959" data-start="1950">
+                        BPython</p>
+                </li>
+                <li data-end="1976" data-start="1964">
+                    <p data-end="1976" data-start="1966">
+                        PtPython</p>
+                </li>
+                <li data-end="1992" data-start="1981">
+                    <p data-end="1992" data-start="1983">
+                        Rich REPL</p>
+                </li>
+            </ul>
+        </li>
+    </ol>
+    <hr data-end="1997" data-start="1994" />
+    <p data-end="2064" data-start="1999">
+        &nbsp;</p>
+    <p>
+        &nbsp;</p>
+    <p>
+        &nbsp;</p>
+    <p>
+        &nbsp;</p>
+    <p>
+        &nbsp;</p>
+</div>
+
+{% endblock titudos %}

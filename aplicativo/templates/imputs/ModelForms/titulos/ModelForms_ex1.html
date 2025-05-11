@@ -1,6 +1,12 @@
+{% load static %}  <!-- Carregar arquivos estáticos -->
+
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/forms.css' %}">
+
 <h1>ModelForms_ex1 cadastro</h1>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}  <!-- Renderiza os campos do formulário como parágrafos -->
-    <button type="submit">Salvar</button>
+    <button type="submit" class="btn btn-primary">Salvar</button>
 </form>

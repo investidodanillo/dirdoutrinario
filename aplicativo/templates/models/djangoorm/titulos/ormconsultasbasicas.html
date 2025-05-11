@@ -1,52 +1,12 @@
-{% extends 'models/djangoorm/titulos/base.html' %}
+{% extends 'models\djangoorm\titulos\base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->  
+ {% block titudos %}
 
-    
-
-    
-    {% block titudos %}
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
-        <h1>CONSULTAS BÁSICAS NO DJANGO ORM</h1>
+        <h1>ORM: CONSULTAS BÁSICAS NO DJANGO ORM</h1>
         <p>O Django ORM facilita a interação com o <strong>banco de dados</strong> usando classes e métodos, permitindo realizar consultas de maneira simples e intuitiva.</p>
         
         <p><strong>Métodos essenciais:</strong></p>
@@ -62,22 +22,21 @@
         <p>O método <code>all()</code> retorna <strong>todos os registros de um modelo</strong>. Ele é geralmente usado quando se deseja obter todos os objetos de uma tabela.</p>
         <p>Exemplo:</p>
         <p>Aqui, a variável <code>produtos</code> conterá uma queryset com todos os registros da tabela <strong>Produto</strong>.</p>
-<pre>
-<u>aplicativo/views/modelsview/ModelsView.py</u>
-<code>    
- from aplicativo.models.modelModelsViews import Produto3
+<pre style="background-color: #f4f4f4; color: #333; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<u style="color: #007acc;">aplicativo/views/modelsview/ModelsView.py</u>
+<code style="font-family: Consolas, 'Courier New', monospace; font-size: 20px;">
+<span style="color: #008000;">from</span> aplicativo.models.modelModelsViews <span style="color: #008000;">import</span> Produto3
 
- def exemplo1_orm(request):
-     # Consulta todos os produtos no banco de dados
-     produtos = Produto3.objects.all()
- 
-     # Renderiza o template e passa os produtos como contexto
-     return render(
-        request, 
-        'models/djangoorm/titulos/exemplo1_orm.html', 
-        {'produtos': produtos}
-        )
-        
+<span style="color: #0000ff;">def</span> exemplo1_orm(request):
+    <span style="color: #008000;"># Consulta todos os produtos no banco de dados</span>
+    produtos = Produto3.objects.all()
+
+    <span style="color: #008000;"># Renderiza o template e passa os produtos como contexto</span>
+    <span style="color: #0000ff;">return</span> render(
+        request,
+        <span style="color: #a31515;">'models/djangoorm/titulos/exemplo1_orm.html'</span>,
+        {<span style="color: #a31515;">'produtos'</span>: produtos}
+    )
 </code>
 </pre>
 <a href="http://127.0.0.1:8000/exemplo1_orm/">exemplo1_orm</a>
@@ -88,19 +47,21 @@
         <p>O método <code>filter()</code> é usado para realizar consultas baseadas em critérios específicos. Ele retorna uma <strong>queryset</strong> contendo todos os registros que atendem às condições fornecidas.</p>
         <p>Exemplo:</p>
         <p>O código a seguir retorna todos os produtos cujo preço (<code>preco</code>) seja maior que 50. Observe o uso do lookup <code>__gt</code> (greater than, ou maior que).</p>
-<pre>
-<u>aplicativo/views/modelsview/ModelsView.py</u>
-<code>    
-from aplicativo.models.modelModelsViews import Produto3
+<pre style="background-color: #f4f4f4; color: #333; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<u style="color: #007acc;">aplicativo/views/modelsview/ModelsView.py</u>
+<code style="font-family: Consolas, 'Courier New', monospace; font-size: 20px;">
+<span style="color: #008000;">from</span> aplicativo.models.modelModelsViews <span style="color: #008000;">import</span> Produto3
 
-def exemplo2_orm(request):
+<span style="color: #0000ff;">def</span> exemplo2_orm(request):
+    <span style="color: #008000;"># Filtra produtos com preço maior que 2</span>
     produtos_filtrados = Produto3.objects.filter(preco__gt=2)
-    return render(
+    
+    <span style="color: #0000ff;">return</span> render(
         request, 
-        'models/djangoorm/titulos/exemplo2_orm.html', 
-        {'produtos2': produtos_filtrados}
+        <span style="color: #a31515;">'models/djangoorm/titulos/exemplo2_orm.html'</span>, 
+        {<span style="color: #a31515;">'produtos2'</span>: produtos_filtrados}
     )
-</code>  
+</code>
 </pre>
 <a href="http://127.0.0.1:8000/exemplo2_orm/">exemplo2_orm</a>
 
@@ -109,15 +70,21 @@ def exemplo2_orm(request):
         <p><strong>Atenção:</strong> <code>get()</code> deve ser usado apenas quando você tem certeza de que a consulta retornará exatamente um registro.</p>
         <p>Exemplo:</p>
         <p>Se o produto com <code>id=1</code> existir, ele será retornado. Caso contrário, uma exceção será gerada.</p>
-<pre>
-def exemplo3_orm(request):
-    # Busca um produto com o ID 1
+<pre style="background-color: #f4f4f4; color: #333; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<u style="color: #007acc;">aplicativo/views/modelsview/ModelsView.py</u>
+<code style="font-family: Consolas, 'Courier New', monospace; font-size: 14px;">
+<span style="color: #008000;">from</span> aplicativo.models.modelModelsViews <span style="color: #008000;">import</span> Produto3
+
+<span style="color: #0000ff;">def</span> exemplo3_orm(request):
+    <span style="color: #008000;"># Busca um produto com o ID 1</span>
     produtoid1 = Produto3.objects.get(id=1)
-    return render(
+    
+    <span style="color: #0000ff;">return</span> render(
         request, 
-        'models/djangoorm/titulos/exemplo3_orm.html', 
-        {'produto3': produtoid1}
-        )
+        <span style="color: #a31515;">'models/djangoorm/titulos/exemplo3_orm.html'</span>, 
+        {<span style="color: #a31515;">'produto3'</span>: produtoid1}
+    )
+</code>
 </pre>
 <a href="http://127.0.0.1:8000/exemplo3_orm/">exemplo3_orm</a>
 
@@ -162,19 +129,6 @@ def exemplo3_orm(request):
         <h2>Resumo</h2>
         <p>Esses métodos (<code>all()</code>, <code>filter()</code>, <code>get()</code>) e funções auxiliares (<code>order_by()</code>, <code>values()</code>, <code>values_list()</code>) são fundamentais para realizar consultas no Django ORM de forma eficiente e organizada. Eles permitem filtrar, ordenar e selecionar campos específicos, simplificando o processo de recuperação de dados do banco de dados.</p>
         
-<pre>
-<u>models.py</u>
-<code>
-    código
-</code>
-</pre>
-
-
-    <p>
-        texto2 xxx
-    </p>
-
-
 
 
     </div>

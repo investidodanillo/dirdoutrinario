@@ -1,49 +1,7 @@
 {% extends 'servidor\introducao\titulos\base.html' %}
-
-    
-
-    
-    {% block titudos %}
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
         <h1 data-sourcepos="1:1-1:271">
@@ -132,15 +90,15 @@
 			<strong>Exemplo de Configura&ccedil;&atilde;o (Nginx + Gunicorn):</strong></h2>
 		<ul>
 			<li data-sourcepos="35:5-35:58">
-				Nginx: O Nginx recebe as requisi&ccedil;&otilde;es dos clientes.</li>
+				<strong>Nginx</strong>: O Nginx recebe as requisi&ccedil;&otilde;es dos clientes.</li>
 			<li data-sourcepos="35:5-35:58">
-				Gunicorn: O Nginx encaminha as requisi&ccedil;&otilde;es din&acirc;micas para o Gunicorn, que executa a aplica&ccedil;&atilde;o Django.</li>
+				<strong>Gunicorn</strong>: O Nginx encaminha as requisi&ccedil;&otilde;es din&acirc;micas para o Gunicorn, que executa a aplica&ccedil;&atilde;o Django.</li>
 			<li data-sourcepos="39:5-39:98">
-				Django: A aplica&ccedil;&atilde;o Django processa as requisi&ccedil;&otilde;es e retorna as respostas para o Gunicorn.</li>
+				<strong>Django</strong>: A aplica&ccedil;&atilde;o Django processa as requisi&ccedil;&otilde;es e retorna as respostas para o Gunicorn.</li>
 			<li data-sourcepos="41:5-41:61">
-				Gunicorn: O Gunicorn envia as respostas para o Nginx.</li>
+				<strong>Gunicorn</strong>: O Gunicorn envia as respostas para o Nginx.</li>
 			<li data-sourcepos="43:5-43:59">
-				Nginx: O Nginx envia as respostas para os clientes.</li>
+				<strong>Nginx</strong>: O Nginx envia as respostas para os clientes.</li>
 		</ul>
 		<p data-sourcepos="45:1-45:16">
 			<strong>Observa&ccedil;&otilde;es:</strong></p>
@@ -150,65 +108,46 @@
 			<li data-sourcepos="48:1-49:0">
 				&Eacute; importante configurar corretamente o servidor web e o servidor de aplica&ccedil;&atilde;o para garantir o bom funcionamento da sua aplica&ccedil;&atilde;o Django em produ&ccedil;&atilde;o.</li>
 		</ul>
-		<h3>
-			Arquitetura T&iacute;pica em Produ&ccedil;&atilde;o</h3>
+		<h2>
+			Arquitetura T&iacute;pica em Produ&ccedil;&atilde;o</h2>
 		<p>
-			Em produ&ccedil;&atilde;o, &eacute; comum combinar:</p>
+			<strong>Em produ&ccedil;&atilde;o, &eacute; comum combinar:</strong></p>
 		<ol start="1">
 			<li>
 				<p>
-					Servidor de Aplica&ccedil;&atilde;o WSGI/ASGI&nbsp;(ex: Gunicorn ou Uvicorn) para executar o c&oacute;digo Django.</p>
+					<strong>Servidor de Aplica&ccedil;&atilde;o WSGI/ASGI</strong>&nbsp;(ex: Gunicorn ou Uvicorn) para executar o c&oacute;digo Django.</p>
 			</li>
 			<li>
 				<p>
-					Servidor Web Reverso&nbsp;(ex: Nginx ou Apache) para:</p>
-				<ul>
-					<li>
-						<p>
-							Gerenciar requisi&ccedil;&otilde;es HTTP/HTTPS.</p>
-					</li>
-					<li>
-						<p>
-							Servir arquivos est&aacute;ticos (CSS, JS, imagens).</p>
-					</li>
-					<li>
-						<p>
-							Balanceamento de carga.</p>
-					</li>
-					<li>
-						<p>
-							SSL/TLS (HTTPS).</p>
-					</li>
-					<li>
-						<p>
-							Cache e compress&atilde;o.</p>
-					</li>
-				</ul>
+					<strong>Servidor Web Reverso</strong>&nbsp;(ex: Nginx ou Apache) para:</p>
 			</li>
 		</ol>
-		<h3>
-			Configura&ccedil;&otilde;es Importantes no Django</h3>
+		<ul style="margin-left: 40px;">
+			<li>
+				Gerenciar requisi&ccedil;&otilde;es HTTP/HTTPS.</li>
+			<li>
+				Servir arquivos est&aacute;ticos (CSS, JS, imagens).</li>
+			<li>
+				Balanceamento de carga.</li>
+			<li>
+				SSL/TLS (HTTPS).</li>
+			<li>
+				Cache e compress&atilde;o.</li>
+		</ul>
+		<h2>
+			Configura&ccedil;&otilde;es Importantes no Django</h2>
 		<p>
 			Para garantir que a aplica&ccedil;&atilde;o funcione corretamente com um servidor web em produ&ccedil;&atilde;o:</p>
 		<ul>
 			<li>
-				<p>
-					DEBUG: Defina&nbsp;DEBUG = False&nbsp;em&nbsp;settings.py.</p>
-			</li>
+				DEBUG: Defina&nbsp;DEBUG = False&nbsp;em&nbsp;settings.py.</li>
 			<li>
-				<p>
-					ALLOWED_HOSTS: Liste os dom&iacute;nios permitidos (ex:&nbsp;[&#39;meudominio.com&#39;]).</p>
-			</li>
+				ALLOWED_HOSTS: Liste os dom&iacute;nios permitidos (ex:&nbsp;[&#39;meudominio.com&#39;]).</li>
 			<li>
-				<p>
-					Arquivos Est&aacute;ticos: Execute&nbsp;python manage.py collectstatic&nbsp;para centralizar arquivos est&aacute;ticos.</p>
-			</li>
+				Arquivos Est&aacute;ticos: Execute&nbsp;python manage.py collectstatic&nbsp;para centralizar arquivos est&aacute;ticos.</li>
 			<li>
-				<p>
-					Vari&aacute;veis de Ambiente: Use bibliotecas como&nbsp;python-dotenv&nbsp;ou&nbsp;django-environ&nbsp;para gerenciar configura&ccedil;&otilde;es sens&iacute;veis (ex: chaves de API, senhas).</p>
-			</li>
+				Vari&aacute;veis de Ambiente: Use bibliotecas como&nbsp;python-dotenv&nbsp;ou&nbsp;django-environ&nbsp;para gerenciar configura&ccedil;&otilde;es sens&iacute;veis (ex: chaves de API, senhas).</li>
 		</ul>
-
 
 
 

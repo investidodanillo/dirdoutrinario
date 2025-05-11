@@ -1,131 +1,93 @@
 {% extends 'introducao/introducao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
 
 {% block titudos %}
 
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f4f4;
-        margin: 0;
-        padding: 20px;
-    }
-    .container {
-        background-color: #fff;
-        border-radius: 8px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        padding: 10px;
-        max-width: 1000px;
-        margin: 1px auto;
-    }
-    h1 {
-        color: #333;
-        font-size: 24px;
-        border-bottom: 2px solid #ddd;
-        padding-bottom: 10px;
-    }
-    p {
-        font-size: 18px;
-        color: #666;
-        line-height: 1.6;
-    }
-    pre {
-        background-color: #272822;
-        color: #f8f8f2;
-        padding: 15px;
-        border-radius: 5px;
-        overflow: auto;
-        white-space: pre-wrap; /* Quebras de linha automáticas */
-        font-family: 'Courier New', Courier, monospace;
-    }
-    code {
-        font-family: 'Courier New', Courier, monospace;
-    }
-</style>
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
 <div class="container">
     <h1>PROJETO</h1>
     <p>
         No Django, ao iniciar um novo projeto, utilizamos o comando <strong>django-admin startproject PROJETO</strong>, que cria a <strong>estrutura básica de diretórios e arquivos</strong> necessários para o funcionamento da aplicação.
-    </p>
-
-    <pre>
-<u>$$ TERMINAL</u>
-<code>
-$ django-admin startproject PROJETO
-</code>
-</pre>
+    <pre style="background-color:#2d2d2d; color:#f8f8f2; padding:10px; border-radius:5px; overflow:auto;">
+        <u style="color:#66d9ef;">$$ TERMINAL</u>
+        <code style="font-family:monospace; color:#a6e22e;">
+            $ django-admin startproject PROJETO
+        </code>
+    </pre>
 
     <h2>Estrutura e Organização do Projeto</h2>
     <p>
         Ao rodar o comando <code>django-admin startproject PROJETO</code>, o Django cria uma pasta com o nome do projeto e uma <strong>estrutura inicial</strong> que contém um módulo de configuração com os arquivos essenciais para a configuração e execução do projeto. Vamos analisar os arquivos e pastas gerados:
     </p>
 
-    <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%">
-        <tr>
+    <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%; background-color:#f9f9f9; color:#333; font-family:monospace;">
+        <tr style="background-color:#e8e8e8; font-weight:bold;">
             <td colspan="3">DIR PROJETO/</td>
             <td>Pasta que contém o módulo principal do projeto</td>
         </tr>
         <tr>
-            <td>|</td>
-            <td colspan="2">PROJETO/</td>
+            <td style="color:#888;">|</td>
+            <td colspan="2" style="color:#005cc5;">PROJETO/</td>
             <td>Contêiner do projeto com a estrutura de configuração e arquivos principais do Django</td>
         </tr>
         <tr>
-            <td>|</td>
-            <td>|</td>
-            <td>__init__.py</td>
+            <td style="color:#888;">|</td>
+            <td style="color:#888;">|</td>
+            <td style="color:#d73a49;">__init__.py</td>
             <td>Arquivo vazio que indica ao Python que o diretório é um pacote</td>
         </tr>
         <tr>
-            <td>|</td>
-            <td>|</td>
-            <td>settings.py</td>
+            <td style="color:#888;">|</td>
+            <td style="color:#888;">|</td>
+            <td style="color:#d73a49;">settings.py</td>
             <td>Configurações para o projeto Django</td>
         </tr>
         <tr>
-            <td>|</td>
-            <td>|</td>
-            <td>urls.py</td>
+            <td style="color:#888;">|</td>
+            <td style="color:#888;">|</td>
+            <td style="color:#d73a49;">urls.py</td>
             <td>Declarações de URL para o projeto; índice do site</td>
         </tr>
         <tr>
-            <td>|</td>
-            <td>|</td>
-            <td>asgi.py</td>
+            <td style="color:#888;">|</td>
+            <td style="color:#888;">|</td>
+            <td style="color:#d73a49;">asgi.py</td>
             <td>Ponto de entrada para servidores compatíveis com ASGI</td>
         </tr>
         <tr>
-            <td>|</td>
-            <td>|</td>
-            <td>wsgi.py</td>
+            <td style="color:#888;">|</td>
+            <td style="color:#888;">|</td>
+            <td style="color:#d73a49;">wsgi.py</td>
             <td>Ponto de entrada do servidor WSGI para o projeto Django</td>
         </tr>
         <tr>
-            <td>|</td>
-            <td colspan="2">manage.py</td>
+            <td style="color:#888;">|</td>
+            <td colspan="2" style="color:#005cc5;">manage.py</td>
             <td>Utilitário de linha de comando para interagir com o projeto Django</td>
         </tr>
         <tr>
-            <td>|</td>
-            <td colspan="2">venv</td>
+            <td style="color:#888;">|</td>
+            <td colspan="2" style="color:#005cc5;">venv</td>
             <td>Ambiente virtual para gerenciar dependências do projeto</td>
         </tr>
         <tr>
-            <td>|</td>
-            <td colspan="2">requirements.txt</td>
+            <td style="color:#888;">|</td>
+            <td colspan="2" style="color:#005cc5;">requirements.txt</td>
             <td>Lista de dependências do projeto</td>
         </tr>
     </table>
-
-    <h2><strong>settings.py</strong></h2>
-    <p>
-        <strong>INSTALLED_APPS</strong>: Lista de aplicativos habilitados no projeto.<br>
-        <strong>DATABASES</strong>: Configurações do banco de dados.<br>
-        <strong>MIDDLEWARE</strong>: Lista de middlewares que processam requisições/respostas.<br>
-        <strong>TEMPLATES</strong>: Configuração dos templates usados nas views.<br>
+<div style="background-color:#2d2d2d; color:#f8f8f2; padding:10px; border-radius:5px; overflow:auto;">
+    <h2 style="color:#66d9ef;"><strong>settings.py</strong></h2>
+    <p style="font-family:monospace; color:#a6e22e;">
+        <strong style="color:#f92672;">INSTALLED_APPS</strong>: Lista de aplicativos habilitados no projeto.<br>
+        <strong style="color:#f92672;">DATABASES</strong>: Configurações do banco de dados.<br>
+        <strong style="color:#f92672;">MIDDLEWARE</strong>: Lista de middlewares que processam requisições/respostas.<br>
+        <strong style="color:#f92672;">TEMPLATES</strong>: Configuração dos templates usados nas views.<br>
         Outras configurações: Local de arquivos estáticos, internacionalização, etc.
     </p>
-
+</div>
     <h2>Resumo da Estrutura</h2>
     <p>
         A organização inicial do Django é projetada para separar responsabilidades e manter o projeto modular e fácil de escalar. Essa estrutura permite a adição de múltiplos apps, facilitando o trabalho em equipe.
@@ -133,16 +95,14 @@ $ django-admin startproject PROJETO
     <p>
         Esses arquivos formam a espinha dorsal de um projeto Django, centralizando as configurações e roteamentos, e permitindo que o desenvolvedor foque na criação dos apps, views e lógica de negócio.
     </p>
-
-
     <h2>Run</h2>
 
-    <pre>
-        <u>$$ TERMINAL</u>
-        <code>
+    <pre style="background-color:#2d2d2d; color:#f8f8f2; padding:10px; border-radius:5px; overflow:auto;">
+        <u style="color:#66d9ef;">$$ TERMINAL</u>
+        <code style="font-family:monospace; color:#a6e22e;">
             $ python manage.py runserver
         </code>
-        </pre>
+    </pre>
 Acesse em: <a href="http://localhost:8000">http://localhost:8000.</a>
 </div>
 

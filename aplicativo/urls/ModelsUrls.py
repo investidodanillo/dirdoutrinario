@@ -34,9 +34,17 @@ from aplicativo.views.modelsview.ModelsView import (
     exemplo1_orm,
     models_ormconsultasavancadas,
     exemplo2_orm,
-    exemplo3_orm,
+    exemplo3_orm,  
+
     
 )
+from aplicativo.views.modelsview.models_ConsultarDB_View import (
+    consultarDB_inicio,
+    TabelasDoBancoView,
+    CamposDaTabelaView,
+    
+)
+
 
 
 app_name = 'models'
@@ -94,6 +102,10 @@ urlpatterns = [
     path('models_ormconsultasbasicas/', models_ormconsultasbasicas, name='models_ormconsultasbasicas'),
     path('models_ormconsultasavancadas/', models_ormconsultasavancadas, name='models_ormconsultasavancadas'),
 
+    # MODELS CONSULTAR db
+    path('consultarDB_inicio/', consultarDB_inicio, name='consultarDB_inicio'),
+    path('TabelasDoBancoView/', TabelasDoBancoView.as_view(), name='TabelasDoBancoView'),
+    path('CamposDaTabelaView/', CamposDaTabelaView.as_view(), name='CamposDaTabelaView'),
 
     #EXEMPLOS
     path('exemplo1_orm/', exemplo1_orm, name='exemplo1_orm'),

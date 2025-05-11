@@ -1,49 +1,7 @@
 {% extends 'servidor\introducao\titulos\base.html' %}
-
-    
-
-    
-    {% block titudos %}
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
 
@@ -52,8 +10,8 @@
 <p data-end="341" data-start="53">
     Para disponibilizar uma aplica&ccedil;&atilde;o Django para usu&aacute;rios, &eacute; essencial escolher e configurar corretamente um servidor. Esse processo envolve definir onde a aplica&ccedil;&atilde;o ser&aacute; executada, como ela ser&aacute; acessada e quais ferramentas ser&atilde;o usadas para garantir seguran&ccedil;a, desempenho e escalabilidade.</p>
 <hr data-end="346" data-start="343" />
-<h3 data-end="413" data-start="348">
-    <strong data-end="411" data-start="352">O que &eacute; um servidor web e como ele interage com Django?</strong></h3>
+<h2 data-end="413" data-start="348">
+    <strong data-end="411" data-start="352">O que &eacute; um servidor web e como ele interage com Django?</strong></h2>
 <p data-end="608" data-start="415">
     Um <strong data-end="434" data-start="418">servidor web</strong> &eacute; um <strong>software que recebe requisi&ccedil;&otilde;es HTTP dos usu&aacute;rios e retorna respostas</strong>, geralmente na forma de p&aacute;ginas HTML, arquivos JSON (para APIs) ou outros recursos da aplica&ccedil;&atilde;o.</p>
 <p data-end="918" data-start="610">
@@ -73,8 +31,8 @@
 <p data-end="1447" data-start="1364">
     Essa separa&ccedil;&atilde;o melhora o desempenho, a seguran&ccedil;a e a escalabilidade da aplica&ccedil;&atilde;o.</p>
 <hr data-end="1452" data-start="1449" />
-<h3 data-end="1532" data-start="1454">
-    <strong data-end="1530" data-start="1458">Diferen&ccedil;a entre servidor local (desenvolvimento) e remoto (produ&ccedil;&atilde;o)</strong></h3>
+<h2 data-end="1532" data-start="1454">
+    <strong data-end="1530" data-start="1458">Diferen&ccedil;a entre servidor local (desenvolvimento) e remoto (produ&ccedil;&atilde;o)</strong></h2>
 <ul>
     <li data-end="1792" data-start="1534">
         No <strong>desenvolvimento</strong>, a aplica&ccedil;&atilde;o Django roda em um <strong>ambiente local</strong>, usando ferramentas como <code data-end="1635" data-start="1624">runserver</code>, SQLite e configura&ccedil;&otilde;es flex&iacute;veis.</li>
@@ -138,8 +96,8 @@
 <p>
     &nbsp;</p>
 <hr data-end="2254" data-start="2251" />
-<h3 data-end="2303" data-start="2256">
-    <strong data-end="2301" data-start="2260">Componentes essenciais de um servidor</strong></h3>
+<h2 data-end="2303" data-start="2256">
+    <strong data-end="2301" data-start="2260">Componentes essenciais de um servidor</strong></h2>
 <p data-end="2377" data-start="2305">
     Para configurar um servidor Django, alguns elementos s&atilde;o fundamentais:</p>
 <ol data-end="2998" data-start="2379">
@@ -175,8 +133,8 @@
     </li>
 </ol>
 <hr data-end="3003" data-start="3000" />
-<h3 data-end="3034" data-start="3005">
-    <strong data-end="3032" data-start="3009">Tipos de Servidores</strong></h3>
+<h2 data-end="3034" data-start="3005">
+    <strong data-end="3032" data-start="3009">Tipos de Servidores</strong></h2>
 <p data-end="3136" data-start="3036">
     Django pode ser hospedado em diferentes tipos de servidores, cada um com vantagens e desvantagens:</p>
 <ol data-end="4057" data-start="3138">
@@ -236,8 +194,8 @@
     </li>
 </ol>
 <hr data-end="4062" data-start="4059" />
-<h3 data-end="4104" data-start="4064">
-    <strong data-end="4102" data-start="4068">Servidores Web mais Utilizados</strong></h3>
+<h2 data-end="4104" data-start="4064">
+    <strong data-end="4102" data-start="4068">Servidores Web mais Utilizados</strong></h2>
 <p data-end="4180" data-start="4106">
     O servidor web recebe requisi&ccedil;&otilde;es HTTP e pode encaminh&aacute;-las para Django:</p>
 <ol data-end="4454" data-start="4182">
@@ -269,8 +227,8 @@
     </li>
 </ol>
 <hr data-end="4459" data-start="4456" />
-<h3 data-end="4506" data-start="4461">
-    <strong data-end="4504" data-start="4465">Servidores de Aplica&ccedil;&atilde;o para Django</strong></h3>
+<h2 data-end="4506" data-start="4461">
+    <strong data-end="4504" data-start="4465">Servidores de Aplica&ccedil;&atilde;o para Django</strong></h2>
 <p data-end="4580" data-start="4508">
     Django precisa de um servidor de aplica&ccedil;&atilde;o para processar requisi&ccedil;&otilde;es:</p>
 <ol data-end="4925" data-start="4582">
@@ -310,8 +268,8 @@
     </li>
 </ol>
 <hr data-end="4930" data-start="4927" />
-<h3 data-end="4970" data-start="4932">
-    <strong data-end="4968" data-start="4936">Escolhendo entre WSGI e ASGI</strong></h3>
+<h2 data-end="4970" data-start="4932">
+    <strong data-end="4968" data-start="4936">Escolhendo entre WSGI e ASGI</strong></h2>
 <p data-end="5028" data-start="4972">
     Django suporta dois tipos de interfaces de servidores:</p>
     <table data-end="5338" data-start="5030">
@@ -353,8 +311,8 @@
         Se houver WebSockets ou requisi&ccedil;&otilde;es ass&iacute;ncronas &rarr; <strong data-end="5511" data-start="5483">ASGI (Daphne ou Uvicorn)</strong>.</li>
 </ul>
 <hr data-end="5519" data-start="5516" />
-<h3 data-end="5540" data-start="5521">
-    <strong data-end="5538" data-start="5525">Conclus&atilde;o</strong></h3>
+<h2 data-end="5540" data-start="5521">
+    <strong data-end="5538" data-start="5525">Conclus&atilde;o</strong></h2>
 <p data-end="5798" data-start="5542">
     A escolha e configura&ccedil;&atilde;o do servidor s&atilde;o essenciais para o desempenho e seguran&ccedil;a de uma aplica&ccedil;&atilde;o Django. A decis&atilde;o entre WSGI e ASGI, a escolha do tipo de hospedagem e o uso de servidores web como Nginx afetam diretamente a escalabilidade da aplica&ccedil;&atilde;o.</p>
 <p data-end="5932" data-is-last-node="" data-start="5800">

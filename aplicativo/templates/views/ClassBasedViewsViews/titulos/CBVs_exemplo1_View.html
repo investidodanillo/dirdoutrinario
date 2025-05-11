@@ -3,9 +3,9 @@
 
 
 
-<h1>{{ CHAVE1 }}</h1>
-<h1>{{ CHAVE2 }}</h1>
-<h1>{{ CHAVE3 }}</h1>
+<h1 style="color: lightblue;">{{ CHAVE1 }}</h1>
+<h1 style="color: lightgreen;">{{ CHAVE2 }}</h1>
+<h1 style="color: lightcoral;">{{ CHAVE3 }}</h1>
 
 
 <p>----------------------------------------------------------------------------------------</p>
@@ -14,25 +14,26 @@
     Adicionando Dados ao Contexto</h2>
 <p>
     Para enviar dados ao template, sobrescreva o m&eacute;todo <code>get_context_data</code>:</p>
-<pre>
-<code># views.py
-from django.views.generic import TemplateView
+<pre style="background-color: black; color: white; padding: 10px;">
+<code>
+<span style="color: lightblue;"># views.py</span>
+<span style="color: lightgreen;">from django.views.generic import TemplateView</span>
 
-class HomePageView(TemplateView):
-template_name = &quot;home.html&quot;
+<span style="color: lightblue;">class HomePageView(TemplateView):</span>
+    <span style="color: lightcoral;">template_name</span> = <span style="color: lightyellow;">"home.html"</span>
 
-class CBVs_exemplo1_View(TemplateView):
-    template_name = "views/ClassBasedViewsViews/titulos/CBVs_exemplo1_View.html"
+<span style="color: lightblue;">class CBVs_exemplo1_View(TemplateView):</span>
+    <span style="color: lightcoral;">template_name</span> = <span style="color: lightyellow;">"views/ClassBasedViewsViews/titulos/CBVs_exemplo1_View.html"</span>
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['CHAVE1'] = 1+1
-        context['CHAVE2'] = "valor2"
-        valor3=1
-        for i in range(1, 10):
-            valor3 += i
-        context['CHAVE3'] = valor3
-        return context
+    <span style="color: lightblue;">def get_context_data(self, **kwargs):</span>
+        <span style="color: lightgreen;">context</span> = <span style="color: lightblue;">super()</span>.<span style="color: lightgreen;">get_context_data</span>(**kwargs)
+        <span style="color: lightgreen;">context['CHAVE1']</span> = <span style="color: lightyellow;">1 + 1</span>
+        <span style="color: lightgreen;">context['CHAVE2']</span> = <span style="color: lightyellow;">"valor2"</span>
+        <span style="color: lightgreen;">valor3</span> = <span style="color: lightyellow;">1</span>
+        <span style="color: lightblue;">for</span> <span style="color: lightgreen;">i</span> <span style="color: lightblue;">in</span> <span style="color: lightyellow;">range(1, 10):</span>
+            <span style="color: lightgreen;">valor3</span> += <span style="color: lightgreen;">i</span>
+        <span style="color: lightgreen;">context['CHAVE3']</span> = <span style="color: lightgreen;">valor3</span>
+        <span style="color: lightblue;">return</span> <span style="color: lightgreen;">context</span>
 </code>
 </pre>
 <p>

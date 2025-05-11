@@ -44,13 +44,70 @@ class Formulario3Form(forms.Form):
     senha = forms.CharField(widget=forms.PasswordInput(), label="Senha")
     aceita_termos = forms.BooleanField(label="Aceito os Termos de Uso.", required=True)    
 
+
 class Formulario4Form(forms.Form):
-    nome = forms.CharField(max_length=100, required=True, label="Nome Completo")
-    email = forms.EmailField(label="E-mail", help_text="Insira um endereço de e-mail válido.")
-    idade = forms.IntegerField(min_value=0, max_value=120, label="Idade")
-    genero = forms.ChoiceField(choices=[('M','Masculino'),('F','Feminino')],required=True, label="Gênero")
-    nascimento = forms.DateField(input_formats=['%d/%m/%Y'], label="Data de Nascimento", help_text="formato de data: dd/mm/aaaa")
-    senha = forms.CharField(widget=forms.PasswordInput(), label="Senha")
-    aceita_termos = forms.BooleanField(label="Aceito os Termos de Uso.", required=True)
+    nome = forms.CharField(
+        max_length=100,
+        required=True,
+        label="Nome Completo",
+        widget=forms.TextInput(attrs={
+            'class': 'form-input',
+            'placeholder': 'Digite seu nome completo'
+        })
+    )
+
+    email = forms.EmailField(
+        label="E-mail",
+        help_text="Insira um endereço de e-mail válido.",
+        widget=forms.EmailInput(attrs={
+            'class': 'form-input',
+            'placeholder': 'email@exemplo.com'
+        })
+    )
+
+    idade = forms.IntegerField(
+        min_value=0,
+        max_value=120,
+        label="Idade",
+        widget=forms.NumberInput(attrs={
+            'class': 'form-input',
+            'placeholder': 'Digite sua idade'
+        })
+    )
+
+    genero = forms.ChoiceField(
+        choices=[('M', 'Masculino'), ('F', 'Feminino')],
+        required=True,
+        label="Gênero",
+        widget=forms.Select(attrs={
+            'class': 'form-select form-input'
+        })
+    )
+
+    nascimento = forms.DateField(
+        input_formats=['%d/%m/%Y'],
+        label="Data de Nascimento",
+        help_text="formato de data: dd/mm/aaaa",
+        widget=forms.DateInput(attrs={
+            'class': 'form-input',
+            'placeholder': 'dd/mm/aaaa'
+        })
+    )
+
+    senha = forms.CharField(
+        label="Senha",
+        widget=forms.PasswordInput(attrs={
+            'class': 'form-input',
+            'placeholder': 'Digite sua senha'
+        })
+    )
+
+    aceita_termos = forms.BooleanField(
+        label="Aceito os Termos de Uso.",
+        required=True,
+        widget=forms.CheckboxInput(attrs={
+            'class': 'form-check-input'
+        })
+    )
 
 

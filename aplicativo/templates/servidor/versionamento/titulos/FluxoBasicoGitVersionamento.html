@@ -1,57 +1,19 @@
 {% extends 'servidor\versionamento\titulos\base.html' %}
-
-    
-
-    
-    {% block titudos %}
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
-       <h1>
-				Fluxo B&aacute;sico de Trabalho no Git para Projetos em Python e Django</h1>
-			<p>
-				Veremos o fluxo b&aacute;sico de trabalho no Git, desde a adi&ccedil;&atilde;o de arquivos at&eacute; a visualiza&ccedil;&atilde;o do hist&oacute;rico de commits. Seus reposit&oacute;rios locais consistem em tr&ecirc;s &quot;&aacute;rvores&quot; mantidas pelo git.</p>
+ <h1>
+				Fluxo B&aacute;sico Git</h1>
 			<div>
-				<pre>
+				<p>
+					Veremos o fluxo b&aacute;sico de trabalho no Git, desde a adi&ccedil;&atilde;o de arquivos at&eacute; a visualiza&ccedil;&atilde;o do hist&oacute;rico de commits.</p>
+				<p>
+					Seus reposit&oacute;rios locais consistem em <strong>tr&ecirc;s &quot;&aacute;rvores&quot;</strong> mantidas pelo git.</p>
+				<div>
+					<pre style="margin-left: 40px;">
 <code><span style="color:#e6e6fa;"><strong>Working Directory</strong>______<strong>( </strong></span>que cont&eacute;m os arquivos vigentes.)
 	<span style="color:#ffff00;">add --&gt;</span>
 <span style="color:#e6e6fa;"><strong>Index (staging area)</strong>___<strong>( </strong></span>que funciona como uma &aacute;rea tempor&aacute;ria.)
@@ -59,155 +21,155 @@
 <span style="color:#e6e6fa;"><strong>HEAD</strong>___________________<strong>( </strong></span>que aponta para o &uacute;ltimo commit (confirma&ccedil;&atilde;o) que voc&ecirc; fez.)
 </code>
 </pre>
-			</div>
-			<h2>
-				Reposit&oacute;rio Remoto e Reposit&oacute;rio Local</h2>
-			<div>
-				<ul>
+				</div>
+				<h2>
+					Reposit&oacute;rio Remoto e Reposit&oacute;rio Local</h2>
+				<div>
+					<ul>
+						<li>
+							<strong>Reposit&oacute;rio remoto</strong> &eacute; onde seu c&oacute;digo est&aacute; armazenado no GitHub (no caso, https://github.com/investidodanillo/inicio.git). Ele serve como um backup centralizado e permite colabora&ccedil;&atilde;o com outras pessoas.</li>
+						<li>
+							<strong>Reposit&oacute;rio local</strong> &eacute; uma c&oacute;pia do reposit&oacute;rio remoto no seu computador. &Eacute; aqui que voc&ecirc; far&aacute; as altera&ccedil;&otilde;es no arquivo INICIO.HTML.</li>
+					</ul>
+				</div>
+				<h2>
+					Fluxo B&aacute;sico de Trabalho no Git</h2>
+				<p style="margin-left: 40px;">
+					Existem dois in&iacute;cios de trabalho:</p>
+				<ul style="margin-left: 40px;">
 					<li>
-						<strong>Reposit&oacute;rio remoto</strong> &eacute; onde seu c&oacute;digo est&aacute; armazenado no GitHub (no caso, https://github.com/investidodanillo/inicio.git). Ele serve como um backup centralizado e permite colabora&ccedil;&atilde;o com outras pessoas.</li>
+						<strong>git ini</strong>: Inicio do zero com git init, iniciacilando em reposit&oacute;rio local.</li>
 					<li>
-						<strong>Reposit&oacute;rio local</strong> &eacute; uma c&oacute;pia do reposit&oacute;rio remoto no seu computador. &Eacute; aqui que voc&ecirc; far&aacute; as altera&ccedil;&otilde;es no arquivo INICIO.HTML.</li>
+						<strong>Clonando</strong>: Clonando um Repositorio git de Reposit&oacute;rio Remoto, git clone</li>
 				</ul>
-			</div>
-			<h2>
-				Fluxo B&aacute;sico de Trabalho no Git</h2>
-			<p style="margin-left: 40px;">
-				Existem dois in&iacute;cios de trabalho:</p>
-			<ul style="margin-left: 40px;">
-				<li>
-					Inicio do zero com git init, iniciacilando em reposit&oacute;rio local.</li>
-				<li>
-					Clonando um Repositorio git de Reposit&oacute;rio Remoto, git clone</li>
-			</ul>
-			<h2>
-				Inicio do zero com git init,&nbsp;iniciacilando em reposit&oacute;rio local.</h2>
-			<p style="margin-left: 40px;">
-				Antes de come&ccedil;ar a versionar um projeto, &eacute; necess&aacute;rio inicializar um reposit&oacute;rio Git no diret&oacute;rio do projeto Django. O comando&nbsp;<code data-end="1895" data-start="1885">git init</code>&nbsp;s&oacute; &eacute; necess&aacute;rio quando voc&ecirc;&nbsp;<strong data-end="1968" data-start="1924">est&aacute; criando um novo reposit&oacute;rio do zero</strong>.&nbsp;</p>
-			<ol data-sourcepos="5:1-50:0">
-				<li data-sourcepos="5:1-8:0">
-					<p data-sourcepos="5:5-5:43">
-						<strong>Planejamento e Defini&ccedil;&atilde;o da Tarefa:</strong></p>
-					<ul data-sourcepos="6:5-8:0">
-						<li data-sourcepos="6:5-6:66">
-							Defina claramente o objetivo do seu novo projeto ou arquivo.</li>
-						<li data-sourcepos="7:5-8:0">
-							Planeje a estrutura b&aacute;sica do projeto, se aplic&aacute;vel.</li>
-					</ul>
-				</li>
-				<li data-sourcepos="9:1-12:0">
-					<p data-sourcepos="9:5-9:38">
-						<strong>Inicializar o reposit&oacute;rio Git:</strong></p>
-					<ul data-sourcepos="10:5-12:0">
-						<li data-sourcepos="10:5-10:16">
-							<code>git init</code></li>
-						<li data-sourcepos="11:5-12:0">
-							Este comando cria um novo diret&oacute;rio <code>.git</code> na pasta do seu projeto, inicializando o reposit&oacute;rio Git local.</li>
-					</ul>
-				</li>
-				<li data-sourcepos="13:1-16:0">
-					<p data-sourcepos="13:5-13:37">
-						<strong>Criar o documento ou projeto:</strong></p>
-					<ul data-sourcepos="14:5-16:0">
-						<li data-sourcepos="14:5-14:63">
-							Crie os arquivos e pastas necess&aacute;rios para o seu projeto.</li>
-						<li data-sourcepos="15:5-16:0">
-							Organize a estrutura do projeto de forma l&oacute;gica.</li>
-						<li data-sourcepos="15:5-16:0">
-							codifica.</li>
-					</ul>
-				</li>
-				<li data-sourcepos="17:1-21:0">
-					<p data-sourcepos="17:5-17:27">
-						<strong>Verificar o status:</strong></p>
-					<ul data-sourcepos="18:5-21:0">
-						<li data-sourcepos="18:5-18:18">
-							<code>git status</code></li>
-						<li data-sourcepos="19:5-19:93">
-							Use este comando para verificar quais arquivos foram criados, modificados ou exclu&iacute;dos.</li>
-						<li data-sourcepos="20:5-21:0">
-							Ele mostra quais arquivos est&atilde;o &quot;untracked&quot; (n&atilde;o rastreados pelo Git).</li>
-					</ul>
-				</li>
-				<li data-sourcepos="22:1-25:0">
-					<p data-sourcepos="22:5-22:43">
-						<strong>Adicionar arquivos ao staging area:</strong></p>
-					<ul data-sourcepos="23:5-25:0">
-						<li data-sourcepos="23:5-23:120">
-							<code>git add .</code> (para adicionar todos os arquivos) ou <code>git add nome_do_arquivo</code> (para adicionar arquivos espec&iacute;ficos).</li>
-						<li data-sourcepos="24:5-25:0">
-							O &quot;staging area&quot; (ou &iacute;ndice) &eacute; onde voc&ecirc; prepara as altera&ccedil;&otilde;es para o pr&oacute;ximo commit.</li>
-					</ul>
-				</li>
-				<li data-sourcepos="26:1-30:0">
-					<p data-sourcepos="26:5-26:32">
-						<strong>Fazer o primeiro commit:</strong></p>
-					<ul data-sourcepos="27:5-30:0">
-						<li data-sourcepos="27:5-27:50">
-							<code>git commit -m &quot;Mensagem inicial do commit&quot;</code></li>
-						<li data-sourcepos="28:5-28:83">
-							Use uma mensagem de commit clara e concisa que descreva as altera&ccedil;&otilde;es feitas.</li>
-						<li data-sourcepos="29:5-30:0">
-							Evite usar <code>-a</code> no primeiro commit, pois n&atilde;o h&aacute; arquivos rastreados anteriormente.</li>
-					</ul>
-				</li>
-				<li data-sourcepos="31:1-34:0">
-					<p data-sourcepos="31:5-31:61">
-						<strong>Criar o reposit&oacute;rio remoto (no GitHub, GitLab, etc.):</strong></p>
-					<ul data-sourcepos="32:5-34:0">
-						<li data-sourcepos="32:5-32:99">
-							Crie um novo reposit&oacute;rio no seu provedor de hospedagem Git (GitHub, GitLab, Bitbucket, etc.).</li>
-						<li data-sourcepos="33:5-34:0">
-							Copie o URL do reposit&oacute;rio remoto.</li>
-					</ul>
-				</li>
-				<li data-sourcepos="35:1-38:0">
-					<p data-sourcepos="35:5-35:53">
-						<strong>Adicionar o reposit&oacute;rio remoto como &quot;origin&quot;:</strong></p>
-					<ul data-sourcepos="36:5-38:0">
-						<li data-sourcepos="36:5-36:55">
-							<code>git remote add origin URL_DO_REPOSIT&Oacute;RIO_REMOTO</code></li>
-						<li data-sourcepos="37:5-38:0">
-							Este comando configura o reposit&oacute;rio remoto como &quot;origin&quot;, que &eacute; um alias para o URL do reposit&oacute;rio.</li>
-					</ul>
-				</li>
-				<li data-sourcepos="39:1-42:0">
-					<p data-sourcepos="39:5-39:47">
-						<strong>Renomear o branch principal (opcional):</strong></p>
-					<ul data-sourcepos="40:5-42:0">
-						<li data-sourcepos="40:5-40:26">
-							<code>git branch -M main</code></li>
-						<li data-sourcepos="41:5-42:0">
-							Se o seu provedor de hospedagem Git usa &quot;main&quot; como o branch principal padr&atilde;o, renomeie o branch local.</li>
-					</ul>
-				</li>
-				<li data-sourcepos="43:1-47:0">
-					<p data-sourcepos="43:5-43:50">
-						<strong>Enviar o c&oacute;digo para o reposit&oacute;rio remoto:</strong></p>
-					<ul data-sourcepos="44:5-47:0">
-						<li data-sourcepos="44:5-44:31">
-							<code>git push -u origin main</code></li>
-						<li data-sourcepos="45:5-45:76">
-							Este comando envia o branch &quot;main&quot; para o reposit&oacute;rio remoto &quot;origin&quot;.</li>
-						<li data-sourcepos="46:5-47:0">
-							O <code>-u</code> configura o branch local para rastrear o branch remoto correspondente.</li>
-					</ul>
-				</li>
-				<li data-sourcepos="48:1-50:0">
-					<p data-sourcepos="48:5-48:39">
-						<strong>Verificar o reposit&oacute;rio remoto:</strong></p>
-					<ul data-sourcepos="49:5-50:0">
-						<li data-sourcepos="49:5-50:0">
-							Acesse o reposit&oacute;rio no seu provedor de hospedagem Git para verificar se o c&oacute;digo foi enviado corretamente.</li>
-					</ul>
-				</li>
-			</ol>
-			<h2>
-				Inicializando um Reposit&oacute;rio Git de Reposit&oacute;rio remoto, git clone</h2>
-			<p data-end="2038" data-start="1875" style="margin-left: 40px;">
-				&nbsp;Quando o reposit&oacute;rio j&aacute; existe no <strong>GitHub.&nbsp;</strong><strong>Navegue at&eacute; a pasta raiz</strong> do projeto no terminal e execute:</p>
-			<div style="margin-left: 40px;">
-				<pre>
+				<h2>
+					Inicio do zero com git init,&nbsp;iniciacilando em reposit&oacute;rio local.</h2>
+				<p>
+					Antes de come&ccedil;ar a versionar um projeto, &eacute; necess&aacute;rio inicializar um reposit&oacute;rio Git no diret&oacute;rio do projeto Django. O comando&nbsp;<strong><code data-end="1895" data-start="1885">git init</code></strong>&nbsp;s&oacute; &eacute; necess&aacute;rio quando voc&ecirc;&nbsp;<strong data-end="1968" data-start="1924">est&aacute; criando um novo reposit&oacute;rio do zero</strong>.&nbsp;</p>
+				<ol data-sourcepos="5:1-50:0">
+					<li data-sourcepos="5:1-8:0">
+						<p data-sourcepos="5:5-5:43">
+							<strong>Planejamento e Defini&ccedil;&atilde;o da Tarefa:</strong></p>
+						<ul data-sourcepos="6:5-8:0">
+							<li data-sourcepos="6:5-6:66">
+								Defina claramente o objetivo do seu novo projeto ou arquivo.</li>
+							<li data-sourcepos="7:5-8:0">
+								Planeje a estrutura b&aacute;sica do projeto, se aplic&aacute;vel.</li>
+						</ul>
+					</li>
+					<li data-sourcepos="9:1-12:0">
+						<p data-sourcepos="9:5-9:38">
+							<strong>Inicializar o reposit&oacute;rio Git:</strong></p>
+						<ul data-sourcepos="10:5-12:0">
+							<li data-sourcepos="10:5-10:16">
+								<code>git init</code></li>
+							<li data-sourcepos="11:5-12:0">
+								Este comando <strong>cria um novo diret&oacute;rio</strong> <strong><span style="font-size:14px;"><code>.git</code></span></strong> na pasta do seu projeto, inicializando o reposit&oacute;rio Git local.</li>
+						</ul>
+					</li>
+					<li data-sourcepos="13:1-16:0">
+						<p data-sourcepos="13:5-13:37">
+							<strong>Criar o documento ou projeto:</strong></p>
+						<ul data-sourcepos="14:5-16:0">
+							<li data-sourcepos="14:5-14:63">
+								Crie os arquivos e pastas necess&aacute;rios para o seu projeto.</li>
+							<li data-sourcepos="15:5-16:0">
+								Organize a estrutura do projeto de forma l&oacute;gica.</li>
+							<li data-sourcepos="15:5-16:0">
+								codifica.</li>
+						</ul>
+					</li>
+					<li data-sourcepos="17:1-21:0">
+						<p data-sourcepos="17:5-17:27">
+							<strong>Verificar o status:</strong></p>
+						<ul data-sourcepos="18:5-21:0">
+							<li data-sourcepos="18:5-18:18">
+								<code>git status</code></li>
+							<li data-sourcepos="19:5-19:93">
+								Use este comando para verificar quais arquivos foram criados, modificados ou exclu&iacute;dos.</li>
+							<li data-sourcepos="20:5-21:0">
+								Ele mostra quais arquivos est&atilde;o &quot;untracked&quot; (n&atilde;o rastreados pelo Git).</li>
+						</ul>
+					</li>
+					<li data-sourcepos="22:1-25:0">
+						<p data-sourcepos="22:5-22:43">
+							<strong>Adicionar arquivos ao staging area:</strong></p>
+						<ul data-sourcepos="23:5-25:0">
+							<li data-sourcepos="23:5-23:120">
+								<code>git add .</code> (para adicionar todos os arquivos) ou <code>git add nome_do_arquivo</code> (para adicionar arquivos espec&iacute;ficos).</li>
+							<li data-sourcepos="24:5-25:0">
+								O &quot;staging area&quot; (ou &iacute;ndice) &eacute; onde voc&ecirc; prepara as altera&ccedil;&otilde;es para o pr&oacute;ximo commit.</li>
+						</ul>
+					</li>
+					<li data-sourcepos="26:1-30:0">
+						<p data-sourcepos="26:5-26:32">
+							<strong>Fazer o primeiro commit:</strong></p>
+						<ul data-sourcepos="27:5-30:0">
+							<li data-sourcepos="27:5-27:50">
+								<code>git commit -m &quot;Mensagem inicial do commit&quot;</code></li>
+							<li data-sourcepos="28:5-28:83">
+								Use uma mensagem de commit clara e concisa que descreva as altera&ccedil;&otilde;es feitas.</li>
+							<li data-sourcepos="29:5-30:0">
+								Evite usar <code>-a</code> no primeiro commit, pois n&atilde;o h&aacute; arquivos rastreados anteriormente.</li>
+						</ul>
+					</li>
+					<li data-sourcepos="31:1-34:0">
+						<p data-sourcepos="31:5-31:61">
+							<strong>Criar o reposit&oacute;rio remoto (no GitHub, GitLab, etc.):</strong></p>
+						<ul data-sourcepos="32:5-34:0">
+							<li data-sourcepos="32:5-32:99">
+								Crie um novo reposit&oacute;rio no seu provedor de hospedagem Git (GitHub, GitLab, Bitbucket, etc.).</li>
+							<li data-sourcepos="33:5-34:0">
+								Copie o URL do reposit&oacute;rio remoto.</li>
+						</ul>
+					</li>
+					<li data-sourcepos="35:1-38:0">
+						<p data-sourcepos="35:5-35:53">
+							<strong>Adicionar o reposit&oacute;rio remoto como &quot;origin&quot;:</strong></p>
+						<ul data-sourcepos="36:5-38:0">
+							<li data-sourcepos="36:5-36:55">
+								<code>git remote add origin URL_DO_REPOSIT&Oacute;RIO_REMOTO</code></li>
+							<li data-sourcepos="37:5-38:0">
+								Este comando configura o reposit&oacute;rio remoto como &quot;origin&quot;, que &eacute; um alias para o URL do reposit&oacute;rio.</li>
+						</ul>
+					</li>
+					<li data-sourcepos="39:1-42:0">
+						<p data-sourcepos="39:5-39:47">
+							<strong>Renomear o branch principal (opcional):</strong></p>
+						<ul data-sourcepos="40:5-42:0">
+							<li data-sourcepos="40:5-40:26">
+								<code>git branch -M main</code></li>
+							<li data-sourcepos="41:5-42:0">
+								Se o seu provedor de hospedagem Git usa &quot;main&quot; como o branch principal padr&atilde;o, renomeie o branch local.</li>
+						</ul>
+					</li>
+					<li data-sourcepos="43:1-47:0">
+						<p data-sourcepos="43:5-43:50">
+							<strong>Enviar o c&oacute;digo para o reposit&oacute;rio remoto:</strong></p>
+						<ul data-sourcepos="44:5-47:0">
+							<li data-sourcepos="44:5-44:31">
+								<code>git push -u origin main</code></li>
+							<li data-sourcepos="45:5-45:76">
+								Este comando envia o branch &quot;main&quot; para o reposit&oacute;rio remoto &quot;origin&quot;.</li>
+							<li data-sourcepos="46:5-47:0">
+								O <code>-u</code> configura o branch local para rastrear o branch remoto correspondente.</li>
+						</ul>
+					</li>
+					<li data-sourcepos="48:1-50:0">
+						<p data-sourcepos="48:5-48:39">
+							<strong>Verificar o reposit&oacute;rio remoto:</strong></p>
+						<ul data-sourcepos="49:5-50:0">
+							<li data-sourcepos="49:5-50:0">
+								Acesse o reposit&oacute;rio no seu provedor de hospedagem Git para verificar se o c&oacute;digo foi enviado corretamente.</li>
+						</ul>
+					</li>
+				</ol>
+				<h3>
+					Inicializando um Reposit&oacute;rio Git de Reposit&oacute;rio remoto, git clone</h3>
+				<p data-end="2038" data-start="1875" style="margin-left: 40px;">
+					&nbsp;Quando o reposit&oacute;rio j&aacute; existe no <strong>GitHub.&nbsp;</strong><strong>Navegue at&eacute; a pasta raiz</strong> do projeto no terminal e execute:</p>
+				<div style="margin-left: 40px;">
+					<pre>
 <u>Bash</u>
 <code>
 <span style="color:#ffff00;">C&oacute;pia de trabalho de um reposit&oacute;rio local:
@@ -220,221 +182,221 @@
 	git remote -v
 </code>
 </pre>
-			</div>
-			<div style="margin-left: 40px;">
-				<p data-sourcepos="3:1-3:28">
-					<strong>O que o <code>git clone</code> faz:&nbsp;</strong>O <code>git clone</code> &eacute; um comando completo que configura tudo o que voc&ecirc; precisa para come&ccedil;ar a trabalhar em um reposit&oacute;rio existente.</p>
-				<ul data-sourcepos="5:1-11:0">
-					<li data-sourcepos="5:1-5:143">
-						<strong>Cria um diret&oacute;rio local</strong>: O git clone cria uma pasta no seu computador com o mesmo nome do reposit&oacute;rio remoto (no seu caso, &quot;inicio&quot;).</li>
-					<li data-sourcepos="6:1-6:105">
-						<strong>Copia todos os arquivos</strong>: Ele copia todos os arquivos do reposit&oacute;rio remoto para essa pasta local.</li>
-					<li data-sourcepos="7:1-7:224">
-						<strong>Inicializa um reposit&oacute;rio Git</strong>: O git clone automaticamente executa um git init dentro da pasta local. Isso significa que ele cria a estrutura de dados necess&aacute;ria para o Git controlar as vers&otilde;es dos seus arquivos.</li>
-					<li data-sourcepos="8:1-8:210">
-						<strong>Cria um &quot;remote&quot; chamado &quot;origin&quot;</strong>: O Git configura um &quot;remote&quot; chamado &quot;origin&quot; que aponta para o reposit&oacute;rio remoto no GitHub. Isso permite que voc&ecirc; sincronize suas altera&ccedil;&otilde;es com o reposit&oacute;rio remoto.</li>
-					<li data-sourcepos="9:1-9:224">
-						<strong>Faz o checkout do branch padr&atilde;o</strong>: O git clone faz o checkout do branch padr&atilde;o do reposit&oacute;rio remoto (geralmente &quot;<strong>main</strong>&quot; ou &quot;<strong>master</strong>&quot;). Isso significa que ele coloca os arquivos desse branch na sua &quot;Working Directory&quot;.</li>
-					<li data-sourcepos="10:1-11:0">
-						O&nbsp;git clone&nbsp;coloca voc&ecirc; diretamente no<strong>&nbsp;branch padr&atilde;o</strong>&nbsp;do reposit&oacute;rio remoto (geralmente &quot;main&quot; ou &quot;master&quot;). O seu HEAD local aponta para o &uacute;ltimo commit desse branch.</li>
-					<li data-sourcepos="10:1-11:0">
-						<strong>Cria uma c&oacute;pia do HEAD</strong>: O clone cria uma c&oacute;pia local do HEAD do reposit&oacute;rio, que aponta para o ultimo commit do branch padr&atilde;o.</li>
-				</ul>
-			</div>
-			<div style="margin-left: 80px;">
-				<strong style="color: rgb(102, 102, 102); font-size: 18px;">Fluxo de trabalho aprimorado&nbsp;</strong><span style="color: rgb(102, 102, 102); font-size: 18px; font-family: &quot;Courier New&quot;, Courier, monospace;">git clone</span><strong style="color: rgb(102, 102, 102); font-size: 18px;">:</strong></div>
-			<div style="margin-left: 40px;">
-				<ol data-sourcepos="5:1-64:0">
-					<li data-sourcepos="5:1-9:0">
-						<p data-sourcepos="5:5-5:43">
-							<strong>Planejamento e Defini&ccedil;&atilde;o da Tarefa:</strong></p>
-						<ul data-sourcepos="6:5-9:0">
-							<li data-sourcepos="6:5-6:79">
-								Antes de come&ccedil;ar a codificar, defina claramente o objetivo da sua tarefa.&nbsp;</li>
-							<li data-sourcepos="7:5-7:68">
-								Divida tarefas complexas em subtarefas menores e gerenci&aacute;veis.</li>
-							<li data-sourcepos="8:5-9:0">
-								Se estiver trabalhando em equipe, discuta as altera&ccedil;&otilde;es propostas com os outros membros.</li>
-						</ul>
-					</li>
-					<li data-sourcepos="10:1-14:0">
-						<p data-sourcepos="10:5-10:29">
-							<strong>Clonar o reposit&oacute;rio:</strong></p>
-						<ul data-sourcepos="11:5-14:0">
-							<li data-sourcepos="11:5-11:64">
-								<code>git clone https://github.com/investidodanillo/inicio.git</code></li>
-							<li data-sourcepos="12:5-12:94">
-								Verifique se a clonagem foi bem-sucedida e se o diret&oacute;rio local foi criado corretamente.</li>
-							<li data-sourcepos="13:5-14:0">
-								<code>git remote -v</code> para confirmar se o reposit&oacute;rio remoto est&aacute; configurado corretamente.</li>
-						</ul>
-					</li>
-					<li data-sourcepos="15:1-22:0">
-						<p data-sourcepos="15:5-15:57">
-							<strong>Verificar a branch ativa e criar uma nova branch:</strong></p>
-						<ul data-sourcepos="16:5-22:0">
-							<li data-sourcepos="16:5-16:126">
-								<code>git checkout main</code> (ou master, dependendo do branch principal) Para garantir que a branch local main esteja atualizada.</li>
-							<li data-sourcepos="17:5-17:110">
-								<code>git pull origin main</code> Para garantir que a branch local main esteja atualizada com o reposit&oacute;rio remoto.</li>
-							<li data-sourcepos="18:5-18:50">
-								<code>git branch</code> (para verificar a branch atual)</li>
-							<li data-sourcepos="19:5-19:84">
-								<code>git checkout -b minha-nova-feature</code> (para criar e mudar para uma nova branch)</li>
-							<li data-sourcepos="20:5-20:93">
-								Use <code>-b</code> em <code>checkout</code> cria um novo branch e j&aacute; muda para ele. Isso economiza um passo.</li>
-							<li data-sourcepos="21:5-22:0">
-								Verifique se voc&ecirc; est&aacute; na branch correta ap&oacute;s a cria&ccedil;&atilde;o.</li>
-						</ul>
-					</li>
-					<li data-sourcepos="23:1-27:0">
-						<p data-sourcepos="23:5-23:35">
-							<strong>Fazer altera&ccedil;&otilde;es no c&oacute;digo:</strong></p>
-						<ul data-sourcepos="24:5-27:0">
-							<li data-sourcepos="24:5-24:78">
-								Edite os arquivos necess&aacute;rios, fa&ccedil;a as modifica&ccedil;&otilde;es desejadas no c&oacute;digo.</li>
-							<li data-sourcepos="25:5-25:85">
-								Teste suas altera&ccedil;&otilde;es localmente para garantir que tudo funcione como esperado.</li>
-							<li data-sourcepos="26:5-27:0">
-								<code>git diff</code> para verificar as altera&ccedil;&otilde;es locais realizadas nos arquivos.</li>
-						</ul>
-					</li>
-					<li data-sourcepos="28:1-31:0">
-						<p data-sourcepos="28:5-28:30">
-							<strong>Adicionar as mudan&ccedil;as:</strong></p>
-						<ul data-sourcepos="29:5-31:0">
-							<li data-sourcepos="29:5-29:84">
-								<code>git add .</code> (ou <code>git add nome_do_arquivo</code> para adicionar arquivos espec&iacute;ficos).&nbsp;Ap&oacute;s criar ou modificar arquivos, &eacute; preciso adicion&aacute;-los &agrave; &aacute;rea de staging (adicion&aacute;-las ao Index) antes de registrar as mudan&ccedil;as. O comando git add &eacute; usado para adicionar arquivos ou altera&ccedil;&otilde;es ao &iacute;ndice (staging area), preparando-os para serem commitados.&nbsp;</li>
-							<li data-sourcepos="30:5-31:0">
-								Verifique as mudan&ccedil;as que ser&atilde;o commitadas com <code>git status</code>.</li>
-							<li data-sourcepos="30:5-31:0">
-								<span style="font-family: &quot;Courier New&quot;, Courier, monospace;">git add . :</span>dicionar um Arquivo Espec&iacute;fico</li>
-							<li data-sourcepos="30:5-31:0">
-								<span style="font-family: &quot;Courier New&quot;, Courier, monospace;">git add nome_do_arquivo:&nbsp;&nbsp;</span>Adicionar um Arquivo Espec&iacute;fico</li>
-							<li data-sourcepos="30:5-31:0">
-								<span style="font-family:courier new,courier,monospace;">git status</span>: ara verificar quais arquivos est&atilde;o prontos para commit.</li>
-						</ul>
-					</li>
-					<li data-sourcepos="32:1-37:0">
-						<p data-sourcepos="32:5-32:23">
-							<strong>Fazer o commit:</strong></p>
-						<ul data-sourcepos="33:5-37:0">
-							<li data-sourcepos="33:5-33:62">
-								<code>git commit -m &quot;Descri&ccedil;&atilde;o clara e concisa das mudan&ccedil;as&quot;</code></li>
-							<li data-sourcepos="34:5-34:57">
-								Use mensagens de commit descritivas e informativas.</li>
-							<li data-sourcepos="35:5-35:79">
-								Idealmente, cada commit deve representar uma altera&ccedil;&atilde;o l&oacute;gica e completa.</li>
-							<li data-sourcepos="36:5-37:0">
-								Padroniza&ccedil;&atilde;o de mensagens de commit: Adote um padr&atilde;o para as mensagens de commit, como o Conventional Commits, para facilitar a leitura e o rastreamento das mudan&ccedil;as.</li>
-						</ul>
-					</li>
-					<li data-sourcepos="38:1-42:0">
-						<p data-sourcepos="38:5-38:29">
-							<strong>Enviar para o GitHub:</strong></p>
-						<ul data-sourcepos="39:5-42:0">
-							<li data-sourcepos="39:5-39:42">
-								<code>git push origin minha-nova-feature</code></li>
-							<li data-sourcepos="40:5-40:101">
-								O comando completo explicita para qual reposit&oacute;rio remoto e qual branch local deve ser enviado.</li>
-							<li data-sourcepos="41:5-42:0">
-								Verifique se o push foi bem-sucedido e se a branch foi criada no GitHub.</li>
-						</ul>
-					</li>
-					<li data-sourcepos="43:1-47:0">
-						<p data-sourcepos="43:5-43:35">
-							<strong>Criar um Pull Request (PR):</strong></p>
-						<ul data-sourcepos="44:5-47:0">
-							<li data-sourcepos="44:5-44:132">
-								Acesse o reposit&oacute;rio no GitHub e crie um PR da sua branch (<code>minha-nova-feature</code>) para a branch principal (<code>main</code> ou <code>master</code>).</li>
-							<li data-sourcepos="45:5-45:86">
-								Adicione uma descri&ccedil;&atilde;o detalhada do PR, explicando as mudan&ccedil;as e o motivo delas.</li>
-							<li data-sourcepos="46:5-47:0">
-								Solicite revis&atilde;o de outros colaboradores.</li>
-						</ul>
-					</li>
-					<li data-sourcepos="48:1-52:0">
-						<p data-sourcepos="48:5-48:27">
-							<strong>Revis&atilde;o e feedback:</strong></p>
-						<ul data-sourcepos="49:5-52:0">
-							<li data-sourcepos="49:5-49:57">
-								Responda aos coment&aacute;rios e sugest&otilde;es dos revisores.</li>
-							<li data-sourcepos="50:5-50:53">
-								Fa&ccedil;a as altera&ccedil;&otilde;es necess&aacute;rias e atualize o PR.</li>
-							<li data-sourcepos="51:5-52:0">
-								Revis&atilde;o de c&oacute;digo: Incentive a revis&atilde;o de c&oacute;digo por outros membros da equipe para garantir a qualidade do c&oacute;digo e evitar erros.</li>
-						</ul>
-					</li>
-					<li data-sourcepos="53:1-56:0">
-						<p data-sourcepos="53:5-53:20">
-							<strong>Merge do PR:</strong></p>
-						<ul data-sourcepos="54:5-56:0">
-							<li data-sourcepos="54:5-54:67">
-								Ap&oacute;s a aprova&ccedil;&atilde;o, fa&ccedil;a o merge do PR para a branch principal.</li>
-							<li data-sourcepos="55:5-56:0">
-								Exclua a branch <code>minha-nova-feature</code> no GitHub ap&oacute;s o merge.</li>
-						</ul>
-					</li>
-					<li data-sourcepos="57:1-61:0">
-						<p data-sourcepos="57:5-57:38">
-							<strong>Atualizar o reposit&oacute;rio local:</strong></p>
-						<ul data-sourcepos="58:5-61:0">
-							<li data-sourcepos="58:5-58:25">
-								<code>git checkout main</code></li>
-							<li data-sourcepos="59:5-59:28">
-								<code>git pull origin main</code></li>
-							<li data-sourcepos="60:5-61:0">
-								Isso garante que sua branch principal local esteja sincronizada com o reposit&oacute;rio remoto.</li>
-						</ul>
-					</li>
-					<li data-sourcepos="62:1-64:0">
-						<p data-sourcepos="62:5-62:16">
-							<strong>Limpeza:</strong></p>
-						<ul data-sourcepos="63:5-64:0">
-							<li data-sourcepos="63:5-64:0">
-								<code>git branch -d minha-nova-feature</code> Para deletar a branch local.</li>
-						</ul>
-					</li>
-				</ol>
-			</div>
-			<h2>
-				Criando Commits (git commit -m &quot;mensagem&quot;)</h2>
-			<div>
-				<span style="color: rgb(102, 102, 102); font-size: 18px;">Ap&oacute;s adicionar os arquivos, &eacute; necess&aacute;rio criar um commit, que registra as mudan&ccedil;as de forma permanente no reposit&oacute;rio.&nbsp;</span><span style="color: rgb(102, 102, 102); font-size: 18px;">O comando git commit salva as altera&ccedil;&otilde;es no reposit&oacute;rio local. O arquivo &eacute; enviado para o HEAD, mas ainda n&atilde;o para o reposit&oacute;rio remoto. </span></div>
-			<div>
-				<span style="color: rgb(102, 102, 102); font-size: 18px;">Cada commit deve ter uma mensagem clara e concisa que descreva as mudan&ccedil;as realizadas.</span></div>
-			<pre style="margin-left: 40px;">
-<code>git commit -m &quot;Descri&ccedil;&atilde;o clara da altera&ccedil;&atilde;o realizada&quot;</code></pre>
-			<div>
-				&nbsp;</div>
-			<div style="margin-left: 40px;">
-				<strong>Commitar Diretamente Sem Usar git add&nbsp;</strong></div>
-			<div style="margin-left: 80px;">
-				Para adicionar e commitar em um &uacute;nico passo.&nbsp;Isso funciona apenas para arquivos j&aacute; rastreados pelo Git.</div>
-			<div>
-				<pre style="margin-left: 80px;">
-<code>git commit -am &quot;Mensagem explicando as altera&ccedil;&otilde;es&quot;&quot;</code></pre>
-			</div>
-			<div>
-				Suas altera&ccedil;&otilde;es agora est&atilde;o no HEAD da sua c&oacute;pia de trabalho local&nbsp;mas ainda n&atilde;o para o reposit&oacute;rio remoto.</div>
-			<div>
-				&nbsp;</div>
-			<div>
-				<strong>Boas Pr&aacute;ticas para Mensagens de Commit :</strong></div>
-			<ul>
-				<li>
-					Use verbos no presente (ex.: &quot;Adiciona&quot;, &quot;Corrige&quot;).</li>
-				<li>
-					Seja espec&iacute;fico sobre o que foi feito.</li>
-				<li>
-					Evite mensagens vagas como &quot;Atualiza&ccedil;&atilde;o&quot; ou &quot;Corre&ccedil;&otilde;es&quot;.</li>
-			</ul>
-			<h4>
-				Visualizando o Hist&oacute;rico de Commits (git log)</h4>
-			<p>
-				Para verificar o hist&oacute;rico de commits e acompanhar as mudan&ccedil;as no projeto.&nbsp;<span style="color: rgb(55, 65, 81); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, Inter, NotoSansHans, system-ui, sans-serif; font-size: 16px; white-space-collapse: preserve-breaks; background-color: rgb(255, 255, 255);">O comando </span><code class="codespan cursor-pointer" style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; box-sizing: border-box; border-width: 0px; border-style: solid; border-color: rgb(227, 227, 227); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, &quot;Courier New&quot;, monospace; font-feature-settings: normal; font-variation-settings: normal; font-size: 0.8em; overflow-x: auto; width: auto; cursor: pointer; color: rgb(235, 87, 87); padding: 3px 8px; font-weight: 600; margin-left: 0.125rem; margin-right: 0.125rem; border-radius: 0.375rem; --tw-bg-opacity: 1; white-space-collapse: preserve-breaks;">git log</code><span style="color: rgb(55, 65, 81); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, Inter, NotoSansHans, system-ui, sans-serif; font-size: 16px; white-space-collapse: preserve-breaks; background-color: rgb(255, 255, 255);"> exibe o hist&oacute;rico de commits, permitindo que voc&ecirc; rastreie as altera&ccedil;&otilde;es feitas no projeto.</span></p>
-			<div>
+				</div>
+				<div style="margin-left: 40px;">
+					<p data-sourcepos="3:1-3:28">
+						<strong>O que o <code>git clone</code> faz:&nbsp;</strong>O <code>git clone</code> &eacute; um comando completo que configura tudo o que voc&ecirc; precisa para come&ccedil;ar a trabalhar em um reposit&oacute;rio existente.</p>
+					<ul data-sourcepos="5:1-11:0">
+						<li data-sourcepos="5:1-5:143">
+							<strong>Cria um diret&oacute;rio local</strong>: O git clone cria uma pasta no seu computador com o mesmo nome do reposit&oacute;rio remoto (no seu caso, &quot;inicio&quot;).</li>
+						<li data-sourcepos="6:1-6:105">
+							<strong>Copia todos os arquivos</strong>: Ele copia todos os arquivos do reposit&oacute;rio remoto para essa pasta local.</li>
+						<li data-sourcepos="7:1-7:224">
+							<strong>Inicializa um reposit&oacute;rio Git</strong>: O git clone automaticamente executa um git init dentro da pasta local. Isso significa que ele cria a estrutura de dados necess&aacute;ria para o Git controlar as vers&otilde;es dos seus arquivos.</li>
+						<li data-sourcepos="8:1-8:210">
+							<strong>Cria um &quot;remote&quot; chamado &quot;origin&quot;</strong>: O Git configura um &quot;remote&quot; chamado &quot;origin&quot; que aponta para o reposit&oacute;rio remoto no GitHub. Isso permite que voc&ecirc; sincronize suas altera&ccedil;&otilde;es com o reposit&oacute;rio remoto.</li>
+						<li data-sourcepos="9:1-9:224">
+							<strong>Faz o checkout do branch padr&atilde;o</strong>: O git clone faz o checkout do branch padr&atilde;o do reposit&oacute;rio remoto (geralmente &quot;<strong>main</strong>&quot; ou &quot;<strong>master</strong>&quot;). Isso significa que ele coloca os arquivos desse branch na sua &quot;Working Directory&quot;.</li>
+						<li data-sourcepos="10:1-11:0">
+							O&nbsp;git clone&nbsp;coloca voc&ecirc; diretamente no<strong>&nbsp;branch padr&atilde;o</strong>&nbsp;do reposit&oacute;rio remoto (geralmente &quot;main&quot; ou &quot;master&quot;). O seu HEAD local aponta para o &uacute;ltimo commit desse branch.</li>
+						<li data-sourcepos="10:1-11:0">
+							<strong>Cria uma c&oacute;pia do HEAD</strong>: O clone cria uma c&oacute;pia local do HEAD do reposit&oacute;rio, que aponta para o ultimo commit do branch padr&atilde;o.</li>
+					</ul>
+				</div>
+				<h3 style="margin-left: 40px;">
+					Fluxo de trabalho aprimorado&nbsp;git clone:</h3>
+				<div>
+					<ol data-sourcepos="5:1-64:0">
+						<li data-sourcepos="5:1-9:0">
+							<p data-sourcepos="5:5-5:43">
+								<strong>Planejamento e Defini&ccedil;&atilde;o da Tarefa:</strong></p>
+							<ul data-sourcepos="6:5-9:0">
+								<li data-sourcepos="6:5-6:79">
+									Antes de come&ccedil;ar a codificar, defina claramente o objetivo da sua tarefa.&nbsp;</li>
+								<li data-sourcepos="7:5-7:68">
+									Divida tarefas complexas em subtarefas menores e gerenci&aacute;veis.</li>
+								<li data-sourcepos="8:5-9:0">
+									Se estiver trabalhando em equipe, discuta as altera&ccedil;&otilde;es propostas com os outros membros.</li>
+							</ul>
+						</li>
+						<li data-sourcepos="10:1-14:0">
+							<p data-sourcepos="10:5-10:29">
+								<strong>Clonar o reposit&oacute;rio:</strong></p>
+							<ul data-sourcepos="11:5-14:0">
+								<li data-sourcepos="11:5-11:64">
+									<code>git clone https://github.com/investidodanillo/inicio.git</code></li>
+								<li data-sourcepos="12:5-12:94">
+									Verifique se a clonagem foi bem-sucedida e se o diret&oacute;rio local foi criado corretamente.</li>
+								<li data-sourcepos="13:5-14:0">
+									<code>git remote -v</code> para confirmar se o reposit&oacute;rio remoto est&aacute; configurado corretamente.</li>
+							</ul>
+						</li>
+						<li data-sourcepos="15:1-22:0">
+							<p data-sourcepos="15:5-15:57">
+								<strong>Verificar a branch ativa e criar uma nova branch:</strong></p>
+							<ul data-sourcepos="16:5-22:0">
+								<li data-sourcepos="16:5-16:126">
+									<code>git checkout main</code> (ou master, dependendo do branch principal) Para garantir que a branch local main esteja atualizada.</li>
+								<li data-sourcepos="17:5-17:110">
+									<code>git pull origin main</code> Para garantir que a branch local main esteja atualizada com o reposit&oacute;rio remoto.</li>
+								<li data-sourcepos="18:5-18:50">
+									<code>git branch</code> (para verificar a branch atual)</li>
+								<li data-sourcepos="19:5-19:84">
+									<code>git checkout -b minha-nova-feature</code> (para criar e mudar para uma nova branch)</li>
+								<li data-sourcepos="20:5-20:93">
+									Use <code>-b</code> em <code>checkout</code> cria um novo branch e j&aacute; muda para ele. Isso economiza um passo.</li>
+								<li data-sourcepos="21:5-22:0">
+									Verifique se voc&ecirc; est&aacute; na branch correta ap&oacute;s a cria&ccedil;&atilde;o.</li>
+							</ul>
+						</li>
+						<li data-sourcepos="23:1-27:0">
+							<p data-sourcepos="23:5-23:35">
+								<strong>Fazer altera&ccedil;&otilde;es no c&oacute;digo:</strong></p>
+							<ul data-sourcepos="24:5-27:0">
+								<li data-sourcepos="24:5-24:78">
+									Edite os arquivos necess&aacute;rios, fa&ccedil;a as modifica&ccedil;&otilde;es desejadas no c&oacute;digo.</li>
+								<li data-sourcepos="25:5-25:85">
+									Teste suas altera&ccedil;&otilde;es localmente para garantir que tudo funcione como esperado.</li>
+								<li data-sourcepos="26:5-27:0">
+									<code>git diff</code> para verificar as altera&ccedil;&otilde;es locais realizadas nos arquivos.</li>
+							</ul>
+						</li>
+						<li data-sourcepos="28:1-31:0">
+							<p data-sourcepos="28:5-28:30">
+								<strong>Adicionar as mudan&ccedil;as:</strong></p>
+							<ul data-sourcepos="29:5-31:0">
+								<li data-sourcepos="29:5-29:84">
+									<code>git add .</code> (ou <code>git add nome_do_arquivo</code> para adicionar arquivos espec&iacute;ficos).&nbsp;Ap&oacute;s criar ou modificar arquivos, &eacute; preciso adicion&aacute;-los &agrave; &aacute;rea de staging (adicion&aacute;-las ao Index) antes de registrar as mudan&ccedil;as. O comando git add &eacute; usado para adicionar arquivos ou altera&ccedil;&otilde;es ao &iacute;ndice (staging area), preparando-os para serem commitados.&nbsp;</li>
+								<li data-sourcepos="30:5-31:0">
+									Verifique as mudan&ccedil;as que ser&atilde;o commitadas com <code>git status</code>.</li>
+								<li data-sourcepos="30:5-31:0">
+									<span style="font-family: &quot;Courier New&quot;, Courier, monospace;">git add . :</span>dicionar um Arquivo Espec&iacute;fico</li>
+								<li data-sourcepos="30:5-31:0">
+									<span style="font-family: &quot;Courier New&quot;, Courier, monospace;">git add nome_do_arquivo:&nbsp;&nbsp;</span>Adicionar um Arquivo Espec&iacute;fico</li>
+								<li data-sourcepos="30:5-31:0">
+									<span style="font-family:courier new,courier,monospace;">git status</span>: ara verificar quais arquivos est&atilde;o prontos para commit.</li>
+							</ul>
+						</li>
+						<li data-sourcepos="32:1-37:0">
+							<p data-sourcepos="32:5-32:23">
+								<strong>Fazer o commit:</strong></p>
+							<ul data-sourcepos="33:5-37:0">
+								<li data-sourcepos="33:5-33:62">
+									<code>git commit -m &quot;Descri&ccedil;&atilde;o clara e concisa das mudan&ccedil;as&quot;</code></li>
+								<li data-sourcepos="34:5-34:57">
+									Use mensagens de commit descritivas e informativas.</li>
+								<li data-sourcepos="35:5-35:79">
+									Idealmente, cada commit deve representar uma altera&ccedil;&atilde;o l&oacute;gica e completa.</li>
+								<li data-sourcepos="36:5-37:0">
+									Padroniza&ccedil;&atilde;o de mensagens de commit: Adote um padr&atilde;o para as mensagens de commit, como o Conventional Commits, para facilitar a leitura e o rastreamento das mudan&ccedil;as.</li>
+							</ul>
+						</li>
+						<li data-sourcepos="38:1-42:0">
+							<p data-sourcepos="38:5-38:29">
+								<strong>Enviar para o GitHub:</strong></p>
+							<ul data-sourcepos="39:5-42:0">
+								<li data-sourcepos="39:5-39:42">
+									<code>git push origin minha-nova-feature</code></li>
+								<li data-sourcepos="40:5-40:101">
+									O comando completo explicita para qual reposit&oacute;rio remoto e qual branch local deve ser enviado.</li>
+								<li data-sourcepos="41:5-42:0">
+									Verifique se o push foi bem-sucedido e se a branch foi criada no GitHub.</li>
+							</ul>
+						</li>
+						<li data-sourcepos="43:1-47:0">
+							<p data-sourcepos="43:5-43:35">
+								<strong>Criar um Pull Request (PR):</strong></p>
+							<ul data-sourcepos="44:5-47:0">
+								<li data-sourcepos="44:5-44:132">
+									Acesse o reposit&oacute;rio no GitHub e crie um PR da sua branch (<code>minha-nova-feature</code>) para a branch principal (<code>main</code> ou <code>master</code>).</li>
+								<li data-sourcepos="45:5-45:86">
+									Adicione uma descri&ccedil;&atilde;o detalhada do PR, explicando as mudan&ccedil;as e o motivo delas.</li>
+								<li data-sourcepos="46:5-47:0">
+									Solicite revis&atilde;o de outros colaboradores.</li>
+							</ul>
+						</li>
+						<li data-sourcepos="48:1-52:0">
+							<p data-sourcepos="48:5-48:27">
+								<strong>Revis&atilde;o e feedback:</strong></p>
+							<ul data-sourcepos="49:5-52:0">
+								<li data-sourcepos="49:5-49:57">
+									Responda aos coment&aacute;rios e sugest&otilde;es dos revisores.</li>
+								<li data-sourcepos="50:5-50:53">
+									Fa&ccedil;a as altera&ccedil;&otilde;es necess&aacute;rias e atualize o PR.</li>
+								<li data-sourcepos="51:5-52:0">
+									Revis&atilde;o de c&oacute;digo: Incentive a revis&atilde;o de c&oacute;digo por outros membros da equipe para garantir a qualidade do c&oacute;digo e evitar erros.</li>
+							</ul>
+						</li>
+						<li data-sourcepos="53:1-56:0">
+							<p data-sourcepos="53:5-53:20">
+								<strong>Merge do PR:</strong></p>
+							<ul data-sourcepos="54:5-56:0">
+								<li data-sourcepos="54:5-54:67">
+									Ap&oacute;s a aprova&ccedil;&atilde;o, fa&ccedil;a o merge do PR para a branch principal.</li>
+								<li data-sourcepos="55:5-56:0">
+									Exclua a branch <code>minha-nova-feature</code> no GitHub ap&oacute;s o merge.</li>
+							</ul>
+						</li>
+						<li data-sourcepos="57:1-61:0">
+							<p data-sourcepos="57:5-57:38">
+								<strong>Atualizar o reposit&oacute;rio local:</strong></p>
+							<ul data-sourcepos="58:5-61:0">
+								<li data-sourcepos="58:5-58:25">
+									<code>git checkout main</code></li>
+								<li data-sourcepos="59:5-59:28">
+									<code>git pull origin main</code></li>
+								<li data-sourcepos="60:5-61:0">
+									Isso garante que sua branch principal local esteja sincronizada com o reposit&oacute;rio remoto.</li>
+							</ul>
+						</li>
+						<li data-sourcepos="62:1-64:0">
+							<p data-sourcepos="62:5-62:16">
+								<strong>Limpeza:</strong></p>
+							<ul data-sourcepos="63:5-64:0">
+								<li data-sourcepos="63:5-64:0">
+									<code>git branch -d minha-nova-feature</code> Para deletar a branch local.</li>
+							</ul>
+						</li>
+					</ol>
+				</div>
+				<h2>
+					Criando Commits (git commit -m &quot;mensagem&quot;)</h2>
+				<div>
+					Ap&oacute;s adicionar os arquivos, &eacute; necess&aacute;rio criar um commit, que registra as mudan&ccedil;as de forma permanente no reposit&oacute;rio.&nbsp;O comando git commit salva as altera&ccedil;&otilde;es no reposit&oacute;rio local. O arquivo &eacute; enviado para o HEAD, mas ainda n&atilde;o para o reposit&oacute;rio remoto.</div>
+				<div>
+					Cada commit deve ter uma mensagem clara e concisa que descreva as mudan&ccedil;as realizadas.</div>
 				<pre style="margin-left: 40px;">
+<code>git commit -m &quot;Descri&ccedil;&atilde;o clara da altera&ccedil;&atilde;o realizada&quot;</code></pre>
+				<div>
+					&nbsp;</div>
+				<div style="margin-left: 40px;">
+					<strong>Commitar Diretamente Sem Usar git add&nbsp;</strong></div>
+				<div style="margin-left: 80px;">
+					Para adicionar e commitar em um &uacute;nico passo.&nbsp;Isso funciona apenas para arquivos j&aacute; rastreados pelo Git.</div>
+				<div>
+					<pre style="margin-left: 80px;">
+<code>git commit -am &quot;Mensagem explicando as altera&ccedil;&otilde;es&quot;&quot;</code></pre>
+				</div>
+				<div>
+					Suas altera&ccedil;&otilde;es agora est&atilde;o no HEAD da sua c&oacute;pia de trabalho local&nbsp;mas ainda n&atilde;o para o reposit&oacute;rio remoto.</div>
+				<div>
+					&nbsp;</div>
+				<div>
+					<strong>Boas Pr&aacute;ticas para Mensagens de Commit :</strong></div>
+				<ul>
+					<li>
+						Use verbos no presente (ex.: &quot;Adiciona&quot;, &quot;Corrige&quot;).</li>
+					<li>
+						Seja espec&iacute;fico sobre o que foi feito.</li>
+					<li>
+						Evite mensagens vagas como &quot;Atualiza&ccedil;&atilde;o&quot; ou &quot;Corre&ccedil;&otilde;es&quot;.</li>
+				</ul>
+				<h4>
+					Visualizando o Hist&oacute;rico de Commits (git log)</h4>
+				<p>
+					Para verificar o hist&oacute;rico de commits e acompanhar as mudan&ccedil;as no projeto.&nbsp;<span style="color: rgb(55, 65, 81); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, Inter, NotoSansHans, system-ui, sans-serif; font-size: 16px; white-space-collapse: preserve-breaks; background-color: rgb(255, 255, 255);">O comando </span><code class="codespan cursor-pointer" style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / .5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; box-sizing: border-box; border-width: 0px; border-style: solid; border-color: rgb(227, 227, 227); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, &quot;Courier New&quot;, monospace; font-feature-settings: normal; font-variation-settings: normal; font-size: 0.8em; overflow-x: auto; width: auto; cursor: pointer; color: rgb(235, 87, 87); padding: 3px 8px; font-weight: 600; margin-left: 0.125rem; margin-right: 0.125rem; border-radius: 0.375rem; --tw-bg-opacity: 1; white-space-collapse: preserve-breaks;">git log</code><span style="color: rgb(55, 65, 81); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, Inter, NotoSansHans, system-ui, sans-serif; font-size: 16px; white-space-collapse: preserve-breaks; background-color: rgb(255, 255, 255);"> exibe o hist&oacute;rico de commits, permitindo que voc&ecirc; rastreie as altera&ccedil;&otilde;es feitas no projeto.</span></p>
+				<div>
+					<pre style="margin-left: 40px;">
 <u>Bash</u>
 <code>
 <span style="color:#ffff00;">Exibir o Hist&oacute;rico Completo:</span>
@@ -453,62 +415,57 @@
 	git show commit-hash
 </code>
 </pre>
-			</div>
-			<p>
-				&nbsp;</p>
-			<h2>
-				Verificando o Status do Reposit&oacute;rio (git status)</h2>
-			<pre style="margin-left: 40px;">
+				</div>
+				<p>
+					&nbsp;</p>
+				<h2>
+					Verificando o Status do Reposit&oacute;rio (git status)</h2>
+				<pre style="margin-left: 40px;">
 <code>git status</code></pre>
-			<h2>
-				&nbsp;</h2>
-			<h2>
-				3 Branch: Criando e Alternando Entre Ramifica&ccedil;&otilde;es (git branch e git checkout)</h2>
-			<p>
-				Para criar uma nova branch:</p>
-			<pre style="margin-left: 40px;">
+				<h2>
+					&nbsp;</h2>
+				<h2>
+					3 Branch: Criando e Alternando Entre Ramifica&ccedil;&otilde;es (git branch e git checkout)</h2>
+				<p>
+					Para criar uma nova branch:</p>
+				<pre style="margin-left: 40px;">
 <code>git branch minha-nova-feature</code></pre>
-			<p>
-				Para mudar para a nova branch:</p>
-			<pre style="margin-left: 40px;">
+				<p>
+					Para mudar para a nova branch:</p>
+				<pre style="margin-left: 40px;">
 <code>git checkout minha-nova-feature</code></pre>
-			<div>
-				Mesclando Altera&ccedil;&otilde;es Entre Branches (git merge)</div>
-			<pre style="margin-left: 40px;">
+				<div>
+					Mesclando Altera&ccedil;&otilde;es Entre Branches (git merge)</div>
+				<pre style="margin-left: 40px;">
 <code>git checkout main
 git merge minha-nova-feature</code></pre>
-			<h2>
-				&nbsp;</h2>
-			<h2>
-				Push: Enviando o C&oacute;digo para um Reposit&oacute;rio Remoto (git push)</h2>
-			<p style="margin-left: 40px;">
-				<strong>Associando um reposit&oacute;rio remoto.&nbsp;</strong></p>
-			<p style="margin-left: 80px;">
-				Se voc&ecirc; n&atilde;o clonou um reposit&oacute;rio existente e quer conectar seu reposit&oacute;rio a um servidor remoto, voc&ecirc; deve adicion&aacute;-lo com.</p>
-			<pre style="margin-left: 80px;">
+				<h2>
+					&nbsp;</h2>
+				<h2>
+					Push: Enviando o C&oacute;digo para um Reposit&oacute;rio Remoto (git push)</h2>
+				<p style="margin-left: 40px;">
+					<strong>Associando um reposit&oacute;rio remoto.&nbsp;</strong></p>
+				<p style="margin-left: 80px;">
+					Se voc&ecirc; n&atilde;o clonou um reposit&oacute;rio existente e quer conectar seu reposit&oacute;rio a um servidor remoto, voc&ecirc; deve adicion&aacute;-lo com.</p>
+				<pre style="margin-left: 80px;">
 <code>git remote add origin &lt;URL_DO_REPOSITORIO&gt;</code></pre>
-			<p style="margin-left: 120px;">
-				Agora voc&ecirc; &eacute; capaz de enviar suas altera&ccedil;&otilde;es para o servidor remoto selecionado.</p>
-			<p style="margin-left: 40px;">
-				<strong>Enviando os commits:</strong></p>
-			<pre style="margin-left: 80px;">
+				<p style="margin-left: 120px;">
+					Agora voc&ecirc; &eacute; capaz de enviar suas altera&ccedil;&otilde;es para o servidor remoto selecionado.</p>
+				<p style="margin-left: 40px;">
+					<strong>Enviando os commits:</strong></p>
+				<pre style="margin-left: 80px;">
 <code>git push origin main</code></pre>
-			<h2>
-				Obtendo Atualiza&ccedil;&otilde;es do Reposit&oacute;rio Remoto (git pull)</h2>
-			<pre style="margin-left: 40px;">
+				<h2>
+					Obtendo Atualiza&ccedil;&otilde;es do Reposit&oacute;rio Remoto (git pull)</h2>
+				<pre style="margin-left: 40px;">
 <code>git pull origin main</code></pre>
-			<h2>
-				Revertendo Mudan&ccedil;as (git reset e git revert)</h2>
-			<p>
-				Reset para um commit anterior:</p>
-			<pre style="margin-left: 40px;">
+				<h2>
+					Revertendo Mudan&ccedil;as (git reset e git revert)</h2>
+				<p>
+					Reset para um commit anterior:</p>
+				<pre style="margin-left: 40px;">
 <code>git reset --hard &lt;hash_do_commit&gt;</code></pre>
-			<h2>
-				&nbsp;</h2>
-			<p>
-				&nbsp;</p>
-		</div>
-		<p>
+
     </div>
 
 

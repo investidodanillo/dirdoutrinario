@@ -1,122 +1,139 @@
-{% extends 'introducao\diretorios\titulos\base.html' %}
+{% extends 'introducao\diretorios\titulos\base.html' %} 
 
+    
+{% load static %}  <!-- Carregar arquivos estáticos -->
+<!-- Link para o arquivo CSS externo -->
+
+    
 {% block titudos %}
-    <style type="text/css">
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
+
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
         <h1>__init__.py</h1>
         <p>Em Python e Django, o arquivo <strong>__init__.py</strong> desempenha um papel crucial ao <strong>transformar diretórios em pacotes</strong>, o que permite organizar e estruturar o código de forma modular.</p>
         <p>Ele também ajuda a <strong>controlar o que será exposto ao importar pacotes</strong>, <strong>inicializar configurações de pacotes</strong> e <strong>agrupar subpacotes</strong>.</p>
-        
+        <p>O __init__.py transforma uma pasta em um pacote Python.</p>
+        <p>Precisa do __init__.py em todas as pastas! Sim, em todas que você quer tratar como pacotes Python.</p>
         <h2>Estrutura do __init__.py em Django</h2>
+
         <p>No Django, onde cada aplicação (app) é organizada em módulos como views, models, urls, forms, etc., o __init__.py é utilizado para:</p>
         <ul>
-            <li><strong>Transformar o diretório em um pacote</strong>: Torna o diretório do app um pacote Python, permitindo que ele seja importado e utilizado em outras partes do projeto.</li>
-            <li><strong>Inicializar configurações específicas de apps</strong>: Pode definir configurações iniciais, constantes e até variáveis de configuração do app.</li>
-            <li><strong>Organizar e otimizar importações</strong>: O __init__.py pode gerenciar o que é exposto ao importar o app diretamente, usando o __all__.</li>
-            <li><strong>Agrupamento de Subpacotes</strong>: Em apps maiores, submódulos e subpacotes podem ser agrupados no __init__.py, facilitando o uso de importações.</li>
+            <li><strong>Transformar o diretório em um pacote</strong>: 
+            <span style="color: #66d9ef;">Torna o diretório do app um pacote Python</span>, permitindo que ele seja importado e utilizado em outras partes do projeto.
+            </li>
+            <li><strong>Inicializar configurações específicas de apps</strong>: 
+            <span style="color: #a6e22e;">Pode definir configurações iniciais</span>, constantes e até variáveis de configuração do app.
+            </li>
+            <li><strong>Organizar e otimizar importações</strong>: 
+            O <span style="color: #f92672;">__init__.py</span> pode gerenciar o que é exposto ao importar o app diretamente, usando o <span style="color: #a6e22e;">__all__</span>.
+            </li>
+            <li><strong>Agrupamento de Subpacotes</strong>: 
+            Em apps maiores, submódulos e subpacotes podem ser agrupados no <span style="color: #f92672;">__init__.py</span>, facilitando o uso de importações.
+            </li>
         </ul>
 
         <h2>Estrutura de um Projeto Django com __init__.py</h2>
-        <pre><code>
-        <u>ESTRUTURA DE DIRETÓRIOS</u>
-        meu_projeto/
-        ├── manage.py
-        ├── meu_projeto/
-        │   ├── __init__.py  <============
-        │   ├── settings.py
-        │   ├── urls.py
-        │   └── wsgi.py
-        └── app_principal/
-            ├── __init__.py <============
-            ├── models.py
-            ├── views.py
-            ├── forms.py
-            ├── urls.py
-            └── submodulos/
-                ├── __init__.py <============
-                ├── modulo_1.py
-                └── modulo_2.py
-        </code></pre>
-
+        <pre style="background-color: #f4f4f4; color: #333; padding: 10px; border-radius: 5px; overflow-x: auto;">
+        <code>
+        <span style="color: #007700; font-weight: bold;"># ESTRUTURA DE DIRETÓRIOS</span>
+        <span style="color: #0000BB;">meu_projeto/</span>
+        ├── <span style="color: #0000BB;">manage.py</span>
+        ├── <span style="color: #0000BB;">meu_projeto/</span>
+        │   ├── <span style="color: #0000BB;">__init__.py</span>  <span style="color: #FF0000;">&lt;============</span>
+        │   ├── <span style="color: #0000BB;">settings.py</span>
+        │   ├── <span style="color: #0000BB;">urls.py</span>
+        │   └── <span style="color: #0000BB;">wsgi.py</span>
+        └── <span style="color: #0000BB;">app_principal/</span>
+            ├── <span style="color: #0000BB;">__init__.py</span> <span style="color: #FF0000;">&lt;============</span>
+            ├── <span style="color: #0000BB;">models.py</span>
+            ├── <span style="color: #0000BB;">views.py</span>
+            ├── <span style="color: #0000BB;">forms.py</span>
+            ├── <span style="color: #0000BB;">urls.py</span>
+            └── <span style="color: #0000BB;">submodulos/</span>
+            ├── <span style="color: #0000BB;">__init__.py</span> <span style="color: #FF0000;">&lt;============</span>
+            ├── <span style="color: #0000BB;">modulo_1.py</span>
+            └── <span style="color: #0000BB;">modulo_2.py</span>
+        </code>
+        </pre>
+<p>ou</p>
+<div>
+    <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+    <code>
+    <span style="color: #66d9ef;">meu_projeto/</span>
+    ├── <span style="color: #a6e22e;">manage.py</span>
+    ├── <span style="color: #66d9ef;">meu_projeto/</span>              <span style="color: #75715e;"># Pasta de configurações principais do Django</span>
+    │   ├── <span style="color: #a6e22e;">__init__.py</span>            <span style="color: #75715e;"># Torna 'meu_projeto' um pacote Python</span>
+    │   ├── <span style="color: #a6e22e;">settings.py</span>            <span style="color: #75715e;"># Configurações do Django</span>
+    │   ├── <span style="color: #a6e22e;">urls.py</span>                <span style="color: #75715e;"># Rotas principais do projeto</span>
+    │   └── <span style="color: #a6e22e;">wsgi.py</span>                <span style="color: #75715e;"># Interface para servidores web (como Gunicorn, uWSGI)</span>
+    ├── <span style="color: #66d9ef;">app_principal/</span>             <span style="color: #75715e;"># Aplicativo principal da aplicação</span>
+    │   ├── <span style="color: #a6e22e;">__init__.py</span><===========<span style="color: #75715e;"># Torna 'app_principal' um pacote</span>
+    │   ├── <span style="color: #a6e22e;">models.py</span>              <span style="color: #75715e;"># Modelos de dados (ORM)</span>
+    │   ├── <span style="color: #a6e22e;">views.py</span>               <span style="color: #75715e;"># Views principais (controladores das requisições)</span>
+    │   ├── <span style="color: #a6e22e;">forms.py</span>               <span style="color: #75715e;"># Formulários do aplicativo</span>
+    │   ├── <span style="color: #a6e22e;">urls.py</span>                <span style="color: #75715e;"># Rotas específicas do app_principal</span>
+    │   └── <span style="color: #66d9ef;">submodulos/</span>            <span style="color: #75715e;"># Submódulos separados para organização</span>
+    │       ├── <span style="color: #a6e22e;">__init__.py</span><=======<span style="color: #75715e;"># Torna 'submodulos' um pacote</span>
+    │       ├── <span style="color: #a6e22e;">modulo_1.py</span>        <span style="color: #75715e;"># Ex: Views ou lógicas específicas do módulo 1</span>
+    │       └── <span style="color: #a6e22e;">modulo_2.py</span>        <span style="color: #75715e;"># Ex: Views ou lógicas específicas do módulo 2</span>
+    </code>
+    </pre>
+    </div>
+    <p>Você pode usar o __init__.py para importar automaticamente partes importantes do submodulos.</p>
+<p>Exemplo dentro de submodulos/__init__.py:</p>
+<div>
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<code>
+<span style="color: #66d9ef;">from</span> <span style="color: #a6e22e;">.</span>modulo_1 <span style="color: #f92672;">import</span> <span style="color: #a6e22e;">*</span>
+<span style="color: #66d9ef;">from</span> <span style="color: #a6e22e;">.</span>modulo_2 <span style="color: #f92672;">import</span> <span style="color: #a6e22e;">*</span>
+</code>
+</pre>
         <h3>1. Inicialização de Pacote</h3>
         <p>No app_principal/__init__.py, podemos inicializar variáveis globais para o app:</p>
-        <pre><code>
-        # app_principal/__init__.py
-        print("App 'app_principal' inicializado.")
-        configuracoes_app = {
-            "nome": "App Principal",
-            "versao": "1.0.0"
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+        <code>
+        <span style="color: #66d9ef;"># app_principal/__init__.py</span>
+        <span style="color: #f92672;">print</span>(<span style="color: #e6db74;">"App 'app_principal' inicializado."</span>)
+        <span style="color: #a6e22e;">configuracoes_app</span> = {
+            <span style="color: #e6db74;">"nome"</span>: <span style="color: #e6db74;">"App Principal"</span>,
+            <span style="color: #e6db74;">"versao"</span>: <span style="color: #e6db74;">"1.0.0"</span>
         }
         </code></pre>
         
         <h3>2. Controle de Importações com __all__</h3>
         <p>Para expor somente partes específicas do módulo ao importar, podemos definir o __all__:</p>
-        <pre><code>
-        # app_principal/__init__.py
-        from .views import principal_view
-        from .models import ModeloPrincipal
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+        <code>
+        <span style="color: #66d9ef;"># app_principal/__init__.py</span>
+        <span style="color: #f92672;">from</span> <span style="color: #a6e22e;">.</span>views <span style="color: #f92672;">import</span> principal_view
+        <span style="color: #f92672;">from</span> <span style="color: #a6e22e;">.</span>models <span style="color: #f92672;">import</span> ModeloPrincipal
 
-        __all__ = ["principal_view", "ModeloPrincipal"]
+        <span style="color: #a6e22e;">__all__</span> = [<span style="color: #e6db74;">"principal_view"</span>, <span style="color: #e6db74;">"ModeloPrincipal"</span>]
         </code></pre>
 
         <h3>3. Organização de Subpacotes</h3>
         <p>Suponha que temos submódulos modulo_1.py e modulo_2.py no diretório submodulos/. No __init__.py do subpacote, podemos reunir funcionalidades dos submódulos:</p>
-        <pre><code>
-        # app_principal/submodulos/__init__.py
-        from .modulo_1 import funcao_modulo_1
-        from .modulo_2 import funcao_modulo_2
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+        <code>
+        <span style="color: #66d9ef;"># app_principal/submodulos/__init__.py</span>
+        <span style="color: #f92672;">from</span> <span style="color: #a6e22e;">.</span>modulo_1 <span style="color: #f92672;">import</span> funcao_modulo_1
+        <span style="color: #f92672;">from</span> <span style="color: #a6e22e;">.</span>modulo_2 <span style="color: #f92672;">import</span> funcao_modulo_2
 
-        __all__ = ["funcao_modulo_1", "funcao_modulo_2"]
+        <span style="color: #a6e22e;">__all__</span> = [<span style="color: #e6db74;">"funcao_modulo_1"</span>, <span style="color: #e6db74;">"funcao_modulo_2"</span>]
         </code></pre>
 
         <h3>4. Exemplos Práticos em Django</h3>
         <p>Views agrupadas: Se o app tem diversas views divididas por submódulos, você pode organizá-las no __init__.py e simplificar importações.</p>
-        <pre><code>
-        # app_principal/views/__init__.py
-        from .user_views import user_view
-        from .admin_views import admin_view
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+        <code>
+        <span style="color: #66d9ef;"># app_principal/views/__init__.py</span>
+        <span style="color: #f92672;">from</span> <span style="color: #a6e22e;">.</span>user_views <span style="color: #f92672;">import</span> user_view
+        <span style="color: #f92672;">from</span> <span style="color: #a6e22e;">.</span>admin_views <span style="color: #f92672;">import</span> admin_view
 
-        __all__ = ["user_view", "admin_view"]
-        </code></pre>
+        <span style="color: #a6e22e;">__all__</span> = [<span style="color: #e6db74;">"user_view"</span>, <span style="color: #e6db74;">"admin_view"</span>]
+        </code>
+        </pre>
         
         <p>Essa abordagem faz com que a estrutura de pastas de um projeto Django seja mais organizada e possibilita a criação de pacotes reutilizáveis para apps complexos.</p>
     </div>

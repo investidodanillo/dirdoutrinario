@@ -1,5 +1,20 @@
-from django.contrib import admin
-from aplicativo.models.modelModel import Categoria, Produto, Produto2, Loja, Endereco, Cliente, Funcionario, Conta
-from aplicativo.models.modelModelLRamiro import Cliente2, Reserva
+from aplicativo.models.models import Tabela1, Tabela2, Tabela3,Tabela4
 
-print(help(admin.ModelAdmin(Categoria)))
+
+tabela = Tabela4.objects.all()
+print(tabela)
+
+
+registro = Tabela4.objects.get(id=1)
+print(registro)
+
+
+
+
+obj = Tabela4(
+    campo1='value111+1', 
+    campo2='value22',
+    campo3='value33',
+    campo4='value44',
+)
+obj.save()

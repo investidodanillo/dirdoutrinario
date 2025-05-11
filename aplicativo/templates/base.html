@@ -1,16 +1,19 @@
-<!---->
+<!--aplicativo\templates\base.html-->
+
 <!DOCTYPE html>
 <html>
+
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-{% load static %}
-<link rel="stylesheet" type="text/css" href="{% static 'css/base.css' %}">
-<title>Python e Django</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% load static %}
+  <link rel="stylesheet" type="text/css" href="{% static 'css/base.css' %}">
+  <title>Python e Django</title>
 </head>
+
 <body>
   <nav class="navbar navbar-expand-lg navbar-light bg-light">
     <div class="header">
-      <h1><a class="nav-link" href="{% url 'namespace1:inicio' %}">INICIO</a></h1>
+      <h1><a class="nav-link" href="{% url 'namespace1:inicio' %}">index ASSUNTO</a></h1>
       <a class="nav-link menu-item" href="{% url 'introducao:introducao_index' %}">INTRODUÇÃO</a>
       <a class="nav-link menu-item" href="{% url 'djangoadmin:djangoadmin_index' %}">ADMIN</a>
       <a class="nav-link menu-item" href="{% url 'models:model_index' %}">MODELS</a>
@@ -20,27 +23,51 @@
       <a class="nav-link menu-item" href="{% url 'templates:templates_index' %}">TEMPLETES</a>
       <a class="nav-link menu-item" href="{% url 'autenticacao:autenticacao_index' %}">AUTENTICAÇÃO</a>
       <a class="nav-link menu-item" href="{% url 'imputs:imputs_index' %}">IMPUTS</a>
-      <a class="nav-link menu-item" href="{% url 'api:api_index' %}">API</a>
-      <a class="nav-link menu-item" href="{% url 'assunto01:assunto01_index' %}">ASSUNTO 01</a>
-      <a class="nav-link menu-item" href="">MIDDLEWARE</a>
-      <a class="nav-link menu-item" href="">TENANCY</a>
+      <a class="nav-link menu-item" href="{% url 'api:api_index' %}">API</a>      
       <a class="nav-link menu-item" href="{% url 'servidor:IntroducaoServidorView_index' %}">SERVIDOR</a>
       <a class="nav-link menu-item" href="{% url 'sistemas:sistemas_index' %}">SISTEMAS</a>
-
-      
+      <a class="nav-link menu-item" href="{% url 'estudos:estudos_index' %}">ESTUDOS</a>
+      <a class="nav-link menu-item" href="">MIDDLEWARE</a>
+      <a class="nav-link menu-item" href="">TENANCY</a>
+      <a class="nav-link menu-item" href="{% url 'assunto01:assunto01_index' %}">ASSUNTO 01</a>    
     </div>
   </nav>
+  <div class="row">
+    <div class="col-12">
+      {% block content %}
 
-<div class="row">
-  <div class="col-12">
-    {% block content %}
-    {% endblock %}
+      {% endblock %}
+    </div>
   </div>
-</div>
+  <div class="footer">
 
-<div class="footer">
-  <p>Resize the browser window to see how the content respond to the resizing.</p>
-</div>
+    <div>
+      <a href="/sumario_inicio_View/" class="myButton">ESTUDOS</a>
+    </div>
 
+  </div>
+
+
+  <!-- Botão para abrir o modal -->
+
+<div>
+   
+  <!-- Botão dentro de uma div flutuante no canto inferior direito -->
+  <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+      <button onclick="document.getElementById('meuModal').style.display='block'" class="btn-abrirmodal">Abrir Modal</button>
+  </div>
+  
+  <!-- O Modal -->
+  <div id="meuModal" style="display:none; position:fixed; top:5%; left:60%; width:40%; padding:20px; background:white; border:1px solid black; box-shadow: 0px 0px 10px gray; z-index: 999;">
+      <h3>TREINE O CÓDIGO</h3>
+      <form>
+          <textarea id="message" name="message" rows="10" cols="70"></textarea>
+      </form>
+      <br>
+      <button onclick="document.getElementById('meuModal').style.display='none'" class="bt_fecharmodal">Fechar</button>
+  </div>
+  
+  <!-- Botão para abrir o modal -->
 </body>
+
 </html>

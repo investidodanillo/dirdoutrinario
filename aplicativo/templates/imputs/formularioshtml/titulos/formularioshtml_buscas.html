@@ -19,8 +19,7 @@
         <p>Ao trabalhar com formulários HTML diretamente nas views em Django e integrá-los com o banco de dados, você consegue:</p>
     </div>
     <ul>
-        <li>
-            <strong>Buscar e visualizar dados</strong>: Usando consultas ORM como <strong>objects.all()</strong>, <strong>objects.filter()</strong>, e <strong>objects.get()</strong>.
+        <li><strong>Buscar e visualizar dados</strong>: Usando consultas ORM como <strong>objects.all()</strong>, <strong>objects.filter()</strong>, e <strong>objects.get()</strong>.
         </li>
         <li>
             <strong>Exibir dados</strong>: Passando os resultados para o template e exibindo-os de forma dinâmica.
@@ -43,18 +42,18 @@
     <p><u>views.py</u></p>
     <pre>
 <code>
-from django.db import connection
-from django.shortcuts import render
+<span style="color:#569CD6; font-weight:bold">from</span> <span style="color:#DCDCAA">django.db</span> <span style="color:#569CD6; font-weight:bold">import</span> <span style="color:#9CDCFE">connection</span>
+<span style="color:#569CD6; font-weight:bold">from</span> <span style="color:#DCDCAA">django.shortcuts</span> <span style="color:#569CD6; font-weight:bold">import</span> <span style="color:#9CDCFE">render</span>
 
-def formularioshtml_ex4(request):
-    tables = []
-    if request.method == "POST":
-        # Usando introspection para obter as tabelas
-        tables = connection.introspection.table_names()
-    return render(request, 'formularios/formularioshtml/titulos/formularioshtml_ex4.html', {'tables': tables})
+<span style="color:#C586C0; font-weight:bold">def</span> <span style="color:#4EC9B0; font-weight:bold">formularioshtml_ex4</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">request</span><span style="color:#D4D4D4">):</span>
+    <span style="color:#9CDCFE">tables</span> <span style="color:#D4D4D4">=</span> <span style="color:#D4D4D4">[]</span>
+    <span style="color:#C586C0; font-weight:bold">if</span> <span style="color:#9CDCFE">request</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">method</span> <span style="color:#D4D4D4">==</span> <span style="color:#CE9178">&quot;POST&quot;</span><span style="color:#D4D4D4">:</span>
+        <span style="color:#6A9955; font-style:italic">// Usando introspection para obter as tabelas</span>
+        <span style="color:#9CDCFE">tables</span> <span style="color:#D4D4D4">=</span> <span style="color:#9CDCFE">connection</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">introspection</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">table_names</span><span style="color:#D4D4D4">()</span>
+    <span style="color:#C586C0; font-weight:bold">return</span> <span style="color:#9CDCFE">render</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">request</span><span style="color:#D4D4D4">,</span> <span style="color:#CE9178">&#39;formularios/formularioshtml/titulos/formularioshtml_ex4.html&#39;</span><span style="color:#D4D4D4">,</span> <span style="color:#D4D4D4">{</span><span style="color:#CE9178">&#39;tables&#39;</span><span style="color:#D4D4D4">:</span> <span style="color:#9CDCFE">tables</span><span style="color:#D4D4D4">})</span>
 </code>
-    </pre>
-    <p>Template <strong>exibir_tabelas.html</strong></p>
+</pre>
+Template <strong>exibir_tabelas.html</strong></p>
     <pre>
 <code>
 &lt;h1&gt;Listar Tabelas do Banco de Dados&lt;/h1&gt;
@@ -99,12 +98,9 @@ urlpatterns = [
 <div>
     <strong>As tr&ecirc;s principais consultas mencionadas:</strong></div>
 <ul>
-    <li>
-        objects.all(),</li>
-    <li>
-        objects.filter()&nbsp;</li>
-    <li>
-        objects.get().</li>
+    <li><strong>objects.all(),</strong></li>
+    <li><strong>objects.filter()&nbsp;</strong></li>
+    <li><strong>objects.get().</strong></li>
 </ul>
 <h2>
     1. objects.all()</h2>
@@ -112,24 +108,24 @@ urlpatterns = [
     Essa consulta retorna <strong>todos os objetos de uma tabela</strong> no banco de dados. &Eacute; geralmente utilizada quando voc&ecirc; deseja listar todos os registros sem aplicar filtros.</div>
 
 <div>
-    <pre>
+<pre>
 <u>VIEWS.py</u>
 <code>
-from aplicativo.models.models import Tabela1
+<span style="color:#569CD6; font-weight:bold">from</span> <span style="color:#DCDCAA">aplicativo.models.models</span> <span style="color:#569CD6; font-weight:bold">import</span> <span style="color:#4EC9B0">Tabela1</span>
 
-def formularioshtml_ex5(request):
-     # Consulta 
-     Campos = Tabela1.objects.all()
+<span style="color:#C586C0; font-weight:bold">def</span> <span style="color:#4EC9B0; font-weight:bold">formularioshtml_ex5</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">request</span><span style="color:#D4D4D4">):</span>
+     <span style="color:#6A9955; font-style:italic"># Consulta </span>
+     <span style="color:#9CDCFE; font-weight:bold">Campos</span> <span style="color:#D4D4D4">=</span> <span style="color:#4EC9B0">Tabela1</span><span style="color:#D4D4D4">.</span><span style="color:#9DC3C3">objects</span><span style="color:#D4D4D4">.</span><span style="color:#C586C0">all</span><span style="color:#D4D4D4">()</span>
       
-     # Renderiza o template e passa o contexto
-     return render(
-        request, 
-        'formularioshtml_ex5.html', 
-        {'Campos': Campos}
-        )
+     <span style="color:#6A9955; font-style:italic"># Renderiza o template e passa o contexto</span>
+     <span style="color:#C586C0; font-weight:bold">return</span> <span style="color:#9DC3C3">render</span><span style="color:#D4D4D4">(</span>
+        <span style="color:#9CDCFE">request</span><span style="color:#D4D4D4">,</span> 
+        <span style="color:#CE9178">'formularioshtml_ex5.html'</span><span style="color:#D4D4D4">,</span> 
+        <span style="color:#D4D4D4">{</span><span style="color:#CE9178">'Campos'</span><span style="color:#D4D4D4">:</span> <span style="color:#9CDCFE">Campos</span><span style="color:#D4D4D4">}</span>
+        <span style="color:#D4D4D4">)</span>
 </code>
 </pre>
-    </div>
+</div>
 <div>
     &nbsp;</div>
 <div>
@@ -191,31 +187,33 @@ def formularioshtml_ex5(request):
 <div>
     &nbsp;</div>
 <div>
-<pre>
+    <pre>
 <u>VIEWS.PY</u>
 <code>
-def formularioshtml_ex6(request):
-    """
-    Função para buscar registros em Tabela1 com base no valor inserido no campo1.
-    """
-    registros = []  # Inicializa uma lista vazia para evitar erros se não houver POST
-    
-    if request.method == "POST":
-        # Obtém o valor do campo de busca enviado pelo formulário
-        buscar1 = request.POST.get('campo1_name', '').strip()
-        
-        # Realiza a consulta com filter() se o campo não estiver vazio
-        if buscar1:
-            registros = Tabela1.objects.filter(campo1__icontains=buscar1)
+<span style="color:#569CD6; font-weight:bold">from</span> <span style="color:#DCDCAA">aplicativo.models.models</span> <span style="color:#569CD6; font-weight:bold">import</span> <span style="color:#4EC9B0">Tabela1</span>
 
-    # Renderiza o template com os registros encontrados (ou vazio)
-    return render(
-        request, 
-        'imputs/formularioshtml/titulos/formularioshtml_ex6.html', 
-        {'registros': registros}
-    )
+<span style="color:#C586C0; font-weight:bold">def</span> <span style="color:#4EC9B0; font-weight:bold">formularioshtml_ex6</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">request</span><span style="color:#D4D4D4">):</span>
+    <span style="color:#CE9178">&quot;&quot;&quot;</span><span style="color:#CE9178">Função para buscar registros em Tabela1 com base no valor inserido no campo1.</span><span style="color:#CE9178">&quot;&quot;&quot;</span>
+    
+    <span style="color:#9CDCFE">registros</span> <span style="color:#D4D4D4">=</span> <span style="color:#D4D4D4">[]</span>  <span style="color:#6A9955; font-style:italic"># Inicializa uma lista vazia para evitar erros se não houver POST</span>
+    
+    <span style="color:#C586C0; font-weight:bold">if</span> <span style="color:#9CDCFE">request</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">method</span> <span style="color:#D4D4D4">==</span> <span style="color:#CE9178">&quot;POST&quot;</span><span style="color:#D4D4D4">:</span>
+        <span style="color:#6A9955; font-style:italic"># Obtém o valor do campo de busca enviado pelo formulário</span>
+        <span style="color:#9CDCFE">buscar1</span> <span style="color:#D4D4D4">=</span> <span style="color:#9CDCFE">request</span><span style="color:#D4D4D4">.</span><span style="color:#9DC3C3">POST</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">get</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'campo1_name'</span><span style="color:#D4D4D4">,</span> <span style="color:#CE9178">''</span><span style="color:#D4D4D4">).</span><span style="color:#9DC3C3">strip</span><span style="color:#D4D4D4">()</span>
+        
+        <span style="color:#6A9955; font-style:italic"># Realiza a consulta com filter() se o campo não estiver vazio</span>
+        <span style="color:#C586C0; font-weight:bold">if</span> <span style="color:#9CDCFE">buscar1</span><span style="color:#D4D4D4">:</span>
+            <span style="color:#9CDCFE">registros</span> <span style="color:#D4D4D4">=</span> <span style="color:#4EC9B0">Tabela1</span><span style="color:#D4D4D4">.</span><span style="color:#9DC3C3">objects</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">filter</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">campo1__icontains</span><span style="color:#D4D4D4">=</span><span style="color:#9CDCFE">buscar1</span><span style="color:#D4D4D4">)</span>
+
+    <span style="color:#6A9955; font-style:italic"># Renderiza o template com os registros encontrados (ou vazio)</span>
+    <span style="color:#C586C0; font-weight:bold">return</span> <span style="color:#9DC3C3">render</span><span style="color:#D4D4D4">(</span>
+        <span style="color:#9CDCFE">request</span><span style="color:#D4D4D4">,</span> 
+        <span style="color:#CE9178">'imputs/formularioshtml/titulos/formularioshtml_ex6.html'</span><span style="color:#D4D4D4">,</span> 
+        <span style="color:#D4D4D4">{</span><span style="color:#CE9178">'registros'</span><span style="color:#D4D4D4">:</span> <span style="color:#9CDCFE">registros</span><span style="color:#D4D4D4">}</span>
+    <span style="color:#D4D4D4">)</span>
 </code>
-</pre></div>
+</pre>
+</div>
 
 
 <div>
@@ -271,18 +269,12 @@ def formularioshtml_ex6(request):
 <div>
     <strong>Filtros comuns:</strong></div>
 <ul>
-    <li>
-        campo__exact=&#39;valor&#39;: Valores exatamente iguais.</li>
-    <li>
-        campo__icontains=&#39;valor&#39;: Cont&eacute;m (case-insensitive).</li>
-    <li>
-        campo__gte=10: Maior ou igual a 10.</li>
-    <li>
-        campo__lte=20: Menor ou igual a 20.</li>
-    <li>
-        campo__isnull=True: Verifica se o campo est&aacute; nulo.</li>
-    <li>
-        campo__in=[valor1, valor2]: Verifica se o valor est&aacute; em uma lista.</li>
+    <li><strong>campo__exact=&#39;valor&#39;:</strong> Valores exatamente iguais.</li>
+    <li><strong>campo__icontains=&#39;valor&#39;:</strong> Cont&eacute;m (case-insensitive).</li>
+    <li><strong>campo__gte=10:</strong> Maior ou igual a 10.</li>
+    <li><strong>campo__lte=20:</strong> Menor ou igual a 20.</li>
+    <li><strong>campo__isnull=True:</strong> Verifica se o campo est&aacute; nulo.</li>
+    <li><strong>campo__in=[valor1, valor2]:</strong> Verifica se o valor est&aacute; em uma lista.</li>
 </ul>
 <div>
    <a href="http://127.0.0.1:8000/formularioshtml_ex6/">http://127.0.0.1:8000/formularioshtml_ex6/</a></div>

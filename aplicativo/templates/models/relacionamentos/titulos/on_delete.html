@@ -21,23 +21,23 @@
         A op&ccedil;&atilde;o <strong>on_delete</strong> &eacute; definida em campos <strong>ForeignKey</strong>, que
         estabelecem uma rela&ccedil;&atilde;o entre dois modelos. Quando o objeto referenciado &eacute; deletado, a
         op&ccedil;&atilde;o <strong>on_delete</strong> determina o que deve acontecer com o objeto que cont&eacute;m a
-        chave estrangeira.</p>
-    <pre>
-<u>models.py</u>
+        <div>
+<pre style="background-color: #2d2d2d; padding: 10px; border-radius: 5px; overflow-x: auto; color: #f8f8f2; font-family: Consolas, 'Courier New', monospace;">
+<u style="color: #66d9ef;">models.py</u>
 <code>
+<span style="color: #66d9ef;">from</span> django.db <span style="color: #66d9ef;">import</span> models
 
-from django.db import models
-
-class Tabela1(models.Model):
+<span style="color: #66d9ef;">class</span> <span style="color:#00ff00;">Tabela1</span>(models.Model):
     t1campo1 = models.CharField(max_length=100)
     t1campo2 = models.IntegerField()
 
-class Tabela2(models.Model):
-    t2campo1 = models.ForeignKey(Tabela1, on_delete=models.CASCADE)
+<span style="color: #66d9ef;">class</span> Tabela2(models.Model):
+    <span style="color:#ffff00;">t2campo1</span> = models.<span style="color:#add8e6;">ForeignKey</span>(<span style="color:#00ff00;">Tabela1</span>, <strong><span style="color:#ff0000;">on_delete</span></strong>=<strong><span style="color:#ffa07a;">models.CASCADE</span></strong>)
     t2campo2 = models.CharField(max_length=100)
 </code>
 </pre>
-    <p>
+</div>
+<p>
         Se um registro em Tabela1 for deletado, todos os registros em Tabela2 que referenciam esse registro
         tamb&eacute;m ser&atilde;o deletados.</p>
     <p>
@@ -63,132 +63,244 @@ class Tabela2(models.Model):
     </ul>
     <p style="margin-left: 35.4pt;">
         &nbsp;</p>
-    <h1>
-        on_delete=models.EFEITO</h1>
+    <h2>
+        on_delete=models.EFEITO</h2>
     <ul>
         <li>
-            <span style="color:#0000cd;">CASCADE: on_delete=models.CASCADE</span>
+            <span style="color:#e75512;">CASCADE:</span> <span style="color:#3b530c;">on_delete=models.CASCADE</span>
         </li>
         <li>
-            <span style="color:#0000cd;">PROTECT: on_delete=models.PROTECT</span>
+            <span style="color:#e75512">PROTECT:</span> <span style="color:#3b530c;">on_delete=models.PROTECT</span>
         </li>
         <li>
-            <span style="color:#0000cd;">SET_NULL: on_delete=models.SET_NULL</span>
+            <span style="color:#e75512">SET_NULL:</span> <span style="color:#3b530c;">on_delete=models.SET_NULL</span>
         </li>
         <li>
-            <span style="color:#0000cd;">SET_DEFAULT: on_delete=models.SET_DEFAULT</span>
+            <span style="color:#e75512">SET_DEFAULT:</span> <span style="color:#3b530c;">on_delete=models.SET_DEFAULT</span>
         </li>
         <li>
-            <span style="color:#0000cd;">SET(): on_delete=models.SET</span>
+            <span style="color:#e75512">SET():</span> <span style="color:#3b530c;">on_delete=models.SET</span>
         </li>
         <li>
-            <span style="color:#0000cd;">DO_NOTHING: on_delete=models.DO_NOTHING</span>
+            <span style="color:#e75512">DO_NOTHING:</span> <span style="color:#3b530c;">on_delete=models.DO_NOTHING</span>
         </li>
     </ul>
-    <h3>
-        CASCADE: on_delete=models.CASCADE</h3>
+    <h3>CASCADE: on_delete=models.CASCADE</h3>
     <p>
         Quando o objeto referenciado &eacute; deletado, todos os objetos que o referenciam tamb&eacute;m s&atilde;o
         deletados. Isso &eacute; &uacute;til quando voc&ecirc; deseja que a exclus&atilde;o de um objeto principal
         resulte na exclus&atilde;o autom&aacute;tica de todos os objetos dependentes.</p>
     <p>
         Neste exemplo, se um Author for deletado, todos os Book associados a ele tamb&eacute;m ser&atilde;o deletados.
-    </p>
-    <pre>
-<u>models.py</u>
+<pre style="background-color: #2d2d2d; padding: 10px; border-radius: 5px; overflow-x: auto; color: #f8f8f2; font-family: Consolas, 'Courier New', monospace;">
+<u style="color: #66d9ef;">models.py</u>
 <code>
-from django.db import models
-
-class Author(models.Model):
-    name = models.CharField(max_length=100)
-
-class Book(models.Model):
-    title = models.CharField(max_length=100)
-    author = models.ForeignKey(Author, on_delete=models.CASCADE)</code>
+<span style="color: #66d9ef;">from</span> django.db <span style="color: #66d9ef;">import</span> models
+<span style="color: #66d9ef;">class</span> <span style="color:#00ff00;">Author</span>(models.Model):
+    <span style="color:#ffff00;">name</span> = models.CharField(max_length=100)
+<span style="color: #66d9ef;">class</span> <span style="color:#00ff00;">Book</span>(models.Model):
+    <span style="color:#ffff00;">title</span> = models.CharField(max_length=100)
+    <span style="color:#ffff00;">author</span> = models.ForeignKey(<span style="color:#00ff00;">Author</span>, <span style="color:#ff0000;">on_delete</span>=<span style="color:#ffa07a;">models.CASCADE</span>)
+</code>
 </pre>
-    <h3>
-        PROTECT: on_delete=models.PROTECT</h3>
+<p>
+    <strong>Outros exemplos:</strong></p>
+<ul>
+    <li>
+        Blog: Excluir autor remove todos os posts escritos por ele.</li>
+    <li>
+        E-commerce: Excluir cliente remove todas as suas ordens de compra.</li>
+    <li>
+        Coment&aacute;rios: Excluir usu&aacute;rio remove todos os seus coment&aacute;rios.</li>
+    <li>
+        Tarefas: Excluir projeto remove todas as tarefas relacionadas.</li>
+    <li>
+        Biblioteca: Excluir editora remove todos os livros publicados por ela.</li>
+    <li>
+        Eventos: Excluir evento remove todos os ingressos vendidos para ele.</li>
+    <li>
+        Redes Sociais: Excluir perfil remove posts e likes associados.</li>
+    <li>
+        Ensino: Excluir curso remove todas as matr&iacute;culas nele.</li>
+    <li>
+        Invent&aacute;rio: Excluir categoria remove todos os produtos nela.</li>
+    <li>
+        F&oacute;rum: Excluir t&oacute;pico remove todas as respostas dentro dele.</li>
+</ul>
+    <h3>PROTECT: on_delete=models.PROTECT</h3>
     <p>
         Impede a exclus&atilde;o do objeto referenciado se houver objetos que o referenciem. Uma exce&ccedil;&atilde;o
         (<strong>ProtectedError</strong>) ser&aacute; lan&ccedil;ada se tentar deletar um objeto que ainda est&aacute;
         sendo referenciado por outros.</p>
     <p>
         Neste caso, se tentar deletar um Author que est&aacute; sendo referenciado por algum Book, a
-        opera&ccedil;&atilde;o ser&aacute; bloqueada.</p>
-    <pre>
-<u>models.py</u>
+<pre style="background-color: #2d2d2d; padding: 10px; border-radius: 5px; overflow-x: auto; color: #f8f8f2; font-family: Consolas, 'Courier New', monospace;">
+<u style="color: #66d9ef;">models.py</u>
 <code>
-from django.db import models
-
-class Author(models.Model):
-    name = models.CharField(max_length=100)
-
-class Book(models.Model):
-    title = models.CharField(max_length=100)
-    author = models.ForeignKey(Author, on_delete=models.PROTECT)
+<span style="color: #66d9ef;">from</span> django.db <span style="color: #66d9ef;">import</span> models
+<span style="color: #66d9ef;">class</span> <span style="color:#00ff00;">Author</span>(models.Model):
+    <span style="color:#ffff00;">name</span> = models.CharField(max_length=100)
+<span style="color: #66d9ef;">class</span> <span style="color:#00ff00;">Book</span>(models.Model):
+    <span style="color:#ffff00;">title</span> = models.CharField(max_length=100)
+    <span style="color:#ffff00;">author</span> = models.ForeignKey(<span style="color:#00ff00;">Author</span>, <span style="color:#ff0000;">on_delete</span>=<span style="color:#ffa07a;">models.PROTECT</span>)
 </code>
 </pre>
-    <h3>
-        SET_NULL: on_delete=models.SET_NULL</h3>
+
+<h3>
+    <strong>Outros exemplos:</strong></h3>
+<ul>
+    <li>Empenho, liquidação e Pagamento: Existe pagamento para um empenho, então o empenho não pode ser excluido. </li>
+    <li>
+        Sistema de Blog : Impede a exclus&atilde;o de um autor enquanto houver posts publicados por ele.</li>
+    <li>
+        E-commerce : Impede a exclus&atilde;o de um cliente enquanto houver pedidos registrados em seu nome.</li>
+    <li>
+        Coment&aacute;rios : Impede a exclus&atilde;o de um usu&aacute;rio enquanto houver coment&aacute;rios feitos por ele.</li>
+    <li>
+        Tarefas : Impede a exclus&atilde;o de um projeto enquanto houver tarefas associadas a ele.</li>
+    <li>
+        Biblioteca : Impede a exclus&atilde;o de uma editora enquanto houver livros publicados por ela.</li>
+    <li>
+        Eventos : Impede a exclus&atilde;o de um evento enquanto houver ingressos vendidos para ele.</li>
+    <li>
+        Redes Sociais : Impede a exclus&atilde;o de um perfil enquanto houver posts ou intera&ccedil;&otilde;es associadas.</li>
+    <li>
+        Ensino : Impede a exclus&atilde;o de um curso enquanto houver alunos matriculados nele.</li>
+    <li>
+        Invent&aacute;rio : Impede a exclus&atilde;o de uma categoria enquanto houver produtos cadastrados nela.</li>
+    <li>
+        F&oacute;rum : Impede a exclus&atilde;o de um t&oacute;pico enquanto houver respostas dentro dele.</li>
+</ul>
+    <h3>SET_NULL: on_delete=models.SET_NULL</h3>
     <p>
         Quando o objeto referenciado &eacute; deletado, o campo que o referencia &eacute; definido como NULL. Isso
         requer que o campo seja nullable (<code>null=True</code>).</p>
     <p>
         Aqui, se um Author for deletado, o campo <code>author</code> no Book ser&aacute; definido como NULL.</p>
-    <pre>
-<u>models.py</u>
+<pre style="background-color: #2d2d2d; padding: 10px; border-radius: 5px; overflow-x: auto; color: #f8f8f2; font-family: Consolas, 'Courier New', monospace;">
+<u style="color: #66d9ef;">models.py</u>
 <code>
-from django.db import models
-
-class Author(models.Model):
-    name = models.CharField(max_length=100)
-
-class Book(models.Model):
-    title = models.CharField(max_length=100)
-    author = models.ForeignKey(Author, null=True, on_delete=models.SET_NULL)
+<span style="color: #66d9ef;">from</span> django.db <span style="color: #66d9ef;">import</span> models
+<span style="color: #66d9ef;">class</span> <span style="color:#00ff00;">Author</span>(models.Model):
+    <span style="color:#ffff00;">name</span> = models.CharField(max_length=100)
+<span style="color: #66d9ef;">class</span> <span style="color:#00ff00;">Book</span>(models.Model):
+    <span style="color:#ffff00;">title</span> = models.CharField(max_length=100)
+    <span style="color:#ffff00;">author</span> = models.ForeignKey(<span style="color:#00ff00;">Author</span>, null=<span style="color:#ffa07a;">True</span>, on_delete=<span style="color:#ffa07a;">models.SET_NULL</span>)
 </code>
 </pre>
-    <h3>
-        SET_DEFAULT: on_delete=models.SET_DEFAULT</h3>
+<div>
+    <strong>Outros Exemplos</strong></div>
+<ul>
+    <li>
+        Blog : Autor exclu&iacute;do, posts permanecem com autor NULL.</li>
+    <li>
+        E-commerce : Cliente exclu&iacute;do, pedidos permanecem com cliente NULL.</li>
+    <li>
+        Coment&aacute;rios : Usu&aacute;rio exclu&iacute;do, coment&aacute;rios permanecem com usu&aacute;rio NULL.</li>
+    <li>
+        Tarefas : Projeto exclu&iacute;do, tarefas permanecem com projeto NULL.</li>
+    <li>
+        Biblioteca : Editora exclu&iacute;da, livros permanecem com editora NULL.</li>
+    <li>
+        Eventos : Evento exclu&iacute;do, ingressos permanecem com evento NULL.</li>
+    <li>
+        Redes Sociais : Perfil exclu&iacute;do, posts permanecem com perfil NULL.</li>
+    <li>
+        Ensino : Curso exclu&iacute;do, matr&iacute;culas permanecem com curso NULL.</li>
+    <li>
+        Invent&aacute;rio : Categoria exclu&iacute;da, produtos permanecem com categoria NULL.</li>
+    <li>
+        F&oacute;rum : T&oacute;pico exclu&iacute;do, respostas permanecem com t&oacute;pico NULL.</li>
+</ul>
+    <h3>SET_DEFAULT: on_delete=models.SET_DEFAULT</h3>
     <p>
         Quando o objeto referenciado &eacute; deletado, o campo que o referencia &eacute; definido para seu valor
         padr&atilde;o.</p>
     <p>
         Neste exemplo, se um Author for deletado, o campo <code>author</code> no Book ser&aacute; definido para um valor
-        padr&atilde;o, neste caso, <code>1</code>.</p>
-    <pre>
-<u>models.py</u>
+<pre style="background-color: #2d2d2d; padding: 10px; border-radius: 5px; overflow-x: auto; color: #f8f8f2; font-family: Consolas, 'Courier New', monospace;">
+<u style="color: #66d9ef;">models.py</u>
 <code>
-from django.db import models
-
-class Author(models.Model):
-    name = models.CharField(max_length=100)
-
-class Book(models.Model):
-    title = models.CharField(max_length=100)
-    author = models.ForeignKey(Author, on_delete=models.SET_DEFAULT, default=1)</code>
+<span style="color: #66d9ef;">from</span> django.db <span style="color: #66d9ef;">import</span> models
+<span style="color: #66d9ef;">class</span> <span style="color:#00ff00;">Author</span>(models.Model):
+    <span style="color:#ffff00;">name</span> = models.CharField(max_length=100)
+<span style="color: #66d9ef;">class</span> <span style="color:#00ff00;">Book</span>(models.Model):
+    <span style="color:#ffff00;">title</span> = models.CharField(max_length=100)
+    <span style="color:#ffff00;">author</span> = models.ForeignKey(<span style="color:#00ff00;">Author</span>, on_delete=<span style="color:#ffa07a;">models.SET_DEFAULT</span>, <span style="color:#eebed2;">default=1</span>)
+</code>
 </pre>
-    <h3>
-        SET(): on_delete=models.SET</h3>
+
+<div>
+    <strong>Outros Exemplos</strong></div>
+<ul>
+    <li>
+        Blog : Autor exclu&iacute;do, posts s&atilde;o atribu&iacute;dos a um autor padr&atilde;o (ex.: &quot;Autor Desconhecido&quot;).</li>
+    <li>
+        E-commerce : Cliente exclu&iacute;do, pedidos s&atilde;o atribu&iacute;dos a um cliente padr&atilde;o (ex.: &quot;Cliente Inativo&quot;).</li>
+    <li>
+        Coment&aacute;rios : Usu&aacute;rio exclu&iacute;do, coment&aacute;rios s&atilde;o atribu&iacute;dos a um usu&aacute;rio padr&atilde;o (ex.: &quot;Usu&aacute;rio Removido&quot;).</li>
+    <li>
+        Tarefas : Projeto exclu&iacute;do, tarefas s&atilde;o atribu&iacute;das a um projeto padr&atilde;o (ex.: &quot;Projeto Gen&eacute;rico&quot;).</li>
+    <li>
+        Biblioteca : Editora exclu&iacute;da, livros s&atilde;o atribu&iacute;dos a uma editora padr&atilde;o (ex.: &quot;Editora Desconhecida&quot;).</li>
+    <li>
+        Eventos : Evento exclu&iacute;do, ingressos s&atilde;o atribu&iacute;dos a um evento padr&atilde;o (ex.: &quot;Evento Cancelado&quot;).</li>
+    <li>
+        Redes Sociais : Perfil exclu&iacute;do, posts s&atilde;o atribu&iacute;dos a um perfil padr&atilde;o (ex.: &quot;Perfil Removido&quot;).</li>
+    <li>
+        Ensino : Curso exclu&iacute;do, matr&iacute;culas s&atilde;o atribu&iacute;das a um curso padr&atilde;o (ex.: &quot;Curso Indispon&iacute;vel&quot;).</li>
+    <li>
+        Invent&aacute;rio : Categoria exclu&iacute;da, produtos s&atilde;o atribu&iacute;dos a uma categoria padr&atilde;o (ex.: &quot;Sem Categoria&quot;).</li>
+    <li>
+        F&oacute;rum : T&oacute;pico exclu&iacute;do, respostas s&atilde;o atribu&iacute;das a um t&oacute;pico padr&atilde;o (ex.: &quot;T&oacute;pico Fechado&quot;).</li>
+</ul>
+    <h3>SET(): on_delete=models.SET</h3>
     <p>
         Quando o objeto referenciado &eacute; deletado, o campo que o referencia &eacute; definido para o valor passado
         para <code>SET()</code>.</p>
     <p>
         Neste exemplo, se um Author for deletado, o campo <code>author</code> no Book ser&aacute; definido para um valor
-        retornado pela fun&ccedil;&atilde;o passada para <code>SET</code>.</p>
-    <pre>
-<u>models.py</u>
-<code>
-from django.db import models
+        <pre style="background-color: #2d2d2d; padding: 10px; border-radius: 5px; overflow-x: auto; color: #f8f8f2; font-family: Consolas, 'Courier New', monospace;">
+        <u style="color: #66d9ef;">models.py</u>
+        <code>
+        <span style="color: #66d9ef;">from</span> django.db <span style="color: #66d9ef;">import</span> models
 
-class Author(models.Model):
-    name = models.CharField(max_length=100)
+        <span style="color: #66d9ef;">class</span> <span style="color:#00ff00;">Author</span>(models.Model):
+            <span style="color:#ffff00;">name</span> = models.CharField(max_length=100)
 
-class Book(models.Model):
-    title = models.CharField(max_length=100)
-    author = models.ForeignKey(Author, on_delete=models.SET(lambda: some_author))
-</code>
-</pre>
+        <span style="color: #66d9ef;">class</span> <span style="color:#00ff00;">Book</span>(models.Model):
+            <span style="color:#ffff00;">title</span> = models.CharField(max_length=100)
+            <span style="color:#ffff00;">author</span> = models.ForeignKey(<span style="color:#00ff00;">Author</span>, on_delete=<span style="color:#ffa07a;">models.SET</span>(<span style="color:#66d9ef;">lambda</span>: some_author))
+        </code>
+        </pre>
+
+        <div>
+			<strong>Outros Exemplos</strong></div>
+		<div>
+			<ul>
+				<li>
+					Blog : Autor exclu&iacute;do, posts s&atilde;o atribu&iacute;dos a um autor espec&iacute;fico (ex.: &quot;Administrador&quot;).</li>
+				<li>
+					E-commerce : Cliente exclu&iacute;do, pedidos s&atilde;o atribu&iacute;dos a um cliente padr&atilde;o (ex.: &quot;Cliente Gen&eacute;rico&quot;).</li>
+				<li>
+					Coment&aacute;rios : Usu&aacute;rio exclu&iacute;do, coment&aacute;rios s&atilde;o atribu&iacute;dos a um usu&aacute;rio espec&iacute;fico (ex.: &quot;Usu&aacute;rio Padr&atilde;o&quot;).</li>
+				<li>
+					Tarefas : Projeto exclu&iacute;do, tarefas s&atilde;o atribu&iacute;das a um projeto espec&iacute;fico (ex.: &quot;Backlog Geral&quot;).</li>
+				<li>
+					Biblioteca : Editora exclu&iacute;da, livros s&atilde;o atribu&iacute;dos a uma editora espec&iacute;fica (ex.: &quot;Editora Independente&quot;).</li>
+				<li>
+					Eventos : Evento exclu&iacute;do, ingressos s&atilde;o atribu&iacute;dos a um evento espec&iacute;fico (ex.: &quot;Evento Encerrado&quot;).</li>
+				<li>
+					Redes Sociais : Perfil exclu&iacute;do, posts s&atilde;o atribu&iacute;dos a um perfil espec&iacute;fico (ex.: &quot;Conta Desativada&quot;).</li>
+				<li>
+					Ensino : Curso exclu&iacute;do, matr&iacute;culas s&atilde;o atribu&iacute;das a um curso espec&iacute;fico (ex.: &quot;Curso Arquivado&quot;).</li>
+				<li>
+					Invent&aacute;rio : Categoria exclu&iacute;da, produtos s&atilde;o atribu&iacute;dos a uma categoria espec&iacute;fica (ex.: &quot;Outros&quot;).</li>
+				<li>
+					F&oacute;rum : T&oacute;pico exclu&iacute;do, respostas s&atilde;o atribu&iacute;das a um t&oacute;pico espec&iacute;fico (ex.: &quot;Discuss&atilde;o Fechada&quot;).</li>
+			</ul>
+		</div>
+
     <h3>
         DO_NOTHING: on_delete=models.DO_NOTHING</h3>
     <p>
@@ -196,20 +308,48 @@ class Book(models.Model):
         quer implementar a l&oacute;gica de dele&ccedil;&atilde;o manualmente, mas geralmente deve ser evitado, pois
         pode resultar em inconsist&ecirc;ncias no banco de dados.</p>
     <p>
-        Aqui, se um Author for deletado, nada acontece com os Book que o referenciam.</p>
-    <pre>
-<u>models.py</u>
-<code>
-from django.db import models
+        Aqui, se um Author for deletado, nada acontece com os Book que o referenciam.
+    </p>
+    <pre style="background-color: #2d2d2d; padding: 10px; border-radius: 5px; overflow-x: auto; color: #f8f8f2; font-family: Consolas, 'Courier New', monospace;">
+    <u style="color: #66d9ef;">models.py</u>
+    <code>
+    <span style="color: #66d9ef;">from</span> django.db <span style="color: #66d9ef;">import</span> models
 
-class Author(models.Model):
-    name = models.CharField(max_length=100)
+    <span style="color: #66d9ef;">class</span> <span style="color:#00ff00;">Author</span>(models.Model):
+        <span style="color:#ffff00;">name</span> = models.CharField(max_length=100)
 
-class Book(models.Model):
-    title = models.CharField(max_length=100)
-    author = models.ForeignKey(Author, on_delete=models.DO_NOTHING)
-</code>
-</pre>
+    <span style="color: #66d9ef;">class</span> <span style="color:#00ff00;">Book</span>(models.Model):
+        <span style="color:#ffff00;">title</span> = models.CharField(max_length=100)
+        <span style="color:#ffff00;">author</span> = models.ForeignKey(<span style="color:#00ff00;">Author</span>, on_delete=<span style="color:#ffa07a;">models.DO_NOTHING</span>)
+    </code>
+    </pre>
+
+    <div>
+        <strong>Outros Exemplos</strong></div>
+    <div>
+        &nbsp;</div>
+    <ul>
+        <li>
+            Sistema de Logs : Registros de logs referenciam usu&aacute;rios, mas mesmo que um usu&aacute;rio seja exclu&iacute;do, os logs permanecem inalterados para auditoria.</li>
+        <li>
+            Hist&oacute;rico de Transa&ccedil;&otilde;es : Transa&ccedil;&otilde;es financeiras referenciam clientes, mas permanecem intactas mesmo ap&oacute;s a exclus&atilde;o do cliente para manter o hist&oacute;rico.</li>
+        <li>
+            Arquivamento de Dados : Documentos ou registros referenciam autores, mas n&atilde;o s&atilde;o alterados ap&oacute;s a exclus&atilde;o do autor para preservar o contexto original.</li>
+        <li>
+            Relat&oacute;rios Antigos : Relat&oacute;rios referenciam projetos, mas permanecem inalterados mesmo se o projeto for exclu&iacute;do.</li>
+        <li>
+            Mensagens em F&oacute;runs : Mensagens referenciam t&oacute;picos, mas continuam existindo mesmo ap&oacute;s a exclus&atilde;o do t&oacute;pico para manter o hist&oacute;rico de discuss&otilde;es.</li>
+        <li>
+            Biblioteca Digital : Livros referenciam editoras, mas permanecem inalterados mesmo ap&oacute;s a exclus&atilde;o da editora para preservar o cat&aacute;logo.</li>
+        <li>
+            Coment&aacute;rios em Postagens : Coment&aacute;rios referenciam posts, mas n&atilde;o s&atilde;o afetados pela exclus&atilde;o do post para manter registros de intera&ccedil;&otilde;es.</li>
+        <li>
+            Pedidos Arquivados : Pedidos referenciam produtos, mas permanecem inalterados mesmo ap&oacute;s a exclus&atilde;o do produto para fins de hist&oacute;rico.</li>
+        <li>
+            Dados de Pesquisa : Respostas de pesquisas referenciam participantes, mas permanecem inalteradas mesmo ap&oacute;s a exclus&atilde;o do participante.</li>
+        <li>
+            Backup de Informa&ccedil;&otilde;es : Registros antigos referenciam entidades, mas n&atilde;o s&atilde;o atualizados ap&oacute;s exclus&otilde;es para garantir a integridade do backup.</li>
+    </ul>
 </div>
 <p>
     {% endblock titudos %}

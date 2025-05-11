@@ -1,49 +1,7 @@
 {% extends 'imputs\ModelForms\titulos\base.html' %}
-
-    
-
-    
-    {% block titudos %}
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
 
@@ -57,67 +15,72 @@
     Em uma FBV, o <code>ModelForm</code> pode ser utilizado para processar dados enviados pelo cliente e salvar ou atualizar registros no banco de dados.</p>
 <h3>
     Exemplo: Criando um registro com FBV</h3>
-<pre>
-<code>
-from django.shortcuts import render, redirect
-from .forms import Tabela1Form
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto;">
+<code style="font-family: Consolas, 'Courier New', monospace;">
+<span style="color: #66d9ef;">from</span> django.shortcuts <span style="color: #66d9ef;">import</span> render, redirect
+<span style="color: #66d9ef;">from</span> .forms <span style="color: #66d9ef;">import</span> Tabela1Form
 
-def criar_tabela1(request):
-    if request.method == &#39;POST&#39;:
+<span style="color: #a6e22e;">def</span> criar_tabela1(request):
+    <span style="color: #66d9ef;">if</span> request.method == <span style="color: #e6db74;">'POST'</span>:
         form = Tabela1Form(request.POST)
-        if form.is_valid():
-            form.save()  # Salva a nova inst&acirc;ncia no banco de dados
-            return redirect(&#39;sucesso&#39;)
-    else:
+        <span style="color: #66d9ef;">if</span> form.is_valid():
+            form.save()  <span style="color: #75715e;"># Salva a nova instância no banco de dados</span>
+            <span style="color: #66d9ef;">return</span> redirect(<span style="color: #e6db74;">'sucesso'</span>)
+    <span style="color: #66d9ef;">else</span>:
         form = Tabela1Form()
-    return render(request, &#39;tabela1_form.html&#39;, {&#39;form&#39;: form})
-</code></pre>
+    <span style="color: #66d9ef;">return</span> render(request, <span style="color: #e6db74;">'tabela1_form.html'</span>, {<span style="color: #e6db74;">'form'</span>: form})
+</code>
+</pre>
 <h3>
     Exemplo: Atualizando um registro com FBV</h3>
-<pre>
-<code>from django.shortcuts import get_object_or_404
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto;">
+<code style="font-family: Consolas, 'Courier New', monospace;">
+<span style="color: #66d9ef;">from</span> django.shortcuts <span style="color: #66d9ef;">import</span> get_object_or_404
 
-def atualizar_tabela1(request, id):
+<span style="color: #a6e22e;">def</span> atualizar_tabela1(request, id):
     instancia = get_object_or_404(Tabela1, id=id)
-    if request.method == &#39;POST&#39;:
+    <span style="color: #66d9ef;">if</span> request.method == <span style="color: #e6db74;">'POST'</span>:
         form = Tabela1Form(request.POST, instance=instancia)
-        if form.is_valid():
-            form.save()  # Atualiza a inst&acirc;ncia existente
-        return redirect(&#39;sucesso&#39;)
-    else:
+        <span style="color: #66d9ef;">if</span> form.is_valid():
+            form.save()  <span style="color: #75715e;"># Atualiza a instância existente</span>
+            <span style="color: #66d9ef;">return</span> redirect(<span style="color: #e6db74;">'sucesso'</span>)
+    <span style="color: #66d9ef;">else</span>:
         form = Tabela1Form(instance=instancia)
-    return render(request, &#39;tabela1_form.html&#39;, {&#39;form&#39;: form})
-</code></pre>
+    <span style="color: #66d9ef;">return</span> render(request, <span style="color: #e6db74;">'tabela1_form.html'</span>, {<span style="color: #e6db74;">'form'</span>: form})
+</code>
+</pre>
 <h2>
     2. Uso de Model Forms em Class-Based Views (CBVs)</h2>
 <p>
     CBVs como <code>CreateView</code> e <code>UpdateView</code> fornecem uma abordagem simplificada para lidar com <code>ModelForms</code>, encapsulando boa parte da l&oacute;gica padr&atilde;o de cria&ccedil;&atilde;o e atualiza&ccedil;&atilde;o.</p>
 <h3>
     Exemplo: Usando <code>CreateView</code></h3>
-<pre>
-<code>
-from django.views.generic.edit import CreateView
-from .models import Tabela1
-from .forms import Tabela1Form
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto;">
+<code style="font-family: Consolas, 'Courier New', monospace;">
+<span style="color: #66d9ef;">from</span> django.views.generic.edit <span style="color: #66d9ef;">import</span> CreateView
+<span style="color: #66d9ef;">from</span> .models <span style="color: #66d9ef;">import</span> Tabela1
+<span style="color: #66d9ef;">from</span> .forms <span style="color: #66d9ef;">import</span> Tabela1Form
 
-class Tabela1CreateView(CreateView):
+<span style="color: #a6e22e;">class</span> Tabela1CreateView(CreateView):
     model = Tabela1
     form_class = Tabela1Form
-    template_name = &#39;tabela1_form.html&#39;
-    success_url = &#39;/sucesso/&#39;
-</code></pre>
+    template_name = <span style="color: #e6db74;">'tabela1_form.html'</span>
+    success_url = <span style="color: #e6db74;">'/sucesso/'</span>
+</code>
+</pre>
 <h3>
     Exemplo: Usando <code>UpdateView</code></h3>
-<pre>
-<code>
-from django.views.generic.edit import UpdateView
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto;">
+<code style="font-family: Consolas, 'Courier New', monospace;">
+<span style="color: #66d9ef;">from</span> django.views.generic.edit <span style="color: #66d9ef;">import</span> UpdateView
 
-class Tabela1UpdateView(UpdateView):
+<span style="color: #a6e22e;">class</span> Tabela1UpdateView(UpdateView):
     model = Tabela1
     form_class = Tabela1Form
-    template_name = &#39;tabela1_form.html&#39;
-    success_url = &#39;/sucesso/&#39;
-</code></pre>
+    template_name = <span style="color: #e6db74;">'tabela1_form.html'</span>
+    success_url = <span style="color: #e6db74;">'/sucesso/'</span>
+</code>
+</pre>
 <h2>
     3. Manipula&ccedil;&atilde;o de Formul&aacute;rios Enviados com <code>request.POST</code></h2>
 <p>
@@ -136,20 +99,21 @@ class Tabela1UpdateView(UpdateView):
 </ol>
 <h3>
     Exemplo com <code>request.POST</code></h3>
-<pre>
-<code>
-def processar_formulario(request):
-    if request.method == &#39;POST&#39;:
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto;">
+<code style="font-family: Consolas, 'Courier New', monospace;">
+<span style="color: #66d9ef;">def</span> processar_formulario(request):
+    <span style="color: #66d9ef;">if</span> request.method == <span style="color: #e6db74;">'POST'</span>:
         form = Tabela1Form(request.POST)
-        if form.is_valid():
+        <span style="color: #66d9ef;">if</span> form.is_valid():
             form.save()
-            return redirect(&#39;sucesso&#39;)
-        else:
-            return render(request, &#39;tabela1_form.html&#39;, {&#39;form&#39;: form})
-    else:
+            <span style="color: #66d9ef;">return</span> redirect(<span style="color: #e6db74;">'sucesso'</span>)
+        <span style="color: #66d9ef;">else</span>:
+            <span style="color: #66d9ef;">return</span> render(request, <span style="color: #e6db74;">'tabela1_form.html'</span>, {<span style="color: #e6db74;">'form'</span>: form})
+    <span style="color: #66d9ef;">else</span>:
         form = Tabela1Form()
-    return render(request, &#39;tabela1_form.html&#39;, {&#39;form&#39;: form})
-</code></pre>
+    <span style="color: #66d9ef;">return</span> render(request, <span style="color: #e6db74;">'tabela1_form.html'</span>, {<span style="color: #e6db74;">'form'</span>: form})
+</code>
+</pre>
 <h2>
     Resumo</h2>
 <p>

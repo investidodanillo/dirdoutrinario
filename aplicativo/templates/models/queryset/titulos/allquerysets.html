@@ -1,106 +1,63 @@
 {% extends 'models/queryset/titulos/base.html' %}
-
+{% load static %}  <!-- Carregar arquivos estáticos -->
 {% block titudos %}
-
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f4f4;
-        margin: 0;
-        padding: 20px;
-    }
-    .container {
-        background-color: #fff;
-        border-radius: 8px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        padding: 10px;
-        max-width: 1000px;
-        margin: 20px auto;
-    }
-    h1 {
-        color: #333;
-        font-size: 24px;
-        border-bottom: 2px solid #ddd;
-        padding-bottom: 10px;
-    }
-    p {
-        font-size: 18px;
-        color: #666;
-        line-height: 1.6;
-    }
-    pre {
-        background-color: #272822;
-        color: #f8f8f2;
-        padding: 15px;
-        border-radius: 5px;
-        overflow: auto;
-        white-space: pre-wrap; /* Para quebras de linha automáticas */
-        font-family: 'Courier New', Courier, monospace;
-    }
-    code {
-        font-family: 'Courier New', Courier, monospace;
-    }
-</style>
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
 <div class="container">
 <h2>Consultar todos all()</h2>
-<pre>
-<u>models.py</u>
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<u style="color: #66d9ef;">models.py</u>
 <code>
+<span style="color: #66d9ef;">from</span> django.db <span style="color: #66d9ef;">import</span> models
 
-from django.db import models
-
-class Categoria(models.Model):
-    nome = models.CharField(max_length=150, db_index=True)
-    slug = models.SlugField(max_length=150, unique=True, db_index=True)
-    data_criacao = models.DateTimeField(auto_now_add=True)
-    data_ultima_atualizacao = models.DateTimeField(auto_now=True)
+<span style="color: #66d9ef;">class</span> Categoria(models.Model):
+    nome = models.CharField(max_length=150, db_index=<span style="color: #ae81ff;">True</span>)
+    slug = models.SlugField(max_length=150, unique=<span style="color: #ae81ff;">True</span>, db_index=<span style="color: #ae81ff;">True</span>)
+    data_criacao = models.DateTimeField(auto_now_add=<span style="color: #ae81ff;">True</span>)
+    data_ultima_atualizacao = models.DateTimeField(auto_now=<span style="color: #ae81ff;">True</span>)
     
-    def __str__(self):
-        return self.nome
+    <span style="color: #66d9ef;">def</span> __str__(self):
+        <span style="color: #66d9ef;">return</span> self.nome
 
-class Produto(models.Model):
-    categoria = models.ForeignKey(Categoria, related_name='produtos', null=True, on_delete=models.CASCADE)
-    nome = models.CharField(max_length=100, db_index=True)
-    slug = models.SlugField(max_length=100, db_index=True)
-    descricao = models.TextField(blank=True)
+<span style="color: #66d9ef;">class</span> Produto(models.Model):
+    categoria = models.ForeignKey(Categoria, related_name=<span style="color: #e6db74;">'produtos'</span>, null=<span style="color: #ae81ff;">True</span>, on_delete=models.CASCADE)
+    nome = models.CharField(max_length=100, db_index=<span style="color: #ae81ff;">True</span>)
+    slug = models.SlugField(max_length=100, db_index=<span style="color: #ae81ff;">True</span>)
+    descricao = models.TextField(blank=<span style="color: #ae81ff;">True</span>)
     preco = models.DecimalField(max_digits=10, decimal_places=2)
-    disponivel = models.BooleanField(default=True)
+    disponivel = models.BooleanField(default=<span style="color: #ae81ff;">True</span>)
     estoque = models.PositiveIntegerField()
-    data_criacao = models.DateTimeField(auto_now_add=True)
-    data_ultima_atualizacao = models.DateTimeField(auto_now=True)
-    imagem = models.ImageField(upload_to='imagens-produtos', blank=True)
+    data_criacao = models.DateTimeField(auto_now_add=<span style="color: #ae81ff;">True</span>)
+    data_ultima_atualizacao = models.DateTimeField(auto_now=<span style="color: #ae81ff;">True</span>)
+    imagem = models.ImageField(upload_to=<span style="color: #e6db74;">'imagens-produtos'</span>, blank=<span style="color: #ae81ff;">True</span>)
 
-    def __str__(self):
-        return self.nome
+    <span style="color: #66d9ef;">def</span> __str__(self):
+        <span style="color: #66d9ef;">return</span> self.nome
     
-    def save(self, *args, **kwargs):
-        print('O método save() foi chamado')
-        print(f'Parâmetros self, *args: {args}, **kwargs: {kwargs}')
-        super().save(*args, **kwargs)
-
+    <span style="color: #66d9ef;">def</span> save(self, *args, **kwargs):
+        print(<span style="color: #e6db74;">'O método save() foi chamado'</span>)
+        print(f<span style="color: #e6db74;">'Parâmetros self, *args: {args}, **kwargs: {kwargs}'</span>)
+        <span style="color: #66d9ef;">super</span>().save(*args, **kwargs)
 </code>
-    </pre>
+</pre>
     <h2>Obtendo todos os objetos:</h2>
-    <pre>
+   
+    <h3>No shell ou em qualquer parte do seu código Django</h3>
+<pre style="background-color: #f5f5f5; color: #333; padding: 10px; border-radius: 5px; overflow-x: auto; font-family: 'Courier New', Courier, monospace;">
 <code>
-all_entries = Entry.objects.all()
+    <span style="color: #008000; font-weight: bold;"># No shell ou em qualquer parte do seu código Django:</span>
+
+    <span style="color: #0000FF; font-weight: bold;">from</span> aplicativo.models <span style="color: #0000FF; font-weight: bold;">import</span> Categoria, Produto  <span style="color: #808080;"># ajuste o caminho conforme sua estrutura real</span>
+
+    <span style="color: #008000; font-weight: bold;"># Obtendo todas as categorias</span>
+    <span style="color: #BA2121;">todas_categorias</span> = Categoria.objects.all()
+
+    <span style="color: #008000; font-weight: bold;"># Obtendo todos os produtos</span>
+    <span style="color: #BA2121;">todos_produtos</span> = Produto.objects.all()
 </code>
-    </pre>
-    <h2>No shell: </h2>
-    <pre>
-<code>
-from main.models import Produto
-Produto.objects.all()
-</code>
-    </pre>
-    <pre>
-<u>models.py</u>
-<code>
-    código
-</code>
-    </pre>
-    <p>texto2 xxxxxxxxxxxx</p>
+</pre>
+    
 </div>
 
 {% endblock titudos %}

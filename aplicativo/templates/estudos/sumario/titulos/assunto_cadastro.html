@@ -1,0 +1,52 @@
+{% extends 'estudos/sumario/titulos/base.html' %}
+{% load static %}
+
+{% block titudos %}
+
+<!-- Link para o CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/forms.css' %}">
+
+<div class="container">
+
+    <!-- Título principal -->
+    <div class="crud-container">
+        <h1 class="crud-title">CADASTRO DE ASSUNTOS</h1>
+    </div>   
+
+    <!-- Formulário de cadastro -->
+    <div class="crud-container">
+        
+        <form method="POST" class="crud-form">
+            {% csrf_token %}
+            <fieldset>
+                <legend>Editar Registro</legend>
+
+                <!-- Loop pelos campos do formulário -->
+                {% for field in form %}
+                    <div class="form-group">
+                        {{ field.label_tag }}
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small class="form-text text-muted">{{ field.help_text }}</small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <div class="text-danger">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </fieldset>
+
+            <!-- Botões de ação -->
+            <div class="form-actions">
+                <button class="btn btn-save" name="action" type="submit" value="Salvar">SALVAR</button>
+                <a href="{% url 'estudos:sumario_inicio_View' %}" class="btn btn-cancel">CANCELAR</a>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+{% endblock titudos %}

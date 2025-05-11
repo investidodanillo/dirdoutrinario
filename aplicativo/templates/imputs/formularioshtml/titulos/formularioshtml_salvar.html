@@ -7,7 +7,7 @@
 
 <!-- Link para o arquivo CSS externo -->
 <link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
-
+<div class="container">
 <h1>
     Integração com Banco de Dados e Salvar Dados via Formulários HTML nas Views (Sem ModelForm)
 </h1>
@@ -26,28 +26,29 @@
 </div>
 <div><a href="http://127.0.0.1:8000/formularioshtml_ex3a/">formularioshtml_ex3a</a></div>
 <div>
-    <h2>MODEL</h2>
-<pre>
+<h2>MODEL</h2>
+<pre style="background-color: #2d2d2d; padding: 10px; border-radius: 5px; overflow-x: auto; color: #f8f8f2; font-family: Consolas, 'Courier New', monospace;">
 <u>models.py</u>
 <code>
-from django.db import models
-# Create your models here.
+<span style="color: #66d9ef;">from</span> django.db <span style="color: #66d9ef;">import</span> models
+<span style="color: #75715e;"># Create your models here.</span>
 
-class Tabela1(models.Model):
-    campo1=models.CharField(max_length=150, db_index=True)
-    campo2=models.SlugField(max_length=150, unique=True, db_index=True)
-    campo3=models.DateTimeField(auto_now_add=True)
-    campo4=models.DateTimeField(auto_now=True)
+<span style="color: #a6e22e;">class</span> Tabela1(models.Model):
+    campo1 = models.CharField(max_length=150, db_index=<span style="color: #a6e22e;">True</span>)
+    campo2 = models.SlugField(max_length=150, unique=<span style="color: #a6e22e;">True</span>, db_index=<span style="color: #a6e22e;">True</span>)
+    campo3 = models.DateTimeField(auto_now_add=<span style="color: #a6e22e;">True</span>)
+    campo4 = models.DateTimeField(auto_now=<span style="color: #a6e22e;">True</span>)
     
-    def __str__(self):
-        return self.nome
+    <span style="color: #66d9ef;">def</span> __str__(self):
+        <span style="color: #66d9ef;">return</span> self.nome
 </code>
 </pre>
+
 
 </div>
 
 <h2>Criando o Formulário HTML Manualmente</h2>
-<div>O formulário HTML deve ser criado com os campos correspondentes aos dados que serão salvos no banco. Por exemplo:</div>
+<p>O formulário HTML deve ser criado com os campos correspondentes aos dados que serão salvos no banco. Por exemplo:</p>
 <div>
     <pre><code>&lt;!-- templates/formulario.html --&gt;
 &lt;form method=&quot;POST&quot; action="&#123; url 'formularios:formularioshtml_ex3b' &#125;"&gt;
@@ -75,71 +76,58 @@ class Tabela1(models.Model):
 <div>
     Na view, você pode usar o objeto <strong>request.POST</strong> para acessar os dados enviados pelo formulário. A seguir está um exemplo básico de como processar e salvar esses dados no banco de dados:
 </div>
-<pre>
-<u>views.py</u>
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; overflow-x: auto;">
+<u style="color: #a6e22e;">views.py</u>
 <code>
-from django.shortcuts import render, redirect
-from .models import Tabela1
+<span style="color: #66d9ef; font-weight: bold;">from</span> django.shortcuts <span style="color: #66d9ef; font-weight: bold;">import</span> render, redirect
+<span style="color: #66d9ef; font-weight: bold;">from</span> .models <span style="color: #66d9ef; font-weight: bold;">import</span> Tabela1
 
-# Renderiza o formulário inicial
-def formularioshtml_ex3a(request):
-    return render(request, 'imputs/formularioshtml/titulos/formularioshtml_ex3a.html')
+<span style="color: #66d9ef; font-weight: bold;">def</span> formularioshtml_ex3a(request):
+    <span style="color: #66d9ef; font-weight: bold;">return</span> render(request, <span style="color: #e6db74;">'imputs/formularioshtml/titulos/formularioshtml_ex3a.html'</span>)
 
+<span style="color: #66d9ef; font-weight: bold;">def</span> formularioshtml_ex3b(request):
+    <span style="color: #66d9ef; font-weight: bold;">if</span> request.method <span style="color: #f92672;">==</span> <span style="color: #e6db74;">'POST'</span>:
+        campo1 <span style="color: #f92672;">=</span> request.POST.get(<span style="color: #e6db74;">'campo1'</span>, <span style="color: #e6db74;">''</span>).strip()
+        campo2 <span style="color: #f92672;">=</span> request.POST.get(<span style="color: #e6db74;">'campo2'</span>, <span style="color: #e6db74;">''</span>).strip()
 
-# Processa o envio do formulário, salva os dados no banco de dados.
-def formularioshtml_ex3b(request):
-    if request.method == 'POST':
-        # Captura os dados enviados pelo formulário com segurança
-        campo1 = request.POST.get('campo1', '').strip()  # Remove espaços extras
-        campo2 = request.POST.get('campo2', '').strip()
+        <span style="color: #66d9ef; font-weight: bold;">if</span> campo1 <span style="color: #66d9ef; font-weight: bold;">and</span> campo2:
+            <span style="color: #66d9ef; font-weight: bold;">try</span>:
+            <span style="color: #f09cb8; font-weight: bold;">Tabela1.objects.create</span>(campo1<span style="color: #f92672;">=</span>campo1, campo2<span style="color: #f92672;">=</span>campo2)
+                <span style="color: #66d9ef; font-weight: bold;">return</span> redirect(<span style="color: #e6db74;">'imputs:formularioshtml_ex3c'</span>)
+            <span style="color: #66d9ef; font-weight: bold;">except</span> Exception <span style="color: #66d9ef; font-weight: bold;">as</span> e:
+                <span style="color: #66d9ef; font-weight: bold;">return</span> render(request, <span style="color: #e6db74;">'imputs/formularioshtml/titulos/formularioshtml_ex3b.html'</span>, {
+                    <span style="color: #e6db74;">'error'</span>: f<span style="color: #e6db74;">'Erro ao salvar os dados: {str(e)}'</span>,
+                    <span style="color: #e6db74;">'campo1'</span>: campo1,
+                    <span style="color: #e6db74;">'campo2'</span>: campo2,
+                })
+        <span style="color: #66d9ef; font-weight: bold;">else</span>:
+            <span style="color: #66d9ef; font-weight: bold;">return</span> render(request, <span style="color: #e6db74;">'imputs/formularioshtml/titulos/formularioshtml_ex3b.html'</span>, {
+                <span style="color: #e6db74;">'error'</span>: <span style="color: #e6db74;">'Todos os campos são obrigatórios.'</span>,
+                <span style="color: #e6db74;">'campo1'</span>: campo1,
+                <span style="color: #e6db74;">'campo2'</span>: campo2,
+            })
 
-        # Valida os campos antes de salvar no banco de dados
-        if campo1 and campo2:
-            try:
-                # Salva os dados no banco de dados
-                Tabela1.objects.create(campo1=campo1, campo2=campo2)
-                # Redireciona para a página de confirmação após salvar
-                return redirect('imputs:formularioshtml_ex3c')
-            except Exception as e:
-                # Retorna erro caso ocorra algo inesperado
-                return render(request, 'imputs/formularioshtml/titulos/formularioshtml_ex3b.html', 
-                {
-                    'error': f'Erro ao salvar os dados: {str(e)}',
-                    'campo1': campo1,
-                    'campo2': campo2,
-                }
-                )
-        else:
-            # Retorna o formulário com mensagem de erro
-            return render(request, 'imputs/formularioshtml/titulos/formularioshtml_ex3b.html', 
-            {
-                'error': 'Todos os campos são obrigatórios.',
-                'campo1': campo1,
-                'campo2': campo2,
-            }
-            )
-
-    # Renderiza o formulário para requisições GET
-    return render(request, 'imputs/formularioshtml/titulos/formularioshtml_ex3b.html')
-</code></pre>
+    <span style="color: #66d9ef; font-weight: bold;">return</span> render(request, <span style="color: #e6db74;">'imputs/formularioshtml/titulos/formularioshtml_ex3b.html'</span>)
+</code>
+    </pre>
 <div>
 
 
-<pre>
-<u>URLS.py</u>
+<pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; overflow-x: auto;">
+<u style="color: #a6e22e;">urls.py</u>
 <code>
-from aplicativo.views.formularios.formularioshtmlViews import*
-from django.urls import path
+<span style="color: #66d9ef; font-weight: bold;">from</span> aplicativo.views.formularios.formularioshtmlViews <span style="color: #66d9ef; font-weight: bold;">import</span> *
+<span style="color: #66d9ef; font-weight: bold;">from</span> django.urls <span style="color: #66d9ef; font-weight: bold;">import</span> path
 
-app_name = 'formularios'
+app_name <span style="color: #f92672;">=</span> <span style="color: #e6db74;">'formularios'</span>
 
-urlpatterns = [
-    path('formularioshtml_ex3a/', formularioshtml_ex3a, name='formularioshtml_ex3a'),
-    path('formularioshtml_ex3b/', formularioshtml_ex3b, name='formularioshtml_ex3b'),
-    path('formularioshtml_ex3c/', formularioshtml_ex3c, name='formularioshtml_ex3c'),
-	]
+urlpatterns <span style="color: #f92672;">=</span> [
+    path(<span style="color: #e6db74;">'formularioshtml_ex3a/'</span>, formularioshtml_ex3a, name<span style="color: #f92672;">=</span><span style="color: #e6db74;">'formularioshtml_ex3a'</span>),
+    path(<span style="color: #e6db74;">'formularioshtml_ex3b/'</span>, formularioshtml_ex3b, name<span style="color: #f92672;">=</span><span style="color: #e6db74;">'formularioshtml_ex3b'</span>),
+    path(<span style="color: #e6db74;">'formularioshtml_ex3c/'</span>, formularioshtml_ex3c, name<span style="color: #f92672;">=</span><span style="color: #e6db74;">'formularioshtml_ex3c'</span>),
+]
 </code>
-</pre> 
+</pre>
 
 </div>
 <h1>Validação Manual dos Dados</h1>
@@ -167,25 +155,29 @@ def salvar_dados(request):
 <div>
     Para melhorar a experiência do usuário, você pode exibir mensagens de sucesso após salvar os dados:
 </div>
-<pre><code>
-from django.contrib import messages
-
-def salvar_dados(request):
-    if request.method == 'POST':
-        campo1 = request.POST.get('campo1')
-        campo2 = request.POST.get('campo2')
-
-        MeuModelo.objects.create(campo1=campo1, campo2=campo2)
-
-        # Adiciona mensagem de sucesso
-        messages.success(request, 'Dados salvos com sucesso!')
-        return redirect('salvar_dados')
-
-    return render(request, 'formulario.html')
-</code></pre>
-
-No template, exiba as mensagens assim:
-<pre><code>
+<pre style="background-color: #131212; padding: 15px; border-radius: 8px; overflow-x: auto; font-family: 'Courier New', Courier, monospace; border: 1px solid #ddd;">
+    <code>
+    <span style="color: #007acc; font-weight: bold;">from</span> django.contrib <span style="color: #007acc; font-weight: bold;">import</span> messages
+    
+    <span style="color: #007acc; font-weight: bold;">def</span> salvar_dados(request):
+        <span style="color: #007acc; font-weight: bold;">if</span> request.method <span style="color: #a52a2a; font-weight: bold;">==</span> <span style="color: #ba2121;">'POST'</span>:
+            campo1 <span style="color: #a52a2a;">=</span> request.POST.get(<span style="color: #ba2121;">'campo1'</span>)
+            campo2 <span style="color: #a52a2a;">=</span> request.POST.get(<span style="color: #ba2121;">'campo2'</span>)
+    
+            MeuModelo.objects.create(
+                campo1<span style="color: #a52a2a;">=</span>campo1,
+                campo2<span style="color: #a52a2a;">=</span>campo2
+            )
+    
+            <span style="color: #228B22; font-style: italic;"># Adiciona mensagem de sucesso</span>
+            messages.success(request, <span style="color: #ba2121;">'Dados salvos com sucesso!'</span>)
+            <span style="color: #007acc; font-weight: bold;">return</span> redirect(<span style="color: #ba2121;">'salvar_dados'</span>)
+    
+        <span style="color: #007acc; font-weight: bold;">return</span> render(request, <span style="color: #ba2121;">'formulario.html'</span>)
+    </code>
+</pre>
+<pre>
+<code>
 &#123;% if messages %&#125;
     &lt;ul&gt;
         &#123;% for message in messages %&#125;

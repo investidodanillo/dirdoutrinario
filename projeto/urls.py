@@ -21,6 +21,10 @@ urlpatterns = [
     path('', include('aplicativo.urls.SistemasUrls')),
     path('', include('aplicativo.urls.ApiUrls')),
     path('', include('aplicativo.urls.ServidorUrls')),
+    path('', include('aplicativo.urls.estudos')),
+    path('', include('aplicativo.urls.dockerUrls')),
+    path('', include('aplicativo.urls.dependenciasUrls')),
+    
     
     
     

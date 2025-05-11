@@ -13,6 +13,8 @@ from .AutenticacaoUrls import *
 from .ImputsUrls import *
 from .SistemasUrls import *
 from .ServidorUrls import *
+from .ApiUrls import *
+#from .estudos import *
 
 
 

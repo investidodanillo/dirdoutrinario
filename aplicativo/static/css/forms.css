@@ -1,8 +1,16 @@
+/* ================================================
+   FORMULÁRIOS - Estilos gerais para formulários
+   Arquivo: aplicativo/static/css/forms.css
+================================================ */
+
+/* Charset e fontes */
 @charset "UTF-8";
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 
+/* ================================
+   Variáveis de cor e fonte
+================================ */
 :root {
-  /* Cores principais */
   --primary-color: #2563eb;
   --success-color: #22c55e;
   --danger-color: #ef4444;
@@ -12,7 +20,9 @@
   --background-color: #f9fafb;
 }
 
-/* Estilos base */
+/* ================================
+   Reset básico
+================================ */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -27,14 +37,42 @@ body {
   padding: 2rem;
 }
 
-/* Containers */
+/* ================================
+   Containers principais
+================================ */
+.crud-container,
+.details-container,
 .form-container {
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.crud-container,
+.details-container {
   max-width: 800px;
-  margin: 2rem auto;
-  padding: 2rem;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.form-container {
+  max-width: 600px;
+  display: block;
+}
+
+/* ================================
+   Cabeçalhos e textos
+================================ */
+h1,
+p {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 1.2rem;
 }
 
 .form-header {
@@ -48,54 +86,84 @@ body {
   color: var(--text-color);
 }
 
-/* Grupo de formulários */
+/* ================================
+   Fieldsets e legendas
+================================ */
+.crud-form fieldset {
+  border: 1px solid #ecebeb;
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.crud-form legend {
+  font-family: Arial, sans-serif;
+  color: #aaa6a6;
+  padding: 0 5px;
+  font-size: 0.5rem;
+}
+
+/* ================================
+   Grupo de campos
+================================ */
 .form-group {
   margin-bottom: 1.5rem;
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .form-label {
-  display: block;
   font-size: 0.875rem;
   font-weight: 500;
   margin-bottom: 0.5rem;
   color: var(--text-color);
 }
 
-/* Estilos para todos os inputs básicos */
-.form-input {
+/* ================================
+   Inputs padrão
+================================ */
+.form-input,
+.form-select,
+.form-textarea {
   width: 100%;
   padding: 0.75rem 1rem;
   border: 2px solid var(--border-color);
   border-radius: 8px;
   font-size: 1rem;
-  transition: all 0.3s ease;
   background-color: white;
+  transition: all 0.3s ease;
 }
 
-.form-input:focus {
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
   outline: none;
   border-color: var(--primary-color);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-/* Textarea */
 .form-textarea {
   min-height: 120px;
   resize: vertical;
   line-height: 1.5;
 }
 
-/* Select */
+/* ================================
+   Select personalizado
+================================ */
 .form-select {
   appearance: none;
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 1rem center;
   background-size: 1em;
+  padding-right: 2rem;
 }
 
-/* Checkbox e Radio */
+/* ================================
+   Checkbox e radio
+================================ */
 .form-check {
   display: flex;
   align-items: center;
@@ -117,13 +185,18 @@ body {
   background-color: var(--primary-color);
   border-color: var(--primary-color);
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3e%3cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 70%;
 }
 
 .form-check-radio {
   border-radius: 50%;
 }
 
-/* File Input */
+/* ================================
+   Input de arquivo
+================================ */
 .form-file {
   position: relative;
 }
@@ -144,6 +217,7 @@ body {
   border: 2px dashed var(--border-color);
   border-radius: 8px;
   background-color: white;
+  cursor: pointer;
   transition: all 0.3s ease;
 }
 
@@ -158,7 +232,9 @@ body {
   color: var(--primary-color);
 }
 
-/* Range Input */
+/* ================================
+   Input tipo range
+================================ */
 .form-range {
   width: 100%;
   height: 4px;
@@ -177,61 +253,32 @@ body {
   transition: background 0.2s ease;
 }
 
-/* Grupo de botões */
-.form-actions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 2rem;
-}
-
-/* Botões */
-.btn {
-  padding: 0.75rem 1.5rem;
-  border: none;
-  border-radius: 8px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.btn:active {
-  transform: translateY(0);
-}
-
-.btn-primary {
-  background-color: var(--primary-color);
-  color: white;
-}
-
-.btn-success {
-  background-color: var(--success-color);
-  color: white;
-}
-
-.btn-danger {
-  background-color: var(--danger-color);
-  color: white;
-}
-
-.btn-warning {
-  background-color: var(--warning-color);
-  color: black;
-}
-
-/* Validação */
+/* ================================
+   Validação
+================================ */
 .form-input:invalid {
   border-color: var(--danger-color);
 }
-
+.errorlist {
+  color: red;
+  font-weight: bold;
+  background-color: #ffe6e6;
+  border: 1px solid red;
+  padding: 5px;
+  border-radius: 4px;
+}
+/* Estilo para mensagens de erro */
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 10px;
+.error-message p {
+  color: #721c24;
+}
+}
 .form-error {
   display: none;
   font-size: 0.875rem;
@@ -243,7 +290,85 @@ body {
   display: block;
 }
 
-/* Responsivo */
+/* ================================
+   Ações e botões
+================================ */
+.form-actions {
+  text-align: center;
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.form-actions .btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: white;
+  transition: background-color 0.3s, opacity 0.3s;
+}
+
+/* Botões por tipo */
+.btn-save    { background-color: var(--success-color); }
+.btn-delete  { background-color: var(--danger-color); }
+.btn-cancel  { background-color: var(--warning-color); color: black; }
+.btn-new     { background-color: var(--primary-color); }
+.btn-table   { background-color: var(--warning-color); color: #73ac71; }
+.btn-table:hover {
+  background-color: #73ac71;
+}
+.btn-voltar {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: white;
+  background-color: var(--primary-color);
+  text-decoration: none;
+  border-radius: 4px;
+  text-align: center;
+  transition: background-color 0.3s;
+}
+.btn-voltar:hover {
+  background-color: #1e40af;
+}
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* Botão "Tabela" especial */
+.btn-tabela {
+  background-color: #60a5fa;
+  color: white;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s ease;
+  box-shadow: 0 2px 6px rgba(96, 165, 250, 0.4);
+}
+
+.btn-tabela:hover {
+  background-color: #3b82f6;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+}
+
+.btn-tabela:active {
+  background-color: #2563eb;
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+}
+
+/* ================================
+   Responsividade
+================================ */
 @media (max-width: 768px) {
   .form-container {
     padding: 1.5rem;
@@ -254,9 +379,7 @@ body {
     flex-direction: column;
   }
 
-  .btn {
+  .form-actions .btn {
     width: 100%;
-    justify-content: center;
   }
 }
-

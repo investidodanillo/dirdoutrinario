@@ -1,17 +1,19 @@
 {% extends 'models/introducao/titulos/base.html' %}
-{% load static %}  <!-- Carregar arquivos estáticos -->
+{% load static %} <!-- Carregar arquivos estáticos -->
 
 
 
-    {% block titudos %}
+{% block titudos %}
 
-    <link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
-    <div class="container">
-<h1>
-		Estrutura B&aacute;sica</h1>
+<div class="container">
+	<h1>
+		MODEL: Estrutura B&aacute;sica</h1>
 	<p>
-		Um modelo &eacute; a descri&ccedil;&atilde;o dos dados que ser&atilde;o gerenciados pela sua aplica&ccedil;&atilde;o. Ele cont&eacute;m os campos e comportamentos desses dados. No fim, cada modelo equivaler&aacute; a uma tabela no banco de dados.</p>
+		Um modelo &eacute; a descri&ccedil;&atilde;o dos dados que ser&atilde;o gerenciados pela sua
+		aplica&ccedil;&atilde;o. Ele cont&eacute;m os campos e comportamentos desses dados. No fim, cada modelo
+		equivaler&aacute; a uma tabela no banco de dados.</p>
 	<p>
 		No Django, um modelo tem basicamente duas caracter&iacute;sticas:</p>
 	<ul>
@@ -19,122 +21,186 @@
 			&Eacute; uma classe que herda de <strong>django.db.models.Model</strong>.</li>
 		<li style="margin-left: 40px;">
 			Cada <strong>atributo</strong> representa um campo da tabela.</li>
-	</ul>
-	<pre>
+<div>
+</pre>
+<h2>Estrutura Básica</h2>
+<pre>
 <u>models.py</u>
-                        <code>
-from django.db import <span style="color:#ffa500;"><strong>models</strong></span>
+<code>
+<span style="color:#ff3c00;">from django.db import models</span>
 
+<span style="color:#00ffff;">class</span> <span style="color:#f0fff0;">Tabela1</span>(<span style="color:#ff3c00;">models.Model</span>):
+	<span style="color:#f0fff0;">campo1</span> = <span style="color:#ffa500;">models.TiposDeDados</span>(<span style="color:#00ff00;">atributos</span>)
+	<span style="color:#f0fff0;">campo2</span> = <span style="color:#ffa500;">models.TiposDeDados</span>(<span style="color:#00ff00;">atributos</span>)
+	<span style="color:#f0fff0;">campon</span> = <span style="color:#ffa500;">models.TiposDeDados</span>(<span style="color:#00ff00;">atributos</span>)
+</code>
+</pre>
+</div>
+
+		<pre>
+<u>models.py</u>
+<code>
+<span style="color:#ff3c00;">from django.db import models</span>
 # Create your models here.
+<span style="color:#00ffff;">class</span> <span style="color:#f0fff0;">Tabela1</span>(<span style="color:#ff3c00;">models.Model</span>):
+	<span style="color:#f0fff0;">campo1</span> = <span style="color:#ffa500;">models.CharField</span>(<span style="color:#00ff00;">max_length=150</span>, <span style="color:#00ff00;">db_index=True</span>)
+	<span style="color:#f0fff0;">campo2</span> = <span style="color:#ffa500;">models.SlugField</span>(<span style="color:#00ff00;">max_length=150</span>, <span style="color:#00ff00;">unique=True</span>, <span style="color:#00ff00;">db_index=True</span>)
+	<span style="color:#f0fff0;">campo3</span> = <span style="color:#ffa500;">models.DateTimeField</span>(<span style="color:#00ff00;">auto_now_add=True</span>)
+	<span style="color:#f0fff0;">campo4</span> = <span style="color:#ffa500;">models.DateTimeField</span>(<span style="color:#00ff00;">auto_now=True</span>)
+	<span style="color:#00ffff;">def</span> <span style="color:#f0fff0;">__str__</span>(<span style="color:#f0fff0;">self</span>):
+		<span style="color:#00ffff;">return</span> <span style="color:#ffa500;">self.nome</span>
+<span style="color:#00ffff;">class</span> <span style="color:#f0fff0;">Tabela2</span>(<span style="color:#ff3c00;">models.Model</span>):
+	<span style="color:#f0fff0;">campo1</span> = <span style="color:#ffa500;">models.CharField</span>(<span style="color:#00ff00;">max_length=100</span>, <span style="color:#00ff00;">db_index=True</span>)
+	<span style="color:#f0fff0;">campo2</span> = <span style="color:#ffa500;">models.SlugField</span>(<span style="color:#00ff00;">max_length=100</span>, <span style="color:#00ff00;">db_index=True</span>)
+	<span style="color:#f0fff0;">campo3</span> = <span style="color:#ffa500;">models.TextField</span>(<span style="color:#00ff00;">blank=True</span>)
+	<span style="color:#f0fff0;">campo4</span> = <span style="color:#ffa500;">models.DecimalField</span>(<span style="color:#00ff00;">max_digits=10</span>, <span style="color:#00ff00;">decimal_places=2</span>)
+	<span style="color:#f0fff0;">campo5</span> = <span style="color:#ffa500;">models.BooleanField</span>(<span style="color:#00ff00;">default=True</span>)
+	<span style="color:#f0fff0;">campo6</span> = <span style="color:#ffa500;">models.PositiveIntegerField</span>()
+	<span style="color:#f0fff0;">campo7</span> = <span style="color:#ffa500;">models.DateTimeField</span>(<span style="color:#00ff00;">auto_now_add=True</span>)
+	<span style="color:#f0fff0;">campo8</span> = <span style="color:#ffa500;">models.DateTimeField</span>(<span style="color:#00ff00;">auto_now=True</span>)
+	<span style="color:#f0fff0;">campo9</span> = <span style="color:#ffa500;">models.ImageField</span>(<span style="color:#00ff00;">upload_to='imagens-produtos'</span>, <span style="color:#00ff00;">blank=True</span>)
+	<span style="color:#00ffff;">def</span> <span style="color:#f0fff0;">__str__</span>(<span style="color:#f0fff0;">self</span>):
+		<span style="color:#00ffff;">return</span> <span style="color:#ffa500;">self.nome</span>
+	</code>
+	</pre>
+		<h2>
+			Definindo um Model</h2>
+		<p>
+			Para definir um Model em Django, voc&ecirc; precisa criar uma classe que herda de
+			<strong>django.db.models.Model</strong>.
+			<br>
+		<p>Dentro dessa classe, voc&ecirc; define os</p>
+		<ul>
+			<li>
+				<strong>atributos</strong> do Model: que s&atilde;o inst&acirc;ncias de campos fornecidos pelo Django,
+				como CharField, IntegerField, DateField, entre outros.
+			</li>
+			<li>
+				<strong>metodo:</strong> Django s&atilde;o m&eacute;todos definidos dentro de uma classe de modelo, que
+				podem ser usados para interagir com inst&acirc;ncias de modelos. Esses m&eacute;todos ajudam a
+				encapsular a l&oacute;gica de neg&oacute;cios relacionada a um modelo espec&iacute;fico, tornando o
+				c&oacute;digo mais organizado e reutiliz&aacute;vel.
+			</li>
+		</ul>
+		<p>
+			Para definir um model no Django, siga estes passos:</p>
+		<ul>
+			<li style="margin-left: 35.4pt;">
+				<strong>1 Importar models</strong>: Importe models do m&oacute;dulo django.db.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>2 Criar uma classe</strong>: Crie uma classe que herda de models.Model.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>3 Crie os campos:&nbsp;</strong>
+			</li>
+			<li style="margin-left: 80px;">
+				Adicione o tipo de dados.</li>
+			<li style="margin-left: 80px;">
+				Adicionar atributos</li>
+			<li style="margin-left: 40px;">
+				<strong>4 Defina os metodos</strong>
+			</li>
+		</ul>
+		<pre>
+<u>Exemplo de código formatado:</u>
+<code>
+<span style="color:#ff3c00;">from django.db import models</span>
 
-class Tabela1(<span style="color:#ffa500;">models.Model</span>):
-    <strong><span style="color:#f0fff0;">campo1</span></strong> = models.CharField(max_length=150, db_index=True)
-    <strong><span style="color:#f0fff0;">campo2</span></strong> = models.SlugField(max_length=150, unique=True, db_index=True)
-    <strong><span style="color:#f0fff0;">campo3</span></strong> = models.DateTimeField(auto_now_add=True)
-    <strong><span style="color:#f0fff0;">campo4</span></strong> = models.DateTimeField(auto_now=True)
+<span style="color:#00ffff;">class</span> <span style="color:#f0fff0;">MeuModelo</span>(<span style="color:#ff3c00;">models.Model</span>):
+	<span style="color:#f0fff0;">campo_texto</span> = <span style="color:#ffa500;">models.CharField</span>(<span style="color:#00ff00;">max_length=100</span>)
+	<span style="color:#f0fff0;">campo_inteiro</span> = <span style="color:#ffa500;">models.IntegerField</span>()
+	<span style="color:#f0fff0;">campo_data</span> = <span style="color:#ffa500;">models.DateField</span>()
 
-    def __str__(self):
-        return self.nome
+	<span style="color:#00ffff;">def</span> <span style="color:#f0fff0;">__str__</span>(<span style="color:#f0fff0;">self</span>):
+		<span style="color:#00ffff;">return</span> <span style="color:#ffa500;">self.campo_texto</span>
 
-class Tabela2(<span style="color:#ffa500;"><strong>models.Mode</strong>l</span>):
-    <span style="color:#f0fff0;">campo1</span> = models.CharField(max_length=100, db_index=True)
-    <span style="color:#f0fff0;">campo2</span> = models.SlugField(max_length=100, db_index=True)
-    <span style="color:#f0fff0;">campo3</span> = models.TextField(blank=True)
-    <span style="color:#f0fff0;">campo4</span> = models.DecimalField(max_digits=10, decimal_places=2)
-    <span style="color:#f0fff0;">campo5</span> = models.BooleanField(default=True)
-    <span style="color:#f0fff0;">campo6</span> = models.PositiveIntegerField()
-    <span style="color:#f0fff0;">campo7</span> = models.DateTimeField(auto_now_add=True)
-    <span style="color:#f0fff0;">campo8</span> = models.DateTimeField(auto_now=True)
-    <span style="color:#f0fff0;">campo9</span> = models.ImageField(upload_to=&#39;imagens-produtos&#39; , blank=True)
+<span style="color:#00ffff;">class</span> <span style="color:#f0fff0;">MeuModelo</span>(<span style="color:#ff3c00;">models.Model</span>):
+	<span style="color:#f0fff0;">campo_texto</span> = <span style="color:#ffa500;">models.CharField</span>(<span style="color:#00ff00;">max_length=100</span>)
+	<span style="color:#f0fff0;">campo_inteiro</span> = <span style="color:#ffa500;">models.IntegerField</span>()
+	<span style="color:#f0fff0;">campo_data</span> = <span style="color:#ffa500;">models.DateField</span>()
 
-    def __str__(self):
-        return self.nome
-          </code>
-                        </pre>
-	<h2>
-		Definindo um Model</h2>
-	<p>
-		Para definir um Model em Django, voc&ecirc; precisa criar uma classe que herda de <strong>django.db.models.Model</strong>. Dentro dessa classe, voc&ecirc; define os</p>
-	<ul>
-		<li>
-			<strong>atributos</strong> do Model: que s&atilde;o inst&acirc;ncias de campos fornecidos pelo Django, como CharField, IntegerField, DateField, entre outros.</li>
-		<li>
-			<strong>metodo:</strong> Django s&atilde;o m&eacute;todos definidos dentro de uma classe de modelo, que podem ser usados para interagir com inst&acirc;ncias de modelos. Esses m&eacute;todos ajudam a encapsular a l&oacute;gica de neg&oacute;cios relacionada a um modelo espec&iacute;fico, tornando o c&oacute;digo mais organizado e reutiliz&aacute;vel.</li>
-	</ul>
-	<p>
-		Para definir um model no Django, siga estes passos:</p>
-	<ul>
-		<li style="margin-left: 35.4pt;">
-			<strong>1 Importar models</strong>: Importe models do m&oacute;dulo django.db.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>2 Criar uma classe</strong>: Crie uma classe que herda de models.Model.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>3 Crie os campos:&nbsp;</strong></li>
-		<li style="margin-left: 80px;">
-			Adicione o tipo de dados.</li>
-		<li style="margin-left: 80px;">
-			Adicionar atributos</li>
-		<li style="margin-left: 40px;">
-			<strong>4 Defina os metodos</strong></li>
-	</ul>
-	<pre>
-<u>models.py</u>
-        <code>
-from django.db import models
+	<span style="color:#00ffff;">def</span> <span style="color:#f0fff0;">__str__</span>(<span style="color:#f0fff0;">self</span>):
+		<span style="color:#00ffff;">return</span> <span style="color:#ffa500;">self.campo_texto</span>
+</code>
 
-class Tabela1(models.Model):
-    campo1= models.Tipos de dados ( Atributos )
-    campo1= models.Tipos de dados ( Atributos )
-    campon= models.Tipos de dados ( Atributos )
-        </code>       </pre>
-	<p>
-		<strong>Tipos de dados comuns</strong></p>
-	<ul>
-		<li style="margin-left: 35.4pt;">
-			<strong>CharField</strong>: Representa um campo de texto com um comprimento m&aacute;ximo.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>TextField</strong>: Representa um campo de texto sem um comprimento m&aacute;ximo espec&iacute;fico.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>IntegerField</strong>: Representa um campo de n&uacute;mero inteiro.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>PositiveIntegerField</strong>: Representa um campo de n&uacute;mero inteiro positivo.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>DecimalField</strong>: Representa um campo de n&uacute;mero decimal.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>DateField</strong>: Representa um campo de data.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>DateTimeField</strong>: Representa um campo de data e hora.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>EmailField</strong>: Representa um campo de email.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>EmailField</strong>: Representa um campo de email.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>BooleanField</strong>: Representa um campo booleano.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>ForeignKey</strong>: Representa uma chave estrangeira, criando um relacionamento muitos-para-um com outro model.</li>
-	</ul>
-	<h2>
-		Atributos Comuns de um Model</h2>
-	<ul>
-		<li style="margin-left: 35.4pt;">
-			<strong>max_length</strong>: Define a quantidade m&aacute;xima de caracteres que o campo pode conter.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>primary_key</strong>: Indica se o campo &eacute; a chave prim&aacute;ria da tabela. Se True, o campo ser&aacute; usado como identificador &uacute;nico.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>db_index</strong>: Se True, cria um &iacute;ndice no banco de dados para melhorar a velocidade das consultas.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>unique</strong>: Se True, garante que todos os valores deste campo sejam &uacute;nicos na tabela.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>null</strong>: Se True, permite que o campo armazene valores nulos no banco de dados.</li>
-		<li style="margin-left: 35.4pt;">
-			<strong>blank</strong>: Se True, permite que o campo seja deixado em branco nos formul&aacute;rios.</li>
-	</ul>
-	<p>
-		&nbsp;</p>
-    </div>
+
+</pre>
 
 
 
 
-    {% endblock titudos %}
+		<h2>Tipos de dados comuns</h2>
+		</p>
+		<ul>
+			<li style="margin-left: 35.4pt;">
+				<strong>CharField</strong>: Representa um campo de texto com um comprimento m&aacute;ximo.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>TextField</strong>: Representa um campo de texto sem um comprimento m&aacute;ximo
+				espec&iacute;fico.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>IntegerField</strong>: Representa um campo de n&uacute;mero inteiro.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>PositiveIntegerField</strong>: Representa um campo de n&uacute;mero inteiro positivo.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>DecimalField</strong>: Representa um campo de n&uacute;mero decimal.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>DateField</strong>: Representa um campo de data.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>DateTimeField</strong>: Representa um campo de data e hora.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>EmailField</strong>: Representa um campo de email.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>EmailField</strong>: Representa um campo de email.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>BooleanField</strong>: Representa um campo booleano.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>ForeignKey</strong>: Representa uma chave estrangeira, criando um relacionamento muitos-para-um
+				com outro model.
+			</li>
+		</ul>
+		<h2>
+			Atributos Comuns de um Model</h2>
+		<ul>
+			<li style="margin-left: 35.4pt;">
+				<strong>max_length</strong>: Define a quantidade m&aacute;xima de caracteres que o campo pode conter.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>primary_key</strong>: Indica se o campo &eacute; a chave prim&aacute;ria da tabela. Se True, o
+				campo ser&aacute; usado como identificador &uacute;nico.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>db_index</strong>: Se True, cria um &iacute;ndice no banco de dados para melhorar a velocidade
+				das consultas.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>unique</strong>: Se True, garante que todos os valores deste campo sejam &uacute;nicos na
+				tabela.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>null</strong>: Se True, permite que o campo armazene valores nulos no banco de dados.
+			</li>
+			<li style="margin-left: 35.4pt;">
+				<strong>blank</strong>: Se True, permite que o campo seja deixado em branco nos formul&aacute;rios.
+			</li>
+		</ul>
+		<p>
+			&nbsp;</p>
+			
+</div>
 
+
+
+
+
+{% endblock titudos %}

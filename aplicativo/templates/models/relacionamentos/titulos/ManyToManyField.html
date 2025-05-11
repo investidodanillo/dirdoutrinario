@@ -32,22 +32,21 @@
     </ul>
     <p>
         Por exemplo, um autor pode escrever v&aacute;rios livros, e um livro pode ter v&aacute;rios autores.</p>
-    <pre>
+    <pre style="background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto;">
 <u>models.py</u>
-<code>
-from django.db import models
+<code style="color: #333;">
+<span style="color: #0000FF;">from</span> django.db <span style="color: #0000FF;">import</span> models
 
-class Autor(models.Model):
-    nome = models.CharField(max_length=100)
-    def __str__(self):
-        return self.nome  
+<span style="color: #0000FF;">class</span> Autor(models.Model):
+    nome = models.CharField(max_length=<span style="color: #008000;">100</span>)
+    <span style="color: #0000FF;">def</span> __str__(self):
+        <span style="color: #0000FF;">return</span> self.nome  
 
-class Livro(models.Model):
-    titulo = models.CharField(max_length=200)
+<span style="color: #0000FF;">class</span> Livro(models.Model):
+    titulo = models.CharField(max_length=<span style="color: #008000;">200</span>)
     autores = models.ManyToManyField(Autor)
-    def __str__(self):
-        return self.titulo
-
+    <span style="color: #0000FF;">def</span> __str__(self):
+        <span style="color: #0000FF;">return</span> self.titulo
 </code>                        
 </pre>
     <table border="1" cellpadding="0" cellspacing="0" style="width: 237px" width="237">
@@ -171,17 +170,17 @@ class Livro(models.Model):
         <strong>through</strong>: Permite especificar um modelo intermedi&aacute;rio personalizado para a rela&ccedil;&atilde;o.</p>
     <p style="margin-left: 40px;">
         <strong>related_name</strong>: Permite definir um nome para o relacionamento reverso.</p>
-    <pre>
+    <pre style="background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto;">
 <u>models.py</u>
-<code>
-from django.db import models
+<code style="color: #333;">
+<span style="color: #0000FF;">from</span> django.db <span style="color: #0000FF;">import</span> models
 
-class Autor(models.Model):
-    nome = models.CharField(max_length=100)
+<span style="color: #0000FF;">class</span> Autor(models.Model):
+    nome = models.CharField(max_length=<span style="color: #008000;">100</span>)
 
-class Livro(models.Model):
-    titulo = models.CharField(max_length=200)
-    autores = models.ManyToManyField(Autor, related_name=&#39;livros_escritos&#39;)
+<span style="color: #0000FF;">class</span> Livro(models.Model):
+    titulo = models.CharField(max_length=<span style="color: #008000;">200</span>)
+    autores = models.ManyToManyField(Autor, related_name=<span style="color: #FF4500;">'livros_escritos'</span>)
 </code>
 </pre>
     <p>
@@ -190,20 +189,20 @@ class Livro(models.Model):
         Modelo Intermedi&aacute;rio Personalizado</h2>
     <p>
         Se precisar de informa&ccedil;&otilde;es adicionais no relacionamento, voc&ecirc; pode definir um modelo intermedi&aacute;rio personalizado:</p>
-    <pre>
+    <pre style="background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto;">
 <u>models.py</u>
-<code>
-class Escrita(models.Model):
+<code style="color: #333;">
+<span style="color: #0000FF;">class</span> Escrita(models.Model):
     autor = models.ForeignKey(Autor, on_delete=models.CASCADE)
     livro = models.ForeignKey(Livro, on_delete=models.CASCADE)
     data_de_contribuicao = models.DateField()
 
-class Autor(models.Model):
-    nome = models.CharField(max_length=100)
+<span style="color: #0000FF;">class</span> Autor(models.Model):
+    nome = models.CharField(max_length=<span style="color: #008000;">100</span>)
 
-class Livro(models.Model):
-    titulo = models.CharField(max_length=200)
-    autores = models.ManyToManyField(Autor, through=&#39;Escrita&#39;)
+<span style="color: #0000FF;">class</span> Livro(models.Model):
+    titulo = models.CharField(max_length=<span style="color: #008000;">200</span>)
+    autores = models.ManyToManyField(Autor, through=<span style="color: #FF4500;">'Escrita'</span>)
 </code>
 </pre>
     <h2>
@@ -221,46 +220,51 @@ class Livro(models.Model):
         <div>
             <ul>
                 <li>
-<pre style="margin-left: 40px;"><h5>
-<u>models.py</u>
-<code>
-class TabelaSis11(models.Model):
-    Campo1 = models.CharField(max_length=100)
-    def __str__(self):
-        return self.Campo1
+<pre style="margin-left: 40px; background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto;">
+<h5><u>models.py</u></h5>
+<code style="color: #333;">
+<span style="color: #0000FF;">class</span> TabelaSis11(models.Model):
+    Campo1 = models.CharField(max_length=<span style="color: #008000;">100</span>)
+    <span style="color: #0000FF;">def</span> __str__(self):
+        <span style="color: #0000FF;">return</span> self.Campo1
 
-class TabelaSis12(models.Model):
-    Campo1 = models.CharField(max_length=100)
-    Campo2 = models.ManyToManyField(TabelaSis11, related_name=&#39;relacionados&#39;)
-    def __str__(self):
-        return self.Campo1
-</code></h5></pre>
+<span style="color: #0000FF;">class</span> TabelaSis12(models.Model):
+    Campo1 = models.CharField(max_length=<span style="color: #008000;">100</span>)
+    Campo2 = models.ManyToManyField(TabelaSis11, related_name=<span style="color: #FF4500;">'relacionados'</span>)
+    <span style="color: #0000FF;">def</span> __str__(self):
+        <span style="color: #0000FF;">return</span> self.Campo1
+</code>
+</pre>
                 </li>
             </ul>
         </div>
         <div>
             <ul>
                 <li>
-                    <pre style="margin-left: 40px;">
+                    <pre style="margin-left: 40px; background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto;">
 <u>ModelsForms.py</u>
-<code>
-from django import forms
-from aplicativo.models.modelSisBase import TabelaSis11, TabelaSis12
+<code style="color: #333;">
+<span style="color: #0000FF;">from</span> django <span style="color: #0000FF;">import</span> forms
+<span style="color: #0000FF;">from</span> aplicativo.models.modelSisBase <span style="color: #0000FF;">import</span> TabelaSis11, TabelaSis12
 
-class TabelaSis11Form(forms.ModelForm):
-    class Meta:
+<span style="color: #0000FF;">class</span> TabelaSis11Form(forms.ModelForm):
+    <span style="color: #0000FF;">class</span> Meta:
         model = TabelaSis11
-        fields = [&#39;Campo1&#39;]
+        fields = [<span style="color: #FF4500;">'Campo1'</span>]
 
-class TabelaSis12Form(forms.ModelForm):
-    class Meta:
+<span style="color: #0000FF;">class</span> TabelaSis12Form(forms.ModelForm):
+    <span style="color: #0000FF;">class</span> Meta:
         model = TabelaSis12
-        fields = [&#39;Campo1&#39;, &#39;Campo2&#39;]
+        fields = [<span style="color: #FF4500;">'Campo1'</span>, <span style="color: #FF4500;">'Campo2'</span>]
         widgets = {
-            &#39;Campo2&#39;: forms.CheckboxSelectMultiple()  # Exibe checkboxes
-            }
+            <span style="color: #FF4500;">'Campo2'</span>: forms.CheckboxSelectMultiple()  <span style="color: #008000;"># Exibe checkboxes</span>
+        }
 </code>
-</pre></li><li style="margin-left: 40px;"><a href="http://127.0.0.1:8000/sisbase01_05/">http://127.0.0.1:8000/sisbase01_05/</a>
+</pre>
+                </li>
+                <li style="margin-left: 40px;">
+                    <a href="http://127.0.0.1:8000/sisbase01_05/">http://127.0.0.1:8000/sisbase01_05/</a>
+                </li></li>
                 </li>
             </ul>
         </div>
@@ -274,54 +278,52 @@ class TabelaSis12Form(forms.ModelForm):
     <div>
         <ul>
             <li>
-                <pre style="margin-left: 40px;">
+                <pre style="margin-left: 40px; background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto;">
 <u>models.py</u>
-<code>
-class TabelaSis11(models.Model):
-    Campo1 = models.CharField(max_length=100)
-    def __str__(self):
-        return self.Campo1
+<code style="color: #333;">
+<span style="color: #0000FF;">class</span> TabelaSis11(models.Model):
+    Campo1 = models.CharField(max_length=<span style="color: #008000;">100</span>)
+    <span style="color: #0000FF;">def</span> __str__(self):
+        <span style="color: #0000FF;">return</span> self.Campo1
 
-class TabelaSis12(models.Model):
-    Campo1 = models.CharField(max_length=100)
-    Campo2 = models.ManyToManyField(TabelaSis11, related_name=&#39;relacionados&#39;)
-    def __str__(self):
-        return self.Campo1
+<span style="color: #0000FF;">class</span> TabelaSis12(models.Model):
+    Campo1 = models.CharField(max_length=<span style="color: #008000;">100</span>)
+    Campo2 = models.ManyToManyField(TabelaSis11, related_name=<span style="color: #FF4500;">'relacionados'</span>)
+    <span style="color: #0000FF;">def</span> __str__(self):
+        <span style="color: #0000FF;">return</span> self.Campo1
 
-class RelacaoSis(models.Model):  #tab intermedi&aacute;ria personalizada
+<span style="color: #0000FF;">class</span> RelacaoSis(models.Model):  <span style="color: #008000;"># Tabela intermediária personalizada</span>
     tabela_sis11 = models.ForeignKey(TabelaSis11, on_delete=models.CASCADE)
     tabela_sis12 = models.ForeignKey(TabelaSis12, on_delete=models.CASCADE)
-    data_relacao = models.DateField(auto_now_add=True)  # Ex de dado extra
-
-</code></pre>
+    data_relacao = models.DateField(auto_now_add=<span style="color: #0000FF;">True</span>)  <span style="color: #008000;"># Exemplo de dado extra</span>
+</code>
+</pre>
             </li>
         </ul>
     </div>
     <div>
         <ul>
             <li>
-                <pre style="margin-left: 40px;">
+                <pre style="margin-left: 40px; background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto;">
 <u>ModelsForms.py</u>
-<code>
-from django import forms
-from aplicativo.models.modelSisBase import TabelaSis11, TabelaSis12
+<code style="color: #333;">
+<span style="color: #0000FF;">from</span> django <span style="color: #0000FF;">import</span> forms
+<span style="color: #0000FF;">from</span> aplicativo.models.modelSisBase <span style="color: #0000FF;">import</span> TabelaSis11, TabelaSis12
 
-class TabelaSis11Form(forms.ModelForm):
-    class Meta:
+<span style="color: #0000FF;">class</span> TabelaSis11Form(forms.ModelForm):
+    <span style="color: #0000FF;">class</span> Meta:
         model = TabelaSis11
-        fields = [&#39;Campo1&#39;]
+        fields = [<span style="color: #FF4500;">'Campo1'</span>]
 
-class TabelaSis12Form(forms.ModelForm):
-    class Meta:
+<span style="color: #0000FF;">class</span> TabelaSis12Form(forms.ModelForm):
+    <span style="color: #0000FF;">class</span> Meta:
         model = TabelaSis12
-        fields = [&#39;Campo1&#39;, &#39;Campo2&#39;]        
+        fields = [<span style="color: #FF4500;">'Campo1'</span>, <span style="color: #FF4500;">'Campo2'</span>]        
 
-class RelacaoSisForm(forms.ModelForm):
-    class Meta:
+<span style="color: #0000FF;">class</span> RelacaoSisForm(forms.ModelForm):
+    <span style="color: #0000FF;">class</span> Meta:
         model = RelacaoSis
-        fields = [&#39;tabela_sis11&#39;, &#39;tabela_sis12&#39;, &#39;data_relacao&#39;]
-
-
+        fields = [<span style="color: #FF4500;">'tabela_sis11'</span>, <span style="color: #FF4500;">'tabela_sis12'</span>, <span style="color: #FF4500;">'data_relacao'</span>]
 </code>
 </pre>
             </li>
@@ -332,40 +334,42 @@ class RelacaoSisForm(forms.ModelForm):
     <h2>
         Consulta em Relacionamentos Muitos-para-Muitos:</h2>
     <p>
-        Voc&ecirc; pode realizar consultas atrav&eacute;s das rela&ccedil;&otilde;es muitos-para-muitos facilmente usando a API ORM do Django.</p>
-    <pre>
-<u>SHELL</u>
-<code>
-# Adicionando autores a um livro
-autor1 = Autor.objects.create(nome=&#39;Autor 1&#39;)
-autor2 = Autor.objects.create(nome=&#39;Autor 2&#39;)
-livro = Livro.objects.create(titulo=&#39;Livro Exemplo&#39;)
-livro.autores.add(autor1, autor2)
+        Voc&ecirc; pode realizar consultas atrav&eacute;s das rela&ccedil;&otilde;es muitos-para-muitos facilmente usando a API ORM do Django.
+    </p>
+    <pre style="background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto;">
+    <u>SHELL</u>
+    <code style="color: #333;">
+    <span style="color: #0000FF;"># Adicionando autores a um livro</span>
+    <span style="color: #0000FF;">autor1</span> = Autor.objects.create(nome=<span style="color: #008000;">'Autor 1'</span>)
+    <span style="color: #0000FF;">autor2</span> = Autor.objects.create(nome=<span style="color: #008000;">'Autor 2'</span>)
+    <span style="color: #0000FF;">livro</span> = Livro.objects.create(titulo=<span style="color: #008000;">'Livro Exemplo'</span>)
+    livro.autores.add(autor1, autor2)
 
-# Obtendo todos os livros de um autor espec&iacute;fico
-autor = Autor.objects.get(id=1)
-livros = autor.livro_set.all()
+    <span style="color: #0000FF;"># Obtendo todos os livros de um autor espec&iacute;fico</span>
+    <span style="color: #0000FF;">autor</span> = Autor.objects.get(id=<span style="color: #008000;">1</span>)
+    <span style="color: #0000FF;">livros</span> = autor.livro_set.all()
 
-# Obtendo todos os autores de um livro espec&iacute;fico
-livro = Livro.objects.get(id=1)
-autores = livro.autores.all()
-</code>
-</pre>
+    <span style="color: #0000FF;"># Obtendo todos os autores de um livro espec&iacute;fico</span>
+    <span style="color: #0000FF;">livro</span> = Livro.objects.get(id=<span style="color: #008000;">1</span>)
+    <span style="color: #0000FF;">autores</span> = livro.autores.all()
+    </code>
+    </pre>
     <p>
-        <strong>Usando o Campo de Relacionamento</strong>: Voc&ecirc; pode adicionar, remover ou definir rela&ccedil;&otilde;es usando m&eacute;todos como <code>add()</code>, <code>remove()</code>, e <code>set()</code>.</p>
-    <pre>
-<u>SHELL</u>
-<code>
-# Adicionando um autor a um livro
-livro.autores.add(autor1)
+        <strong>Usando o Campo de Relacionamento</strong>: Você pode adicionar, remover ou definir relações usando métodos como <code>add()</code>, <code>remove()</code>, e <code>set()</code>.
+    </p>
+    <pre style="background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto;">
+    <u>SHELL</u>
+    <code style="color: #333;">
+    <span style="color: #0000FF;"># Adicionando um autor a um livro</span>
+    <span style="color: #0000FF;">livro</span>.autores.add(<span style="color: #008000;">autor1</span>)
 
-# Removendo um autor de um livro
-livro.autores.remove(autor1)
+    <span style="color: #0000FF;"># Removendo um autor de um livro</span>
+    <span style="color: #0000FF;">livro</span>.autores.remove(<span style="color: #008000;">autor1</span>)
 
-# Definindo uma lista de autores para um livro
-livro.autores.set([autor1, autor2])
-</code>
-</pre>
+    <span style="color: #0000FF;"># Definindo uma lista de autores para um livro</span>
+    <span style="color: #0000FF;">livro</span>.autores.set([<span style="color: #008000;">autor1</span>, <span style="color: #008000;">autor2</span>])
+    </code>
+    </pre>
     <p>
         &nbsp;</p>
 </div>
