@@ -1,0 +1,45 @@
+<h1>P&aacute;gina de login</h1>
+		<form method="post">
+			{% csrf_token %} {{ form.as_p }}<button type="submit">Entrar</button></form>
+		<div>
+			As p&aacute;ginas protegidas por @login_required ser&atilde;o redirecionadas para esta p&aacute;gina.</div>
+		<ul>
+			<li>
+				O redirecionamento ocorre conforme LOGIN_URL (definido no settings.py).</li>
+		</ul>
+    <hr />
+    <h2>urlpatterns de views prontas do Django</h2>
+		<p>
+			P&aacute;gina de login usando as views prontas do Django. Neste caso, basta importar xxx e usar a urlpatterns.</p>
+		<div>
+			<pre>
+<u>aplicativo\urls\AutenticacaoUrls.py</u>
+<code>
+from django.urls import path
+from aplicativo.views.autenticacao import login_requiredAutenticacaoView as views
+from django.contrib.auth import views as auth_views
+
+app_name = &#39;autenticacao&#39;
+urlpatterns = [
+    path(&#39;login_required_pagina2/&#39;, auth_views.LoginView.as_view(template_name=&#39;autenticacao/login_required/titulos/pagina2.html&#39;), name=&#39;login_required_pagina2&#39;),
+
+</code>
+</pre>
+		</div>
+		<p>
+      <hr />
+			<h2>Pagina com o formul&aacute;rio para autentica&ccedil;&atilde;o.</h2></p>
+		<div>
+			<pre>
+<u>aplicativo\templates\autenticacao\login_required\titulos\pagina2.html</u>
+<code>
+&lt;form method=&quot;post&quot;&gt;
+&#123;% csrf_token %&#125; 
+&#123;&#123; form.as_p &#125;&#125;
+&lt;button type=&quot;submit&quot;&gt;Entrar&lt;/button&gt;&lt;/form&gt;
+
+</code>
+</pre>
+		</div>
+		<p>
+			&nbsp;</p>

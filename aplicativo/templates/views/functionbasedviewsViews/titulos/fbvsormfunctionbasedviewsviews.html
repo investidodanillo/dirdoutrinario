@@ -9,7 +9,7 @@
 <link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
 <div class="container">
-		<h1>	In&iacute;cio FBVs ORM</h1>
+		<h1>FBVs ORM</h1>
 		<p>
 			&Eacute; poss&iacute;vel renderizar uma tabela do banco de dados usando Function-Based Views (FBVs) em Django.</p>
 		<p>
@@ -20,8 +20,7 @@
 			<a href="http://127.0.0.1:8000/my_view6/">http://127.0.0.1:8000/my_view6/</a></p>
 		<h3>
 			<strong>1. Modelo (Model)</strong></h3>
-		<p>
-			Primeiro, vamos supor que voc&ecirc; tenha um modelo Django chamado Produto que representa uma tabela no banco de dados:</p>
+
 		<pre>
 <code>
 <u>aplicativo/models/modelModelsViews.py</u>
@@ -40,19 +39,22 @@ class <strong><span style="color:#dda0dd;">Produto3</span></strong>(models.Model
 			2. View (FBV)</h3>
 		<p>
 			Em seguida, voc&ecirc; cria uma Function-Based View para buscar os dados do modelo Produto e pass&aacute;-los para o template:</p>
-		<pre>
+	<pre>
 <code><u>views.py</u>
-from django.shortcuts import render
-from aplicativo.models.modelModelsViews import <strong><span style="color:#dda0dd;">Produto3</span></strong>
+<span style="color:#98c379;">from</span> django.shortcuts <span style="color:#98c379;">import</span> render
+<span style="color:#98c379;">from</span> aplicativo.models.modelModelsViews <span
+			style="color:#98c379;">import</span> <strong><span style="color:#c678dd;">Produto3</span></strong>
 
-def lista_produtos(request):
-    # Consulta todos os produtos no banco de dados
-   <strong> <span style="color:#faebd7;">produtos</span></strong> = Produto3.objects.all()
+<span style="color:#61afef;">def</span> <span style="color:#e5c07b;">lista_produtos</span>(request):
+	<span style="color:#56b6c2;"># Consulta todos os produtos no banco de dados</span>
+	<span style="color:#98c379;">produtos</span> = Produto3.objects.all()
 
-    # Renderiza o template e passa os produtos como contexto
-    return render(request, &#39;my_view6.html&#39;, {&#39;produtos&#39;: <span style="color:#faebd7;"><strong>produtos</strong></span>})
+	<span style="color:#56b6c2;"># Renderiza o template e passa os produtos como contexto</span>
+	<span style="color:#98c379;">return</span> render(request, <span
+			style="color:#d19a66;">'my_view6.html'</span>, {<span style="color:#d19a66;">'produtos'</span>: <span
+			style="color:#98c379;">produtos</span>})
 </code>
-    </pre>
+		</pre>
 		<h3>
 			3. Template</h3>
 		<p>

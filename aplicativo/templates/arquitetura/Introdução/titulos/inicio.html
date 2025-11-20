@@ -1,0 +1,691 @@
+{% extends 'arquitetura/Introdução/titulos/base.html' %}
+{% load static %} <!-- Carregar arquivos estáticos -->
+
+{% block titudos %}
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+
+<div class="container">
+  <h1>Arquitetura em Python e Django</h1>
+  <h2>Introdução</h2>
+  <p>Django é um framework web de alto nível escrito em Python, projetado para o desenvolvimento rápido de aplicações
+    web seguras e escaláveis. Sua arquitetura é inspirada no padrão MVC (Model-View-Controller), mas adaptada para o que
+    é conhecido como <strong>MTV (Model-Template-View)</strong>, promovendo a separação de preocupações e o princípio
+    DRY (Don't Repeat Yourself).</p>
+  <h2>1. Histórico e Evolução da Arquitetura do Django</h2>
+  <p>Django foi criado em 2003 por Adrian Holovaty e Simon Willison na Lawrence Journal-World, um jornal no Kansas, EUA.
+    Lançado publicamente em 2005 sob licença BSD, o framework evoluiu de uma ferramenta interna para gerenciamento de
+    conteúdo para um ecossistema completo. Sua arquitetura MTV foi influenciada por frameworks como Ruby on Rails,
+    enfatizando convenções sobre configurações.</p>
+  <ul>
+    <li><strong>Django 1.x (2008-2012)</strong>: Introduziu o ORM e o admin interface, solidificando a base MTV.</li>
+    <li><strong>Django 2.x (2017)</strong>: Suporte a Python 3 exclusivo, melhorias em URLs e migrações.</li>
+    <li><strong>Django 3.x (2019)</strong>: Suporte async nativo via ASGI, permitindo WebSockets e tarefas assíncronas.
+    </li>
+    <li><strong>Django 4.x (2021-2023)</strong>: Aprimoramentos em cache, autenticação e suporte a PostgreSQL async.
+    </li>
+    <li><strong>Django 5.x e 6.0 (2024-2025)</strong>: Foco em performance async, integração com IA, segurança
+      quântica-ready e escalabilidade em nuvem.</li>
+  </ul>
+  <h2>2. Arquitetura MTV: Conceitos Fundamentais</h2>
+  <p>O núcleo do Django é o <strong>MTV</strong>, uma variação do MVC:</p>
+  <ul>
+    <li><strong>Model (Modelo)</strong>: Representa os dados e a lógica de negócios relacionada ao banco de dados. Usa
+      ORM para abstrair SQL, suportando bancos como PostgreSQL, MySQL, Oracle e SQLite. Inclui validações,
+      relacionamentos e managers personalizados.</li>
+    <li><strong>Template</strong>: Camada de apresentação, usando a Django Template Language (DTL) para renderizar HTML
+      dinâmico. Suporta herança, filtros, tags customizadas e integração com frontend como Jinja2.</li>
+    <li><strong>View (Visão)</strong>: Lógica de controle, processando requisições HTTP. Pode ser baseada em funções
+      (FBV) ou classes (CBV), com mixins para reutilização.</li>
+  </ul>
+  <p><strong>Exemplo de Modelo com Signals:</strong></p>
+  <pre>
+from django.db import models
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+
+class Usuario(models.Model):
+    nome = models.CharField(max_length=100)
+    email = models.EmailField(unique=True)
+
+class Perfil(models.Model):
+    usuario = models.OneToOneField(Usuario, on_delete=models.CASCADE)
+    bio = models.TextField()
+
+@receiver(post_save, sender=Usuario)
+def criar_perfil(sender, instance, created, **kwargs):
+    if created:
+        Perfil.objects.create(usuario=instance)
+    </pre>
+  <p><strong>Exemplo de Template com Herança:</strong></p>
+  <pre>
+&lt;!-- base.html --&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;&#123;% block title %&#125;Título Padrão{% endblock %&#125;&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&#123;% block content %&#125;&#123;% endblock %&#125;&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- home.html --&gt;
+&#123;% extends "base.html" %&#125;
+&#123;% block title %&#125;Página Inicial&#123;% endblock %&#125;
+&#123;% block content %&#125;
+&lt;h1&gt;Bem-vindo!&lt;/h1&gt;
+&#123;% endblock %&#125;
+    </pre>
+  <p><strong>Exemplo de View (CBV):</strong></p>
+  <pre>
+from django.views.generic import ListView
+from django.contrib.auth.mixins import LoginRequiredMixin
+from .models import Produto
+
+class ListaProdutosView(LoginRequiredMixin, ListView):
+    model = Produto
+    template_name = 'produtos/lista.html'
+    context_object_name = 'produtos'
+    paginate_by = 10
+    </pre>
+
+  <h2>3. Camadas Arquiteturais Detalhadas</h2>
+  <p>Django divide a aplicação em camadas para modularidade:</p>
+  <ul>
+    <li><strong>Camada de Apresentação</strong>: Templates + arquivos estáticos/mídia. Integra com SPA via Django REST
+      Framework (DRF).</li>
+    <li><strong>Camada de Lógica de Negócios</strong>: Views, Forms, Serializers (DRF). Use services layer para
+      complexidade.</li>
+    <li><strong>Camada de Dados</strong>: ORM com querysets otimizados. Suporte a NoSQL via terceiros.</li>
+    <li><strong>Camada de Infraestrutura</strong>: Middlewares, Settings, ASGI/WSGI servers.</li>
+    <li><strong>Camada de Segurança</strong>: CSRF, XSS protection, autenticação JWT/OAuth.</li>
+    <li><strong>Camada Assíncrona</strong>: Django Channels para WebSockets.</li>
+  </ul>
+  <p><strong>Exemplo de Service:</strong></p>
+  <pre>
+# services.py
+from .models import Produto
+
+def calcular_desconto(produto_id, percentual):
+    produto = Produto.objects.get(id=produto_id)
+    produto.preco -= produto.preco * (percentual / 100)
+    produto.save()
+    return produto
+    </pre>
+  <p><strong>Exemplo com Django Channels:</strong></p>
+  <pre>
+# consumers.py
+from channels.generic.websocket import AsyncWebsocketConsumer
+import json
+
+class ChatConsumer(AsyncWebsocketConsumer):
+    async def connect(self):
+        await self.accept()
+
+    async def receive(self, text_data):
+        text_data_json = json.loads(text_data)
+        message = text_data_json['message']
+        await self.send(text_data=json.dumps({'message': message}))
+    </pre>
+
+  <h2>4. Organização de Projetos</h2>
+  <pre>
+meu_projeto/
+├── manage.py
+├── requirements.txt
+├── docker-compose.yml
+├── meu_projeto/
+│   ├── settings/
+│   │   ├── __init__.py
+│   │   ├── base.py
+│   │   ├── dev.py
+│   │   ├── prod.py
+│   ├── urls.py
+│   ├── asgi.py
+├── apps/
+│   ├── core/
+│   ├── api/
+│   ├── web/
+│   ├── tasks/
+├── services/
+├── templates/
+├── static/
+├── media/
+├── tests/
+    </pre>
+
+  <h2>5. Padrões Arquiteturais Avançados</h2>
+  <ul>
+    <li><strong>Clean Architecture/Hexagonal</strong>: Isola o core de infra.</li>
+    <li><strong>Domain-Driven Design (DDD)</strong>: Apps por domínio.</li>
+    <li><strong>Microservices</strong>: Serviços independentes com REST/gRPC.</li>
+    <li><strong>Serverless</strong>: Implante com Zappa em AWS Lambda.</li>
+    <li><strong>Event-Driven</strong>: Kafka/Redis para eventos.</li>
+  </ul>
+
+  <h2>6. Escalabilidade e Performance</h2>
+  <ul>
+    <li>Horizontal Scaling: Load balancers, réplicas de banco, cache (Redis).</li>
+    <li>Otimização ORM: Use select_related/prefetch_related.</li>
+    <li>Multi-Region: Bancos replicados.</li>
+    <li>Tarefas Assíncronas: Celery com RabbitMQ.</li>
+    <li>Caching: Memcached para views/querysets.</li>
+    <li>Monitoramento: Sentry, Prometheus.</li>
+  </ul>
+
+  <h2>7. Segurança Arquitetural</h2>
+  <ul>
+    <li>HTTPS, sanitize inputs, rate limiting (django-ratelimit).</li>
+    <li>Autenticação: Social login, 2FA (django-otp).</li>
+    <li>Vulnerabilidades: Atualize dependências com pip-audit, siga OWASP.</li>
+  </ul>
+
+  <h2>8. Testes e Qualidade</h2>
+  <ul>
+    <li>Unit, Integration, E2E (Selenium).</li>
+    <li>Ferramentas: Pytest-django, Coverage.</li>
+    <li>CI/CD: GitHub Actions.</li>
+  </ul>
+
+  <h2>9. Comparações com Outros Frameworks</h2>
+  <ul>
+    <li><strong>Flask</strong>: Minimalista, para micros.</li>
+    <li><strong>FastAPI</strong>: Async-first, focado em APIs.</li>
+    <li><strong>Rails</strong>: Similar, mas Django é mais flexível.</li>
+  </ul>
+
+  <h2>10. Integrações e Ecossistema</h2>
+  <ul>
+    <li>APIs: DRF (REST), Graphene (GraphQL).</li>
+    <li>Real-Time: Django Channels.</li>
+    <li>IA/ML: TensorFlow/PyTorch via views async.</li>
+    <li>DevOps: Docker, Kubernetes, AWS/GCP.</li>
+    <li>Outros: Wagtail (CMS), Oscar (e-commerce).</li>
+  </ul>
+
+  <h2>11. Exemplo Prático: API com DRF</h2>
+  <pre>
+# serializers.py
+from rest_framework import serializers
+from .models import Produto
+
+class ProdutoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Produto
+        fields = '__all__'
+
+# views.py
+from rest_framework import viewsets
+
+class ProdutoViewSet(viewsets.ModelViewSet):
+    queryset = Produto.objects.all()
+    serializer_class = ProdutoSerializer
+    </pre>
+
+  <h2>12. Vantagens, Limitações e Tendências 2025</h2>
+  <ul>
+    <li><strong>Vantagens</strong>: Rápido, seguro, comunidade vasta; suporta IA e edge computing.</li>
+    <li><strong>Limitações</strong>: Overhead em apps simples; ORM lento para big data.</li>
+    <li><strong>Tendências</strong>: Integração com Web3, AI agents, arquiteturas zero-trust.</li>
+  </ul>
+  <h1>
+    Componentes Relevantes na Arquitetura de um ERP Cont&aacute;bil Multi-Tenant em Django</h1>
+  <h2>
+    Introdu&ccedil;&atilde;o</h2>
+  <p>
+    No contexto de um ERP cont&aacute;bil multiempresa (multi-tenant) desenvolvido em Python e Django com uma abordagem
+    de Schema Compartilhado (row-level tenancy), o conceito de &quot;core&quot; &eacute; fundamental por centralizar
+    modelos abstratos, configura&ccedil;&otilde;es globais, l&oacute;gica compartilhada e infraestrutura de suporte. No
+    entanto, existem outros componentes igualmente relevantes na arquitetura que complementam o &quot;core&quot; e
+    s&atilde;o indispens&aacute;veis para garantir organiza&ccedil;&atilde;o, seguran&ccedil;a, escalabilidade e
+    funcionalidade em um sistema cont&aacute;bil.</p>
+  <h1>
+    core</h1>
+  <p>
+    O&nbsp;<strong>core</strong>&nbsp;representa o n&uacute;cleo da aplica&ccedil;&atilde;o, ou seja, o ponto central
+    onde ficam concentradas as funcionalidades que s&atilde;o essenciais e compartilhadas entre os diversos
+    m&oacute;dulos do sistema. Ele atua como o&nbsp;<em>cora&ccedil;&atilde;o do projeto</em>, fornecendo recursos
+    comuns e definindo padr&otilde;es que outros m&oacute;dulos devem seguir.</p>
+  <h3>
+    Fun&ccedil;&otilde;es t&iacute;picas do core</h3>
+  <ul>
+    <li>
+      Gerenciamento de configura&ccedil;&otilde;es globais do sistema;</li>
+    <li>
+      Defini&ccedil;&atilde;o de modelos base (como classes abstratas para heran&ccedil;a);</li>
+    <li>
+      Utilit&aacute;rios e fun&ccedil;&otilde;es de uso geral (helpers, formatadores, validadores);</li>
+    <li>
+      Middlewares personalizados;</li>
+    <li>
+      Classes de servi&ccedil;os que centralizam regras de neg&oacute;cio comuns.</li>
+  </ul>
+  <h2>
+    1. Componentes T&atilde;o Relevantes Quanto o &quot;Core&quot;</h2>
+  <h3>
+    1.1. Camada de Servi&ccedil;os (Services Layer)</h3>
+  <p>
+    <strong>Import&acirc;ncia</strong>: A camada de servi&ccedil;os encapsula a l&oacute;gica de neg&oacute;cios
+    espec&iacute;fica do ERP cont&aacute;bil, como c&aacute;lculos de impostos, gera&ccedil;&atilde;o de
+    relat&oacute;rios fiscais (DRE, balan&ccedil;o patrimonial, SPED), valida&ccedil;&atilde;o de lan&ccedil;amentos
+    cont&aacute;beis e integra&ccedil;&atilde;o com APIs externas. Ela separa a l&oacute;gica complexa das views e
+    modelos, seguindo o princ&iacute;pio Fat Models, Thin Views e facilitando testes e manuten&ccedil;&atilde;o.
+  </p>
+  <pre>
+&lt;!-- contabilidade/services.py --&gt;
+from django.db.models import Sum
+from core.context import tenant_context
+from core.models import LancamentoContabil, Empresa
+
+def calcular_dre(empresa_id, ano):
+    with tenant_context(Empresa.objects.get(id=empresa_id)):
+        return LancamentoContabil.objects.filter(
+            data__year=ano
+        ).values(&#39;conta&#39;).annotate(
+            total_debito=Sum(&#39;debito&#39;),
+            total_credito=Sum(&#39;credito&#39;)
+        )
+
+def validar_lancamento(lancamento):
+    if lancamento.debito &lt; 0 or lancamento.credito &lt; 0:
+        raise ValueError(&quot;D&eacute;bitos e cr&eacute;ditos n&atilde;o podem ser negativos.&quot;)
+    if lancamento.debito != lancamento.credito:
+        raise ValueError(&quot;Lan&ccedil;amento cont&aacute;bil desbalanceado.&quot;)
+    </pre>
+  <p>
+    <strong>Integra&ccedil;&atilde;o com o Core</strong>: Usa o TenantManager do &quot;core&quot; para garantir
+    isolamento. Acessa o contexto do tenant via tenant_context (definido no &quot;core&quot;).
+  </p>
+  <p>
+    <strong>Por que Relevante?</strong>
+  </p>
+  <ul>
+    <li>
+      Centraliza regras cont&aacute;beis complexas (ex.: c&aacute;lculo de ICMS, PIS/COFINS).</li>
+    <li>
+      Facilita integra&ccedil;&atilde;o com sistemas fiscais externos (ex.: APIs do SPED).</li>
+    <li>
+      Permite testes unit&aacute;rios isolados, essenciais para compliance.</li>
+  </ul>
+  <p>
+    <strong>Boas Pr&aacute;ticas</strong>:
+  </p>
+  <ul>
+    <li>
+      Use decoradores como @tenant_context para encapsular o contexto.</li>
+    <li>
+      Valide dados sens&iacute;veis (ex.: conformidade com COSIF).</li>
+    <li>
+      Cache resultados frequentes (ex.: relat&oacute;rios) com Redis.</li>
+  </ul>
+  <h3>
+    1.2. Camada de APIs (REST/GraphQL)</h3>
+  <p>
+    <strong>Import&acirc;ncia</strong>: Um ERP cont&aacute;bil frequentemente precisa de APIs para
+    integra&ccedil;&atilde;o com sistemas externos (ex.: bancos, software de folha de pagamento, plataformas fiscais) ou
+    para suportar frontends modernos (ex.: React, Vue.js).
+  </p>
+  <pre>
+&lt;!-- api/serializers.py --&gt;
+from rest_framework import serializers
+from core.models import LancamentoContabil
+
+class LancamentoContabilSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = LancamentoContabil
+        fields = [&#39;id&#39;, &#39;data&#39;, &#39;descricao&#39;, &#39;debito&#39;, &#39;credito&#39;, &#39;conta&#39;]
+    </pre>
+  <pre>
+&lt;!-- api/views.py --&gt;
+from rest_framework import viewsets
+from .serializers import LancamentoContabilSerializer
+from core.models import LancamentoContabil
+
+class LancamentoContabilViewSet(viewsets.ModelViewSet):
+    queryset = LancamentoContabil.objects.all()
+    serializer_class = LancamentoContabilSerializer
+    </pre>
+  <p>
+    <strong>Integra&ccedil;&atilde;o com o Core</strong>: Usa o TenantManager para filtrar dados por empresa. Aplica
+    autentica&ccedil;&atilde;o via middleware do &quot;core&quot; (ex.: JWT com rest_framework_simplejwt).
+  </p>
+  <p>
+    <strong>Por que Relevante?</strong>
+  </p>
+  <ul>
+    <li>
+      Permite integra&ccedil;&atilde;o com sistemas fiscais (ex.: e-CAC da Receita Federal).</li>
+    <li>
+      Suporta frontends SPA ou aplicativos m&oacute;veis.</li>
+    <li>
+      Facilita auditorias externas via endpoints seguros.</li>
+  </ul>
+  <p>
+    <strong>Boas Pr&aacute;ticas</strong>:
+  </p>
+  <ul>
+    <li>
+      Use autentica&ccedil;&atilde;o JWT ou OAuth2 com django-allauth.</li>
+    <li>
+      Implemente rate limiting com django-ratelimit para evitar abusos.</li>
+    <li>
+      Valide permiss&otilde;es por tenant em cada endpoint.</li>
+  </ul>
+  <h3>
+    1.3. Camada de Tarefas Ass&iacute;ncronas (Celery)</h3>
+  <p>
+    <strong>Import&acirc;ncia</strong>: ERPs cont&aacute;beis lidam com tarefas pesadas, como gera&ccedil;&atilde;o de
+    arquivos SPED, relat&oacute;rios financeiros ou importa&ccedil;&atilde;o de grandes volumes de lan&ccedil;amentos.
+  </p>
+  <pre>
+&lt;!-- contabilidade/tasks.py --&gt;
+from celery import shared_task
+from core.context import tenant_context
+from core.models import Empresa, LancamentoContabil
+
+@shared_task
+def gerar_sped(empresa_id, ano):
+    with tenant_context(Empresa.objects.get(id=empresa_id)):
+        lancamentos = LancamentoContabil.objects.filter(data__year=ano)
+        return {&quot;status&quot;: &quot;SPED gerado&quot;, &quot;empresa_id&quot;: empresa_id}
+    </pre>
+  <p>
+    <strong>Integra&ccedil;&atilde;o com o Core</strong>: Usa o tenant_context do &quot;core&quot; para garantir
+    isolamento. Acessa modelos e managers do &quot;core&quot;.
+  </p>
+  <p>
+    <strong>Por que Relevante?</strong>
+  </p>
+  <ul>
+    <li>
+      Processa relat&oacute;rios complexos (ex.: SPED Cont&aacute;bil, ECD) sem bloquear a UI.</li>
+    <li>
+      Suporta importa&ccedil;&atilde;o/exporta&ccedil;&atilde;o de dados em lote.</li>
+    <li>
+      Atende prazos fiscais com execu&ccedil;&atilde;o ass&iacute;ncrona.</li>
+  </ul>
+  <p>
+    <strong>Boas Pr&aacute;ticas</strong>:
+  </p>
+  <ul>
+    <li>
+      Use Redis como broker para baixa lat&ecirc;ncia.</li>
+    <li>
+      Monitore tasks com Flower ou Prometheus.</li>
+    <li>
+      Garanta que tasks respeitem o contexto multi-tenant.</li>
+  </ul>
+  <h3>
+    1.4. Camada de Relat&oacute;rios</h3>
+  <p>
+    <strong>Import&acirc;ncia</strong>: Relat&oacute;rios financeiros (DRE, balan&ccedil;o patrimonial, fluxo de caixa)
+    s&atilde;o o cora&ccedil;&atilde;o de um ERP cont&aacute;bil.
+  </p>
+  <pre>
+&lt;!-- relatorios/views.py --&gt;
+from django.views.generic import ListView
+from django.db.models import Sum
+from core.models import LancamentoContabil
+
+class RelatorioDREView(ListView):
+    model = LancamentoContabil
+    template_name = &#39;relatorios/dre.html&#39;
+
+    def get_queryset(self):
+        return self.model.objects.filter(
+            data__year=self.request.GET.get(&#39;ano&#39;, 2025)
+        ).values(&#39;conta&#39;).annotate(
+            total_debito=Sum(&#39;debito&#39;),
+            total_credito=Sum(&#39;credito&#39;)
+        )
+    </pre>
+  <p>
+    <strong>Integra&ccedil;&atilde;o com o Core</strong>: Usa o TenantManager para filtrar automaticamente por empresa.
+    Acessa configura&ccedil;&otilde;es globais do &quot;core&quot; (ex.: al&iacute;quotas fiscais).
+  </p>
+  <p>
+    <strong>Por que Relevante?</strong>
+  </p>
+  <ul>
+    <li>
+      Fornece informa&ccedil;&otilde;es cruciais para tomada de decis&atilde;o.</li>
+    <li>
+      Atende exig&ecirc;ncias fiscais (ex.: entrega de demonstra&ccedil;&otilde;es cont&aacute;beis).</li>
+    <li>
+      Suporta exporta&ccedil;&atilde;o para formatos como PDF ou CSV.</li>
+  </ul>
+  <p>
+    <strong>Boas Pr&aacute;ticas</strong>:
+  </p>
+  <ul>
+    <li>
+      Cache relat&oacute;rios com Redis para performance.</li>
+    <li>
+      Use bibliotecas como reportlab para PDFs fiscais.</li>
+    <li>
+      Valide dados de entrada para evitar erros em relat&oacute;rios.</li>
+  </ul>
+  <h3>
+    1.5. Camada de Seguran&ccedil;a e Auditoria</h3>
+  <p>
+    <strong>Import&acirc;ncia</strong>: Em um ERP cont&aacute;bil, seguran&ccedil;a e auditoria s&atilde;o t&atilde;o
+    cruciais quanto o &quot;core&quot;, devido &agrave; sensibilidade dos dados financeiros e exig&ecirc;ncias de
+    compliance (LGPD, SOX, normas fiscais).
+  </p>
+  <pre>
+&lt;!-- RLS no PostgreSQL --&gt;
+ALTER TABLE contabilidade_lancamentocontabil ENABLE ROW LEVEL SECURITY;
+CREATE POLICY tenant_isolation ON contabilidade_lancamentocontabil
+    USING (empresa_id = current_setting(&#39;app.tenant_id&#39;)::integer);
+    </pre>
+  <pre>
+&lt;!-- Auditoria com django-auditlog --&gt;
+from auditlog.registry import auditlog
+from core.models import LancamentoContabil
+
+auditlog.register(LancamentoContabil)
+    </pre>
+  <p>
+    <strong>Integra&ccedil;&atilde;o com o Core</strong>: Usa o middleware do &quot;core&quot; para definir
+    app.tenant_id no RLS. Integra com o modelo CustomUser do &quot;core&quot;.
+  </p>
+  <p>
+    <strong>Por que Relevante?</strong>
+  </p>
+  <ul>
+    <li>
+      Garante conformidade com LGPD e normas fiscais.</li>
+    <li>
+      Protege contra vazamentos de dados entre tenants.</li>
+    <li>
+      Fornece trilha de auditoria para fiscaliza&ccedil;&otilde;es.</li>
+  </ul>
+  <p>
+    <strong>Boas Pr&aacute;ticas</strong>:
+  </p>
+  <ul>
+    <li>
+      Use django-safedelete para soft deletes.</li>
+    <li>
+      Monitore acessos n&atilde;o autorizados com Sentry.</li>
+    <li>
+      Teste seguran&ccedil;a com ferramentas como django-security.</li>
+  </ul>
+  <h3>
+    1.6. Camada de Testes</h3>
+  <p>
+    <strong>Import&acirc;ncia</strong>: Testes automatizados s&atilde;o essenciais para garantir que o isolamento
+    multi-tenant funcione corretamente, que n&atilde;o haja vazamentos de dados e que as regras cont&aacute;beis sejam
+    aplicadas consistentemente.
+  </p>
+  <pre>
+&lt;!-- tests/test_multi_tenancy.py --&gt;
+import pytest
+from core.context import tenant_context
+from core.models import LancamentoContabil, Empresa
+
+@pytest.mark.django_db
+def test_isolation(user_empresa1, user_empresa2):
+    with tenant_context(user_empresa1.empresa):
+        assert LancamentoContabil.objects.count() == 10
+    with tenant_context(user_empresa2.empresa):
+        assert LancamentoContabil.objects.count() == 5
+    </pre>
+  <p>
+    <strong>Integra&ccedil;&atilde;o com o Core</strong>: Usa o tenant_context e TenantManager do &quot;core&quot; para
+    testar isolamento.
+  </p>
+  <p>
+    <strong>Por que Relevante?</strong>
+  </p>
+  <ul>
+    <li>
+      Garante que n&atilde;o haja vazamentos de dados entre tenants.</li>
+    <li>
+      Valida regras cont&aacute;beis (ex.: balan&ccedil;o zerado).</li>
+    <li>
+      Suporta CI/CD com GitHub Actions.</li>
+  </ul>
+  <p>
+    <strong>Boas Pr&aacute;ticas</strong>:
+  </p>
+  <ul>
+    <li>
+      Teste cen&aacute;rios de falha (ex.: tenant inv&aacute;lido).</li>
+    <li>
+      Use factory_boy para criar dados de teste.</li>
+    <li>
+      Me&ccedil;a cobertura com pytest-cov.</li>
+  </ul>
+  <h3>
+    1.7. Camada de Infraestrutura e Escalabilidade</h3>
+  <p>
+    <strong>Import&acirc;ncia</strong>: A infraestrutura (bancos, cache, servidores) &eacute; vital para suportar
+    milhares de tenants e grandes volumes de dados cont&aacute;beis.
+  </p>
+  <pre>
+&lt;!-- PostgreSQL Particionamento --&gt;
+CREATE TABLE contabilidade_lancamentocontabil (
+    id SERIAL PRIMARY KEY,
+    empresa_id INTEGER REFERENCES contabilidade_empresa(id),
+    data DATE,
+    ...
+) PARTITION BY HASH (empresa_id);
+    </pre>
+  <pre>
+&lt;!-- Cache com Redis --&gt;
+from django.core.cache import cache
+
+def get_dre_cached(empresa_id, ano):
+    cache_key = f&quot;dre_{empresa_id}_{ano}&quot;
+    result = cache.get(cache_key)
+    if not result:
+        result = calcular_dre(empresa_id, ano)
+        cache.set(cache_key, result, timeout=3600)
+    return result
+    </pre>
+  <pre>
+&lt;!-- docker-compose.yml --&gt;
+services:
+  app:
+    image: erp_contabil
+    environment:
+      - DATABASE_URL=postgres://user:pass@db:5432/erp
+  redis:
+    image: redis:7
+  celery:
+    image: erp_contabil
+    command: celery -A erp_contabil worker -l info
+    </pre>
+  <p>
+    <strong>Integra&ccedil;&atilde;o com o Core</strong>: Usa configura&ccedil;&otilde;es globais do &quot;core&quot;
+    (ex.: DATABASE_URL). Integra com o middleware para definir tenant no banco.
+  </p>
+  <p>
+    <strong>Por que Relevante?</strong>
+  </p>
+  <ul>
+    <li>
+      Suporta escalabilidade para milhares de tenants.</li>
+    <li>
+      Garante performance em relat&oacute;rios e tarefas pesadas.</li>
+    <li>
+      Facilita deployment em ambientes de nuvem (AWS, GCP).</li>
+  </ul>
+  <p>
+    <strong>Boas Pr&aacute;ticas</strong>:
+  </p>
+  <ul>
+    <li>
+      Use Citus para sharding em grandes datasets.</li>
+    <li>
+      Monitore com Prometheus e Grafana.</li>
+    <li>
+      Considere serverless com Zappa para picos de uso.</li>
+  </ul>
+  <div>
+    <h3>
+      1.8 Apps modulares</h3>
+    <p>
+      O Django incentiva o uso de&nbsp;<strong>aplicativos modulares</strong>. Cada app representa um dom&iacute;nio
+      funcional do sistema, como &ldquo;Contabilidade&rdquo;, &ldquo;Financeiro&rdquo; ou &ldquo;Usu&aacute;rios&rdquo;.
+      Isso melhora a organiza&ccedil;&atilde;o e a reutiliza&ccedil;&atilde;o de c&oacute;digo.</p>
+    <h3>
+      1.9 Configura&ccedil;&otilde;es por ambiente</h3>
+    <p>
+      Projetos profissionais costumam separar arquivos de configura&ccedil;&atilde;o,
+      como&nbsp;<em>settings_base.py</em>,&nbsp;<em>settings_development.py</em>&nbsp;e&nbsp;<em>settings_production.py</em>.
+      Isso permite ajustar vari&aacute;veis de ambiente conforme o contexto de execu&ccedil;&atilde;o.</p>
+    <h3>
+      1.10 Reposit&oacute;rios ou camadas de acesso a dados</h3>
+    <p>
+      Em sistemas maiores, &eacute; comum encapsular o acesso ao banco de dados em classes especializadas, separando a
+      l&oacute;gica de persist&ecirc;ncia da l&oacute;gica de neg&oacute;cio.</p>
+  </div>
+  <h1>
+    2. Integra&ccedil;&atilde;o com o Core</h1>
+  <p>
+    Todos esses componentes dependem do &quot;core&quot; para:</p>
+  <ul>
+    <li>
+      <strong>Isolamento Multi-Tenant</strong>: Usam o TenantManager e tenant_context.
+    </li>
+    <li>
+      <strong>Configura&ccedil;&otilde;es Globais</strong>: Acessam al&iacute;quotas fiscais, regras SPED, etc.
+    </li>
+    <li>
+      <strong>Seguran&ccedil;a</strong>: Integram com middleware e RLS do &quot;core&quot;.
+    </li>
+    <li>
+      <strong>Modelos Base</strong>: Herdam de TenantModel ou usam modelos globais como Empresa.
+    </li>
+  </ul>
+  <p>
+    Por outro lado, o &quot;core&quot; depende desses componentes para:</p>
+  <ul>
+    <li>
+      <strong>Funcionalidades Cont&aacute;beis</strong>: A camada de servi&ccedil;os implementa a l&oacute;gica
+      espec&iacute;fica.
+    </li>
+    <li>
+      <strong>Acessibilidade Externa</strong>: A camada de APIs exp&otilde;e o sistema.
+    </li>
+    <li>
+      <strong>Performance</strong>: Tarefas ass&iacute;ncronas e cache aliviam o &quot;core&quot;.
+    </li>
+  </ul>
+  <h1>
+    3. Tend&ecirc;ncias 2025</h1>
+  <ul>
+    <li>
+      <strong>Async Processing</strong>: Use Django 5.x+ com views e tasks async para relat&oacute;rios em tempo real.
+    </li>
+    <li>
+      <strong>IA Cont&aacute;bil</strong>: Integre modelos de IA (ex.: Llama) para categoriza&ccedil;&atilde;o
+      autom&aacute;tica de lan&ccedil;amentos ou detec&ccedil;&atilde;o de fraudes.
+    </li>
+    <li>
+      <strong>Zero-Trust Architecture</strong>: Combine RLS, JWT e auditoria para seguran&ccedil;a m&aacute;xima.
+    </li>
+  </ul>
+
+</div>
+
+{% endblock titudos %}

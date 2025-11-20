@@ -1,0 +1,345 @@
+{% extends 'servidor\versionamento\titulos\base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+
+    <div class="container">
+<h1>Versionamento In&iacute;cio</h1>
+		<h2>
+			7. Scripts de Automa&ccedil;&atilde;o</h2>
+		<div>
+			<pre>
+<u>HTML</u>
+<code>
+                   🌐 Deploy Automatizado
+                           │
+   ┌────────────────────────┴────────────────────────┐
+   │                                                 │
+   ▼                                                 ▼
+🖥️ Ambiente LOCAL                              🖥️ Servidor VPS (Produ&ccedil;&atilde;o)
+(scripts/deploy-local.sh)                     (scripts/deploy-vps.sh)
+────────────────────────────────────────────   ──────────────────────────────────────────
+Linguagem: Shell Script (Bash)                 Linguagem: Shell Script (Bash)
+Fun&ccedil;&atilde;o: Publicar c&oacute;digo no GitHub              Fun&ccedil;&atilde;o: Atualizar sistema em produ&ccedil;&atilde;o
+Executado: pelo desenvolvedor                  Executado: no servidor remoto
+────────────────────────────────────────────   ──────────────────────────────────────────
+
+ Etapas principais:                            Etapas principais:
+ ──────────────────────────────────────────    ──────────────────────────────────────────
+ 1️⃣ Valida&ccedil;&atilde;o                                  1️⃣ Backup
+   ├─ Confere se est&aacute; na branch develop          ├─ Executa scripts/backup.sh
+   ├─ Verifica se n&atilde;o h&aacute; arquivos pendentes      └─ Garante ponto de restaura&ccedil;&atilde;o
+
+ 2️⃣ Testes                                     2️⃣ Atualiza&ccedil;&atilde;o do c&oacute;digo
+   └─ Executa &quot;python manage.py test&quot;             ├─ Faz &quot;git fetch --all --tags&quot;
+                                                  ├─ Checa vers&atilde;o/tag especificada
+ 3️⃣ Integra&ccedil;&atilde;o Git                              └─ Checkout da vers&atilde;o (tag ou main)
+   ├─ Merge develop &rarr; main
+   ├─ Cria&ccedil;&atilde;o de tag (v0.5.0)
+   └─ Push para GitHub (main + tags)
+
+ 4️⃣ Publica&ccedil;&atilde;o                                 3️⃣ Atualiza&ccedil;&atilde;o de depend&ecirc;ncias
+   └─ Disponibiliza a vers&atilde;o no reposit&oacute;rio       └─ Se &quot;requirements.txt&quot; mudou &rarr; build Docker
+
+ 5️⃣ Pr&oacute;ximo passo                              4️⃣ Aplica&ccedil;&atilde;o Django
+   └─ Instru&ccedil;&atilde;o para acessar VPS e rodar          ├─ &quot;python manage.py migrate&quot;
+      &quot;./scripts/deploy-vps.sh v0.5.0&quot;            └─ &quot;python manage.py collectstatic&quot;
+
+                                                 5️⃣ Rein&iacute;cio do sistema
+                                                   └─ docker-compose restart web nginx
+
+                                                 6️⃣ Teste de sa&uacute;de (Health Check)
+                                                   ├─ curl localhost &rarr; HTTP 200/302?
+                                                   └─ Mostra logs se erro
+
+                                                 7️⃣ Registro
+                                                   └─ Escreve no &quot;deploy_history.log&quot;
+
+────────────────────────────────────────────   ──────────────────────────────────────────
+📦 Principais ferramentas:                     ⚙️ Principais ferramentas:
+   &bull; Git                                        &bull; Git
+   &bull; Python (manage.py)                         &bull; Docker / Docker Compose
+   &bull; Terminal Bash                              &bull; Python (manage.py)
+────────────────────────────────────────────   ──────────────────────────────────────────
+
+🔁 Conex&atilde;o entre os scripts:
+────────────────────────────────────────────
+   1. Desenvolvedor cria vers&atilde;o local &rarr; GitHub
+   2. VPS baixa a vers&atilde;o publicada
+   3. VPS aplica e reinicia o sistema
+────────────────────────────────────────────
+
+
+</code>
+</pre>
+		</div>
+		<h3>
+			7.1 Script: deploy-local.sh &ndash; Deploy Local para GitHub</h3>
+		<ol dir="auto">
+			<li dir="ltr">
+				<strong>Deploy Local &rarr; GitHub</strong> (deploy-local.sh)</li>
+		</ol>
+		<ul style="margin-left: 40px;">
+			<li>
+				&rarr; Executado na m&aacute;quina do desenvolvedor.</li>
+			<li>
+				&rarr; Atualiza a branch main, cria uma tag de vers&atilde;o e publica no GitHub.</li>
+		</ul>
+		<pre>
+<code class="language-bash"># scripts/deploy-local.sh
+#!/bin/bash
+
+################################################################################
+
+# Script de Deploy Local &rarr; GitHub
+# Uso: ./scripts/deploy-local.sh &quot;v0.5.0&quot; &quot;Backup e Monitoramento&quot;
+################################################################################
+
+set -e
+
+VERSION=$1
+DESCRIPTION=$2
+
+if [ -z &quot;$VERSION&quot; ] || [ -z &quot;$DESCRIPTION&quot; ]; then
+    echo &quot;Uso: ./deploy-local.sh &lt;vers&atilde;o&gt; &lt;descri&ccedil;&atilde;o&gt;&quot;
+    echo &quot;Exemplo: ./deploy-local.sh v0.5.0 &#39;Backup e Monitoramento&#39;&quot;
+    exit 1
+fi
+
+echo &quot;==========================================&quot;
+echo &quot;Deploy Local &rarr; GitHub&quot;
+echo &quot;Vers&atilde;o: $VERSION&quot;
+echo &quot;Descri&ccedil;&atilde;o: $DESCRIPTION&quot;
+echo &quot;==========================================&quot;
+
+# 1. Verificar se est&aacute; em develop
+CURRENT_BRANCH=$(git branch --show-current)
+if [ &quot;$CURRENT_BRANCH&quot; != &quot;develop&quot; ]; then
+    echo &quot;❌ Erro: Voc&ecirc; deve estar na branch develop&quot;
+    exit 1
+fi
+
+# 2. Verificar se h&aacute; mudan&ccedil;as n&atilde;o commitadas
+if ! git diff-index --quiet HEAD --; then
+    echo &quot;❌ Erro: H&aacute; mudan&ccedil;as n&atilde;o commitadas&quot;
+    git status
+    exit 1
+fi
+
+# 3. Executar testes (se houver)
+echo &quot;🧪 Executando testes...&quot;
+python manage.py test --keepdb || {
+    echo &quot;❌ Testes falharam!&quot;
+    exit 1
+}
+
+# 4. Merge develop &rarr; main
+echo &quot;🔄 Merging develop &rarr; main...&quot;
+git checkout main
+git merge develop --no-ff -m &quot;release: $DESCRIPTION&quot;
+
+# 5. Criar tag
+echo &quot;🏷️  Criando tag $VERSION...&quot;
+git tag -a &quot;$VERSION&quot; -m &quot;Release $VERSION - $DESCRIPTION&quot;
+
+# 6. Push
+echo &quot;⬆️  Enviando para GitHub...&quot;
+git push origin main --tags
+git push origin develop
+
+echo &quot;✅ Deploy conclu&iacute;do com sucesso!&quot;
+echo &quot;📦 Vers&atilde;o $VERSION publicada no GitHub&quot;
+echo &quot;&quot;
+echo &quot;Pr&oacute;ximo passo: Deploy no VPS&quot;
+echo &quot;ssh root@177.153.60.142&quot;
+echo &quot;cd /root/erp_project &amp;&amp; ./scripts/deploy-vps.sh $VERSION&quot;
+</code></pre>
+		<h3>
+			7.2 Script de Deploy VPS</h3>
+		<ol dir="auto">
+			<li dir="ltr">
+				<strong>Deploy no VPS (Servidor)</strong> (deploy-vps.sh)</li>
+		</ol>
+		<ul style="margin-left: 40px;">
+			<li>
+				&rarr; Executado no servidor de produ&ccedil;&atilde;o (VPS).</li>
+			<li>
+				&rarr; Baixa a vers&atilde;o do GitHub, atualiza o c&oacute;digo, aplica mudan&ccedil;as e reinicia a aplica&ccedil;&atilde;o.</li>
+		</ul>
+		<pre>
+<code class="language-bash"># scripts/deploy-vps.sh
+#!/bin/bash
+
+################################################################################
+# Script de Deploy VPS (Autom&aacute;tico)
+# Uso: ./scripts/deploy-vps.sh v0.5.0
+################################################################################
+
+set -e
+
+VERSION=${1:-latest}
+
+echo &quot;==========================================&quot;
+echo &quot;Deploy VPS - ERP Cont&aacute;bil&quot;
+echo &quot;Vers&atilde;o: $VERSION&quot;
+echo &quot;==========================================&quot;
+
+# 1. Backup antes de atualizar
+echo &quot;💾 Criando backup de seguran&ccedil;a...&quot;
+./scripts/backup.sh daily
+
+# 2. Verificar branch
+CURRENT_BRANCH=$(git branch --show-current)
+echo &quot;📍 Branch atual: $CURRENT_BRANCH&quot;
+
+# 3. Pull da vers&atilde;o
+echo &quot;⬇️  Baixando atualiza&ccedil;&atilde;o do GitHub...&quot;
+git fetch --all --tags
+
+if [ &quot;$VERSION&quot; != &quot;latest&quot; ]; then
+    echo &quot;🏷️  Checkout vers&atilde;o $VERSION&quot;
+    git checkout tags/$VERSION
+else
+    echo &quot;🔄 Atualizando main...&quot;
+    git checkout main
+    git pull origin main
+fi
+
+# 4. Verificar mudan&ccedil;as em depend&ecirc;ncias
+if git diff HEAD@{1} requirements.txt | grep -q &quot;^+&quot;; then
+    echo &quot;📦 Depend&ecirc;ncias alteradas, reconstruindo imagem...&quot;
+    docker-compose -f docker-compose.prod.yml build web
+fi
+
+# 5. Aplicar migra&ccedil;&otilde;es
+echo &quot;🗄️  Aplicando migra&ccedil;&otilde;es...&quot;
+docker-compose exec web python manage.py migrate --noinput
+
+# 6. Coletar est&aacute;ticos
+echo &quot;📁 Coletando arquivos est&aacute;ticos...&quot;
+docker-compose exec web python manage.py collectstatic --noinput
+
+# 7. Restart aplica&ccedil;&atilde;o
+echo &quot;🔄 Reiniciando aplica&ccedil;&atilde;o...&quot;
+docker-compose restart web nginx
+
+# 8. Aguardar inicializa&ccedil;&atilde;o
+echo &quot;⏳ Aguardando inicializa&ccedil;&atilde;o...&quot;
+sleep 5
+
+# 9. Health check
+echo &quot;🏥 Verificando sa&uacute;de da aplica&ccedil;&atilde;o...&quot;
+HTTP_CODE=$(curl -s -o /dev/null -w &quot;%{http_code}&quot; http://localhost)
+
+if [ &quot;$HTTP_CODE&quot; -eq 200 ] || [ &quot;$HTTP_CODE&quot; -eq 302 ]; then
+    echo &quot;✅ Aplica&ccedil;&atilde;o est&aacute; rodando! (HTTP $HTTP_CODE)&quot;
+else
+    echo &quot;❌ Erro: Aplica&ccedil;&atilde;o n&atilde;o responde! (HTTP $HTTP_CODE)&quot;
+    echo &quot;📋 &Uacute;ltimos logs:&quot;
+    docker-compose logs web --tail 20
+    exit 1
+fi
+
+# 10. Resumo
+echo &quot;&quot;
+echo &quot;==========================================&quot;
+echo &quot;✅ Deploy conclu&iacute;do com sucesso!&quot;
+echo &quot;==========================================&quot;
+echo &quot;Vers&atilde;o: $VERSION&quot;
+echo &quot;Data: $(date &#39;+%Y-%m-%d %H:%M:%S&#39;)&quot;
+echo &quot;Backup: /root/backups/daily/backup_*_$(date &#39;+%Y%m%d&#39;)*.sql.gz&quot;
+echo &quot;&quot;
+echo &quot;Monitorar logs:&quot;
+echo &quot;  docker-compose logs -f web&quot;
+echo &quot;&quot;
+echo &quot;Rollback (se necess&aacute;rio):&quot;
+echo &quot;  ./scripts/rollback.sh&quot;
+echo &quot;==========================================&quot;
+
+# Registrar deploy
+echo &quot;$(date &#39;+%Y-%m-%d %H:%M:%S&#39;) - Deploy $VERSION - Sucesso&quot; &gt;&gt; /root/erp_project/deploy_history.log
+</code></pre>
+		<h3>
+			7.3 Script de Rollback</h3>
+		<pre>
+<code class="language-bash"># scripts/rollback.sh
+#!/bin/bash
+
+################################################################################
+# Script de Rollback (Reverter para vers&atilde;o anterior)
+# Uso: ./scripts/rollback.sh [vers&atilde;o]
+################################################################################
+
+set -e
+
+TARGET_VERSION=$1
+
+echo &quot;==========================================&quot;
+echo &quot;⚠️  ROLLBACK - ERP Cont&aacute;bil&quot;
+echo &quot;==========================================&quot;
+
+# Listar vers&otilde;es recentes
+echo &quot;📜 Vers&otilde;es dispon&iacute;veis:&quot;
+git tag -l --sort=-version:refname | head -10
+
+if [ -z &quot;$TARGET_VERSION&quot; ]; then
+    echo &quot;&quot;
+    echo &quot;Digite a vers&atilde;o para reverter:&quot;
+    read TARGET_VERSION
+fi
+
+# Confirmar
+echo &quot;&quot;
+echo &quot;⚠️  ATEN&Ccedil;&Atilde;O: Voc&ecirc; est&aacute; prestes a reverter para $TARGET_VERSION&quot;
+echo &quot;Isso ir&aacute;:&quot;
+echo &quot;  1. Fazer checkout do c&oacute;digo da vers&atilde;o $TARGET_VERSION&quot;
+echo &quot;  2. RESTAURAR o backup do banco de dados&quot;
+echo &quot;  3. Reiniciar a aplica&ccedil;&atilde;o&quot;
+echo &quot;&quot;
+echo &quot;Digite &#39;CONFIRMAR&#39; para prosseguir:&quot;
+read CONFIRMATION
+
+if [ &quot;$CONFIRMATION&quot; != &quot;CONFIRMAR&quot; ]; then
+    echo &quot;❌ Rollback cancelado&quot;
+    exit 0
+fi
+
+# 1. Backup preventivo
+echo &quot;💾 Criando backup preventivo...&quot;
+./scripts/backup.sh daily
+
+# 2. Checkout vers&atilde;o anterior
+echo &quot;🔄 Revertendo c&oacute;digo para $TARGET_VERSION...&quot;
+git checkout tags/$TARGET_VERSION
+
+# 3. Restaurar banco (CUIDADO!)
+echo &quot;🗄️  Deseja restaurar o banco de dados? (s/N)&quot;
+read RESTORE_DB
+
+if [ &quot;$RESTORE_DB&quot; = &quot;s&quot; ] || [ &quot;$RESTORE_DB&quot; = &quot;S&quot; ]; then
+    echo &quot;📋 Selecione o backup para restaurar:&quot;
+    ./scripts/restore.sh
+fi
+
+# 4. Rebuild se necess&aacute;rio
+echo &quot;🏗️  Reconstruindo containers...&quot;
+docker-compose -f docker-compose.prod.yml build web
+
+# 5. Aplicar migra&ccedil;&otilde;es (revert)
+echo &quot;🗄️  Revertendo migra&ccedil;&otilde;es...&quot;
+docker-compose exec web python manage.py migrate
+
+# 6. Restart
+echo &quot;🔄 Reiniciando aplica&ccedil;&atilde;o...&quot;
+docker-compose restart web nginx
+
+echo &quot;&quot;
+echo &quot;✅ Rollback para $TARGET_VERSION conclu&iacute;do!&quot;
+echo &quot;⚠️  Verifique se tudo est&aacute; funcionando corretamente&quot;
+</code></pre>
+		<hr />
+
+    </div>
+    {% endblock titudos %}
+

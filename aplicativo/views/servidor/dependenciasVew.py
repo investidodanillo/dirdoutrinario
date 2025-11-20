@@ -7,3 +7,5 @@ def dependencias_inicio(request):
 def requirements(request):
     return render(request, 'servidor/dependencias/titulos/requirements.html')
 
+def env(request):
+    return render(request, 'servidor/dependencias/titulos/env.html')

@@ -1,0 +1,32 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\base.html-->
+{% extends 'templates/base.html' %}
+{% load static %}
+
+{% block conteudox %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/base.css' %}">
+
+<div class="row">
+  <!-- Menu lateral -->
+  <div class="col-3 col-s-3 menu">
+    <ul>        
+      <li><a class="nav-link" href="{% url 'templates:cssTemplates_inicio' %}">Início</a></li>
+      <li><a class="nav-link" href="{% url 'templates:estruturaCSSTempletes' %}">Estrutura de Arquivos CSS</a></li>
+      <li><a class="nav-link" href="{% url 'templates:cssBase' %}">Base – Estilos Fundamentais</a></li>
+      <li><a class="nav-link" href="{% url 'templates:cssLayouts' %}">Layouts – Estrutura visual</a></li>
+      <li><a class="nav-link" href="{% url 'templates:cssComponents' %}">Components – Componentes reutilizáveis</a></li>
+      <li><a class="nav-link" href="{% url 'templates:cssModules' %}">Modules – Estilos por módulo do ERP</a></li>
+      <li><a class="nav-link" href="{% url 'templates:cssVendors' %}">Vendors – Bibliotecas externas</a></li>
+      <li><a class="nav-link" href="{% url 'templates:cssThemes' %}">Themes – Aparência do sistema</a></li>
+      <li><a class="nav-link" href="{% url 'templates:cssMain' %}">main.css – Arquivo principal</a></li>
+
+    </ul>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div class="col-6 col-s-9">
+    {% block titudos %}
+    {% endblock titudos %}
+  </div>
+</div>
+
+{% endblock conteudox %}

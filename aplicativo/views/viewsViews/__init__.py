@@ -2,6 +2,7 @@
 from .introducaoViews import *
 from .functionbasedviewsViews import *
 from .ClassBasedViewsViews import *
+from .django_tables2View import *
 
 
 

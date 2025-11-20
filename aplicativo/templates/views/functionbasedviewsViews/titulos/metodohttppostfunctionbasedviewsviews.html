@@ -42,24 +42,24 @@
 		<h2>
 			O M&eacute;todo HTTP POST com FBVs: manipula&ccedil;&atilde;o de uma requisi&ccedil;&atilde;o POST</h2>
 		<p>
-<pre>
+		<pre>
 <u>models.py</u>
 <code>
-from django.shortcuts import render
-from django.http import HttpResponse
+<span style="color: #569CD6;">from</span> django.shortcuts <span style="color: #569CD6;">import</span> render
+<span style="color: #569CD6;">from</span> django.http <span style="color: #569CD6;">import</span> HttpResponse
 
-
-
-def my_view5(request):                  
-    if request.method == 'POST':                    
-        nome = request.POST.get('nome', '')                    
-        if nome:  # Verifica se o campo 'nome' foi preenchido                    
-            # Processa os dados do formulário                    
-            return HttpResponse(f'Dados enviados com sucesso! Olá, {nome}!')                    
-    else:                    
-        nome = ''  # Valor inicial do campo 'nome'                    
-    # Renderiza o template com o campo 'nome' passado como contexto                    
-    return render(request, 'views/functionbasedviewsViews/titulos/my_view5.html', {'nome': nome})
+<span style="color: #4EC9B0;">def</span> <span style="color: #DCDCAA;">my_view5</span>(request):				  
+	<span style="color: #569CD6;">if</span> request.method == <span style="color: #D69D85;">'POST'</span>:					
+		nome = request.POST.get(<span style="color: #D69D85;">'nome'</span>, <span style="color: #D69D85;">''</span>)					
+		<span style="color: #569CD6;">if</span> nome:  <span style="color: #6A9955;"># Verifica se o campo 'nome' foi preenchido</span>					
+			<span style="color: #6A9955;"># Processa os dados do formulário</span>					
+			<span style="color: #569CD6;">return</span> HttpResponse(<span style="color: #D69D85;">f'Dados enviados com sucesso! Olá, {nome}!'</span>)					
+	<span style="color: #569CD6;">else</span>:					
+		nome = <span style="color: #D69D85;">''</span>  <span
+		style="color: #6A9955;"># Valor inicial do campo 'nome'</span>
+	<span style="color: #6A9955;"># Renderiza o template com o campo 'nome' passado como contexto</span>					
+	<span style="color: #569CD6;">return</span> render(request, <span style="color: #D69D85;">'views/functionbasedviewsViews/titulos/my_view5.html'</span>, {<span
+		style="color: #D69D85;">'nome'</span>: nome})
 </code></pre>
 <a href='http://127.0.0.1:8000/my_view5/'>http://127.0.0.1:8000/my_view5/</a>
 		<ul>
@@ -76,25 +76,26 @@ def my_view5(request):
 			O M&eacute;todo HTTP POST com FBVs: banco de dados</h2>
 		<p>
 			Quando uma view em Django recebe uma requisi&ccedil;&atilde;o POST, ela geralmente est&aacute; esperando que o cliente tenha enviado dados que precisam ser processados. O Django fornece uma maneira f&aacute;cil de acessar esses dados atrav&eacute;s do objeto request, especificamente usando request.POST para dados de formul&aacute;rio ou request.FILES para uploads de arquivos.</p>
-		<pre> 
+<pre>
 <code>
 <u>#aplicativo/views/viewsViews.py/introducaoViews.py</u>
-from django.shortcuts import render                    
-from django.http import HttpResponse                    
-from aplicativo.models.modelModelsViewsFBV import Produto3             
-                    
-def my_view7(request):                    
-    if request.method == 'POST':                    
-        nome = request.POST.get('nome')                    
-        preco = request.POST.get('preco')                    
-        descricao = request.POST.get('descricao')                    
-        if nome and preco and descricao:                    
-            produto = Produto3(nome=nome, preco=preco, descricao=descricao)                    
-            produto.save()  # Salva o produto no banco de dados                    
-            return render(request, 'views/functionbasedviewsViews/titulos/my_view8.html')  # Renderiza uma página de sucesso após salvar                    
-        else:                    
-            return HttpResponse("Dados inválidos", status=400)                     
-    return render(request, 'views/functionbasedviewsViews/titulos/my_view7.html')
+<span style="color: #569CD6;">from</span> django.shortcuts <span style="color: #569CD6;">import</span> render					
+<span style="color: #569CD6;">from</span> django.http <span style="color: #569CD6;">import</span> HttpResponse					
+<span style="color: #569CD6;">from</span> aplicativo.models.modelModelsViewsFBV <span style="color: #569CD6;">import</span> <strong><span style="color:#add8e6;">Produto3</span></strong>
+
+<span style="color: #4EC9B0;">def</span> <span style="color: #DCDCAA;">my_view7</span>(request):
+	<span style="color: #569CD6;">if</span> request.method == <span style="color: #D69D85;">&#39;POST&#39;</span>:
+		<strong><span style="color:#00ff00;">nome</span></strong> = request.POST.get(<span style="color: #D69D85;">&#39;nome&#39;</span>)
+		<strong><span style="color:#00ff00;">preco</span></strong> = request.POST.get(<span style="color: #D69D85;">&#39;preco&#39;</span>)
+		<strong><span style="color:#00ff00;">descricao</span></strong> = request.POST.get(<span style="color: #D69D85;">&#39;descricao&#39;</span>)
+		<span style="color: #569CD6;">if</span> <span style="color:#00ff00;">nome</span> <span style="color: #569CD6;">and</span> <span style="color:#00ff00;">preco</span> <span style="color: #569CD6;">and</span> <span style="color:#00ff00;">descricao</span>:
+			produto = <strong><span style="color:#add8e6;">Produto3</span></strong>(nome=<span style="color:#00ff00;">nome</span>, preco=<span style="color:#00ff00;">preco</span>, descricao=<span style="color:#00ff00;">descricao</span>)
+			produto.<strong><span style="color:#dda0dd;">save()</span></strong>  <span style="color: #6A9955;"># Salva o produto no banco de dados</span>
+			<span style="color: #569CD6;">return</span> render(request, <span style="color: #D69D85;">&#39;views/functionbasedviewsViews/titulos/my_view8.html&#39;</span>)
+				<span style="color: #6A9955;"># Renderiza uma p&aacute;gina de sucesso ap&oacute;s salvar</span>
+		<span style="color: #569CD6;">else</span>:
+			<span style="color: #569CD6;">return</span> HttpResponse(<span style="color: #D69D85;">&quot;Dados inv&aacute;lidos&quot;</span>, status=<span style="color: #B5CEA8;">400</span>)
+	<span style="color: #569CD6;">return</span> render(request, <span style="color: #D69D85;">&#39;views/functionbasedviewsViews/titulos/my_view7.html&#39;</span>)
 </code></pre>
 <a href='http://127.0.0.1:8000/my_view7/'>http://127.0.0.1:8000/my_view7/</a>
 		<p>

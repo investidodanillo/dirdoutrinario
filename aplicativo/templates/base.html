@@ -25,9 +25,11 @@
       <a class="nav-link menu-item" href="{% url 'imputs:imputs_index' %}">IMPUTS</a>
       <a class="nav-link menu-item" href="{% url 'api:api_index' %}">API</a>      
       <a class="nav-link menu-item" href="{% url 'servidor:IntroducaoServidorView_index' %}">SERVIDOR</a>
+      <a class="nav-link menu-item" href="{% url 'middleware:middleware_index' %}">MIDDLEWARE</a>
+       <a class="nav-link menu-item" href="{% url 'Arquitetura:Arquitetura_index' %}">ARQUITETURA</a>
       <a class="nav-link menu-item" href="{% url 'sistemas:sistemas_index' %}">SISTEMAS</a>
       <a class="nav-link menu-item" href="{% url 'estudos:estudos_index' %}">ESTUDOS</a>
-      <a class="nav-link menu-item" href="">MIDDLEWARE</a>
+
       <a class="nav-link menu-item" href="">TENANCY</a>
       <a class="nav-link menu-item" href="{% url 'assunto01:assunto01_index' %}">ASSUNTO 01</a>    
     </div>
@@ -47,24 +49,35 @@
 
   </div>
 
+<!-- Botão para abrir o modal LIBRAS -->
+<div style="position: fixed; bottom: 20px; left: 20px; z-index: 1000;">
+  <button onclick="document.getElementById('ModalLibras').style.display='block'" class="btn-abrirmodal">Libras</button>
+</div>
 
-  <!-- Botão para abrir o modal -->
+<!-- Modal LIBRAS -->
+<!-- Modal LIBRAS -->
+<div id="ModalLibras" style="display:none; position:fixed; bottom:70px; left:20px; width:300px; padding:15px; background:white; border:1px solid black; box-shadow: 0px 0px 10px gray; z-index: 999;">
+  <h4>Libras</h4>
+  <img src="{% static 'img/diversos/Libras.png' %}" alt="Imagem Libras" style="width:100%;">
+  <br><br>
+  <button onclick="document.getElementById('ModalLibras').style.display='none'" class="bt_fecharmodal">Fechar</button>
+</div>
 
-<div>
-   
-  <!-- Botão dentro de uma div flutuante no canto inferior direito -->
+
+
+  <!-- Botão para abrir o modal de código -->
   <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
-      <button onclick="document.getElementById('meuModal').style.display='block'" class="btn-abrirmodal">Abrir Modal</button>
+    <button onclick="document.getElementById('ModalCodigo').style.display='block'" class="btn-abrirmodal">Abrir Modal</button>
   </div>
-  
-  <!-- O Modal -->
-  <div id="meuModal" style="display:none; position:fixed; top:5%; left:60%; width:40%; padding:20px; background:white; border:1px solid black; box-shadow: 0px 0px 10px gray; z-index: 999;">
-      <h3>TREINE O CÓDIGO</h3>
-      <form>
-          <textarea id="message" name="message" rows="10" cols="70"></textarea>
-      </form>
-      <br>
-      <button onclick="document.getElementById('meuModal').style.display='none'" class="bt_fecharmodal">Fechar</button>
+
+  <!-- Modal Código -->
+  <div id="ModalCodigo" style="display:none; position:fixed; top:5%; left:60%; width:40%; padding:20px; background:white; border:1px solid black; box-shadow: 0px 0px 10px gray; z-index: 999;">
+    <h3>TREINE O CÓDIGO</h3>
+    <form>
+      <textarea id="message" name="message" rows="10" cols="70"></textarea>
+    </form>
+    <br>
+    <button onclick="document.getElementById('ModalCodigo').style.display='none'" class="bt_fecharmodal">Fechar</button>
   </div>
   
   <!-- Botão para abrir o modal -->

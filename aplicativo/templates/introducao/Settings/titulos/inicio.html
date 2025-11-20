@@ -1,101 +1,505 @@
 {% extends 'introducao/Settings/titulos/base.html' %}
-
+{% load static %}  <!-- Carregar arquivos estáticos -->
 {% block titudos %}
 
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f4f4;
-        margin: 0;
-        padding: 20px;
-    }
-    .container {
-        background-color: #fff;
-        border-radius: 8px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        padding: 10px;
-        max-width: 1000px;
-        margin: 1px auto;
-    }
-    h1 {
-        color: #333;
-        font-size: 24px;
-        border-bottom: 2px solid #ddd;
-        padding-bottom: 10px;
-    }
-    p {
-        font-size: 18px;
-        color: #666;
-        line-height: 1.6;
-    }
-    pre {
-        background-color: #272822;
-        color: #f8f8f2;
-        padding: 15px;
-        border-radius: 5px;
-        overflow: auto;
-        white-space: pre-wrap;
-        font-family: 'Courier New', Courier, monospace;
-    }
-    code {
-        font-family: 'Courier New', Courier, monospace;
-    }
-</style>
+<!-- CSS específico para tabelas -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/tables.css' %}">
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
 <div class="container">
-    <h1>INICIO: settings.py</h1>
-    <div>&nbsp;</div>
-    <div>O arquivo <strong>settings.py</strong> no Django é essencial para configurar e gerenciar as definições do projeto, centralizando as configurações que influenciam desde o comportamento do servidor até o armazenamento de dados e segurança.</div>
-    <div>&nbsp;</div>
-    <h2>Estrutura Geral</h2>
-    <div>O <strong>settings.py</strong> é criado automaticamente com o comando <strong>django-admin startproject</strong> e possui várias configurações padrão, que podem ser ajustadas ou expandidas conforme a necessidade do projeto.</div>
-    <div>&nbsp;</div>
-    <h2>Principais Configurações</h2>
-    <h4>BASE_DIR:</h4>
-    <div>BASE_DIR = Path(__file__).resolve().parent.parent</div>
-    <div>Define o diretório base do projeto, servindo como ponto de referência para outros diretórios e facilitando o uso de caminhos relativos.</div>
-    <div>&nbsp;</div>
-    <h4>SECRET_KEY:</h4>
-    <div>SECRET_KEY = 'sua-chave-secreta'</div>
-    <div>Esta é uma chave criptográfica usada pelo Django para operações seguras (como tokens de sessão e <strong>CSRF</strong>). <strong>Em produção, deve ser mantida em segredo</strong>.</div>
-    <div>&nbsp;</div>
-    <h4>DEBUG:</h4>
-    <div>DEBUG = True</div>
-    <div>Controla o modo de depuração. Quando True, ativa a exibição de erros detalhados (ideal para desenvolvimento). <strong>Em produção, deve ser False</strong> para evitar exposição de informações sensíveis.</div>
-    <div>&nbsp;</div>
-    <h4>ALLOWED_HOSTS:</h4>
-    <div>ALLOWED_HOSTS = ['example.com', 'localhost']</div>
-    <div>Lista de hosts que o Django permite para o acesso ao projeto em produção. Para ambientes de desenvolvimento local, costuma-se usar ['*'] ou incluir apenas localhost.</div>
-    <div>&nbsp;</div>
-    <h4>INSTALLED_APPS:</h4>
-    <div>INSTALLED_APPS = ['django.contrib.admin', 'django.contrib.auth', 'meu_aplicativo']</div>
-    <div>Contém uma lista de todos os aplicativos que o Django carrega. O Django precisa saber quais apps devem estar ativos para poder registrar modelos, configurar URLs e acessar funcionalidades.</div>
-    <div>&nbsp;</div>
-    <h4>MIDDLEWARE:</h4>
-    <div>MIDDLEWARE = ['django.middleware.security.SecurityMiddleware', 'django.contrib.sessions.middleware.SessionMiddleware']</div>
-    <div>Lista de middlewares processados em cada requisição e resposta. Eles oferecem uma série de funcionalidades, como segurança (CSRF), sessões e autenticação.</div>
-    <div>&nbsp;</div>
-    <h4>ROOT_URLCONF:</h4>
-    <div>ROOT_URLCONF = 'meuprojeto.urls'</div>
-    <div>Define o arquivo principal de URLs do projeto. O Django começa a busca de URLs a partir desse ponto.</div>
-    <div>&nbsp;</div>
-    <h4>TEMPLATES:</h4>
-    <div>TEMPLATES = [{'BACKEND': 'django.template.backends.django.DjangoTemplates', 'DIRS': [BASE_DIR / 'templates']}]</div>
-    <div>Configura os diretórios de templates e o sistema de templates usado no projeto. O diretório DIRS normalmente inclui o caminho onde os templates HTML estão armazenados.</div>
-    <div>&nbsp;</div>
-    <h4>DATABASES:</h4>
-    <div>DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': BASE_DIR / 'db.sqlite3'}}</div>
-    <div>Define o banco de dados para o projeto, incluindo tipo e configurações específicas de conexão. O Django suporta SQLite, PostgreSQL, MySQL e outros bancos.</div>
-    <div>&nbsp;</div>
-    <h4>LANGUAGE_CODE e TIME_ZONE:</h4>
-    <div>LANGUAGE_CODE = 'pt-br'</div>
-    <div>TIME_ZONE = 'America/Sao_Paulo'</div>
-    <div>Define o idioma e o fuso horário do projeto, influenciando como o Django exibe datas, horários e formatação de textos.</div>
-    <div>&nbsp;</div>
-    <h4>STATIC_URL e MEDIA_URL:</h4>
-    <div>STATIC_URL = '/static/'</div>
-    <div>MEDIA_URL = '/media/'</div>
-    <div>Configura as URLs para acessar arquivos estáticos e de mídia.</div>
+  <h1>
+				INICIO: settings.py</h1>
+			<div>
+				O arquivo <strong>settings.py</strong> no Django &eacute; essencial para configurar e gerenciar as defini&ccedil;&otilde;es do projeto, centralizando as configura&ccedil;&otilde;es que influenciam desde o comportamento do servidor at&eacute; o armazenamento de dados e seguran&ccedil;a.</div>
+			<h2>
+				Estrutura Geral</h2>
+			<div>
+				O <strong>settings.py</strong> &eacute; criado automaticamente com o comando <strong>django-admin startproject</strong> e possui v&aacute;rias configura&ccedil;&otilde;es padr&atilde;o, que podem ser ajustadas ou expandidas conforme a necessidade do projeto.</div>
+			<div><ul>
+			<li>
+				<strong>BASE_DIR</strong></li>
+			<li>
+				<strong>SECRET_KEY</strong></li>
+			<li>
+				<strong>DEBUG</strong></li>
+			<li>
+				<strong>ALLOWED_HOSTS</strong></li>
+			<li>
+				<strong>INSTALLED_APPS</strong></li>
+			<li>
+				<strong>MIDDLEWARE</strong></li>
+			<li>
+				<strong>ROOT_URLCONF</strong></li>
+			<li>
+				<strong>TEMPLATES</strong></li>
+			<li>
+				<strong>WSGI_APPLICATION</strong></li>
+			<li>
+				<strong>DATABASES</strong></li>
+			<li>
+				<strong>AUTH_PASSWORD_VALIDATORS</strong></li>
+			<li>
+				<strong>LANGUAGE_CODE</strong></li>
+			<li>
+				<strong>TIME_ZONE</strong></li>
+			<li>
+				<strong>USE_I18N</strong></li>
+			<li>
+				<strong>USE_TZ</strong></li>
+			<li>
+				<strong>STATIC_URL</strong></li>
+			<li>
+				<strong>STATICFILES_DIRS</strong></li>
+			<li>
+				<strong>DEFAULT_AUTO_FIELD</strong></li>
+		</ul></div>
+	<h2>
+				Principais Configura&ccedil;&otilde;es:</h2>
+			<h4>
+				BASE_DIR:</h4>
+			<div>
+				<pre>
+<code>from pathlib import Path
+
+# Build paths inside the project like this: BASE_DIR / 'subdir'.
+BASE_DIR = Path(__file__).resolve().parent.parent
+</code></pre>
+			</div>
+			<ul>
+				<li>
+					Define o diret&oacute;rio base do projeto, servindo como ponto de refer&ecirc;ncia para outros diret&oacute;rios e facilitando o uso de caminhos relativos.
+					<ul>
+						<li># Crie caminhos dentro do projeto como este: BASE_DIR / &#39;subdir&#39;.
+						</li>
+					</ul>
+				</li>
+				<li>
+					<span class="Y2IQFc" lang="pt">​</span><strong data-end="221" data-start="204">O que &eacute; isso?</strong>
+					<ul data-end="441" data-start="224">
+						<li data-end="397" data-start="224">
+							<p data-end="397" data-start="226">
+								<strong><code data-end="235" data-start="226">pathlib</code></strong> &eacute; um m&oacute;dulo da biblioteca padr&atilde;o do Python (desde o Python 3.4) que fornece uma forma orientada a objetos para trabalhar com caminhos de arquivos e diret&oacute;rios.</p>
+						</li>
+						<li data-end="441" data-start="398">
+							<p data-end="441" data-start="400">
+								<code data-end="406" data-start="400">Path</code> &eacute; a classe principal do <code data-end="440" data-start="431">pathlib</code>.</p>
+						</li>
+					</ul>
+					<p data-end="480" data-start="443">
+						📂 <strong data-end="480" data-start="446">Por que usar no <code data-end="477" data-start="464">settings.py</code>?</strong></p>
+					<ul data-end="692" data-start="481">
+						<li data-end="600" data-start="481">
+							<p data-end="600" data-start="483">
+								Facilita trabalhar com caminhos relativos do projeto (ex.: para templates, arquivos est&aacute;ticos, banco de dados, etc.).</p>
+						</li>
+						<li data-end="692" data-start="601">
+							<p data-end="692" data-start="603">
+								Torna o c&oacute;digo mais limpo e compat&iacute;vel entre sistemas operacionais (Windows, Linux, Mac).</p>
+						</li>
+					</ul>
+
+				</li>
+			</ul>
+			<h4>
+				SECRET_KEY:</h4>
+			<div>
+<pre>
+<code>
+# Quick-start development settings - unsuitable for production
+# See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
+
+# SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY = &#39;django-insecure-_1-=xwbdb#6z@&amp;-0lsxhrd0ay909+eik#k7)g_3s1b$=u*!$z&amp;&#39;
+</code></pre>
+			</div>
+
+			<div>
+				SECRET_KEY = &#39;sua-chave-secreta&#39;</div>
+			<blockquote data-end="949" data-start="899">
+				<div>
+					Esta &eacute; uma chave criptogr&aacute;fica usada pelo Django para opera&ccedil;&otilde;es seguras (como tokens de sess&atilde;o e&nbsp;<strong>CSRF</strong>).&nbsp;<strong>Em produ&ccedil;&atilde;o, deve ser mantida em segredo</strong>.<em data-end="949" data-start="901">!</em></div>
+			</blockquote>
+			<ul data-end="1201" data-start="951">
+				<li data-end="1069" data-start="951">
+					<p data-end="999" data-start="953">
+						Essa &eacute; a chave secreta usada pelo Django para:</p>
+					<ul>
+						<li data-end="1020" data-start="1004">
+							assinar cookies;</li>
+						<li data-end="1042" data-start="1025">
+							proteger sess&otilde;es;</li>
+						<li data-end="1069" data-start="1047">
+							gerar hashes internos.</li>
+					</ul>
+				</li>
+				<li data-end="1142" data-start="1072">
+					Ela deve ser &uacute;nica e <strong data-end="1129" data-start="1093">nunca compartilhada publicamente</strong> em produ&ccedil;&atilde;o.</li>
+				<li data-end="1201" data-start="1145">
+					No desenvolvimento o Django j&aacute; cria uma automaticamente.</li>
+				<li>
+					<h3 data-end="1227" data-start="1208">
+						🚨 Em produ&ccedil;&atilde;o:</h3>
+					<ul>
+						<li data-end="1273" data-start="1230">
+							Nunca deixe a <code data-end="1256" data-start="1244">SECRET_KEY</code> no c&oacute;digo-fonte.</li>
+						<li data-end="1338" data-start="1276">
+							Coloque-a em uma vari&aacute;vel de ambiente ou em um arquivo seguro.</li>
+					</ul>
+				</li>
+			</ul>
+			<h4>
+				DEBUG:</h4>
+			<div>
+				<pre>
+<code># SECURITY WARNING: don&#39;t run with debug turned on in production!
+DEBUG = True</code></pre>
+			</div>
+			<ul data-end="590" data-start="356">
+				<li>
+					Controla o modo de depura&ccedil;&atilde;o. Quando True, ativa a exibi&ccedil;&atilde;o de erros detalhados (ideal para desenvolvimento). <strong>Em produ&ccedil;&atilde;o, deve ser False</strong> para evitar exposi&ccedil;&atilde;o de informa&ccedil;&otilde;es sens&iacute;veis.</li>
+				<li data-end="328" data-start="262">
+					&Eacute; uma configura&ccedil;&atilde;o que controla o <strong data-end="317" data-start="296">modo de depura&ccedil;&atilde;o</strong> do Django.</li>
+				<li data-end="353" data-start="331">
+					Quando <code data-end="352" data-start="338">DEBUG = True</code>:
+					<ul>
+						<li data-end="437" data-start="358">
+							O Django mostra p&aacute;ginas de erro detalhadas com traceback quando algo d&aacute; errado.</li>
+						<li data-end="517" data-start="442">
+							Carrega arquivos est&aacute;ticos diretamente (sem precisar de servidor separado).</li>
+						<li data-end="590" data-start="522">
+							Recarrega automaticamente o servidor ao detectar mudan&ccedil;as no c&oacute;digo.</li>
+						<li>
+							<div data-end="637" data-start="597">
+								Por que <strong data-end="636" data-start="612">n&atilde;o usar em produ&ccedil;&atilde;o:</strong></div>
+							<ul>
+								<li data-end="852" data-start="638">
+									<p data-end="852" data-start="640">
+										Quando <code data-end="661" data-start="647">DEBUG = True</code>, qualquer pessoa pode ver informa&ccedil;&otilde;es internas do servidor em caso de erro (como vari&aacute;veis de ambiente, caminhos no sistema, partes do c&oacute;digo etc.), o que &eacute; um <strong data-end="851" data-start="822">grande risco de seguran&ccedil;a</strong>.</p>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</li>
+			</ul>
+			<h4>
+				ALLOWED_HOSTS:</h4>
+			<div>
+				<pre>
+<code>ALLOWED_HOSTS = [&#39;example.com&#39;, &#39;localhost&#39;]</code></pre>
+			</div>
+			<ul>
+				<li>
+					Lista de hosts que o Django permite para o acesso ao projeto em produ&ccedil;&atilde;o. Para ambientes de desenvolvimento local, costuma-se usar [&#39;*&#39;] ou incluir apenas localhost.</li>
+				<li data-end="312" data-start="208">
+					&Eacute; uma <strong data-end="244" data-start="214">lista de dom&iacute;nios e/ou IPs</strong> que t&ecirc;m permiss&atilde;o para acessar o seu site quando <code data-end="309" data-start="294">DEBUG = False</code>.</li>
+				<li data-end="470" data-start="314">
+					Quando <code data-end="335" data-start="321">DEBUG = True</code>, essa lista &eacute; ignorada.</li>
+				<li data-end="470" data-start="314">
+					Quando <code data-end="384" data-start="369">DEBUG = False</code>, se algu&eacute;m acessar de um host n&atilde;o listado aqui, o Django retorna <strong data-end="469" data-start="450">400 Bad Request</strong>.</li>
+				<li>
+					<div>
+						<pre>
+<code>
+ALLOWED_HOSTS = [
+    &#39;meusite.com&#39;,
+    &#39;www.meusite.com&#39;,
+    &#39;123.45.67.89&#39;  # opcionalmente o IP do servidor
+]</code></pre>
+					</div>
+				</li>
+			</ul>
+			<div>
+				<ul>
+					<li data-end="667" data-start="642">
+						Para desenvolvimento: Pode deixar como uma lista vazia ([]), ou ALLOWED_HOSTS=[*]</li>
+				</ul>
+			</div>
+			<h4>
+				INSTALLED_APPS:</h4>
+			<div>
+				<pre>
+<code># Application definition
+INSTALLED_APPS = [
+    &#39;django.contrib.admin&#39;,        #&rarr; painel administrativo.
+    &#39;django.contrib.auth&#39;,         #&rarr; autentica&ccedil;&atilde;o (usu&aacute;rios, permiss&otilde;es).
+    &#39;django.contrib.contenttypes&#39;, #&rarr; suporte para tipos gen&eacute;ricos de conte&uacute;do.
+    &#39;django.contrib.sessions&#39;,     #&rarr; gerenciamento de sess&otilde;es.
+    &#39;django.contrib.messages&#39;,     #&rarr; framework de mensagens (sucesso/erro/etc).
+    &#39;django.contrib.staticfiles&#39;,  #&rarr; gerenciamento de arquivos est&aacute;ticos (CSS, JS, imagens).
+    &#39;django_extensions&#39;,           #&rarr; bibli opcional, utilit&aacute;rio para desenvolvimento(ex: shell_plus, gr&aacute;ficos, etc).
+    &#39;aplicativo&#39;,                  #&rarr; um app criado por voc&ecirc; dentro do projeto.
+    &#39;projeto&#39;,                     #&rarr; possivelmente outro app personalizado criado no mesmo projeto.
+]</code></pre>
+			</div>
+			<ul>
+				<li>
+					Cont&eacute;m uma lista de todos os aplicativos que o Django carrega. O Django precisa saber quais apps devem estar ativos para poder registrar modelos, configurar URLs e acessar funcionalidades.</li>
+				<li data-end="572" data-start="461">
+					&Eacute; uma lista de strings com os <strong data-end="516" data-start="491">nomes dos aplicativos</strong> que o Django vai carregar quando inicializar o projeto.
+					<ul>
+						<li data-end="743" data-start="574">
+							Cada app listado:
+							<ul>
+								<li data-end="743" data-start="574">
+									✅ Registra seus models no banco.</li>
+								<li data-end="743" data-start="574">
+									✅ Carrega sinais, templates, static files e migra&ccedil;&otilde;es.</li>
+								<li data-end="743" data-start="574">
+									✅ Adiciona middlewares ou context processors, se definidos.</li>
+							</ul>
+						</li>
+					</ul>
+				</li>
+			</ul>
+			<h4>
+				MIDDLEWARE:</h4>
+			<div>
+				<pre>
+<code>MIDDLEWARE = [
+    &#39;django.middleware.security.SecurityMiddleware&#39;,
+    &#39;django.contrib.sessions.middleware.SessionMiddleware&#39;,
+    &#39;django.middleware.common.CommonMiddleware&#39;,
+    &#39;django.middleware.csrf.CsrfViewMiddleware&#39;,
+    &#39;django.contrib.auth.middleware.AuthenticationMiddleware&#39;,
+    &#39;django.contrib.messages.middleware.MessageMiddleware&#39;,
+    &#39;django.middleware.clickjacking.XFrameOptionsMiddleware&#39;,
+]</code></pre>
+			</div>
+			<ul>
+				<li>
+					Lista de middlewares processados em cada requisi&ccedil;&atilde;o e resposta. Eles oferecem uma s&eacute;rie de funcionalidades, como seguran&ccedil;a (CSRF), sess&otilde;es e autentica&ccedil;&atilde;o. O <code data-end="1967" data-start="1955">MIDDLEWARE</code> define uma &ldquo;corrente&rdquo; de componentes que processam as requisi&ccedil;&otilde;es e respostas no Django, adicionando recursos essenciais de seguran&ccedil;a, sess&otilde;es, autentica&ccedil;&atilde;o e mais.</li>
+			</ul>
+			<div>
+				<ul>
+					<li data-end="913" data-start="862" style="margin-left: 40px;">
+						<code data-end="913" data-start="864"><strong>&#39;django.middleware.security.SecurityMiddleware&#39;</strong>:&nbsp;</code>Adiciona cabe&ccedil;alhos HTTP de seguran&ccedil;a, protege contra ataques b&aacute;sicos.</li>
+					<li data-end="1046" data-start="988" style="margin-left: 40px;">
+						<code data-end="1046" data-start="990"><strong>&#39;django.contrib.sessions.middleware.SessionMiddleware&#39;</strong>:&nbsp;</code>Habilita suporte a sess&otilde;es (armazenamento de dados entre requisi&ccedil;&otilde;es).</li>
+					<li data-end="1168" data-start="1121" style="margin-left: 40px;">
+						<code data-end="1168" data-start="1123"><strong>&#39;django.middleware.common.CommonMiddleware&#39;</strong>:&nbsp;</code>Corrige URLs (ex.: adiciona barra no final), responde a m&eacute;todos HTTP n&atilde;o suportados.</li>
+					<li data-end="1304" data-start="1257" style="margin-left: 40px;">
+						<code data-end="1304" data-start="1259"><strong>&#39;django.middleware.csrf.CsrfViewMiddleware&#39;</strong>:&nbsp;</code>Protege contra ataques CSRF (Cross-Site Request Forgery) em formul&aacute;rios.</li>
+					<li data-end="1442" data-start="1381" style="margin-left: 40px;">
+						<code data-end="1442" data-start="1383"><strong>&#39;django.contrib.auth.middleware.AuthenticationMiddleware&#39;</strong>:&nbsp;</code>Liga a autentica&ccedil;&atilde;o do usu&aacute;rio ao objeto <code data-end="1500" data-start="1486">request.user</code>.</li>
+					<li data-end="1561" data-start="1503" style="margin-left: 40px;">
+						<code data-end="1561" data-start="1505"><strong>&#39;django.contrib.messages.middleware.MessageMiddleware&#39;</strong>:&nbsp;</code>Permite usar o sistema de mensagens (mensagens de sucesso, erro etc.).</li>
+					<li data-end="1696" data-start="1636" style="margin-left: 40px;">
+						<code data-end="1696" data-start="1638"><strong>&#39;django.middleware.clickjacking.XFrameOptionsMiddleware&#39;</strong>:&nbsp;</code>Impede que sua p&aacute;gina seja carregada dentro de <code data-end="1756" data-start="1746">&lt;iframe&gt;</code> para evitar clickjacking.</li>
+				</ul>
+			</div>
+			<h4>
+				ROOT_URLCONF:</h4>
+			<div>
+				<pre>
+<code>ROOT_URLCONF = &#39;projeto.urls&#39;</code></pre>
+			</div>
+			<ul>
+				<li>
+					Define o arquivo principal de URLs do projeto. O Django come&ccedil;a a busca de URLs a partir desse ponto.</li>
+				<li data-end="262" data-start="169">
+					Essa configura&ccedil;&atilde;o diz ao Django <strong data-end="261" data-start="201">onde est&aacute; o arquivo principal de rotas (URLs) do projeto</strong>.
+					<ul>
+						<li data-end="339" data-start="266">
+							O valor &eacute; o caminho Python para o m&oacute;dulo com as URLs raiz do seu projeto.</li>
+						<li data-end="367" data-start="342">
+							Geralmente &eacute; algo como:&nbsp;&lt;nome_do_projeto&gt;/urls.py</li>
+					</ul>
+				</li>
+			</ul>
+			<h4>
+				TEMPLATES:</h4>
+			<div>
+				<pre>
+<code>TEMPLATES = [
+    {
+        &#39;BACKEND&#39;: &#39;django.template.backends.django.DjangoTemplates&#39;,
+        &#39;DIRS&#39;: [],
+        &#39;APP_DIRS&#39;: True,
+        &#39;OPTIONS&#39;: {
+            &#39;context_processors&#39;: [
+                &#39;django.template.context_processors.debug&#39;,
+                &#39;django.template.context_processors.request&#39;,
+                &#39;django.contrib.auth.context_processors.auth&#39;,
+                &#39;django.contrib.messages.context_processors.messages&#39;,
+            ],
+        },
+    },
+]
+
+</code></pre>
+			</div>
+			<ul>
+				<li style="margin-left: 40px;">
+					Configura os diret&oacute;rios de templates e o sistema de templates usado no projeto. O diret&oacute;rio DIRS normalmente inclui o caminho onde os templates HTML est&atilde;o armazenados.</li>
+			</ul>
+			<div>
+				<ul>
+					<li style="margin-left: 40px;">
+						O dicion&aacute;rio <code data-end="1662" data-start="1651">TEMPLATES</code> define como e onde o Django busca e renderiza os arquivos HTML.</li>
+				</ul>
+				<p data-end="1742" data-start="1635" style="margin-left: 40px;">
+					👉 Voc&ecirc; pode:</p>
+				<ul style="margin-left: 80px;">
+					<li data-end="1791" data-start="1745">
+						Adicionar diret&oacute;rios personalizados em DIRS.</li>
+					<li data-end="1853" data-start="1794">
+						Deixar APP_DIRS=True para usar templates dentro das apps.</li>
+					<li data-end="1914" data-start="1856">
+						Configurar vari&aacute;veis autom&aacute;ticas com context_processors.</li>
+				</ul>
+			</div>
+			<h4>
+				WSGI_APPLICATION</h4>
+			<div>
+				<pre>
+<code>WSGI_APPLICATION = &#39;projeto.wsgi.application&#39;
+</code></pre>
+			</div>
+			<ul>
+				<li>
+					WSGI_APPLICATION &rarr; aponta para o arquivo WSGI do projeto, usado para servir o Django em produ&ccedil;&atilde;o atrav&eacute;s de um servidor compat&iacute;vel com WSGI.</li>
+				<li data-end="295" data-start="213">
+					Essa configura&ccedil;&atilde;o diz ao Django qual &eacute; o <strong data-end="279" data-start="254">ponto de entrada WSGI</strong> do seu projeto.</li>
+				<li data-end="338" data-start="299">
+					WSGI = <strong data-end="338" data-start="306">Web Server Gateway Interface</strong>
+					<ul>
+						<li data-end="465" data-start="341">
+							&Eacute; um padr&atilde;o que permite que servidores web (como Gunicorn, uWSGI, Apache) se comuniquem com aplica&ccedil;&otilde;es Python (como Django).</li>
+						<li data-end="581" data-start="468">
+							Quando voc&ecirc; coloca o Django em <strong data-end="511" data-start="499">produ&ccedil;&atilde;o</strong>, o servidor web vai chamar esse arquivo para inicializar a aplica&ccedil;&atilde;o.</li>
+					</ul>
+				</li>
+				<li data-end="581" data-start="468">
+					Como funciona?
+					<ul>
+						<li>
+							<strong>WSGI_APPLICATION = &#39;projeto.wsgi.application&#39;</strong>&nbsp; &nbsp; &nbsp;Isso aponta para o m&oacute;dulo:</li>
+						<li style="margin-left: 40px;">
+							projeto/wsgi.py</li>
+					</ul>
+				</li>
+			</ul>
+			<h4>
+				DATABASES:</h4>
+			<div>
+				<pre>
+<code># Database
+# https://docs.djangoproject.com/en/4.1/ref/settings/#databases
+
+DATABASES = {
+    &#39;default&#39;: {
+        &#39;ENGINE&#39;: &#39;django.db.backends.sqlite3&#39;,
+        &#39;NAME&#39;: BASE_DIR / &#39;db.sqlite3&#39;,
+    }
+}
+</code></pre>
+			</div>
+			<br />
+			<ul>
+				<li>
+					Define o banco de dados para o projeto, incluindo tipo e configura&ccedil;&otilde;es espec&iacute;ficas de conex&atilde;o. O Django suporta SQLite, PostgreSQL, MySQL e outros bancos.</li>
+				<li>
+					<div data-end="565" data-start="532">
+						<strong>📄 O que significa cada item?</strong></div>
+					<p data-end="582" data-start="567">
+						✅ <code data-end="580" data-start="569">&#39;default&#39;</code></p>
+					<blockquote data-end="717" data-start="583">
+						<p data-end="717" data-start="585">
+							A configura&ccedil;&atilde;o padr&atilde;o de banco de dados.<br data-end="628" data-start="625" />
+							Voc&ecirc; pode ter outros bancos adicionais se quiser, mas a maioria dos projetos usa s&oacute; um.</p>
+					</blockquote>
+					<p data-end="738" data-start="724">
+						✅ <code data-end="736" data-start="726">&#39;ENGINE&#39;</code></p>
+					<blockquote data-end="784" data-start="739">
+						<p data-end="784" data-start="741">
+							Define qual banco ser&aacute; usado. Exemplos:</p>
+					</blockquote>
+					<ul style="margin-left: 40px;">
+						<li data-end="836" data-start="787">
+							<code data-end="817" data-start="787">&#39;django.db.backends.sqlite3&#39;</code> &rarr; SQLite (padr&atilde;o).</li>
+						<li data-end="886" data-start="839">
+							<code data-end="872" data-start="839">&#39;django.db.backends.postgresql&#39;</code> &rarr; PostgreSQL.</li>
+						<li data-end="926" data-start="889">
+							<code data-end="917" data-start="889">&#39;django.db.backends.mysql&#39;</code> &rarr; MySQL.</li>
+						<li data-end="968" data-start="929">
+							<code data-end="958" data-start="929">&#39;django.db.backends.oracle&#39;</code> &rarr; Oracle.</li>
+					</ul>
+				</li>
+			</ul>
+			<div>
+				<p data-end="987" data-start="975" style="margin-left: 40px;">
+					✅ <code data-end="985" data-start="977">&#39;NAME&#39;</code></p>
+				<blockquote data-end="1079" data-start="988">
+					<p data-end="1079" data-start="990" style="margin-left: 40px;">
+						Para SQLite &rarr; caminho do arquivo <code data-end="1033" data-start="1023">.sqlite3</code> onde os dados ser&atilde;o salvos.<br data-end="1064" data-start="1061" />
+						Aqui ele usa:</p>
+				</blockquote>
+			</div>
+			<h4>
+				&nbsp;</h4>
+			<h4>
+				AUTH_PASSWORD_VALIDATORS</h4>
+			<div>
+				<pre>
+<code># Password validation
+# https://docs.djangoproject.com/en/4.1/ref/settings/#auth-password-validators
+
+AUTH_PASSWORD_VALIDATORS = [
+    {
+        &#39;NAME&#39;: &#39;django.contrib.auth.password_validation.UserAttributeSimilarityValidator&#39;,
+    },
+    {
+        &#39;NAME&#39;: &#39;django.contrib.auth.password_validation.MinimumLengthValidator&#39;,
+    },
+    {
+        &#39;NAME&#39;: &#39;django.contrib.auth.password_validation.CommonPasswordValidator&#39;,
+    },
+    {
+        &#39;NAME&#39;: &#39;django.contrib.auth.password_validation.NumericPasswordValidator&#39;,
+    },
+]
+
+</code></pre>
+			</div>
+			<ul>
+				<li>
+					&nbsp;&Eacute; uma lista de validadores de senha que o Django usa para garantir que os usu&aacute;rios criem senhas seguras.</li>
+				<li data-end="867" data-start="793">
+					Quando algu&eacute;m cadastra ou altera a senha, esses validadores s&atilde;o aplicados.</li>
+			</ul>
+			<h3 data-end="899" data-start="874" style="margin-left: 40px;">
+				📄 O que faz cada um?</h3>
+			<ul>
+				<li style="margin-left: 40px;">
+					✅ <strong data-end="941" data-start="903"><code data-end="939" data-start="905">UserAttributeSimilarityValidator :&nbsp;</code></strong>Impede que a senha seja muito parecida com informa&ccedil;&otilde;es do usu&aacute;rio (como nome, email, etc.).</li>
+				<li style="margin-left: 40px;">
+					✅ <strong data-end="1067" data-start="1039"><code data-end="1065" data-start="1041">MinimumLengthValidator:&nbsp;</code></strong>Exige que a senha tenha um comprimento m&iacute;nimo (por padr&atilde;o, 8 caracteres &mdash; mas voc&ecirc; pode configurar).</li>
+				<li style="margin-left: 40px;">
+					✅ <strong data-end="1203" data-start="1174"><code data-end="1201" data-start="1176">CommonPasswordValidator:&nbsp;</code></strong>Bloqueia senhas muito comuns (como <code data-end="1249" data-start="1241">123456</code>, <code data-end="1261" data-start="1251">password</code>, etc.), comparando com uma lista interna.</li>
+				<li style="margin-left: 40px;">
+					✅ <strong data-end="1337" data-start="1307"><code data-end="1335" data-start="1309">NumericPasswordValidator:&nbsp;</code></strong>Impede que a senha seja apenas n&uacute;meros.</li>
+			</ul>
+			<p data-end="867" data-start="793">
+				&nbsp;</p>
+			<h4>
+				LANGUAGE_CODE e TIME_ZONE:</h4>
+			<div>
+				LANGUAGE_CODE = &#39;pt-br&#39;</div>
+			<div>
+				TIME_ZONE = &#39;America/Sao_Paulo&#39;</div>
+			<div>
+				Define o idioma e o fuso hor&aacute;rio do projeto, influenciando como o Django exibe datas, hor&aacute;rios e formata&ccedil;&atilde;o de textos.</div>
+			<div>
+				&nbsp;</div>
+			<h4>
+				STATIC_URL e MEDIA_URL:</h4>
+			<div>
+				STATIC_URL = &#39;/static/&#39;</div>
+			<div>
+				MEDIA_URL = &#39;/media/&#39;</div>
+			<div>
+				Configura as URLs para acessar arquivos est&aacute;ticos e de m&iacute;dia.</div>
 </div>
 
 {% endblock titudos %}

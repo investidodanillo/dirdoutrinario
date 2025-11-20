@@ -1,0 +1,216 @@
+{% extends 'autenticacao\login_required\titulos\base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+<div class="container">
+    <h1>
+			P&aacute;gina p&uacute;blica</h1>
+		<p>
+			P&aacute;gina p&uacute;blica acess&iacute;vel pela URL a qualquer pessoa.</p>
+		<div>
+			<pre>
+<u>#aplicativo\views\autenticacao\login_requiredAutenticacaoView.py</u>
+<code>
+#aplicativo\views\autenticacao\login_requiredAutenticacaoView.py
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+
+# P&aacute;gina p&uacute;blica (ponto inicial)
+def pagina1(request):
+    return render(request, &#39;autenticacao/login_required/titulos/pagina1.html&#39;)
+</code>
+</pre>
+		</div>
+		<hr />
+		<h2>
+			Direcionamento para login e &aacute;rea restrita</h2>
+		<div>
+			<p>
+				<a href="{% url 'autenticacao:login_required_pagina3' %}">Ir para a p&aacute;gina restrita</a></p>
+			<p>
+				Esta p&aacute;gina n&atilde;o ser&aacute; acess&iacute;vel porque a views est&aacute; protegida por&nbsp;@login_required.&nbsp;Se o usu&aacute;rio n&atilde;o estiver autenticado, ele ser&aacute; redirecionado para a p&aacute;gina de login.&nbsp;</p>
+			<ul>
+				<li>
+					Se&nbsp;<strong>n&atilde;o</strong>&nbsp;estiver autenticado &rarr; redireciona automaticamente para&nbsp;LOGIN_URL&nbsp;(definido no&nbsp;settings.py).</li>
+			</ul>
+			<p>
+				<a href="{% url 'autenticacao:login_required_pagina2' %}">Login</a></p>
+			<p>
+				Pagina de login</p>
+			<div>
+				&nbsp;</div>
+		</div>
+		<p>
+			&nbsp;</p>
+
+<a href="http://127.0.0.1:8000/login_required_pagina1/">http://127.0.0.1:8000/login_required_pagina1/</a><br>
+<h1>P&aacute;gina de login</h1>
+		<form method="post">
+			{% csrf_token %} {{ form.as_p }}<button type="submit">Entrar</button></form>
+		<div>
+			As p&aacute;ginas protegidas por @login_required ser&atilde;o redirecionadas para esta p&aacute;gina.</div>
+		<ul>
+			<li>
+				O redirecionamento ocorre conforme LOGIN_URL (definido no settings.py).</li>
+		</ul>
+    <hr />
+    <h2>urlpatterns de views prontas do Django</h2>
+		<p>
+			P&aacute;gina de login usando as views prontas do Django. Neste caso, basta importar xxx e usar a urlpatterns.</p>
+		<div>
+			<pre>
+<u>aplicativo\urls\AutenticacaoUrls.py</u>
+<code>
+from django.urls import path
+from aplicativo.views.autenticacao import login_requiredAutenticacaoView as views
+from django.contrib.auth import views as auth_views
+
+app_name = &#39;autenticacao&#39;
+urlpatterns = [
+    path(&#39;login_required_pagina2/&#39;, auth_views.LoginView.as_view(template_name=&#39;autenticacao/login_required/titulos/pagina2.html&#39;), name=&#39;login_required_pagina2&#39;),
+
+</code>
+</pre>
+		</div>
+		<p>
+      <hr />
+			<h2>Pagina com o formul&aacute;rio para autentica&ccedil;&atilde;o.</h2></p>
+		<div>
+			<pre>
+<u>aplicativo\templates\autenticacao\login_required\titulos\pagina2.html</u>
+<code>
+&lt;form method=&quot;post&quot;&gt;
+&#123;% csrf_token %&#125; 
+&#123;&#123; form.as_p &#125;&#125;
+&lt;button type=&quot;submit&quot;&gt;Entrar&lt;/button&gt;&lt;/form&gt;
+
+</code>
+</pre>
+		</div>
+		<p>
+			&nbsp;</p>
+            <a href="http://127.0.0.1:8000/login_required_pagina2/">http://127.0.0.1:8000/login_required_pagina2/</a><br>
+<h1>
+			P&aacute;gina 3 - Restrita</h1>
+		<p>
+			Esta p&aacute;gina &eacute; restrita. Somente quem fez login consegue acessar.</p>
+		<p>
+			Bem-vindo, {{ user.username }}!</p>
+		<form action="{% url 'autenticacao:logout' %}" method="post">
+			{% csrf_token %}<button type="submit">Sair</button></form>
+		<p>
+			Esta pagina &eacute; restrita pelo&nbsp;<strong>login_required</strong></p>
+		<hr />
+		<h3>
+			@login_required</h3>
+		<p>
+			O decorator&nbsp;<strong>login_required</strong>&nbsp;&eacute; usado para garantir que uma determinada view seja acess&iacute;vel apenas por usu&aacute;rios autenticados.</p>
+		<div>
+			<pre>
+<u>aplicativo\views\autenticacao\login_requiredAutenticacaoView.py</u>
+<code>
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+
+@login_required
+def pagina3(request):
+    return render(request, &#39;autenticacao/login_required/titulos/pagina3.html&#39;)</code>
+</pre>
+		</div>
+		<p>
+			&nbsp;</p>
+		<hr />
+		<h2>
+			A urlpatterns</h2>
+		<p>
+			A urlpatterns &eacute; comum.&nbsp;</p>
+		<div>
+			<pre>
+<u>#aplicativo\urls\AutenticacaoUrls.py</u>
+<code>
+from django.urls import path
+from aplicativo.views.autenticacao import login_requiredAutenticacaoView as views
+from django.contrib.auth import views as auth_views
+
+app_name = &#39;autenticacao&#39;
+
+urlpatterns = [
+
+path(&#39;login_required_pagina3/&#39;, views.pagina3, name=&#39;login_required_pagina3&#39;),  # 
+]
+</code>
+</pre>
+		</div>
+		<hr />
+		<p style="box-sizing: border-box;">
+			Se&nbsp;<strong data-end="904" data-start="897" style="box-sizing: border-box; color: rgb(192, 57, 43); font-weight: bold;">n&atilde;o</strong>&nbsp;estiver autenticado &rarr; redireciona automaticamente para&nbsp;<code data-end="971" data-start="960" style="box-sizing: border-box; font-family: &quot;Courier New&quot;, Courier, monospace; font-size: inherit;">LOGIN_URL</code>&nbsp;(definido no&nbsp;<code data-end="998" data-start="985" style="box-sizing: border-box; font-family: &quot;Courier New&quot;, Courier, monospace; font-size: inherit;">settings.py</code>).</p>
+		<p style="box-sizing: border-box;">
+			O url do navegador constar&aacute; com o parametro NEXT.</p>
+		<p style="box-sizing: border-box; margin-left: 40px;">
+			http://127.0.0.1:8000/login_required_pagina2/?next=/login_required_pagina3/</p>
+            <br>
+<a href="http://127.0.0.1:8000/login_required_pagina2/">http://127.0.0.1:8000/login_required_pagina2/</a><br>
+
+<a href="http://127.0.0.1:8000/login_required_pagina2/?next=/login_required_pagina3">http://127.0.0.1:8000/login_required_pagina2/?next=/login_required_pagina3/</a>
+
+<h1>
+			logout:&nbsp; P&aacute;gina 4</h1>
+		<p>
+			Esta p&aacute;gina tem a fun&ccedil;&atilde;o de&nbsp;logout.</p>
+		<ul>
+			<li>
+				o link de&nbsp;logout pode n&atilde;o funcionar, ent&atilde;o o formul&aacute;rio com o bot&atilde;o para&nbsp;logout foi incluso.&nbsp;</li>
+			<li>
+				Ao clicar em&nbsp;logout, o sistema redireciona para LOGOUT_REDIRECT_URL</li>
+		</ul>
+		<p>
+			<a href="{% url 'autenticacao:login_required_pagina3' %}">Ir para p&aacute;gina restrita</a></p>
+		<p>
+			<a href="{% url 'autenticacao:logout' %}">Logout</a></p>
+		<form action="{% url 'autenticacao:logout' %}" method="post">
+			{% csrf_token %}<button type="submit">Sair</button></form>
+		<p>
+			&nbsp;</p>
+            <hr />
+		<p>
+			<u>aplicativo\views\autenticacao\login_requiredAutenticacaoView.py</u></p>
+		<div>
+            
+			<pre>
+<code>
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+
+def pagina3(request):
+    return render(request, &#39;autenticacao/login_required/titulos/pagina4.html&#39;)
+
+</code>
+</pre>
+<hr />
+		</div>
+        <div>
+             <p>Ao clicar em logout, o sistema redireciona para LOGOUT_REDIRECT_URL</p>
+<pre>
+<u>projeto\settings.py</u>
+<code>
+# Página de login (usada quando o usuário tenta acessar algo protegido)
+LOGIN_URL = 'autenticacao:login_required_pagina2'
+
+# Para onde o usuário é redirecionado depois do login bem sucedido
+LOGIN_REDIRECT_URL = 'autenticacao:login_required_pagina4'
+
+# Para onde o usuário vai depois do logout
+LOGOUT_REDIRECT_URL = 'autenticacao:login_required_pagina5'
+
+</code>
+</pre>
+</div>
+		<p>
+			&nbsp;</p>
+<a href="http://127.0.0.1:8000/login_required_pagina4/">http://127.0.0.1:8000/login_required_pagina4/</a><br>
+
+<h1>Você saiu do sistema</h1>
+<p><a href="{% url 'autenticacao:login_required_pagina2' %}">Fazer login novamente</a></p>
+<a href="http://127.0.0.1:8000/login_required_pagina5/">http://127.0.0.1:8000/login_required_pagina5/</a>
+
+{% endblock titudos %}

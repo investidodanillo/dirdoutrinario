@@ -1,6 +1,6 @@
 #dirprojeto\aplicativo\urls\Assunto01Urls.py
 from django.urls import path
-from aplicativo.views.introducao.introducaoView import introducao_index, introducao_inicio, introducao_projeto, introducao_aplicativo
+from aplicativo.views.introducao.introducaoView import introducao_index, introducao_inicio, introducao_projeto, introducao_aplicativo, introducao_ecosistema
 
 from aplicativo.views.introducao.diretoriosView import introducao_EstruturaModularDependencias, introducao_diretorios_inicio, introducao_EstruturaModularDependencias_diretorios, introducao_EstruturaModularDependencias_diretoriosII
 from aplicativo.views.introducao.settingsView import introducao_Settings_inicio, introducao_Settings_settingsprojeto
@@ -16,6 +16,7 @@ urlpatterns = [
 
     path('introducao_projeto/', introducao_projeto, name='introducao_projeto'),
     path('introducao_aplicativo/', introducao_aplicativo, name='introducao_aplicativo'),
+    path('introducao_ecosistema/', introducao_ecosistema, name= 'introducao_ecosistema'),
 
     #Estrutura Modular e Gestão de Dependências
     path('introducao_diretorios_inicio/',introducao_diretorios_inicio, name='introducao_diretorios_inicio' ),
@@ -36,6 +37,7 @@ urlpatterns = [
     #Gestão
     path('introducao_Gestao_inicio/', introducao_Gestao_inicio, name='introducao_Gestao_inicio'),
     path('Gestao_Tenancy/', Gestao_Tenancy, name='Gestao_Tenancy'),
+
 
 ]
 

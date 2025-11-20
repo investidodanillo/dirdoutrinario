@@ -1,0 +1,370 @@
+
+{% extends 'servidor/PostgreSQL/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+
+{% block titudos %}
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+<div class="container">
+<h1>
+			(I) Manuten&ccedil;&atilde;o de Banco em um ERP</h1>
+		<p>
+			<strong>Objetivo central:</strong>&nbsp;Garantir&nbsp;<strong>disponibilidade</strong>,&nbsp;<strong>integridade</strong>&nbsp;e&nbsp;<strong>recupera&ccedil;&atilde;o r&aacute;pida</strong>&nbsp;do m&oacute;dulo cont&aacute;bil/folha/DP.</p>
+		<h3>
+			Manuten&ccedil;&atilde;o de Banco em um ERP</h3>
+		<table>
+			<thead>
+				<tr>
+					<th data-col-size="sm" style="border-color: rgb(102, 102, 0); background-color: rgb(255, 102, 0);">
+						Conceito</th>
+					<th data-col-size="lg" style="border-color: rgb(102, 102, 0); background-color: rgb(255, 102, 0);">
+						Significado no ERP</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th data-col-size="sm" style="border-color: rgb(102, 255, 0); background-color: rgb(255, 255, 0);">
+						<strong>Backup</strong></th>
+					<th data-col-size="lg" style="border-color: rgb(102, 255, 0); background-color: rgb(255, 255, 0);">
+						C&oacute;pia idempotente do estado atual do banco &rarr; ponto de recupera&ccedil;&atilde;o</th>
+				</tr>
+				<tr>
+					<th data-col-size="sm" style="border-color: rgb(102, 255, 0); background-color: rgb(255, 255, 0);">
+						<strong>Restore</strong></th>
+					<th data-col-size="lg" style="border-color: rgb(102, 255, 0); background-color: rgb(255, 255, 0);">
+						Recriar o estado do banco a partir de um backup &rarr; volta no tempo</th>
+				</tr>
+				<tr>
+					<th data-col-size="sm" style="border-color: rgb(102, 255, 0); background-color: rgb(255, 255, 0);">
+						<strong>Monitoramento</strong></th>
+					<th data-col-size="lg" style="border-color: rgb(102, 255, 0); background-color: rgb(255, 255, 0);">
+						Verificar continuamente se o banco est&aacute;&nbsp;<strong>vivo</strong>,&nbsp;<strong>respondendo</strong>&nbsp;e&nbsp;<strong>saud&aacute;vel</strong></th>
+				</tr>
+				<tr>
+					<th data-col-size="sm" style="border-color: rgb(102, 255, 0); background-color: rgb(255, 255, 0);">
+						<strong>Rota&ccedil;&atilde;o</strong></th>
+					<th data-col-size="lg" style="border-color: rgb(102, 255, 0); background-color: rgb(255, 255, 0);">
+						Gerenciar ciclo de vida dos backups (manter recente, descartar antigo)</th>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			Resumo em 3 Pilares</h3>
+		<table border="0" cellpadding="0" cellspacing="0" style="width:1011px;" width="1010">
+			<colgroup>
+				<col />
+				<col />
+				<col />
+				<col />
+			</colgroup>
+			<tbody>
+				<tr height="23">
+					<td style="height: 23px; width: 132px; background-color: rgb(255, 153, 0); border-color: rgb(102, 153, 0);">
+						PILAR</td>
+					<td style="width: 132px; height: 23px; background-color: rgb(255, 153, 0); border-color: rgb(102, 153, 0);">
+						SCRIPTS</td>
+					<td style="width: 132px; height: 23px; background-color: rgb(255, 153, 0); border-color: rgb(102, 153, 0);">
+						OBJETIVO</td>
+					<td style="width: 132px; height: 23px; background-color: rgb(255, 153, 0); border-color: rgb(102, 153, 0);">
+						<div>
+							COMO FUNCIONA</div>
+					</td>
+				</tr>
+				<tr height="72">
+					<td style="height: 23px; width: 132px; background-color: rgb(255, 255, 0); border-color: rgb(102, 255, 0);">
+						Preserva&ccedil;&atilde;o</td>
+					<td style="width: 132px; height: 23px; background-color: rgb(255, 255, 0); border-color: rgb(102, 255, 0);">
+						backup.sh</td>
+					<td style="width: 132px; height: 23px; background-color: rgb(255, 255, 0); border-color: rgb(102, 255, 0);">
+						Criar ponto de recupera&ccedil;&atilde;o. Faz c&oacute;pias autom&aacute;ticas do banco de dados PostgreSQL</td>
+					<td style="width: 132px; height: 23px; background-color: rgb(255, 255, 0); border-color: rgb(102, 255, 0);">
+						<div>
+							Executado diariamente (viacron), gera um snapshot bin&aacute;rio do banco usando pg_dump -F c.</div>
+					</td>
+				</tr>
+				<tr height="48">
+					<td style="height: 23px; width: 132px; background-color: rgb(255, 255, 0); border-color: rgb(102, 255, 0);">
+						Recupera&ccedil;&atilde;o</td>
+					<td style="width: 132px; height: 23px; background-color: rgb(255, 255, 0); border-color: rgb(102, 255, 0);">
+						restore.sh</td>
+					<td style="width: 132px; height: 23px; background-color: rgb(255, 255, 0); border-color: rgb(102, 255, 0);">
+						Voltar ao ponto conhecido.&nbsp;Restaura um backup em caso de falha ou perda de dados</td>
+					<td style="width: 132px; height: 23px; background-color: rgb(255, 255, 0); border-color: rgb(102, 255, 0);">
+						<div data-spm-anchor-id="a2ty_o01.29997173.0.i69.51b3c921MEmR2e">
+							Pode ser executado a cada 5&ndash;10 minutos (viacron) para verificar se o PostgreSQL responde.</div>
+					</td>
+				</tr>
+				<tr height="72">
+					<td style="height: 23px; width: 132px; background-color: rgb(255, 255, 0); border-color: rgb(102, 255, 0);">
+						Vigil&acirc;ncia</td>
+					<td style="width: 132px; height: 23px; background-color: rgb(255, 255, 0); border-color: rgb(102, 255, 0);">
+						monitor.sh</td>
+					<td style="width: 132px; height: 23px; background-color: rgb(255, 255, 0); border-color: rgb(102, 255, 0);">
+						Detectar falhas antes do usu&aacute;rio.&nbsp;Testa se o banco est&aacute; saud&aacute;vel e acess&iacute;vel</td>
+					<td style="width: 132px; height: 23px; background-color: rgb(255, 255, 0); border-color: rgb(102, 255, 0);">
+						<div>
+							Usado manualmente por voc&ecirc; (ou por um operador) para restaurar um backup espec&iacute;fico em caso de corrup&ccedil;&atilde;o, erro humano ou falha de hardware.</div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<p>
+			<span style="white-space-collapse: preserve;">Os tr&ecirc;s scripts formam um </span><strong style="white-space-collapse: preserve;">sistema de governan&ccedil;a de dados</strong><span style="white-space-collapse: preserve;"> minimalista, mas completo, para um ERP em produ&ccedil;&atilde;o com </span><strong style="white-space-collapse: preserve;">1 GB de RAM</strong><span style="white-space-collapse: preserve;">. </span>No projeto ERP modular em Django, os scripts dentro de&nbsp;<code>scripts/</code>&nbsp;t&ecirc;m o papel de rotinas administrativas automatizadas. Eles reduzem risco e aumentam a previsibilidade da manuten&ccedil;&atilde;o em produ&ccedil;&atilde;o.</p>
+
+			<h2>
+				Estrutura de Diret&oacute;rios no VPS (Produ&ccedil;&atilde;o)</h2>
+<div>
+<pre>
+<code>
+/root/
+├─ erp_project/
+│ ├── apps/
+│ │   ├── contabil/
+│ │   ├── folha_pagamento/
+│ │   └── departamento_pessoal/
+│ ├── core/
+│ ├── scripts/                     ← VERSIONADOS NO GIT
+│ │   ├── __init__.py              ← (opcional, para import)
+│ │   ├── backup.sh
+│ │   ├── restore.sh
+│ │   ├── monitor.sh
+│ │   └── README.md                ← Documentação dos scripts
+│ ├── docker/
+│ ├── settings/
+│ ├── .gitignore
+│ ├── .env.example                 ← Modelo de variáveis
+│ ├── docker-compose.yml
+│ ├── manage.py
+│ └── requirements.txt
+└── backups/                    ← Fora do projeto! (não versionado, só dados)
+</code>
+</pre>
+</div>
+			<p>
+				Boa pr&aacute;tica: backups/ fica fora do diret&oacute;rio do projeto, evitando risco de exposi&ccedil;&atilde;o acidental (ex: erro em configura&ccedil;&atilde;o do Nginx).</p>
+			<div>
+				<h1>
+					(II) backup.sh</h1>
+				<ul>
+					<li>
+						<code>backup.sh</code>&nbsp;&eacute; o pilar da sua estrat&eacute;gia de recupera&ccedil;&atilde;o.</li>
+					<li>
+						Ele &eacute;&nbsp;<strong>leve, seguro, automatiz&aacute;vel e test&aacute;vel</strong>&nbsp;&mdash; perfeito para 1 GB de RAM.</li>
+					<li>
+						<strong>Nunca confie s&oacute; no backup</strong>: combine com&nbsp;<strong>monitoramento cont&iacute;nuo</strong>&nbsp;(<code>monitor.sh</code>) e&nbsp;<strong>procedimentos claros de recupera&ccedil;&atilde;o</strong>&nbsp;(<code>restore.sh</code>).</li>
+					<li>
+						<strong>Documente tudo</strong>&nbsp;no&nbsp;<code>scripts/README.md</code>&nbsp;para voc&ecirc; ou outro administrador.</li>
+				</ul>
+						<p data-end="1534" data-start="1435">
+			<strong data-end="1448" data-start="1435">Objetivo:</strong> criar backups autom&aacute;ticos do banco de dados PostgreSQL dentro de um container Docker.</p>
+		<p data-end="1562" data-start="1536">
+			<strong data-end="1562" data-start="1536">Conceitos importantes:</strong></p>
+		<ul>
+			<li data-end="1781" data-start="1566">
+				<code data-end="1579" data-start="1566">pg_dump -Fc</code>:&nbsp;Gera um <em data-end="1609" data-start="1593">backup bin&aacute;rio</em> (formato custom <code data-end="1633" data-start="1626">.dump</code>), ideal para restaura&ccedil;&atilde;o eficiente e completa.&nbsp;&Eacute; prefer&iacute;vel ao SQL puro porque mant&eacute;m a estrutura de &iacute;ndices, constraints, owners e permiss&otilde;es.</li>
+			<li data-end="1922" data-start="1785">
+				<code data-end="1791" data-start="1785">gzip</code>:&nbsp;Compacta o arquivo <code data-end="1823" data-start="1816">.dump</code>, reduzindo cerca de <strong data-end="1862" data-start="1844">70% do tamanho</strong> &mdash; essencial em VPS com pouco espa&ccedil;o (como o seu, de 50 GB).</li>
+			<li data-end="2079" data-start="1926">
+				<code data-end="1950" data-start="1926">find -mtime +7 -delete</code>:&nbsp;Remove backups com mais de 7 dias &rarr; implementa <strong data-end="2036" data-start="2003">rota&ccedil;&atilde;o autom&aacute;tica de backups</strong>, evitando ac&uacute;mulo e desperd&iacute;cio de espa&ccedil;o.</li>
+			<li data-end="2283" data-start="2083">
+				<code data-end="2102" data-start="2083">set -euo pipefail</code>:&nbsp;Garante que o script pare imediatamente em caso de erro e que nenhuma vari&aacute;vel n&atilde;o definida seja usada.</li>
+			<li data-end="2283" data-start="2083">
+				Essa pr&aacute;tica aumenta a <strong data-end="2270" data-start="2239">seguran&ccedil;a e previsibilidade</strong> da execu&ccedil;&atilde;o.</li>
+		</ul>
+		<p data-end="2405" data-start="2285">
+			<strong data-end="2299" data-start="2285">Em resumo:</strong><br data-end="2302" data-start="2299" />
+			O <code data-end="2315" data-start="2304">backup.sh</code> protege o sistema contra perdas acidentais, ataques, falhas de hardware ou erros humanos.</p>
+				<div>
+					<pre>
+<code>
+#!/bin/bash
+# backup.sh - Backup inteligente do PostgreSQL (local ou Docker)
+
+set -e
+
+# Diretórios e variáveis básicas
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+BACKUP_DIR="${BACKUP_DIR:-/root/backups}"
+mkdir -p "$BACKUP_DIR"
+
+# Log
+BACKUP_LOG="$BACKUP_DIR/backup.log"
+log() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$BACKUP_LOG"
+}
+
+# Carrega variáveis do .env
+if [ -f "$PROJECT_DIR/.env" ]; then
+    source "$PROJECT_DIR/.env"
+elif [ -f "$PROJECT_DIR/.env.example" ]; then
+    log "AVISO: usando .env.example"
+    source "$PROJECT_DIR/.env.example"
+else
+    log "ERRO: Nenhum arquivo .env encontrado"
+    exit 1
+fi
+
+# Configurações do banco
+DB_NAME="${DB_NAME:-meubanco}"
+DB_USER="${DB_USER:-meuusuario}"
+DB_PASSWORD="${DB_PASSWORD:-minhasenha}"
+DB_HOST="${DB_HOST:-localhost}"
+DB_PORT="${DB_PORT:-5432}"
+DOCKER_CONTAINER="${DOCKER_CONTAINER:-psql}"
+
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+BACKUP_FILE="$BACKUP_DIR/backup_${DB_NAME}_${TIMESTAMP}.sql.gz"
+
+log "=== INICIANDO BACKUP ERP ==="
+log "Projeto: $PROJECT_DIR"
+log "Backup destino: $BACKUP_FILE"
+
+# Detecta container PostgreSQL
+if docker ps --format '{{.Names}}' | grep -q "^${DOCKER_CONTAINER}$"; then
+    log "Banco detectado no Docker container: ${DOCKER_CONTAINER}"
+    docker exec -e PGPASSWORD="$DB_PASSWORD" "$DOCKER_CONTAINER" pg_dump \
+        -U "$DB_USER" "$DB_NAME" | gzip > "$BACKUP_FILE"
+else
+    # Banco local
+    log "Banco detectado localmente. Iniciando backup..."
+    if ! command -v pg_dump &>/dev/null; then
+        log "ERRO: pg_dump não encontrado. Instale postgresql-client"
+        exit 1
+    fi
+
+    PGPASSWORD="$DB_PASSWORD" pg_dump -h "$DB_HOST" -p "$DB_PORT" \
+        -U "$DB_USER" "$DB_NAME" | gzip > "$BACKUP_FILE"
+fi
+
+# Tamanho e retenção
+FILE_SIZE=$(du -h "$BACKUP_FILE" | cut -f1)
+log "Backup concluído: $BACKUP_FILE ($FILE_SIZE)"
+
+# Limpa backups antigos (7 dias)
+find "$BACKUP_DIR" -name "backup_${DB_NAME}_*.sql.gz" -type f -mtime +7 -delete
+log "Limpeza de backups antigos concluída"
+log "=== BACKUP FINALIZADO ==="
+
+</code>
+</pre>
+				</div>
+				<h2>
+					Deep Dive: backup.sh &mdash; Tudo que voc&ecirc; precisa saber</h2>
+				<h3>
+					O que ele faz?</h3>
+				<p>
+					Gera um <strong>backup bin&aacute;rio compactado</strong> do seu banco PostgreSQL usando <code>pg_dump -F c</code>, salva no host (<code>/root/backups/</code>) e mant&eacute;m apenas os &uacute;ltimos 7 dias.</p>
+				<h3>
+					Caracter&iacute;sticas do backup</h3>
+				<ul>
+					<li>
+						<strong>Formato</strong>: <code>custom</code> (<code>-F c</code>) &rarr; compacto, r&aacute;pido e ideal para restaura&ccedil;&atilde;o completa.</li>
+					<li>
+						<strong>Local</strong>: <code>/root/backups/erp_YYYYMMDD_HHMMSS.dump</code></li>
+					<li>
+						<strong>Autonomia</strong>: l&ecirc; as credenciais do <code>.env</code> do projeto &rarr; <strong>n&atilde;o h&aacute; senhas no script</strong>.</li>
+					<li>
+						<strong>Seguran&ccedil;a</strong>: usa <code>.pgpass</code> tempor&aacute;rio com permiss&otilde;es <code>600</code>.</li>
+					<li>
+						<strong>Limpeza autom&aacute;tica</strong>: remove backups com mais de 7 dias.</li>
+				</ul>
+				<h2>
+					Como usar:&nbsp;</h2>
+				<h4>
+					1. Execu&ccedil;&atilde;o manual (teste)</h4>
+				<pre>
+cd /root/erp_project
+./scripts/backup.sh
+</pre>
+				<p>
+					Verifique se o arquivo foi criado:</p>
+				<pre>
+ls -lh /root/backups/
+</pre>
+				<h4>
+					2. Automa&ccedil;&atilde;o com cron (produ&ccedil;&atilde;o)</h4>
+				<p>
+					Edite o crontab do root:</p>
+				<pre>
+sudo crontab -e
+</pre>
+				<p>
+					Adicione:</p>
+				<pre>
+# Backup di&aacute;rio &agrave;s 2h da manh&atilde;
+0 2 * * * /root/erp_project/scripts/backup.sh &gt;&gt; /var/log/erp-backup.log 2&gt;&amp;1
+</pre>
+				<p>
+					<strong>Dica:</strong> o redirecionamento (<code>&gt;&gt;</code>) cria um log para auditoria.</p>
+				<h4>
+					3. Verifica&ccedil;&atilde;o do log</h4>
+				<pre>
+tail -f /var/log/erp-backup.log
+</pre>
+				<h3>
+					Boas Pr&aacute;ticas Recomendadas</h3>
+				<ul>
+					<li>
+						<strong>N&atilde;o versionar <code>/root/backups/</code></strong>: backups s&atilde;o dados, n&atilde;o c&oacute;digo. Mantenha fora do Git.</li>
+					<li>
+						<strong>Proteger permiss&otilde;es do diret&oacute;rio de backups</strong>: <code>chmod 700 /root/backups</code> &rarr; s&oacute; root acessa.</li>
+					<li>
+						<strong>Testar restaura&ccedil;&atilde;o periodicamente</strong>: um backup n&atilde;o testado &eacute; apenas um arquivo. Fa&ccedil;a simula&ccedil;&otilde;es a cada 3 meses.</li>
+				</ul>
+				<h3>
+					Rotina Ideal de Backup para seu ERP Cont&aacute;bil</h3>
+				<ul>
+					<li>
+						<strong>Di&aacute;ria (2h)</strong>: <code>backup.sh</code> via cron &rarr; ponto de recupera&ccedil;&atilde;o di&aacute;rio.</li>
+					<li>
+						<strong>Semanal (domingo)</strong>: (Opcional) c&oacute;pia offline ou off-site (ex: envio criptografado para nuvem).</li>
+					<li>
+						<strong>Antes de deploy</strong>: execute <code>backup.sh</code> manualmente antes de atualizar o sistema.</li>
+					<li>
+						<strong>Ap&oacute;s falha grave</strong>: use <code>restore.sh</code> + notifique equipe.</li>
+				</ul>
+				<h3>
+					O que fazer se o backup falhar?</h3>
+				<ol>
+					<li>
+						Verifique o log: <code>cat /var/log/erp-backup.log</code></li>
+					<li>
+						Teste manualmente: <code>/root/erp_project/scripts/backup.sh</code></li>
+					<li>
+						Valide:
+						<ul>
+							<li>
+								O container <code>psql</code> est&aacute; rodando? (<code>docker ps</code>)</li>
+							<li>
+								O <code>.env</code> tem as vari&aacute;veis corretas?</li>
+							<li>
+								H&aacute; espa&ccedil;o em disco? (<code>df -h</code>)</li>
+						</ul>
+					</li>
+				</ol>
+				<h3>
+					Limita&ccedil;&otilde;es e Mitiga&ccedil;&otilde;es</h3>
+				<ul>
+					<li>
+						<strong>Perda total do VPS</strong>: fa&ccedil;a c&oacute;pias off-site (ex: script que envia backup criptografado para outro local 1x/semana).</li>
+					<li>
+						<strong>Erro humano na restaura&ccedil;&atilde;o</strong>: restaure primeiro em um banco de teste antes de sobrescrever produ&ccedil;&atilde;o.</li>
+					<li>
+						<strong>Backup corrompido</strong>: mantenha ao menos 3 c&oacute;pias rotativas (seu script j&aacute; mant&eacute;m 7 dias).</li>
+				</ul>
+			</div>
+		</div>
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

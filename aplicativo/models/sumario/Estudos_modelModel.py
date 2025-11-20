@@ -182,7 +182,13 @@ class TabelaEstudosTitulos(models.Model):
         default=False, 
         verbose_name="Escrita",         
         help_text="Marque se o conteúdo foi escrito ou resumido."
-    )    
+    )
+    libras = models.SmallIntegerField(
+        verbose_name="Número de Revisões",
+        default=0,
+        help_text="Treinar código com libras."
+    )
+
     feynman = models.BooleanField(        
         default=False, 
         verbose_name="Técnica de Feynman",        

@@ -1,0 +1,54 @@
+<h1>
+			logout:&nbsp; P&aacute;gina 4</h1>
+		<p>
+			Esta p&aacute;gina tem a fun&ccedil;&atilde;o de&nbsp;logout.</p>
+		<ul>
+			<li>
+				o link de&nbsp;logout pode n&atilde;o funcionar, ent&atilde;o o formul&aacute;rio com o bot&atilde;o para&nbsp;logout foi incluso.&nbsp;</li>
+			<li>
+				Ao clicar em&nbsp;logout, o sistema redireciona para LOGOUT_REDIRECT_URL</li>
+		</ul>
+		<p>
+			<a href="{% url 'autenticacao:login_required_pagina3' %}">Ir para p&aacute;gina restrita</a></p>
+		<p>
+			<a href="{% url 'autenticacao:logout' %}">Logout</a></p>
+		<form action="{% url 'autenticacao:logout' %}" method="post">
+			{% csrf_token %}<button type="submit">Sair</button></form>
+		<p>
+			&nbsp;</p>
+            <hr />
+		<p>
+			<u>aplicativo\views\autenticacao\login_requiredAutenticacaoView.py</u></p>
+		<div>
+            
+			<pre>
+<code>
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+
+def pagina3(request):
+    return render(request, &#39;autenticacao/login_required/titulos/pagina4.html&#39;)
+
+</code>
+</pre>
+<hr />
+		</div>
+        <div>
+             <p>Ao clicar em logout, o sistema redireciona para LOGOUT_REDIRECT_URL</p>
+<pre>
+<u>projeto\settings.py</u>
+<code>
+# Página de login (usada quando o usuário tenta acessar algo protegido)
+LOGIN_URL = 'autenticacao:login_required_pagina2'
+
+# Para onde o usuário é redirecionado depois do login bem sucedido
+LOGIN_REDIRECT_URL = 'autenticacao:login_required_pagina4'
+
+# Para onde o usuário vai depois do logout
+LOGOUT_REDIRECT_URL = 'autenticacao:login_required_pagina5'
+
+</code>
+</pre>
+</div>
+		<p>
+			&nbsp;</p>

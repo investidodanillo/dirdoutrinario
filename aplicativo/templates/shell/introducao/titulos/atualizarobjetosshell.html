@@ -5,38 +5,50 @@
 
     <div class="container">
         
-        <h1>
-			Atualizar Objetos</h1>
+        <h1>SHELL: Atualizar Objetos</h1>
 		<p>
 			Para atualizar um objeto, voc&ecirc; pode modificar os campos desejados e chamar o <strong>m&eacute;todo save()</strong> novamente:</p>
-<pre>
+        <pre>
 <u>TERMINAL</u>
 <U>python manage.py shell</U>
 <code>
-obj = MyModel.objects.get(id=1)
-obj.field1 = 'new_value'
-obj.save()
-
-            </code>
-        </pre>
+<span style="color: #00FF00;">obj</span> = <span style="color: #FF4500;">MyModel</span>.<span style="color: #00BFFF;">objects</span>.<span
+        style="color: #FFD700;">get</span>(<span style="color: #87CEFA;">id</span>=<span
+        style="color: #ADFF2F;">1</span>)
+<span style="color: #00FF00;">obj</span>.<span style="color: #87CEEB;">field1</span> = <span style="color: #FFA07A;">'new_value'</span>
+<span style="color: #00FF00;">obj</span>.<span style="color: #32CD32;">save</span>()
+</code>
+</pre>
 		<p>
 			Primeiro, buscamos o funcion&aacute;rio desejado</p>
 
-<pre>
+        <pre>
 <u>TERMINAL</u>
 <U>python manage.py shell</U>
 <code>
-# Primeiro, buscamos o funcionario desejado 
-funcionario = Funcionario 
-    .objetos 
-    .filter(id=13) 
-    .first()
+## Inicie o shell do Django
+<span style="color: #50FA7B;">python manage.py shell</span>
 
-# Alteramos seu sobrenome 
-funcionario.sobrenome = funcionario.sobrenome + " Albuquerque"
+# No shell:
+<span style="color: #8BE9FD;">from</span> <span style="color: #50FA7B;">app.models</span> <span style="color: #8BE9FD;">import</span> <span
+        style="color: #FF79C6;">Funcionario</span>  <span style="color: #6272A4;"># substitua 'app' pelo nome real do seu aplicativo</span>
 
-# Salvamos as alterações 
-funcionario.save()
+# Busca o funcionário com id 13
+<span style="color: #FF79C6;">funcionario</span> = <span style="color: #FF79C6;">Funcionario</span>.<span
+        style="color: #8BE9FD;">objects</span>.<span style="color: #FFB86C;">filter</span>(<span
+        style="color: #50FA7B;">id</span>=<span style="color: #BD93F9;">13</span>).<span
+        style="color: #FFB86C;">first</span>()
+
+# Verifica se o funcionário existe antes de alterar
+<span style="color: #8BE9FD;">if</span> <span style="color: #FF79C6;">funcionario</span>:
+    <span style="color: #FF79C6;">funcionario</span>.<span style="color: #50FA7B;">sobrenome</span> = <span
+        style="color: #FF79C6;">funcionario</span>.<span style="color: #50FA7B;">sobrenome</span> + <span
+        style="color: #F1FA8C;">" Albuquerque"</span>
+    <span style="color: #FF79C6;">funcionario</span>.<span style="color: #50FA7B;">save</span>()
+    <span style="color: #50FA7B;">print</span>(<span style="color: #F1FA8C;">"Sobrenome atualizado com sucesso."</span>)
+<span style="color: #8BE9FD;">else</span>:
+    <span style="color: #50FA7B;">print</span>(<span
+        style="color: #F1FA8C;">"Funcionário com id 13 não encontrado."</span>)
 </code>
 </pre>
 

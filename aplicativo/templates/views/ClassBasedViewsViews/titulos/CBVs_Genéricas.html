@@ -1,50 +1,12 @@
 {% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
 
-    
 
-    
-    {% block titudos %}
+{% block titudos %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-            
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
 <h1>
@@ -76,17 +38,22 @@
         <p>
             Renderiza um template simples. &Uacute;til para p&aacute;ginas est&aacute;ticas ou com conte&uacute;do m&iacute;nimo que n&atilde;o exige acesso ao banco de dados.</p>
         <pre>
-<code>
-from django.views.generic import TemplateView
+<code style="color: #ffffff;">
+<span style="color: #569cd6;">from</span> <span style="color: #ce9178;">django.views.generic</span> <span
+        style="color: #569cd6;">import</span> <span style="color: #4ec9b0;">TemplateView</span>
 
-class HomePageView(TemplateView):
-    template_name = &quot;home.html&quot;
+<span style="color: #569cd6;">class</span> <span style="color: #4ec9b0;">HomePageView</span>(<span
+        style="color: #4ec9b0;">TemplateView</span>):
+    <span style="color: #9cdcfe;">template_name</span> = <span style="color: #ce9178;">"home.html"</span>
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context[&#39;mensagem&#39;] = &#39;Bem-vindo &agrave; p&aacute;gina inicial!&#39;
-        return context
-    </code></pre>
+    <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">get_context_data</span>(<span
+        style="color: #9cdcfe;">self</span>, **<span style="color: #9cdcfe;">kwargs</span>):
+        <span style="color: #9cdcfe;">context</span> = <span style="color: #569cd6;">super</span>().<span
+        style="color: #dcdcaa;">get_context_data</span>(**<span style="color: #9cdcfe;">kwargs</span>)
+        <span style="color: #9cdcfe;">context</span>[<span style="color: #ce9178;">'mensagem'</span>] = <span
+        style="color: #ce9178;">'Bem-vindo à página inicial!'</span>
+        <span style="color: #569cd6;">return</span> <span style="color: #9cdcfe;">context</span>
+</code></pre>
     </li>
     <li>
         <h3>
@@ -94,14 +61,18 @@ class HomePageView(TemplateView):
         <p>
             Exibe os detalhes de um &uacute;nico objeto. Requer um modelo e um identificador (chave prim&aacute;ria ou slug) para buscar o objeto.</p>
         <pre>
-<code>
-from django.views.generic import DetailView
-from .models import Produto
+<code style="color: #ffffff;">
+<span style="color: #569cd6;">from</span> <span style="color: #ce9178;">django.views.generic</span> <span
+        style="color: #569cd6;">import</span> <span style="color: #4ec9b0;">DetailView</span>
+<span style="color: #569cd6;">from</span> <span style="color: #ce9178;">.models</span> <span style="color: #569cd6;">import</span> <span
+        style="color: #4ec9b0;">Produto</span>
 
-class ProdutoDetailView(DetailView):
-    model = Produto
-    context_object_name = &#39;produto&#39;
-    </code></pre>
+<span style="color: #569cd6;">class</span> <span style="color: #4ec9b0;">ProdutoDetailView</span>(<span
+        style="color: #4ec9b0;">DetailView</span>):
+    <span style="color: #569cd6;">model</span> = <span style="color: #4ec9b0;">Produto</span>
+    <span style="color: #9cdcfe;">context_object_name</span> = <span style="color: #ce9178;">'produto'</span>
+</code>
+        </pre>
     </li>
     <li>
         <h3>
@@ -109,16 +80,19 @@ class ProdutoDetailView(DetailView):
         <p>
             Exibe uma lista de objetos. Requer um modelo ou um QuerySet.</p>
         <pre>
-<code>
-from django.views.generic import ListView
-from .models import Postagem
+<code style="color: #ffffff; font-family: Consolas, 'Courier New', monospace; font-size: 14px;">
+<span style="color: #569cd6;">from</span> <span style="color: #dcdcdc;">django.views.generic</span> <span
+        style="color: #569cd6;">import</span> <span style="color: #4ec9b0;">ListView</span>
+<span style="color: #569cd6;">from</span> <span style="color: #dcdcdc;">.models</span> <span style="color: #569cd6;">import</span> <span
+        style="color: #4ec9b0;">Postagem</span>
 
-class PostagemListView(ListView):
-    model = Postagem
-    context_object_name = &#39;postagens&#39;
-    ordering = [&#39;-data_publicacao&#39;]
-    paginate_by = 10
-    </code></pre>
+<span style="color: #569cd6;">class</span> <span style="color: #4ec9b0;">PostagemListView</span>(<span
+        style="color: #4ec9b0;">ListView</span>):
+    <span style="color: #9cdcfe;">model</span> = <span style="color: #4ec9b0;">Postagem</span>
+    <span style="color: #9cdcfe;">context_object_name</span> = <span style="color: #ce9178;">'postagens'</span>
+    <span style="color: #9cdcfe;">ordering</span> = [<span style="color: #ce9178;">'-data_publicacao'</span>]
+    <span style="color: #9cdcfe;">paginate_by</span> = <span style="color: #b5cea8;">10</span>
+</code></pre>
     </li>
 </ul>
 <h2>
@@ -130,16 +104,20 @@ class PostagemListView(ListView):
         <p>
             Cria um novo objeto.</p>
         <pre>
-<code>
-from django.views.generic import CreateView
-from .models import Autor
-from .forms import AutorForm
+<code style="color: #dcdcdc; font-family: Consolas, 'Courier New', monospace; font-size: 14px;">
+<span style="color: #569cd6;">from</span> <span style="color: #ce9178;">django.views.generic</span> <span
+        style="color: #569cd6;">import</span> <span style="color: #4ec9b0;">CreateView</span>
+<span style="color: #569cd6;">from</span> <span style="color: #ce9178;">.models</span> <span style="color: #569cd6;">import</span> <span
+        style="color: #4ec9b0;">Autor</span>
+<span style="color: #569cd6;">from</span> <span style="color: #ce9178;">.forms</span> <span style="color: #569cd6;">import</span> <span
+        style="color: #4ec9b0;">AutorForm</span>
 
-class AutorCreateView(CreateView):
-    model = Autor
-    form_class = AutorForm
-    success_url = &#39;/autores/&#39;
-        </code></pre>
+<span style="color: #569cd6;">class</span> <span style="color: #4ec9b0;">AutorCreateView</span>(<span
+        style="color: #4ec9b0;">CreateView</span>):
+    <span style="color: #9cdcfe;">model</span> = <span style="color: #4ec9b0;">Autor</span>
+    <span style="color: #9cdcfe;">form_class</span> = <span style="color: #4ec9b0;">AutorForm</span>
+    <span style="color: #9cdcfe;">success_url</span> = <span style="color: #ce9178;">'/autores/'</span>
+</code></pre>
     </li>
     <li>
         <h3>
@@ -147,16 +125,20 @@ class AutorCreateView(CreateView):
         <p>
             Edita um objeto existente.</p>
         <pre>
-<code>
-from django.views.generic import UpdateView
-from .models import Livro
-from .forms import LivroForm
+<code style="color: #ffffff; font-family: Consolas, 'Courier New', monospace; font-size: 14px;">
+<span style="color: #569cd6;">from</span> <span style="color: #9cdcfe;">django.views.generic</span> <span
+        style="color: #569cd6;">import</span> <span style="color: #4ec9b0;">UpdateView</span>
+<span style="color: #569cd6;">from</span> <span style="color: #9cdcfe;">.models</span> <span style="color: #569cd6;">import</span> <span
+        style="color: #4ec9b0;">Livro</span>
+<span style="color: #569cd6;">from</span> <span style="color: #9cdcfe;">.forms</span> <span style="color: #569cd6;">import</span> <span
+        style="color: #4ec9b0;">LivroForm</span>
 
-class LivroUpdateView(UpdateView):
-    model = Livro
-    form_class = LivroForm
-    success_url = &#39;/livros/&#39;
-        </code></pre>
+<span style="color: #569cd6;">class</span> <span style="color: #4ec9b0;">LivroUpdateView</span>(<span
+        style="color: #4ec9b0;">UpdateView</span>):
+    <span style="color: #9cdcfe;">model</span> = <span style="color: #4ec9b0;">Livro</span>
+    <span style="color: #9cdcfe;">form_class</span> = <span style="color: #4ec9b0;">LivroForm</span>
+    <span style="color: #9cdcfe;">success_url</span> = <span style="color: #ce9178;">'/livros/'</span>
+</code></pre>
     </li>
     <li>
         <h3>
@@ -164,16 +146,21 @@ class LivroUpdateView(UpdateView):
         <p>
             Deleta um objeto.</p>
         <pre>
-<code>
-from django.views.generic import DeleteView
-from .models import Cliente
-from django.urls import reverse_lazy
+<code style="color: #ffffff; font-family: Consolas, 'Courier New', monospace; font-size: 14px;">
+<span style="color: #569cd6;">from</span> <span style="color: #dcdcaa;">django.views.generic</span> <span
+        style="color: #569cd6;">import</span> <span style="color: #4ec9b0;">DeleteView</span>
+<span style="color: #569cd6;">from</span> <span style="color: #dcdcaa;">.models</span> <span style="color: #569cd6;">import</span> <span
+        style="color: #4ec9b0;">Cliente</span>
+<span style="color: #569cd6;">from</span> <span style="color: #dcdcaa;">django.urls</span> <span
+        style="color: #569cd6;">import</span> <span style="color: #4ec9b0;">reverse_lazy</span>
 
-class ClienteDeleteView(DeleteView):
-    model = Cliente
-    success_url = reverse_lazy(&#39;lista_clientes&#39;)
-
-        </code></pre>
+<span style="color: #569cd6;">class</span> <span style="color: #4ec9b0;">ClienteDeleteView</span>(<span
+        style="color: #4ec9b0;">DeleteView</span>):
+    <span style="color: #dcdcaa;">model</span> = <span style="color: #4ec9b0;">Cliente</span>
+    <span style="color: #dcdcaa;">success_url</span> = <span style="color: #b5cea8;">reverse_lazy</span>(<span
+        style="color: #ce9178;">'lista_clientes'</span>)
+</code>
+        </pre>
     </li>
 </ul>
 <div>
@@ -186,55 +173,73 @@ class ClienteDeleteView(DeleteView):
     <code>FormView</code>:</h2>
 <p>
     Lida com formul&aacute;rios gen&eacute;ricos que n&atilde;o est&atilde;o necessariamente ligados a um modelo.</p>
-<pre>
-<code>
-from django.views.generic import FormView
-from .forms import ContatoForm
-from django.urls import reverse_lazy
-from django.http import HttpResponse
+        <pre>
+<code style="color: #ffffff; font-family: Consolas, 'Courier New', monospace; font-size: 14px;">
+<span style="color: #569cd6;">from</span> <span style="color: #4ec9b0;">django.views.generic</span> <span
+        style="color: #569cd6;">import</span> <span style="color: #4ec9b0;">FormView</span>
+<span style="color: #569cd6;">from</span> <span style="color: #4ec9b0;">.forms</span> <span style="color: #569cd6;">import</span> <span
+        style="color: #4ec9b0;">ContatoForm</span>
+<span style="color: #569cd6;">from</span> <span style="color: #4ec9b0;">django.urls</span> <span
+        style="color: #569cd6;">import</span> <span style="color: #4ec9b0;">reverse_lazy</span>
+<span style="color: #569cd6;">from</span> <span style="color: #4ec9b0;">django.http</span> <span
+        style="color: #569cd6;">import</span> <span style="color: #4ec9b0;">HttpResponse</span>
 
-class ContatoView(FormView):
-    template_name = &#39;contato.html&#39;
-    form_class = ContatoForm
-    success_url = reverse_lazy(&#39;contato_sucesso&#39;)
+<span style="color: #569cd6;">class</span> <span style="color: #4ec9b0;">ContatoView</span>(<span
+        style="color: #4ec9b0;">FormView</span>):
+    <span style="color: #9cdcfe;">template_name</span> = <span style="color: #ce9178;">'contato.html'</span>
+    <span style="color: #9cdcfe;">form_class</span> = <span style="color: #4ec9b0;">ContatoForm</span>
+    <span style="color: #9cdcfe;">success_url</span> = <span style="color: #4ec9b0;">reverse_lazy</span>(<span
+        style="color: #ce9178;">'contato_sucesso'</span>)
 
-    def form_valid(self, form):
-        nome = form.cleaned_data[&#39;nome&#39;]
-        email = form.cleaned_data[&#39;email&#39;]
-        mensagem = form.cleaned_data[&#39;mensagem&#39;]
-        return HttpResponse(&quot;Email enviado com sucesso&quot;)
-</code></pre>
+    <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">form_valid</span>(<span
+        style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">form</span>):
+        <span style="color: #9cdcfe;">nome</span> = <span style="color: #9cdcfe;">form</span>.<span
+        style="color: #dcdcaa;">cleaned_data</span>[<span style="color: #ce9178;">'nome'</span>]
+        <span style="color: #9cdcfe;">email</span> = <span style="color: #9cdcfe;">form</span>.<span
+        style="color: #dcdcaa;">cleaned_data</span>[<span style="color: #ce9178;">'email'</span>]
+        <span style="color: #9cdcfe;">mensagem</span> = <span style="color: #9cdcfe;">form</span>.<span
+        style="color: #dcdcaa;">cleaned_data</span>[<span style="color: #ce9178;">'mensagem'</span>]
+        <span style="color: #569cd6;">return</span> <span style="color: #4ec9b0;">HttpResponse</span>(<span
+        style="color: #ce9178;">"Email enviado com sucesso"</span>)
+</code>
+</pre>
 <h2>
     <code>RedirectView</code>:</h2>
 <p>
     Redireciona para outra URL.</p>
-<pre>
-<code>
-from django.views.generic import RedirectView
-from django.urls import reverse_lazy
+        <pre>
+<code style="color: #dcdcdc; font-family: Consolas, 'Courier New', monospace; font-size: 14px;">
+<span style="color: #569cd6;">from</span> <span style="color: #4ec9b0;">django.views.generic</span> <span
+        style="color: #569cd6;">import</span> <span style="color: #4ec9b0;">RedirectView</span>
+<span style="color: #569cd6;">from</span> <span style="color: #4ec9b0;">django.urls</span> <span
+        style="color: #569cd6;">import</span> <span style="color: #4ec9b0;">reverse_lazy</span>
 
-class MeuRedirectView(RedirectView):
-url = &#39;/nova_pagina/&#39;
+<span style="color: #569cd6;">class</span> <span style="color: #4ec9b0;">MeuRedirectView</span>(<span
+        style="color: #4ec9b0;">RedirectView</span>):
+    <span style="color: #9cdcfe;">url</span> = <span style="color: #ce9178;">'/nova_pagina/'</span>
 
-def get_redirect_url(self, *args, **kwargs):
-return super().get_redirect_url(*args, **kwargs)
-</code></pre>
+    <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">get_redirect_url</span>(<span
+        style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">*args</span>, <span style="color: #9cdcfe;">**kwargs</span>):
+        <span style="color: #569cd6;">return</span> <span style="color: #569cd6;">super</span>().<span
+        style="color: #dcdcaa;">get_redirect_url</span>(<span style="color: #9cdcfe;">*args</span>, <span
+        style="color: #9cdcfe;">**kwargs</span>)
+</code>
+</pre>
 <h2>
     &nbsp;</h2>
-<h2>
-    Conven&ccedil;&otilde;es de Nomenclatura de Templates:</h2>
+<h2>Conven&ccedil;&otilde;es de Nomenclatura de Templates:</h2>
 <p>
     Por padr&atilde;o, as CBVs gen&eacute;ricas procuram templates seguindo uma conven&ccedil;&atilde;o:</p>
 <ul>
-    <li>
-        <code>DetailView</code>: <code>&lt;nome_do_app&gt;/&lt;nome_do_modelo&gt;_detail.html</code></li>
-    <li>
-        <code>ListView</code>: <code>&lt;nome_do_app&gt;/&lt;nome_do_modelo&gt;_list.html</code></li>
-    <li>
-        <code>CreateView</code>/<code>UpdateView</code>: <code>&lt;nome_do_app&gt;/&lt;nome_do_modelo&gt;_form.html</code></li>
-    <li>
-        <code>DeleteView</code>: <code>&lt;nome_do_app&gt;/&lt;nome_do_modelo&gt;_confirm_delete.html</code></li>
-</ul>
+			<li>
+				<strong><code>DetailView</code></strong>: <code>&lt;nome_do_app&gt;/&lt;nome_do_modelo&gt;_detail.html</code></li>
+			<li>
+				<strong><code>ListView</code></strong>: <code>&lt;nome_do_app&gt;/&lt;nome_do_modelo&gt;_list.html</code></li>
+			<li>
+				<strong><code>CreateView</code>/<code>UpdateView</code></strong>: <code>&lt;nome_do_app&gt;/&lt;nome_do_modelo&gt;_form.html</code></li>
+			<li>
+				<strong><code>DeleteView</code></strong>: <code>&lt;nome_do_app&gt;/&lt;nome_do_modelo&gt;_confirm_delete.html</code></li>
+		</ul>
 <h2>
     Contexto do Template:</h2>
 <p>
@@ -267,13 +272,20 @@ return render(request, &#39;pagina.html&#39;, context)</code></pre>
 			1. DetailView</h2>
 		<p>
 			Usada para exibir detalhes de um &uacute;nico objeto.</p>
-		<pre>
-<code>from django.views.generic.detail import DetailView
-from .models import Tabela
+        <pre>
+<code style="color: #dcdcaa; font-family: Consolas, 'Courier New', monospace; font-size: 14px;">
+<span style="color: #569cd6;">from</span> <span style="color: #4ec9b0;">django.views.generic.detail</span> <span
+        style="color: #569cd6;">import</span> <span style="color: #4ec9b0;">DetailView</span>
+<span style="color: #569cd6;">from</span> <span style="color: #dcdcaa;">.models</span> <span style="color: #569cd6;">import</span> <span
+        style="color: #4ec9b0;">Tabela</span>
 
-class ProdutoDetailView(DetailView):
-    model = Tabela
-    template_name = &quot;tabela_detalhe.html&quot;</code></pre>
+<span style="color: #569cd6;">class</span> <span style="color: #4ec9b0;">ProdutoDetailView</span>(<span
+        style="color: #4ec9b0;">DetailView</span>):
+    <span style="color: #dcdcaa;">model</span> = <span style="color: #4ec9b0;">Tabela</span>
+    <span style="color: #dcdcaa;">template_name</span> = <span
+        style="color: #ce9178;">&quot;tabela_detalhe.html&quot;</span>
+</code>
+		</pre>
 		<p>
 			<strong>Vari&aacute;veis dispon&iacute;veis no template:</strong></p>
 		<ul>

@@ -1,9 +1,6 @@
 # aplicativo\models\models.py
 from django.db import models
 
-
-# Create your models here.
-
 class Tabela1(models.Model):
     campo1=models.CharField(max_length=150, db_index=True)
     campo2=models.SlugField(max_length=150, unique=True, db_index=True)

@@ -20,7 +20,19 @@ from aplicativo.views.servidor.VersionamentoServidor import (
     ConfiguracaoInicialGitVersionamento,
     FluxoBasicoGitVersionamento,
     BranchesVersionamento,
-    GitAmbientesDjangoVersionamento
+    GitAmbientesDjangoVersionamento,
+    EstrategiaVersionamentoDeploy,
+    SemVerVisualizarExibirVersionamento,
+    AutomacaoVersionamento,
+)
+from aplicativo.views.servidor.PostgreSQLVew import (
+    PostgreSQL_inicio,
+    PostgreSQL_backup,
+    PostgreSQL_restore,
+    PostgreSQL_monitor,
+    PostgreSQL_crontab,
+    PostgreSQL_BackupGoogleDrive,
+    PostgreSQL_pgAdmin,
 )
 
 app_name = 'servidor'
@@ -47,5 +59,28 @@ urlpatterns = [
 
     path('BranchesVersionamento/' , BranchesVersionamento, name='BranchesVersionamento'),
     path('GitAmbientesDjangoVersionamento/', GitAmbientesDjangoVersionamento, name='GitAmbientesDjangoVersionamento'),
+    path('EstrategiaVersionamentoDeployo/', EstrategiaVersionamentoDeploy, name='EstrategiaVersionamentoDeploy'),
+    path('SemVerVisualizarExibirVersionamento/', SemVerVisualizarExibirVersionamento, name='SemVerVisualizarExibirVersionamento'),
+    path('AutomacaoVersionamento/', AutomacaoVersionamento, name='AutomacaoVersionamento'),
+
+
+
+
+    #/servidor/PostgreSQL
+    path('PostgreSQL_inicio/', PostgreSQL_inicio, name='PostgreSQL_inicio'),
+    path('PostgreSQL_backup/', PostgreSQL_backup, name='PostgreSQL_backup'),
+    path('PostgreSQL_restore/', PostgreSQL_restore, name='PostgreSQL_restore'),
+    path('PostgreSQL_monitor/', PostgreSQL_monitor, name='PostgreSQL_monitor'),
+    path('PostgreSQL_crontab/', PostgreSQL_crontab, name='PostgreSQL_crontab'),
+    path('PostgreSQL_BackupGoogleDrive/', PostgreSQL_BackupGoogleDrive, name='PostgreSQL_BackupGoogleDrive'),
+    path('PostgreSQL_pgAdmin/', PostgreSQL_pgAdmin, name='PostgreSQL_pgAdmin'),
+
+
+
+
+
+
+
+
 ]
 

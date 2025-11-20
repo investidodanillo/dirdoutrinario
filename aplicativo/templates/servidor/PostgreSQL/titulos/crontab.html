@@ -1,0 +1,183 @@
+{% extends 'servidor/PostgreSQL/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+
+{% block titudos %}
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+<div class="container">
+<h1>
+			cron / crontab &mdash; Agendador de tarefas no Linux</h1>
+		<p>
+			A <strong>cron</strong> &eacute; o agendador de tarefas do Linux: executa comandos ou scripts automaticamente em hor&aacute;rios definidos. O <strong>crontab</strong> (cron table) &eacute; o arquivo onde voc&ecirc; declara essas tarefas.</p>
+		<h2>
+			Formato b&aacute;sico de uma linha no crontab</h2>
+		<p>
+			Cada linha segue a estrutura:</p>
+		<pre>
+MINUTO HORA DIA_DO_M&Ecirc;S M&Ecirc;S DIA_DA_SEMANA COMANDO</pre>
+		<p>
+			Exemplo de agendamento:</p>
+		<pre>
+0 2 * * * /bin/bash /root/erp_project/scripts/backup.sh</pre>
+		<p>
+			Significa: executar <code>backup.sh</code> todos os dias &agrave;s 02:00.</p>
+		<h2>
+			Campos do crontab</h2>
+		<table border="1" cellpadding="4" cellspacing="0">
+			<thead>
+				<tr>
+					<th>
+						Campo</th>
+					<th>
+						Valores</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						MINUTO</td>
+					<td>
+						0-59</td>
+					<td>
+						Minuto da hora</td>
+				</tr>
+				<tr>
+					<td>
+						HORA</td>
+					<td>
+						0-23</td>
+					<td>
+						Hora do dia</td>
+				</tr>
+				<tr>
+					<td>
+						DIA_DO_M&Ecirc;S</td>
+					<td>
+						1-31</td>
+					<td>
+						Dia do m&ecirc;s</td>
+				</tr>
+				<tr>
+					<td>
+						M&Ecirc;S</td>
+					<td>
+						1-12</td>
+					<td>
+						M&ecirc;s do ano</td>
+				</tr>
+				<tr>
+					<td>
+						DIA_DA_SEMANA</td>
+					<td>
+						0-7 (0 ou 7 = dom)</td>
+					<td>
+						Dia da semana</td>
+				</tr>
+				<tr>
+					<td>
+						COMANDO</td>
+					<td>
+						string</td>
+					<td>
+						O comando ou script a executar</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			Exemplos &uacute;teis</h2>
+		<ul>
+			<li>
+				Backup di&aacute;rio &agrave;s 02:00:
+				<pre>
+0 2 * * * /bin/bash /root/erp_project/scripts/backup.sh &gt;&gt; /root/erp_project/logs/backup.log 2&gt;&amp;1</pre>
+			</li>
+			<li>
+				Verificar sa&uacute;de do banco a cada hora:
+				<pre>
+0 * * * * /bin/bash /root/erp_project/scripts/monitor.sh &gt;&gt; /root/erp_project/logs/monitor.log 2&gt;&amp;1</pre>
+			</li>
+			<li>
+				Executar rotina semanal (domingo &agrave;s 03:00):
+				<pre>
+0 3 * * 0 /bin/bash /root/erp_project/scripts/test_restore.sh &gt;&gt; /root/erp_project/logs/test_restore.log 2&gt;&amp;1</pre>
+			</li>
+		</ul>
+		<h2>
+			Comandos b&aacute;sicos para trabalhar com cron</h2>
+		<ul>
+			<li>
+				Abrir o crontab do usu&aacute;rio atual para editar:
+				<pre>
+crontab -e</pre>
+			</li>
+			<li>
+				Listar tarefas agendadas do usu&aacute;rio:
+				<pre>
+crontab -l</pre>
+			</li>
+			<li>
+				Remover todas as tarefas do usu&aacute;rio:
+				<pre>
+crontab -r</pre>
+			</li>
+			<li>
+				Verificar status do servi&ccedil;o cron:
+				<pre>
+systemctl status cron</pre>
+			</li>
+		</ul>
+		<h2>
+			Boas pr&aacute;ticas</h2>
+		<ul>
+			<li>
+				<strong>Use caminhos absolutos</strong> (ex.: <code>/root/erp_project/scripts/backup.sh</code>), pois o ambiente do cron &eacute; limitado.</li>
+			<li>
+				<strong>Direcione logs</strong> para arquivos (ex.: <code>&gt;&gt; /path/to/log 2&gt;&amp;1</code>) para diagn&oacute;stico de falhas.</li>
+			<li>
+				<strong>Defina vari&aacute;veis de ambiente</strong> dentro do script ou use um wrapper que exporte <code>PATH</code>, <code>DB_*</code> etc., pois o cron n&atilde;o carrega o seu <code>.bashrc</code>.</li>
+			<li>
+				<strong>Use permiss&otilde;es restritas</strong> para scripts sens&iacute;veis: <code>chmod 700</code> e propriet&aacute;rio root quando necess&aacute;rio.</li>
+			<li>
+				<strong>Teste manualmente</strong> os scripts antes de agend&aacute;-los no cron.</li>
+			<li>
+				<strong>Monitore os logs</strong> e configure alertas (e-mail, Telegram) em caso de falha.</li>
+		</ul>
+		<h2>
+			Exemplo de fluxo para backups autom&aacute;ticos</h2>
+		<ol>
+			<li>
+				Escreva e teste <code>/root/erp_project/scripts/backup.sh</code>.</li>
+			<li>
+				Crie diret&oacute;rio de logs: <code>mkdir -p /root/erp_project/logs</code>.</li>
+			<li>
+				Edite crontab: <code>crontab -e</code> e adicione:
+				<pre>
+0 2 * * * /bin/bash /root/erp_project/scripts/backup.sh &gt;&gt; /root/erp_project/logs/backup.log 2&gt;&amp;1</pre>
+			</li>
+			<li>
+				Verifique <code>/root/erp_project/logs/backup.log</code> ap&oacute;s a primeira execu&ccedil;&atilde;o.</li>
+			<li>
+				Monitore reten&ccedil;&atilde;o e espa&ccedil;o em disco (rotacionar backups antigos).</li>
+		</ol>
+		<h2>
+			Resumo r&aacute;pido</h2>
+		<p>
+			<strong>cron</strong> executa tarefas automaticamente no Linux. Use o <strong>crontab</strong> para agendar scripts com tempos precisos. Sempre use caminhos absolutos, registre logs, restrinja permiss&otilde;es e teste antes de agendar.</p>
+		<h2>
+			Quer ajuda pr&aacute;tica?</h2>
+		<p>
+			Posso gerar os comandos exatos para copiar e colar no seu VPS (criar logs, agendar backups, testar a primeira execu&ccedil;&atilde;o). Deseja que eu gere esses comandos prontos?</p>
+
+
+
+
+    </div>
+
+
+
+
+    {% endblock titudos %}
+

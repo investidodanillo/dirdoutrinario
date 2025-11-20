@@ -1,76 +1,36 @@
 {% extends 'autenticacao\login_required\titulos\base.html' %}
-
-    
-
-    
-    {% block titudos %}
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 10px;
-            max-width: 1000px;
-            margin: 1px auto;
-        }
-        h1 {
-            color: #333;
-            font-size: 24px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
-            color: #666;
-            line-height: 1.6;
-        }
-        pre {
-            background-color: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-            overflow: auto;
-            white-space: pre-wrap; /* Para quebras de linha automáticas */
-            font-family: 'Courier New', Courier, monospace;
-        }
-        code {
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
-
-    <div class="container">
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+<div class="container">
 <h1>Facilitando o uso de login_required no Django</h1>
     
     <h2>1. Usar Middleware Global</h2>
     <p>
         Você pode criar um middleware personalizado para aplicar a verificação de autenticação em todas as views por padrão, exceto aquelas explicitamente definidas como públicas.
     </p>
+    <p>A ideia é centralizar a responsabilidade de verificar se o usuário está autenticado, aplicando isso automaticamente em todas as views do sistema, sem precisar lembrar de colocar o decorator/mixin manualmente em cada view.</p>
     
     <h3>Exemplo de Middleware:</h3>
-    <pre>
-from django.conf import settings
-from django.shortcuts import redirect
-from django.urls import reverse
+<div>
+<pre>
+<span style="color:#7ec699;">from</span> <span style="color:#f8c555;">django.conf</span> <span style="color:#7ec699;">import</span> settings
+<span style="color:#7ec699;">from</span> <span style="color:#f8c555;">django.shortcuts</span> <span style="color:#7ec699;">import</span> redirect
+<span style="color:#7ec699;">from</span> <span style="color:#f8c555;">django.urls</span> <span style="color:#7ec699;">import</span> reverse
 
-class LoginRequiredMiddleware:
-    def __init__(self, get_response):
+<span style="color:#f2777a;">class</span> <span style="color:#6699cc;">LoginRequiredMiddleware</span>:
+    <span style="color:#f2777a;">def</span> <span style="color:#6699cc;">__init__</span>(self, get_response):
         self.get_response = get_response
 
-    def __call__(self, request):
-        public_urls = [reverse('login'), reverse('signup'), reverse('password_reset')]
-        
-        if not request.user.is_authenticated and not any(request.path.startswith(url) for url in public_urls):
-            return redirect(settings.LOGIN_URL)
-        
-        return self.get_response(request)
-    </pre>
+    <span style="color:#f2777a;">def</span> <span style="color:#6699cc;">__call__</span>(self, request):
+        <span style="color:#d4bfff;">public_urls</span> = [reverse(<span style="color:#ffcc66;">'login'</span>), reverse(<span style="color:#ffcc66;">'signup'</span>), reverse(<span style="color:#ffcc66;">'password_reset'</span>)]
+
+        <span style="color:#f2777a;">if</span> <span style="color:#f99157;">not</span> request.user.is_authenticated <span style="color:#f99157;">and</span> <span style="color:#f99157;">not</span> any(request.path.startswith(url) <span style="color:#f2777a;">for</span> url <span style="color:#f2777a;">in</span> public_urls):
+            <span style="color:#f2777a;">return</span> redirect(settings.LOGIN_URL)
+
+        <span style="color:#f2777a;">return</span> self.get_response(request)
+</pre>
+</div>
 
     <h3>Como usar:</h3>
     <ol>
@@ -92,7 +52,7 @@ MIDDLEWARE = [
     </p>
 
     <h3>Exemplo:</h3>
-    <pre>
+<pre>
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import ListView
 from .models import Produto
@@ -100,15 +60,15 @@ from .models import Produto
 class ListaProdutosView(LoginRequiredMixin, ListView):
     model = Produto
     template_name = 'produtos/lista.html'
-    </pre>
+</pre>
 
     <h2>3. Aplicar Login em URLs com Decorators</h2>
     <p>
         Se você deseja proteger todas as views de um arquivo <code>urls.py</code>, pode usar o decorator <code>login_required</code> diretamente nas rotas.
     </p>
 
-    <h3>Exemplo:</h3>
-    <pre>
+<h3>Exemplo:</h3>
+<pre>
 from django.contrib.auth.decorators import login_required
 from django.urls import path
 from . import views
@@ -117,9 +77,9 @@ urlpatterns = [
     path('produtos/', login_required(views.lista_produtos), name='lista_produtos'),
     path('clientes/', login_required(views.lista_clientes), name='lista_clientes'),
 ]
-    </pre>
+</pre>
 
-    <h3>Aplicação Global:</h3>
+<h3>Aplicação Global:</h3>
     <pre>
 from django.contrib.auth.decorators import login_required
 from django.urls import path

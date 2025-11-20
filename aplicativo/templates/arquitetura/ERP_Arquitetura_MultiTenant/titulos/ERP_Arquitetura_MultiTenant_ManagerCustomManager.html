@@ -1,0 +1,86 @@
+{% extends 'arquitetura/ERP_Arquitetura_MultiTenant/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+
+{% block titudos %}
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+
+<div class="container">
+
+    <h1>Custom Manager com Filtro Automático no Django</h1>
+
+    <h2>1. O que é um Manager no Django?</h2>
+    <p>No Django, o <strong>Manager</strong> é a interface entre os modelos e o banco de dados. Toda consulta a objetos — como <code>Model.objects.all()</code> ou <code>Model.objects.filter()</code> — passa primeiro por um manager.</p>
+    <p>Por padrão, todo modelo possui um manager chamado <code>objects</code>:</p>
+    <pre><code>class Cliente(models.Model):
+    nome = models.CharField(max_length=100)
+
+# Uso:
+clientes = Cliente.objects.all()</code></pre>
+
+    <h2>2. Por que criar um Custom Manager?</h2>
+    <p>Em aplicações <strong>multi-tenant (multiempresa)</strong> com <strong>schema compartilhado</strong>, todos os registros de todas as empresas ficam na mesma tabela do banco de dados. Por isso, cada consulta precisa ser filtrada pela empresa ativa (tenant atual), para garantir isolamento de dados.</p>
+    <p>Fazer isso manualmente seria arriscado e repetitivo:</p>
+    <pre><code>LancamentoContabil.objects.filter(empresa=request.user.empresa)</code></pre>
+    <p>Um descuido poderia exibir dados de outra empresa, vazando informações sensíveis.</p>
+
+    <h2>3. Solução: o Custom Manager com Filtro Automático</h2>
+    <p>O Custom Manager com Filtro Automático centraliza a lógica de filtragem. Assim, toda vez que você usa <code>.objects</code>, o Django retorna apenas os registros da empresa atual (tenant ativo).</p>
+
+    <h2>4. Exemplo de Implementação</h2>
+    <pre><code>from django.db import models
+from .utils import get_current_empresa
+
+class TenantManager(models.Manager):
+    def get_queryset(self):
+        empresa = get_current_empresa()
+        if empresa is None:
+            return super().get_queryset().none()
+        return super().get_queryset().filter(empresa=empresa)
+
+class LancamentoContabil(models.Model):
+    empresa = models.ForeignKey('Empresa', on_delete=models.CASCADE)
+    data = models.DateField()
+    valor = models.DecimalField(max_digits=10, decimal_places=2)
+
+    objects = TenantManager()
+    all_objects = models.Manager()</code></pre>
+
+    <h2>5. Integração com Middleware e Contexto</h2>
+    <p>O manager depende de uma função <code>get_current_empresa()</code> definida em <code>utils.py</code>, que usa <code>contextvars</code> para armazenar o tenant ativo:</p>
+    <pre><code>import contextvars
+
+_current_empresa = contextvars.ContextVar('current_empresa', default=None)
+
+def set_current_empresa(empresa):
+    _current_empresa.set(empresa)
+
+def get_current_empresa():
+    return _current_empresa.get()</code></pre>
+
+    <h2>6. Benefícios</h2>
+    <ul>
+        <li><strong>Segurança:</strong> evita vazamento de dados entre empresas.</li>
+        <li><strong>Centralização:</strong> lógica multi-tenant em um único ponto.</li>
+        <li><strong>Simplicidade:</strong> elimina necessidade de filtros manuais.</li>
+        <li><strong>Compatibilidade:</strong> funciona com views, serializers e comandos.</li>
+        <li><strong>Escalabilidade:</strong> mantém desempenho mesmo com muitas empresas.</li>
+    </ul>
+
+    <h2>7. Boas Práticas</h2>
+    <ul>
+        <li>Use <code>objects = TenantManager()</code> como manager padrão.</li>
+        <li>Mantenha <code>all_objects = models.Manager()</code> apenas para uso interno.</li>
+        <li>Combine com <code>contextvars</code> (não <code>threading.local</code>).</li>
+        <li>Garanta que <code>get_current_empresa()</code> esteja configurado via middleware.</li>
+    </ul>
+
+    <h2>8. Conclusão</h2>
+    <p>O <strong>Custom Manager com Filtro Automático</strong> é essencial para ERPs multi-tenant em Django, garantindo isolamento lógico, segurança e praticidade sem duplicação de código.</p>
+
+
+
+</div>
+
+{% endblock titudos %}

@@ -1,21 +1,13 @@
 {% extends 'introducao\introducao\titulos\base.html' %}
-
-    
-
-    
 {% load static %}  <!-- Carregar arquivos estáticos -->
-
-
 {% block titudos %}
-
 
 <!-- Link para o arquivo CSS externo -->
 <link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
         
-        <h1>
-			PYTHON DJANGO: INTRODUCAO </h1>
+        <h1>INTRODUCAO: Início</h1>
 		<p>
 			<strong>Django</strong> &eacute; um framework de desenvolvimento web de alto n&iacute;vel para Python, projetado para facilitar a cria&ccedil;&atilde;o de aplica&ccedil;&otilde;es robustas, seguras e escal&aacute;veis. Criado em 2005, o Django tornou-se uma escolha popular entre desenvolvedores por sua filosofia &ldquo;batteries included&rdquo;, ou seja, ele oferece uma vasta gama de funcionalidades prontas para uso.</p>
 		<p>
@@ -107,21 +99,52 @@
 		<p>
 			&nbsp;</p>
 <pre>
-<u>models.py</u>
+<u>files.py</u>
 <code>
-    código
+
+import sys
+from django.conf import settings
+from django.http import HttpResponse
+from django.urls import re_path
+
+# Configuração mínima do Django
+# --------------------------------------------
+settings.configure(
+    DEBUG=True,
+    SECRET_KEY='thisissecretkey',
+    ROOT_URLCONF=__name__,  # Usa este arquivo como "urls.py"
+    MIDDLEWARE=[
+        'django.middleware.common.CommonMiddleware',
+        'django.middleware.csrf.CsrfViewMiddleware',
+        'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    ],
+)
+
+# View simples
+# --------------------------------------------
+def index(request):
+    return HttpResponse('Hello World!')
+
+# Rotas
+# --------------------------------------------
+urlpatterns = [
+    re_path(r'^$', index),
+]
+
+# Execução do servidor Django
+# --------------------------------------------
+if __name__ == "__main__":
+    from django.core.management import execute_from_command_line
+    execute_from_command_line(sys.argv)
+
+
+
 </code>
 </pre>
 
 
-    <p>
-        texto2 xxxxxxxxxxxx
-    </p>
 
-
-
-
-
+</div>
 
 
     {% endblock titudos %}

@@ -52,12 +52,12 @@ from aplicativo.views.viewsViews.ClassBasedViewsViews import(
     CBVs_Tabela1CreateView_ex61,
     CBVs_Tabela1UpdateView_ex7,
     CBVs_Tabela1DeleteView_ex8,
-
-
-
-
-    
 )
+from aplicativo.views.viewsViews.django_tables2View import django_tables2_inicio, TablesListView, TablesList2View
+
+
+
+
 
 app_name = 'views'
 
@@ -75,7 +75,7 @@ urlpatterns = [
     path('views_metodohttppatchfunctionbasedviewsviews/', views_metodohttppatchfunctionbasedviewsviews, name='views_metodohttppatchfunctionbasedviewsviews'),
 # Combinação de Class-Based Views (CBVs) no Django
     path('CBVs_Genericas_CombinacaoView', CBVs_Genericas_CombinacaoView, name='CBVs_Genericas_CombinacaoView'),
-
+#
 
 ## exemplos
     path('my_view/', my_view),
@@ -100,6 +100,11 @@ urlpatterns = [
     path('CBVs_Genericas_FormView/', CBVs_Genericas_FormView, name='CBVs_Genericas_FormView'),
     path('CBVs_Genericas_RedirectView/', CBVs_Genericas_RedirectView, name='CBVs_Genericas_RedirectView'),
     path('CBVs_ClassBasedViews/', CBVs_ClassBasedViews, name='CBVs_ClassBasedViews'),
+
+#django_tables2
+    path('django_tables2_inicio/', django_tables2_inicio, name='django_tables2_inicio'),
+    path('TablesListView/', TablesListView.as_view(), name='TablesListView'),
+    path('TablesList2View/', TablesList2View.as_view(), name='TablesList2View'),
 
 
 

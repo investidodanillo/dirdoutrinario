@@ -6,6 +6,7 @@
 
 
 <!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/tables.css' %}">
 <link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
 <div class="container">
@@ -14,6 +15,15 @@
     <h1>FBVs: Function-Based Views</h1>
     <p>
         Function-Based Views (FBVs) s&atilde;o uma abordagem cl&aacute;ssica para definir views no Django, onde uma view &eacute; simplesmente uma fun&ccedil;&atilde;o Python que <strong>recebe uma requisi&ccedil;&atilde;o HTTP</strong> e retorna uma <strong>resposta HTTP</strong>. Essa abordagem &eacute; direta e f&aacute;cil de entender, o que a torna adequada para iniciantes e para casos onde a l&oacute;gica de view &eacute; relativamente simples.</p>
+    <p>
+					Duas formas mais comuns de resposta s&atilde;o:</p>
+				<ul>
+					<li>
+						<strong>HttpResponse</strong>:&nbsp;<strong><span style="color:#0000ff;">from django.http import HttpResponse</span></strong></li>
+					<li>
+						<strong>render</strong>:&nbsp;<strong><span style="color:#0000ff;">from django.shortcuts import render</span></strong></li>
+				</ul>
+
     <h2>
         Estrutura de uma FBV</h2>
     <p>
@@ -63,15 +73,23 @@ urlpatterns = [
 <p>O objeto request é essencial. Aqui alguns atributos desse objeto que provavelmente serão os mais utilizados por você:</p>
 <div>
 <ul style="background-color: #1e1e1e; padding: 18px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); color: #d4d4d4;">
-    <li><span style="color:#569cd6;">request.scheme</span>: <span style="color:#dcdcaa;">String representando o esquema (se veio por uma conexão HTTP ou HTTPS).</span></li>
-    <li><span style="color:#569cd6;">request.path</span>: <span style="color:#dcdcaa;">String com o caminho da página requisitada exemplo: /cursos/curso-de-python/detalhes.</span></li>
-    <li><span style="color:#569cd6;">request.method</span>: <span style="color:#dcdcaa;">Conforme citamos, contém o método HTTP da requisição (<span style="color:#4ec9b0;">GET</span>, <span style="color:#4ec9b0;">POST</span>, <span style="color:#4ec9b0;">UPDATE</span>, <span style="color:#4ec9b0;">OPTION</span>, etc).</span></li>
-    <li><span style="color:#569cd6;">request.content_type</span>: <span style="color:#dcdcaa;">Representa o tipo MIME da requisição - <span style="color:#4ec9b0;">text/plain</span> para texto plano, <span style="color:#4ec9b0;">image/png</span> para arquivos .PNG, por exemplo.</span></li>
-    <li><span style="color:#569cd6;">request method .GET</span>: <span style="color:#dcdcaa;">Um <span style="color:#4ec9b0;">dict</span> contendo os parâmetros GET da requisição.</span></li>
-    <li><span style="color:#569cd6;">requestmethod .POST</span>: <span style="color:#dcdcaa;">Um <span style="color:#4ec9b0;">dict</span> contendo os parâmetros do corpo de uma requisição POST.</span></li>
-    <li><span style="color:#569cd6;">requestmethod .FILES</span>: <span style="color:#dcdcaa;">Caso seja uma página de upload, contém os arquivos que foram enviados. Só contém dados se for uma requisição do tipo POST e o <code>&lt;form&gt;</code> da página HTML tenha o parâmetro <span style="color:#4ec9b0;">enctype="multipart/form-data"</span>.</span></li>
-    <li><span style="color:#569cd6;">requestmethod .COOKIES</span>: <span style="color:#dcdcaa;"><span style="color:#4ec9b0;">Dict</span> contendo todos os COOKIES no formato de string.</span></li>
-</ul>
+			<li>
+				<span style="color:#569cd6;">request.scheme</span>: <span style="color:#dcdcaa;">String representando o esquema (se veio por uma conex&atilde;o HTTP ou HTTPS).</span></li>
+			<li>
+				<span style="color:#569cd6;">request.path</span>: <span style="color:#dcdcaa;">String com o caminho da p&aacute;gina requisitada exemplo: /cursos/curso-de-python/detalhes.</span></li>
+			<li>
+				<span style="color:#569cd6;">request.method</span>: <span style="color:#dcdcaa;">cont&eacute;m o m&eacute;todo HTTP da requisi&ccedil;&atilde;o (<span style="color:#4ec9b0;">GET</span>, <span style="color:#4ec9b0;">POST</span>, <span style="color:#4ec9b0;">UPDATE</span>, <span style="color:#4ec9b0;">OPTION</span>, etc).</span></li>
+			<li>
+				<span style="color:#569cd6;">request.content_type</span>: <span style="color:#dcdcaa;">Representa o tipo MIME da requisi&ccedil;&atilde;o - <span style="color:#4ec9b0;">text/plain</span> para texto plano,<span style="color:#4ec9b0;">image/png</span> para arquivos .PNG,etc.</span></li>
+			<li>
+				<span style="color:#569cd6;">request method .GET</span>: <span style="color:#dcdcaa;">Um <span style="color:#4ec9b0;">dict</span> contendo os par&acirc;metros GET da requisi&ccedil;&atilde;o.</span></li>
+			<li>
+				<span style="color:#569cd6;">requestmethod .POST</span>: <span style="color:#dcdcaa;">Um <span style="color:#4ec9b0;">dict</span> contendo os par&acirc;metros do corpo de uma requisi&ccedil;&atilde;o POST.</span></li>
+			<li>
+				<span style="color:#569cd6;">requestmethod .FILES</span>: <span style="color:#dcdcaa;">Caso seja uma p&aacute;gina de upload, cont&eacute;m os arquivos que foram enviados. S&oacute; cont&eacute;m dados se for uma requisi&ccedil;&atilde;o do tipo POST e o <code>&lt;form&gt;</code> da p&aacute;gina HTML tenha o par&acirc;metro <span style="color:#4ec9b0;">enctype=&quot;multipart/form-data&quot;</span>.</span></li>
+			<li>
+				<span style="color:#569cd6;">requestmethod .COOKIES</span>: <span style="color:#dcdcaa;"><span style="color:#4ec9b0;">Dict</span> contendo todos os COOKIES no formato de string.</span></li>
+		</ul>
 </div>
 <h2>Tratamento de Diferentes Métodos HTTP</h2>
 <p>FBVs podem lidar com diferentes métodos HTTP (como <code>GET</code> e <code>POST</code>) dentro da própria função:</p>
@@ -95,7 +113,169 @@ urlpatterns = [
         <span style="color:#569cd6;">return</span> HttpResponse(<span style="color:#ce9178;">"This is a POST request"</span>)
 </code>
 </pre>
+<h1>
+			Fun&ccedil;&otilde;es &uacute;teis de resposta em&nbsp;FBVs</h1>
+		<h2>
+			1. HttpResponse</h2>
+		<p>
+			Usado para retornar <strong>conte&uacute;do direto</strong> (como texto, HTML ou JSON manualmente).</p>
+    <pre>
+<code>
+<span style="color:#4EC9B0;">from</span> django.http <span style="color:#4EC9B0;">import</span> <span
+        style="color:#DCDCAA;">HttpResponse</span>
 
+<span style="color:#4EC9B0;">def</span> <span style="color:#DCDCAA;">my_view</span>(request):
+    <span style="color:#4EC9B0;">return</span> <span style="color:#DCDCAA;">HttpResponse</span>(<span
+        style="color:#CE9178;">"Hello, World!"</span>)
+</code>
+</pre>
+		<ul>
+			<li>
+				✅ Simples e direto</li>
+			<li>
+				❌ Pouco pr&aacute;tico para templates ou grandes conte&uacute;dos HTML</li>
+		</ul>
+		<h2>
+			2. render</h2>
+		<p>
+			Usado para renderizar <strong>templates HTML</strong> com <strong>contexto</strong> (dicion&aacute;rio de dados).</p>
+    <pre>
+<code><span style="color:#4EC9B0;">from</span> django.shortcuts <span style="color:#4EC9B0;">import</span> <span
+        style="color:#DCDCAA;">render</span>
+
+<span style="color:#4EC9B0;">def</span> <span style="color:#DCDCAA;">my_view2</span>(request):
+    <span style="color:#9CDCFE;">context</span> = {<span style="color:#CE9178;">'CHAVE'</span>: <span style="color:#CE9178;">'valor'</span>}
+    <span style="color:#4EC9B0;">return</span> <span style="color:#DCDCAA;">render</span>(request, <span
+            style="color:#CE9178;">'my_template.html'</span>, <span style="color:#9CDCFE;">context</span>)
+</code></pre>
+		<ul>
+			<li>
+				✅ F&aacute;cil para integrar templates</li>
+			<li>
+				✅ Melhora a separa&ccedil;&atilde;o entre l&oacute;gica e apresenta&ccedil;&atilde;o</li>
+		</ul>
+		<h2>
+			3. redirect</h2>
+		<p>
+			Redireciona o usu&aacute;rio para outra URL (nome da URL ou caminho direto).</p>
+    <pre>
+<code><span style="color:#4EC9B0;">from</span> django.shortcuts <span style="color:#4EC9B0;">import</span> <span
+        style="color:#DCDCAA;">redirect</span>
+
+<span style="color:#4EC9B0;">def</span> <span style="color:#DCDCAA;">my_redirect_view</span>(request):
+    <span style="color:#4EC9B0;">return</span> <span style="color:#DCDCAA;">redirect</span>(<span
+            style="color:#CE9178;">'nome_da_url'</span>)  <span
+            style="color:#6A9955;"># ou redirect('/outro/caminho/')</span>
+</code>
+</pre>
+		<ul>
+			<li>
+				✅ Usado ap&oacute;s formul&aacute;rios (ex: POST-redirect-GET)</li>
+			<li>
+				✅ Ajuda a evitar duplica&ccedil;&atilde;o de envios</li>
+		</ul>
+		<h2>
+			4. get_object_or_404</h2>
+		<p>
+			Busca um objeto do banco e retorna 404 se n&atilde;o existir.</p>
+		<pre>
+<code>from django.shortcuts import get_object_or_404
+from .models import MeuModelo
+
+def detail_view(request, pk):
+    objeto = get_object_or_404(MeuModelo, pk=pk)
+    return render(request, &#39;detalhes.html&#39;, {&#39;obj&#39;: objeto})</code></pre>
+		<ul>
+			<li>
+				✅ Evita necessidade de try/except manual</li>
+			<li>
+				✅ Retorna HttpResponseNotFound automaticamente</li>
+		</ul>
+		<h2>
+			5. JsonResponse</h2>
+		<p>
+			Retorna uma resposta em formato JSON (muito usado em APIs).</p>
+		<pre>
+<code>from django.http import JsonResponse
+
+def api_view(request):
+    data = {&#39;mensagem&#39;: &#39;Ol&aacute;, mundo!&#39;}
+    return JsonResponse(data)</code></pre>
+		<ul>
+			<li>
+				✅ Ideal para requisi&ccedil;&otilde;es AJAX ou APIs simples</li>
+			<li>
+				✅ Serializa dicion&aacute;rios Python automaticamente</li>
+		</ul>
+		<h2>
+			6. HttpResponseNotAllowed e outros</h2>
+		<p>
+			Respostas espec&iacute;ficas para lidar com erros ou status HTTP personalizados.</p>
+		<pre>
+<code>from django.http import HttpResponseNotAllowed
+
+def only_post_view(request):
+    if request.method != &#39;POST&#39;:
+        return HttpResponseNotAllowed([&#39;POST&#39;])
+    # l&oacute;gica do POST aqui</code></pre>
+		<h2>
+			Resumo das principais fun&ccedil;&otilde;es em FBVs</h2>
+		<table class="table">
+			<thead>
+				<tr>
+					<th>
+						Fun&ccedil;&atilde;o</th>
+					<th>
+						Uso Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						HttpResponse</td>
+					<td>
+						Retornar texto ou HTML direto</td>
+				</tr>
+				<tr>
+					<td>
+						render</td>
+					<td>
+						Renderizar templates com contexto</td>
+				</tr>
+				<tr>
+					<td>
+						redirect</td>
+					<td>
+						Redirecionar para outra p&aacute;gina ou rota</td>
+				</tr>
+				<tr>
+					<td>
+						get_object_or_404</td>
+					<td>
+						Buscar objeto ou retornar erro 404</td>
+				</tr>
+				<tr>
+					<td>
+						JsonResponse</td>
+					<td>
+						Retornar dados em formato JSON</td>
+				</tr>
+				<tr>
+					<td>
+						HttpResponseNotAllowed</td>
+					<td>
+						Restringir m&eacute;todos n&atilde;o permitidos</td>
+				</tr>
+				<tr>
+					<td>
+						HttpResponseForbidden</td>
+					<td>
+						Retornar status 403 &ndash; acesso proibido</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			&nbsp;</p>
     <h2>Vantagens das FBVs</h2>
     <ul>
         <li><strong>Simplicidade</strong>: Como são funções regulares do Python, são fáceis de entender e implementar, especialmente para pequenas funcionalidades.</li>

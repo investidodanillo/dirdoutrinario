@@ -1,3 +1,4 @@
+# projeto\settings.py
 """
 Django settings for projeto project.
 
@@ -29,7 +30,6 @@ ALLOWED_HOSTS = []
 
 
 # Application definition
-
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -39,7 +39,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_extensions',
     'aplicativo',
-    'projeto',   
+    'projeto',
+    'django_tables2',
+    'django_filters'
 ]
 
 MIDDLEWARE = [
@@ -130,3 +132,14 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Login URL
+# pagina protegida: 
+# Página de login (usada quando o usuário tenta acessar algo protegido)
+LOGIN_URL = 'autenticacao:login_required_pagina2'
+
+# Para onde o usuário é redirecionado depois do login bem sucedido
+LOGIN_REDIRECT_URL = 'autenticacao:login_required_pagina4'
+
+# Para onde o usuário vai depois do logout
+LOGOUT_REDIRECT_URL = 'autenticacao:login_required_pagina5'

@@ -4,7 +4,7 @@
 <link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
-                <h1>Consultar Objetos</h1>
+                <h1>SHELL: Consultar Objetos</h1>
 		<p>
             <p>veja sobre o méto __str__() em <a href="http://127.0.0.1:8000/models_methods_mmetodo__str__methods/">http://127.0.0.1:8000/models_methods_mmetodo__str__methods/</a></p>
 			Voc&ecirc; pode recuperar objetos do banco de dados usando m&eacute;todos como all(), filter(), get(), etc</p>
@@ -35,17 +35,19 @@ funcionarios = Funcionario.objetos.all()
 specific_objects = MyModel.objects.filter(field1='value1')
             </code>
             </pre>
-<pre>
-<u>TERMINAL</u>
-<U>python manage.py shell</U>
+        <pre>
+<u style="color: lightblue;">TERMINAL</u>
+<U style="color: gold;">python manage.py shell</U>
 <code>
- funcionarios = Funcionario.objetos 
-.exclude(name="Marcos") 
-.filter(tempo_de_servico__gt=3) 
-.filter(remuneracao__lt=5000.00) 
-.all()
-            </code>
-            </pre>
+<span style="color: lightgreen;">funcionarios</span> = <span style="color: deepskyblue;">Funcionario.objetos</span> <br>  
+    .<span style="color: yellow;">exclude</span>(<span style="color: plum;">name</span>=<span style="color: orange;">"Marcos"</span>) <br>
+    .<span style="color: yellow;">filter</span>(<span style="color: plum;">tempo_de_servico__gt</span>=<span
+        style="color: orange;">3</span>) <br>
+    .<span style="color: yellow;">filter</span>(<span style="color: plum;">remuneracao__lt</span>=<span
+        style="color: orange;">5000.00</span>) <br>
+    .<span style="color: yellow;">all</span>() 
+</code>
+</pre>
 		<h2>
 			get()</h2>
 <pre>

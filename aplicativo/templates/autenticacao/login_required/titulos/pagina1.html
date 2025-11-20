@@ -1,0 +1,39 @@
+<h1>
+			P&aacute;gina p&uacute;blica</h1>
+		<p>
+			P&aacute;gina p&uacute;blica acess&iacute;vel pela URL a qualquer pessoa.</p>
+		<div>
+			<pre>
+<u>#aplicativo\views\autenticacao\login_requiredAutenticacaoView.py</u>
+<code>
+#aplicativo\views\autenticacao\login_requiredAutenticacaoView.py
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+
+# P&aacute;gina p&uacute;blica (ponto inicial)
+def pagina1(request):
+    return render(request, &#39;autenticacao/login_required/titulos/pagina1.html&#39;)
+</code>
+</pre>
+		</div>
+		<hr />
+		<h2>
+			Direcionamento para login e &aacute;rea restrita</h2>
+		<div>
+			<p>
+				<a href="{% url 'autenticacao:login_required_pagina3' %}">Ir para a p&aacute;gina restrita</a></p>
+			<p>
+				Esta p&aacute;gina n&atilde;o ser&aacute; acess&iacute;vel porque a views est&aacute; protegida por&nbsp;@login_required.&nbsp;Se o usu&aacute;rio n&atilde;o estiver autenticado, ele ser&aacute; redirecionado para a p&aacute;gina de login.&nbsp;</p>
+			<ul>
+				<li>
+					Se&nbsp;<strong>n&atilde;o</strong>&nbsp;estiver autenticado &rarr; redireciona automaticamente para&nbsp;LOGIN_URL&nbsp;(definido no&nbsp;settings.py).</li>
+			</ul>
+			<p>
+				<a href="{% url 'autenticacao:login_required_pagina2' %}">Login</a></p>
+			<p>
+				Pagina de login</p>
+			<div>
+				&nbsp;</div>
+		</div>
+		<p>
+			&nbsp;</p>

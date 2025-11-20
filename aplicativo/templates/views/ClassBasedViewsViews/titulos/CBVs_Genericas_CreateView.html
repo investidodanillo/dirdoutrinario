@@ -9,8 +9,7 @@
 <link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
-<h1>
-    CreateView no Django</h1>
+<h1>CBVs Genéricas CreateView</h1>
 <p>
     A <strong>CreateView</strong> no Django &eacute; uma <em>generic view</em> baseada em classe (Class-Based View - CBV) usada para criar novos objetos em um modelo e salv&aacute;-los no banco de dados. Essa view &eacute; especialmente &uacute;til quando voc&ecirc; precisa de um formul&aacute;rio para inserir novos dados em sua aplica&ccedil;&atilde;o.</p>
 <h2>
@@ -34,39 +33,41 @@
 <code>
 <u>views.py_______________________________</u>
 
-from django.views.generic.edit import CreateView
-from django.urls import reverse_lazy
-from .models import Produto
+<span style="color: #c678dd;">from</span> django.views.generic.edit <span style="color: #c678dd;">import</span> CreateView
+<span style="color: #c678dd;">from</span> django.urls <span style="color: #c678dd;">import</span> reverse_lazy
+<span style="color: #c678dd;">from</span> .models <span style="color: #c678dd;">import</span> Produto
 
-class ProdutoCreateView(CreateView):
-    model = Produto
-    fields = ['nome', 'descricao', 'preco']
-    template_name = "produto_form.html"
-    success_url = reverse_lazy('produto_list')    
+<span style="color: #c678dd;">class</span> <span style="color: #61aeee;">ProdutoCreateView</span>(CreateView):
+    <span style="color: #56b6c2;">model</span> = Produto
+    <span style="color: #56b6c2;">fields</span> = [<span style="color: #98c379;">'nome'</span>, <span
+        style="color: #98c379;">'descricao'</span>, <span style="color: #98c379;">'preco'</span>]
+    <span style="color: #56b6c2;">template_name</span> = <span style="color: #98c379;">"produto_form.html"</span>
+    <span style="color: #56b6c2;">success_url</span> = reverse_lazy(<span style="color: #98c379;">'produto_list'</span>)    
     
     
 <u>urls.py_______________________________</u>	
 
-from django.urls import path
-from .views import ProdutoCreateView
+<span style="color: #c678dd;">from</span> django.urls <span style="color: #c678dd;">import</span> path
+<span style="color: #c678dd;">from</span> .views <span style="color: #c678dd;">import</span> ProdutoCreateView
 
 urlpatterns = [
-    path('produtos/novo/', ProdutoCreateView.as_view(), name='produto_create'),
-    ]
+    path(<span style="color: #98c379;">'produtos/novo/'</span>, ProdutoCreateView.as_view(), <span
+        style="color: #56b6c2;">name</span>=<span style="color: #98c379;">'produto_create'</span>),
+]
 
 
 <u>produto_list.html_______________________________</u>	
 
 &lt;body&gt;
-&lt;h1&gt;Criar Produto&lt;/h1&gt;
-&lt;form method=&quot;post&quot;&gt;
-&#123;% csrf_token %&#125;
-&#123;&#123; form.as_p &#125;&#125;
-&lt;button type=&quot;submit&quot;&gt;Salvar&lt;/button&gt;
-&lt;/form&gt;
+    &lt;h1 style="color: #61aeee;"&gt;Criar Produto&lt;/h1&gt;
+    &lt;form method=&quot;<span style="color: #98c379;">post</span>&quot;&gt;
+        &#123;% csrf_token %&#125;
+        &#123;&#123; form.as_p &#125;&#125;
+        &lt;button type=&quot;<span style="color: #98c379;">submit</span>&quot; style="background-color: #98c379; color: #000;"&gt;Salvar&lt;/button&gt;
+    &lt;/form&gt;
 &lt;/body&gt;	
-        </code>
-        </pre>
+</code>
+</pre>
         </div>
         
 
@@ -97,21 +98,60 @@ urlpatterns = [
 <pre>
 <u>models.py</u>
 <code>
-from django.db import models
+<span style="color: #56b6c2;">from</span> django.db <span style="color: #56b6c2;">import</span> models
 
-class Tabela2(models.Model):
-    campo1 = models.CharField(max_length=100, db_index=True, verbose_name="campo1, verbose_name: Nome completo", help_text="help_text: Informe um e-mail válido")
-    campo2 = models.SlugField(max_length=100, db_index=True, verbose_name="campo2, verbose_name:xxxx", help_text="help_text: xxxxx")
-    campo3 = models.TextField(blank=True, verbose_name="campo3, verbose_name:xxxx", help_text="help_text: xxxxx")
-    campo4 = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="campo4, verbose_name:xxxx", help_text="help_text: xxxxx")
-    campo5 = models.BooleanField(default=True, verbose_name="campo5, verbose_name:xxxx", help_text="help_text: xxxxx")
-    campo6 = models.PositiveIntegerField(verbose_name="campo6, verbose_name:xxxx", help_text="help_text: xxxxx")
-    campo7 = models.DateTimeField(auto_now_add=True, verbose_name="campo7, verbose_name:xxxx", help_text="help_text: xxxxx")
-    campo8 = models.DateTimeField(auto_now=True, verbose_name="campo8, verbose_name:xxxx", help_text="help_text: xxxxx")
-    campo9 = models.ImageField(upload_to='imagens-produtos' , blank=True, verbose_name="campo9, verbose_name:xxxx", help_text="help_text: xxxxx")
+<span style="color: #c678dd;">class</span> <span style="color: #61aeee;">Tabela2</span>(models.Model):
+    campo1 = models.CharField(
+        max_length=100, 
+        db_index=True, 
+        verbose_name=<span style="color: #98c379;">"campo1, verbose_name: Nome completo"</span>, 
+        help_text=<span style="color: #98c379;">"help_text: Informe um e-mail válido"</span>
+    )
+    campo2 = models.SlugField(
+        max_length=100, 
+        db_index=True, 
+        verbose_name=<span style="color: #98c379;">"campo2, verbose_name:xxxx"</span>, 
+        help_text=<span style="color: #98c379;">"help_text: xxxxx"</span>
+    )
+    campo3 = models.TextField(
+        blank=True, 
+        verbose_name=<span style="color: #98c379;">"campo3, verbose_name:xxxx"</span>, 
+        help_text=<span style="color: #98c379;">"help_text: xxxxx"</span>
+    )
+    campo4 = models.DecimalField(
+        max_digits=10, 
+        decimal_places=2, 
+        verbose_name=<span style="color: #98c379;">"campo4, verbose_name:xxxx"</span>, 
+        help_text=<span style="color: #98c379;">"help_text: xxxxx"</span>
+    )
+    campo5 = models.BooleanField(
+        default=True, 
+        verbose_name=<span style="color: #98c379;">"campo5, verbose_name:xxxx"</span>, 
+        help_text=<span style="color: #98c379;">"help_text: xxxxx"</span>
+    )
+    campo6 = models.PositiveIntegerField(
+        verbose_name=<span style="color: #98c379;">"campo6, verbose_name:xxxx"</span>, 
+        help_text=<span style="color: #98c379;">"help_text: xxxxx"</span>
+    )
+    campo7 = models.DateTimeField(
+        auto_now_add=True, 
+        verbose_name=<span style="color: #98c379;">"campo7, verbose_name:xxxx"</span>, 
+        help_text=<span style="color: #98c379;">"help_text: xxxxx"</span>
+    )
+    campo8 = models.DateTimeField(
+        auto_now=True, 
+        verbose_name=<span style="color: #98c379;">"campo8, verbose_name:xxxx"</span>, 
+        help_text=<span style="color: #98c379;">"help_text: xxxxx"</span>
+    )
+    campo9 = models.ImageField(
+        upload_to=<span style="color: #98c379;">'imagens-produtos'</span>, 
+        blank=True, 
+        verbose_name=<span style="color: #98c379;">"campo9, verbose_name:xxxx"</span>, 
+        help_text=<span style="color: #98c379;">"help_text: xxxxx"</span>
+    )
 
-    def __str__(self):
-        return self.campo1
+    <span style="color: #c678dd;">def</span> <span style="color: #61aeee;">__str__</span>(<span style="color: #abb2bf;">self</span>):
+        <span style="color: #56b6c2;">return</span> self.campo1
 </code>
 </pre>
 </div>
@@ -120,28 +160,26 @@ class Tabela2(models.Model):
 <pre>
 <u>Views.py</u>
 <code>
-from django.views.generic.edit import CreateView
-from django.urls import reverse_lazy
-from .models import Tabela2
-from .forms import Tabela2Form  # importação do form personalizado
+<span style="color: #c678dd;">from</span> django.views.generic.edit <span style="color: #c678dd;">import</span> CreateView
+<span style="color: #c678dd;">from</span> django.urls <span style="color: #c678dd;">import</span> reverse_lazy
+<span style="color: #c678dd;">from</span> .models <span style="color: #c678dd;">import</span> Tabela2
+<span style="color: #c678dd;">from</span> .forms <span style="color: #c678dd;">import</span> Tabela2Form  <span
+        style="color: #56b6c2;"># importação do form personalizado</span>
 
-class CBVs_Tabela1CreateView_ex61(CreateView):
-    model = Tabela2
-    form_class = Tabela2Form
-    template_name = "views/ClassBasedViewsViews/titulos/CBVs_Tabela1CreateView_ex61.html"
-    success_url = reverse_lazy('views:CBVs_Tabela1CreateView_ex61')
+<span style="color: #c678dd;">class</span> <span style="color: #61aeee;">CBVs_Tabela1CreateView_ex61</span>(CreateView):
+    <span style="color: #56b6c2;">model</span> = Tabela2
+    <span style="color: #56b6c2;">form_class</span> = Tabela2Form
+    <span style="color: #56b6c2;">template_name</span> = <span style="color: #98c379;">"views/ClassBasedViewsViews/titulos/CBVs_Tabela1CreateView_ex61.html"</span>
+    <span style="color: #56b6c2;">success_url</span> = reverse_lazy(<span style="color: #98c379;">'views:CBVs_Tabela1CreateView_ex61'</span>)
 
 <u>Urls.py</u>
-from django.urls import path
-from .views import SistemastestesView
+<span style="color: #c678dd;">from</span> django.urls <span style="color: #c678dd;">import</span> path
+<span style="color: #c678dd;">from</span> .views <span style="color: #c678dd;">import</span> SistemastestesView
 
 urlpatterns = [
-    path("teste/", SistemastestesView.as_view(), name="sistema_teste"),
+    path(<span style="color: #98c379;">"teste/"</span>, SistemastestesView.as_view(), <span
+        style="color: #56b6c2;">name</span>=<span style="color: #98c379;">"sistema_teste"</span>),
 ]
-
-
-
-
 </code>
 </pre>
 </div>
@@ -150,21 +188,28 @@ urlpatterns = [
 <pre>
 <u>forms.py</u>
 <code>
-from django import forms
-from .models import Tabela2
+<span style="color: #c678dd;">from</span> django <span style="color: #c678dd;">import</span> forms
+<span style="color: #c678dd;">from</span> .models <span style="color: #c678dd;">import</span> Tabela2
 
-class Tabela2Form(forms.ModelForm):
-    class Meta:
+<span style="color: #c678dd;">class</span> <span style="color: #61aeee;">Tabela2Form</span>(forms.ModelForm):
+    <span style="color: #c678dd;">class</span> Meta:
         model = Tabela2
-        fields = '__all__'
+        fields = <span style="color: #98c379;">'__all__'</span>
         widgets = {
-            'campo1': forms.TextInput(attrs=&#123;'class': 'form-input'&#125;),
-            'campo2': forms.TextInput(attrs=&#123;'class': 'form-input'&#125;),
-            'campo3': forms.Textarea(attrs=&#123;'class': 'form-input form-textarea'&#125;}),
-            'campo4': forms.NumberInput(attrs=&#123;'class': 'form-input'&#125;),
-            'campo5': forms.CheckboxInput(attrs=&#123;'class': 'form-checkbox'&#125;),
-            'campo6': forms.NumberInput(attrs=&#123;'class': 'form-input'}),
-            'campo9': forms.ClearableFileInput(attrs=&#123;'class': 'form-input'&#125;),
+            <span style="color: #98c379;">'campo1'</span>: forms.TextInput(attrs=&#123;<span style="color: #98c379;">'class'</span>: <span
+        style="color: #98c379;">'form-input'</span>&#125;),
+            <span style="color: #98c379;">'campo2'</span>: forms.TextInput(attrs=&#123;<span style="color: #98c379;">'class'</span>: <span
+        style="color: #98c379;">'form-input'</span>&#125;),
+            <span style="color: #98c379;">'campo3'</span>: forms.Textarea(attrs=&#123;<span style="color: #98c379;">'class'</span>: <span
+        style="color: #98c379;">'form-input form-textarea'</span>&#125;}),
+            <span style="color: #98c379;">'campo4'</span>: forms.NumberInput(attrs=&#123;<span style="color: #98c379;">'class'</span>: <span
+        style="color: #98c379;">'form-input'</span>&#125;),
+            <span style="color: #98c379;">'campo5'</span>: forms.CheckboxInput(attrs=&#123;<span
+        style="color: #98c379;">'class'</span>: <span style="color: #98c379;">'form-checkbox'</span>&#125;),
+            <span style="color: #98c379;">'campo6'</span>: forms.NumberInput(attrs=&#123;<span style="color: #98c379;">'class'</span>: <span
+        style="color: #98c379;">'form-input'</span>&#125;),
+            <span style="color: #98c379;">'campo9'</span>: forms.ClearableFileInput(attrs=&#123;<span
+        style="color: #98c379;">'class'</span>: <span style="color: #98c379;">'form-input'</span>&#125;),
         }
 </code>
 </pre>
@@ -212,60 +257,81 @@ class Tabela2Form(forms.ModelForm):
     Personaliza&ccedil;&otilde;es Comuns</h2>
 <h3>
     1. Formul&aacute;rio Personalizado</h3>
-<pre>
+        <pre>
 <code>
-from django import forms
+<span style="color: #c678dd;">from</span> django <span style="color: #c678dd;">import</span> forms
 
-class ProdutoForm(forms.ModelForm):
-class Meta:
-model = Produto
-fields = [&#39;nome&#39;, &#39;descricao&#39;, &#39;preco&#39;]
-widgets = {
-    &#39;nome&#39;: forms.TextInput(attrs={&#39;class&#39;: &#39;form-control&#39;}),
-    &#39;descricao&#39;: forms.Textarea(attrs={&#39;rows&#39;: 5}),
-}
-</code></pre>
+<span style="color: #c678dd;">class</span> <span style="color: #61aeee;">ProdutoForm</span>(forms.ModelForm):
+    <span style="color: #c678dd;">class</span> Meta:
+        model = <span style="color: #e5c07b;">Produto</span>
+        fields = [<span style="color: #98c379;">'nome'</span>, <span style="color: #98c379;">'descricao'</span>, <span
+        style="color: #98c379;">'preco'</span>]
+        widgets = {
+            <span style="color: #98c379;">'nome'</span>: forms.TextInput(attrs=&#123;<span style="color: #98c379;">'class'</span>: <span
+        style="color: #98c379;">'form-control'</span>&#125;),
+            <span style="color: #98c379;">'descricao'</span>: forms.Textarea(attrs=&#123;<span style="color: #98c379;">'rows'</span>: <span
+        style="color: #d19a66;">5</span>&#125;),
+        }
+</code>
+</pre>
 <p>
     Na view:</p>
-<pre>
+        <pre>
 <code>
-class ProdutoCreateView(CreateView):
-model = Produto
-form_class = ProdutoForm
-template_name = &quot;produto_form.html&quot;
-success_url = reverse_lazy(&#39;produto_list&#39;)
-</code></pre>
+<span style="color: #c678dd;">class</span> <span style="color: #61aeee;">ProdutoCreateView</span>(<span
+        style="color: #61aeee;">CreateView</span>):
+    <span style="color: #56b6c2;">model</span> = <span style="color: #e5c07b;">Produto</span>
+    <span style="color: #56b6c2;">form_class</span> = <span style="color: #e5c07b;">ProdutoForm</span>
+    <span style="color: #56b6c2;">template_name</span> = <span style="color: #98c379;">"produto_form.html"</span>
+    <span style="color: #56b6c2;">success_url</span> = <span style="color: #61aeee;">reverse_lazy</span>(<span
+        style="color: #98c379;">'produto_list'</span>)
+</code>
+</pre>
 <h3>
     2. Sobrescrever M&eacute;todos</h3>
 <p>
     Voc&ecirc; pode personalizar a l&oacute;gica sobrescrevendo m&eacute;todos da <code>CreateView</code>, como <code>form_valid</code> e <code>form_invalid</code>.</p>
-<pre>
+        <pre>
 <code>
-from django.contrib import messages
+<span style="color: #c678dd;">from</span> django.contrib <span style="color: #c678dd;">import</span> messages
 
-class ProdutoCreateView(CreateView):
-model = Produto
-fields = [&#39;nome&#39;, &#39;descricao&#39;, &#39;preco&#39;]
-template_name = &quot;produto_form.html&quot;
-success_url = reverse_lazy(&#39;produto_list&#39;)
+<span style="color: #c678dd;">class</span> <span style="color: #61aeee;">ProdutoCreateView</span>(<span
+        style="color: #61aeee;">CreateView</span>):
+    <span style="color: #56b6c2;">model</span> = Produto
+    <span style="color: #56b6c2;">fields</span> = [
+        <span style="color: #98c379;">'nome'</span>, 
+        <span style="color: #98c379;">'descricao'</span>, 
+        <span style="color: #98c379;">'preco'</span>
+    ]
+    <span style="color: #56b6c2;">template_name</span> = <span style="color: #98c379;">"produto_form.html"</span>
+    <span style="color: #56b6c2;">success_url</span> = reverse_lazy(<span style="color: #98c379;">'produto_list'</span>)
 
-def form_valid(self, form):
-messages.success(self.request, &quot;Produto criado com sucesso!&quot;)
-return super().form_valid(form)
-</code></pre>
+    <span style="color: #c678dd;">def</span> <span style="color: #61aeee;">form_valid</span>(<span
+        style="color: #56b6c2;">self</span>, <span style="color: #56b6c2;">form</span>):
+        messages.success(<span style="color: #56b6c2;">self</span>.request, <span style="color: #98c379;">"Produto criado com sucesso!"</span>)
+        <span style="color: #c678dd;">return</span> <span style="color: #56b6c2;">super</span>().form_valid(<span
+        style="color: #56b6c2;">form</span>)
+</code>
+</pre>
 <h3>
     3. Permiss&otilde;es de Acesso</h3>
 <p>
     Para restringir o acesso &agrave; cria&ccedil;&atilde;o de objetos, voc&ecirc; pode usar <code>LoginRequiredMixin</code>:</p>
-<pre>
+        <pre>
 <code>
-from django.contrib.auth.mixins import LoginRequiredMixin
+<span style="color: #61afef;">from</span> django.contrib.auth.mixins <span style="color: #61afef;">import</span> LoginRequiredMixin
+<span style="color: #61afef;">from</span> django.urls <span style="color: #61afef;">import</span> reverse_lazy
+<span style="color: #56b6c2;">from</span> django.views.generic.edit <span style="color: #61afef;">import</span> CreateView
 
-class ProdutoCreateView(LoginRequiredMixin, CreateView):
-model = Produto
-fields = [&#39;nome&#39;, &#39;descricao&#39;, &#39;preco&#39;]
-template_name = &quot;produto_form.html&quot;
-success_url = reverse_lazy(&#39;produto_list&#39;)
+<span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">ProdutoCreateView</span>(LoginRequiredMixin, CreateView):
+    <span style="color: #56b6c2;">model</span> = <span style="color: #e5c07b;">Produto</span>
+    <span style="color: #56b6c2;">fields</span> = [
+        <span style="color: #98c379;">'nome'</span>,
+        <span style="color: #98c379;">'descricao'</span>,
+        <span style="color: #98c379;">'preco'</span>
+    ]
+    <span style="color: #56b6c2;">template_name</span> = <span style="color: #98c379;">"produto_form.html"</span>
+    <span style="color: #56b6c2;">success_url</span> = reverse_lazy(<span style="color: #98c379;">'produto_list'</span>)
 </code></pre>
 <h2>
     Casos de Uso</h2>
@@ -369,21 +435,42 @@ success_url = reverse_lazy(&#39;produto_list&#39;)
     </code></pre>
     
         <h2>Exemplo Completo</h2>
-        <pre><code>from django.urls import reverse_lazy
-    from django.views.generic.edit import CreateView
-    from .models import MeuObjeto
-    
-    class MeuObjetoCreateView(CreateView):
-        model = MeuObjeto
-        fields = ['nome', 'descricao']
-        template_name = 'meu_app/meu_formulario.html'
-        success_url = reverse_lazy('meu_app:lista')
-        extra_context = {'titulo': 'Criar Novo Objeto'}
-    
-        def form_valid(self, form):
-            form.instance.criado_por = self.request.user
-            return super().form_valid(form)
-    </code></pre>
+        <pre><code>
+<span style="color: #56b6c2;">from</span> django.urls <span style="color: #56b6c2;">import</span> reverse_lazy, reverse
+<span style="color: #56b6c2;">from</span> django.views.generic.edit <span style="color: #56b6c2;">import</span> CreateView
+<span style="color: #56b6c2;">from</span> .models <span style="color: #56b6c2;">import</span> MeuObjeto
+
+<span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">MeuObjetoCreateView</span>(CreateView):
+    <span style="color: #56b6c2;">model</span> = MeuObjeto
+    <span style="color: #56b6c2;">fields</span> = [<span style="color: #98c379;">"nome"</span>, <span
+                style="color: #98c379;">"descricao"</span>]
+    <span style="color: #56b6c2;">template_name</span> = <span
+                style="color: #98c379;">"meu_app/meu_formulario.html"</span>
+    <span style="color: #56b6c2;">success_url</span> = reverse_lazy(<span style="color: #98c379;">'meu_app:criar'</span>) <span
+                style="color: #7f848e;"># opcional, caso prefira definir uma URL fixa</span>
+
+    <span style="color: #c678dd;">def</span> <span style="color: #61aeee;">get_context_data</span>(<span
+                style="color: #56b6c2;">self</span>, **kwargs):
+        <span style="color: #56b6c2;">context</span> = <span style="color: #61aeee;">super</span>().<span
+                style="color: #61aeee;">get_context_data</span>(**kwargs)
+        <span style="color: #56b6c2;">context</span>[<span style="color: #98c379;">"titulo"</span>] = <span
+                style="color: #98c379;">"Criar Novo Objeto"</span>
+        <span style="color: #c678dd;">return</span> <span style="color: #56b6c2;">context</span>
+
+    <span style="color: #c678dd;">def</span> <span style="color: #61aeee;">get_success_url</span>(<span
+                style="color: #56b6c2;">self</span>):
+        <span style="color: #c678dd;">return</span> reverse(<span style="color: #98c379;">'meu_app:detalhes'</span>, kwargs={<span
+                style="color: #98c379;">'pk'</span>: <span style="color: #56b6c2;">self</span>.<span
+                style="color: #56b6c2;">object</span>.<span style="color: #56b6c2;">pk</span>})
+
+    <span style="color: #c678dd;">def</span> <span style="color: #61aeee;">form_valid</span>(<span
+                style="color: #56b6c2;">self</span>, <span style="color: #56b6c2;">form</span>):
+        <span style="color: #56b6c2;">form</span>.<span style="color: #61aeee;">instance</span>.<span
+                style="color: #56b6c2;">criado_por</span> = <span style="color: #56b6c2;">self</span>.<span
+                style="color: #56b6c2;">request</span>.<span style="color: #56b6c2;">user</span>
+        <span style="color: #c678dd;">return</span> <span style="color: #61aeee;">super</span>().<span
+                style="color: #61aeee;">form_valid</span>(<span style="color: #56b6c2;">form</span>)
+</code></pre>
     <body>
 		<h1>
 			Tr&ecirc;s ModelForms em um &uacute;nico template usando CreateView no Django</h1>
@@ -395,93 +482,99 @@ success_url = reverse_lazy(&#39;produto_list&#39;)
 			Se deseja salvar os tr&ecirc;s formul&aacute;rios ao mesmo tempo. Aqui, criamos uma &uacute;nica View baseada em classe (View) e tratamos manualmente os tr&ecirc;s ModelForms.</div>
 		<div>
 			<strong>models.py</strong></div>
-		<div>
-			<pre>
-<code>from django.db import models
+		<div><pre>
+<code>
+<span style="color: #61afef;">from</span> django.db <span style="color: #61afef;">import</span> models
 
-class ModelA(models.Model):
-    nome = models.CharField(max_length=100)
+<span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">ModelA</span>(models.Model):
+    <span style="color: #56b6c2;">nome</span> = models.CharField(max_length=<span style="color: #d19a66;">100</span>)
 
-class ModelB(models.Model):
-    email = models.EmailField()
+<span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">ModelB</span>(models.Model):
+    <span style="color: #56b6c2;">email</span> = models.EmailField()
 
-class ModelC(models.Model):
-    idade = models.IntegerField()
-
+<span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">ModelC</span>(models.Model):
+    <span style="color: #56b6c2;">idade</span> = models.IntegerField()
 </code>
 </pre>
 		</div>
 		<p>
 			<strong>forms.py</strong></p>
-		<div>
-			<pre>
+		<div><pre>
 <code>
-from django import forms
-from .models import ModelA, ModelB, ModelC
+<span style="color: #61afef;">from</span> django <span style="color: #61afef;">import</span> forms
+<span style="color: #61afef;">from</span> .models <span style="color: #61afef;">import</span> ModelA, ModelB, ModelC
 
-class ModelAForm(forms.ModelForm):
-    class Meta:
-        model = ModelA
-        fields = [&#39;nome&#39;]
+<span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">ModelAForm</span>(forms.ModelForm):
+    <span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">Meta</span>:
+        <span style="color: #56b6c2;">model</span> = ModelA
+        <span style="color: #56b6c2;">fields</span> = [<span style="color: #98c379;">'nome'</span>]
 
-class ModelBForm(forms.ModelForm):
-    class Meta:
-        model = ModelB
-        fields = [&#39;email&#39;]
+<span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">ModelBForm</span>(forms.ModelForm):
+    <span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">Meta</span>:
+        <span style="color: #56b6c2;">model</span> = ModelB
+        <span style="color: #56b6c2;">fields</span> = [<span style="color: #98c379;">'email'</span>]
 
-class ModelCForm(forms.ModelForm):
-    class Meta:
-        model = ModelC
-        fields = [&#39;idade&#39;]
+<span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">ModelCForm</span>(forms.ModelForm):
+    <span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">Meta</span>:
+        <span style="color: #56b6c2;">model</span> = ModelC
+        <span style="color: #56b6c2;">fields</span> = [<span style="color: #98c379;">'idade'</span>]
 
 </code>
 </pre>
 		</div>
 		<p>
 			<strong>views.py</strong></p>
-		<div>
-			<pre>
+		<div><pre>
 <code>
-from django.shortcuts import render, redirect
-from django.views import View
-from .forms import ModelAForm, ModelBForm, ModelCForm
+<span style="color: #61afef;">from</span> django.shortcuts <span style="color: #61afef;">import</span> render, redirect
+<span style="color: #61afef;">from</span> django.views <span style="color: #61afef;">import</span> View
+<span style="color: #61afef;">from</span> .forms <span style="color: #61afef;">import</span> ModelAForm, ModelBForm, ModelCForm
 
-class MultiCreateView(View):
-    def get(self, request):
+<span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">MultiCreateView</span>(View):
+    <span style="color: #c678dd;">def</span> <span style="color: #61aeee;">get</span>(<span
+        style="color: #56b6c2;">self</span>, request):
         form_a = ModelAForm()
         form_b = ModelBForm()
         form_c = ModelCForm()
-        return render(request, &#39;multi_form.html&#39;, {&#39;form_a&#39;: form_a, &#39;form_b&#39;: form_b, &#39;form_c&#39;: form_c})
+        <span style="color: #c678dd;">return</span> render(
+            request, 
+            <span style="color: #98c379;">'multi_form.html'</span>, 
+            {
+                <span style="color: #98c379;">'form_a'</span>: form_a, 
+                <span style="color: #98c379;">'form_b'</span>: form_b, 
+                <span style="color: #98c379;">'form_c'</span>: form_c
+            }
+        )
 
-    def post(self, request):
+    <span style="color: #c678dd;">def</span> <span style="color: #61aeee;">post</span>(<span style="color: #56b6c2;">self</span>, request):
         form_a = ModelAForm(request.POST)
         form_b = ModelBForm(request.POST)
         form_c = ModelCForm(request.POST)
 
-        if form_a.is_valid():
+        <span style="color: #c678dd;">if</span> form_a.is_valid():
             form_a.save()
-        if form_b.is_valid():
+        <span style="color: #c678dd;">if</span> form_b.is_valid():
             form_b.save()
-        if form_c.is_valid():
+        <span style="color: #c678dd;">if</span> form_c.is_valid():
             form_c.save()
 
-        return redirect(&#39;sucesso&#39;)  # Redireciona para uma p&aacute;gina de sucesso
+        <span style="color: #c678dd;">return</span> redirect(<span style="color: #98c379;">'sucesso'</span>)  <span
+        style="color: #56b6c2;"># Redireciona para uma página de sucesso</span>
 
 </code>
 </pre>
 		</div>
 		<p>
 			<strong>urls.py</strong></p>
-		<div>
-			<pre>
+		<div><pre>
 <code>
-from django.urls import path
-from .views import MultiCreateView
+<span style="color: #61afef;">from</span> django.urls <span style="color: #61afef;">import</span> path
+<span style="color: #61afef;">from</span> .views <span style="color: #61afef;">import</span> MultiCreateView
 
-urlpatterns = [
-    path(&#39;multi-create/&#39;, MultiCreateView.as_view(), name=&#39;multi_create&#39;),
+<span style="color: #c678dd;">urlpatterns</span> = [
+    path(<span style="color: #98c379;">'multi-create/'</span>, MultiCreateView.as_view(), <span style="color: #56b6c2;">name</span>=<span
+        style="color: #98c379;">'multi_create'</span>),
 ]
-
 </code>
 </pre>
 		</div>
@@ -513,65 +606,72 @@ urlpatterns = [
 			Se cada formul&aacute;rio deve ser salvo separadamente.&nbsp;Se quiser manter tr&ecirc;s CreateViews separadas, pode sobrescrever o m&eacute;todo get_context_data() para passar os formul&aacute;rios para o template.</p>
 		<h3>
 			views.py</h3>
-		<div>
-			<pre>
-<code>from django.views.generic.edit import <strong>CreateView</strong>
-from django.shortcuts import render
-from .models import ModelA, ModelB, ModelC
-from .forms import ModelAForm, ModelBForm, ModelCForm
+		<div><pre>
+<code>
+<span style="color: #61afef;">from</span> django.views.generic.edit <span style="color: #61afef;">import</span> <span
+        style="color: #e5c07b;">CreateView</span>
+<span style="color: #61afef;">from</span> django.shortcuts <span style="color: #61afef;">import</span> render
+<span style="color: #61afef;">from</span> .models <span style="color: #61afef;">import</span> ModelA, ModelB, ModelC
+<span style="color: #61afef;">from</span> .forms <span style="color: #61afef;">import</span> ModelAForm, ModelBForm, ModelCForm
 
-class <strong>ModelACreateView</strong>(CreateView):
-    model = ModelA
-    form_class = ModelAForm
-    template_name = &#39;multi_form.html&#39;
+<span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">ModelACreateView</span>(<span
+        style="color: #e5c07b;">CreateView</span>):
+    <span style="color: #56b6c2;">model</span> = ModelA
+    <span style="color: #56b6c2;">form_class</span> = ModelAForm
+    <span style="color: #56b6c2;">template_name</span> = <span style="color: #98c379;">'multi_form.html'</span>
     
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context[&#39;form_b&#39;] = ModelBForm()
-        context[&#39;form_c&#39;] = ModelCForm()
-        return context
+    <span style="color: #c678dd;">def</span> <span style="color: #61aeee;">get_context_data</span>(<span
+        style="color: #56b6c2;">self</span>, **kwargs):
+        context = <span style="color: #56b6c2;">super</span>().get_context_data(**kwargs)
+        context[<span style="color: #98c379;">'form_b'</span>] = ModelBForm()
+        context[<span style="color: #98c379;">'form_c'</span>] = ModelCForm()
+        <span style="color: #c678dd;">return</span> context
 
-class <strong>ModelBCreateView</strong>(CreateView):
-    model = ModelB
-    form_class = ModelBForm
-    template_name = &#39;multi_form.html&#39;
+<span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">ModelBCreateView</span>(<span
+        style="color: #e5c07b;">CreateView</span>):
+    <span style="color: #56b6c2;">model</span> = ModelB
+    <span style="color: #56b6c2;">form_class</span> = ModelBForm
+    <span style="color: #56b6c2;">template_name</span> = <span style="color: #98c379;">'multi_form.html'</span>
     
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context[&#39;form_a&#39;] = ModelAForm()
-        context[&#39;form_c&#39;] = ModelCForm()
-        return context
+    <span style="color: #c678dd;">def</span> <span style="color: #61aeee;">get_context_data</span>(<span
+        style="color: #56b6c2;">self</span>, **kwargs):
+        context = <span style="color: #56b6c2;">super</span>().get_context_data(**kwargs)
+        context[<span style="color: #98c379;">'form_a'</span>] = ModelAForm()
+        context[<span style="color: #98c379;">'form_c'</span>] = ModelCForm()
+        <span style="color: #c678dd;">return</span> context
 
-class <strong>ModelCCreateView</strong>(CreateView):
-    model = ModelC
-    form_class = ModelCForm
-    template_name = &#39;multi_form.html&#39;
+<span style="color: #c678dd;">class</span> <span style="color: #e5c07b;">ModelCCreateView</span>(<span
+        style="color: #e5c07b;">CreateView</span>):
+    <span style="color: #56b6c2;">model</span> = ModelC
+    <span style="color: #56b6c2;">form_class</span> = ModelCForm
+    <span style="color: #56b6c2;">template_name</span> = <span style="color: #98c379;">'multi_form.html'</span>
     
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context[&#39;form_a&#39;] = ModelAForm()
-        context[&#39;form_b&#39;] = ModelBForm()
-        return context
-
-
+    <span style="color: #c678dd;">def</span> <span style="color: #61aeee;">get_context_data</span>(<span
+        style="color: #56b6c2;">self</span>, **kwargs):
+        context = <span style="color: #56b6c2;">super</span>().get_context_data(**kwargs)
+        context[<span style="color: #98c379;">'form_a'</span>] = ModelAForm()
+        context[<span style="color: #98c379;">'form_b'</span>] = ModelBForm()
+        <span style="color: #c678dd;">return</span> context
 </code>
 </pre>
 		</div>
 		<p>
 			<strong>urls.py</strong></p>
-		<div>
-			<pre>
+		<div><pre>
 <code>
-from django.urls import path
-from .views import ModelACreateView, ModelBCreateView, ModelCCreateView
+<span style="color: #61afef;">from</span> django.urls <span style="color: #61afef;">import</span> path
+<span style="color: #61afef;">from</span> .views <span style="color: #61afef;">import</span> <span
+        style="color: #e5c07b;">ModelACreateView</span>, <span style="color: #e5c07b;">ModelBCreateView</span>, <span
+        style="color: #e5c07b;">ModelCCreateView</span>
 
-urlpatterns = [
-    path(&#39;create-a/&#39;, ModelACreateView.as_view(), name=&#39;create_a&#39;),
-    path(&#39;create-b/&#39;, ModelBCreateView.as_view(), name=&#39;create_b&#39;),
-    path(&#39;create-c/&#39;, ModelCCreateView.as_view(), name=&#39;create_c&#39;),
+<span style="color: #56b6c2;">urlpatterns</span> = [
+    path(<span style="color: #98c379;">'create-a/'</span>, <span style="color: #e5c07b;">ModelACreateView</span>.as_view(), <span
+        style="color: #56b6c2;">name=</span><span style="color: #98c379;">'create_a'</span>),
+    path(<span style="color: #98c379;">'create-b/'</span>, <span style="color: #e5c07b;">ModelBCreateView</span>.as_view(), <span
+        style="color: #56b6c2;">name=</span><span style="color: #98c379;">'create_b'</span>),
+    path(<span style="color: #98c379;">'create-c/'</span>, <span style="color: #e5c07b;">ModelCCreateView</span>.as_view(), <span
+        style="color: #56b6c2;">name=</span><span style="color: #98c379;">'create_c'</span>),
 ]
-
-
 </code>
 </pre>
 		</div>

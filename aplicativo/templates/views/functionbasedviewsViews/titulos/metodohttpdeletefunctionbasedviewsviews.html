@@ -19,22 +19,22 @@
 </p>
 <h2>Implementando DELETE em uma Function-Based View</h2>
 <p>Aqui está um exemplo de uma FBV que manipula uma requisição DELETE:</p>
-<pre>
+		<pre>
 <code>
-from django.http import HttpResponse, HttpResponseNotAllowed, HttpResponseNotFound
-from .models import MeuModelo
+<span style="color: #569CD6;">from</span> django.http <span style="color: #569CD6;">import</span> HttpResponse, HttpResponseNotAllowed, HttpResponseNotFound
+<span style="color: #569CD6;">from</span> .models <span style="color: #569CD6;">import</span> <strong><span style="color:#e6e6fa;">MeuModelo</span></strong>
 
-def deletar_recurso(request, id):
-    if request.method == 'DELETE':
-        try:
-            # Tenta buscar o recurso com o ID fornecido
-            recurso = MeuModelo.objects.get(pk=id)
-            recurso.delete()  # Exclui o recurso do banco de dados
-            return HttpResponse(status=204)  # Retorna status 204 No Content
-        except MeuModelo.DoesNotExist:
-            return HttpResponseNotFound('Recurso não encontrado')  # Retorna status 404
-    else:
-        return HttpResponseNotAllowed(['DELETE'])  # Retorna status 405 se não for DELETE
+<span style="color: #569CD6;">def</span> deletar_recurso(request, <span style="color:#00ff00;">id</span>):
+    <span style="color: #569CD6;">if</span> request.method == <span style="color: #D7BA7D;">&#39;DELETE&#39;</span>:
+        <span style="color: #569CD6;">try</span>:
+            <span style="color: #6A9955;"># Tenta buscar o recurso com o ID fornecido</span>
+            recurso = <strong><span style="color:#e6e6fa;">MeuModelo</span></strong>.objects.get(<span style="color:#00ff00;">pk=id</span>)
+            recurso.<strong><span style="color:#dda0dd;">delete()</span></strong>  <span style="color: #6A9955;"># Exclui o recurso do banco de dados</span>
+            <span style="color: #569CD6;">return</span> HttpResponse(status=<span style="color: #B5CEA8;">204</span>)  <span style="color: #6A9955;"># Retorna status 204 No Content</span>
+        <span style="color: #569CD6;">except</span> MeuModelo.DoesNotExist:
+            <span style="color: #569CD6;">return</span> HttpResponseNotFound(<span style="color: #D7BA7D;">&#39;Recurso n&atilde;o encontrado&#39;</span>)  <span style="color: #6A9955;"># Retorna status 404</span>
+    <span style="color: #569CD6;">else</span>:
+        <span style="color: #569CD6;">return</span> HttpResponseNotAllowed([<span style="color: #D7BA7D;">&#39;DELETE&#39;</span>])  <span style="color: #6A9955;"># Retorna status 405 se n&atilde;o for DELETE</span>
 </code>
 </pre>
 

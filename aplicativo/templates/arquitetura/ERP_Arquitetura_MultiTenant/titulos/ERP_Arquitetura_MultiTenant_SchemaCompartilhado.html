@@ -1,0 +1,292 @@
+{% extends 'arquitetura/ERP_Arquitetura_MultiTenant/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+
+{% block titudos %}
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+
+<div class="container">
+		<h1>
+			ERP Cont&aacute;bil Multi-Tenant (Schema Compartilhado)</h1>
+		<h1>
+			Melhor Formato</h1>
+		<p>
+			<strong>Multi-Tenancy com Schema Compartilhado + Middleware de Tenant</strong></p>
+		<p data-end="532" data-start="328">
+			Esse formato equilibra <strong data-end="381" data-start="351">simplicidade de manuten&ccedil;&atilde;o</strong>, <strong data-end="413" data-start="383">isolamento l&oacute;gico de dados</strong> e <strong data-end="443" data-start="416">baixo custo operacional</strong>.<br data-end="447" data-start="444" />
+			Ele &eacute; amplamente adotado por ERPs modernos e sistemas SaaS cont&aacute;beis de grande porte.</p>
+		<p data-end="578" data-start="534">
+			<strong data-end="578" data-start="534">Por qu&ecirc; o Middleware &eacute; o melhor formato:</strong></p>
+		<ul>
+			<li data-end="673" data-start="581">
+				Aplica o <strong data-end="627" data-start="590">filtro de empresa automaticamente</strong> &mdash; eliminando o risco de vazamento de dados.</li>
+			<li data-end="752" data-start="676">
+				Centraliza a l&oacute;gica multi-tenant em um &uacute;nico ponto (middleware + manager).</li>
+			<li data-end="825" data-start="755">
+				Permite integra&ccedil;&atilde;o simples com autentica&ccedil;&atilde;o, relat&oacute;rios e APIs REST.</li>
+			<li data-end="893" data-start="828">
+				Escala horizontalmente sem precisar replicar schemas por empresa.</li>
+		</ul>
+		<h1>
+			Vis&atilde;o Conceitual (fluxo)</h1>
+		<p>
+			Usu&aacute;rio &rarr; Autentica&ccedil;&atilde;o &rarr; Middleware &rarr; Thread Local &rarr; Manager &rarr; Querysets Filtrados &rarr; Views/API &rarr; Relat&oacute;rios</p>
+		
+		<h1>Estrutura de Pastas Recomendada</h1>
+		<pre>
+<code>erp_contabil/
+├── core/
+│   ├── models.py          # Empresa, BaseModel, User extensions
+│   ├── middleware.py      # EmpresaMiddleware
+│   ├── managers.py        # TenantManager
+│   ├── utils.py
+│   └── apps.py
+├── contabilidade/
+│   ├── models.py
+│   ├── services/
+│   │   ├── escrituracao.py
+│   │   └── balancos.py
+│   ├── serializers.py
+│   ├── views.py
+│   └── urls.py
+├── relatorios/
+│   ├── services.py
+│   ├── templates/
+│   └── views.py
+└── settings.py
+</code></pre>
+		<h1>Em Resumo</h1>
+<table border="0" cellpadding="0" cellspacing="0" class="table table-bordered" style="width:569px">
+	<tbody>
+		<tr>
+			<td style="height: 19px; width: 137px; background-color: rgb(255, 153, 0); border-color: rgb(102, 204, 0);"><strong>Camada</strong></td>
+			<td style="width: 244px; background-color: rgb(255, 153, 0); border-color: rgb(102, 204, 0);"><strong>Responsabilidade</strong></td>
+			<td style="width: 188px; background-color: rgb(255, 153, 0); border-color: rgb(102, 204, 0);"><strong>Benef&iacute;cio</strong></td>
+		</tr>
+		<tr>
+			<td style="height: 19px; background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Empresa (Tenant)</td>
+			<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Identifica o escopo da empresa</td>
+			<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Isolamento de dados</td>
+		</tr>
+		<tr>
+			<td style="height: 19px; background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Middleware</td>
+			<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Define contexto global da empresa</td>
+			<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Seguran&ccedil;a</td>
+		</tr>
+		<tr>
+			<td style="height: 19px; background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Manager Autom&aacute;tico</td>
+			<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Filtra queries automaticamente</td>
+			<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Confiabilidade</td>
+		</tr>
+		<tr>
+			<td style="height: 19px; background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Servi&ccedil;os</td>
+			<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Cont&ecirc;m l&oacute;gica cont&aacute;bil</td>
+			<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Clareza e reuso</td>
+		</tr>
+		<tr>
+			<td style="height: 19px; background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Relat&oacute;rios</td>
+			<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Gera&ccedil;&atilde;o segura por empresa</td>
+			<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Integridade</td>
+		</tr>
+		<tr>
+			<td style="height: 19px; background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Testes</td>
+			<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Garantem isolamento</td>
+			<td style="background-color: rgb(255, 204, 0); border-color: rgb(102, 204, 0);">Robustez</td>
+		</tr>
+	</tbody>
+</table>
+
+				
+		<h1>Resumo</h1>
+		<p>
+			Adotar <strong>Schema compartilhado</strong> com <strong>Middleware</strong> + <strong>Tenant-aware Manager</strong> &eacute; a solu&ccedil;&atilde;o que entrega o melhor balan&ccedil;o entre seguran&ccedil;a, manuten&ccedil;&atilde;o e escalabilidade para um ERP cont&aacute;bil multi-tenant em Django.</p>
+		<h1>
+			Arquitetura L&oacute;gica &mdash; ERP Cont&aacute;bil Multi-Tenant (Schema Compartilhado)</h1>
+		<p>
+			Diagrama arquitetural em formato texto (ASCII-style), mostrando o fluxo de dados e responsabilidades entre as camadas &mdash; da requisi&ccedil;&atilde;o at&eacute; a gera&ccedil;&atilde;o de relat&oacute;rios.
+		</p>
+		<pre>
+<span style="color:#FFD700;">┌────────────────────────────────────────────────────────────┐</span>
+<span style="color:#00FFFF;">│                       🧑 Usuário Final                     │</span>
+<span style="color:#FFD700;">│────────────────────────────────────────────────────────────│</span>
+<span style="color:#FFFFFF;">│ - Acessa o sistema via login (usuário + senha)              │
+│ - Pertence a uma empresa (Tenant)                           │</span>
+<span style="color:#FFD700;">└────────────────────────────────────────────────────────────┘</span>
+		│
+		▼
+<span style="color:#FFD700;">┌────────────────────────────────────────────────────────────┐</span>
+<span style="color:#00FFFF;">│                  🌐 Camada de Requisição HTTP               │</span>
+<span style="color:#FFD700;">│────────────────────────────────────────────────────────────│</span>
+<span style="color:#FFFFFF;">│ - Django Request                                             │
+│ - Autenticação padrão (Session / JWT / Token)                │
+│ - Inclui dados de usuário autenticado                        │</span>
+<span style="color:#FFD700;">└────────────────────────────────────────────────────────────┘</span>
+		│
+		▼
+<span style="color:#FFD700;">┌────────────────────────────────────────────────────────────┐</span>
+<span style="color:#00FFFF;">│      🧩 Middleware de Tenant (EmpresaMiddleware)           │</span>
+<span style="color:#FFD700;">│────────────────────────────────────────────────────────────│</span>
+<span style="color:#FFFFFF;">│ <span style="color:#7CFC00;">1️⃣ Intercepta todas as requisições</span>                         │
+│ <span style="color:#7CFC00;">2️⃣ Obtém a empresa do usuário autenticado (`request.user.empresa`)</span>│
+│ <span style="color:#7CFC00;">3️⃣ Define:</span>                                                 │
+│      → request.empresa                                      │
+│      → _thread_locals.empresa (contexto global do tenant)   │
+│ <span style="color:#7CFC00;">4️⃣ Garante que todas as camadas seguintes saibam</span>            │
+│     qual empresa está ativa                                 │</span>
+<span style="color:#FFD700;">└────────────────────────────────────────────────────────────┘</span>
+		│
+		▼
+<span style="color:#FFD700;">┌────────────────────────────────────────────────────────────┐</span>
+<span style="color:#00FFFF;">│              ⚙️ ORM e Gerenciador Automático (Manager)      │</span>
+<span style="color:#FFD700;">│────────────────────────────────────────────────────────────│</span>
+<span style="color:#FFFFFF;">│ - Baseado em <span style="color:#7CFC00;">EmpresaFilterManager</span>                         │
+│ - Reescreve automaticamente <span style="color:#7CFC00;">get_queryset()</span>                │
+│   aplicando o filtro: <span style="color:#7CFC00;">.filter(empresa=request.empresa)</span>    │
+│ - Isolamento automático dos dados por tenant                │
+│ - Nenhuma query "esquece" o filtro de empresa               │</span>
+<span style="color:#FFD700;">└────────────────────────────────────────────────────────────┘</span>
+		│
+		▼
+<span style="color:#FFD700;">┌────────────────────────────────────────────────────────────┐</span>
+<span style="color:#00FFFF;">│                🗂️  Modelos de Negócio (Domínio)             │</span>
+<span style="color:#FFD700;">│────────────────────────────────────────────────────────────│</span>
+<span style="color:#FFFFFF;">│ - Exemplo: LancamentoContabil, ContaContabil, Balanco       │
+│ - Cada modelo possui: <span style="color:#7CFC00;">empresa = ForeignKey(Empresa)</span>       │
+│ - Operações CRUD ocorrem sempre dentro do escopo da empresa │
+│ - Mantêm consistência e isolamento lógico                   │</span>
+<span style="color:#FFD700;">└────────────────────────────────────────────────────────────┘</span>
+		│
+		▼
+<span style="color:#FFD700;">┌────────────────────────────────────────────────────────────┐</span>
+<span style="color:#00FFFF;">│            💼 Camada de Serviços (Service Layer)            │</span>
+<span style="color:#FFD700;">│────────────────────────────────────────────────────────────│</span>
+<span style="color:#FFFFFF;">│ - Contém regras de negócio contábil                        │
+│   (escrituração, lançamentos, fechamentos, conciliações)   │
+│ - Acessa models já filtrados pelo tenant                   │
+│ - Implementa lógica pura, sem dependência de views          │
+│ - Facilita testes e manutenção                              │
+│ Exemplo: <span style="color:#7CFC00;">contabilidade/services/escrituracao.py</span>             │</span>
+<span style="color:#FFD700;">└────────────────────────────────────────────────────────────┘</span>
+		│
+		▼
+<span style="color:#FFD700;">┌────────────────────────────────────────────────────────────┐</span>
+<span style="color:#00FFFF;">│             📊 Camada de Relatórios e Exportações           │</span>
+<span style="color:#FFD700;">│────────────────────────────────────────────────────────────│</span>
+<span style="color:#FFFFFF;">│ - Usa os dados já filtrados pela empresa                    │
+│ - Gera balanços, DRE, livros fiscais                        │
+│ - Pode exportar para PDF, Excel, JSON, etc.                 │
+│ - Segurança garantida: só dados da empresa atual            │</span>
+<span style="color:#FFD700;">└────────────────────────────────────────────────────────────┘</span>
+		│
+		▼
+<span style="color:#FFD700;">┌────────────────────────────────────────────────────────────┐</span>
+<span style="color:#00FFFF;">│                    🧱 Banco de Dados Único                  │</span>
+<span style="color:#FFD700;">│────────────────────────────────────────────────────────────│</span>
+<span style="color:#FFFFFF;">│ - Schema compartilhado (1 banco para todas as empresas)     │
+│ - Cada tabela possui uma coluna discriminadora: <span style="color:#7CFC00;">empresa_id</span>│
+│ - Facilidade de manutenção e migração                       │
+│ - Consultas indexadas por <span style="color:#7CFC00;">empresa_id</span> para performance     │</span>
+<span style="color:#FFD700;">└────────────────────────────────────────────────────────────┘</span>
+		</pre>
+		<div>
+			<h2>
+				Como Tudo se Conecta</h2>
+<pre>
+<code>
+<span style="color:#FFD700;"># Usuário</span>
+<span style="color:#FFFFFF;">  ↓</span>
+<span style="color:#FFD700;"># Requisição HTTP</span>
+<span style="color:#FFFFFF;">  ↓</span>
+<span style="color:#00FFFF;"># Middleware → Thread Local → Contexto de Empresa</span>
+<span style="color:#FFFFFF;">  ↓</span>
+<span style="color:#7CFC00;"># Manager → QuerySets Filtrados</span>
+<span style="color:#FFFFFF;">  ↓</span>
+<span style="color:#FFA07A;"># Models (dados por empresa)</span>
+<span style="color:#FFFFFF;">  ↓</span>
+<span style="color:#00FF7F;"># Service Layer (regras contábeis)</span>
+<span style="color:#FFFFFF;">  ↓</span>
+<span style="color:#FF69B4;"># Relatórios e APIs</span>
+<span style="color:#FFFFFF;">  ↓</span>
+<span style="color:#FFD700;"># Banco de Dados (Schema Compartilhado)</span>
+</code>
+</pre>
+		</div>
+		<h2>
+			Fluxo Resumido (de ponta a ponta)</h2>
+		<ol>
+			<li>
+				Usu&aacute;rio faz login &rarr; <code>User.empresa</code> &eacute; carregada.</li>
+			<li>
+				Middleware injeta <code>request.empresa</code> e <code>_thread_locals.empresa</code>.</li>
+			<li>
+				Manager autom&aacute;tico filtra todos os modelos por <code>empresa_id</code>.</li>
+			<li>
+				Views/Services operam sem precisar repetir o filtro manual.</li>
+			<li>
+				Relat&oacute;rios e APIs retornam somente dados da empresa logada.</li>
+			<li>
+				Banco &uacute;nico, mas com isolamento l&oacute;gico perfeito entre empresas.</li>
+		</ol>
+		<h2>
+			Benef&iacute;cios Chave</h2>
+		<table>
+			<tbody>
+				<tr>
+					<th>
+						&Aacute;rea</th>
+					<th>
+						Benef&iacute;cio</th>
+				</tr>
+				<tr>
+					<td>
+						Seguran&ccedil;a de Dados</td>
+					<td>
+						Nenhuma consulta fora do contexto da empresa &eacute; poss&iacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Manuten&ccedil;&atilde;o Simplificada</td>
+					<td>
+						Um &uacute;nico schema e conjunto de migra&ccedil;&otilde;es.</td>
+				</tr>
+				<tr>
+					<td>
+						Escalabilidade</td>
+					<td>
+						F&aacute;cil distribui&ccedil;&atilde;o em m&uacute;ltiplas inst&acirc;ncias.</td>
+				</tr>
+				<tr>
+					<td>
+						Desempenho</td>
+					<td>
+						Filtros por <code>empresa_id</code> otimizados via &iacute;ndices.</td>
+				</tr>
+				<tr>
+					<td>
+						Extensibilidade</td>
+					<td>
+						Pode evoluir para multi-database futuramente.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			Camadas do Sistema (Resumo Hier&aacute;rquico)</h2>
+		<pre>
+1. Interface (UI / API)
+2. Middleware (Tenant Context)
+3. Managers (Filtro Autom&aacute;tico)
+4. Models (Entidades com empresa_id)
+5. Services (Regras de Neg&oacute;cio)
+6. Relat&oacute;rios (Sa&iacute;da Filtrada)
+7. Banco de Dados &Uacute;nico
+  </pre>
+		<p>
+			Se quiser, posso tamb&eacute;m gerar o diagrama de responsabilidades (RACI) em texto. Basta pedir.</p>
+
+
+
+
+</div>
+
+{% endblock titudos %}

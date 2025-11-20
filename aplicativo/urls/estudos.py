@@ -1,5 +1,6 @@
 #dirprojeto\aplicativo\urls\Assunto01Urls.py
 from django.urls import path
+
 # INTRODUÇÃO ESTUDOS
 from aplicativo.views.estudos.introducao_estudos_View import (
  estudos_index,
@@ -21,7 +22,7 @@ from aplicativo.views.estudos.SumarioViews import (
     titulo_cadastro_View,
     titulo_UpdateDelete_View,
     TabelaEstudosTitulos_visualizar_View,
-    TabelaEstudosTitulos_Detalhes_View,
+
     
 
   
@@ -53,15 +54,12 @@ urlpatterns = [
     
     #__________TITULOS___________________________________
     path('titulo_cadastro/', titulo_cadastro_View.as_view(), name='titulo_cadastro'),
-    path('abelaEstudosAssunto_visualizar/', TabelaEstudosTitulos_visualizar_View.as_view(), name='TabelaEstudosTitulos_visualizar'),
+    path('TabelaEstudosTitulos_visualizar/', TabelaEstudosTitulos_visualizar_View.as_view(), name='TabelaEstudosTitulos_visualizar'),
     path('titulo_UpdateDelete/<int:pk>/', titulo_UpdateDelete_View.as_view(), name='titulo_UpdateDelete'),
-    path('TabelaEstudosTitulos_Detalhes_View', TabelaEstudosTitulos_Detalhes_View.as_view(),   name='TabelaEstudosTitulos_Detalhes_View'),
-    path(
-        'abelaEstudosAssunto_visualizar/<int:numero_assunto_id>/',
-        TabelaEstudosTitulos_visualizar_View.as_view(),
-        name='visualizar_titulos_por_assunto'
-    ),
-   
-    ]
+              #filtro
+    path('tabelaEstudosTitulos_visualizar/<int:id>/', TabelaEstudosTitulos_visualizar_View.as_view(), name='titulos_list_filtrado'),
+
+
+]
     
 

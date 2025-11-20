@@ -16,3 +16,16 @@ def BranchesVersionamento(request):
 
 def GitAmbientesDjangoVersionamento(request):
     return render(request, 'servidor/versionamento/titulos/gitambientesdjangoversionamento.html')
+def EstrategiaVersionamentoDeploy(request):
+    return render(request, 'servidor/versionamento/titulos/EstrategiaVersionamentoDeploy.html')
+
+def SemVerVisualizarExibirVersionamento(request):
+    return render(request, 'servidor/versionamento/titulos/SemVerVisualizarExibirVersionamento.html')
+
+def AutomacaoVersionamento(request):
+    return render(request, 'servidor/versionamento/titulos/AutomacaoVersionamento.html')
+
+
+
+
+

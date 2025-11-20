@@ -1,10 +1,6 @@
 {% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
 {% load static %}  <!-- Carregar arquivos estáticos -->
-
-
 {% block titudos %}
-
-
 <!-- Link para o arquivo CSS externo -->
 <link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 <div class="container">
@@ -150,8 +146,8 @@ def get_context_data(self, **kwargs):
         <li>
             Quando a funcionalidade n&atilde;o se encaixa bem em CBVs mais especializadas como <code>CreateView</code>, <code>UpdateView</code>, <code>TemplateView</code>, etc.</li>
     </ul>
-    <h2>
-        Conjuntos de formul&aacute;rios sejam exibidos corretamente na mesma p&aacute;gina</h2>
+    <h1>
+        Conjuntos de formul&aacute;rios sejam exibidos corretamente na mesma p&aacute;gina</h1>
     <a href="http://127.0.0.1:8000/sisbase01_03/">http://127.0.0.1:8000/sisbase01_03/</a>
     <p>
         Para garantir que os dois <strong>conjuntos de formul&aacute;rios</strong> sejam exibidos corretamente na mesma p&aacute;gina (sisbase01_03.html) e que cada um seja tratado separadamente, a melhor abordagem &eacute; combinar as duas views em uma &uacute;nica classe.</p>
@@ -163,53 +159,53 @@ def get_context_data(self, **kwargs):
         Distinguir qual formul&aacute;rio foi enviado no m&eacute;todo post usando um campo oculto ou verificando os dados da requisi&ccedil;&atilde;o.</div>
     <div>
         Renderizar ambos os formul&aacute;rios no template sisbase01_03.html.</div>
-    <div>
-        <pre>
+    <div><pre>
 <code>
-from django.shortcuts import render, redirect
-from django.views import View
-from django.urls import reverse_lazy
-from .forms import TabelaSis3Form, TabelaSis4Form, TabelaSis5Form, TabelaSis6Form
+<span style="color: #569CD6;">from</span> django.shortcuts <span style="color: #569CD6;">import</span> render, redirect
+<span style="color: #569CD6;">from</span> django.views <span style="color: #569CD6;">import</span> View
+<span style="color: #569CD6;">from</span> django.urls <span style="color: #569CD6;">import</span> reverse_lazy
+<span style="color: #569CD6;">from</span> .forms <span style="color: #569CD6;">import</span> TabelaSis3Form, TabelaSis4Form, TabelaSis5Form, TabelaSis6Form
 
-class MultiFormView(View):
-    template_name = 'sistemas/SisBase/titulos/sisbase01_03.html'
+<span style="color: #DCDCAA;">class</span> <span style="color: #4EC9B0;">MultiFormView</span>(View):
+    template_name = <span style="color: #D7BA7D;">'sistemas/SisBase/titulos/sisbase01_03.html'</span>
 
-    def get(self, request):
+    <span style="color: #DCDCAA;">def</span> <span style="color: #4FC1FF;">get</span>(<span
+        style="color: #9CDCFE;">self</span>, request):
         context = {
-            'form_3': TabelaSis3Form(),
-            'form_4': TabelaSis4Form(),
-            'form_5': TabelaSis5Form(),
-            'form_6': TabelaSis6Form(),
+            <span style="color: #D7BA7D;">'form_3'</span>: TabelaSis3Form(),
+            <span style="color: #D7BA7D;">'form_4'</span>: TabelaSis4Form(),
+            <span style="color: #D7BA7D;">'form_5'</span>: TabelaSis5Form(),
+            <span style="color: #D7BA7D;">'form_6'</span>: TabelaSis6Form(),
         }
-        return render(request, self.template_name, context)
+        <span style="color: #569CD6;">return</span> render(request, <span style="color: #9CDCFE;">self</span>.template_name, context)
 
-    def post(self, request):
-        """Verifica qual formulário foi enviado e o salva individualmente"""
+    <span style="color: #DCDCAA;">def</span> <span style="color: #4FC1FF;">post</span>(<span style="color: #9CDCFE;">self</span>, request):
+        <span style="color: #6A9955;">"""Verifica qual formulário foi enviado e o salva individualmente"""</span>
 
-        if 'save_form_3' in request.POST:
+        <span style="color: #569CD6;">if</span> <span style="color: #D7BA7D;">'save_form_3'</span> <span
+        style="color: #569CD6;">in</span> request.POST:
             form_3 = TabelaSis3Form(request.POST)
-            if form_3.is_valid():
+            <span style="color: #569CD6;">if</span> form_3.is_valid():
                 form_3.save()
-            return redirect(reverse_lazy('sistemas:sisbase01_03'))
+            <span style="color: #569CD6;">return</span> redirect(reverse_lazy(<span style="color: #D7BA7D;">'sistemas:sisbase01_03'</span>))
 
-        elif 'save_multi_forms' in request.POST:
+        <span style="color: #569CD6;">elif</span> <span style="color: #D7BA7D;">'save_multi_forms'</span> <span
+        style="color: #569CD6;">in</span> request.POST:
             form_4 = TabelaSis4Form(request.POST)
             form_5 = TabelaSis5Form(request.POST)
             form_6 = TabelaSis6Form(request.POST)
 
-            if form_4.is_valid():
+            <span style="color: #569CD6;">if</span> form_4.is_valid():
                 form_4.save()
-            if form_5.is_valid():
+            <span style="color: #569CD6;">if</span> form_5.is_valid():
                 form_5.save()
-            if form_6.is_valid():
+            <span style="color: #569CD6;">if</span> form_6.is_valid():
                 form_6.save()
 
-            return redirect(reverse_lazy('sistemas:sisbase01_03'))
+            <span style="color: #569CD6;">return</span> redirect(reverse_lazy(<span style="color: #D7BA7D;">'sistemas:sisbase01_03'</span>))
 
-        # Caso nenhum botão seja reconhecido, recarrega a página com os formulários
-        return self.get(request)
-
-
+        <span style="color: #6A9955;"># Caso nenhum botão seja reconhecido, recarrega a página com os formulários</span>
+        <span style="color: #569CD6;">return</span> <span style="color: #9CDCFE;">self</span>.get(request)
 </code>
 </pre>
     </div>
@@ -224,77 +220,80 @@ class MultiFormView(View):
     <div>
         Se deseja salvar os tr&ecirc;s formul&aacute;rios ao mesmo tempo. Aqui, criamos uma &uacute;nica View baseada em classe (View) e tratamos manualmente os tr&ecirc;s ModelForms.</div>
     <div>
-        <pre>
+<pre>
 <u>models.py</u>
 <code>
-from django.db import models
+<span style="color: #569CD6;">from</span> django.db <span style="color: #569CD6;">import</span> models
 
-class ModelA(models.Model):
-nome = models.CharField(max_length=100)
+<span style="color: #DCDCAA;">class</span> <span style="color: #4EC9B0;">ModelA</span>(models.Model):
+    <span style="color: #9CDCFE;">nome</span> = models.CharField(max_length=<span style="color: #B5CEA8;">100</span>)
 
-class ModelB(models.Model):
-email = models.EmailField()
+<span style="color: #DCDCAA;">class</span> <span style="color: #4EC9B0;">ModelB</span>(models.Model):
+    <span style="color: #9CDCFE;">email</span> = models.EmailField()
 
-class ModelC(models.Model):
-idade = models.IntegerField()
-
+<span style="color: #DCDCAA;">class</span> <span style="color: #4EC9B0;">ModelC</span>(models.Model):
+    <span style="color: #9CDCFE;">idade</span> = models.IntegerField()
 </code>
 </pre>
     </div>
     <div>
-        <pre>
+<pre>
 <u>forms.py</u>
 <code>
-from django import forms
-from .models import ModelA, ModelB, ModelC
+<span style="color: #569CD6;">from</span> django <span style="color: #569CD6;">import</span> forms
+<span style="color: #569CD6;">from</span> .models <span style="color: #569CD6;">import</span> ModelA, ModelB, ModelC
 
-class ModelAForm(forms.ModelForm):
-class Meta:
-model = ModelA
-fields = [&#39;nome&#39;]
+<span style="color: #DCDCAA;">class</span> <span style="color: #4EC9B0;">ModelAForm</span>(forms.ModelForm):
+    <span style="color: #DCDCAA;">class</span> <span style="color: #4EC9B0;">Meta</span>:
+        model = ModelA
+        fields = [<span style="color: #D7BA7D;">'nome'</span>]
 
-class ModelBForm(forms.ModelForm):
-class Meta:
-model = ModelB
-fields = [&#39;email&#39;]
+<span style="color: #DCDCAA;">class</span> <span style="color: #4EC9B0;">ModelBForm</span>(forms.ModelForm):
+    <span style="color: #DCDCAA;">class</span> <span style="color: #4EC9B0;">Meta</span>:
+        model = ModelB
+        fields = [<span style="color: #D7BA7D;">'email'</span>]
 
-class ModelCForm(forms.ModelForm):
-class Meta:
-model = ModelC
-fields = [&#39;idade&#39;]
-
+<span style="color: #DCDCAA;">class</span> <span style="color: #4EC9B0;">ModelCForm</span>(forms.ModelForm):
+    <span style="color: #DCDCAA;">class</span> <span style="color: #4EC9B0;">Meta</span>:
+        model = ModelC
+        fields = [<span style="color: #D7BA7D;">'idade'</span>]
 </code>
 </pre>
     </div>
-    <div>
-        <pre>
+    <div><pre>
 <u>views.py</u>
 <code>
-from django.shortcuts import render, redirect
-from django.views import View
-from .forms import ModelAForm, ModelBForm, ModelCForm
+<span style="color: #569CD6;">from</span> django.shortcuts <span style="color: #569CD6;">import</span> render, redirect
+<span style="color: #569CD6;">from</span> django.views <span style="color: #569CD6;">import</span> View
+<span style="color: #569CD6;">from</span> .forms <span style="color: #569CD6;">import</span> ModelAForm, ModelBForm, ModelCForm
 
-class MultiCreateView(View):
-def get(self, request):
-form_a = ModelAForm()
-form_b = ModelBForm()
-form_c = ModelCForm()
-return render(request, &#39;multi_form.html&#39;, {&#39;form_a&#39;: form_a, &#39;form_b&#39;: form_b, &#39;form_c&#39;: form_c})
+<span style="color: #DCDCAA;">class</span> <span style="color: #4EC9B0;">MultiCreateView</span>(View):
+    <span style="color: #DCDCAA;">def</span> <span style="color: #4FC1FF;">get</span>(<span
+        style="color: #9CDCFE;">self</span>, request):
+        form_a = ModelAForm()
+        form_b = ModelBForm()
+        form_c = ModelCForm()
+        <span style="color: #569CD6;">return</span> render(request, <span
+        style="color: #D7BA7D;">'multi_form.html'</span>, {
+            <span style="color: #D7BA7D;">'form_a'</span>: form_a,
+            <span style="color: #D7BA7D;">'form_b'</span>: form_b,
+            <span style="color: #D7BA7D;">'form_c'</span>: form_c
+        })
 
-def post(self, request):
-form_a = ModelAForm(request.POST)
-form_b = ModelBForm(request.POST)
-form_c = ModelCForm(request.POST)
+    <span style="color: #DCDCAA;">def</span> <span style="color: #4FC1FF;">post</span>(<span style="color: #9CDCFE;">self</span>, request):
+        form_a = ModelAForm(request.POST)
+        form_b = ModelBForm(request.POST)
+        form_c = ModelCForm(request.POST)
 
-if form_a.is_valid():
-form_a.save()
-if form_b.is_valid():
-form_b.save()
-if form_c.is_valid():
-form_c.save()
+        <span style="color: #569CD6;">if</span> form_a.is_valid():
+            form_a.save()
+        <span style="color: #569CD6;">if</span> form_b.is_valid():
+            form_b.save()
+        <span style="color: #569CD6;">if</span> form_c.is_valid():
+            form_c.save()
 
-return redirect(&#39;sucesso&#39;)  # Redireciona para uma p&aacute;gina de sucesso
-
+        <span style="color: #569CD6;">return</span> redirect(<span style="color: #D7BA7D;">'sucesso'</span>)  <span
+        style="color: #6A9955;"># Redireciona para uma página de sucesso</span>
 </code>
 </pre>
     </div>

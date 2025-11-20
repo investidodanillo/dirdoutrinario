@@ -5,96 +5,111 @@
 <link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
-       <h1>
-				Configura&ccedil;&atilde;o Inicial do Git</h1>
-
-				<p>
-					O Git &eacute; uma ferramenta essencial para o controle de vers&atilde;o em projetos de desenvolvimento de software. Para trabalhar com Git em um projeto Django, &eacute; necess&aacute;rio realizar algumas configura&ccedil;&otilde;es iniciais.</p>
-				<h2>
-					Instalando e Configurando o Git</h2>
-				<p>
-					<strong>Verifique se o Git est&aacute; instalado:</strong> Antes de come&ccedil;ar.</p>
-				<pre>
-<u>Git Bash OU cmd</u>
-<code>git --version</code></pre>
-				<p style="margin-left: 40px;">
-					Caso n&atilde;o esteja instalado, voc&ecirc; pode baixar e instalar.</p>
-				<p>
-					<strong>Configure o nome de usu&aacute;rio e o e-mail:</strong></p>
-				<pre>
-<code>git config --global user.name &quot;Seu Nome&quot;
-git config --global user.email &quot;seu@email.com&quot;</code></pre>
-				<h1>
-					Navegar</h1>
-				<div>
-					<pre>
+<h1>
+			Configura&ccedil;&atilde;o Inicial do Git</h1>
+		<p>
+			O Git &eacute; uma ferramenta essencial para o controle de vers&atilde;o em projetos de desenvolvimento de software. Para trabalhar com Git em um projeto Django, &eacute; necess&aacute;rio realizar algumas configura&ccedil;&otilde;es iniciais.</p>
+		<h1>
+			Como Come&ccedil;ar com Git?</h1>
+		<h3>
+			1. Instalar o Git</h3>
+		<ul>
+			<li>
+				<strong>No Windows</strong>: Baixe o instalador no site oficial do Git (<a href="https://git-scm.com/">git-scm.com</a>).</li>
+			<li>
+				<strong>No macOS</strong>: Use o Homebrew (brew install git) ou baixe no site oficial.</li>
+			<li>
+				<strong>No Linux:</strong>&nbsp;Use o gerenciador de pacotes (sudo apt install git no Ubuntu, por exemplo).</li>
+		</ul>
+		<h3>
+			2. Configurar o Git</h3>
+		<ul>
+			<li>
+				<strong>Configure seu nome e e-mail</strong>. Essas informa&ccedil;&otilde;es ser&atilde;o usadas para identificar quem fez cada commit.</li>
+		</ul>
+		<pre style="margin-left: 40px;">
+git config --global user.name &quot;Seu Nome&quot;
+git config --global user.email &quot;seuemail@example.com&quot;</pre>
+		<h1>
+			Navegar</h1>
+		<div>
+			<pre>
 <u>Bash</u>
 <code>
 cd &quot;/c/Users/danillo.souza/OneDrive/An&aacute;lise e Desenvolcimento de Sistemas UDF/GIT&quot;
 </code>
 </pre>
-				</div>
-				<h2 data-sourcepos="5:1-5:34">
-					<strong>Comandos de Navega&ccedil;&atilde;o B&aacute;sicos:</strong></h2>
-				<ul data-sourcepos="7:1-19:0">
-					<li data-sourcepos="7:1-11:40">
-						<strong><code>cd &lt;diret&oacute;rio&gt;</code> </strong>(change directory)<strong>:</strong>
-						<ul data-sourcepos="8:5-11:40">
-							<li data-sourcepos="8:5-8:59">
-								Este &eacute; o comando fundamental para mudar de diret&oacute;rio.</li>
-							<li data-sourcepos="9:5-9:62">
-								Exemplo: <code>cd Documentos</code> move para a pasta &quot;Documentos&quot;.</li>
-							<li data-sourcepos="10:5-10:40">
-								<code>cd ..</code> move para o diret&oacute;rio pai.</li>
-							<li data-sourcepos="11:5-11:40">
-								<code>cd /</code> move para o diret&oacute;rio raiz.</li>
-						</ul>
-					</li>
-					<li data-sourcepos="12:1-14:70">
-						<strong><code>pwd</code> </strong>(print working directory):
-						<ul>
-							<li>
-								Exibe o caminho completo do diret&oacute;rio atual.</li>
-							<li>
-								Muito &uacute;til para verificar onde voc&ecirc; est&aacute; no sistema de arquivos.</li>
-						</ul>
-					</li>
-					<li data-sourcepos="15:1-19:0">
-						<strong><code>ls</code> </strong>(list directory):&nbsp;&nbsp;Lista os arquivos e diret&oacute;rios presentes no diret&oacute;rio atual.
-						<ul>
-							<li>
-								ls -a mostra todos os arquivos, incluindo os ocultos.</li>
-							<li>
-								ls -l mostra os arquivos em formato de lista, com detalhes como permiss&otilde;es e tamanho.</li>
-						</ul>
+		</div>
+
+		<ul data-sourcepos="7:1-19:0">
+			<li data-sourcepos="7:1-11:40">
+				<strong><code>cd &lt;diret&oacute;rio&gt;</code> </strong>(change directory)<strong>:</strong>
+				<ul data-sourcepos="8:5-11:40">
+					<li data-sourcepos="8:5-8:59">
+						Este &eacute; o comando fundamental para mudar de diret&oacute;rio.</li>
+					<li data-sourcepos="9:5-9:62">
+						Exemplo: <code>cd Documentos</code> move para a pasta &quot;Documentos&quot;.</li>
+					<li data-sourcepos="10:5-10:40">
+						<code>cd ..</code> move para o diret&oacute;rio pai.</li>
+					<li data-sourcepos="11:5-11:40">
+						<code>cd /</code> move para o diret&oacute;rio raiz.</li>
+				</ul>
+			</li>
+			<li data-sourcepos="12:1-14:70">
+				<strong><code>pwd</code> </strong>(print working directory):
+				<ul>
+					<li>
+						Exibe o caminho completo do diret&oacute;rio atual.</li>
+					<li>
+						Muito &uacute;til para verificar onde voc&ecirc; est&aacute; no sistema de arquivos.</li>
+				</ul>
+			</li>
+			<li data-sourcepos="15:1-19:0">
+				<strong><code>ls</code> </strong>(list directory):&nbsp;&nbsp;Lista os arquivos e diret&oacute;rios presentes no diret&oacute;rio atual.
+				<ul>
+					<li>
+						ls -a mostra todos os arquivos, incluindo os ocultos.</li>
+					<li>
+						ls -l mostra os arquivos em formato de lista, com detalhes como permiss&otilde;es e tamanho.</li>
+				</ul>
+			</li>
+		</ul>
+		<h2>
+			Criando um Reposit&oacute;rio</h2>
+		<p>
+			Voc&ecirc; pode criar um novo reposit&oacute;rio ou clonar um existente.</p>
+		<ul>
+			<li>
+				<strong>Criar um novo reposit&oacute;rio: git init</strong>
+				<ul>
+					<li>
+						<strong>​</strong>Isso inicializa um reposit&oacute;rio Git na pasta do projeto.
+						<pre>
+mkdir meu-projeto
+cd meu-projeto
+git init            </pre>
 					</li>
 				</ul>
-				<h2>
-					2. Criando um Reposit&oacute;rio Git (git init)</h2>
-				<p>
-					Quando voc&ecirc; est&aacute; come&ccedil;ando um novo projeto Django ou qualquer outro projeto Python, pode <strong>criar um reposit&oacute;rio Git local</strong> usando o comando <strong>git init</strong>. Isso inicializa um reposit&oacute;rio Git na pasta do projeto.</p>
-				<p>
-					Para iniciar o versionamento em um projeto Django existente, navegue at&eacute; a pasta do projeto e execute:</p>
-				<pre>
-<code>git init</code></pre>
-				<p style="margin-left: 40px;">
-					Isso criar&aacute; um diret&oacute;rio oculto <code>.git/</code>, onde o Git armazenar&aacute; todo o hist&oacute;rico de vers&otilde;es do projeto.</p>
-				<h2>
-					3. Clonando um Reposit&oacute;rio Existente (git clone)</h2>
-				<p>
-					Se voc&ecirc; deseja trabalhar em um <strong>projeto Django j&aacute; existente</strong> em um reposit&oacute;rio remoto, utilize o comando:</p>
-				<pre>
-<code>git clone https://github.com/usuario/repo.git</code></pre>
-				<p style="margin-left: 40px;">
-					Isso criar&aacute; uma <strong>c&oacute;pia</strong> local do reposit&oacute;rio.</p>
-				<h2>
-					4. Configurando o .gitignore para Projetos Django</h2>
-				<p>
-					O arquivo <strong>.gitignore evita que arquivos desnecess&aacute;rios</strong> sejam versionados. O arquivo .gitignore &eacute; essencial para evitar que arquivos desnecess&aacute;rios ou sens&iacute;veis sejam adicionados ao reposit&oacute;rio. No caso de projetos Django, h&aacute; v&aacute;rios arquivos que n&atilde;o devem ser versionados, como arquivos tempor&aacute;rios, ambientes virtuais e bancos de dados locais.</p>
-				<p>
-					Um exemplo para Django:</p>
-				<div>
-<pre>
+			</li>
+			<li>
+				<strong>Clonar um reposit&oacute;rio existente:git clone</strong>
+				<ul>
+					<li>
+						<strong>​</strong>O comando <code data-end="423" data-start="412">git clone</code> cria uma c&oacute;pia completa de um reposit&oacute;rio remoto na sua m&aacute;quina.
+						<pre>
+git clone https://github.com/usuario/repositorio.git</pre>
+					</li>
+				</ul>
+			</li>
+		</ul>
+		<h1>
+			Configurando o .gitignore para Projetos Django</h1>
+		<p>
+			O arquivo <strong>.gitignore evita que arquivos desnecess&aacute;rios</strong> sejam versionados. O arquivo .gitignore &eacute; essencial para evitar que arquivos desnecess&aacute;rios ou sens&iacute;veis sejam adicionados ao reposit&oacute;rio. No caso de projetos Django, h&aacute; v&aacute;rios arquivos que n&atilde;o devem ser versionados, como arquivos tempor&aacute;rios, ambientes virtuais e bancos de dados locais.</p>
+		<p>
+			Um exemplo para Django:</p>
+		<div>
+			<pre>
 <code style="color: #f8f8f2; background-color: #282a36; font-family: monospace; padding: 10px; display: block;">
 <span style="color: #66d9ef;"># Ambiente virtual</span>
 <span style="color: #f92672;">venv/</span>
@@ -120,122 +135,103 @@ cd &quot;/c/Users/danillo.souza/OneDrive/An&aacute;lise e Desenvolcimento de Sis
 <span style="color: #fd971f;">*.log</span>
 <span style="color: #fd971f;">.cache/</span>
 
-<span style="color: #66d9ef;"># Arquivos sensíveis</span>
+<span style="color: #66d9ef;"># Arquivos sens&iacute;veis</span>
 <span style="color: #f92672;">.env</span>
 <span style="color: #f92672;">secrets.json</span>
 
-<span style="color: #66d9ef;"># Build e distribuição</span>
+<span style="color: #66d9ef;"># Build e distribui&ccedil;&atilde;o</span>
 <span style="color: #a6e22e;">build/</span>
 <span style="color: #a6e22e;">dist/</span>
 <span style="color: #a6e22e;">*.egg-info/</span>
-</code>
-</pre>
-				</div>
-				<h4>
-					Por que usar .gitignore?</h4>
-				<ul>
-					<li>
-						Evita que arquivos desnecess&aacute;rios aumentem o tamanho do reposit&oacute;rio.</li>
-					<li>
-						Protege informa&ccedil;&otilde;es sens&iacute;veis, como chaves de API ou senhas.</li>
-					<li>
-						Mant&eacute;m o reposit&oacute;rio organizado e focado apenas nos arquivos relevantes.</li>
-				</ul>
-				<h2>
-					5. Criando o Primeiro Commit</h2>
-				<p>
-					Ap&oacute;s configurar o <code>.gitignore</code>, <strong>adicione os arquivos</strong> ao reposit&oacute;rio e crie o primeiro commit:</p>
-				<pre>
-<code>git add .
-git commit -m &quot;Configura&ccedil;&atilde;o inicial do projeto Django com Git&quot;</code></pre>
-				<h2>
-					6. Conectando o Reposit&oacute;rio ao GitHub</h2>
-				<p>
-					Para enviar o c&oacute;digo para um reposit&oacute;rio remoto, crie um reposit&oacute;rio no GitHub e conecte-o:</p>
-				<pre>
-<code>git remote add origin https://github.com/usuario/repo.git
-git branch -M main
-git push -u origin main</code></pre>
-				<h2>
-					Outros T&oacute;picos Relacionados &agrave; Configura&ccedil;&atilde;o Inicial do Git</h2>
-				<div>
-					<strong>Verificando o Status do Reposit&oacute;rio</strong></div>
-				<div>
-					O comando git status mostra o estado atual do reposit&oacute;rio, indicando quais arquivos foram modificados, adicionados ou exclu&iacute;dos.</div>
-				<div>
-					<pre>
+</code></pre>
+		</div>
+		<h4>
+			Por que usar .gitignore?</h4>
+		<ul>
+			<li>
+				Evita que arquivos desnecess&aacute;rios aumentem o tamanho do reposit&oacute;rio.</li>
+			<li>
+				Protege informa&ccedil;&otilde;es sens&iacute;veis, como chaves de API ou senhas.</li>
+			<li>
+				Mant&eacute;m o reposit&oacute;rio organizado e focado apenas nos arquivos relevantes.</li>
+		</ul>
+
+		<h1>
+			Outros T&oacute;picos Relacionados &agrave; Configura&ccedil;&atilde;o Inicial do Git</h1>
+		<div>
+			<strong>Verificando o Status do Reposit&oacute;rio</strong></div>
+		<div>
+			O comando git status mostra o estado atual do reposit&oacute;rio, indicando quais arquivos foram modificados, adicionados ou exclu&iacute;dos.</div>
+		<div>
+			<pre>
 <code>git status</code></pre>
-				</div>
-				<div>
-					<strong>Visualizando o Hist&oacute;rico de Commits</strong></div>
-				<div>
-					&nbsp;</div>
-				<div>
-					Voc&ecirc; pode visualizar o hist&oacute;rico de commits para acompanhar as altera&ccedil;&otilde;es feitas no projeto.</div>
-				<div>
-					<pre>
+		</div>
+		<div>
+			<strong>Visualizando o Hist&oacute;rico de Commits</strong></div>
+		<div>
+			&nbsp;</div>
+		<div>
+			Voc&ecirc; pode visualizar o hist&oacute;rico de commits para acompanhar as altera&ccedil;&otilde;es feitas no projeto.</div>
+		<div>
+			<pre>
 <code>git log
 </code>
 </pre>
-				</div>
-				<div>
-					Para uma vis&atilde;o mais compacta:</div>
-				<div>
-					<pre>
+		</div>
+		<div>
+			Para uma vis&atilde;o mais compacta:</div>
+		<div>
+			<pre>
 <code>git log --oneline</code></pre>
-				</div>
-				<div>
-					<strong>Configurando Alias (Atalhos)</strong></div>
-				<div>
-					Voc&ecirc; pode criar atalhos para comandos frequentemente usados. Por exemplo:</div>
-				<div>
-<pre>
+		</div>
+		<div>
+			<strong>Configurando Alias (Atalhos)</strong></div>
+		<div>
+			Voc&ecirc; pode criar atalhos para comandos frequentemente usados. Por exemplo:</div>
+		<div>
+			<pre>
 <code style="color: #f8f8f2; background-color: #282a36; font-family: monospace; padding: 10px; display: block;">
-<span style="color: #66d9ef;">git config</span> <span style="color: #a6e22e;">--global</span> <span
-		style="color: #f92672;">alias.st</span> <span style="color: #66d9ef;">status</span>
-<span style="color: #66d9ef;">git config</span> <span style="color: #a6e22e;">--global</span> <span
-		style="color: #f92672;">alias.co</span> <span style="color: #66d9ef;">checkout</span>
-<span style="color: #66d9ef;">git config</span> <span style="color: #a6e22e;">--global</span> <span
-		style="color: #f92672;">alias.br</span> <span style="color: #66d9ef;">branch</span>
+<span style="color: #66d9ef;">git config</span> <span style="color: #a6e22e;">--global</span> <span style="color: #f92672;">alias.st</span> <span style="color: #66d9ef;">status</span>
+<span style="color: #66d9ef;">git config</span> <span style="color: #a6e22e;">--global</span> <span style="color: #f92672;">alias.co</span> <span style="color: #66d9ef;">checkout</span>
+<span style="color: #66d9ef;">git config</span> <span style="color: #a6e22e;">--global</span> <span style="color: #f92672;">alias.br</span> <span style="color: #66d9ef;">branch</span>
 </code>
 </pre>
-				</div>
-				<div>
-					Agora, voc&ecirc; pode usar git st em vez de git status.</div>
-				<div>
-					&nbsp;</div>
-				<div>
-					<strong>Autentica&ccedil;&atilde;o SSH (Opcional)</strong></div>
-				<div>
-					Para conectar-se a reposit&oacute;rios remotos de forma segura, configure chaves SSH.</div>
-				<div>
-					Gerar uma chave SSH:</div>
-				<div>
-					<pre>
+		</div>
+		<div>
+			Agora, voc&ecirc; pode usar git st em vez de git status.</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			<strong>Autentica&ccedil;&atilde;o SSH (Opcional)</strong></div>
+		<div>
+			Para conectar-se a reposit&oacute;rios remotos de forma segura, configure chaves SSH.</div>
+		<div>
+			Gerar uma chave SSH:</div>
+		<div>
+			<pre>
 <code>ssh-keygen -t rsa -b 4096 -C &quot;seuemail@example.com&quot;</code></pre>
-				</div>
-				<div>
-					&nbsp;</div>
-				<div>
-					Adicionar a chave ao agente SSH:</div>
-				<div>
-<pre>
+		</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			Adicionar a chave ao agente SSH:</div>
+		<div>
+			<pre>
 <code style="color: #f8f8f2; background-color: #282a36; font-family: monospace; padding: 10px; display: block;">
-<span style="color: #66d9ef;">eval</span> <span style="color: #f8f8f2;">&quot;$(</span><span style="color: #a6e22e;">ssh-agent -s</span><span
-		style="color: #f8f8f2;">)&quot;</span>
+<span style="color: #66d9ef;">eval</span> <span style="color: #f8f8f2;">&quot;$(</span><span style="color: #a6e22e;">ssh-agent -s</span><span style="color: #f8f8f2;">)&quot;</span>
 <span style="color: #66d9ef;">ssh-add</span> <span style="color: #a6e22e;">~/.ssh/id_rsa</span>
 </code>
 </pre>
-				</div>
-				<div>
-					Copiar a chave p&uacute;blica e adicion&aacute;-la ao GitHub/GitLab:</div>
-				<div>
-					<pre>
+		</div>
+		<div>
+			Copiar a chave p&uacute;blica e adicion&aacute;-la ao GitHub/GitLab:</div>
+		<div>
+			<pre>
 <code>cat ~/.ssh/id_rsa.pub
 
 </code>
 </pre>
-				</div>
+		</div>
     </div>
 
 

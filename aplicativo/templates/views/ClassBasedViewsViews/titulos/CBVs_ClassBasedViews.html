@@ -24,44 +24,42 @@
     <h3>Estrutura Básica</h3>
     <div>
 <pre>
-<u>Views.py</u>
+<u>Views.py_________________</u>
 <code>
-from django.views.generic import View
-from django.http import HttpResponse
-from django.shortcuts import render
+<span style="color:#4CAF50;">from</span> django.views.generic <span style="color:#4CAF50;">import</span> <strong><span style="color:#add8e6;">View</span></strong>
+<span style="color:#4CAF50;">from</span> django.http <span style="color:#4CAF50;">import</span> HttpResponse
+<span style="color:#4CAF50;">from</span> django.shortcuts <span style="color:#4CAF50;">import</span> render
 
-class SistemastestesView(View):
-    def get(self, request):
-        return render(request, "teste_formulario.html")
+<span style="color:#FFD700;">class</span> <span style="color:#FF4500;">SistemastestesView</span>(<strong><span style="color:#add8e6;">View</span></strong>):
+    <span style="color:#4CAF50;">def</span> <span style="color:#00CED1;">get</span>(self, request):
+        <span style="color:#4CAF50;">return</span> render(request, <span style="color:#00BFFF;">&quot;teste_formulario.html&quot;</span>)
 
-    def post(self, request):
-        nome = request.POST.get("nome", "sem nome")
-        return HttpResponse(f"POST recebido com sucesso! Nome enviado: &#123;nome&#125;")
+    <span style="color:#4CAF50;">def</span> <span style="color:#00CED1;">post</span>(self, request):
+        nome = request.POST.get(<span style="color:#00BFFF;">&quot;nome&quot;</span>, <span style="color:#00BFFF;">&quot;sem nome&quot;</span>)
+        <span style="color:#4CAF50;">return</span> HttpResponse(f<span style="color:#00BFFF;">&quot;POST recebido com sucesso! Nome enviado: {nome}&quot;</span>)
 </code>
-<u>Urls.py</u>
+<u>Urls.py</u><u>_________________</u>
+
     <code>
 
-from django.urls import path
-from .views import SistemastestesView
+<span style="color:#4CAF50;">from</span> django.urls <span style="color:#4CAF50;">import</span> path
+<span style="color:#4CAF50;">from</span> .views <span style="color:#4CAF50;">import</span> SistemastestesView
 
 urlpatterns = [
-    path("teste/", SistemastestesView.as_view(), name="sistema_teste"),
+    path(<span style="color:#00BFFF;">&quot;teste/&quot;</span>, SistemastestesView.as_view(), name=<span style="color:#00BFFF;">&quot;sistema_teste&quot;</span>),
 ]
 </code>
-</pre>
-</div>
 
-<div>
-<pre>
-<u>pagina.html</u>
+<u>pagina.html</u><u>_________________</u>
+
 <code>
-    &lt;h1&gt;Formulário de Teste&lt;/h1&gt;
+    &lt;h1&gt;Formul&aacute;rio de Teste&lt;/h1&gt;
 
-    &lt;form action="&#123;% url 'sistema_teste' %&#125;" method="post"&gt;
-        &#123;% csrf_token %&#125;
-        &lt;label for="nome"&gt;Seu nome:&lt;/label&gt;
-        &lt;input type="text" name="nome" id="nome"&gt;
-        &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+    &lt;form action=&quot;&#123;% url &#39;sistema_teste&#39; %&#125;&quot; method=&quot;post&quot;&gt;
+        {% csrf_token %}
+        &lt;label for=&quot;nome&quot;&gt;Seu nome:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; name=&quot;nome&quot; id=&quot;nome&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
     &lt;/form&gt;
 </code>
 </pre>

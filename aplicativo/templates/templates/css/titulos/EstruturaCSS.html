@@ -1,0 +1,186 @@
+{% extends 'templates/css/titulos/base.html' %}
+{% load static %} <!-- Carregar arquivos estáticos -->
+
+{% block titudos %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+
+<div class="container">
+<h1>
+			Estrutura de Arquivos CSS</h1>
+		<p>
+			Organiza&ccedil;&atilde;o proposta para o sistema ERP Cont&aacute;bil em Django.</p>
+		<h2>
+			📂 Estrutura</h2>
+		<div>
+			<pre>
+<code>
+<u>MODELO</u>
+static/
+└── css/
+    ├── base/           # Estilos fundamentais
+    │   ├── _reset.css
+    │   ├── _variables.css
+    │   ├── _typography.css
+    │   ├── _base.css
+    │   └── _utilities.css
+    ├── components/     # Componentes reutiliz&aacute;veis
+    │   ├── _buttons.css
+    │   ├── _forms.css
+    │   ├── _tables.css
+    │   ├── _cards.css
+    │   ├── _modals.css
+    │   ├── _navbars.css
+    │   ├── _sidebar.css
+    │   └── _charts.css
+    ├── layouts/        # Layouts espec&iacute;ficos
+    │   ├── _dashboard.css
+    │   ├── _auth.css
+    │   ├── _grid.css
+    │   └── _responsive.css
+    ├── modules/        # Estilos por m&oacute;dulo do ERP
+    │   ├── _accounting.css    # M&oacute;dulo cont&aacute;bil
+    │   ├── _fiscal.css        # M&oacute;dulo fiscal
+    │   ├── _payroll.css       # Departamento pessoal
+    │   ├── _inventory.css     # Estoque
+    │   ├── _financial.css     # Financeiro
+    │   └── _reports.css       # Relat&oacute;rios
+    ├── vendors/        # Bibliotecas externas
+    │   ├── _dataTables.css
+    │   └── _chartjs.css
+    ├── themes/         # Temas do sistema
+    │   ├── _default.css
+    │   ├── _dark.css
+    │   └── _high-contrast.css
+    └── main.css        # Arquivo principal que importa tudo
+
+</code>
+</pre>
+		</div>
+		<h2>
+			Base &ndash; Estilos fundamentais</h2>
+		<ul>
+			<li>
+				<strong>_reset.css</strong> &ndash; remove estilos padr&otilde;es dos navegadores.</li>
+			<li>
+				<strong>_variables.css</strong> &ndash; define vari&aacute;veis globais (cores, fontes, espa&ccedil;amentos).</li>
+			<li>
+				<strong>_typography.css</strong> &ndash; estilos de texto (t&iacute;tulos, par&aacute;grafos, listas).</li>
+			<li>
+				<strong>_base.css</strong> &ndash; estilos b&aacute;sicos para body, html, containers.</li>
+			<li>
+				<strong>_utilities.css</strong> &ndash; classes utilit&aacute;rias para ajustes r&aacute;pidos.</li>
+		</ul>
+		<h2>
+			Components &ndash; Componentes reutiliz&aacute;veis</h2>
+		<ul>
+			<li>
+				<strong>_buttons.css</strong> &ndash; bot&otilde;es globais (prim&aacute;rio, secund&aacute;rio, perigo).</li>
+			<li>
+				<strong>_forms.css</strong> &ndash; campos de formul&aacute;rio, selects, valida&ccedil;&otilde;es.</li>
+			<li>
+				<strong>_tables.css</strong> &ndash; tabelas de listagens e relat&oacute;rios.</li>
+			<li>
+				<strong>_cards.css</strong> &ndash; caixas informativas do dashboard.</li>
+			<li>
+				<strong>_modals.css</strong> &ndash; janelas modais.</li>
+			<li>
+				<strong>_navbars.css</strong> &ndash; cabe&ccedil;alhos de navega&ccedil;&atilde;o.</li>
+			<li>
+				<strong>_sidebar.css</strong> &ndash; menu lateral do ERP.</li>
+			<li>
+				<strong>_charts.css</strong> &ndash; gr&aacute;ficos (balancete, fluxo de caixa).</li>
+		</ul>
+		<h2>
+			Layouts &ndash; Estrutura visual</h2>
+		<ul>
+			<li>
+				<strong>_dashboard.css</strong> &ndash; estilo da p&aacute;gina principal com KPIs e gr&aacute;ficos.</li>
+			<li>
+				<strong>_auth.css</strong> &ndash; telas de login e autentica&ccedil;&atilde;o.</li>
+			<li>
+				<strong>_grid.css</strong> &ndash; sistema de colunas e grids.</li>
+			<li>
+				<strong>_responsive.css</strong> &ndash; ajustes de responsividade para mobile e tablet.</li>
+		</ul>
+		<h2>
+			Modules &ndash; Estilos por m&oacute;dulo do ERP</h2>
+		<ul>
+			<li>
+				<strong>_accounting.css</strong> &ndash; lan&ccedil;amentos, plano de contas, concilia&ccedil;&otilde;es.</li>
+			<li>
+				<strong>_fiscal.css</strong> &ndash; notas fiscais e apura&ccedil;&atilde;o de impostos.</li>
+			<li>
+				<strong>_payroll.css</strong> &ndash; folha de pagamento, f&eacute;rias e encargos.</li>
+			<li>
+				<strong>_inventory.css</strong> &ndash; estoque, entradas e sa&iacute;das.</li>
+			<li>
+				<strong>_financial.css</strong> &ndash; contas a pagar/receber, fluxo de caixa.</li>
+			<li>
+				<strong>_reports.css</strong> &ndash; relat&oacute;rios cont&aacute;beis e financeiros.</li>
+		</ul>
+		<h2>
+			Vendors &ndash; Bibliotecas externas</h2>
+		<ul>
+			<li>
+				<strong>_dataTables.css</strong> &ndash; tabelas din&acirc;micas com pagina&ccedil;&atilde;o e filtros.</li>
+			<li>
+				<strong>_chartjs.css</strong> &ndash; gr&aacute;ficos do Chart.js.</li>
+		</ul>
+		<h2>
+			Themes &ndash; Apar&ecirc;ncia do sistema</h2>
+		<ul>
+			<li>
+				<strong>_default.css</strong> &ndash; tema principal.</li>
+			<li>
+				<strong>_dark.css</strong> &ndash; tema escuro.</li>
+			<li>
+				<strong>_high-contrast.css</strong> &ndash; acessibilidade.</li>
+		</ul>
+		<h2>
+			main.css &ndash; Arquivo principal</h2>
+		<p>
+			Arquivo que importa todos os outros estilos. No <code>base.html</code> do Django, basta carregar este arquivo:</p>
+		<pre>
+&lt;link rel=&quot;stylesheet&quot; href=&quot;&#123;% static &#39;css/main.css&#39; %&#125;&quot;&gt;
+    </pre>
+	<h1 data-end="2980" data-start="2951"><strong data-end="3921" data-start="3875">
+		Ordem ideal </strong></h1>
+		<ol>
+			<li data-end="3040" data-start="2984">
+				<strong data-end="2992" data-start="2984">Base</strong> &rarr; fundamentos (vari&aacute;veis, reset, tipografia).</li>
+			<li data-end="3082" data-start="3044">
+				<strong data-end="3055" data-start="3044">Layouts</strong> &rarr; organiza&ccedil;&atilde;o da p&aacute;gina.</li>
+			<li data-end="3138" data-start="3086">
+				<strong data-end="3100" data-start="3086">Components</strong> &rarr; bot&otilde;es, formul&aacute;rios, tabelas etc.</li>
+			<li data-end="3187" data-start="3142">
+				<strong data-end="3153" data-start="3142">Modules</strong> &rarr; estilos espec&iacute;ficos por &aacute;rea.</li>
+			<li data-end="3233" data-start="3191">
+				<strong data-end="3202" data-start="3191">Vendors</strong> &rarr; integra&ccedil;&atilde;o de bibliotecas.</li>
+			<li data-end="3275" data-start="3237">
+				<strong data-end="3247" data-start="3237">Themes</strong> &rarr; skins e acessibilidade.</li>
+			<li data-end="3313" data-start="3279">
+				<strong data-end="3291" data-start="3279">main.css</strong> &rarr; integra&ccedil;&atilde;o final.</li>
+		</ol>
+	<h1 data-end="3923" data-start="3873">
+			<strong data-end="3921" data-start="3875">Resumo do fluxo de implementa&ccedil;&atilde;o sugerido:</strong></h1>
+		<ol>
+			<li data-end="3948" data-start="3927">
+				<strong data-end="3935" data-start="3927">Base</strong> &rarr; funda&ccedil;&atilde;o</li>
+			<li data-end="3988" data-start="3952">
+				<strong data-end="3963" data-start="3952">Layouts</strong> &rarr; estrutura responsiva</li>
+			<li data-end="4031" data-start="3992">
+				<strong data-end="4006" data-start="3992">Components</strong> &rarr; blocos reutiliz&aacute;veis</li>
+			<li data-end="4076" data-start="4035">
+				<strong data-end="4046" data-start="4035">Modules</strong> &rarr; partes espec&iacute;ficas do ERP</li>
+			<li data-end="4127" data-start="4080">
+				<strong data-end="4091" data-start="4080">Vendors</strong> &rarr; ajustes de bibliotecas externas</li>
+			<li data-end="4169" data-start="4131">
+				<strong data-end="4141" data-start="4131">Themes</strong> &rarr; apar&ecirc;ncias alternativas</li>
+			<li data-end="4202" data-start="4173">
+				<strong data-end="4185" data-start="4173">main.css</strong> &rarr; integra tudo</li>
+		</ol>
+	</div>
+
+	{% endblock titudos %}
+
+

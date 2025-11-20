@@ -12,6 +12,17 @@ from aplicativo.views.templates.InicioTemplatesViews import(
     templates_introducao_acessandochamadasdemetodo,
     templates_introducao_renderizacaoFormularios,
 )
+from aplicativo.views.templates.cssTemplatesViews import (
+    cssTemplates_inicio,
+    estruturaCSSTempletes,
+    cssBase,
+    cssComponents,
+    cssLayouts,
+    cssModules,
+    cssVendors,
+    cssThemes,
+    cssMain,
+)
 app_name = 'templates'
 
 
@@ -27,7 +38,20 @@ urlpatterns = [
     path('tamplates_introducao_herancadetemplates/', tamplates_introducao_herancadetemplates, name='tamplates_introducao_herancadetemplates'),
     path('templates_introducao_Acessandochamadasdemetodo/', templates_introducao_acessandochamadasdemetodo, name='templates_introducao_acessandochamadasdemetodo'),
     path('templates_introducao_renderizacaoFormularios/', templates_introducao_renderizacaoFormularios, name='templates_introducao_renderizacaoFormularios'),
+    # CSS
+    path('cssTemplates_inicio/', cssTemplates_inicio, name='cssTemplates_inicio'),
+    path('estruturaCSSTempletes/', estruturaCSSTempletes, name='estruturaCSSTempletes'),
+
+    path('cssBase/', cssBase, name='cssBase'),
+    path('cssLayouts/', cssLayouts, name='cssLayouts'),
+    path('cssComponents/', cssComponents, name='cssComponents'),
+    path('cssModules/', cssModules, name='cssModules'),
+    path('cssVendors/', cssVendors, name='cssVendors'),
+    path('cssThemes/', cssThemes, name='cssThemes'),
+    path('cssMain/', cssMain, name='cssMain'),
+
 #introducao EXEMPLOS
     path('variaveis_ex_1/', variaveis_ex_1, name='variaveis_ex_1'),
+
 ]
 

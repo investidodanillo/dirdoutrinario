@@ -48,14 +48,15 @@
         
         <div>
 <pre><code>
-### HTTP  GET
-from django.shortcuts import render
+<span style="color: #569CD6; font-weight: bold;">from</span> django.shortcuts <span
+        style="color: #569CD6; font-weight: bold;">import</span> render
 
-def my_view3(request):
-    if request.method == 'GET':
-        # Lógica para lidar com GET
-        contexto = {'CHAVE1':'valor1'}
-        return render(request, 'views/functionbasedviewsViews/titulos/my_view3.html', contexto)
+<span style="color: #4EC9B0; font-weight: bold;">def</span> <span style="color: #DCDCAA;">my_view3</span>(request):
+    <span style="color: #569CD6; font-weight: bold;">if</span> request.method == <span
+        style="color: #D69D85;">'GET'</span>:
+        <span style="color: #6A9955; font-style: italic;"># Lógica para lidar com GET</span>
+        contexto = {<span style="color: #D69D85;">'CHAVE1'</span>:<span style="color: #D69D85;">'valor1'</span>}
+        <span style="color: #569CD6; font-weight: bold;">return</span> render(request, <span style="color: #D69D85;">'views/functionbasedviewsViews/titulos/my_view3.html'</span>, contexto)
 </code></pre>
         </div>
         
@@ -72,14 +73,15 @@ def my_view3(request):
         <div>
             Os parâmetros enviados na URL através de GET podem ser acessados usando <code>request.GET</code>:
         </div>
-        <div>&nbsp;</div>
-        
+
         <div>
 <pre><code>
-def my_view4(request):
-    termo = request.GET.get('id','ddddddd')
-    return render(request, 'my_view4.html', {'termo': termo})
-            </code></pre>
+<span style="color: #569CD6; font-weight: bold;">def</span> <span style="color: #DCDCAA;">my_view4</span>(request):
+    <span style="color: #4EC9B0;">termo</span> = request.<span style="color: #DCDCAA;">GET</span>.<span
+        style="color: #DCDCAA;">get</span>(<span style="color: #D69D85;">'id'</span>, <span style="color: #D69D85;">'ddddddd'</span>)
+    <span style="color: #569CD6; font-weight: bold;">return</span> render(request, <span style="color: #D69D85;">'my_view4.html'</span>, {<span
+        style="color: #D69D85;">'termo'</span>: termo})
+</code></pre>
         </div>
         
         <p>

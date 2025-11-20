@@ -1,0 +1,279 @@
+{% extends 'introducao\introducao\titulos\base.html' %}    
+{% load static %}  <!-- Carregar arquivos estáticos -->
+
+
+{% block titudos %}
+
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+
+    <div class="container">
+        <h1>
+			Ecosistema Django: Pacotes Essenciais de Terceiros</h1>
+		<p>
+			O Django possui um n&uacute;cleo poderoso e um ecossistema rico de bibliotecas que permitem resolver problemas espec&iacute;ficos, desde tabelas e filtros, at&eacute; autentica&ccedil;&atilde;o, APIs, tarefas ass&iacute;ncronas e hist&oacute;rico de dados.</p>
+		<p>
+			O Django vem com &quot;baterias inclu&iacute;das&quot;, mas seu verdadeiro poder est&aacute; no ecossistema de pacotes de terceiros. Abaixo est&aacute; uma classifica&ccedil;&atilde;o organizada dos principais pacotes Python para Django, agrupados por fun&ccedil;&atilde;o.&nbsp;</p>
+		<h2>
+			N&uacute;cleo do Django</h2>
+		<ul>
+			<li>
+				<strong>models.Model</strong>&nbsp;&rarr; defini&ccedil;&atilde;o de modelos e tabelas do banco.</li>
+			<li>
+				<strong>forms.Form / forms.ModelForm</strong>&nbsp;&rarr; cria&ccedil;&atilde;o de formul&aacute;rios.</li>
+			<li>
+				<strong>views</strong>&nbsp;&rarr; FBVs (fun&ccedil;&otilde;es) e CBVs (classes como View, TemplateView, ListView).</li>
+			<li>
+				<strong>admin</strong>&nbsp;&rarr; interface administrativa.</li>
+			<li>
+				<strong>urls</strong>&nbsp;&rarr; roteamento (path, re_path).</li>
+			<li>
+				<strong>middleware</strong>&nbsp;&rarr; interceptadores de requisi&ccedil;&otilde;es/respostas.</li>
+			<li>
+				<strong>serializers</strong>&nbsp;(via Django REST Framework) &rarr; para APIs.</li>
+		</ul>
+		<h2>
+			Tipos de funcionalidades no Django</h2>
+		<ol>
+			<li>
+				<strong>Models</strong>&nbsp;&rarr; models.Model, django-mptt, django-polymorphic.</li>
+			<li>
+				<strong>Forms</strong>&nbsp;&rarr; forms.Form, forms.ModelForm, django-crispy-forms.</li>
+			<li>
+				<strong>Views</strong>&nbsp;&rarr; FBVs, CBVs, django-tables2 views, DRF views.</li>
+			<li>
+				<strong>Templates</strong>&nbsp;&rarr; HTML, django-widget-tweaks, django-tables2 templates.</li>
+			<li>
+				<strong>Admin</strong>&nbsp;&rarr; built-in admin, django-import-export admin integration.</li>
+			<li>
+				<strong>Serializers / APIs</strong>&nbsp;&rarr; DRF, Graphene-Django.</li>
+			<li>
+				<strong>Middleware</strong>&nbsp;&rarr; interceptadores de request/response.</li>
+			<li>
+				<strong>Signals</strong>&nbsp;&rarr; eventos disparados em modelos ou aplica&ccedil;&otilde;es.</li>
+			<li>
+				<strong>Tasks / Background Jobs</strong>&nbsp;&rarr; Celery, Huey, Django Q.</li>
+			<li>
+				<strong>Utilities / Helpers</strong>&nbsp;&rarr; Pagina&ccedil;&atilde;o, filtros, exporta&ccedil;&otilde;es, caching, logging, etc.</li>
+		</ol>
+		<h2>
+			1. Tabelas e Exibi&ccedil;&atilde;o de Dados</h2>
+		<ul>
+			<li>
+				<strong>django-tables2</strong> - O mais popular. Cria tabelas HTML a partir de QuerySets, com ordena&ccedil;&atilde;o, pagina&ccedil;&atilde;o e templates Bootstrap.</li>
+			<li>
+				<strong>django-datatables-view</strong> - Integra com DataTables.js (JavaScript front-end). Ideal para grandes volumes de dados.</li>
+			<li>
+				<strong>django-admin-list-filter-sidebar</strong> - Adiciona filtros laterais no Django Admin.</li>
+			<li>
+				<strong>django-sql-explorer</strong> - Permite executar SQL customizado via interface web (&oacute;timo para relat&oacute;rios).</li>
+		</ul>
+		<h2>
+			2. Filtros e Busca</h2>
+		<ul>
+			<li>
+				<strong>django-filter</strong> - O padr&atilde;o. Permite criar filtros complexos (por campo, intervalo, escolha, texto parcial) com poucas linhas. Funciona com CBVs e django-tables2.</li>
+			<li>
+				<strong>django-searchable-select</strong> - Selects com busca em tempo real (ex: buscar usu&aacute;rios por nome).</li>
+			<li>
+				<strong>django-watson</strong> - Busca textual full-text em modelos (sem Elasticsearch).</li>
+			<li>
+				<strong>django-haystack</strong> - Integra com Solr/Elasticsearch para busca avan&ccedil;ada (industrial).</li>
+		</ul>
+		<h2>
+			3. Importa&ccedil;&atilde;o/Exporta&ccedil;&atilde;o de Dados</h2>
+		<ul>
+			<li>
+				<strong>django-import-export</strong> - O mais usado. Permite exportar/importar dados do Django Admin ou views customizadas (CSV, XLSX, ODS, JSON).</li>
+			<li>
+				<strong>django-csv-export</strong> - Exporta&ccedil;&atilde;o simples de CSV.</li>
+			<li>
+				<strong>django-excel</strong> - Trabalha com arquivos Excel (.xls, .xlsx) diretamente.</li>
+			<li>
+				<strong>openpyxl</strong> / <strong>pandas</strong> - Bibliotecas Python usadas por cima desses pacotes para manipula&ccedil;&atilde;o avan&ccedil;ada.</li>
+		</ul>
+		<h2>
+			4. &Aacute;rvore e Hierarquia (Nested Data)</h2>
+		<ul>
+			<li>
+				<strong>django-mptt</strong> - O padr&atilde;o. Implementa Modified Preorder Tree Traversal. &Oacute;timo para menus, categorias, &aacute;rvores de coment&aacute;rios.</li>
+			<li>
+				<strong>django-treebeard</strong> - Alternativa mais r&aacute;pida e flex&iacute;vel (usa MP, NS e ABC).</li>
+			<li>
+				<strong>django-ordered-model</strong> - Para modelos com ordem expl&iacute;cita (ex: slides, tarefas).</li>
+		</ul>
+		<h2>
+			5. Formul&aacute;rios Avan&ccedil;ados e Widgets</h2>
+		<ul>
+			<li>
+				<strong>django-crispy-forms</strong> - Transforma forms do Django em layouts bonitos (Bootstrap, Foundation, Tailwind).</li>
+			<li>
+				<strong>django-widget-tweaks</strong> - Permite modificar atributos HTML de widgets diretamente no template (class=&quot;...&quot;, placeholder=&quot;...&quot;).</li>
+			<li>
+				<strong>django-ckeditor</strong> - Editor WYSIWYG para campos TextField (ideal para blogs).</li>
+			<li>
+				<strong>django-floppyforms</strong> - Alternativa ao sistema de forms padr&atilde;o, mais flex&iacute;vel (menos usado hoje).</li>
+			<li>
+				<strong>django-timezone-field</strong> - Campo especial para timezones (com sele&ccedil;&atilde;o autom&aacute;tica).</li>
+		</ul>
+		<h2>
+			6. Autentica&ccedil;&atilde;o e Permiss&otilde;es</h2>
+		<ul>
+			<li>
+				<strong>django-allauth</strong> - Suporte completo a autentica&ccedil;&atilde;o social (Google, Facebook, GitHub), e-mail confirma&ccedil;&atilde;o, recupera&ccedil;&atilde;o de senha, contas m&uacute;ltiplas.</li>
+			<li>
+				<strong>django-guardian</strong> - Permiss&otilde;es por objeto (ex: &quot;usu&aacute;rio A pode editar s&oacute; este post&quot;).</li>
+			<li>
+				<strong>django-two-factor-auth</strong> - Autentica&ccedil;&atilde;o de dois fatores (TOTP).</li>
+			<li>
+				<strong>django-axes</strong> - Bloqueia tentativas de login mal-sucedidas (anti-brute-force).</li>
+			<li>
+				<strong>django-ratelimit</strong> - Limita requisi&ccedil;&otilde;es por IP ou usu&aacute;rio.</li>
+		</ul>
+		<h2>
+			7. API RESTful</h2>
+		<ul>
+			<li>
+				<strong>djangorestframework</strong> (DRF) - O padr&atilde;o absoluto. Fornece GenericAPIView, serializers, viewsets, autentica&ccedil;&atilde;o, documenta&ccedil;&atilde;o autom&aacute;tica (Swagger).</li>
+			<li>
+				<strong>drf-spectacular</strong> - Gera documenta&ccedil;&atilde;o OpenAPI/Swagger para DRF (melhor que o padr&atilde;o).</li>
+			<li>
+				<strong>django-rest-framework-simplejwt</strong> - JWT para autentica&ccedil;&atilde;o em APIs.</li>
+			<li>
+				<strong>django-rest-framework-gis</strong> - Extens&atilde;o para dados geoespaciais (GeoJSON, PointField, etc.).</li>
+			<li>
+				<strong>django-ninja</strong> - Nova alternativa leve e r&aacute;pida (baseada em Pydantic e estilo FastAPI).</li>
+		</ul>
+		<h2>
+			8. Uploads e Arquivos</h2>
+		<ul>
+			<li>
+				<strong>django-storages</strong> - Armazena arquivos em AWS S3, Google Cloud, Azure, etc.</li>
+			<li>
+				<strong>django-imagekit</strong> - Gera automaticamente thumbnails e vers&otilde;es redimensionadas de imagens.</li>
+			<li>
+				<strong>django-versatileimagefield</strong> - Mais flex&iacute;vel que ImageKit &mdash; suporta m&uacute;ltiplos formatos e processamentos.</li>
+			<li>
+				<strong>django-filebrowser</strong> - Interface de admin para gerenciar arquivos (como um explorador de arquivos).</li>
+		</ul>
+		<h2>
+			9. Relat&oacute;rios e Dashboard</h2>
+		<ul>
+			<li>
+				<strong>django-graphos</strong> - Facilita cria&ccedil;&atilde;o de gr&aacute;ficos (Chart.js, Google Charts) a partir de QuerySets.</li>
+			<li>
+				<strong>django-chartjs</strong> - Integra Chart.js com Django.</li>
+			<li>
+				<strong>django-admin-interface</strong> - Personaliza o tema do Django Admin (cores, logo, layout).</li>
+			<li>
+				<strong>django-silk</strong> - Profiler de desempenho (mostra queries lentas, requests, mem&oacute;ria, etc.) &mdash; essencial em produ&ccedil;&atilde;o.</li>
+		</ul>
+		<h2>
+			10. Performance e Otimiza&ccedil;&atilde;o</h2>
+		<ul>
+			<li>
+				<strong>django-cacheops</strong> - Cache inteligente de QuerySets (com invalida&ccedil;&atilde;o autom&aacute;tica).</li>
+			<li>
+				<strong>django-redis</strong> - Integra Redis como backend de cache/sess&atilde;o.</li>
+			<li>
+				<strong>django-debug-toolbar</strong> - Essencial em desenvolvimento. Mostra queries SQL, tempo, mem&oacute;ria, settings.</li>
+			<li>
+				<strong>django-querycount</strong> - Conta quantas queries SQL foram feitas em uma requisi&ccedil;&atilde;o.</li>
+			<li>
+				<strong>django-webpack-loader</strong> - Integra Webpack com Django (para SPA ou JS moderno).</li>
+		</ul>
+		<h2>
+			11. Testes e Desenvolvimento</h2>
+		<ul>
+			<li>
+				<strong>factory_boy</strong> - Cria objetos de teste &quot;fake&quot; de forma elegante (melhor que fixtures).</li>
+			<li>
+				<strong>model-bakery</strong> - Alternativa mais simples ao factory_boy.</li>
+			<li>
+				<strong>django-coverage-plugin</strong> - Mede cobertura de testes com HTML.</li>
+			<li>
+				<strong>pytest-django</strong> - Usa pytest em vez de unittest do Django.</li>
+			<li>
+				<strong>django-seed</strong> - Popula banco de dados com dados falsos (ideal para dev/teste).</li>
+		</ul>
+		<h2>
+			12. Mobile e PWA</h2>
+		<ul>
+			<li>
+				<strong>django-pwa</strong> - Transforma seu site em PWA (instal&aacute;vel no celular).</li>
+			<li>
+				<strong>django-mobile</strong> - Detecta dispositivo e serve templates diferentes (obsoleto, mas hist&oacute;rico).</li>
+		</ul>
+		<h2>
+			13. Internacionaliza&ccedil;&atilde;o e Localiza&ccedil;&atilde;o</h2>
+		<ul>
+			<li>
+				<strong>django-parler</strong> - Tradu&ccedil;&atilde;o de modelos (ex: t&iacute;tulo em PT/EN/ES).</li>
+			<li>
+				<strong>django-modeltranslation</strong> - Outra op&ccedil;&atilde;o para tradu&ccedil;&atilde;o de campos.</li>
+			<li>
+				<strong>django-localflavor</strong> - Valida&ccedil;&otilde;es espec&iacute;ficas por pa&iacute;s (CPF, CNPJ, CEP, IBAN, etc.).</li>
+		</ul>
+		<h2>
+			14. Utilidades e Ferramentas</h2>
+		<ul>
+			<li>
+				<strong>django-environ</strong> - L&ecirc; vari&aacute;veis de ambiente (.env) facilmente.</li>
+			<li>
+				<strong>django-extensions</strong> - Comandos &uacute;teis: runserver_plus, shell_plus, graph_models (gera diagrama de models).</li>
+			<li>
+				<strong>django-templated-email</strong> - Envia e-mails com templates HTML.</li>
+			<li>
+				<strong>django-sendgrid-v3</strong> - Envio de e-mails via SendGrid.</li>
+			<li>
+				<strong>django-uuidfield</strong> - Campo UUID (antigo, agora j&aacute; vem no core).</li>
+			<li>
+				<strong>django-constance</strong> - Configura&ccedil;&otilde;es din&acirc;micas no admin (ex: &quot;T&iacute;tulo do site&quot; edit&aacute;vel por administrador).</li>
+		</ul>
+		<h2>
+			Mapa Mental: Como Escolher?</h2>
+		<ul>
+			<li>
+				<strong>Quero exibir uma tabela com ordena&ccedil;&atilde;o/pagina&ccedil;&atilde;o?</strong> &rarr; django-tables2</li>
+			<li>
+				<strong>Quero filtrar uma lista por campo?</strong> &rarr; django-filter</li>
+			<li>
+				<strong>Quero importar uma planilha Excel?</strong> &rarr; django-import-export</li>
+			<li>
+				<strong>Tenho categorias aninhadas?</strong> &rarr; django-mptt</li>
+			<li>
+				<strong>Quero um formul&aacute;rio bonito?</strong> &rarr; django-crispy-forms</li>
+			<li>
+				<strong>Preciso de login com Google/Facebook?</strong> &rarr; django-allauth</li>
+			<li>
+				<strong>Vou fazer uma API?</strong> &rarr; djangorestframework</li>
+			<li>
+				<strong>Quero armazenar arquivos na nuvem?</strong> &rarr; django-storages</li>
+			<li>
+				<strong>Quero debugar queries lentas?</strong> &rarr; django-debug-toolbar</li>
+			<li>
+				<strong>Quero criar objetos de teste?</strong> &rarr; factory_boy</li>
+			<li>
+				<strong>Quero vari&aacute;veis de ambiente?</strong> &rarr; django-environ</li>
+		</ul>
+		<h2>
+			Conclus&atilde;o Final</h2>
+		<p>
+			O Django Core fornece o esqueleto. Os pacotes da comunidade s&atilde;o os &oacute;rg&atilde;os especializados. Entender esse ecossistema &eacute; essencial para desenvolver aplica&ccedil;&otilde;es Django eficientes e profissionais.</p>
+		<p>
+			Sempre que precisar de algo &quot;extra&quot; (filtro, tabela, upload, login social...), pesquise no PyPI: https://pypi.org/search/?q=django</p>
+		<p>
+			E veja:</p>
+		<ul>
+			<li>
+				Quantos downloads por semana?</li>
+			<li>
+				Quando foi atualizado?</li>
+			<li>
+				Tem documenta&ccedil;&atilde;o boa?</li>
+		</ul>
+		<p>
+			Se tiver mais de 10k downloads/semana e docs claras &rarr; &eacute; seguro usar.</p>
+        </div>
+{% endblock %}

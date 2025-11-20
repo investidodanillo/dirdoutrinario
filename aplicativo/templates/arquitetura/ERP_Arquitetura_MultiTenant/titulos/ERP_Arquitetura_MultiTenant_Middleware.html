@@ -1,0 +1,118 @@
+{% extends 'arquitetura/ERP_Arquitetura_MultiTenant/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+
+{% block titudos %}
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+
+<div class="container">
+
+  <h1>Middleware de Tenant no ERP Multiempresa</h1>
+
+  <h2>1. O que é um Middleware no Django</h2>
+  <p>Um <strong>middleware</strong> é uma classe que intercepta todas as requisições e respostas no ciclo de execução do Django. Ele atua entre o servidor e as views, permitindo executar lógica antes e/ou depois que a view é chamada.</p>
+  <pre>Request → [Middleware] → View → [Middleware] → Response</pre>
+  <p>Cada middleware pode inspecionar e modificar a requisição (<code>request</code>), executar ações antes da view (ex: autenticação, log, tenant) e executar ações após a view (ex: auditoria, limpeza de contexto).</p>
+
+  <h2>2. O Papel do Middleware no Multi-Tenancy</h2>
+  <p>No contexto de um ERP multiempresa, o middleware é responsável por:</p>
+  <ul>
+    <li>Identificar a empresa (tenant) que fez a requisição.</li>
+    <li>Definir o tenant no contexto global (via Thread-Local / contextvars).</li>
+    <li>Garantir que todas as queries e managers saibam qual empresa está ativa.</li>
+    <li>Proteger contra acessos indevidos e vazamento de dados.</li>
+  </ul>
+
+  <h2>3. Formas de Identificar o Tenant</h2>
+  <table border="1" cellpadding="6" cellspacing="0">
+    <tr><th>Estratégia</th><th>Exemplo</th><th>Observação</th></tr>
+    <tr><td>Subdomínio</td><td>empresa1.meusistema.com</td><td>Boa opção para SaaS multiempresa.</td></tr>
+    <tr><td>Cabeçalho HTTP</td><td>X-Empresa-ID: 123</td><td>Útil em APIs e integrações.</td></tr>
+    <tr><td>Token JWT</td><td>Token contém o campo empresa_id</td><td>Ideal para APIs autenticadas.</td></tr>
+    <tr><td>Parâmetro na URL</td><td>/empresa/123/relatorios/</td><td>Simples, mas menos elegante.</td></tr>
+  </table>
+
+  <h2>4. Estrutura do Middleware</h2>
+  <pre>
+from django.utils.deprecation import MiddlewareMixin
+from .models import Empresa
+from .utils import set_current_empresa
+
+class TenantMiddleware(MiddlewareMixin):
+    def process_view(self, request, view_func, view_args, view_kwargs):
+        host = request.get_host().split(':')[0]
+        subdomain = host.split('.')[0]
+        try:
+            empresa = Empresa.objects.get(subdominio=subdomain)
+        except Empresa.DoesNotExist:
+            empresa = None
+        set_current_empresa(empresa)
+        request.empresa = empresa
+  </pre>
+
+  <h2>5. Ciclo de Requisição</h2>
+  <pre>
+Cliente → Django Server
+   ↓
+[TenantMiddleware] → identifica o tenant e seta o contexto
+   ↓
+[Outros Middlewares]
+   ↓
+[View] → executa lógica de negócio
+   ↓
+[ORM/Manager] → filtra dados da empresa
+   ↓
+[Response] → retorna resultado
+  </pre>
+
+  <h2>6. Integração com contextvars</h2>
+  <p>O middleware define o tenant no início da requisição chamando <code>set_current_empresa(empresa)</code>. Essa informação é armazenada de forma isolada durante o ciclo da requisição, permitindo que managers e serviços usem <code>get_current_empresa()</code> sem repassar parâmetros manualmente.</p>
+
+  <h2>7. Validação e Segurança</h2>
+  <ul>
+    <li>Verifique se a empresa está ativa (<code>empresa.ativa == True</code>).</li>
+    <li>Garanta que o usuário pertence à empresa identificada.</li>
+    <li>Trate exceções explicitamente e evite fallback automáticos.</li>
+  </ul>
+
+  <h2>8. Exemplo de Validação Segura</h2>
+  <pre>
+from django.http import HttpResponseForbidden
+from django.utils.deprecation import MiddlewareMixin
+from .models import Empresa
+from .utils import set_current_empresa
+
+class TenantMiddleware(MiddlewareMixin):
+    def process_view(self, request, view_func, view_args, view_kwargs):
+        host = request.get_host().split(':')[0]
+        subdomain = host.split('.')[0]
+        try:
+            empresa = Empresa.objects.get(subdominio=subdomain, ativa=True)
+        except Empresa.DoesNotExist:
+            return HttpResponseForbidden("Empresa inválida ou inativa")
+
+        if request.user.is_authenticated and request.user.empresa != empresa:
+            return HttpResponseForbidden("Acesso não autorizado para esta empresa")
+
+        set_current_empresa(empresa)
+        request.empresa = empresa
+  </pre>
+
+  <h2>9. Cuidados Comuns</h2>
+  <table border="1" cellpadding="6" cellspacing="0">
+    <tr><th>Problema</th><th>Descrição</th><th>Solução</th></tr>
+    <tr><td>Tenant indefinido</td><td>Empresa não encontrada.</td><td>Retorne 404 ou erro controlado.</td></tr>
+    <tr><td>Contexto persistente</td><td>Tenant de uma requisição "vaza" para outra.</td><td>Defina explicitamente o tenant em cada request.</td></tr>
+    <tr><td>Erro async/thread</td><td>Problemas com <code>threading.local()</code>.</td><td>Use <code>contextvars</code>.</td></tr>
+    <tr><td>Autenticação cruzada</td><td>Usuário acessa tenant incorreto.</td><td>Valide associação usuário ↔ empresa.</td></tr>
+  </table>
+
+  <h2>10. Conclusão</h2>
+  <p>O middleware é o ponto de entrada do isolamento multi-tenant. Ele garante que cada requisição conheça a empresa ativa, define o contexto global de execução e mantém a segurança e integridade dos dados. Trabalhando em conjunto com <code>contextvars</code> e managers customizados, forma a base de um ERP contábil escalável e seguro.</p>
+
+
+
+</div>
+
+{% endblock titudos %}

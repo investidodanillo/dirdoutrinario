@@ -1,0 +1,333 @@
+{% extends 'arquitetura/ERP_Arquitetura_MultiTenant/titulos/base.html' %}
+{% load static %} <!-- Carregar arquivos estáticos -->
+
+{% block titudos %}
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+
+<div class="container">
+
+	<h1>
+		Estrutura de Multi-Tenancy para ERP Cont&aacute;bil em Django</h1>
+	<p>
+		Para um ERP cont&aacute;bil multiempresa em Django, a abordagem de <strong>Multi-Tenancy com Schema
+			Compartilhado</strong> (tamb&eacute;m conhecida como <em>shared schema</em> ou <em>row-level tenancy</em>)
+		&eacute; uma das mais comuns e pr&aacute;ticas &mdash; especialmente quando voc&ecirc; quer manter todos os
+		dados em uma &uacute;nica base de dados, mas isolados por empresa.</p>
+	<p>
+		Essa abordagem <strong>n&atilde;o usa esquemas separados por tenant</strong>, mas sim <strong>um campo
+			<code>tenant_id</code> (ou <code>empresa_id</code>) em quase todas as tabelas relevantes</strong>,
+		garantindo que cada query s&oacute; retorne dados da empresa correta.</p>
+	<h2>
+		Introdu&ccedil;&atilde;o</h2>
+	<p>
+		No contexto de um ERP cont&aacute;bil multiempresa (multi-tenant) usando o modelo de Schema Compartilhado
+		(row-level tenancy), onde todos os dados residem em um &uacute;nico banco de dados e s&atilde;o isolados por um
+		campo como <code>empresa_id</code>, o <strong>Custom Manager</strong> com filtro autom&aacute;tico &eacute; uma
+		ferramenta essencial do Django para garantir o isolamento l&oacute;gico dos dados. Essa abordagem evita que
+		desenvolvedores precisem manualmente adicionar filtros em todas as queries, reduzindo erros humanos e vazamentos
+		de dados &mdash; cr&iacute;tico em sistemas cont&aacute;beis, onde a confidencialidade financeira e o compliance
+		(ex.: LGPD, normas fiscais como SPED no Brasil) s&atilde;o obrigat&oacute;rios.</p>
+	<h2>
+		1. Conceitos Fundamentais</h2>
+	<ul>
+		<li>
+			<strong>O que &eacute; um Manager no Django?</strong> Managers s&atilde;o classes que gerenciam consultas
+			(querysets) em modelos. O padr&atilde;o &eacute; <code>objects = models.Manager()</code>, mas voc&ecirc;
+			pode criar um <strong>Custom Manager</strong> herdando de <code>models.Manager</code> para adicionar
+			l&oacute;gica personalizada, como filtros autom&aacute;ticos.
+		</li>
+		<li>
+			<strong>Filtro Autom&aacute;tico em Multi-Tenancy Row-Level</strong>: Em vez de filtrar manualmente
+			(<code>Modelo.objects.filter(empresa_id=empresa_atual)</code>), o custom manager aplica o filtro por
+			padr&atilde;o em todas as queries.
+		</li>
+		<li>
+			<strong>Por Que Usar em ERP Cont&aacute;bil?</strong>
+			<ul>
+				<li>
+					<strong>Seguran&ccedil;a</strong>: Evita exposi&ccedil;&atilde;o acidental de dados sens&iacute;veis
+					(ex.: contas a pagar de outra empresa).
+				</li>
+				<li>
+					<strong>Organiza&ccedil;&atilde;o</strong>: Facilita relat&oacute;rios agregados por empresa, como
+					DRE ou balan&ccedil;o patrimonial.
+				</li>
+				<li>
+					<strong>Escalabilidade</strong>: Com milhares de registros, filtros autom&aacute;ticos otimizam
+					queries sem overhead manual.
+				</li>
+				<li>
+					<strong>Compliance</strong>: Atende auditorias, pois o isolamento &eacute; for&ccedil;ado no
+					c&oacute;digo.
+				</li>
+			</ul>
+		</li>
+	</ul>
+	<h2>
+		2. Implementa&ccedil;&atilde;o B&aacute;sica</h2>
+	<p>
+		Para implementar, crie um modelo base abstrato com <code>empresa_id</code> e um custom manager que filtra com
+		base no contexto atual da empresa (armazenado via middleware ou thread-local).</p>
+	<p>
+		<strong>Passos Gerais:</strong>
+	</p>
+	<ol>
+		<li>
+			<strong>Armazenar o Tenant Atual</strong>: Use um middleware para definir a empresa com base no
+			usu&aacute;rio autenticado ou no request (ex.: subdom&iacute;nio ou header).
+		</li>
+		<li>
+			<strong>Modelo Base Abstrato</strong>: Todos os modelos cont&aacute;beis herdam dele, adicionando
+			<code>empresa_id</code>.
+		</li>
+		<li>
+			<strong>Custom Manager</strong>: Sobrescreve <code>get_queryset()</code> para aplicar o filtro
+			autom&aacute;tico.
+		</li>
+	</ol>
+	<p>
+		<strong>Exemplo de C&oacute;digo:</strong>
+	</p>
+	<h2>
+		Componentes Essenciais para Implementa&ccedil;&atilde;o</h2>
+
+	<h3>
+		1. Modelagem com Campo de Tenant</h3>
+	<p>
+		Adicione um campo de relacionamento com o modelo de <code>Empresa</code> (ou <code>Tenant</code>) em todos os
+	<p>
+		<strong>Importante:</strong> Nunca esque&ccedil;a de incluir <code>empresa</code> nas queries &mdash; por isso
+		usamos managers personalizados.
+	</p>
+		<div class="code-block" style="background: #23272e; border-radius: 8px; padding: 16px; overflow-x: auto;">
+		<pre
+			style="margin: 0; font-family: 'Fira Mono', 'Consolas', 'Menlo', monospace; font-size: 1em; color: #f8f8f2;">
+<span style="color:#66d9ef;"># models.py</span>
+<span style="color:#f92672;">from</span> <span style="color:#a6e22e;">django.db</span> <span style="color:#f92672;">import</span> <span style="color:#a6e22e;">models</span>
+<span style="color:#f92672;">class</span> <span style="color:#e2702e;">Empresa</span>(<span style="color:#a6e22e;">models.Model</span>):
+	<span style="color:#a6e22e;">nome</span> = <span style="color:#a6e22e;">models.CharField</span>(<span style="color:#ae81ff;">max_length</span>=<span style="color:#ae81ff;">255</span>)
+	<span style="color:#a6e22e;">cnpj</span> = <span style="color:#a6e22e;">models.CharField</span>(<span style="color:#ae81ff;">max_length</span>=<span style="color:#ae81ff;">18</span>, <span style="color:#ae81ff;">unique</span>=<span style="color:#66d9ef;">True</span>)
+<span style="color:#f92672;">class</span> <span style="color:#a6e22e;">LancamentoContabil</span>(<span style="color:#a6e22e;">models.Model</span>):
+	<span style="color:#a6e22e;">empresa</span> = <span style="color:#e2702e;">models.ForeignKey</span>(<span style="color:#e2702e;">Empresa</span>, <span style="color:#ae81ff;">on_delete</span>=<span style="color:#a6e22e;">models.CASCADE</span>)
+	<span style="color:#a6e22e;">data</span> = <span style="color:#a6e22e;">models.DateField</span>()
+	<span style="color:#a6e22e;">descricao</span> = <span style="color:#a6e22e;">models.TextField</span>()
+	<span style="color:#a6e22e;">valor</span> = <span style="color:#a6e22e;">models.DecimalField</span>(<span style="color:#ae81ff;">max_digits</span>=<span style="color:#ae81ff;">15</span>, <span style="color:#ae81ff;">decimal_places</span>=<span style="color:#ae81ff;">2</span>)
+	<span style="color:#75715e;"># ... outros campos</span>
+</pre>
+	</div>
+	
+	<h3>
+		2. Custom Manager com Filtro Autom&aacute;tico</h3>
+	<p>
+		Crie um manager que automaticamente filtre por empresa ativa (usando o tenant atual do contexto):
+	</p>
+	<div class="code-block" style="background: #23272e; border-radius: 8px; padding: 16px; overflow-x: auto;">
+		<pre
+			style="margin: 0; font-family: 'Fira Mono', 'Consolas', 'Menlo', monospace; font-size: 1em; color: #f8f8f2;">
+<span style="color:#66d9ef;"># managers.py</span>
+<span style="color:#f92672;">from</span> <span style="color:#a6e22e;">django.db</span> <span style="color:#f92672;">import</span> <span style="color:#a6e22e;">models</span>
+<span style="color:#f92672;">from</span> <span style="color:#a6e22e;">.utils</span> <span style="color:#f92672;">import</span> <span style="color:#a6e22e;">get_current_empresa</span>
+
+<span style="color:#f92672;">class</span> <span style="color:#a6e22e;">TenantManager</span>(<span style="color:#a6e22e;">models.Manager</span>):
+	<span style="color:#66d9ef;">def</span> <span style="color:#a6e22e;">get_queryset</span>(<span style="color:#a6e22e;">self</span>):
+		<span style="color:#a6e22e;">empresa</span> = <span style="color:#a6e22e;">get_current_empresa</span>()
+		<span style="color:#f92672;">if</span> <span style="color:#a6e22e;">empresa</span> <span style="color:#f92672;">is</span> <span style="color:#66d9ef;">None</span>:
+			<span style="color:#75715e;"># Nenhuma empresa ativa no contexto</span>
+			<span style="color:#66d9ef;">return</span> <span style="color:#a6e22e;">super</span>().<span style="color:#a6e22e;">get_queryset</span>().<span style="color:#a6e22e;">none</span>()  <span style="color:#75715e;"># ou raise Exception</span>
+		<span style="color:#66d9ef;">return</span> <span style="color:#a6e22e;">super</span>().<span style="color:#a6e22e;">get_queryset</span>().<span style="color:#a6e22e;">filter</span>(<span style="color:#a6e22e;">empresa</span>=<span style="color:#a6e22e;">empresa</span>)
+</pre>
+	</div>
+	<p>
+		E nos modelos:
+	</p>
+	<div class="code-block" style="background: #23272e; border-radius: 8px; padding: 16px; overflow-x: auto;">
+		<pre
+			style="margin: 0; font-family: 'Fira Mono', 'Consolas', 'Menlo', monospace; font-size: 1em; color: #f8f8f2;">
+<span style="color:#66d9ef;">class</span> <span style="color:#a6e22e;">LancamentoContabil</span>(<span style="color:#a6e22e;">models.Model</span>):
+	<span style="color:#a6e22e;">empresa</span> = <span style="color:#a6e22e;">models.ForeignKey</span>(<span style="color:#a6e22e;">Empresa</span>, <span style="color:#ae81ff;">on_delete</span>=<span style="color:#a6e22e;">models.CASCADE</span>)
+	<span style="color:#75715e;"># ... outros campos</span>
+	<span style="color:#a6e22e;">objects</span> = <span style="color:#a6e22e;">TenantManager</span>() <span style="color:#f92672;">#</span> <span style="color:#fd971f;">Manager principal: filtra por empresa automaticamente</span>
+	<span style="color:#a6e22e;">all_objects</span> = <span style="color:#a6e22e;">models.Manager</span>() <span style="color:#f92672;">#</span> <span style="color:#fd971f;">Acesso sem filtro (use apenas para admin ou manutenção)</span>
+</pre>
+	</div>
+	<h3>
+		3. Thread-Local Storage para Contexto do Tenant</h3>
+	<p>
+		Como o Django &eacute; stateless por requisi&ccedil;&atilde;o, voc&ecirc; precisa armazenar temporariamente qual
+		empresa est&aacute; sendo acessada durante o processamento da requisi&ccedil;&atilde;o.</p>
+	<p>
+		Use <code>contextvars</code> (recomendado para async/Django 3.1+):</p>
+	<div class="code-block" style="background: #23272e; border-radius: 8px; padding: 16px; overflow-x: auto;">
+		<pre
+			style="margin: 0; font-family: 'Fira Mono', 'Consolas', 'Menlo', monospace; font-size: 1em; color: #f8f8f2;">
+<span style="color:#66d9ef;"># utils.py</span>
+<span style="color:#f92672;">import</span> <span style="color:#a6e22e;">contextvars</span>
+
+<span style="color:#a6e22e;">_current_empresa</span> = <span style="color:#a6e22e;">contextvars.ContextVar</span>(<span style="color:#e6db74;">'current_empresa'</span>, <span style="color:#ae81ff;">default</span>=<span style="color:#66d9ef;">None</span>)
+
+<span style="color:#66d9ef;">def</span> <span style="color:#a6e22e;">set_current_empresa</span>(<span style="color:#a6e22e;">empresa</span>):
+	<span style="color:#a6e22e;">_current_empresa</span>.<span style="color:#a6e22e;">set</span>(<span style="color:#a6e22e;">empresa</span>)
+
+<span style="color:#66d9ef;">def</span> <span style="color:#a6e22e;">get_current_empresa</span>():
+	<span style="color:#66d9ef;">return</span> <span style="color:#a6e22e;">_current_empresa</span>.<span style="color:#a6e22e;">get</span>()
+</pre>
+	</div>
+	<p>
+		<code>contextvars</code> &eacute; thread-safe e async-safe, ao contr&aacute;rio de
+		<code>threading.local()</code>.
+	</p>
+	<h3>
+		4. Middleware para Definir o Tenant Atual</h3>
+	<p>
+		Crie um middleware que, a partir da requisi&ccedil;&atilde;o (ex: subdom&iacute;nio, header, URL, ou token),
+	<div class="code-block" style="background: #23272e; border-radius: 8px; padding: 16px; overflow-x: auto;">
+		<pre
+			style="margin: 0; font-family: 'Fira Mono', 'Consolas', 'Menlo', monospace; font-size: 1em; color: #f8f8f2;">
+<span style="color:#66d9ef;"># middleware.py</span>
+<span style="color:#f92672;">from</span> <span style="color:#a6e22e;">django.utils.deprecation</span> <span style="color:#f92672;">import</span> <span style="color:#a6e22e;">MiddlewareMixin</span>
+<span style="color:#f92672;">from</span> <span style="color:#a6e22e;">.models</span> <span style="color:#f92672;">import</span> <span style="color:#a6e22e;">Empresa</span>
+<span style="color:#f92672;">from</span> <span style="color:#a6e22e;">.utils</span> <span style="color:#f92672;">import</span> <span style="color:#a6e22e;">set_current_empresa</span>
+<span style="color:#f92672;">class</span> <span style="color:#a6e22e;">TenantMiddleware</span>(<span style="color:#a6e22e;">MiddlewareMixin</span>):
+	<span style="color:#66d9ef;">def</span> <span style="color:#a6e22e;">process_view</span>(<span style="color:#a6e22e;">self</span>, <span style="color:#a6e22e;">request</span>, <span style="color:#a6e22e;">view_func</span>, <span style="color:#a6e22e;">view_args</span>, <span style="color:#a6e22e;">view_kwargs</span>):
+		<span style="color:#75715e;"># Exemplo: empresa identificada por subdomínio (cliente.meusistema.com)</span>
+		<span style="color:#a6e22e;">host</span> = <span style="color:#a6e22e;">request</span>.<span style="color:#a6e22e;">get_host</span>().<span style="color:#a6e22e;">split</span>(<span style="color:#e6db74;">':'</span>)[<span style="color:#ae81ff;">0</span>]
+		<span style="color:#a6e22e;">subdomain</span> = <span style="color:#a6e22e;">host</span>.<span style="color:#a6e22e;">split</span>(<span style="color:#e6db74;">'.'</span>)[<span style="color:#ae81ff;">0</span>]
+		<span style="color:#f92672;">try</span>:
+			<span style="color:#a6e22e;">empresa</span> = <span style="color:#a6e22e;">Empresa</span>.<span style="color:#a6e22e;">objects</span>.<span style="color:#a6e22e;">get</span>(<span style="color:#a6e22e;">subdominio</span>=<span style="color:#a6e22e;">subdomain</span>)
+		<span style="color:#f92672;">except</span> <span style="color:#a6e22e;">Empresa</span>.<span style="color:#a6e22e;">DoesNotExist</span>:
+			<span style="color:#75715e;"># Tratar erro: empresa não encontrada</span>
+			<span style="color:#a6e22e;">empresa</span> = <span style="color:#66d9ef;">None</span>
+		<span style="color:#a6e22e;">set_current_empresa</span>(<span style="color:#a6e22e;">empresa</span>)
+		<span style="color:#a6e22e;">request</span>.<span style="color:#a6e22e;">empresa</span> = <span style="color:#a6e22e;">empresa</span>  <span style="color:#75715e;"># opcional, para uso direto na view</span>
+</pre>
+	</div>
+	<p>
+		<strong>Importante:</strong> Valide rigorosamente o tenant! Nunca confie apenas em dados do usu&aacute;rio sem
+		autentica&ccedil;&atilde;o/autoriza&ccedil;&atilde;o.
+	</p>
+	<h3>
+		5. Prote&ccedil;&atilde;o contra Vazamento de Dados</h3>
+	<ul>
+		<li>
+			Use testes automatizados que verifiquem se queries incluem <code>empresa_id</code>.</li>
+		<li>
+			Considere usar pacotes como <code>django-scopes</code> como base.</li>
+		<li>
+			Em ambientes de produ&ccedil;&atilde;o, nunca use <code>all_objects</code> em l&oacute;gica de
+			neg&oacute;cio &mdash; s&oacute; para administra&ccedil;&atilde;o interna.</li>
+	</ul>
+	<h3>
+		6. Admin do Django com Filtro por Empresa</h3>
+	<p>
+		No Django Admin, sobrescreva os m&eacute;todos para garantir que usu&aacute;rios s&oacute; vejam dados da
+	<div class="code-block" style="background: #23272e; border-radius: 8px; padding: 16px; overflow-x: auto;">
+		<pre
+			style="margin: 0; font-family: 'Fira Mono', 'Consolas', 'Menlo', monospace; font-size: 1em; color: #f8f8f2;">
+<span style="color:#66d9ef;"># admin.py</span>
+<span style="color:#f92672;">from</span> <span style="color:#a6e22e;">django.contrib</span> <span style="color:#f92672;">import</span> <span style="color:#a6e22e;">admin</span>
+<span style="color:#f92672;">from</span> <span style="color:#a6e22e;">.models</span> <span style="color:#f92672;">import</span> <span style="color:#a6e22e;">LancamentoContabil</span>
+<span style="color:#a6e22e;">@admin.register</span>(<span style="color:#a6e22e;">LancamentoContabil</span>)
+<span style="color:#f92672;">class</span> <span style="color:#a6e22e;">LancamentoContabilAdmin</span>(<span style="color:#a6e22e;">admin.ModelAdmin</span>):
+	<span style="color:#66d9ef;">def</span> <span style="color:#a6e22e;">get_queryset</span>(<span style="color:#a6e22e;">self</span>, <span style="color:#a6e22e;">request</span>):
+		<span style="color:#a6e22e;">qs</span> = <span style="color:#a6e22e;">super</span>().<span style="color:#a6e22e;">get_queryset</span>(<span style="color:#a6e22e;">request</span>)
+		<span style="color:#f92672;">if</span> <span style="color:#a6e22e;">hasattr</span>(<span style="color:#a6e22e;">request</span>, <span style="color:#e6db74;">'empresa'</span>) <span style="color:#f92672;">and</span> <span style="color:#a6e22e;">request</span>.<span style="color:#a6e22e;">empresa</span>:
+			<span style="color:#66d9ef;">return</span> <span style="color:#a6e22e;">qs</span>.<span style="color:#a6e22e;">filter</span>(<span style="color:#a6e22e;">empresa</span>=<span style="color:#a6e22e;">request</span>.<span style="color:#a6e22e;">empresa</span>)
+		<span style="color:#66d9ef;">return</span> <span style="color:#a6e22e;">qs</span>.<span style="color:#a6e22e;">none</span>()
+	<span style="color:#66d9ef;">def</span> <span style="color:#a6e22e;">save_model</span>(<span style="color:#a6e22e;">self</span>, <span style="color:#a6e22e;">request</span>, <span style="color:#a6e22e;">obj</span>, <span style="color:#a6e22e;">form</span>, <span style="color:#a6e22e;">change</span>):
+		<span style="color:#f92672;">if</span> <span style="color:#f92672;">not</span> <span style="color:#a6e22e;">obj</span>.<span style="color:#a6e22e;">empresa_id</span>:
+			<span style="color:#a6e22e;">obj</span>.<span style="color:#a6e22e;">empresa</span> = <span style="color:#a6e22e;">request</span>.<span style="color:#a6e22e;">empresa</span>
+		<span style="color:#a6e22e;">super</span>().<span style="color:#a6e22e;">save_model</span>(<span style="color:#a6e22e;">request</span>, <span style="color:#a6e22e;">obj</span>, <span style="color:#a6e22e;">form</span>, <span style="color:#a6e22e;">change</span>)
+</pre>
+	</div>
+	<h3>
+		7. Autentica&ccedil;&atilde;o e Permiss&otilde;es por Empresa</h3>
+	<ul>
+		<li>
+			Um usu&aacute;rio pode pertencer a uma ou mais empresas.</li>
+		<li>
+			Use um modelo <code>UsuarioEmpresa</code> (ou <code>Membership</code>) para relacionar usu&aacute;rios a
+			empresas.</li>
+		<li>
+			No login, defina a empresa ativa (pode ser via sele&ccedil;&atilde;o p&oacute;s-login).</li>
+		<li>
+			Valide permiss&otilde;es: <code>request.user</code> tem acesso &agrave; <code>request.empresa</code>?</li>
+	</ul>
+	<h3>
+		8. Migra&ccedil;&otilde;es e &Iacute;ndices</h3>
+	<p>
+		Adicione &iacute;ndices no campo <code>empresa</code> em todas as tabelas com alta carga de leitura. Considere
+	<div class="code-block" style="background: #23272e; border-radius: 8px; padding: 16px; overflow-x: auto;">
+		<pre
+			style="margin: 0; font-family: 'Fira Mono', 'Consolas', 'Menlo', monospace; font-size: 1em; color: #f8f8f2;">
+<span style="color:#66d9ef;">class</span> <span style="color:#a6e22e;">LancamentoContabil</span>(<span style="color:#a6e22e;">models.Model</span>):
+	<span style="color:#75715e;"># ... outros campos ...</span>
+	<span style="color:#66d9ef;">class</span> <span style="color:#a6e22e;">Meta</span>:
+		<span style="color:#a6e22e;">indexes</span> = [
+			<span style="color:#a6e22e;">models.Index</span>(<span style="color:#a6e22e;">fields</span>=[<span style="color:#e6db74;">'empresa'</span>, <span style="color:#e6db74;">'data'</span>]),
+		]
+</pre>
+	</div>
+	<h3>
+		9. Alternativas e Considera&ccedil;&otilde;es</h3>
+	<ul>
+		<li>
+			<strong>Schema por Tenant (PostgreSQL):</strong> mais isolamento, mas mais complexo
+			(migra&ccedil;&otilde;es, backups, conex&otilde;es). S&oacute; vale se voc&ecirc; precisar de total
+			isolamento legal/regulat&oacute;rio.
+		</li>
+		<li>
+			<strong>Banco por Tenant:</strong> ainda mais isolamento, mas dif&iacute;cil de escalar e gerenciar.
+		</li>
+		<li>
+			<strong>Shared Schema + Row-Level Security (RLS):</strong> no PostgreSQL, voc&ecirc; pode usar RLS com
+			<code>current_setting(&#39;app.current_tenant&#39;)</code>, mas requer configura&ccedil;&atilde;o
+			avan&ccedil;ada.
+		</li>
+	</ul>
+	<p>
+		Para a maioria dos ERPs cont&aacute;beis, <strong>shared schema com <code>empresa_id</code> + middleware +
+			managers</strong> &eacute; a abordagem mais equilibrada.</p>
+	<h3>
+		10. Pacotes &Uacute;teis (Opcionais)</h3>
+	<ul>
+		<li>
+			<code>django-tenant-schemas</code> &rarr; para schema por tenant (n&atilde;o &eacute; seu caso).
+		</li>
+		<li>
+			<code>django-scopes</code> &rarr; excelente para row-level tenancy com context managers.
+		</li>
+		<li>
+			<code>django-tenant-users</code> &rarr; focado em usu&aacute;rios multi-tenant.
+		</li>
+	</ul>
+	<h2>
+		Conclus&atilde;o</h2>
+	<p>
+		Voc&ecirc; est&aacute; certo em considerar:</p>
+	<ul>
+		<li>
+			<strong>Middleware</strong> &rarr; para identificar e definir o tenant.
+		</li>
+		<li>
+			<strong>Managers personalizados</strong> &rarr; para filtrar automaticamente.
+		</li>
+		<li>
+			<strong>ContextVars / Thread-local</strong> &rarr; para armazenar o tenant na requisi&ccedil;&atilde;o.
+		</li>
+		<li>
+			<strong>QuerySets seguros</strong> &rarr; evitando vazamento de dados.
+		</li>
+		<li>
+			<strong>Utils</strong> &rarr; para centralizar l&oacute;gica de contexto.
+		</li>
+	</ul>
+	<p>
+		Com essa estrutura, seu ERP ser&aacute; <strong>escal&aacute;vel, seguro e organizado</strong>, permitindo que
+		m&uacute;ltiplas empresas usem o mesmo sistema sem risco de acesso cruzado.</p>
+
+
+</div>
+
+{% endblock titudos %}

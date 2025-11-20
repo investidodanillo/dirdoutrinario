@@ -1,0 +1,58 @@
+<h1>
+			P&aacute;gina 3 - Restrita</h1>
+		<p>
+			Esta p&aacute;gina &eacute; restrita. Somente quem fez login consegue acessar.</p>
+		<p>
+			Bem-vindo, {{ user.username }}!</p>
+		<form action="{% url 'autenticacao:logout' %}" method="post">
+			{% csrf_token %}<button type="submit">Sair</button></form>
+		<p>
+			Esta pagina &eacute; restrita pelo&nbsp;<strong>login_required</strong></p>
+		<hr />
+		<h3>
+			@login_required</h3>
+		<p>
+			O decorator&nbsp;<strong>login_required</strong>&nbsp;&eacute; usado para garantir que uma determinada view seja acess&iacute;vel apenas por usu&aacute;rios autenticados.</p>
+		<div>
+			<pre>
+<u>aplicativo\views\autenticacao\login_requiredAutenticacaoView.py</u>
+<code>
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+
+@login_required
+def pagina3(request):
+    return render(request, &#39;autenticacao/login_required/titulos/pagina3.html&#39;)</code>
+</pre>
+		</div>
+		<p>
+			&nbsp;</p>
+		<hr />
+		<h2>
+			A urlpatterns</h2>
+		<p>
+			A urlpatterns &eacute; comum.&nbsp;</p>
+		<div>
+			<pre>
+<u>#aplicativo\urls\AutenticacaoUrls.py</u>
+<code>
+from django.urls import path
+from aplicativo.views.autenticacao import login_requiredAutenticacaoView as views
+from django.contrib.auth import views as auth_views
+
+app_name = &#39;autenticacao&#39;
+
+urlpatterns = [
+
+path(&#39;login_required_pagina3/&#39;, views.pagina3, name=&#39;login_required_pagina3&#39;),  # 
+]
+</code>
+</pre>
+		</div>
+		<hr />
+		<p style="box-sizing: border-box;">
+			Se&nbsp;<strong data-end="904" data-start="897" style="box-sizing: border-box; color: rgb(192, 57, 43); font-weight: bold;">n&atilde;o</strong>&nbsp;estiver autenticado &rarr; redireciona automaticamente para&nbsp;<code data-end="971" data-start="960" style="box-sizing: border-box; font-family: &quot;Courier New&quot;, Courier, monospace; font-size: inherit;">LOGIN_URL</code>&nbsp;(definido no&nbsp;<code data-end="998" data-start="985" style="box-sizing: border-box; font-family: &quot;Courier New&quot;, Courier, monospace; font-size: inherit;">settings.py</code>).</p>
+		<p style="box-sizing: border-box;">
+			O url do navegador constar&aacute; com o parametro NEXT.</p>
+		<p style="box-sizing: border-box; margin-left: 40px;">
+			http://127.0.0.1:8000/login_required_pagina2/?next=/login_required_pagina3/</p>

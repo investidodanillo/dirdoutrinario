@@ -8,8 +8,7 @@
 
     <div class="container">
 
-<h1>
-    ListView no Django</h1>
+<h1>CBVs Genericas ListView</h1>
 <p>
     A <strong>ListView</strong> no Django &eacute; uma <i>generic view</i> baseada em classe (Class-Based View - CBV) usada para exibir uma lista de objetos de um modelo. &Eacute; ideal para criar p&aacute;ginas como listas de produtos, postagens de blog, ou qualquer outro tipo de conjunto de dados.</p>
 <h2>
@@ -33,8 +32,7 @@
 <span style="color: #569CD6;">from</span> django.views.generic <span style="color: #569CD6;">import</span> ListView
 </code>
 </pre>
-<h3>
-    2. Configura&ccedil;&atilde;o em <code>views.py</code></h3>
+<h3>2. Configura&ccedil;&atilde;o em <code>views.py</code></h3>
 <p>
     Voc&ecirc; precisa especificar o modelo associado e o template.</p>
 <pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
@@ -187,6 +185,67 @@ Mostrar uma lista de usu&aacute;rios ou perfis.</li>
 Exibir registros filtrados, como eventos futuros ou tarefas pendentes.</li>
 </ul>
 <h1>
+			&Eacute; obrigat&oacute;rio usar context_object_name?</h1>
+		<p>
+			<strong>N&atilde;o</strong>. N&atilde;o &eacute; obrigat&oacute;rio definir <code>context_object_name</code> em uma <code>ListView</code>.</p>
+		<p>
+			O Django automaticamente cria um nome padr&atilde;o para o objeto da lista com base no nome do modelo.</p>
+		<p>
+			No exemplo abaixo:</p>
+		<pre>
+<code>class ProdutoListView(ListView):
+    model = Produto</code></pre>
+		<p>
+			O Django cria o contexto padr&atilde;o com o nome <code>produto_list</code>.</p>
+		<p>
+			No template <code>produto_list.html</code>, voc&ecirc; pode usar:</p>
+		<pre>
+<code>&#123;% raw %&#125;&#123;% for produto in produto_list %&#125;
+    &lt;p&gt;&#123;&#123; produto.nome &#125;&#125; - R$ &#123;&#123; produto.preco &#125;&#125;&lt;/p&gt;
+&#123;% endfor %}{% endraw %&#125;</code></pre>
+		<h2>
+			Quando usar context_object_name?</h2>
+		<p>
+			Voc&ecirc; pode definir <code>context_object_name</code> se quiser um nome diferente e mais claro para o contexto no template.</p>
+		<pre>
+<code>class ProdutoListView(ListView):
+    model = Produto
+    template_name = &quot;produto_list.html&quot;
+    context_object_name = &quot;produtos&quot;</code></pre>
+		<p>
+			E no template:</p>
+		<pre>
+<code>&#123;% raw %&#125;&#123;% for produto in produtos %&#125;
+    &lt;p&gt;&#123;&#123; produto.nome &#125;&#125;&lt;/p&gt;
+&#123;% endfor %&#125;&#123;% endraw %&#125;</code></pre>
+		<h2>
+			Resumo</h2>
+		<table border="1" cellpadding="5" cellspacing="0">
+			<tbody>
+				<tr>
+					<th>
+						Situa&ccedil;&atilde;o</th>
+					<th>
+						Nome da vari&aacute;vel no template</th>
+				</tr>
+				<tr>
+					<td>
+						N&atilde;o define <code>context_object_name</code></td>
+					<td>
+						<code>produto_list</code> (autom&aacute;tico)</td>
+				</tr>
+				<tr>
+					<td>
+						Define <code>context_object_name = &quot;produtos&quot;</code></td>
+					<td>
+						<code>produtos</code></td>
+				</tr>
+			</tbody>
+		</table>
+
+
+
+<h1>
 Atributos da Classe ProdutoListView (ListView)</h1>
 <h2>
 Principais Atributos</h2>
@@ -309,20 +368,54 @@ Conclus&atilde;o</h2>
 <p>
 A <strong>ListView</strong> &eacute; uma ferramenta eficiente e flex&iacute;vel no Django para exibir listas de objetos. Ela abstrai boa parte do trabalho de configurar consultas ao banco de dados e suporta pagina&ccedil;&atilde;o e personaliza&ccedil;&atilde;o avan&ccedil;ada, tornando-se ideal para criar rapidamente p&aacute;ginas de listagem no seu projeto.</p>
 
-<pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
+        <pre style="background-color: black; color: white; padding: 10px; border-radius: 5px;">
 <code>
-<span style="color: #66d9ef;">class</span> ProdutoListView(ListView):
-    <span style="color: #a6e22e;">model</span> = Produto
-    <span style="color: #a6e22e;">template_name</span> = <span style="color: #e6db74;">"produto_list.html"</span>
-    <span style="color: #a6e22e;">paginate_by</span> = <span style="color: #ae81ff;">10</span>
+<span style="color: #66d9ef;">from</span> django.views.generic <span style="color: #66d9ef;">import</span> ListView
+<span style="color: #66d9ef;">from</span> django.utils.timezone <span style="color: #66d9ef;">import</span> now
+<span style="color: #66d9ef;">from</span> django.db.models <span style="color: #66d9ef;">import</span> Q
+<span style="color: #66d9ef;">from</span> .models <span style="color: #66d9ef;">import</span> Produto
+
+<span style="color: #a6e22e;">class</span> ProdutoListView(ListView):
+    model = Produto  <span style="color: #75715e;"># Modelo associado</span>
+    template_name = <span style="color: #e6db74;">"produto_list.html"</span>  <span style="color: #75715e;"># Template usado</span>
+    context_object_name = <span style="color: #e6db74;">"produtos"</span>  <span style="color: #75715e;"># Nome da variável no template</span>
+    paginate_by = <span style="color: #ae81ff;">10</span>  <span style="color: #75715e;"># Paginação</span>
+    paginate_orphans = <span style="color: #ae81ff;">2</span>  <span
+        style="color: #75715e;"># Itens órfãos permitidos</span>
+    ordering = [<span style="color: #e6db74;">'nome'</span>]  <span style="color: #75715e;"># Ordenação padrão</span>
+    allow_empty = <span style="color: #66d9ef;">True</span>  <span style="color: #75715e;"># Permite exibir view mesmo com lista vazia</span>
+    queryset = Produto.objects.all()  <span style="color: #75715e;"># Queryset base</span>
 
     <span style="color: #66d9ef;">def</span> get_queryset(self):
-        <span style="color: #66d9ef;">return</span> Produto.objects.filter(preco__gt=<span style="color: #ae81ff;">100</span>)
+        qs = <span style="color: #66d9ef;">super</span>().get_queryset()
+        termo = self.request.GET.get(<span style="color: #e6db74;">'q'</span>)
+        <span style="color: #66d9ef;">if</span> termo:
+            qs = qs.filter(
+                Q(nome__icontains=termo) | Q(descricao__icontains=termo)
+            )
+        <span style="color: #66d9ef;">return</span> qs.filter(disponivel=<span style="color: #66d9ef;">True</span>)
 
     <span style="color: #66d9ef;">def</span> get_context_data(self, **kwargs):
         context = <span style="color: #66d9ef;">super</span>().get_context_data(**kwargs)
         context[<span style="color: #e6db74;">'mensagem'</span>] = <span style="color: #e6db74;">"Bem-vindo à lista de produtos!"</span>
+        context[<span style="color: #e6db74;">'hora_atual'</span>] = now()
+        context[<span style="color: #e6db74;">'total'</span>] = self.get_queryset().count()
+        context[<span style="color: #e6db74;">'filtro'</span>] = self.request.GET.get(<span
+        style="color: #e6db74;">'q'</span>, <span style="color: #e6db74;">''</span>)
         <span style="color: #66d9ef;">return</span> context
+
+    <span style="color: #66d9ef;">def</span> get_template_names(self):
+        <span style="color: #66d9ef;">if</span> self.request.user.is_staff:
+            <span style="color: #66d9ef;">return</span> [<span style="color: #e6db74;">"produto_list_admin.html"</span>]
+        <span style="color: #66d9ef;">return</span> [self.template_name]
+
+    <span style="color: #66d9ef;">def</span> get(self, request, *args, **kwargs):
+        <span style="color: #a6e22e;">print</span>(<span
+        style="color: #e6db74;">"GET recebido em ProdutoListView"</span>)
+        <span style="color: #66d9ef;">return</span> <span style="color: #66d9ef;">super</span>().get(request, *args, **kwargs)
+
+    <span style="color: #66d9ef;">def</span> get_queryset_base(self):
+        <span style="color: #66d9ef;">return</span> Produto.objects.all()
 </code>
 </pre>
 

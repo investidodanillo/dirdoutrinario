@@ -5,63 +5,348 @@
 <link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
-    <h1>Branches</h1>
+        <h1>
+			Branches</h1>
+		<h2>
+			Entendendo Branches e Fluxo de Trabalho</h2>
+		<p>
+			Imagine que voc&ecirc; est&aacute; escrevendo um livro:</p>
+		<pre>
+<code>📕 LIVRO PUBLICADO (main)
+   &darr;
+   &Eacute; o livro que est&aacute; na loja, que os leitores compram
+   Deve estar perfeito, sem erros
 
-    <h2>Criando e Trocando de Branch</h2>
-    <p><strong>Criar uma nova branch sem mudar para ela:</strong></p>
-    <pre><code>git branch minha-nova-branch</code></pre>
+📘 RASCUNHO DE TRABALHO (develop)
+   &darr;
+   &Eacute; onde voc&ecirc; escreve diariamente
+   Pode ter erros, frases incompletas
+   Voc&ecirc; revisa antes de publicar
 
-    <p><strong>Criar uma nova branch e já mudar para ela:</strong></p>
-    <pre><code>git checkout -b minha-nova-branch</code></pre>
-    <pre><code>git switch -c minha-nova-branch</code></pre>
+📝 ANOTA&Ccedil;&Otilde;ES DE CAP&Iacute;TULOS (feature/*)
+   &darr;
+   Ideias soltas para cap&iacute;tulos espec&iacute;ficos
+   Testa diferentes vers&otilde;es
+   Depois incorpora no rascunho principal
+</code></pre>
+		<hr />
+		<h2>
+			📚 O que s&atilde;o Branches?</h2>
+		<p>
+			<strong>Branch = Linha do tempo paralela do seu c&oacute;digo</strong></p>
+		<p>
+			Imagine que o c&oacute;digo &eacute; uma linha do tempo:</p>
+		<pre>
+<code>LINHA DO TEMPO &Uacute;NICA (sem branches):
+════════════════════════════════════════════&gt;
+commit1  commit2  commit3  commit4  commit5
+</code></pre>
+		<p>
+			<strong>Problema</strong>: Se voc&ecirc; est&aacute; no commit3 e quer testar uma ideia maluca, voc&ecirc; pode quebrar tudo e perder o trabalho anterior.</p>
+		<p>
+			<strong>Solu&ccedil;&atilde;o</strong>: Criar branches (linhas do tempo paralelas):</p>
+		<pre>
+<code>LINHA PRINCIPAL (main):
+════════════════════════════════════════════&gt;
+commit1                              commit5
 
-    <p><strong>Verificar todas as branches disponíveis:</strong></p>
-    <pre><code>git branch</code></pre>
-
-    <p><strong>Mudar para uma branch existente:</strong></p>
-    <pre><code>git checkout nome-da-branch</code></pre>
-    <pre><code>git switch nome-da-branch</code></pre>
-
-    <h2>Mesclando Alterações (git merge)</h2>
-    <p><strong>Passo 1: Mudar para a branch de destino</strong></p>
-    <pre><code>git checkout main</code></pre>
-
-    <p><strong>Passo 2: Fazer o merge da outra branch</strong></p>
-    <pre><code>git merge minha-nova-branch</code></pre>
-
-    <p><strong>Excluir a branch após o merge:</strong></p>
-    <pre><code>git branch -d minha-nova-branch</code></pre>
-
-    <h2>Resolvendo Conflitos de Merge</h2>
-    <p><strong>Se houver conflitos, o Git marcará as diferenças assim:</strong></p>
-    <pre><code>
-<<<<<<< HEAD
-Código da branch principal (main)
+           LINHA PARALELA (develop):
+           ════════════════════════&gt;
+           commit2  commit3  commit4
+</code></pre>
+		<p>
+			Voc&ecirc; pode trabalhar em <code>develop</code> sem afetar <code>main</code>!</p>
+		<hr />
+ <h1>
+			Branches</h1>
+		<h2>
+			Criando e Trocando de Branch</h2>
+		<p>
+			<strong>Criar uma nova branch sem mudar para ela:</strong></p>
+		<pre>
+<code>git branch minha-nova-branch</code></pre>
+		<p>
+			<strong>Criar uma nova branch e j&aacute; mudar para ela:</strong></p>
+		<pre>
+<code>git checkout -b minha-nova-branch</code></pre>
+		<pre>
+<code>git switch -c minha-nova-branch</code></pre>
+		<p>
+			<strong>Verificar todas as branches dispon&iacute;veis:</strong></p>
+		<pre>
+<code>git branch</code></pre>
+		<p>
+			<strong>Mudar para uma branch existente:</strong></p>
+		<pre>
+<code>git checkout nome-da-branch</code></pre>
+		<pre>
+<code>git switch nome-da-branch</code></pre>
+		<h2>
+			Mesclando Altera&ccedil;&otilde;es (git merge)</h2>
+		<p>
+			<strong>Passo 1: Mudar para a branch de destino</strong></p>
+		<pre>
+<code>git checkout main</code></pre>
+		<p>
+			<strong>Passo 2: Fazer o merge da outra branch</strong></p>
+		<pre>
+<code>git merge minha-nova-branch</code></pre>
+		<p>
+			<strong>Excluir a branch ap&oacute;s o merge:</strong></p>
+		<pre>
+<code>git branch -d minha-nova-branch</code></pre>
+		<h2>
+			Resolvendo Conflitos de Merge</h2>
+		<p>
+			<strong>Se houver conflitos, o Git marcar&aacute; as diferen&ccedil;as assim:</strong></p>
+		<pre>
+<code>
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+C&oacute;digo da branch principal (main)
 =======
-Código da branch que está sendo mesclada
->>>>>>> minha-nova-branch
+C&oacute;digo da branch que est&aacute; sendo mesclada
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; minha-nova-branch
     </code></pre>
+		<p>
+			<strong>Passos para resolver conflitos:</strong></p>
+		<pre>
+<code>git add arquivo-com-conflito.txt</code></pre>
+		<pre>
+<code>git commit -m &quot;Resolvendo conflito de merge&quot;</code></pre>
+		<ol>
+			<li>
+				Abra o arquivo com conflito e edite para manter a vers&atilde;o desejada.</li>
+			<li>
+				Marque o arquivo como resolvido:</li>
+			<li>
+				Finalize o merge:</li>
+		</ol>
+		<h2>
+			Boas Pr&aacute;ticas para Evitar Conflitos</h2>
+		<ul>
+			<li>
+				Mantenha sua branch atualizada:
+				<pre>
+<code>git pull origin main</code></pre>
+			</li>
+			<li>
+				Fa&ccedil;a commits pequenos e frequentes.</li>
+			<li>
+				Comunique-se com a equipe para evitar edi&ccedil;&otilde;es no mesmo trecho de c&oacute;digo.</li>
+		</ul>
+		<h1>
+			Branches Strategy</h1>
+		<h3>
+			Estrutura de Branches</h3>
+		<pre>
+<code>dirprojeto/
+├── main                    &larr; Produ&ccedil;&atilde;o (VPS)
+├── develop                 &larr; Desenvolvimento ativo
+├── feature/folha, etc      &larr; Feature tempor&aacute;ria
+├── hotfix/calculo-inss     &larr; Corre&ccedil;&atilde;o urgente
+└── release/v1.0.0          &larr; Prepara&ccedil;&atilde;o para release
+</code>
+</pre>
+		<h3>
+			Branch: main</h3>
+		<p>
+			<strong>Prop&oacute;sito</strong>: C&oacute;digo em produ&ccedil;&atilde;o no VPS</p>
+		<p>
+			<strong>Regras</strong>:</p>
+		<ul>
+			<li>
+				✅ Sempre est&aacute;vel</li>
+			<li>
+				✅ Apenas via merge de develop ou hotfix</li>
+			<li>
+				✅ Cada merge = nova tag de vers&atilde;o</li>
+			<li>
+				❌ Nunca commit direto</li>
+		</ul>
+		<pre>
+<code class="language-bash"># Atualizar main com develop
+git checkout main
+git merge develop --no-ff -m &quot;release: vers&atilde;o v0.5.0&quot;
+git tag -a v0.5.0 -m &quot;Release v0.5.0 - Backup e Monitoramento&quot;
+git push origin main --tags
+</code></pre>
+        <pre>
+<code>┌─────────────────────────────────────────────────────┐
+│                   BRANCH: main                       │
+│              (C&oacute;digo em Produ&ccedil;&atilde;o no VPS)             │
+├─────────────────────────────────────────────────────┤
+│                                                      │
+│  PROP&Oacute;SITO:                                         │
+│  &bull; C&oacute;digo que est&aacute; rodando no VPS KingHost         │
+│  &bull; SEMPRE est&aacute;vel e funcionando                    │
+│  &bull; Nunca quebrado                                  │
+│  &bull; Vers&atilde;o que usu&aacute;rios/clientes usam               │
+│                                                      │
+│  REGRAS:                                            │
+│  ❌ NUNCA trabalhar diretamente nesta branch       │
+│  ❌ NUNCA commitar c&oacute;digo n&atilde;o testado              │
+│  ✅ Apenas receber c&oacute;digo de develop (via merge)   │
+│  ✅ Cada merge = nova vers&atilde;o tagged (v0.1.0)       │
+│                                                      │
+│  EXEMPLO:                                           │
+│  v0.1.0 ─── v0.2.0 ─── v0.3.0 ─── v0.4.0          │
+│    │          │          │          │               │
+│  [stable]  [stable]  [stable]  [stable]            │
+│                                                      │
+└─────────────────────────────────────────────────────┘
+</code></pre>
+		<p>
+			<strong>Analogia</strong>: &Eacute; como o aplicativo na Play Store. Voc&ecirc; n&atilde;o edita o app diretamente na Play Store, voc&ecirc; desenvolve localmente e depois publica.</p>
+		<hr />
+		<h3>
+			Branch: develop</h3>
+		<p>
+			<strong>Prop&oacute;sito</strong>: Branch de trabalho di&aacute;rio</p>
+		<p>
+			<strong>Regras</strong>:</p>
+		<ul>
+			<li>
+				✅ Commits frequentes durante desenvolvimento</li>
+			<li>
+				✅ Pode conter c&oacute;digo em progresso</li>
+			<li>
+				✅ Base para criar features</li>
+		</ul>
+		<pre>
+<code class="language-bash"># Trabalho di&aacute;rio
+git checkout develop
+git add .
+git commit -m &quot;feat(pessoal): adicionar valida&ccedil;&atilde;o de email&quot;
+git push origin develop
+</code></pre>
+        <pre>
+<code>┌─────────────────────────────────────────────────────┐
+│                  BRANCH: develop                     │
+│            (Seu Ambiente de Trabalho)                │
+├─────────────────────────────────────────────────────┤
+│                                                      │
+│  PROP&Oacute;SITO:                                         │
+│  &bull; Onde voc&ecirc; trabalha TODO DIA                     │
+│  &bull; Pode ter c&oacute;digo incompleto/bugado               │
+│  &bull; Espa&ccedil;o seguro para experimentar                 │
+│  &bull; Quando tudo funcionar, vai para main            │
+│                                                      │
+│  REGRAS:                                            │
+│  ✅ Commits frequentes (v&aacute;rias vezes ao dia)       │
+│  ✅ Pode ter bugs tempor&aacute;rios                      │
+│  ✅ Testar aqui antes de enviar para main          │
+│  ✅ Push para GitHub (backup do trabalho)          │
+│                                                      │
+│  EXEMPLO DE LINHA DO TEMPO:                         │
+│  09:00 ─ Adicionar campo telefone                  │
+│  10:30 ─ Corrigir valida&ccedil;&atilde;o                        │
+│  14:00 ─ Adicionar testes                          │
+│  16:00 ─ Bug corrigido                             │
+│  17:00 ─ PRONTO! &rarr; Merge em main                   │
+│                                                      │
+└─────────────────────────────────────────────────────┘
+</code></pre>
+		<p>
+			<strong>Analogia</strong>: &Eacute; como o seu bloco de notas onde voc&ecirc; escreve rascunhos. Pode rabiscar, apagar, refazer. Quando est&aacute; bom, voc&ecirc; passa a limpo.</p>
+		<hr />
+		<h3>
+			Branch: feature/*</h3>
+		<p>
+			<strong>Prop&oacute;sito</strong>: Desenvolver funcionalidades espec&iacute;ficas</p>
+		<p>
+			<strong>Regras</strong>:</p>
+		<ul>
+			<li>
+				✅ Criar para cada nova funcionalidade</li>
+			<li>
+				✅ Deletar ap&oacute;s merge</li>
+			<li>
+				✅ Manter pequena e focada</li>
+		</ul>
+		<pre>
+<code class="language-bash"># Criar feature
+git checkout develop
+git checkout -b feature/relatorio-folha
 
-    <p><strong>Passos para resolver conflitos:</strong></p>
-    <ol>
-        <li>Abra o arquivo com conflito e edite para manter a versão desejada.</li>
-        <li>Marque o arquivo como resolvido:</li>
-        <pre><code>git add arquivo-com-conflito.txt</code></pre>
-        <li>Finalize o merge:</li>
-        <pre><code>git commit -m "Resolvendo conflito de merge"</code></pre>
-    </ol>
+# Trabalhar na feature
+git commit -m &quot;feat(folha): criar relat&oacute;rio anal&iacute;tico&quot;
+git commit -m &quot;feat(folha): adicionar gr&aacute;ficos ao relat&oacute;rio&quot;
 
-    <h2>Boas Práticas para Evitar Conflitos</h2>
-    <ul>
-        <li>Mantenha sua branch atualizada: <pre><code>git pull origin main</code></pre></li>
-        <li>Faça commits pequenos e frequentes.</li>
-        <li>Comunique-se com a equipe para evitar edições no mesmo trecho de código.</li>
-    </ul>
+# Finalizar feature
+git checkout develop
+git merge feature/relatorio-folha --no-ff
+git branch -d feature/relatorio-folha
+git push origin develop
+</code></pre>
+        <pre>
+<code>┌─────────────────────────────────────────────────────┐
+│               BRANCH: feature/nome                   │
+│           (Funcionalidade Espec&iacute;fica)                │
+├─────────────────────────────────────────────────────┤
+│                                                      │
+│  PROP&Oacute;SITO:                                         │
+│  &bull; Desenvolver UMA funcionalidade grande           │
+│  &bull; Isolada do resto do c&oacute;digo                      │
+│  &bull; Quando pronta, volta para develop               │
+│  &bull; TEMPOR&Aacute;RIA (deletada ap&oacute;s merge)                │
+│                                                      │
+│  QUANDO USAR:                                       │
+│  &bull; Funcionalidade que leva v&aacute;rios dias             │
+│  &bull; Algo experimental/arriscado                     │
+│  &bull; N&atilde;o quer bagun&ccedil;ar develop enquanto testa        │
+│                                                      │
+│  EXEMPLO:                                           │
+│  feature/relatorio-folha-pagamento                 │
+│  ├─ Dia 1: Estrutura b&aacute;sica                        │
+│  ├─ Dia 2: C&aacute;lculos                                │
+│  ├─ Dia 3: Gr&aacute;ficos                                │
+│  └─ Dia 4: PRONTO &rarr; Merge em develop               │
+│                                                      │
+│  NOTA: Para desenvolvimento solo e mudan&ccedil;as        │
+│  pequenas, voc&ecirc; pode pular feature/* e trabalhar   │
+│  direto em develop!                                │
+│                                                      │
+└─────────────────────────────────────────────────────┘
+</code></pre>
+		<p>
+			<strong>Analogia</strong>: &Eacute; como fazer um rascunho de um cap&iacute;tulo inteiro em folhas separadas, enquanto o livro principal continua sendo escrito.</p>
 
-    <h2>Conclusão</h2>
-    <p>Dominar as branches no Git permite um fluxo de trabalho eficiente. Criar, trocar e mesclar branches garante que desenvolvedores possam trabalhar paralelamente sem bagunçar o código principal.</p>
+		<h3>
+			Branch: hotfix/*</h3>
+		<p>
+			<strong>Prop&oacute;sito</strong>: Corre&ccedil;&otilde;es urgentes em produ&ccedil;&atilde;o</p>
+		<p>
+			<strong>Regras</strong>:</p>
+		<ul>
+			<li>
+				✅ Criar a partir de main</li>
+			<li>
+				✅ Merge em main E develop</li>
+			<li>
+				✅ Gera patch version</li>
+		</ul>
+		<pre>
+<code class="language-bash"># Criar hotfix
+git checkout main
+git checkout -b hotfix/calculo-inss
 
+# Corrigir bug
+git commit -m &quot;fix(folha): corrigir teto do INSS para 2024&quot;
 
+# Merge em main
+git checkout main
+git merge hotfix/calculo-inss --no-ff
+git tag -a v0.5.1 -m &quot;Hotfix: Corre&ccedil;&atilde;o c&aacute;lculo INSS&quot;
+
+# Merge em develop
+git checkout develop
+git merge hotfix/calculo-inss --no-ff
+
+# Limpar
+git branch -d hotfix/calculo-inss
+git push origin main develop --tags
+</code></pre>
+		<hr />
 
     </div>
 

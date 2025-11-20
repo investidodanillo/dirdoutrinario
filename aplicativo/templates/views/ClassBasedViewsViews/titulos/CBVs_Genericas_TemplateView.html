@@ -1,17 +1,12 @@
 {% extends 'views\ClassBasedViewsViews\titulos\base.html' %}
 {% load static %}  <!-- Carregar arquivos estáticos -->
-
-
 {% block titudos %}
-
-
 <!-- Link para o arquivo CSS externo -->
 <link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
 
     <div class="container">
 
-<h1>
-    TemplateView no Django</h1>
+<h1>CBVs Genéricas TemplateView</h1>
 <div class="section">
     <h2>
         O que &eacute; TemplateView?</h2>
@@ -25,22 +20,26 @@
         Um exemplo b&aacute;sico de como usar o <code>TemplateView</code>:</p>
         <a href="http://127.0.0.1:8000/CBVs_exemplo1_View/">CBVs_exemplo1_View</a>
     <pre>
-<code># views.py
-from django.views.generic import TemplateView
+<code>
+<span style="color:#4CAF50;"># views.py</span>
+<span style="color:#0000FF;">from</span> django.views.generic <span style="color:#0000FF;">import</span> TemplateView
 
-class HomePageView(TemplateView):
-    template_name = &quot;home.html&quot;
+<span style="color:#0000FF;">class</span> <span style="color:#FFD700;">HomePageView</span>(TemplateView):
+    <span style="color:#FF4500;">template_name</span> = <span style="color:#008B8B;">"home.html"</span>
 </code>
 </pre>
-<pre>
-<code># urls.py
-from django.urls import path
-from .views import HomePageView
-app_name = 'views'
-urlpatterns = [
+    <pre>
+<code><span style="color:#FFD700;"># urls.py</span>
+<span style="color:#4CAF50;">from</span> django.urls <span style="color:#4CAF50;">import</span> path
+<span style="color:#4CAF50;">from</span> .views <span style="color:#4CAF50;">import</span> <span style="color:#FFD700;">HomePageView</span>
 
-    path('CBVs_exemplo1_View/', CBVs_exemplo1_View.as_view(), name='CBVs_exemplo1_View'),
-    ]
+<span style="color:#4CAF50;">app_name</span> = <span style="color:#008B8B;">'views'</span>
+
+<span style="color:#FFD700;">urlpatterns</span> = [
+    <span style="color:#4CAF50;">path</span>(<span style="color:#008B8B;">'CBVs_exemplo1_View/'</span>, <span
+            style="color:#FFD700;">CBVs_exemplo1_View</span>.as_view(), <span style="color:#4CAF50;">name</span>=<span
+            style="color:#008B8B;">'CBVs_exemplo1_View'</span>),
+]
 </code>
 </pre>
 <pre>
@@ -65,21 +64,24 @@ urlpatterns = [
         Para enviar dados ao template, sobrescreva o m&eacute;todo <code>get_context_data</code>:</p>
     <pre>
 <code>
-<u>views.py</u>
-from django.views.generic import TemplateView
+<span style="color: #FFD700; font-weight: bold;"># views.py</span>
+<span style="color: #4CAF50;">from</span> django.views.generic <span style="color: #4CAF50;">import</span> TemplateView
 
-class CBVs_exemplo1_View(TemplateView):
-    template_name = "views/ClassBasedViewsViews/titulos/CBVs_exemplo1_View.html"
+<span style="color: #4CAF50; font-weight: bold;">class</span> <span style="color: #FF6347; font-weight: bold;">CBVs_exemplo1_View</span>(TemplateView):
+    <span style="color: #00CED1; font-weight: bold;">template_name</span> = <span style="color: #98FB98;">"views/ClassBasedViewsViews/titulos/CBVs_exemplo1_View.html"</span>
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['CHAVE1'] = 1+1
-        context['CHAVE2'] = "valor2"
-        valor3=1
-        for i in range(1, 10):
+    <span style="color: #4CAF50; font-weight: bold;">def</span> <span style="color: #FFA500;">get_context_data</span>(self, **kwargs):
+        <span style="color: #FFD700;">context</span> = <span style="color: #4CAF50;">super</span>().get_context_data(**kwargs)
+        context[<span style="color: #98FB98;">'CHAVE1'</span>] = <span
+        style="color: #00FF00; font-weight: bold;">1</span> + <span style="color: #00FF00; font-weight: bold;">1</span>
+        context[<span style="color: #98FB98;">'CHAVE2'</span>] = <span style="color: #98FB98;">"valor2"</span>
+        <span style="color: #FFD700;">valor3</span> = <span style="color: #00FF00; font-weight: bold;">1</span>
+        <span style="color: #4CAF50; font-weight: bold;">for</span> i <span style="color: #4CAF50;">in</span> <span
+        style="color: #00FF00; font-weight: bold;">range</span>(<span
+        style="color: #00FF00; font-weight: bold;">1</span>, <span style="color: #00FF00; font-weight: bold;">10</span>):
             valor3 += i
-        context['CHAVE3'] = valor3
-        return context
+        context[<span style="color: #98FB98;">'CHAVE3'</span>] = valor3
+        <span style="color: #4CAF50; font-weight: bold;">return</span> context
 </code>
 </pre>
     <p>
@@ -229,23 +231,33 @@ urlpatterns = [
     </ul>
 
     <h2>Exemplo Completo</h2>
-    <pre><code>from django.urls import path
-from django.views.generic.base import TemplateView
-from datetime import datetime
+        <pre>
+<u>Views.py</u>
+<code>
+<span style="color:#4CAF50;">from</span> django.urls <span style="color:#0000FF;">import</span> path
+<span style="color:#4CAF50;">from</span> django.views.generic.base <span style="color:#0000FF;">import</span> TemplateView
+<span style="color:#4CAF50;">from</span> datetime <span style="color:#0000FF;">import</span> datetime
 
-class HomePageView(TemplateView):
-    template_name = 'home.html'
+<span style="color:#0000FF;">class</span> <span style="color:#FFD700;">HomePageView</span>(TemplateView):
+    <span style="color:#FF4500;">template_name</span> = <span style="color:#008B8B;">'home.html'</span>
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['mensagem'] = 'Bem-vindo ao Django!'
-        context['data_atual'] = datetime.now().strftime('%d/%m/%Y %H:%M:%S')
-        return context
-
-urlpatterns = [
-    path('', HomePageView.as_view(), name='home'),
+    <span style="color:#0000FF;">def</span> <span style="color:#FFA500;">get_context_data</span>(<span
+        style="color:#008B8B;">self</span>, **<span style="color:#0000FF;">kwargs</span>):
+        <span style="color:#FFD700;">context</span> = <span
+        style="color:#4CAF50;">super</span>().get_context_data(**<span style="color:#0000FF;">kwargs</span>)
+        <span style="color:#FFD700;">context</span>[<span style="color:#98FB98;">'mensagem'</span>] = <span
+        style="color:#FF6347;">'Bem-vindo ao Django!'</span>
+        <span style="color:#FFD700;">context</span>[<span style="color:#98FB98;">'data_atual'</span>] = datetime.now().strftime(<span style="color:#FF6347;">'%d/%m/%Y %H:%M:%S'</span>)
+        <span style="color:#0000FF;">return</span> <span style="color:#FFD700;">context</span>
+</code>
+<u>Urls.py</u>
+<code>
+<span style="color:#FFD700;">urlpatterns</span> = [
+    path(<span style="color:#FF6347;">''</span>, <span style="color:#FFD700;">HomePageView</span>.as_view(), name=<span
+        style="color:#FF6347;">'home'</span>),
 ]
-</code></pre>
+</code>
+    </pre>
 
 
     </div>

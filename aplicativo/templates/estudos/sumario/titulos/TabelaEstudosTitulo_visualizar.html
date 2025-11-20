@@ -1,124 +1,129 @@
 {% extends 'estudos/sumario/titulos/base.html' %}
+{% load django_tables2 %}
 {% load static %}
 
 {% block titudos %}
-
-<!-- Link para o CSS externo -->
+<!-- Stylesheets -->
 <link rel="stylesheet" type="text/css" href="{% static 'css/tables.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'css/forms3.css' %}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/fontawesome.min.css">
-<div class="container">
-    <div class="body">
-        <div class="container">
 
+<div class="container main-content">
+    <header class="page-header">
+        <h1 class="page-title">
+            <i class="fas fa-list-alt me-2"></i>LISTA DE TÍTULOS
+        </h1>
+    </header>
 
-            <!-- Título principal -->
- <div class="crud-container">
- <h1 class="crud-title">CADASTRO DE TÍTULOS</h1>
-           
- <form id="assuntoForm" onsubmit="redirecionarParaAssunto(); return false;">
-    <input type="number" id="numeroAssunto" name="numeroAssunto" min="0">
-    <button type="submit">ASSUNTO</button>
-  </form>
-  
-  <script>
-    function redirecionarParaAssunto() {
-      const numero = document.getElementById("numeroAssunto").value;
-      if (!numero || numero == "0") {
-        window.location.href = "/abelaEstudosAssunto_visualizar/";
-      } else {
-        window.location.href = `/abelaEstudosAssunto_visualizar/${numero}/`;
-      }
-    }
-  </script>
-  
-  </div>
-
-            <!-- Tabela de Produtos -->
-            
-                <p>{{ mensagem }}</p>
-               
-
-                <table class="tabela-form">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Assunto</th>
-                            <th>Capítulo</th>
-                            <th>N Título</th>
-                            <th>Título</th>                            
-                            <th>Ler</th>
-                            <th>Color</th>
-                            <th>L_3x</th>
-                            <th>Voz</th>
-                            <th>Relevância</th>
-                            <th>Cognicao</th>
-                            <th>Escrever</th>
-                            <th>Feynman</th>
-                            <th>Projeto</th>
-                            <th>Revisao</th>
-                            
-                            <th>IR</th>
-                            <th>EDITAR</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for Campo in TabelaEstudosTitulos_list %}
-                        <tr>
-                            <td data-label="ID">{{ Campo.id	}}</td>
-                            <td data-label="Campo 1">{{ Campo.numero_assunto}}</td>
-                            <td data-label="Campo 1">{{ Campo.numero_capitulo}}</td>
-                            <td data-label="Campo 1">{{ Campo.numero_titulo}}</td>
-                            <td data-label="Campo 1">{{ Campo.nome_titulo}}</td>                           
-                            <td data-label="Campo 1">{{ Campo.ler|yesno:'<i class="fa-solid fa-thumbs-up" style="color: #df166d;"></i>, ' | safe }}</td>
-                            <td data-label="Campo 1">{{ Campo.colorir|yesno:'<i class="fa-solid fa-thumbs-up" style="color: #df166d;"></i>, ' | safe }}</td>
-                            <td data-label="Campo 1">{{ Campo.ler_3x|yesno:'<i class="fa-solid fa-thumbs-up" style="color: #df166d;"></i>, ' | safe }}</td>
-                            <td data-label="Campo 1">{{ Campo.voz|yesno:'<i class="fa-solid fa-thumbs-up" style="color: #df166d;"></i>, ' | safe }}</td>
-                            <td data-label="Campo 1" style="text-align: center;">{{ Campo.relevancia}}</td>
-                            <td data-label="Campo 1">{{ Campo.metacognicao|yesno:'<i class="fa-solid fa-thumbs-up" style="color: #df166d;"></i>, ' | safe }}</td>
-                            <td data-label="Campo 1">{{ Campo.escrever|yesno:'<i class="fa-solid fa-thumbs-up" style="color: #df166d;"></i>, ' | safe }}</td>
-                            <td data-label="Campo 1">{{ Campo.feynman|yesno:'<i class="fa-solid fa-thumbs-up" style="color: #df166d;"></i>, ' | safe }}</td>
-                            <td data-label="Campo 1">{{ Campo.projeto|yesno:'<i class="fa-solid fa-thumbs-up" style="color: #df166d;"></i>, ' | safe }}</td>
-                            <td data-label="Campo 1", style="text-align: center;"><span style="color:#0c0fc0;" font size="16">{{ Campo.revisao }}</span></td>
-                            <td data-label="Campo 1"><a href="{{ Campo.url }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> {{ Campo.titulo }}</a></td>
-                            <td data-label="Campo 1"><a href="{% url 'estudos:titulo_UpdateDelete' Campo.id %}" target="_blank" rel="noopener noreferrer"><i class="fas fa-edit"></i></a></td>                        
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="4" class="no-data">Nenhum produto encontrado.</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-
-                <!-- Paginação -->
-                <div class="pagination">
-                    {% if is_paginated %}
-                    {% if page_obj.has_previous %}
-                    <a href="?page={{ page_obj.previous_page_number }}">Anterior</a>
-                    {% endif %}
-
-                    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
-
-                    {% if page_obj.has_next %}
-                    <a href="?page={{ page_obj.next_page_number }}">Próxima</a>
-                    {% endif %}
-                    {% endif %}
-                </div>
-            
+    <!-- Filtros -->
+    <section class="filters-section card mb-4">
+        <div class="card-body">
+            <form method="get" class="filter-form">
+                {{ filter.form.as_p }}
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-filter me-1"></i>Filtrar
+                </button>
+            </form>
         </div>
+    </section>
 
-    </div>
+    <!-- Tabela -->
+    <section class="table-section">
+        {% render_table table %}
+    </section>
+
+    <!-- Paginação Moderna -->
+{% if page_obj %}
+<style>
+/* ------ PAGINAÇÃO MODERNA SEM SOBREPOSIÇÃO ------ */
+.pagination-clean {
+    display: flex;
+    justify-content: center;
+    gap: 6px; /* espaçamento REAL entre botões */
+    flex-wrap: wrap; /* evita sobreposição */
+    margin-top: 20px;
+}
+
+.pagination-clean .page-item {
+    list-style: none;
+}
+
+.pagination-clean .page-link {
+    display: inline-block;
+    min-width: 42px;
+    text-align: center;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+    color: #333;
+    font-weight: 500;
+    transition: 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.pagination-clean .page-link:hover {
+    background: #eaeaea;
+    color: black;
+    transform: translateY(-2px);
+}
+
+.pagination-clean .active .page-link {
+    background: #2563EB;
+    color: white;
+    border-color: #1d4ed8;
+    font-weight: bold;
+    transform: none;
+}
+
+.pagination-clean .disabled .page-link {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+</style>
+
+<nav aria-label="Navegação de páginas">
+    <ul class="pagination-clean">
+
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link"><i class="fas fa-chevron-left"></i></span>
+            </li>
+        {% endif %}
+
+        <!-- Números -->
+        {% for num in page_obj.paginator.page_range %}
+            {% if num == page_obj.number %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+            {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link"><i class="fas fa-chevron-right"></i></span>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
 
 </div>
-<!-- Fim do conteúdo -->
-
-
-
-
-</div>
-
-
-
-
 {% endblock titudos %}

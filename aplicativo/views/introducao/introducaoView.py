@@ -12,3 +12,6 @@ def introducao_projeto(request):
 
 def introducao_aplicativo(request):
     return render(request, 'introducao/introducao/titulos/aplicativos.html')
+
+def introducao_ecosistema(request):
+    return render(request, 'introducao/introducao/titulos/ecosistema.html')

@@ -1,0 +1,696 @@
+{% extends 'templates/css/titulos/base.html' %}
+{% load static %} <!-- Carregar arquivos estáticos -->
+
+{% block titudos %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+
+<div class="container">
+
+  <h1>main.css — Arquivo principal</h1>
+
+  <p>O <code>main.css</code> é o ponto único de entrada dos estilos do ERP em Django. Ele organiza e centraliza todos os estilos (resets, variáveis, componentes, utilitários e temas).</p>
+<p>
+			o <code data-end="94" data-start="84">main.css</code> &eacute; o <strong data-end="125" data-start="99">ponto &uacute;nico de entrada</strong> dos estilos do seu ERP em Django. Em projetos m&eacute;dios/grandes ele funciona como um <em data-end="218" data-start="208">manifest</em> que <strong data-end="235" data-start="223">organiza</strong> e <strong data-end="252" data-start="238">centraliza</strong> todos os estilos (resets, vari&aacute;veis, componentes, utilit&aacute;rios e temas). Abaixo explico responsabilidades, boas pr&aacute;ticas e dou <strong data-end="406" data-start="379">tr&ecirc;s exemplos concretos</strong> (sem build, com Sass e com CSS variables + tema din&acirc;mico), mais dicas de produ&ccedil;&atilde;o.</p>
+	<h2 data-end="530" data-start="496">
+			Responsabilidades do <code data-end="530" data-start="520">main.css</code></h2>
+		<ul>
+			<li data-end="633" data-start="533">
+				Importar/concatenar os arquivos CSS menores (resets, vari&aacute;veis, layout, componentes, utilit&aacute;rios).</li>
+			<li data-end="762" data-start="636">
+				Definir a ordem correta de carregamento (reset &rarr; vari&aacute;veis &rarr; base &rarr; layout &rarr; componentes &rarr; utilit&aacute;rios &rarr; temas &rarr; overrides).</li>
+			<li data-end="863" data-start="765">
+				Expor um &uacute;nico ficheiro para o template (<code data-end="817" data-start="806">base.html</code>) &mdash; facilita cache, fingerprinting e deploy.</li>
+			<li data-end="958" data-start="866">
+				Servir como lugar para regras globais (typography, anchors, imagens, accessibility helpers).</li>
+		</ul>
+  <h2>📂 Estrutura de diretórios</h2>
+  <pre><code>
+static/
+└── css/
+    ├── main.css             ← arquivo principal (concat/compilado)
+    ├── reset.css
+    ├── variables.css
+    ├── base.css
+    ├── layout.css
+    ├── components/
+    │   ├── buttons.css
+    │   ├── navbar.css
+    │   └── tables.css
+    ├── utilities.css
+    └── themes/
+        ├── _default.css
+        ├── _dark.css
+        └── _high-contrast.css
+  </code></pre>
+
+  <h2>1) Exemplo simples — main.css usando @import</h2>
+  <p>
+			<strong>Aten&ccedil;&atilde;o</strong>: <code data-end="1481" data-start="1472">@import</code> no CSS causa requests sequenciais e pode prejudicar performance em produ&ccedil;&atilde;o. Use s&oacute; para prot&oacute;tipos ou junto com um build que concatene arquivos.</p>
+
+  <pre><code>
+/* main.css - protótipo com @import (não ideal para produção) */
+/* main.css */
+@import url("reset.css");
+@import url("variables.css");
+@import url("base.css");
+@import url("layout.css");
+@import url("components/buttons.css");
+@import url("components/navbar.css");
+@import url("components/tables.css");
+@import url("utilities.css");
+/* Por fim, temas (podem ser carregados condicionalmente) */
+@import url("themes/_default.css");
+  </code></pre>
+
+  <h3>base.html</h3>
+  <pre><code>
+&#123;% load static %&#125;
+&lt;link rel="stylesheet" href="&#123;% static 'css/main.css' %&#125;"&gt;
+  </code></pre>
+
+  <h2>2) Exemplo recomendado — SASS/SCSS com partials</h2>
+  <p>Use Sass para modularização e depois compile (sass/dart-sass/node-sass) e aplique PostCSS (autoprefixer, minify).</p>
+  <strong>Arquivos (SASS)</strong>
+  <pre><code>
+scss/
+├── main.scss
+├── _reset.scss
+├── _variables.scss
+├── _base.scss
+├── _layout.scss
+├── _buttons.scss
+├── _navbar.scss
+├── _tables.scss
+└── themes/
+    ├── _default.scss
+    ├── _dark.scss
+    └── _high-contrast.scss
+
+  </code></pre>
+<strong>scss/main.scss</strong>
+<div>
+<pre>
+<u>scss</u>
+<code>
+// Ordem clara e previsível
+@use 'reset';
+@use 'variables';
+@use 'base';
+@use 'layout';
+@use 'buttons';
+@use 'navbar';
+@use 'tables';
+@use 'utilities';
+
+// Importar temas ao final (ou gerar arquivos de tema separados)
+@use 'themes/_default';
+
+</code>
+</pre>
+</div>
+
+
+
+
+
+
+  <h3>Comando de build</h3>
+  <pre><code>
+# compila scss -> css
+sass scss/main.scss static/css/main.css --no-source-map
+
+# opcional: pós-processamento com postcss (autoprefixer + minify)
+postcss static/css/main.css --use autoprefixer cssnano -o static/css/main.min.css
+
+  </code></pre>
+<p data-end="3263" data-start="3249">
+			<strong data-end="3263" data-start="3249">Vantagens:</strong></p>
+		<ul>
+			<li data-end="3301" data-start="3266">
+				Organiza&ccedil;&atilde;o com partials <code data-end="3300" data-start="3291">_*.scss</code>.</li>
+			<li data-end="3357" data-start="3304">
+				Permite vari&aacute;veis, mixins, loops e melhor manuten&ccedil;&atilde;o.</li>
+			<li data-end="3419" data-start="3360">
+				Build step concatena/minifica, evitando m&uacute;ltiplos requests</li>
+		</ul>
+  <h2>3) Exemplo moderno — CSS Variables + temas via data-theme</h2>
+  <p>
+			Arquitetura: <code data-end="3562" data-start="3552">main.css</code> define <em data-end="3581" data-start="3570">variables</em> no <code data-end="3592" data-start="3585">:root</code>, componentes usam variables. Temas sobrescrevem vari&aacute;veis usando seletores <code data-end="3689" data-start="3668">[data-theme=&quot;dark&quot;]</code> etc. Isso permite trocar tema apenas mudando um atributo do <code data-end="3758" data-start="3750">&lt;html&gt;</code>/<code data-end="3767" data-start="3759">&lt;body&gt;</code> sem carregar v&aacute;rios arquivos.</p>
+
+  <pre><code>
+/* variables */
+:root &#123;
+  --bg: #ffffff;
+  --text: #222222;
+  --primary: #1976d2;
+  --button-bg: #2196f3;
+  --button-text: #ffffff;
+  --gap: 1rem;
+&#125;
+
+/* dark overrides */
+[data-theme="dark"] &#123;
+  --bg: #121212;
+  --text: #e0e0e0;
+  --primary: #90caf9;
+  --button-bg: #424242;
+  --button-text: #f5f5f5;
+&#125;
+
+/* high contrast */
+[data-theme="high-contrast"] &#123;
+  --bg: #000000;
+  --text: #ffff00;
+  --primary: #ffff00;
+  --button-bg: #ffff00;
+  --button-text: #000000;
+  font-weight: 700;
+  font-size: 1.125rem;
+&#125;
+
+/* base layout */
+html, body &#123;
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+&#125;
+
+.navbar &#123;
+  background: var(--primary);
+  color: var(--button-text);
+  padding: calc(var(--gap) / 2);
+&#125;
+
+/* botão padrão */
+.btn &#123;
+  background: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+&#125;
+
+/* utilitários */
+.mt-1 &#123; margin-top: 0.25rem; &#125;
+.hidden &#123; display: none !important; &#125;
+
+/* acessibilidade: reduced motion */
+@media (prefers-reduced-motion: reduce) &#123;
+  * &#123; transition: none !important; animation: none !important; &#125;
+&#125;
+
+  </code></pre>
+
+  <h3>JS para alternar tema</h3>
+  <pre><code>
+&lt;script&gt;
+function setTheme(name) &#123;
+  document.documentElement.setAttribute('data-theme', name);
+  localStorage.setItem('erp_theme', name);
+&#125;
+
+// ler preferência no carregamento
+document.addEventListener('DOMContentLoaded', function()&#123;
+  const saved = localStorage.getItem('erp_theme') || 'default';
+  document.documentElement.setAttribute('data-theme', saved);
+&#125;);
+&lt;/script&gt;
+
+  </code></pre>
+<h2 data-end="5799" data-start="5754">
+			Performance e produ&ccedil;&atilde;o &mdash; checklist pr&aacute;tico</h2>
+		<ol>
+			<li data-end="5902" data-start="5803">
+				<strong data-end="5838" data-start="5803">N&atilde;o lance <code data-end="5824" data-start="5815">@import</code> em produ&ccedil;&atilde;o</strong> sem concatenar &mdash; prefira gerar um &uacute;nico <code data-end="5889" data-start="5879">main.css</code> com build.</li>
+			<li data-end="5993" data-start="5906">
+				Use <strong data-end="5926" data-start="5910">Sass/PostCSS</strong> para manter c&oacute;digo modular e aplicar autoprefixer + minifica&ccedil;&atilde;o.</li>
+			<li data-end="6189" data-start="5997">
+				Configure <code data-end="6022" data-start="6007">collectstatic</code> e <code data-end="6106" data-start="6025">STATICFILES_STORAGE = &#39;whitenoise.storage.CompressedManifestStaticFilesStorage&#39;</code> (ou <code data-end="6139" data-start="6111">ManifestStaticFilesStorage</code>) para fingerprinting e compress&atilde;o (ou use CDN).</li>
+			<li data-end="6318" data-start="6193">
+				Considere <strong data-end="6227" data-start="6203">inlinear CSS cr&iacute;tico</strong> (critical CSS) no <code data-end="6254" data-start="6246">&lt;head&gt;</code> para melhorar LCP, e carregar o restante de forma ass&iacute;ncrona.</li>
+			<li data-end="6401" data-start="6322">
+				Habilite <strong data-end="6347" data-start="6331">gzip/ brotli</strong> no servidor (ou deixe CDN/whitenoise cuidar disso).</li>
+			<li data-end="6487" data-start="6405">
+				Teste com Lighthouse para identificar problemas de CSS que bloqueiam renderiza&ccedil;&atilde;o.</li>
+		</ol>
+  <h2 data-end="6533" data-start="6494">
+			Boas pr&aacute;ticas e conven&ccedil;&otilde;es (r&aacute;pidas)</h2>
+		<ul>
+			<li data-end="6637" data-start="6536">
+				<strong data-end="6545" data-start="6536">Ordem</strong>: reset &rarr; variables &rarr; base &rarr; layout &rarr; components &rarr; pages &rarr; utilities &rarr; themes &rarr; overrides.</li>
+			<li data-end="6726" data-start="6640">
+				<strong data-end="6656" data-start="6640">Nomes claros</strong>: <code data-end="6682" data-start="6658">components/buttons.css</code>, <code data-end="6706" data-start="6684">components/table.css</code> &mdash; facilita reuso.</li>
+			<li data-end="6804" data-start="6729">
+				<strong data-end="6746" data-start="6729">Vari&aacute;veis CSS</strong> s&atilde;o excelentes para temas e personaliza&ccedil;&atilde;o por usu&aacute;rio.</li>
+			<li data-end="6872" data-start="6807">
+				<strong data-end="6820" data-start="6807">Utilities</strong> para macros (spacing, display) reduzem repeti&ccedil;&atilde;o.</li>
+			<li data-end="7003" data-start="6875">
+				<strong data-end="6893" data-start="6875">Acessibilidade</strong>: cores com contraste, <code data-end="6940" data-start="6916">prefers-reduced-motion</code>, <code data-end="6947" data-start="6942">rem</code> para fontes, e classes para focos (<code data-end="6999" data-start="6983">:focus-visible</code>).</li>
+		</ul>
+  <h1>Exemplo mínimo completo (base.html)</h1>
+  <pre><code>
+&#123;% load static %&#125;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-br" data-theme="&#123;&#123; request.user.userprofile.theme|default:'default' &#125;&#125;"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+  &lt;link rel="stylesheet" href="&#123;% static 'css/main.css' %&#125;"&gt;
+  &lt;title&gt;ERP&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav class="navbar"&gt;
+    &lt;h1&gt;Meu ERP&lt;/h1&gt;
+    &lt;button onclick="setTheme('default')"&gt;Claro&lt;/button&gt;
+    &lt;button onclick="setTheme('dark')"&gt;Escuro&lt;/button&gt;
+    &lt;button onclick="setTheme('high-contrast')"&gt;Contraste&lt;/button&gt;
+  &lt;/nav&gt;
+
+  &lt;!-- resto do app --&gt;
+  &lt;script&gt;
+    function setTheme(name) &#123;
+      document.documentElement.setAttribute('data-theme', name);
+      localStorage.setItem('erp_theme', name);
+      // opcional: enviar via fetch para salvar no perfil do usuário
+    &#125;
+    (function()&#123;
+      const saved = localStorage.getItem('erp_theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    &#125;)();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+  </code></pre>
+
+
+<h2 data-end="8112" data-start="8093">
+			Conclus&atilde;o r&aacute;pida</h2>
+		<ul>
+			<li data-end="8186" data-start="8115">
+				Use <code data-end="8129" data-start="8119">main.css</code> como <strong data-end="8159" data-start="8135">&uacute;nico ponto de carga</strong> no template <code data-end="8183" data-start="8172">base.html</code>.</li>
+			<li data-end="8366" data-start="8189">
+				Em desenvolvimento pequeno voc&ecirc; pode usar <code data-end="8240" data-start="8231">@import</code>, mas em um ERP de produ&ccedil;&atilde;o utilize <strong data-end="8290" data-start="8276">build step</strong> (SASS + PostCSS) e gere um <code data-end="8332" data-start="8318">main.min.css</code> &uacute;nico, minificado e versionado.</li>
+			<li data-end="8465" data-start="8369">
+				Prefira <strong data-end="8407" data-start="8377">CSS variables + data-theme</strong> para troca de tema (simples, perform&aacute;tico e acess&iacute;vel).</li>
+			<li data-end="8542" data-start="8468">
+				Configure <strong data-end="8496" data-start="8478">fingerprinting</strong> e compress&atilde;o para cache seguro e performance.</li>
+		</ul>
+		<p data-end="8564" data-start="8544">
+			&nbsp;</p>
+<h1>
+			main.css &ndash; Arquivo principal no Django ERP</h1>
+		<p>
+			O arquivo <code>main.css</code> &eacute; respons&aacute;vel por centralizar e importar todos os estilos do sistema. No <code>base.html</code> do Django, normalmente fazemos algo assim:</p>
+		<pre>
+&lt;link rel=&quot;stylesheet&quot; href=&quot;&#123;% static &#39;css/main.css&#39; %&#125;&quot;&gt;
+</pre>
+		<hr />
+		<h2>
+			Uso de @import (prot&oacute;tipo, n&atilde;o produ&ccedil;&atilde;o)</h2>
+		<p>
+			Uma forma simples de organizar estilos &eacute; utilizar <code>@import</code> dentro do <code>main.css</code>:</p>
+		<pre>
+/* main.css */
+@import url(&quot;reset.css&quot;);
+@import url(&quot;variables.css&quot;);
+@import url(&quot;base.css&quot;);
+@import url(&quot;components/buttons.css&quot;);
+@import url(&quot;components/navbar.css&quot;);
+@import url(&quot;utilities.css&quot;);
+@import url(&quot;themes/_default.css&quot;);
+</pre>
+		<p>
+			<strong>Aten&ccedil;&atilde;o:</strong></p>
+		<ul>
+			<li>
+				Cada <strong><code>@import</code></strong> cria uma nova requisi&ccedil;&atilde;o HTTP.</li>
+			<li>
+				Isso gera <strong>requests sequenciais</strong>, atrasando a renderiza&ccedil;&atilde;o da p&aacute;gina.</li>
+			<li>
+				Portanto, <strong>n&atilde;o use @import em produ&ccedil;&atilde;o</strong>. Ele s&oacute; &eacute; aceit&aacute;vel em prot&oacute;tipos ou quando h&aacute; um <strong>build que concatene os arquivos antes do deploy</strong>.</li>
+		</ul>
+		<hr />
+		<h2>
+			Abordagem Recomendada &mdash; Sass/SCSS com Partials</h2>
+		<p>
+			O fluxo ideal &eacute; trabalhar com <strong>Sass/SCSS</strong> e, ao final, gerar um &uacute;nico <code>main.css</code> j&aacute; otimizado. Ferramentas como <strong>Sass</strong>, <strong>PostCSS</strong>, <strong>Webpack</strong> ou <strong>Vite</strong> fazem:</p>
+		<ul>
+			<li>
+				Modulariza&ccedil;&atilde;o (partials <code>.scss</code>)</li>
+			<li>
+				Concatena&ccedil;&atilde;o autom&aacute;tica</li>
+			<li>
+				Adi&ccedil;&atilde;o de prefixos (<code>autoprefixer</code>)</li>
+			<li>
+				Minifica&ccedil;&atilde;o</li>
+		</ul>
+		<h3>
+			Exemplo (Sass com partials)</h3>
+		<p>
+			Estrutura de arquivos:</p>
+		<pre>
+static/css/
+├── base/_reset.scss
+├── base/_variables.scss
+├── base/_typography.scss
+├── components/_buttons.scss
+├── components/_navbar.scss
+└── main.scss
+</pre>
+		<p>
+			Arquivo <code>main.scss</code>:</p>
+		<pre>
+@import &quot;base/reset&quot;;
+@import &quot;base/variables&quot;;
+@import &quot;base/typography&quot;;
+@import &quot;components/buttons&quot;;
+@import &quot;components/navbar&quot;;
+</pre>
+		<p>
+			Ap&oacute;s o build (ex: <code>sass main.scss main.css --style=compressed</code>), voc&ecirc; ter&aacute; <strong>um &uacute;nico arquivo</strong> <code>main.css</code> otimizado.</p>
+		<hr />
+		<h2>
+			Checklist de Boas Pr&aacute;ticas para CSS em Produ&ccedil;&atilde;o</h2>
+		<table border="1" cellpadding="6" cellspacing="0">
+			<thead>
+				<tr>
+					<th>
+						Item do Checklist</th>
+					<th>
+						Por que fazer?</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>N&atilde;o use @import em produ&ccedil;&atilde;o</strong></td>
+					<td>
+						Evita requisi&ccedil;&otilde;es sequenciais e atraso na renderiza&ccedil;&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Use Sass/PostCSS para modularizar</strong></td>
+					<td>
+						Mant&eacute;m a organiza&ccedil;&atilde;o (Sass) e aplica otimiza&ccedil;&otilde;es (PostCSS).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Gere um &uacute;nico main.css com build</strong></td>
+					<td>
+						Reduz o n&uacute;mero de requisi&ccedil;&otilde;es HTTP para apenas uma.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Use Autoprefixer e Minifica&ccedil;&atilde;o</strong></td>
+					<td>
+						Compatibilidade cross-browser + redu&ccedil;&atilde;o de tamanho.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Configure fingerprinting e compress&atilde;o</strong></td>
+					<td>
+						Cache busting com hash no nome (<code>main.c3f7.css</code>) + compress&atilde;o gzip/brotli.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Inline Critical CSS</strong></td>
+					<td>
+						Renderiza&ccedil;&atilde;o mais r&aacute;pida para conte&uacute;do acima da dobra (LCP).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Habilite gzip/brotli no servidor</strong></td>
+					<td>
+						Arquivos menores, carregamento mais r&aacute;pido.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Teste com Lighthouse</strong></td>
+					<td>
+						Mede impacto do CSS e identifica gargalos de performance.</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			O que acontece por tr&aacute;s das ferramentas?</h2>
+		<p>
+			Ferramentas como <strong>Sass/PostCSS/Webpack/Vite</strong> fazem muito mais, mas em ess&ecirc;ncia:</p>
+		<ul>
+			<li>
+				<strong>Concatenam</strong> arquivos (<code>reset.css + base.css + buttons.css + &hellip; &rarr; main.css</code>)</li>
+			<li>
+				<strong>Minificam</strong></li>
+			<li>
+				<strong>Aplicam cache busting</strong></li>
+		</ul>
+		<p>
+			No fundo, o ganho principal &eacute; <strong>reduzir o n&uacute;mero de requisi&ccedil;&otilde;es HTTP</strong>.</p>
+		<hr />
+		<h1>
+			Alternativa em Python</h1>
+		<p>
+			<strong data-end="2392" data-start="2328">voc&ecirc; pode trocar as ferramentas por um script em Python</strong>&nbsp;e concatenar manualmente antes do&nbsp;<em data-end="2435" data-start="2427">deploy</em>.&nbsp;<strong data-end="2451" data-start="2444">Mas</strong>, se o projeto crescer, ferramentas como Sass/PostCSS v&atilde;o economizar muito tempo, porque fazem al&eacute;m de concatenar.</p>
+		<p>
+			Se n&atilde;o quiser usar o ecossistema frontend, &eacute; poss&iacute;vel criar um <strong>script em Python</strong> que:</p>
+		<ol>
+			<li>
+				Varre o diret&oacute;rio <code>static/css/</code></li>
+			<li>
+				L&ecirc; os arquivos na ordem definida</li>
+			<li>
+				Concatena todos em um &uacute;nico <code>main.css</code></li>
+			<li>
+				(Opcional) Aplica minifica&ccedil;&atilde;o simples</li>
+		</ol>
+		<p data-end="2750" data-start="2569">
+			👉 Uma forma h&iacute;brida: usar o script Python + <code data-end="2671" data-start="2614">whitenoise.storage.CompressedManifestStaticFilesStorage</code> no Django, que j&aacute; cuida de <strong data-end="2747" data-start="2699">hash, cache busting e compress&atilde;o gzip/brotli</strong>.</p>
+<p data-end="51" data-start="0">
+			Um <strong data-end="44" data-start="24">script em Python</strong> que:</p>
+		<p data-end="51" data-start="0">
+			<strong data-end="2808" data-start="2777">script Python mais completo</strong>, que al&eacute;m de concatenar tamb&eacute;m minifica (removendo espa&ccedil;os, coment&aacute;rios, etc.), para voc&ecirc; ter uma alternativa 100% Python sem precisar de ferramentas externas</p>
+		<ol data-end="330" data-start="53">
+			<li data-end="127" data-start="53">
+				<p data-end="127" data-start="56">
+					Junta (concatena) todos os arquivos <code data-end="98" data-start="92">.css</code> na ordem que voc&ecirc; definir.</p>
+			</li>
+			<li data-end="274" data-start="128">
+				<p data-end="165" data-start="131">
+					Faz uma <strong data-end="162" data-start="139">minifica&ccedil;&atilde;o simples</strong>:</p>
+				<ul data-end="274" data-start="169">
+					<li data-end="203" data-start="169">
+						<p data-end="203" data-start="171">
+							remove espa&ccedil;os desnecess&aacute;rios,</p>
+					</li>
+					<li data-end="233" data-start="207">
+						<p data-end="233" data-start="209">
+							tira quebras de linha,</p>
+					</li>
+					<li data-end="274" data-start="237">
+						<p data-end="274" data-start="239">
+							remove coment&aacute;rios (<code data-end="270" data-start="259">/* ... */</code>).</p>
+					</li>
+				</ul>
+			</li>
+			<li data-end="330" data-start="275">
+				<p data-end="330" data-start="278">
+					Gera um &uacute;nico <code data-end="306" data-start="292">main.min.css</code> pronto para produ&ccedil;&atilde;o.</p>
+			</li>
+		</ol>
+<div>
+<pre>
+<u>main.css</u>
+<code>
+import os
+import re
+
+# Ordem dos arquivos CSS baseada nas dependências
+FILES = [
+    # Base (fundação)
+    "Base/_reset.css",
+    "Base/_variables.css",
+    "Base/_typography.css",
+    "Base/_base.css",
+    "Base/_utilities.css",
+
+    # Layouts (estrutura principal)
+    "Layouts/_grid.css",
+    "Layouts/_dashboard.css",
+    "Layouts/_auth.css",
+    "Layouts/_responsive.css",
+
+    # Components (elementos de UI - ordem por frequência de uso)
+    "Components/_navbars.css",
+    "Components/_sidebar.css",
+    "Components/_buttons.css",
+    "Components/_badges.css",
+    "Components/_forms.css",
+    "Components/_forms-filtro.css",
+    "Components/_tables.css",
+    "Components/_modals.css",
+    "Components/_alerts.css",
+    "Components/_cards.css",
+    "Components/_progressbars.css",
+    "Components/_charts.css",
+    "Components/_kamban.css",
+    "Components/_footer.css",
+
+    # Themes (temas - o padrão primeiro)
+    "Themes/_default.css",
+    "Themes/_dark.css",
+    "Themes/_high-contrast.css",
+
+    # Vendors (bibliotecas externas)
+    "Vendors/dataTables.css",
+    "Vendors/_chartjs.css",
+]
+
+INPUT_DIR = "static/css"
+OUTPUT_FILE = "static/css/main.min.css"
+OUTPUT_FILE_DEV = "static/css/main.css"  # Versão desenvolvimento (não minificada)
+
+def minify_css(css: str) -&gt; str:
+    """Remove comentários, espaços e quebras de linha para reduzir tamanho."""
+    # Remove comentários /* ... */
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
+    # Remove espaços extras
+    css = re.sub(r"\s+", " ", css)
+    # Remove espaço antes/depois de &#123;&#125; ; : ,
+    css = re.sub(r"\s*([&#123;&#125;;:,])\s*", r"\1", css)
+    # Remove último ponto e vírgula
+    css = re.sub(r";\s*&#125;", "&#125;", css)
+    # Remove espaços no começo/fim
+    return css.strip()
+
+def build_main_css():
+    print("🔨 Concatenando arquivos CSS...")
+    combined_css = ""
+    missing_files = []
+
+    for fname in FILES:
+        path = os.path.join(INPUT_DIR, fname)
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8") as f:
+                css_content = f.read()
+                # Adiciona comentário com nome do arquivo (apenas na versão dev)
+                combined_css += f"\n/* === &#123;fname&#125; === */\n" + css_content + "\n"
+            print(f"✅ &#123;fname&#125;")
+        else:
+            print(f"⚠️  Aviso: &#123;fname&#125; não encontrado")
+            missing_files.append(fname)
+
+    # Salvar versão desenvolvimento (não minificada)
+    with open(OUTPUT_FILE_DEV, "w", encoding="utf-8") as out:
+        out.write(combined_css)
+    print(f"✅ Arquivo de desenvolvimento gerado: &#123;OUTPUT_FILE_DEV&#125;")
+
+    # Minificação para produção
+    minified_css = minify_css(combined_css)
+
+    # Salvar versão minificada
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as out:
+        out.write(minified_css)
+
+    # Estatísticas
+    original_size = len(combined_css.encode('utf-8'))
+    minified_size = len(minified_css.encode('utf-8'))
+    reduction = ((original_size - minified_size) / original_size) * 100
+
+    print(f"✅ Arquivo de produção gerado: &#123;OUTPUT_FILE&#125;")
+    print(f"📊 Estatísticas:")
+    print(f"   - Tamanho original: &#123;original_size:,&#125; bytes")
+    print(f"   - Tamanho minificado: &#123;minified_size:,&#125; bytes")
+    print(f"   - Redução: &#123;reduction:.1f&#125;%")
+
+    if missing_files:
+        print(f"⚠️  Arquivos não encontrados: &#123;len(missing_files)&#125;")
+        for missing in missing_files:
+            print(f"   - &#123;missing&#125;")
+
+def check_css_structure():
+    """Verifica se a estrutura de diretórios está correta"""
+    print("🔍 Verificando estrutura de diretórios...")
+
+    required_dirs = ["Base", "Components", "Layouts", "Themes", "Vendors"]
+    for dir_name in required_dirs:
+        dir_path = os.path.join(INPUT_DIR, dir_name)
+        if os.path.exists(dir_path):
+            print(f"✅ Diretório &#123;dir_name&#125;/ encontrado")
+        else:
+            print(f"❌ Diretório &#123;dir_name&#125;/ não encontrado")
+
+if __name__ == "__main__":
+    print("🚀 Iniciando build do CSS...")
+    check_css_structure()
+    print("\n" + "="*50)
+    build_main_css()
+    print("\n🎉 Build concluído!")
+</code>
+</pre>
+</div>
+		<h3 data-end="1990" data-start="1977">
+			Como usar</h3>
+		<p>
+			Salve esse script como <code data-end="2031" data-start="2017">build_css.py</code> na raiz do seu projeto. Execute:&nbsp;</p>
+		<div>
+			<pre>
+<u>BASH</u>
+python build_css.py
+
+
+</pre>
+		</div>
+		<p data-end="2071" data-start="2061">
+			Ele vai gerar <code data-end="2155" data-start="2130">static/css/main.min.css</code>.</p>
+		<p>
+			No seu <code data-end="2180" data-start="2169">base.html</code>, troque para:</p>
+
+<div>
+<pre>
+<u>base.html</u>
+<code>
+
+&#123;% load static %&#125;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &#123;% if debug %&#125;
+        &lt;link rel="stylesheet" href="&#123;% static 'css/main.css' %&#125;"&gt;
+    &#123;% else %&#125;
+        &lt;link rel="stylesheet" href="&#123;% static 'css/main.min.css' %&#125;"&gt;
+    &#123;% endif %&#125;
+&lt;/head&gt;
+&lt;/html
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    {% if debug %}
+        <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    {% else %}
+        <link rel="stylesheet" href="{% static 'css/main.min.css' %}">
+    {% endif %}
+</head>
+</html>{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    {% if debug %}
+        <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    {% else %}
+        <link rel="stylesheet" href="{% static 'css/main.min.css' %}">
+    {% endif %}
+</head>
+</html>
+</code>
+</pre>
+</div>
+	</div>
+
+	{% endblock titudos %}
+
+
+

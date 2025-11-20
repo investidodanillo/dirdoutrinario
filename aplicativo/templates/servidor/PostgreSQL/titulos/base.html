@@ -1,0 +1,37 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\base.html-->
+{% extends 'servidor/base.html' %}
+{% load static %}
+
+{% block conteudox %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/base.css' %}">
+
+<div class="row">
+  <!-- Menu lateral -->
+  <div class="col-3 col-s-3 menu">
+    <ul>        
+      <li><a class="nav-link" href="{% url 'servidor:PostgreSQL_inicio' %}">PostgreSQL_inicio</a></li>
+      <li><a class="nav-link" href="{% url 'servidor:PostgreSQL_backup' %}">PostgreSQL_backup</a></li>
+      <li><a class="nav-link" href="{% url 'servidor:PostgreSQL_restore' %}">PostgreSQL_restore</a></li>
+      <li><a class="nav-link" href="{% url 'servidor:PostgreSQL_monitor' %}">PostgreSQL_monitor</a></li>
+       <li><a class="nav-link" href="{% url 'servidor:PostgreSQL_crontab' %}">PostgreSQL_crontab</a></li>
+      <li><a class="nav-link" href="{% url 'servidor:PostgreSQL_BackupGoogleDrive' %}">PostgreSQL_BackupGoogleDrive</a></li>
+      <li><a class="nav-link" href="{% url 'servidor:PostgreSQL_pgAdmin' %}">PostgreSQL_pgAdmin</a></li>
+
+
+
+
+
+
+      <li><a class="nav-link" href="{% url 'dependencias:requirements' %}">requirements</a></li>
+
+    </ul>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div class="col-6 col-s-9">
+    {% block titudos %}
+    {% endblock titudos %}
+  </div>
+</div>
+
+{% endblock conteudox %}

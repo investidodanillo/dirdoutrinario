@@ -8,7 +8,7 @@
 <!-- Link para o arquivo CSS externo -->
 <link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
     <div class="container">
-    <h1>DeleteView no Django</h1>
+    <h1>CBVs Genéricas DeleteView</h1>
 
     <p>A <strong>DeleteView</strong> em Django é uma Class-Based View (CBV) genérica usada para excluir objetos do banco de dados. Ela fornece uma interface para confirmar a exclusão e, após a ação, redireciona o usuário para uma página especificada.</p>
 
@@ -26,28 +26,37 @@
     <h2>Exemplo Simples</h2>
 
     <h3>Modelo (<code>models.py</code>)</h3>
-    <pre>
-<code>from django.db import models
+        <pre>
+<code>
+<span style="color: #56b6c2; font-weight: bold;">from</span> django.db <span style="color: #56b6c2; font-weight: bold;">import</span> models
 
-class Produto(models.Model):
-    nome = models.CharField(max_length=100)
-    preco = models.DecimalField(max_digits=10, decimal_places=2)
+<span style="color: #56b6c2; font-weight: bold;">class</span> <span style="color: #c678dd;">Produto</span>(models.Model):
+    nome = models.CharField(max_length=<span style="color: #98c379;">100</span>)
+    preco = models.DecimalField(max_digits=<span style="color: #98c379;">10</span>, decimal_places=<span
+        style="color: #98c379;">2</span>)
 
-    def __str__(self):
-        return self.nome</code>
-    </pre>
+    <span style="color: #56b6c2; font-weight: bold;">def</span> <span style="color: #61afef;">__str__</span>(<span
+        style="color: #e5c07b;">self</span>):
+        <span style="color: #56b6c2; font-weight: bold;">return</span> self.nome
+</code>
+</pre>
 
-    <h3>View (<code>views.py</code>)</h3>
-    <pre>
-<code>from django.views.generic.edit import DeleteView
-from django.urls import reverse_lazy
-from .models import Produto
+        <h3>View (<code>views.py</code>)</h3>
+        <pre>
+<code>
+<span style="color: #56b6c2; font-weight: bold;">from</span> django.views.generic.edit <span
+        style="color: #56b6c2; font-weight: bold;">import</span> DeleteView
+<span style="color: #56b6c2; font-weight: bold;">from</span> django.urls <span
+        style="color: #56b6c2; font-weight: bold;">import</span> reverse_lazy
+<span style="color: #56b6c2; font-weight: bold;">from</span> <span style="color: #e06c75;">.</span>models <span
+        style="color: #56b6c2; font-weight: bold;">import</span> Produto
 
-class ProdutoDeleteView(DeleteView):
+<span style="color: #56b6c2; font-weight: bold;">class</span> <span style="color: #c678dd;">ProdutoDeleteView</span>(DeleteView):
     model = Produto
-    template_name = 'produto_confirm_delete.html'
-    success_url = reverse_lazy('produto-list')</code>
-    </pre>
+    template_name = <span style="color: #98c379;">'produto_confirm_delete.html'</span>
+    success_url = reverse_lazy(<span style="color: #98c379;">'produto-list'</span>)
+</code>
+</pre>
 
     <h3>Template (<code>produto_confirm_delete.html</code>)</h3>
     <pre>
@@ -66,8 +75,9 @@ class ProdutoDeleteView(DeleteView):
         &lt;a href=&quot;{{ success_url }}&quot;&gt;Cancelar&lt;/a&gt;
     &lt;/form&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code>
-    </pre>
+&lt;/html&gt;
+</code>
+</pre>
 
     <h3>URLs (<code>urls.py</code>)</h3>
     <pre>
@@ -87,17 +97,27 @@ urlpatterns = [
     </ul>
 
     <h3>Exemplo com <code>delete()</code></h3>
-    <pre>
-<code>class ProdutoDeleteView(DeleteView):
-    model = Produto
-    template_name = 'produto_confirm_delete.html'
-    success_url = reverse_lazy('produto-list')
+        <pre>
+<code>
+<span style="color: #56B6C2; font-weight: bold;">class</span> <span
+        style="color: #C678DD;">ProdutoDeleteView</span>(<span style="color: #C678DD;">DeleteView</span>):
+    <span style="color: #61AFEF;">model</span> = <span style="color: #C678DD;">Produto</span>
+    <span style="color: #61AFEF;">template_name</span> = <span
+        style="color: #98C379;">'produto_confirm_delete.html'</span>
+    <span style="color: #61AFEF;">success_url</span> = <span style="color: #C678DD;">reverse_lazy</span>(<span
+        style="color: #98C379;">'produto-list'</span>)
 
-    def delete(self, request, *args, **kwargs):
-        produto = self.get_object()
-        # Exemplo: Registrar no log antes da exclusão
-        print(f&quot;Produto excluído: {produto.nome}&quot;)
-        return super().delete(request, *args, **kwargs)</code>
+    <span style="color: #56B6C2; font-weight: bold;">def</span> <span style="color: #61AFEF;">delete</span>(<span
+        style="color: #E5C07B;">self</span>, <span style="color: #E5C07B;">request</span>, *<span
+        style="color: #E5C07B;">args</span>, **<span style="color: #E5C07B;">kwargs</span>):
+        <span style="color: #E5C07B;">produto</span> = <span style="color: #E5C07B;">self</span>.<span
+        style="color: #61AFEF;">get_object</span>()
+        <span style="color: #56B6C2; font-weight: bold;"># Exemplo: Registrar no log antes da exclusão</span>
+        <span style="color: #56B6C2; font-weight: bold;">print</span>(<span style="color: #98C379;">f"Produto excluído: {produto.nome}"</span>)
+        <span style="color: #56B6C2; font-weight: bold;">return</span> <span style="color: #56B6C2; font-weight: bold;">super</span>().<span
+        style="color: #61AFEF;">delete</span>(<span style="color: #E5C07B;">request</span>, *<span
+        style="color: #E5C07B;">args</span>, **<span style="color: #E5C07B;">kwargs</span>)
+</code>
     </pre>
 
     <h2>Dicas para Usar DeleteView</h2>
@@ -156,7 +176,114 @@ class ProdutoDeleteView(LoginRequiredMixin, DeleteView):
 			<strong>delete()</strong>: Personaliza o processo de exclus&atilde;o do objeto.</div>
 		<div style="margin-left: 40px;">
 			<strong>get_success_url()</strong>: Define a URL para redirecionamento ap&oacute;s a exclus&atilde;o bem-sucedida.</div>
+<h1>
+			Principais Atributos da DeleteView</h1>
+		<table border="0" cellpadding="0" cellspacing="0" style="width:912px;" width="911">
+			<colgroup>
+				<col />
+				<col />
+				<col />
+			</colgroup>
+			<tbody>
+				<tr height="20">
+					<td align="left" height="20" style="height:20px;width:148px;">
+						Atributo</td>
+					<td align="left" style="width:507px;">
+						Descri&ccedil;&atilde;o</td>
+					<td align="left" style="width:257px;">
+						Exemplo ou padr&atilde;o</td>
+				</tr>
+				<tr height="20">
+					<td align="left" height="20" style="height:20px;">
+						model</td>
+					<td align="left">
+						Define o modelo associado &agrave; view.&nbsp;</td>
+					<td align="left">
+						Exemplo:&nbsp;model = Produto.</td>
+				</tr>
+				<tr height="20">
+					<td align="left" height="20" style="height:20px;">
+						template_name</td>
+					<td align="left">
+						Define o caminho do template usado para exibir a confirma&ccedil;&atilde;o da exclus&atilde;o.</td>
+					<td align="left">
+						Padr&atilde;o: &lt;app&gt;/&lt;model&gt;_confirm_delete.html.</td>
+				</tr>
+				<tr height="20">
+					<td align="left" height="20" style="height:20px;">
+						success_url</td>
+					<td align="left">
+						URL para redirecionamento ap&oacute;s a exclus&atilde;o com sucesso.</td>
+					<td align="left">
+						reverse_lazy(&quot;nome-da-url&quot;).</td>
+				</tr>
+				<tr height="20">
+					<td align="left" height="20" style="height:20px;">
+						context_object_name</td>
+					<td align="left">
+						Nome da vari&aacute;vel usada no template.</td>
+					<td align="left">
+						Padr&atilde;o: object.</td>
+				</tr>
+				<tr height="20">
+					<td align="left" height="20" style="height:20px;">
+						queryset</td>
+					<td align="left">
+						Queryset personalizado, se desejar limitar quais objetos podem ser exclu&iacute;dos.</td>
+					<td>
+						&nbsp;</td>
+				</tr>
+				<tr height="20">
+					<td align="left" height="20" style="height:20px;">
+						pk_url_kwarg</td>
+					<td align="left">
+						Define o nome da keyword na URL que captura o&nbsp;pk&nbsp;(ID). Padr&atilde;o &eacute;&nbsp;&#39;pk&#39;.</td>
+					<td align="left">
+						Padr&atilde;o &eacute;&nbsp;&#39;pk&#39;.</td>
+				</tr>
+				<tr height="20">
+					<td align="left" height="20" style="height:20px;">
+						slug_url_kwarg</td>
+					<td align="left">
+						Define a keyword usada na URL para capturar o&nbsp;slug.&nbsp;</td>
+					<td align="left">
+						Padr&atilde;o &eacute;&nbsp;&#39;slug&#39;.</td>
+				</tr>
+				<tr height="20">
+					<td align="left" height="20" style="height:20px;">
+						slug_field</td>
+					<td align="left">
+						Campo do modelo usado para buscar o objeto via slug.&nbsp;</td>
+					<td align="left">
+						Padr&atilde;o &eacute;&nbsp;&#39;slug&#39;.</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			Exemplo de Uso</p>
+		<pre>
+from django.views.generic import DeleteView
+from django.urls import reverse_lazy
+from .models import Produto
 
+class ProdutoDeleteView(DeleteView):
+    model = Produto
+    template_name = &quot;produto_confirm_delete.html&quot;
+    success_url = reverse_lazy(&quot;produto-list&quot;)
+    context_object_name = &quot;produto&quot;
+    </pre>
+		<h2>
+			Template Padr&atilde;o (produto_confirm_delete.html)</h2>
+		<pre>
+&lt;h1&gt;Confirma&ccedil;&atilde;o de Exclus&atilde;o&lt;/h1&gt;
+&lt;p&gt;Voc&ecirc; tem certeza que deseja excluir o produto &quot;{{ produto.nome }}&quot;?&lt;/p&gt;
+
+&lt;form method=&quot;post&quot;&gt;
+    {% csrf_token %}
+    &lt;button type=&quot;submit&quot;&gt;Sim, excluir&lt;/button&gt;
+    &lt;a href=&quot;&#123;% url &#39;produto-list&#39; %&#125;&quot;&gt;Cancelar&lt;/a&gt;
+&lt;/form&gt;
+    </pre>
     </div>
 
 

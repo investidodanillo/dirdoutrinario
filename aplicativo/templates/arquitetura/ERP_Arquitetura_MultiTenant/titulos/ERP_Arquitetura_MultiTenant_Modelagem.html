@@ -1,0 +1,111 @@
+{% extends 'arquitetura/ERP_Arquitetura_MultiTenant/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+
+{% block titudos %}
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+
+<div class="container">
+  <h1>Modelagem com Campo de Tenant</h1>
+  <p>Em uma arquitetura <strong>multi-tenant com schema compartilhado</strong>, todas as empresas usam a mesma instância do banco de dados, mas seus dados são separados logicamente — ou seja, cada linha nas tabelas possui um campo que indica a qual empresa (tenant) ela pertence. Esse campo é uma chave estrangeira para o modelo <code>Empresa</code>.</p>
+
+  <h2>1. Exemplo de Modelagem</h2>
+  <pre>
+<span style="color:#7ec699;">from</span> <span style="color:#7ec699;">django.db</span> <span style="color:#7ec699;">import</span> <span style="color:#7ec699;">models</span>
+
+<span style="color:#dcdcaa;">class</span> <strong><span style="color:#e38526;">Empresa</span></strong>(models.Model):
+    <span style="color:#9cdcfe;">nome</span> = models.CharField(max_length=255)
+    <span style="color:#9cdcfe;">cnpj</span> = models.CharField(max_length=18, unique=True)
+
+    <span style="color:#dcdcaa;">def</span> <span style="color:#d7ba7d;">__str__</span>(self):
+        <span style="color:#b5cea8;">return</span> self.nome
+
+<span style="color:#dcdcaa;">class</span> <span style="color:#4ec9b0;">LancamentoContabil</span>(models.Model):
+    <span style="color:#9cdcfe;">empresa</span> = <span style="color:#e38526;">models.ForeignKey</span> ( <span style="color:#e38526;"><strong>Empresa</strong>,</span> on_delete=models.CASCADE)
+    <span style="color:#9cdcfe;">data</span> = models.DateField()
+    <span style="color:#9cdcfe;">descricao</span> = models.TextField()
+    <span style="color:#9cdcfe;">valor</span> = models.DecimalField(max_digits=15, decimal_places=2)
+
+    <span style="color:#dcdcaa;">def</span> <span style="color:#d7ba7d;">__str__</span>(self):
+        <span style="color:#b5cea8;">return</span> f&quot;<span style="color:#ce9178;">{self.data}</span> - <span style="color:#ce9178;">{self.descricao}</span> (<span style="color:#ce9178;">{self.valor}</span>)&quot;
+  </pre>
+
+  <h2>2. Importância</h2>
+  <ul>
+    <li>Permite filtrar todos os dados de uma empresa específica (<code>.filter(empresa=empresa_atual)</code>).</li>
+    <li>Garante isolamento lógico dos dados.</li>
+    <li>Permite automatizar o filtro com managers personalizados.</li>
+    <li>Facilita auditoria e permissões baseadas em empresa.</li>
+  </ul>
+
+  <h2>3. Boas Práticas</h2>
+  <ul>
+    <li>Sempre incluir o campo <code>empresa</code> em todos os modelos de dados empresariais.</li>
+    <li>Usar <code>on_delete=models.CASCADE</code> com cuidado.</li>
+    <li>Definir índices no campo <code>empresa</code> para melhorar performance.</li>
+    <li>Evitar relacionamentos entre empresas diferentes.</li>
+  </ul>
+
+  <h2>4. Outros Modelos Multi-Tenant</h2>
+  <pre>
+<span style="color:#dcdcaa;">class</span> <strong><span style="color:#4ec9b0;">ContaContabil</span></strong>(models.Model):
+    <span style="color:#9cdcfe;">empresa</span> = <span style="color:#e38526;">models.ForeignKey</span>(<strong><span style="color:#e38526;">Empresa</span></strong>, on_delete=models.CASCADE)
+    <span style="color:#9cdcfe;">codigo</span> = models.CharField(max_length=10)
+    <span style="color:#9cdcfe;">nome</span> = models.CharField(max_length=255)
+
+<span style="color:#dcdcaa;">class</span> <strong><span style="color:#4ec9b0;">Cliente</span></strong>(models.Model):
+    <span style="color:#9cdcfe;">empresa</span> = <span style="color:#e38526;">models.ForeignKey</span>(<strong><span style="color:#e38526;">Empresa</span></strong>, on_delete=models.CASCADE)
+    <span style="color:#9cdcfe;">nome</span> = models.CharField(max_length=255)
+    <span style="color:#9cdcfe;">cpf_cnpj</span> = models.CharField(max_length=18)
+  </pre>
+
+  <h2>5. Integração com Managers Personalizados</h2>
+  <pre>
+<span style="color:#7ec699;">from</span> <span style="color:#7ec699;">django.db</span> <span style="color:#7ec699;">import</span> <span style="color:#7ec699;">models</span>
+<span style="color:#7ec699;">from</span> <span style="color:#7ec699;">core.utils</span> <span style="color:#7ec699;">import</span> <span style="color:#e38526;">get_current_empresa</span>
+
+<span style="color:#dcdcaa;">class</span> <strong><span style="color:#4ec9b0;">TenantManager</span></strong>(models.Manager):
+    <span style="color:#dcdcaa;">def</span> <span style="color:#d7ba7d;">get_queryset</span>(self):
+        <span style="color:#9cdcfe;">empresa</span> = <span style="color:#e38526;">get_current_empresa</span>()
+        <span style="color:#9cdcfe;">qs</span> = <span style="color:#b5cea8;">super</span>().get_queryset()
+        <span style="color:#b5cea8;">if</span> empresa:
+            <span style="color:#b5cea8;">return</span> qs.filter(empresa=empresa)
+        <span style="color:#b5cea8;">return</span> qs.none()
+
+<span style="color:#dcdcaa;">class</span> <strong><span style="color:#4ec9b0;">LancamentoContabil</span></strong>(models.Model):
+    <span style="color:#9cdcfe;">empresa</span> = <span style="color:#e38526;">models.ForeignKey</span>(<strong><span style="color:#e38526;">Empresa</span></strong>, on_delete=models.CASCADE)
+    <span style="color:#9cdcfe;">data</span> = models.DateField()
+    <span style="color:#9cdcfe;">descricao</span> = models.TextField()
+    <span style="color:#9cdcfe;">valor</span> = models.DecimalField(max_digits=15, decimal_places=2)
+
+    <span style="color:#9cdcfe;">objects</span> = <strong><span style="color:#4ec9b0;">TenantManager</span></strong>()
+  </pre>
+
+  <h2>6. Segurança e Isolamento</h2>
+  <table border="1" cellpadding="6" cellspacing="0">
+    <tr><th>Risco</th><th>Solução</th></tr>
+    <tr><td>Usuário acessa dados de outra empresa</td><td>Filtrar queries automaticamente via <code>TenantManager</code>.</td></tr>
+    <tr><td>Esquecimento de incluir empresa na query</td><td>Usar o manager personalizado.</td></tr>
+    <tr><td>Registro criado sem empresa</td><td>Usar middleware + <code>get_current_empresa()</code>.</td></tr>
+    <tr><td>Exclusão acidental de tenant</td><td>Usar flag de inativação em vez de exclusão física.</td></tr>
+  </table>
+
+  <h2>7. Benefícios</h2>
+  <ul>
+    <li><strong>Simplicidade:</strong> um único banco de dados, sem múltiplos schemas.</li>
+    <li><strong>Escalabilidade:</strong> novos tenants sem mudar a estrutura do banco.</li>
+    <li><strong>Isolamento lógico:</strong> cada dado pertence a uma empresa.</li>
+    <li><strong>Manutenção simplificada:</strong> migrações e backups centralizados.</li>
+    <li><strong>Compatibilidade:</strong> integra com middleware e managers multi-tenant.</li>
+  </ul>
+
+  <h2>8. Conclusão</h2>
+  <p>A modelagem com campo de tenant é o alicerce da arquitetura multiempresa. Ela garante que cada registro saiba a qual empresa pertence e viabiliza o isolamento lógico dos dados. Em um ERP contábil, é essencial para segurança, rastreabilidade e organização das informações.</p>
+
+
+
+
+</div>
+
+{% endblock titudos %}

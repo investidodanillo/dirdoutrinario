@@ -1,0 +1,608 @@
+{% extends 'arquitetura/ERP_Arquitetura_MultiTenant/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+
+{% block titudos %}
+
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" type="text/css" href="{% static 'css/pagina.css' %}">
+<div class="container">
+
+    <h1>MVP - ERP Contábil Multi-Tenant em Django</h1>
+		<p>
+			Esta p&aacute;gina cont&eacute;m o molde completo (sem CSS) para implementar um PMV de multi-tenant por <em>tenant em sess&atilde;o</em> em Django. O conte&uacute;do &eacute; organizado em se&ccedil;&otilde;es numeradas para facilitar c&oacute;pia e colagem nos seus ficheiros.</p>
+		<h2>
+			Sum&aacute;rio</h2>
+		<ol>
+			<li>
+				Estrutura de arquivos sugerida</li>
+			<li>
+				core/threadlocal.py</li>
+			<li>
+				core/managers.py</li>
+			<li>
+				core/middleware.py (CompanySessionMiddleware)</li>
+			<li>
+				companies/models.py</li>
+			<li>
+				companies/forms.py</li>
+			<li>
+				companies/views.py (sele&ccedil;&atilde;o, list, create)</li>
+			<li>
+				companies/urls.py</li>
+			<li>
+				products/models.py</li>
+			<li>
+				products/forms.py e views (CRUD m&iacute;nimo)</li>
+			<li>
+				products/urls.py</li>
+			<li>
+				Templates (base, select, products list)</li>
+			<li>
+				Admin (companies/admin.py e products/admin.py)</li>
+			<li>
+				Integra&ccedil;&atilde;o com login/middleware existente</li>
+			<li>
+				Regras de seguran&ccedil;a e permiss&otilde;es (sugest&otilde;es)</li>
+			<li>
+				Extras &uacute;teis para o PMV</li>
+			<li>
+				Comandos finais / migra&ccedil;&otilde;es e checklist</li>
+			<li>
+				Notas t&eacute;cnicas &amp; considera&ccedil;&otilde;es</li>
+		</ol>
+		<hr />
+		<h2>
+			1. Estrutura de arquivos sugerida</h2>
+		<pre>
+<code>
+yourproject/
+├── core
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── authentication.py
+│   ├── managers.py
+│   ├── middleware.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── threadlocal.py
+│   └── utils.py
+</code></pre>
+    <h2>CORE/</h2>
+		<h2>
+			1. core/threadlocal.py</h2>
+		<pre>
+<code><u># core/threadlocal.py</u>
+import threading
+
+_thread_locals = threading.local()
+
+def set_current_company(company):
+    """company: instance or None"""
+    _thread_locals.current_company = company
+
+def get_current_company():
+    return getattr(_thread_locals, "current_company", None)
+
+def set_current_company_id(company_id):
+    _thread_locals.current_company_id = company_id
+
+def get_current_company_id():
+    return getattr(_thread_locals, "current_company_id", None)
+</code></pre>
+<h2>2. core/managers.py</h2>
+<div>
+<pre>
+<code>
+<u># core/managers.py</u>
+
+from django.db import models
+from core.threadlocal import get_current_company_id
+
+class TenantQuerySet(models.QuerySet):
+    def _tenant_filter_kwargs(self):
+        company_id = get_current_company_id()
+        if company_id is None:
+            return {}
+        return {"company_id": company_id}
+
+    def all(self):
+        # override all() to apply tenant filter if set
+        kw = self._tenant_filter_kwargs()
+        if kw:
+            return super().filter(**kw)
+        return super().all()
+
+    def filter(self, *args, **kwargs):
+        # apply tenant filter unless explicitly passed company_id
+        if "company_id" not in kwargs and "company" not in kwargs:
+            kw = self._tenant_filter_kwargs()
+            if kw:
+                kwargs.update(kw)
+        return super().filter(*args, **kwargs)
+
+    def get(self, *args, **kwargs):
+        if "company_id" not in kwargs and "company" not in kwargs:
+            kw = self._tenant_filter_kwargs()
+            if kw:
+                kwargs.update(kw)
+        return super().get(*args, **kwargs)
+
+class TenantManager(models.Manager):
+    def get_queryset(self):
+        qs = TenantQuerySet(self.model, using=self._db)
+        # If tenant is set, apply filter
+        company_id = get_current_company_id()
+        if company_id is not None:
+            return qs.filter(company_id=company_id)
+        return qs
+</code>
+</pre>
+</div>
+<h2>3. core/middleware.py (CompanySessionMiddleware)</h2>
+<div>
+<pre>
+<code>
+<u>core/middleware.py</u>
+from django.shortcuts import get_object_or_404
+from core.models import Company
+from core.threadlocal import set_current_company, set_current_company_id
+
+class CompanySessionMiddleware:
+    """
+    Middleware que lê request.session['company_id'] e popula threadlocal
+    com a empresa corrente. Também anexa request.current_company.
+    Deve vir **depois** do AuthenticationMiddleware.
+
+    tenant_id = é o company_id
+    """
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        company = None
+        company_id = request.session.get("company_id")
+        if company_id:
+            try:
+                company = Company.objects.filter(pk=company_id).first()
+            except Exception:
+                company = None
+        # set in threadlocal
+        set_current_company(company)
+        set_current_company_id(company.id if company else None)
+        # attach to request
+        request.current_company = company
+        return self.get_response(request)
+
+
+
+</code>
+</pre>
+</div>
+<h4>Ordem sugerida no MIDDLEWARE</h4>
+<pre>
+<code>MIDDLEWARE = [
+    &#39;django.middleware.security.SecurityMiddleware&#39;,
+    &#39;django.contrib.sessions.middleware.SessionMiddleware&#39;,
+    &#39;django.contrib.auth.middleware.AuthenticationMiddleware&#39;,
+    &#39;core.middleware.CompanySessionMiddleware&#39;,
+    &#39;project.settings.middleware.LoginRequiredMiddleware&#39;,
+    # ...
+]
+</code></pre>
+<h2>4. Company/models.py</h2>
+<div>
+<pre>
+<code>
+<u> core/models.py</u>
+from django.db import models
+from django.contrib.auth.models import User
+
+class Company(models.Model):
+    """
+    Registro técnico de tenant.
+    Criado automaticamente ao cadastrar uma ControlesEmpresas ok.
+    """
+    name = models.CharField(max_length=255)
+    cnpj = models.CharField(max_length=18, blank=True, null=True)
+    created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Company"
+        verbose_name_plural = "Companies"
+
+    def __str__(self):
+        return self.name
+</code>
+</pre>
+</div>
+<h2>
+					6. Empresas</h2>
+				<pre>
+<code># controles\models\empresas\Empresas_models.py
+from django.db import models
+from django.contrib.auth.models import User
+from core.models import Company
+
+class ControlesEmpresas(models.Model):
+    &quot;&quot;&quot;
+    Representa uma empresa real cadastrada no sistema.
+    Cria automaticamente um registro correspondente em Company (tenant t&eacute;cnico).
+    &quot;&quot;&quot;
+    company = models.OneToOneField(
+        Company,
+        on_delete=models.CASCADE,
+        related_name=&quot;controles_empresa&quot;,
+        null=True,
+        blank=True
+    )
+    nome = models.CharField(max_length=100, verbose_name=&quot;NOME&quot;)
+    cnpj = models.CharField(max_length=18, blank=True, null=True, verbose_name=&quot;CNPJ&quot;)
+    created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    ativa = models.BooleanField(default=True)
+
+    class Meta:
+        verbose_name = &quot;Empresa&quot;
+        verbose_name_plural = &quot;Empresas&quot;
+
+    def __str__(self):
+        return self.nome
+
+    def save(self, *args, **kwargs):
+        &quot;&quot;&quot;
+        Garante que exista um registro em Company vinculado a esta empresa.
+        &quot;&quot;&quot;
+        # 1️⃣ Salva normalmente (para obter ID se for novo)
+        creating = self.pk is None
+        super().save(*args, **kwargs)
+
+        # 2️⃣ Cria ou atualiza o registro t&eacute;cnico (Company)
+        if creating or not self.company:
+            company = Company.objects.create(
+                name=self.nome,
+                cnpj=self.cnpj,
+                created_by=self.created_by,
+            )
+            self.company = company
+            super().save(update_fields=[&quot;company&quot;])  # vincula o tenant
+
+        else:
+            # Se j&aacute; existe, sincroniza o nome e CNPJ
+            self.company.name = self.nome
+            self.company.cnpj = self.cnpj
+            self.company.save(update_fields=[&quot;name&quot;, &quot;cnpj&quot;])
+
+</code>
+
+</pre>
+<h1>7. Escolher a empresa</h1>
+    <p>
+					7.1 URLS.py</p>
+				<p>
+					7.2 VIEWS.PY</p>
+				<p>
+					7.1</p>
+
+				<h2>
+<h2>7. companies/views.py</h2>
+<div>
+<pre>
+<code>
+# companies/views.py
+from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
+from .models import Company
+from .forms import CompanyForm
+from django.contrib import messages
+
+@login_required
+def company_list_view(request):
+    companies = Company.objects.all()
+    return render(request, &quot;companies/list.html&quot;, &#123;&quot;companies&quot;: companies&#125;)
+
+@login_required
+def company_create_view(request):
+    if request.method == &quot;POST&quot;:
+        form = CompanyForm(request.POST)
+        if form.is_valid():
+            company = form.save(commit=False)
+            company.created_by = request.user
+            company.save()
+            messages.success(request, f&quot;Empresa &#39;&#123;company.name&#125;&#39; criada.&quot;)
+            return redirect(&quot;companies:list&quot;)
+    else:
+        form = CompanyForm()
+    return render(request, &quot;companies/create.html&quot;, &#123;&quot;form&quot;: form&#125;)
+
+@login_required
+def select_company_view(request):
+    if request.method == &quot;POST&quot;:
+        company_id = request.POST.get(&quot;company_id&quot;)
+        if company_id:
+            try:
+                company = Company.objects.get(pk=company_id)
+                request.session[&quot;company_id&quot;] = company.id
+                messages.success(request, f&quot;Empresa selecionada: &#123;company.name&#125;&quot;)
+                next_url = request.GET.get(&quot;next&quot;) or &quot;home:home_inicio_View&quot;
+                return redirect(next_url)
+            except Company.DoesNotExist:
+                messages.error(request, &quot;Empresa inv&aacute;lida.&quot;)
+        else:
+            request.session.pop(&quot;company_id&quot;, None)
+            messages.success(request, &quot;Empresa desmarcada.&quot;)
+    companies = Company.objects.all()
+    return render(request, &quot;companies/select.html&quot;, &#123;&quot;companies&quot;: companies, &quot;current&quot;: request.session.get(&quot;company_id&quot;)&#125;)
+
+</code>
+</pre>
+</div>
+<h2>
+			8. companies/urls.py</h2>
+		<pre>
+<code># companies/urls.py
+from django.urls import path
+from . import views
+
+app_name = &quot;companies&quot;
+
+urlpatterns = [
+    path(&quot;&quot;, views.company_list_view, name=&quot;list&quot;),
+    path(&quot;create/&quot;, views.company_create_view, name=&quot;create&quot;),
+    path(&quot;select/&quot;, views.select_company_view, name=&quot;select&quot;),
+]
+</code></pre>
+<h2>9. products/models.py</h2>
+<div>
+<pre>
+<code>
+# products/models.py
+from django.db import models
+from core.managers import TenantManager
+from companies.models import Company
+
+class Product(models.Model):
+    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name=&quot;products&quot;)
+    sku = models.CharField(max_length=100, blank=True, null=True)
+    name = models.CharField(max_length=255)
+    description = models.TextField(blank=True, null=True)
+    quantity = models.DecimalField(max_digits=14, decimal_places=2, default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    objects = TenantManager()
+    all_objects = models.Manager()
+
+    class Meta:
+        unique_together = (&quot;company&quot;, &quot;name&quot;)
+        ordering = [&quot;name&quot;]
+
+    def __str__(self):
+        return f&quot;&#123;self.name&#125; (&#123;self.company&#125;)&quot;
+</code>
+</pre>
+</div>
+<h2>10. products/forms.py e views (CRUD m&iacute;nimo)</h2>
+<div>
+<pre>
+<code>
+# products/forms.py
+from django import forms
+from .models import Product
+
+class ProductForm(forms.ModelForm):
+    class Meta:
+        model = Product
+        fields = [&quot;name&quot;, &quot;sku&quot;, &quot;description&quot;, &quot;quantity&quot;]
+
+# products/views.py
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
+from .models import Product
+from .forms import ProductForm
+from django.contrib import messages
+
+@login_required
+def product_list_view(request):
+    products = Product.objects.all()
+    return render(request, &quot;products/list.html&quot;, &#123;&quot;products&quot;: products, &quot;current_company&quot;: request.current_company&#125;)
+
+@login_required
+def product_create_view(request):
+    if not request.current_company:
+        messages.warning(request, &quot;Selecione uma empresa antes de cadastrar produtos.&quot;)
+        return redirect(&quot;companies:select&quot;)
+    if request.method == &quot;POST&quot;:
+        form = ProductForm(request.POST)
+        if form.is_valid():
+            p = form.save(commit=False)
+            p.company = request.current_company
+            p.save()
+            messages.success(request, &quot;Produto criado.&quot;)
+            return redirect(&quot;products:list&quot;)
+    else:
+        form = ProductForm()
+    return render(request, &quot;products/create.html&quot;, &#123;&quot;form&quot;: form, &quot;current_company&quot;: request.current_company&#125;)
+
+@login_required
+def product_update_view(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+    if request.method == &quot;POST&quot;:
+        form = ProductForm(request.POST, instance=product)
+        if form.is_valid():
+            form.save()
+            messages.success(request, &quot;Produto atualizado.&quot;)
+            return redirect(&quot;products:list&quot;)
+    else:
+        form = ProductForm(instance=product)
+    return render(request, &quot;products/update.html&quot;, &#123;&quot;form&quot;: form, &quot;product&quot;: product&#125;)
+</code>
+</pre>
+</div>
+<h2>11. products/urls.py</h2>
+<div>
+<pre>
+<code>
+# products/urls.py
+from django.urls import path
+from . import views
+
+
+app_name = "products"
+
+
+urlpatterns = [
+path("", views.product_list_view, name="list"),
+path("create/", views.product_create_view, name="create"),
+path("update/&lt;int:pk&gt;/", views.product_update_view, name="update"),
+]
+</code>
+</pre>
+</div>
+<h2>12. Templates (exemplos)</h2>
+<h3>templates/base.html (header parcial)</h3>
+<div>
+<pre>
+<code>
+&lt;!-- templates/base.html (parte do header) --&gt;
+&lt;header&gt;
+  &lt;nav&gt;
+    &lt;div&gt;
+      &lt;span&gt;Usu&aacute;rio: &#123;&#123; request.user.get_username &#125;&#125;&lt;/span&gt;
+      &#123;% raw %&#125;&#123;% if request.current_company %&#125;&#123;% endraw %&#125;
+        &lt;span&gt;Empresa atual: &lt;strong&gt;&#123;&#123; request.current_company.name &#125;&#125;&lt;/strong&gt;&lt;/span&gt;
+        &lt;form method=&quot;post&quot; action=&quot;&#123;% raw %&#125;&#123;% url &#39;companies:select&#39; %&#125;&#123;% endraw %&#125;&quot; style=&quot;display:inline;&quot;&gt;
+          &#123;% raw %&#125;&#123;% csrf_token %&#125;&#123;% endraw %&#125;
+          &lt;button name=&quot;company_id&quot; value=&quot;&quot; type=&quot;submit&quot;&gt;Desmarcar&lt;/button&gt;
+        &lt;/form&gt;
+      &#123;% raw %&#125;&#123;% else %&#125;&#123;% endraw %&#125;
+        &lt;a href=&quot;&#123;% raw %&#125;&#123;% url &#39;companies:select&#39; %&#125;&#123;% endraw %&#125;&quot;&gt;Selecionar empresa&lt;/a&gt;
+      &#123;% raw %&#125;&#123;% endif %&#125;&#123;% endraw %&#125;
+      &lt;a href=&quot;&#123;% raw %&#125;&#123;% url &#39;companies:list&#39; %&#125;&#123;% endraw %&#125;&quot;&gt;Empresas&lt;/a&gt;
+      &lt;a href=&quot;&#123;% raw %&#125;&#123;% url &#39;products:list&#39; %&#125;&#123;% endraw %&#125;&quot;&gt;Produtos&lt;/a&gt;
+      &lt;a href=&quot;&#123;% raw %&#125;&#123;% url &#39;auth:logout&#39; %&#125;&#123;% endraw %&#125;&quot;&gt;Sair&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+</code>
+</pre>
+</div>
+
+<h3>templates/companies/select.html</h3>
+<div>
+<pre>
+<code>
+&lt;h1&gt;Selecionar empresa&lt;/h1&gt;
+&#123;% raw %&#125;&#123;% if current %&#125;&#123;% endraw %&#125;
+  &lt;p&gt;Empresa atual: &#123;&#123; current &#125;&#125;&lt;/p&gt;
+&#123;% raw %&#125;&#123;% endif %&#125;&#123;% endraw %&#125;
+&lt;form method=&quot;post&quot;&gt;
+  &#123;% raw %&#125;&#123;% csrf_token %&#125;&#123;% endraw %&#125;
+  &lt;select name=&quot;company_id&quot;&gt;
+    &lt;option value=&quot;&quot;&gt;-- selecione --&lt;/option&gt;
+    &#123;% raw %&#125;&#123;% for c in companies %&#125;&#123;% endraw %&#125;
+      &lt;option value=&quot;&#123;&#123; c.id &#125;&#125;&quot; &#123;% raw %&#125;&#123;% if c.id|stringformat:&quot;s&quot; == current|stringformat:&quot;s&quot; %&#125;selected&#123;% endraw %&#125;&gt;&#123;&#123; c.name &#125;&#125;&lt;/option&gt;
+    &#123;% raw %&#125;&#123;% endfor %&#125;&#123;% endraw %&#125;
+  &lt;/select&gt;
+  &lt;button type=&quot;submit&quot;&gt;Selecionar&lt;/button&gt;
+&lt;/form&gt;
+</code>
+</pre>
+</div>
+<h3>templates/products/list.html</h3>
+    <div>
+<pre>
+<code>
+&lt;h1&gt;Produtos &#123;% raw %&#125;&#123;% if current_company %&#125; - &#123;&#123; current_company.name &#125;&#125; &#123;% endraw %&#125;&#123;% raw %&#125;&#123;% endif %&#125;&#123;% endraw %&#125;&lt;/h1&gt;
+&lt;a href=&quot;&#123;% raw %&#125;&#123;% url &#39;products:create&#39; %&#125;&#123;% endraw %&#125;&quot;&gt;Criar produto&lt;/a&gt;
+&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Nome&lt;/th&gt;&lt;th&gt;SKU&lt;/th&gt;&lt;th&gt;Qtd&lt;/th&gt;&lt;th&gt;A&ccedil;&otilde;es&lt;/th&gt;&lt;/tr&gt;
+  &#123;% raw %&#125;&#123;% for p in products %&#125;&#123;% endraw %&#125;
+    &lt;tr&gt;
+      &lt;td&gt;&#123;&#123; p.name &#125;&#125;&lt;/td&gt;
+      &lt;td&gt;&#123;&#123; p.sku &#125;&#125;&lt;/td&gt;
+      &lt;td&gt;&#123;&#123; p.quantity &#125;&#125;&lt;/td&gt;
+      &lt;td&gt;&lt;a href=&quot;&#123;% raw %&#125;&#123;% url &#39;products:update&#39; p.pk %&#125;&#123;% endraw %&#125;&quot;&gt;Editar&lt;/a&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+  &#123;% raw %&#125;&#123;% empty %&#125;&#123;% endraw %&#125;
+    &lt;tr&gt;&lt;td colspan=&quot;4&quot;&gt;Sem produtos&lt;/td&gt;&lt;/tr&gt;
+  &#123;% raw %&#125;&#123;% endfor %&#125;&#123;% endraw %&#125;
+&lt;/table&gt;
+</code>
+</pre>
+</div>
+    <h2>
+			13. Admin</h2>
+		<pre>
+<code># companies/admin.py
+from django.contrib import admin
+from .models import Company
+
+@admin.register(Company)
+class CompanyAdmin(admin.ModelAdmin):
+    list_display = (&quot;id&quot;, &quot;name&quot;, &quot;cnpj&quot;, &quot;created_at&quot;)
+    search_fields = (&quot;name&quot;, &quot;cnpj&quot;)
+
+# products/admin.py
+from django.contrib import admin
+from .models import Product
+
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    list_display = (&quot;name&quot;, &quot;company&quot;, &quot;sku&quot;, &quot;quantity&quot;)
+    search_fields = (&quot;name&quot;, &quot;sku&quot;)
+    list_filter = (&quot;company&quot;,)
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        return qs
+</code></pre>
+		<h2>
+			14. Integra&ccedil;&atilde;o com login/middleware j&aacute; existente</h2>
+		<p>
+			N&atilde;o vincule empresa ao usu&aacute;rio no login. A escolha da empresa &eacute; feita via <code>/companies/select/</code> e salva na sess&atilde;o. A <code>CompanySessionMiddleware</code> popula o threadlocal e <code>request.current_company</code> a cada request.</p>
+		<h2>
+			15. Regras de seguran&ccedil;a e permiss&otilde;es (sugest&otilde;es PMV)</h2>
+		<ul>
+			<li>
+				Restrinja cria&ccedil;&atilde;o/edi&ccedil;&atilde;o de empresas a usu&aacute;rios com permiss&atilde;o/administradores.</li>
+			<li>
+				Valide que <code>request.current_company</code> n&atilde;o seja <code>None</code> nas a&ccedil;&otilde;es que dependam de tenant.</li>
+			<li>
+				Para auditoria, adicione campos <code>created_by</code> / <code>updated_by</code> e/ou use signals.</li>
+		</ul>
+		<h2>
+			16. Extras &uacute;teis para o PMV</h2>
+		<ul>
+			<li>
+				Dropdown r&aacute;pido no header com empresas do usu&aacute;rio.</li>
+			<li>
+				Suporte futuro por subdom&iacute;nio.</li>
+			<li>
+				Endpoint API para retornar company corrente.</li>
+			<li>
+				Dashboard com KPIs por empresa.</li>
+			<li>
+				Tests unit&aacute;rios para TenantManager.</li>
+		</ul>
+		<h2>
+			17. Comandos finais / migra&ccedil;&otilde;es e checklist</h2>
+		<pre>
+<code>python manage.py makemigrations companies products
+python manage.py migrate
+python manage.py createsuperuser
+</code></pre>
+		<h2>
+			18. Notas t&eacute;cnicas &amp; considera&ccedil;&otilde;es</h2>
+		<p>
+			Estrat&eacute;gia: <strong>session-based tenant selection</strong>. Simples, permite trocar de empresa sem logout. Alternativas: subdom&iacute;nio, header, banco por schema (mais complexas).</p>
+		<p>
+			Use <code>objects = TenantManager()</code> para aplicar filtro autom&aacute;tico por empresa. Use <code>all_objects</code> para acesso global (admin, relat&oacute;rios).</p>
+		<hr />
+		<p>
+			<em>Fim do documento &mdash; PMV Multi-Tenant por Tenant em Sess&atilde;o (sem CSS).</em></p>
+
+
+</div>
+
+{% endblock titudos %}

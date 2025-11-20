@@ -17,6 +17,8 @@ urlpatterns = [
     path('', include('aplicativo.urls.TemplatesUrls')),
     path('', include('aplicativo.urls.AutenticacaoUrls')),
     path('', include('aplicativo.urls.ImputsUrls')),
+    path('', include('aplicativo.urls.MiddlewareUrls')),
+    path('', include('aplicativo.urls.ArquiteturaUrls')),
 
     path('', include('aplicativo.urls.SistemasUrls')),
     path('', include('aplicativo.urls.ApiUrls')),
