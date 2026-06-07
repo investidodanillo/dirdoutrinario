@@ -1,0 +1,1411 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+		<h1>
+			IRRF 2026: Outros Rendimentos N&atilde;o Especificados, Dedu&ccedil;&otilde;es Legais Completas, Parcela Isenta para Maiores de 65 Anos e Motor de C&aacute;lculo para ERP SaaS</h1>
+		 
+			<p>
+				Os &quot;Outros Rendimentos N&atilde;o Especificados&quot; representam uma categoria residual que abrange qualquer pagamento de PJ a PF que n&atilde;o se enquadre nas classifica&ccedil;&otilde;es espec&iacute;ficas (trabalho assalariado, alugu&eacute;is, RRA, etc.). Para o ERP SaaS, o desafio &eacute; implementar um motor de dedu&ccedil;&otilde;es completo que:</p>
+			<ul>
+				<li>
+					(i) compare automaticamente dedu&ccedil;&otilde;es legais vs. simplificada (R$ 607,20);</li>
+				<li>
+					(ii) rateie honor&aacute;rios advocat&iacute;cios proporcionalmente quando houver rendimentos tribut&aacute;veis e isentos;</li>
+				<li>
+					(iii) valide a origem judicial da pens&atilde;o aliment&iacute;cia; e</li>
+				<li>
+					(iv) aplique a <strong>parcela isenta adicional de R$ 1.903,98</strong> para aposentados/pensionistas maiores de 65 anos &mdash; um benef&iacute;cio frequentemente ignorado que gera economia tribut&aacute;ria significativa.</li>
+			</ul>
+		 
+		<h2>
+			1. Outros Rendimentos N&atilde;o Especificados</h2>
+		<h3>
+			1.1. Conceito e Abrang&ecirc;ncia</h3>
+		<p>
+			Os <strong>Outros Rendimentos N&atilde;o Especificados</strong> referem-se a pagamentos efetuados por pessoas jur&iacute;dicas a pessoas f&iacute;sicas que n&atilde;o se enquadram nas classifica&ccedil;&otilde;es espec&iacute;ficas do IRRF (trabalho assalariado, alugu&eacute;is, RRA, PLR, etc.), mas que s&atilde;o <strong>tribut&aacute;veis</strong>.</p>
+		<h3>
+			1.2. Exemplos T&iacute;picos</h3>
+		<ul>
+			<li>
+				Pr&ecirc;mios em dinheiro n&atilde;o caracterizados como liberalidade (Art. 457, &sect;4&ordm;, CLT)</li>
+			<li>
+				Bolsas de estudo que excedem os limites de isen&ccedil;&atilde;o</li>
+			<li>
+				Remunera&ccedil;&atilde;o de servi&ccedil;os eventuais n&atilde;o enquadrados como aut&ocirc;nomos</li>
+			<li>
+				Rendimentos de aplica&ccedil;&otilde;es financeiras n&atilde;o exclu&iacute;dos</li>
+			<li>
+				Brindes e premia&ccedil;&otilde;es de concursos</li>
+			<li>
+				Valores recebidos por participa&ccedil;&atilde;o em conselhos consultivos</li>
+			<li>
+				Rendimentos de cooperados n&atilde;o abrangidos por regras espec&iacute;ficas</li>
+		</ul>
+		<h3>
+			1.3. Regra de Tributa&ccedil;&atilde;o em 2026</h3>
+		<p>
+			A fonte pagadora deve:</p>
+		<ol>
+			<li>
+				<strong>Somar todos os rendimentos</strong> pagos no m&ecirc;s ao mesmo benefici&aacute;rio</li>
+			<li>
+				Aplicar as <strong>dedu&ccedil;&otilde;es legais</strong> (ou simplificada de R$ 607,20)</li>
+			<li>
+				Aplicar a <strong>tabela progressiva mensal 2026</strong></li>
+			<li>
+				Aplicar o <strong>redutor da Lei 15.270/2025</strong> (se cab&iacute;vel)</li>
+		</ol>
+		<h3>
+			1.4. Exemplo Pr&aacute;tico</h3>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Pr&ecirc;mio em dinheiro: R$ 4.500,00</li>
+			<li>
+				Bolsa de estudo excedente: R$ 1.000,00</li>
+			<li>
+				Total do m&ecirc;s: R$ 5.500,00</li>
+			<li>
+				Dependentes: 0</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Total de rendimentos</td>
+					<td>
+						4.500 + 1.000</td>
+					<td>
+						R$ 5.500,00</td>
+				</tr>
+				<tr>
+					<td>
+						2. Dedu&ccedil;&atilde;o simplificada</td>
+					<td>
+						-</td>
+					<td>
+						R$ 607,20</td>
+				</tr>
+				<tr>
+					<td>
+						3. Base de c&aacute;lculo</td>
+					<td>
+						5.500 - 607,20</td>
+					<td>
+						R$ 4.892,80</td>
+				</tr>
+				<tr>
+					<td>
+						4. Faixa da tabela</td>
+					<td>
+						Acima de R$ 4.664,68</td>
+					<td>
+						Al&iacute;quota 27,5%</td>
+				</tr>
+				<tr>
+					<td>
+						5. IRRF base</td>
+					<td>
+						(4.892,80 &times; 27,5%) - 908,73</td>
+					<td>
+						R$ 436,11</td>
+				</tr>
+				<tr>
+					<td>
+						6. Redutor Lei 15.270/2025</td>
+					<td>
+						978,62 - (0,133145 &times; 5.500)</td>
+					<td>
+						R$ 246,32</td>
+				</tr>
+				<tr>
+					<td>
+						7. <strong>IRRF retido</strong></td>
+					<td>
+						436,11 - 246,32</td>
+					<td>
+						<strong>R$ 189,79</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Despesas com A&ccedil;&atilde;o Judicial &ndash; Dedutibilidade</h2>
+		<h3>
+			2.1. Condi&ccedil;&otilde;es para Dedu&ccedil;&atilde;o</h3>
+		<p>
+			Nos casos de RRA ou valores decorrentes de decis&atilde;o judicial, o contribuinte pode deduzir da base de c&aacute;lculo as despesas necess&aacute;rias ao recebimento, inclusive honor&aacute;rios advocat&iacute;cios, desde que:</p>
+		<ul>
+			<li>
+				Tenham sido <strong>efetivamente pagas</strong> pelo contribuinte</li>
+			<li>
+				<strong>N&atilde;o tenham sido indenizadas</strong> (pela parte contr&aacute;ria ou por seguro)</li>
+			<li>
+				Sejam <strong>proporcionais aos rendimentos tribut&aacute;veis</strong></li>
+		</ul>
+		<h3>
+			2.2. Rateio Proporcional (Tribut&aacute;veis vs. Isentos)</h3>
+		<p>
+			Se a a&ccedil;&atilde;o gerar rendimentos tribut&aacute;veis e isentos, a despesa dever&aacute; ser <strong>rateada proporcionalmente</strong>.</p>
+		<h4>
+			F&oacute;rmula:</h4>
+		<pre>
+<code>Honor&aacute;rios_Dedut&iacute;veis = Honor&aacute;rios_Totais &times; (Rendimento_Tribut&aacute;vel / Rendimento_Total)</code></pre>
+		<h4>
+			Exemplo Pr&aacute;tico:</h4>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Rendimento tribut&aacute;vel (sal&aacute;rios atrasados): R$ 80.000,00</li>
+			<li>
+				Rendimento isento (indeniza&ccedil;&atilde;o por danos morais): R$ 20.000,00</li>
+			<li>
+				Total: R$ 100.000,00</li>
+			<li>
+				Honor&aacute;rios advocat&iacute;cios: R$ 20.000,00 (20% do total)</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Propor&ccedil;&atilde;o tribut&aacute;vel</td>
+					<td>
+						80.000 / 100.000</td>
+					<td>
+						80%</td>
+				</tr>
+				<tr>
+					<td>
+						2. Honor&aacute;rios dedut&iacute;veis</td>
+					<td>
+						20.000 &times; 80%</td>
+					<td>
+						R$ 16.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						3. Honor&aacute;rios n&atilde;o dedut&iacute;veis</td>
+					<td>
+						20.000 &times; 20%</td>
+					<td>
+						R$ 4.000,00 (relativo ao isento)</td>
+				</tr>
+				<tr>
+					<td>
+						4. Base de c&aacute;lculo do RRA</td>
+					<td>
+						80.000 - 16.000</td>
+					<td>
+						R$ 64.000,00</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. Pens&atilde;o Aliment&iacute;cia &ndash; Dedu&ccedil;&atilde;o Integral</h2>
+		<h3>
+			3.1. Condi&ccedil;&otilde;es para Dedu&ccedil;&atilde;o</h3>
+		<p>
+			As import&acirc;ncias pagas a t&iacute;tulo de pens&atilde;o aliment&iacute;cia s&atilde;o dedut&iacute;veis da base de c&aacute;lculo do IRRF, desde que decorrentes de:</p>
+		<ul>
+			<li>
+				<strong>Decis&atilde;o judicial</strong> (senten&ccedil;a transitada em julgado ou liminar)</li>
+			<li>
+				<strong>Acordo homologado judicialmente</strong> (conven&ccedil;&atilde;o de div&oacute;rcio aprovada pelo juiz)</li>
+			<li>
+				<strong>Escritura p&uacute;blica</strong> (div&oacute;rcio ou separa&ccedil;&atilde;o consensual extrajudicial)</li>
+		</ul>
+		<h3>
+			3.2. O que N&Atilde;O &eacute; Dedut&iacute;vel</h3>
+		<ul>
+			<li>
+				Pagamentos espont&acirc;neos ou informais (sem base legal)</li>
+			<li>
+				Valores decorrentes de senten&ccedil;a arbitral</li>
+			<li>
+				Pens&atilde;o paga a filhos maiores (salvo se incapazes)</li>
+			<li>
+				Valores pagos a t&iacute;tulo de &quot;aux&iacute;lio&quot; sem caracteriza&ccedil;&atilde;o de pens&atilde;o</li>
+		</ul>
+		<h3>
+			3.3. Caracter&iacute;sticas da Dedu&ccedil;&atilde;o</h3>
+		<ul>
+			<li>
+				<strong>Valor integral:</strong> Deduz-se o valor efetivamente pago no m&ecirc;s</li>
+			<li>
+				<strong>Sem limite m&aacute;ximo:</strong> Diferentemente de outras despesas, n&atilde;o h&aacute; teto</li>
+			<li>
+				<strong>Aplica&ccedil;&atilde;o:</strong> Pode ser utilizada no c&aacute;lculo mensal (reten&ccedil;&atilde;o na fonte ou carn&ecirc;-le&atilde;o) e no ajuste anual</li>
+		</ul>
+		<h3>
+			3.4. Exemplo Pr&aacute;tico</h3>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Sal&aacute;rio bruto: R$ 10.000,00</li>
+			<li>
+				INSS retido: R$ 908,73 (teto)</li>
+			<li>
+				Pens&atilde;o aliment&iacute;cia (decis&atilde;o judicial): R$ 2.500,00</li>
+			<li>
+				Dependentes: 0</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Sal&aacute;rio bruto</td>
+					<td>
+						-</td>
+					<td>
+						R$ 10.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						2. (-) INSS</td>
+					<td>
+						-</td>
+					<td>
+						R$ 908,73</td>
+				</tr>
+				<tr>
+					<td>
+						3. (-) Pens&atilde;o aliment&iacute;cia</td>
+					<td>
+						-</td>
+					<td>
+						R$ 2.500,00</td>
+				</tr>
+				<tr>
+					<td>
+						4. Base ap&oacute;s dedu&ccedil;&otilde;es legais</td>
+					<td>
+						10.000 - 908,73 - 2.500</td>
+					<td>
+						R$ 6.591,27</td>
+				</tr>
+				<tr>
+					<td>
+						5. Comparar com simplificada</td>
+					<td>
+						10.000 - 607,20</td>
+					<td>
+						R$ 9.392,80 (legal &eacute; melhor)</td>
+				</tr>
+				<tr>
+					<td>
+						6. Base de c&aacute;lculo final</td>
+					<td>
+						-</td>
+					<td>
+						R$ 6.591,27</td>
+				</tr>
+				<tr>
+					<td>
+						7. IRRF base (tabela 27,5%)</td>
+					<td>
+						(6.591,27 &times; 27,5%) - 908,73</td>
+					<td>
+						R$ 906,84</td>
+				</tr>
+				<tr>
+					<td>
+						8. Redutor Lei 15.270/2025</td>
+					<td>
+						Rendimento &gt; 7.350 &rarr; sem redutor</td>
+					<td>
+						R$ 0,00</td>
+				</tr>
+				<tr>
+					<td>
+						9. <strong>IRRF retido</strong></td>
+					<td>
+						906,84 - 0</td>
+					<td>
+						<strong>R$ 906,84</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			4. Dedu&ccedil;&otilde;es da Base de C&aacute;lculo &ndash; Vis&atilde;o Completa 2026</h2>
+		<h3>
+			4.1. Tabela Consolidada de Dedu&ccedil;&otilde;es</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Dedu&ccedil;&atilde;o</th>
+					<th>
+						Valor/Regra</th>
+					<th>
+						Limite</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Dedu&ccedil;&atilde;o Simplificada</strong></td>
+					<td>
+						R$ 607,20 (fixo)</td>
+					<td>
+						&Uacute;nico valor</td>
+					<td>
+						Substitui dedu&ccedil;&otilde;es legais quando mais vantajosa</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dependentes</strong></td>
+					<td>
+						R$ 189,59 por dependente/m&ecirc;s</td>
+					<td>
+						Sem limite de quantidade</td>
+					<td>
+						Filhos, c&ocirc;njuges, pais, etc. (comprovada depend&ecirc;ncia)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Pens&atilde;o Aliment&iacute;cia</strong></td>
+					<td>
+						Valor integral pago</td>
+					<td>
+						Sem limite m&aacute;ximo</td>
+					<td>
+						Exige decis&atilde;o judicial ou escritura p&uacute;blica</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>INSS (empregado)</strong></td>
+					<td>
+						Valor efetivamente retido</td>
+					<td>
+						Teto R$ 988,07</td>
+					<td>
+						Previd&ecirc;ncia oficial</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>RPPS (regime pr&oacute;prio)</strong></td>
+					<td>
+						Valor efetivamente retido</td>
+					<td>
+						Sem limite espec&iacute;fico</td>
+					<td>
+						Uni&atilde;o, Estados, DF, Munic&iacute;pios</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Previd&ecirc;ncia complementar (PGBL)</strong></td>
+					<td>
+						At&eacute; 12% da renda tribut&aacute;vel</td>
+					<td>
+						12% da renda bruta</td>
+					<td>
+						Apenas PGBL (n&atilde;o VGBL); &ocirc;nus do contribuinte</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FAPI</strong></td>
+					<td>
+						At&eacute; 12% da renda tribut&aacute;vel</td>
+					<td>
+						12% da renda bruta</td>
+					<td>
+						Fundo de Aposentadoria Programada Individual</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Parcela isenta 65+ anos</strong></td>
+					<td>
+						At&eacute; R$ 1.903,98/m&ecirc;s</td>
+					<td>
+						R$ 1.903,98</td>
+					<td>
+						Aposentadoria, pens&atilde;o, reserva ou reforma</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.2. Compara&ccedil;&atilde;o: Dedu&ccedil;&otilde;es Legais vs. Simplificada</h3>
+		<p>
+			A fonte pagadora deve <strong>automaticamente</strong> comparar as dedu&ccedil;&otilde;es legais com a simplificada e aplicar a mais vantajosa:</p>
+		<h4>
+			Exemplo Comparativo:</h4>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Sal&aacute;rio bruto: R$ 6.000,00</li>
+			<li>
+				INSS retido: R$ 660,00</li>
+			<li>
+				Dependentes: 2 (R$ 379,18)</li>
+			<li>
+				PGBL: R$ 300,00</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Modalidade</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Base Resultante</th>
+					<th>
+						Mais Vantajosa?</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Dedu&ccedil;&otilde;es Legais</strong></td>
+					<td>
+						6.000 - 660 - 379,18 - 300</td>
+					<td>
+						R$ 4.660,82</td>
+					<td>
+						<strong>SIM</strong> (base menor)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dedu&ccedil;&atilde;o Simplificada</strong></td>
+					<td>
+						6.000 - 607,20</td>
+					<td>
+						R$ 5.392,80</td>
+					<td>
+						N&Atilde;O (base maior)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. Parcela Isenta Adicional para Maiores de 65 Anos</h2>
+		<h3>
+			5.1. Conceito e Finalidade</h3>
+		<p>
+			A partir do m&ecirc;s em que o contribuinte completa <strong>65 anos</strong>, h&aacute; direito a uma <strong>parcela adicional isenta</strong> sobre rendimentos de aposentadoria, pens&atilde;o, reserva ou reforma, pagos por Previd&ecirc;ncia Oficial ou Complementar.</p>
+		<h3>
+			5.2. Valor e Aplica&ccedil;&atilde;o</h3>
+		<ul>
+			<li>
+				<strong>Valor mensal:</strong> At&eacute; <strong>R$ 1.903,98</strong></li>
+			<li>
+				<strong>Aplica&ccedil;&atilde;o:</strong> Abatida da base de c&aacute;lculo <strong>antes</strong> da aplica&ccedil;&atilde;o da tabela progressiva</li>
+			<li>
+				<strong>Excedente:</strong> O valor que exceder a parcela isenta ser&aacute; tributado normalmente</li>
+		</ul>
+		<h3>
+			5.3. Rendimentos Abrangidos</h3>
+		<ul>
+			<li>
+				Aposentadoria pelo INSS</li>
+			<li>
+				Aposentadoria por RPPS (servidor p&uacute;blico)</li>
+			<li>
+				Pens&atilde;o por morte</li>
+			<li>
+				Reserva remunerada (militares)</li>
+			<li>
+				Reforma (militares)</li>
+			<li>
+				Benef&iacute;cios de previd&ecirc;ncia complementar (PGBL, VGBL, FAPI)</li>
+		</ul>
+		<h3>
+			5.4. Rendimentos N&Atilde;O Abrangidos</h3>
+		<ul>
+			<li>
+				Sal&aacute;rios (mesmo para empregados maiores de 65 anos)</li>
+			<li>
+				Alugu&eacute;is</li>
+			<li>
+				Rendimentos de aplica&ccedil;&otilde;es financeiras</li>
+			<li>
+				Pr&oacute;-labore (mesmo para s&oacute;cios maiores de 65 anos)</li>
+			<li>
+				RRA (tributado pela tabela acumulada)</li>
+		</ul>
+		<h3>
+			5.5. Exemplo Pr&aacute;tico: Aposentado com 67 Anos</h3>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Aposentadoria INSS: R$ 5.000,00</li>
+			<li>
+				Previd&ecirc;ncia complementar: R$ 2.000,00</li>
+			<li>
+				Total de aposentadoria/pens&atilde;o: R$ 7.000,00</li>
+			<li>
+				Idade: 67 anos (completa 65 em mar&ccedil;o/2020)</li>
+			<li>
+				Dependentes: 0</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Total de aposentadoria/pens&atilde;o</td>
+					<td>
+						5.000 + 2.000</td>
+					<td>
+						R$ 7.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						2. (-) Parcela isenta 65+</td>
+					<td>
+						-</td>
+					<td>
+						R$ 1.903,98</td>
+				</tr>
+				<tr>
+					<td>
+						3. Base ap&oacute;s isen&ccedil;&atilde;o 65+</td>
+					<td>
+						7.000 - 1.903,98</td>
+					<td>
+						R$ 5.096,02</td>
+				</tr>
+				<tr>
+					<td>
+						4. Comparar com simplificada</td>
+					<td>
+						7.000 - 607,20</td>
+					<td>
+						R$ 6.392,80 (isen&ccedil;&atilde;o 65+ &eacute; melhor)</td>
+				</tr>
+				<tr>
+					<td>
+						5. Base de c&aacute;lculo final</td>
+					<td>
+						-</td>
+					<td>
+						R$ 5.096,02</td>
+				</tr>
+				<tr>
+					<td>
+						6. IRRF base (tabela 27,5%)</td>
+					<td>
+						(5.096,02 &times; 27,5%) - 908,73</td>
+					<td>
+						R$ 492,69</td>
+				</tr>
+				<tr>
+					<td>
+						7. Redutor Lei 15.270/2025</td>
+					<td>
+						978,62 - (0,133145 &times; 7.000)</td>
+					<td>
+						R$ 46,61</td>
+				</tr>
+				<tr>
+					<td>
+						8. <strong>IRRF retido</strong></td>
+					<td>
+						492,69 - 46,61</td>
+					<td>
+						<strong>R$ 446,08</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.6. Comparativo: Com e Sem Isen&ccedil;&atilde;o 65+</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Cen&aacute;rio</th>
+					<th>
+						Base de C&aacute;lculo</th>
+					<th>
+						IRRF Retido</th>
+					<th>
+						Economia</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Sem isen&ccedil;&atilde;o 65+</strong></td>
+					<td>
+						R$ 6.392,80 (com simplificada)</td>
+					<td>
+						R$ 844,86</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Com isen&ccedil;&atilde;o 65+</strong></td>
+					<td>
+						R$ 5.096,02</td>
+					<td>
+						R$ 446,08</td>
+					<td>
+						<strong>R$ 398,78/m&ecirc;s</strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Economia anual</strong></td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						<strong>R$ 4.785,36/ano</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		 
+			<p>
+				<strong>Impacto significativo:</strong> A isen&ccedil;&atilde;o adicional de R$ 1.903,98 para maiores de 65 anos gera uma economia de quase R$ 4.800,00 por ano para um aposentado com R$ 7.000,00 de renda. Muitos sistemas de folha ignoram esse benef&iacute;cio, gerando reten&ccedil;&atilde;o excessiva e passivo para o empregador.</p>
+		 
+		<h2>
+			6. Motor Completo de C&aacute;lculo (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor modular que trata todos os cen&aacute;rios: outros rendimentos, dedu&ccedil;&otilde;es legais vs. simplificadas, rateio de honor&aacute;rios, pens&atilde;o aliment&iacute;cia e parcela isenta 65+.</p>
+		<pre>
+<code># Motor Completo de IRRF 2026 - Dedu&ccedil;&otilde;es Legais e Isen&ccedil;&atilde;o 65+
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from datetime import date
+from typing import Optional
+
+@dataclass
+class DeducoesCompletas:
+    &quot;&quot;&quot;Estrutura completa de dedu&ccedil;&otilde;es do IRRF 2026.&quot;&quot;&quot;
+    inss: Decimal = Decimal(&#39;0&#39;)
+    rpps: Decimal = Decimal(&#39;0&#39;)
+    dependentes: int = 0
+    pensao_alimenticia: Decimal = Decimal(&#39;0&#39;)
+    previdencia_complementar_pgbl: Decimal = Decimal(&#39;0&#39;)
+    fapi: Decimal = Decimal(&#39;0&#39;)
+    honorarios_advocaticios: Decimal = Decimal(&#39;0&#39;)
+    isencao_65_mais: bool = False  # Maior de 65 anos com aposentadoria/pens&atilde;o
+    usar_deducao_simplificada: bool = True
+    
+    def valor_dependentes(self) -&gt; Decimal:
+        return Decimal(str(self.dependentes)) * Decimal(&#39;189.59&#39;)
+    
+    def total_previdencia(self) -&gt; Decimal:
+        return self.inss + self.rpps + self.previdencia_complementar_pgbl + self.fapi
+    
+    def total_deducoes_legais(self) -&gt; Decimal:
+        return (self.total_previdencia() + 
+                self.valor_dependentes() + 
+                self.pensao_alimenticia + 
+                self.honorarios_advocaticios)
+
+
+class MotorIRRF_DeducoesCompletas_2026:
+    &quot;&quot;&quot;Motor completo para c&aacute;lculo de IRRF com todas as dedu&ccedil;&otilde;es e isen&ccedil;&atilde;o 65+.&quot;&quot;&quot;
+    
+    def __init__(self):
+        # Tabela progressiva 2026
+        self.tabela_progressiva = [
+            {&quot;limite&quot;: Decimal(&#39;2428.80&#39;), &quot;aliquota&quot;: Decimal(&#39;0&#39;), &quot;deducao&quot;: Decimal(&#39;0&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;2826.65&#39;), &quot;aliquota&quot;: Decimal(&#39;0.075&#39;), &quot;deducao&quot;: Decimal(&#39;182.16&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;3751.05&#39;), &quot;aliquota&quot;: Decimal(&#39;0.15&#39;), &quot;deducao&quot;: Decimal(&#39;394.16&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;4664.68&#39;), &quot;aliquota&quot;: Decimal(&#39;0.225&#39;), &quot;deducao&quot;: Decimal(&#39;675.49&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;999999999&#39;), &quot;aliquota&quot;: Decimal(&#39;0.275&#39;), &quot;deducao&quot;: Decimal(&#39;908.73&#39;)}
+        ]
+        
+        # Par&acirc;metros 2026
+        self.deducao_simplificada = Decimal(&#39;607.20&#39;)
+        self.valor_dependente = Decimal(&#39;189.59&#39;)
+        self.isencao_65_mais = Decimal(&#39;1903.98&#39;)
+        self.limite_pgbl_fapi_percentual = Decimal(&#39;0.12&#39;)  # 12%
+        self.teto_inss = Decimal(&#39;988.07&#39;)
+        
+        # Lei 15.270/2025
+        self.limite_isencao_efetiva = Decimal(&#39;5000.00&#39;)
+        self.limite_reducao_maxima = Decimal(&#39;7350.00&#39;)
+        self.fator_redutor_fixo = Decimal(&#39;978.62&#39;)
+        self.fator_redutor_coeficiente = Decimal(&#39;0.133145&#39;)
+    
+    def _escolher_melhor_deducao(self, rendimento_bruto, deducoes: DeducoesCompletas, 
+                                  aplica_isencao_65_mais=False):
+        &quot;&quot;&quot;
+        Escolhe entre dedu&ccedil;&otilde;es legais e simplificada.
+        Se for maior de 65 anos com aposentadoria, aplica isen&ccedil;&atilde;o adicional primeiro.
+        &quot;&quot;&quot;
+        bruto = Decimal(str(rendimento_bruto))
+        
+        # 1. Aplicar isen&ccedil;&atilde;o 65+ (se aplic&aacute;vel)
+        if aplica_isencao_65_mais and deducoes.isencao_65_mais:
+            bruto_apos_isencao = bruto - self.isencao_65_mais
+            bruto_apos_isencao = max(bruto_apos_isencao, Decimal(&#39;0&#39;))
+            isencao_aplicada = self.isencao_65_mais
+        else:
+            bruto_apos_isencao = bruto
+            isencao_aplicada = Decimal(&#39;0&#39;)
+        
+        # 2. Comparar dedu&ccedil;&otilde;es legais vs. simplificada
+        if deducoes.usar_deducao_simplificada:
+            base_com_simplificada = bruto_apos_isencao - self.deducao_simplificada
+            base_com_legais = bruto_apos_isencao - deducoes.total_deducoes_legais()
+            
+            if base_com_simplificada &lt; base_com_legais:
+                return max(base_com_simplificada, Decimal(&#39;0&#39;)), &quot;SIMPLIFICADA&quot;, isencao_aplicada
+            return max(base_com_legais, Decimal(&#39;0&#39;)), &quot;LEGAIS&quot;, isencao_aplicada
+        
+        return max(bruto_apos_isencao - deducoes.total_deducoes_legais(), Decimal(&#39;0&#39;)), &quot;LEGAIS&quot;, isencao_aplicada
+    
+    def _calcular_irrf_tabela(self, base_calculo):
+        &quot;&quot;&quot;Aplica a tabela progressiva mensal 2026.&quot;&quot;&quot;
+        base = Decimal(str(base_calculo))
+        
+        for faixa in self.tabela_progressiva:
+            if base &lt;= faixa[&quot;limite&quot;]:
+                irrf = (base * faixa[&quot;aliquota&quot;]) - faixa[&quot;deducao&quot;]
+                return {
+                    &quot;aliquota&quot;: float(faixa[&quot;aliquota&quot;] * 100),
+                    &quot;deducao_tabela&quot;: float(faixa[&quot;deducao&quot;]),
+                    &quot;irrf_base&quot;: float(max(irrf, Decimal(&#39;0&#39;)).quantize(Decimal(&#39;0.01&#39;)))
+                }
+        return {&quot;irrf_base&quot;: 0.0, &quot;aliquota&quot;: 0.0}
+    
+    def _calcular_redutor_lei_15270(self, rendimento_tributavel, irrf_base):
+        &quot;&quot;&quot;Aplica o redutor da Lei 15.270/2025.&quot;&quot;&quot;
+        rendimento = Decimal(str(rendimento_tributavel))
+        irrf = Decimal(str(irrf_base))
+        
+        if rendimento &lt;= self.limite_isencao_efetiva:
+            reducao = irrf
+        elif rendimento &lt;= self.limite_reducao_maxima:
+            reducao = self.fator_redutor_fixo - (self.fator_redutor_coeficiente * rendimento)
+            reducao = max(reducao, Decimal(&#39;0&#39;))
+        else:
+            reducao = Decimal(&#39;0&#39;)
+        
+        return float(min(reducao, irrf).quantize(Decimal(&#39;0.01&#39;)))
+    
+    def ratear_honorarios_proporcionalmente(self, honorarios_totais, 
+                                             rendimento_tributavel, 
+                                             rendimento_isento):
+        &quot;&quot;&quot;
+        Rateia honor&aacute;rios advocat&iacute;cios proporcionalmente quando h&aacute; rendimentos
+        tribut&aacute;veis e isentos.
+        &quot;&quot;&quot;
+        total = Decimal(str(rendimento_tributavel)) + Decimal(str(rendimento_isento))
+        honorarios = Decimal(str(honorarios_totais))
+        
+        if total == 0:
+            return {&quot;honorarios_dedutiveis&quot;: 0.0, &quot;honorarios_nao_dedutiveis&quot;: 0.0}
+        
+        proporcao_tributavel = Decimal(str(rendimento_tributavel)) / total
+        honorarios_dedutiveis = honorarios * proporcao_tributavel
+        honorarios_nao_dedutiveis = honorarios - honorarios_dedutiveis
+        
+        return {
+            &quot;proporcao_tributavel&quot;: float(proporcao_tributavel * 100),
+            &quot;honorarios_dedutiveis&quot;: float(honorarios_dedutiveis.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;honorarios_nao_dedutiveis&quot;: float(honorarios_nao_dedutiveis.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;observacao&quot;: &quot;Honor&aacute;rios rateados proporcionalmente entre tribut&aacute;veis e isentos&quot;
+        }
+    
+    def validar_pensao_alimenticia(self, valor_pensao, origem):
+        &quot;&quot;&quot;
+        Valida se a pens&atilde;o aliment&iacute;cia &eacute; dedut&iacute;vel conforme a origem.
+        &quot;&quot;&quot;
+        origens_validas = [&quot;decisao_judicial&quot;, &quot;acordo_homologado&quot;, &quot;escritura_publica&quot;]
+        
+        if origem.lower() in origens_validas:
+            return {
+                &quot;dedutivel&quot;: True,
+                &quot;valor&quot;: float(Decimal(str(valor_pensao))),
+                &quot;observacao&quot;: f&quot;Pens&atilde;o dedut&iacute;vel (origem: {origem})&quot;
+            }
+        else:
+            return {
+                &quot;dedutivel&quot;: False,
+                &quot;valor&quot;: 0.0,
+                &quot;observacao&quot;: f&quot;Pens&atilde;o N&Atilde;O dedut&iacute;vel (origem: {origem}). Exige decis&atilde;o judicial ou escritura p&uacute;blica.&quot;
+            }
+    
+    def validar_limite_pgbl_fapi(self, contribuicao, renda_tributavel):
+        &quot;&quot;&quot;
+        Valida se a contribui&ccedil;&atilde;o para PGBL/FAPI est&aacute; dentro do limite de 12%.
+        &quot;&quot;&quot;
+        contrib = Decimal(str(contribuicao))
+        renda = Decimal(str(renda_tributavel))
+        limite = renda * self.limite_pgbl_fapi_percentual
+        
+        if contrib &lt;= limite:
+            return {
+                &quot;dentro_limite&quot;: True,
+                &quot;valor_dedutivel&quot;: float(contrib),
+                &quot;limite_12_porc&quot;: float(limite),
+                &quot;observacao&quot;: &quot;Contribui&ccedil;&atilde;o integralmente dedut&iacute;vel&quot;
+            }
+        else:
+            excesso = contrib - limite
+            return {
+                &quot;dentro_limite&quot;: False,
+                &quot;valor_dedutivel&quot;: float(limite),
+                &quot;excesso_nao_dedutivel&quot;: float(excesso.quantize(Decimal(&#39;0.01&#39;))),
+                &quot;limite_12_porc&quot;: float(limite),
+                &quot;observacao&quot;: f&quot;Excedeu o limite de 12%. Excedente de R$ {excesso:.2f} n&atilde;o &eacute; dedut&iacute;vel.&quot;
+            }
+    
+    def calcular_irrf_completo(self, rendimento_bruto, deducoes: DeducoesCompletas = None,
+                                tipo_rendimento=&quot;OUTROS&quot;):
+        &quot;&quot;&quot;
+        Motor completo de c&aacute;lculo de IRRF com todas as dedu&ccedil;&otilde;es e isen&ccedil;&atilde;o 65+.
+        &quot;&quot;&quot;
+        if deducoes is None:
+            deducoes = DeducoesCompletas()
+        
+        bruto = Decimal(str(rendimento_bruto))
+        
+        # Verificar se aplica isen&ccedil;&atilde;o 65+
+        aplica_isencao_65_mais = (deducoes.isencao_65_mais and 
+                                   tipo_rendimento.upper() in [&quot;APOSENTADORIA&quot;, &quot;PENSAO&quot;, 
+                                                                &quot;RESERVA&quot;, &quot;REFORMA&quot;])
+        
+        # Escolher melhor dedu&ccedil;&atilde;o
+        base, tipo_deducao, isencao_aplicada = self._escolher_melhor_deducao(
+            bruto, deducoes, aplica_isencao_65_mais
+        )
+        
+        # IRRF pela tabela
+        irrf_tabela = self._calcular_irrf_tabela(base)
+        
+        # Redutor Lei 15.270/2025
+        reducao = self._calcular_redutor_lei_15270(bruto, irrf_tabela[&quot;irrf_base&quot;])
+        
+        # IRRF retido
+        irrf_retido = max(
+            Decimal(str(irrf_tabela[&quot;irrf_base&quot;])) - Decimal(str(reducao)),
+            Decimal(&#39;0&#39;)
+        )
+        
+        return {
+            &quot;tipo_rendimento&quot;: tipo_rendimento,
+            &quot;rendimento_bruto&quot;: float(bruto),
+            &quot;isencao_65_mais_aplicada&quot;: float(isencao_aplicada),
+            &quot;total_deducoes_legais&quot;: float(deducoes.total_deducoes_legais().quantize(Decimal(&#39;0.01&#39;))),
+            &quot;tipo_deducao_aplicada&quot;: tipo_deducao,
+            &quot;base_calculo&quot;: float(base.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;irrf_base_tabela&quot;: irrf_tabela[&quot;irrf_base&quot;],
+            &quot;aliquota_nominal&quot;: irrf_tabela[&quot;aliquota&quot;],
+            &quot;reducao_lei_15270&quot;: reducao,
+            &quot;irrf_retido&quot;: float(irrf_retido.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;aliquota_efetiva&quot;: float((irrf_retido / bruto * 100).quantize(Decimal(&#39;0.01&#39;))) if bruto &gt; 0 else 0.0
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorIRRF_DeducoesCompletas_2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: OUTROS RENDIMENTOS (Pr&ecirc;mio + Bolsa)&quot;)
+print(&quot;=&quot; * 80)
+r1 = motor.calcular_irrf_completo(5500.00, tipo_rendimento=&quot;OUTROS&quot;)
+print(f&quot;Rendimento bruto: R$ {r1[&#39;rendimento_bruto&#39;]:.2f}&quot;)
+print(f&quot;Base c&aacute;lculo ({r1[&#39;tipo_deducao_aplicada&#39;]}): R$ {r1[&#39;base_calculo&#39;]:.2f}&quot;)
+print(f&quot;IRRF RETIDO: R$ {r1[&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;Al&iacute;quota efetiva: {r1[&#39;aliquota_efetiva&#39;]}%&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: RATEIO DE HONOR&Aacute;RIOS (Tribut&aacute;vel + Isento)&quot;)
+print(&quot;=&quot; * 80)
+rateio = motor.ratear_honorarios_proporcionalmente(
+    honorarios_totais=20000.00,
+    rendimento_tributavel=80000.00,
+    rendimento_isento=20000.00
+)
+print(f&quot;Rendimento tribut&aacute;vel: R$ 80.000,00&quot;)
+print(f&quot;Rendimento isento: R$ 20.000,00&quot;)
+print(f&quot;Honor&aacute;rios totais: R$ 20.000,00&quot;)
+print(f&quot;Propor&ccedil;&atilde;o tribut&aacute;vel: {rateio[&#39;proporcao_tributavel&#39;]}%&quot;)
+print(f&quot;Honor&aacute;rios dedut&iacute;veis: R$ {rateio[&#39;honorarios_dedutiveis&#39;]:.2f}&quot;)
+print(f&quot;Honor&aacute;rios n&atilde;o dedut&iacute;veis: R$ {rateio[&#39;honorarios_nao_dedutiveis&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: VALIDA&Ccedil;&Atilde;O DE PENS&Atilde;O ALIMENT&Iacute;CIA&quot;)
+print(&quot;=&quot; * 80)
+p1 = motor.validar_pensao_alimenticia(2500.00, &quot;decisao_judicial&quot;)
+print(f&quot;Pens&atilde;o com decis&atilde;o judicial: {p1[&#39;dedutivel&#39;]} - {p1[&#39;observacao&#39;]}&quot;)
+
+p2 = motor.validar_pensao_alimenticia(1500.00, &quot;acordo_verbal&quot;)
+print(f&quot;Pens&atilde;o com acordo verbal: {p2[&#39;dedutivel&#39;]} - {p2[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 4: VALIDA&Ccedil;&Atilde;O DE LIMITE PGBL (12%)&quot;)
+print(&quot;=&quot; * 80)
+v1 = motor.validar_limite_pgbl_fapi(500.00, 6000.00)
+print(f&quot;Contribui&ccedil;&atilde;o R$ 500 (renda R$ 6.000): {v1[&#39;dentro_limite&#39;]} - {v1[&#39;observacao&#39;]}&quot;)
+
+v2 = motor.validar_limite_pgbl_fapi(1000.00, 6000.00)
+print(f&quot;Contribui&ccedil;&atilde;o R$ 1.000 (renda R$ 6.000): {v2[&#39;dentro_limite&#39;]} - {v2[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 5: APOSENTADO 67 ANOS (Com Isen&ccedil;&atilde;o 65+)&quot;)
+print(&quot;=&quot; * 80)
+deducoes_65 = DeducoesCompletas(isencao_65_mais=True)
+r5 = motor.calcular_irrf_completo(7000.00, deducoes_65, tipo_rendimento=&quot;APOSENTADORIA&quot;)
+print(f&quot;Aposentadoria bruta: R$ {r5[&#39;rendimento_bruto&#39;]:.2f}&quot;)
+print(f&quot;Isen&ccedil;&atilde;o 65+ aplicada: R$ {r5[&#39;isencao_65_mais_aplicada&#39;]:.2f}&quot;)
+print(f&quot;Base c&aacute;lculo: R$ {r5[&#39;base_calculo&#39;]:.2f}&quot;)
+print(f&quot;IRRF RETIDO: R$ {r5[&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;Al&iacute;quota efetiva: {r5[&#39;aliquota_efetiva&#39;]}%&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 6: COMPARATIVO - COM E SEM ISEN&Ccedil;&Atilde;O 65+&quot;)
+print(&quot;=&quot; * 80)
+# Sem isen&ccedil;&atilde;o 65+
+deducoes_sem_65 = DeducoesCompletas(isencao_65_mais=False)
+r6_sem = motor.calcular_irrf_completo(7000.00, deducoes_sem_65, tipo_rendimento=&quot;APOSENTADORIA&quot;)
+
+# Com isen&ccedil;&atilde;o 65+
+deducoes_com_65 = DeducoesCompletas(isencao_65_mais=True)
+r6_com = motor.calcular_irrf_completo(7000.00, deducoes_com_65, tipo_rendimento=&quot;APOSENTADORIA&quot;)
+
+print(f&quot;SEM isen&ccedil;&atilde;o 65+: IRRF = R$ {r6_sem[&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;COM isen&ccedil;&atilde;o 65+: IRRF = R$ {r6_com[&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;ECONOMIA MENSAL: R$ {r6_sem[&#39;irrf_retido&#39;] - r6_com[&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;ECONOMIA ANUAL: R$ {(r6_sem[&#39;irrf_retido&#39;] - r6_com[&#39;irrf_retido&#39;]) * 12:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 7: SAL&Aacute;RIO COM DEDU&Ccedil;&Otilde;ES COMPLETAS&quot;)
+print(&quot;=&quot; * 80)
+deducoes_completas = DeducoesCompletas(
+    inss=Decimal(&#39;908.73&#39;),
+    dependentes=2,
+    pensao_alimenticia=Decimal(&#39;2500.00&#39;),
+    previdencia_complementar_pgbl=Decimal(&#39;300.00&#39;)
+)
+r7 = motor.calcular_irrf_completo(10000.00, deducoes_completas, tipo_rendimento=&quot;SALARIO&quot;)
+print(f&quot;Sal&aacute;rio bruto: R$ {r7[&#39;rendimento_bruto&#39;]:.2f}&quot;)
+print(f&quot;Total dedu&ccedil;&otilde;es legais: R$ {r7[&#39;total_deducoes_legais&#39;]:.2f}&quot;)
+print(f&quot;Tipo dedu&ccedil;&atilde;o aplicada: {r7[&#39;tipo_deducao_aplicada&#39;]}&quot;)
+print(f&quot;Base c&aacute;lculo: R$ {r7[&#39;base_calculo&#39;]:.2f}&quot;)
+print(f&quot;IRRF RETIDO: R$ {r7[&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;Al&iacute;quota efetiva: {r7[&#39;aliquota_efetiva&#39;]}%&quot;)</code></pre>
+		<h2>
+			7. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Isen&ccedil;&atilde;o 65+ n&atilde;o aplicada</strong></td>
+					<td>
+						Motor deve validar idade do benefici&aacute;rio e tipo de rendimento (aposentadoria/pens&atilde;o). Se &ge;65 anos e rendimento de aposentadoria, aplicar isen&ccedil;&atilde;o de R$ 1.903,98.</td>
+					<td>
+						Reten&ccedil;&atilde;o excessiva; passivo para o aposentado; a&ccedil;&atilde;o trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dedu&ccedil;&atilde;o simplificada vs. legais n&atilde;o comparadas</strong></td>
+					<td>
+						Motor deve calcular ambas e escolher automaticamente a mais vantajosa.</td>
+					<td>
+						Preju&iacute;zo ao contribuinte; reten&ccedil;&atilde;o a maior.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Honor&aacute;rios advocat&iacute;cios n&atilde;o rateados</strong></td>
+					<td>
+						Se a&ccedil;&atilde;o gerar rendimentos tribut&aacute;veis e isentos, ratear honor&aacute;rios proporcionalmente.</td>
+					<td>
+						Dedu&ccedil;&atilde;o indevida de honor&aacute;rios sobre isentos; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Pens&atilde;o aliment&iacute;cia sem valida&ccedil;&atilde;o de origem</strong></td>
+					<td>
+						Exigir upload de decis&atilde;o judicial ou escritura p&uacute;blica antes de permitir dedu&ccedil;&atilde;o.</td>
+					<td>
+						Dedu&ccedil;&atilde;o indevida; autua&ccedil;&atilde;o da RFB; glosa na DAA.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>PGBL/FAPI acima de 12%</strong></td>
+					<td>
+						Trava: limitar dedu&ccedil;&atilde;o a 12% da renda tribut&aacute;vel. Excedente n&atilde;o &eacute; dedut&iacute;vel.</td>
+					<td>
+						Dedu&ccedil;&atilde;o indevida; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Isen&ccedil;&atilde;o 65+ aplicada a sal&aacute;rios</strong></td>
+					<td>
+						Trava: isen&ccedil;&atilde;o 65+ s&oacute; se aplica a aposentadoria, pens&atilde;o, reserva ou reforma. N&atilde;o se aplica a sal&aacute;rios, pr&oacute;-labore, alugu&eacute;is.</td>
+					<td>
+						Dedu&ccedil;&atilde;o indevida; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Redutor Lei 15.270/2025 n&atilde;o aplicado</strong></td>
+					<td>
+						Aplicar redutor para rendimentos at&eacute; R$ 7.350,00 em todos os cen&aacute;rios.</td>
+					<td>
+						Reten&ccedil;&atilde;o excessiva; passivo para o contribuinte.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Uso de float em vez de Decimal</strong></td>
+					<td>
+						Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+					<td>
+						Erros de centavos acumulados; diverg&ecirc;ncia na DIRF.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. Fluxograma Decis&oacute;rio: C&aacute;lculo com Dedu&ccedil;&otilde;es Completas</h2>
+		<pre>
+<code>IN&Iacute;CIO: Processamento de Rendimento
+│
+├─► Identificar Tipo de Rendimento:
+│   │
+│   ├─► Aposentadoria/Pens&atilde;o/Reserva/Reforma?
+│   │   └─► SIM &rarr; Verificar idade do benefici&aacute;rio
+│   │       ├─► &ge;65 anos? &rarr; Aplicar isen&ccedil;&atilde;o adicional de R$ 1.903,98
+│   │       └─► &lt;65 anos? &rarr; N&atilde;o aplicar isen&ccedil;&atilde;o 65+
+│   │
+│   ├─► Sal&aacute;rio/Pr&oacute;-labore/Outros?
+│   │   └─► N&Atilde;O aplicar isen&ccedil;&atilde;o 65+ (mesmo se &ge;65 anos)
+│   │
+│   └─► RRA?
+│       └─► Aplicar tabela acumulada (n&atilde;o se aplica isen&ccedil;&atilde;o 65+)
+│
+├─► Calcular Base de C&aacute;lculo:
+│   │
+│   ├─► Rendimento bruto
+│   ├─► (-) Isen&ccedil;&atilde;o 65+ (se aplic&aacute;vel)
+│   ├─► (-) INSS/RPPS
+│   ├─► (-) Dependentes (R$ 189,59 cada)
+│   ├─► (-) Pens&atilde;o aliment&iacute;cia (com decis&atilde;o judicial)
+│   ├─► (-) PGBL/FAPI (at&eacute; 12% da renda)
+│   └─► (-) Honor&aacute;rios advocat&iacute;cios (rateados se houver isentos)
+│
+├─► Comparar Dedu&ccedil;&otilde;es:
+│   │
+│   ├─► Calcular base com dedu&ccedil;&otilde;es legais
+│   ├─► Calcular base com dedu&ccedil;&atilde;o simplificada (R$ 607,20)
+│   └─► Escolher a que resultar em menor base (mais vantajosa)
+│
+├─► Aplicar Tabela Progressiva 2026:
+│   │
+│   └─► IRRF_base = (Base &times; Al&iacute;quota) - Parcela_a_Deduzir
+│
+├─► Aplicar Redutor Lei 15.270/2025:
+│   │
+│   ├─► Rendimento &le; R$ 5.000,00 &rarr; Redu&ccedil;&atilde;o = IRRF_base (zera)
+│   ├─► R$ 5.000,01 a R$ 7.350,00 &rarr; Redu&ccedil;&atilde;o = 978,62 - (0,133145 &times; rendimento)
+│   └─► Rendimento &gt; R$ 7.350,00 &rarr; Sem redu&ccedil;&atilde;o
+│
+├─► Calcular IRRF Retido:
+│   │
+│   └─► IRRF_retido = MAX(0, IRRF_base - Redu&ccedil;&atilde;o)
+│
+└─► FIM: Rendimento processado com dedu&ccedil;&otilde;es corretas</code></pre>
+		<h2>
+			9. Tabela Resumo: Tratamento por Tipo de Dedu&ccedil;&atilde;o</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Dedu&ccedil;&atilde;o</th>
+					<th>
+						Valor/Limite</th>
+					<th>
+						Condi&ccedil;&atilde;o</th>
+					<th>
+						Aplica&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Isen&ccedil;&atilde;o 65+</strong></td>
+					<td>
+						R$ 1.903,98/m&ecirc;s</td>
+					<td>
+						&ge;65 anos + aposentadoria/pens&atilde;o</td>
+					<td>
+						Antes da tabela progressiva</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dedu&ccedil;&atilde;o simplificada</strong></td>
+					<td>
+						R$ 607,20 (fixo)</td>
+					<td>
+						Autom&aacute;tica (se mais vantajosa)</td>
+					<td>
+						Substitui dedu&ccedil;&otilde;es legais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dependentes</strong></td>
+					<td>
+						R$ 189,59 cada</td>
+					<td>
+						Sem limite de quantidade</td>
+					<td>
+						Comprovada depend&ecirc;ncia</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Pens&atilde;o aliment&iacute;cia</strong></td>
+					<td>
+						Valor integral</td>
+					<td>
+						Decis&atilde;o judicial ou escritura p&uacute;blica</td>
+					<td>
+						Sem limite m&aacute;ximo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>INSS/RPPS</strong></td>
+					<td>
+						Valor retido</td>
+					<td>
+						INSS limitado ao teto R$ 988,07</td>
+					<td>
+						Previd&ecirc;ncia oficial</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>PGBL/FAPI</strong></td>
+					<td>
+						At&eacute; 12% da renda</td>
+					<td>
+						&Ocirc;nus do contribuinte</td>
+					<td>
+						Apenas PGBL (n&atilde;o VGBL)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Honor&aacute;rios advocat&iacute;cios</strong></td>
+					<td>
+						Valor efetivamente pago</td>
+					<td>
+						Rateado se houver isentos</td>
+					<td>
+						N&atilde;o indenizados</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			10. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>Lei n&ordm; 7.713/1988 (Art. 6&ordm;, XIV e XV):</strong> Isen&ccedil;&atilde;o para maiores de 65 anos; dedu&ccedil;&otilde;es de pens&atilde;o aliment&iacute;cia.</li>
+			<li>
+				<strong>Lei n&ordm; 9.250/1995 (Art. 12):</strong> Dedu&ccedil;&otilde;es da base de c&aacute;lculo do IRRF.</li>
+			<li>
+				<strong>Lei n&ordm; 9.249/1995 (Art. 12):</strong> Limites de dedu&ccedil;&atilde;o de previd&ecirc;ncia complementar.</li>
+			<li>
+				<strong>Lei n&ordm; 15.270/2025:</strong> Redutor do imposto, dedu&ccedil;&atilde;o simplificada de R$ 607,20.</li>
+			<li>
+				<strong>IN RFB n&ordm; 1.500/2014:</strong> Regulamento do IRRF; dedu&ccedil;&otilde;es permitidas.</li>
+			<li>
+				<strong>IN RFB n&ordm; 2.223/2025:</strong> Nova tabela progressiva e redutores (vig&ecirc;ncia 2026).</li>
+		</ul>
+		<h2>
+			11. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Lei 7.713/1988 (Isen&ccedil;&otilde;es e Dedu&ccedil;&otilde;es)</td>
+					<td>
+						https://www.planalto.gov.br/ccivil_03/leis/l7713.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Lei 15.270/2025 (Redutor e Simplificada)</td>
+					<td>
+						https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Receita Federal - IRRF</td>
+					<td>
+						https://www.gov.br/receitafederal/pt-br/assuntos/irpf</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Manual T&eacute;cnico</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			12. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		 
+			<p>
+				As dedu&ccedil;&otilde;es do IRRF representam uma oportunidade enorme de <strong>otimiza&ccedil;&atilde;o tribut&aacute;ria</strong> para contribuintes e de <strong>consultoria de alto valor</strong> para escrit&oacute;rios de contabilidade. A isen&ccedil;&atilde;o adicional de R$ 1.903,98 para maiores de 65 anos, por exemplo, gera uma economia de quase R$ 4.800,00 por ano para um aposentado com R$ 7.000,00 de renda &mdash; um benef&iacute;cio que muitos sistemas de folha ignoram.</p>
+			<p>
+				Para o ERP SaaS, recomenda-se:</p>
+			<ol>
+				<li>
+					<strong>Implementar isen&ccedil;&atilde;o 65+</strong>: validar idade e tipo de rendimento automaticamente.</li>
+				<li>
+					<strong>Comparar dedu&ccedil;&otilde;es legais vs. simplificadas</strong>: escolher automaticamente a mais vantajosa.</li>
+				<li>
+					<strong>Ratear honor&aacute;rios advocat&iacute;cios</strong>: quando houver rendimentos tribut&aacute;veis e isentos.</li>
+				<li>
+					<strong>Validar origem da pens&atilde;o aliment&iacute;cia</strong>: exigir decis&atilde;o judicial ou escritura p&uacute;blica.</li>
+				<li>
+					<strong>Limitar PGBL/FAPI a 12%</strong>: bloquear dedu&ccedil;&atilde;o de excedente.</li>
+				<li>
+					<strong>Aplicar redutor Lei 15.270/2025</strong> em todos os cen&aacute;rios.</li>
+				<li>
+					<strong>Usar precis&atilde;o decimal absoluta</strong> para evitar erros de centavos.</li>
+				<li>
+					<strong>Gerar relat&oacute;rio de &quot;Oportunidades de Dedu&ccedil;&atilde;o&quot;</strong>: mostrar ao contribuinte quanto ele poderia economizar com PGBL, dependentes, pens&atilde;o, etc.</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina essas dedu&ccedil;&otilde;es entrega ao cliente n&atilde;o apenas uma reten&ccedil;&atilde;o correta, mas uma <strong>consultoria tribut&aacute;ria estrat&eacute;gica</strong> que pode representar economia de milhares de reais por ano.</p>
+		 
+		<h2>
+			13. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>Isen&ccedil;&atilde;o 65+</strong></dt>
+			<dd>
+				Parcela adicional isenta de R$ 1.903,98/m&ecirc;s para aposentados e pensionistas maiores de 65 anos.</dd>
+			<dt>
+				<strong>Dedu&ccedil;&atilde;o Simplificada</strong></dt>
+			<dd>
+				Valor fixo de R$ 607,20 que substitui as dedu&ccedil;&otilde;es legais quando mais vantajoso ao contribuinte.</dd>
+			<dt>
+				<strong>PGBL</strong></dt>
+			<dd>
+				Plano Gerador de Benef&iacute;cios Livre. Plano de previd&ecirc;ncia complementar que permite dedu&ccedil;&atilde;o de at&eacute; 12% da renda bruta.</dd>
+			<dt>
+				<strong>VGBL</strong></dt>
+			<dd>
+				Vida Gerador de Benef&iacute;cios Livre. Plano de previd&ecirc;ncia que N&Atilde;O permite dedu&ccedil;&atilde;o na declara&ccedil;&atilde;o de IR.</dd>
+			<dt>
+				<strong>FAPI</strong></dt>
+			<dd>
+				Fundo de Aposentadoria Programada Individual. Permite dedu&ccedil;&atilde;o de at&eacute; 12% da renda bruta.</dd>
+			<dt>
+				<strong>RPPS</strong></dt>
+			<dd>
+				Regime Pr&oacute;prio de Previd&ecirc;ncia Social. Regime previdenci&aacute;rio de servidores p&uacute;blicos (Uni&atilde;o, Estados, DF, Munic&iacute;pios).</dd>
+			<dt>
+				<strong>Rateio Proporcional</strong></dt>
+			<dd>
+				T&eacute;cnica de dividir despesas (como honor&aacute;rios advocat&iacute;cios) proporcionalmente entre rendimentos tribut&aacute;veis e isentos.</dd>
+			<dt>
+				<strong>Pens&atilde;o Aliment&iacute;cia Dedut&iacute;vel</strong></dt>
+			<dd>
+				Valor pago a t&iacute;tulo de pens&atilde;o aliment&iacute;cia com base em decis&atilde;o judicial ou escritura p&uacute;blica. Dedut&iacute;vel integralmente da base de c&aacute;lculo do IRRF.</dd>
+			<dt>
+				<strong>Redutor Lei 15.270/2025</strong></dt>
+			<dd>
+				Mecanismo de desacelera&ccedil;&atilde;o do imposto para rendimentos at&eacute; R$ 7.350,00, garantindo isen&ccedil;&atilde;o efetiva at&eacute; R$ 5.000,00.</dd>
+			<dt>
+				<strong>Parcela Isenta</strong></dt>
+			<dd>
+				Valor que n&atilde;o integra a base de c&aacute;lculo do IRRF, podendo ser deduzido antes da aplica&ccedil;&atilde;o da tabela progressiva.</dd>
+			<dt>
+				<strong>Dedu&ccedil;&otilde;es Legais</strong></dt>
+			<dd>
+				Despesas permitidas por lei para redu&ccedil;&atilde;o da base de c&aacute;lculo do IRRF (INSS, dependentes, pens&atilde;o, previd&ecirc;ncia complementar).</dd>
+			<dt>
+				<strong>Carn&ecirc;-Le&atilde;o</strong></dt>
+			<dd>
+				Forma de tributa&ccedil;&atilde;o mensal para rendimentos recebidos de pessoas f&iacute;sicas ou do exterior, com apura&ccedil;&atilde;o pela tabela progressiva.</dd>
+		</dl>
+		<h2>
+			14. Conclus&atilde;o</h2>
+		<p>
+			As dedu&ccedil;&otilde;es do IRRF representam uma das &aacute;reas mais din&acirc;micas e impactantes da tributa&ccedil;&atilde;o de rendimentos de pessoas f&iacute;sicas. A combina&ccedil;&atilde;o da isen&ccedil;&atilde;o adicional para maiores de 65 anos, da dedu&ccedil;&atilde;o simplificada de R$ 607,20, das dedu&ccedil;&otilde;es legais (dependentes, pens&atilde;o, previd&ecirc;ncia complementar) e do redutor da Lei 15.270/2025 cria um cen&aacute;rio complexo que exige um motor de c&aacute;lculo <strong>modular, preciso e audit&aacute;vel</strong>.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar essas dedu&ccedil;&otilde;es significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar autua&ccedil;&otilde;es da Receita Federal</strong> (multas de 75% a 150%)</li>
+			<li>
+				<strong>Otimizar a carga tribut&aacute;ria dos contribuintes</strong> (economia de milhares de reais por ano)</li>
+			<li>
+				<strong>Garantir conformidade com o eSocial e DIRF</strong></li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ul>
+		 
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem contribuintes com rendimentos diversos (aposentados, pensionistas, aut&ocirc;nomos, investidores), a parametriza&ccedil;&atilde;o do motor completo de dedu&ccedil;&otilde;es no ERP SaaS &eacute; um dos investimentos de maior retorno. Um sistema que (i) aplica automaticamente a isen&ccedil;&atilde;o 65+, (ii) compara dedu&ccedil;&otilde;es legais vs. simplificadas, (iii) rateia honor&aacute;rios advocat&iacute;cios, (iv) valida a origem da pens&atilde;o aliment&iacute;cia, (v) limita PGBL/FAPI a 12%, e (vi) aplica o redutor da Lei 15.270/2025 com precis&atilde;o decimal absoluta, transforma o contador em um verdadeiro <strong>consultor de otimiza&ccedil;&atilde;o tribut&aacute;ria</strong> para seus clientes. Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</p>
+		 
+	
+</div>
+
+{% endblock titudos %}

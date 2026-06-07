@@ -1,0 +1,841 @@
+{% extends 'dpessoal/inicio/SegurancaMedicina/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+<h1>
+			PCMSO: Programa de Controle M&eacute;dico de Sa&uacute;de Ocupacional (NR-7)</h1>
+		<blockquote>
+			<p>
+				O PCMSO &eacute; instrumento essencial de preven&ccedil;&atilde;o, com objetivo de promover e preservar a sa&uacute;de dos trabalhadores por meio de exames ocupacionais sistem&aacute;ticos e monitoramento epidemiol&oacute;gico.</p>
+		</blockquote>
+		<h2>
+			1. Conceito e Base Legal</h2>
+		<h3>
+			1.1. Defini&ccedil;&atilde;o Legal</h3>
+		<p>
+			O <strong>PCMSO</strong> &eacute; o programa obrigat&oacute;rio de car&aacute;ter preventivo, destinado ao diagn&oacute;stico precoce dos agravos &agrave; sa&uacute;de relacionados ao trabalho ou de natureza ocupacional, bem como ao monitoramento da sa&uacute;de coletiva dos trabalhadores.</p>
+		<h3>
+			1.2. Fundamenta&ccedil;&atilde;o Normativa</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>NR-7</strong></td>
+					<td>
+						Texto integral + anexos</td>
+					<td>
+						Regulamenta elabora&ccedil;&atilde;o, implementa&ccedil;&atilde;o e monitoramento do PCMSO</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Arts. 168-169</td>
+					<td>
+						Estabelece obrigatoriedade de exames m&eacute;dicos admissionais e peri&oacute;dicos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei 8.213/1991</strong></td>
+					<td>
+						Arts. 19-21</td>
+					<td>
+						Define nexo causal entre trabalho e doen&ccedil;a para fins previdenci&aacute;rios</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria MTE 6.734/2020</strong></td>
+					<td>
+						Altera&ccedil;&atilde;o da NR-7</td>
+					<td>
+						Dispensa exame de retorno ao trabalho ap&oacute;s parto; atualiza periodicidade de exames</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Objetivos do PCMSO</h2>
+		<ul>
+			<li>
+				<strong>Preven&ccedil;&atilde;o prim&aacute;ria:</strong> Identificar precocemente sinais de agravos &agrave; sa&uacute;de relacionados ao trabalho</li>
+			<li>
+				<strong>Monitoramento epidemiol&oacute;gico:</strong> Rastrear padr&otilde;es de sa&uacute;de coletiva na empresa</li>
+			<li>
+				<strong>Subsidiar decis&otilde;es:</strong> Fornecer base t&eacute;cnica para afastamentos, readapta&ccedil;&otilde;es e retornos ao trabalho</li>
+			<li>
+				<strong>Integra&ccedil;&atilde;o com PGR:</strong> Correlacionar riscos identificados no PGR com medidas de controle m&eacute;dico</li>
+			<li>
+				<strong>Documenta&ccedil;&atilde;o probat&oacute;ria:</strong> Gerar ASOs e relat&oacute;rios para fins de fiscaliza&ccedil;&atilde;o e defesa trabalhista</li>
+		</ul>
+		<h2>
+			3. Rela&ccedil;&atilde;o entre PGR e PCMSO</h2>
+		<blockquote>
+			<p>
+				<strong>Princ&iacute;pio da integra&ccedil;&atilde;o:</strong> O PGR (Programa de Gerenciamento de Riscos - NR-9) &eacute; a base t&eacute;cnica para elabora&ccedil;&atilde;o do PCMSO. Os riscos identificados no invent&aacute;rio do PGR determinam quais exames complementares e periodicidades devem ser adotados no PCMSO.</p>
+		</blockquote>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Aspecto</th>
+					<th>
+						PGR (NR-9)</th>
+					<th>
+						PCMSO (NR-7)</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Foco principal</strong></td>
+					<td>
+						Identifica&ccedil;&atilde;o e controle de riscos ambientais e organizacionais</td>
+					<td>
+						Monitoramento da sa&uacute;de individual e coletiva dos trabalhadores</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Respons&aacute;vel t&eacute;cnico</strong></td>
+					<td>
+						Engenheiro de Seguran&ccedil;a ou T&eacute;cnico de Seguran&ccedil;a do Trabalho</td>
+					<td>
+						M&eacute;dico do Trabalho (coordenador do PCMSO)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Produto principal</strong></td>
+					<td>
+						Invent&aacute;rio de riscos + plano de a&ccedil;&atilde;o de controle</td>
+					<td>
+						Programa de exames + ASOs + relat&oacute;rio anual</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Interface obrigat&oacute;ria</strong></td>
+					<td>
+						Deve informar ao PCMSO os riscos que exigem controle m&eacute;dico</td>
+					<td>
+						Deve considerar os riscos do PGR para definir exames e periodicidades</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			4. Tipos de Exames Ocupacionais (NR-7)</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Exame</th>
+					<th>
+						Momento de Realiza&ccedil;&atilde;o</th>
+					<th>
+						Finalidade</th>
+					<th>
+						Periodicidade / Observa&ccedil;&otilde;es</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Admissional</strong></td>
+					<td>
+						Antes do empregado iniciar as atividades</td>
+					<td>
+						Avaliar aptid&atilde;o para a fun&ccedil;&atilde;o; estabelecer baseline de sa&uacute;de</td>
+					<td>
+						Obrigat&oacute;rio para todos os novos empregados</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Peri&oacute;dico</strong></td>
+					<td>
+						Conforme intervalos definidos na NR-7</td>
+					<td>
+						Monitorar altera&ccedil;&otilde;es de sa&uacute;de; detectar precocemente agravos</td>
+					<td>
+						<ul>
+							<li>
+								<strong>Anual:</strong> Trabalhadores expostos a riscos do PGR; menores de 18 e maiores de 45 anos; portadores de doen&ccedil;as cr&ocirc;nicas</li>
+							<li>
+								<strong>Bienal:</strong> Demais trabalhadores, independentemente da idade</li>
+						</ul>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Retorno ao Trabalho</strong></td>
+					<td>
+						Antes de reassumir fun&ccedil;&otilde;es ap&oacute;s afastamento &ge; 30 dias</td>
+					<td>
+						Avaliar condi&ccedil;&otilde;es de retorno seguro &agrave;s atividades</td>
+					<td>
+						<strong>Exce&ccedil;&atilde;o:</strong> Dispensado ap&oacute;s licen&ccedil;a-maternidade (Portaria 6.734/2020)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Mudan&ccedil;a de Risco Ocupacional</strong></td>
+					<td>
+						Antes da data da mudan&ccedil;a de fun&ccedil;&atilde;o ou exposi&ccedil;&atilde;o a novos riscos</td>
+					<td>
+						Verificar aptid&atilde;o para os novos riscos ocupacionais</td>
+					<td>
+						Obrigat&oacute;rio quando houver altera&ccedil;&atilde;o significativa nos riscos da fun&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Demissional</strong></td>
+					<td>
+						At&eacute; 10 dias contados do t&eacute;rmino do contrato</td>
+					<td>
+						Documentar estado de sa&uacute;de ao t&eacute;rmino do v&iacute;nculo</td>
+					<td>
+						<strong>Dispensa condicional:</strong>
+						<ul>
+							<li>
+								Grau de risco 1 e 2: se &uacute;ltimo exame cl&iacute;nico h&aacute; &le; 135 dias</li>
+							<li>
+								Grau de risco 3 e 4: se &uacute;ltimo exame cl&iacute;nico h&aacute; &le; 90 dias</li>
+						</ul>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Complementares</strong></td>
+					<td>
+						Conforme indica&ccedil;&atilde;o do PGR ou achados cl&iacute;nicos</td>
+					<td>
+						Investigar especificamente riscos ou condi&ccedil;&otilde;es identificadas</td>
+					<td>
+						Obrigat&oacute;rios quando:
+						<ul>
+							<li>
+								PGR indicar necessidade de preven&ccedil;&atilde;o imediata</li>
+							<li>
+								Exposi&ccedil;&atilde;o acima dos limites da NR-9</li>
+							<li>
+								PGR classificar risco com indica&ccedil;&atilde;o de exame espec&iacute;fico</li>
+						</ul>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. Atestado de Sa&uacute;de Ocupacional (ASO)</h2>
+		<h3>
+			5.1. Conceito e Finalidade</h3>
+		<p>
+			O <strong>ASO</strong> &eacute; o documento m&eacute;dico obrigat&oacute;rio emitido ap&oacute;s cada exame cl&iacute;nico ocupacional, atestando a aptid&atilde;o do trabalhador para a fun&ccedil;&atilde;o e registrando os exames realizados.</p>
+		<h3>
+			5.2. Conte&uacute;do M&iacute;nimo Obrigat&oacute;rio (NR-7)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Campo do ASO</th>
+					<th>
+						Descri&ccedil;&atilde;o T&eacute;cnica</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Identifica&ccedil;&atilde;o da empresa</strong></td>
+					<td>
+						Raz&atilde;o social e CNPJ ou CAEPF do estabelecimento</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Identifica&ccedil;&atilde;o do trabalhador</strong></td>
+					<td>
+						Nome completo, CPF e fun&ccedil;&atilde;o/cargo ocupado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Riscos ocupacionais</strong></td>
+					<td>
+						Descri&ccedil;&atilde;o dos perigos/fatores de risco do PGR que exigem controle m&eacute;dico, ou declara&ccedil;&atilde;o de inexist&ecirc;ncia</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Exames realizados</strong></td>
+					<td>
+						Rela&ccedil;&atilde;o dos exames cl&iacute;nicos e complementares com respectivas datas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Conclus&atilde;o de aptid&atilde;o</strong></td>
+					<td>
+						Defini&ccedil;&atilde;o clara: <strong>APTO</strong> ou <strong>INAPTO</strong> para a fun&ccedil;&atilde;o espec&iacute;fica</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Identifica&ccedil;&atilde;o do m&eacute;dico coordenador</strong></td>
+					<td>
+						Nome e CRM do m&eacute;dico respons&aacute;vel pelo PCMSO (se houver)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Identifica&ccedil;&atilde;o do m&eacute;dico examinador</strong></td>
+					<td>
+						Nome, CRM, data, assinatura e carimbo do m&eacute;dico que realizou o exame</td>
+				</tr>
+			</tbody>
+		</table>
+		<blockquote>
+			<p>
+				<strong>Entrega obrigat&oacute;ria:</strong> Uma via do ASO deve ser entregue ao trabalhador, mediante recibo. A empresa deve manter arquivo digital ou f&iacute;sico por no m&iacute;nimo 20 anos.</p>
+		</blockquote>
+		<h2>
+			6. Responsabilidades e Custos</h2>
+		<h3>
+			6.1. Responsabilidade T&eacute;cnica</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Atividade</th>
+					<th>
+						Respons&aacute;vel</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Elabora&ccedil;&atilde;o do PCMSO</strong></td>
+					<td>
+						M&eacute;dico do Trabalho</td>
+					<td>
+						Deve considerar os riscos identificados no PGR</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Coordena&ccedil;&atilde;o do programa</strong></td>
+					<td>
+						M&eacute;dico do Trabalho (coordenador)</td>
+					<td>
+						Empresa pode terceirizar o servi&ccedil;o m&eacute;dico</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Realiza&ccedil;&atilde;o dos exames</strong></td>
+					<td>
+						M&eacute;dico examinador (qualquer especialidade)</td>
+					<td>
+						Exames complementares exigem profissional habilitado na &aacute;rea</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Emiss&atilde;o do ASO</strong></td>
+					<td>
+						M&eacute;dico que realizou o exame cl&iacute;nico</td>
+					<td>
+						Deve conter todos os requisitos da NR-7</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Implementa&ccedil;&atilde;o e custeio</strong></td>
+					<td>
+						Empregador</td>
+					<td>
+						Custos dos exames s&atilde;o sempre de responsabilidade da empresa</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			6.2. Obrigatoriedade de Ades&atilde;o</h3>
+		<p>
+			O PCMSO &eacute; obrigat&oacute;rio para:</p>
+		<ul>
+			<li>
+				Todas as empresas que admitam trabalhadores como empregados (regime CLT)</li>
+			<li>
+				&Oacute;rg&atilde;os da administra&ccedil;&atilde;o p&uacute;blica direta e indireta</li>
+			<li>
+				Cooperativas de trabalho com pessoal assalariado</li>
+		</ul>
+		<p>
+			<strong>Exce&ccedil;&otilde;es (dispensa do PCMSO completo):</strong></p>
+		<ul>
+			<li>
+				MEI, ME e EPP de grau de risco 1 ou 2</li>
+			<li>
+				Que declararem <strong>n&atilde;o possuir riscos f&iacute;sicos, qu&iacute;micos ou biol&oacute;gicos</strong></li>
+			<li>
+				Nestes casos: manter apenas invent&aacute;rio simplificado de riscos ergon&ocirc;micos e de acidente</li>
+		</ul>
+		<h2>
+			7. Penalidades por Descumprimento</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de San&ccedil;&atilde;o</th>
+					<th>
+						Base Legal</th>
+					<th>
+						Impacto Pr&aacute;tico</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Multa administrativa</strong></td>
+					<td>
+						Art. 201, CLT + Portaria MTE 1.113/2023</td>
+					<td>
+						Valores progressivos por infra&ccedil;&atilde;o; reincid&ecirc;ncia agrava penalidade</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Embargo ou Interdi&ccedil;&atilde;o</strong></td>
+					<td>
+						Art. 161, CLT</td>
+					<td>
+						Paralisa&ccedil;&atilde;o de atividades at&eacute; regulariza&ccedil;&atilde;o do PCMSO</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Responsabilidade civil</strong></td>
+					<td>
+						Arts. 186 e 927, C&oacute;digo Civil</td>
+					<td>
+						Indeniza&ccedil;&atilde;o por danos em caso de doen&ccedil;a ocupacional n&atilde;o detectada</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Responsabilidade previdenci&aacute;ria</strong></td>
+					<td>
+						Art. 121, Lei 8.213/91</td>
+					<td>
+						Agravamento de benef&iacute;cio acident&aacute;rio por falta de monitoramento</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>&Ocirc;nus processual</strong></td>
+					<td>
+						S&uacute;mula 338, TST</td>
+					<td>
+						Invers&atilde;o do &ocirc;nus da prova em a&ccedil;&atilde;o trabalhista por aus&ecirc;ncia de ASO</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. PCMSO e eSocial: Evento S-2220</h2>
+		<h3>
+			8.1. Conceito do Evento</h3>
+		<p>
+			O evento <strong>S-2220 - Monitoramento da Sa&uacute;de do Trabalhador</strong> &eacute; o instrumento de comunica&ccedil;&atilde;o ao eSocial dos exames ocupacionais realizados, integrando o PCMSO &agrave; escritura&ccedil;&atilde;o fiscal digital.</p>
+		<h3>
+			8.2. Informa&ccedil;&otilde;es Obrigat&oacute;rias no S-2220</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Campo eSocial</th>
+					<th>
+						Correspond&ecirc;ncia no ASO/PCMSO</th>
+					<th>
+						Prazo de Envio</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>tpExame</strong></td>
+					<td>
+						Tipo de exame (admissional, peri&oacute;dico, retorno, mudan&ccedil;a, demissional)</td>
+					<td>
+						At&eacute; o dia 15 do m&ecirc;s subsequente ao da realiza&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>dtExame</strong></td>
+					<td>
+						Data de realiza&ccedil;&atilde;o do exame cl&iacute;nico</td>
+					<td>
+						Conforme ASO</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>indApto</strong></td>
+					<td>
+						Conclus&atilde;o de aptid&atilde;o (1=Apto, 2=Inapto)</td>
+					<td>
+						Conforme ASO</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>resExame</strong></td>
+					<td>
+						Resultado dos exames complementares (se houver)</td>
+					<td>
+						Quando aplic&aacute;vel</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>medResp</strong></td>
+					<td>
+						CRM e UF do m&eacute;dico examinador</td>
+					<td>
+						Conforme ASO</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>cpfMed</strong></td>
+					<td>
+						CPF do m&eacute;dico coordenador do PCMSO (se houver)</td>
+					<td>
+						Opcional, mas recomendado</td>
+				</tr>
+			</tbody>
+		</table>
+		<blockquote>
+			<p>
+				<strong>Aten&ccedil;&atilde;o:</strong> O n&atilde;o envio ou envio incorreto do S-2220 pode gerar inconsist&ecirc;ncias na fiscaliza&ccedil;&atilde;o cruzada entre MTE, Receita Federal e INSS, al&eacute;m de dificultar a comprova&ccedil;&atilde;o de conformidade em auditorias.</p>
+		</blockquote>
+		<h2>
+			ERP/Compliance</h2>
+		<h2>
+			Checklist de Conformidade PCMSO para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Exame peri&oacute;dico em atraso</strong></td>
+					<td>
+						Alerta sist&ecirc;mico 30 dias antes do vencimento; bloquear acesso a fun&ccedil;&otilde;es de risco se exame pendente</td>
+					<td>
+						Multa do MTE + nulidade de dispensa + passivo por doen&ccedil;a ocupacional n&atilde;o detectada</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>ASO sem conte&uacute;do m&iacute;nimo obrigat&oacute;rio</strong></td>
+					<td>
+						Validar campos obrigat&oacute;rios antes de considerar ASO emitido; exigir assinatura digital do m&eacute;dico</td>
+					<td>
+						Nulidade do documento + &ocirc;nus da prova invertido em a&ccedil;&atilde;o trabalhista</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Exame demissional dispensado indevidamente</strong></td>
+					<td>
+						Validar grau de risco da empresa e data do &uacute;ltimo exame cl&iacute;nico antes de permitir dispensa</td>
+					<td>
+						Autua&ccedil;&atilde;o por descumprimento da NR-7 + presun&ccedil;&atilde;o de doen&ccedil;a ocupacional</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Evento S-2220 n&atilde;o enviado ou incorreto</strong></td>
+					<td>
+						Integrar m&oacute;dulo de PCMSO com gera&ccedil;&atilde;o autom&aacute;tica do S-2220; validar consist&ecirc;ncia antes do envio</td>
+					<td>
+						Inconsist&ecirc;ncia fiscal + dificuldade de comprova&ccedil;&atilde;o em auditoria cruzada</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>PCMSO n&atilde;o integrado ao PGR</strong></td>
+					<td>
+						Exigir v&iacute;nculo entre riscos do PGR e exames do PCMSO no cadastro do programa</td>
+					<td>
+						Programa desconexo + inefic&aacute;cia preventiva + autua&ccedil;&atilde;o por descumprimento da NR-7</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			Regras de Neg&oacute;cio para Valida&ccedil;&atilde;o Automatizada (Exemplo Conceitual)</h2>
+		<pre>
+<code># Exemplo de l&oacute;gica para gest&atilde;o do PCMSO no ERP
+
+class GestaoPCMSO:    
+    def calcular_periodicidade_exame(self, empregado, pgr_riscos, grau_risco_empresa):
+        &quot;&quot;&quot;
+        Define periodicidade do exame peri&oacute;dico conforme NR-7.
+        Retorna dias at&eacute; pr&oacute;ximo exame obrigat&oacute;rio.
+        &quot;&quot;&quot;
+        # Regras de anualidade (obrigat&oacute;rio exame anual)
+        if (empregado.idade &lt; 18 or 
+            empregado.idade &gt; 45 or 
+            empregado.tem_doenca_cronica or 
+            any(risco.exige_controle_medico for risco in pgr_riscos)):
+            return 365  # anual
+        
+        # Demais casos: bienal
+        return 730  # bienal
+    
+    def validar_exame_demissional(self, empregado, data_desligamento, grau_risco):
+        &quot;&quot;&quot;
+        Valida se exame demissional pode ser dispensado conforme NR-7.
+        &quot;&quot;&quot;
+        # Buscar &uacute;ltimo exame cl&iacute;nico ocupacional
+        ultimo_exame = empregado.ultimos_exames_clinicos().first()
+        
+        if not ultimo_exame:
+            return {&quot;dispensavel&quot;: False, &quot;motivo&quot;: &quot;Nenhum exame cl&iacute;nico anterior registrado&quot;}
+        
+        # Definir prazo conforme grau de risco
+        prazos_dispensa = {1: 135, 2: 135, 3: 90, 4: 90}
+        prazo_dias = prazos_dispensa.get(grau_risco, 90)  # padr&atilde;o 90 dias
+        
+        dias_desde_exame = (data_desligamento - ultimo_exame.data).days
+        
+        if dias_desde_exame &lt;= prazo_dias:
+            return {
+                &quot;dispensavel&quot;: True,
+                &quot;motivo&quot;: f&quot;&Uacute;ltimo exame h&aacute; {dias_desde_exame} dias (prazo: {prazo_dias})&quot;,
+                &quot;ultimo_exame&quot;: ultimo_exame.data.isoformat()
+            }
+        
+        return {
+            &quot;dispensavel&quot;: False,
+            &quot;motivo&quot;: f&quot;&Uacute;ltimo exame h&aacute; {dias_desde_exame} dias (prazo m&aacute;ximo: {prazo_dias})&quot;,
+            &quot;acao&quot;: &quot;Agendar exame demissional imediatamente&quot;
+        }
+    
+    def gerar_evento_s2220(self, exame_ocupacional):
+        &quot;&quot;&quot;
+        Gera estrutura do evento S-2220 do eSocial para exame realizado.
+        &quot;&quot;&quot;
+        return {
+            &quot;ideEmpregador&quot;: {
+                &quot;tpInsc&quot;: &quot;1&quot;,  # CNPJ
+                &quot;nrInsc&quot;: exame_ocupacional.empresa.cnpj
+            },
+            &quot;cpfTrabalhador&quot;: exame_ocupacional.empregado.cpf,
+            &quot;tpExame&quot;: self._mapear_tipo_exame(exame_ocupacional.tipo),
+            &quot;dtExame&quot;: exame_ocupacional.data_realizacao.isoformat(),
+            &quot;indApto&quot;: &quot;1&quot; if exame_ocupacional.aptidao == &quot;APTO&quot; else &quot;2&quot;,
+            &quot;resExame&quot;: exame_ocupacional.resultado_complementar or &quot;&quot;,
+            &quot;medResp&quot;: {
+                &quot;nrCRM&quot;: exame_ocupacional.medico_examinador.crm,
+                &quot;ufCRM&quot;: exame_ocupacional.medico_examinador.uf_crm
+            },
+            &quot;cpfMed&quot;: exame_ocupacional.medico_coordenador.cpf if exame_ocupacional.medico_coordenador else None
+        }
+    
+    def _mapear_tipo_exame(self, tipo_interno):
+        &quot;&quot;&quot;Mapeia tipo interno para c&oacute;digo eSocial.&quot;&quot;&quot;
+        mapeamento = {
+            &quot;admissional&quot;: &quot;1&quot;,
+            &quot;periodico&quot;: &quot;2&quot;, 
+            &quot;retorno_trabalho&quot;: &quot;3&quot;,
+            &quot;mudanca_risco&quot;: &quot;4&quot;,
+            &quot;demissional&quot;: &quot;5&quot;
+        }
+        return mapeamento.get(tipo_interno, &quot;9&quot;)  # 9 = outros
+    
+    def gerar_alertas_pcms(self, empresa, data_referencia=None):
+        &quot;&quot;&quot;
+        Gera lista de empregados com exames pendentes ou pr&oacute;ximos do vencimento.
+        &quot;&quot;&quot;
+        if data_referencia is None:
+            data_referencia = date.today()
+        
+        alertas = []
+        for empregado in empresa.empregados_ativos:
+            proximo_vencimento = self._calcular_proximo_exame(empregado, empresa.pgr, empresa.grau_risco)
+            dias_restantes = (proximo_vencimento - data_referencia).days
+            
+            if dias_restantes &lt;= 30:  # Alerta com 30 dias de anteced&ecirc;ncia
+                alertas.append({
+                    &quot;empregado&quot;: empregado.nome,
+                    &quot;cpf&quot;: empregado.cpf,
+                    &quot;funcao&quot;: empregado.funcao,
+                    &quot;tipo_exame&quot;: self._definir_tipo_proximo_exame(empregado),
+                    &quot;data_vencimento&quot;: proximo_vencimento.isoformat(),
+                    &quot;dias_restantes&quot;: dias_restantes,
+                    &quot;urgencia&quot;: &quot;ALTA&quot; if dias_restantes &lt;= 7 else &quot;MEDIA&quot;
+                })
+        
+        return sorted(alertas, key=lambda x: x[&quot;dias_restantes&quot;])</code></pre>
+		<h2>
+			11. Refer&ecirc;ncias Normativas Consolidadas</h2>
+		<ul>
+			<li>
+				<strong>NR-7 (Portaria MTE 3.214/1978 + atualiza&ccedil;&otilde;es):</strong> Texto integral com anexos</li>
+			<li>
+				<strong>CLT:</strong> Arts. 168-169 (exames m&eacute;dicos obrigat&oacute;rios)</li>
+			<li>
+				<strong>Lei 8.213/1991:</strong> Arts. 19-21 (nexo causal trabalho-doen&ccedil;a)</li>
+			<li>
+				<strong>Portaria MTE 6.734/2020:</strong> Altera NR-7 (dispensa de exame de retorno ap&oacute;s parto)</li>
+			<li>
+				<strong>NR-9:</strong> PGR - interface obrigat&oacute;ria com PCMSO</li>
+			<li>
+				<strong>NR-4:</strong> SESMT - dimensionamento de equipe m&eacute;dica</li>
+			<li>
+				<strong>Manual do eSocial - S-2220:</strong> Especifica&ccedil;&otilde;es t&eacute;cnicas do evento de monitoramento da sa&uacute;de</li>
+		</ul>
+		<h2>
+			12. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Finalidade</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>NR-7 Atualizada</strong></td>
+					<td>
+						Acessar texto integral da norma com anexos</td>
+					<td>
+						https://www.gov.br/trabalho-e-previdencia/pt-br/composicao/orgaos-especificos/secretaria-de-trabalho/inspecao/seguranca-e-saude-no-trabalho/normas-regulamentadoras/nr-07-atualizada-2022.pdf</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria 6.734/2020</strong></td>
+					<td>
+						Consultar altera&ccedil;&otilde;es sobre exame de retorno ap&oacute;s parto</td>
+					<td>
+						https://www.in.gov.br/en/web/dou/-/portaria-n-6.734-de-9-de-marco-de-2020-247886194</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Manual eSocial - S-2220</strong></td>
+					<td>
+						Documenta&ccedil;&atilde;o t&eacute;cnica do evento de monitoramento da sa&uacute;de</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-0-consolidada-ate-a-no-s-1-0-08-2021.pdf</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT Consolidada</strong></td>
+					<td>
+						Consultar Arts. 168-169 sobre exames m&eacute;dicos</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>NR-9 (PGR)</strong></td>
+					<td>
+						Interface obrigat&oacute;ria com PCMSO</td>
+					<td>
+						https://www.gov.br/trabalho-e-previdencia/pt-br/composicao/orgaos-especificos/secretaria-de-trabalho/inspecao/seguranca-e-saude-no-trabalho/normas-regulamentadoras/nr-09-atualizada-2021-com-anexos-vibra-e-calor.pdf</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			13. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<blockquote>
+			<p>
+				O PCMSO &eacute; um dos pilares da conformidade em sa&uacute;de ocupacional. Para escrit&oacute;rios que atendem empresas do Simples Nacional, recomenda-se:</p>
+			<ul>
+				<li>
+					(i) parametrizar no ERP m&oacute;dulo de PCMSO integrado ao PGR, com c&aacute;lculo autom&aacute;tico de periodicidade de exames conforme NR-7;</li>
+				<li>
+					(ii) implementar alertas de vencimento com escalonamento de urg&ecirc;ncia (30/15/7 dias);</li>
+				<li>
+					(iii) validar conte&uacute;do m&iacute;nimo do ASO antes de considerar exame conclu&iacute;do;</li>
+				<li>
+					(iv) automatizar gera&ccedil;&atilde;o e envio do evento S-2220 do eSocial; e (v) manter hist&oacute;rico imut&aacute;vel de exames para fins de auditoria e defesa trabalhista. A automa&ccedil;&atilde;o dessas rotinas transforma obriga&ccedil;&atilde;o legal em diferencial consultivo, reduzindo passivos e fortalecendo a governan&ccedil;a em SST.</li>
+			</ul>
+		</blockquote>
+		<h2>
+			14. Fluxograma Decis&oacute;rio: Gest&atilde;o do PCMSO</h2>
+		<pre>
+<code>IN&Iacute;CIO: Cadastro de novo empregado ou altera&ccedil;&atilde;o de fun&ccedil;&atilde;o
+│
+├─► Consultar PGR da empresa para identificar riscos ocupacionais
+│   │
+│   ├─► Existem riscos que exigem controle m&eacute;dico?
+│   │   │
+│   │   ├─► SIM &rarr; Incluir exames complementares no PCMSO do empregado
+│   │   │   ├─► Definir periodicidade conforme risco e perfil do trabalhador
+│   │   │   └─► Registrar no sistema com v&iacute;nculo ao invent&aacute;rio do PGR
+│   │   │
+│   │   └─► N&Atilde;O &rarr; Manter exames b&aacute;sicos (cl&iacute;nico + complementares padr&atilde;o)
+│   │
+│   └─► Definir tipo de exame conforme momento:
+│       │
+│       ├─► Admissional &rarr; Realizar antes do in&iacute;cio das atividades
+│       ├─► Peri&oacute;dico &rarr; Agendar conforme periodicidade calculada
+│       ├─► Retorno ao trabalho &rarr; Agendar se afastamento &ge; 30 dias
+│       │   ├─► &Eacute; licen&ccedil;a-maternidade? &rarr; Dispensar exame (Port. 6.734/2020)
+│       │   └─► Demais casos &rarr; Exame obrigat&oacute;rio antes do retorno
+│       ├─► Mudan&ccedil;a de risco &rarr; Realizar antes da nova exposi&ccedil;&atilde;o
+│       └─► Demissional &rarr; Validar dispensa conforme grau de risco e &uacute;ltimo exame
+│           ├─► Grau 1-2 e &uacute;ltimo exame &le; 135 dias? &rarr; Dispensar
+│           ├─► Grau 3-4 e &uacute;ltimo exame &le; 90 dias? &rarr; Dispensar
+│           └─► Demais casos &rarr; Exame obrigat&oacute;rio at&eacute; 10 dias ap&oacute;s rescis&atilde;o
+│
+├─► Ap&oacute;s realiza&ccedil;&atilde;o do exame:
+│   │
+│   ├─► M&eacute;dico emite ASO com conte&uacute;do m&iacute;nimo obrigat&oacute;rio?
+│   │   ├─► SIM &rarr; Registrar no sistema com assinatura digital
+│   │   │   ├─► Entregar via ao empregado (recibo digital)
+│   │   │   ├─► Atualizar status de conformidade do empregado
+│   │   │   └─► Gerar evento S-2220 para envio ao eSocial
+│   │   │
+│   │   └─► N&Atilde;O &rarr; Bloquear conclus&atilde;o; exigir regulariza&ccedil;&atilde;o do ASO
+│   │
+│   └─► Exame indicou inaptid&atilde;o?
+│       ├─► SIM &rarr; Acionar processo de afastamento/readapta&ccedil;&atilde;o
+│       │   ├─► Comunicar empregador e empregado
+│       │   ├─► Vincular a benef&iacute;cio previdenci&aacute;rio se aplic&aacute;vel
+│       │   └─► Registrar no hist&oacute;rico m&eacute;dico do empregado
+│       │
+│       └─► N&Atilde;O &rarr; Manter empregado apto; agendar pr&oacute;ximo exame peri&oacute;dico
+│
+├─► Monitoramento cont&iacute;nuo:
+│   │
+│   ├─► Gerar alertas de vencimento (30/15/7 dias antes)
+│   ├─► Atualizar relat&oacute;rio anual do PCMSO (obrigat&oacute;rio)
+│   ├─► Integrar indicadores ao dashboard de conformidade em SST
+│   └─► Manter arquivo digital de ASOs por 20 anos (prazo prescricional)
+│
+└─► Gerar relat&oacute;rio executivo mensal:
+    ├─► % de empregados com exames em dia
+    ├─► Pr&oacute;ximos vencimentos por urg&ecirc;ncia
+    ├─► Exames complementares indicados x realizados
+    ├─► Eventos S-2220 enviados x pendentes
+    └─► Inconsist&ecirc;ncias detectadas x resolvidas
+    │
+    └─► Integrar com m&oacute;dulos de Folha, eSocial e Auditoria do ERP</code></pre>
+		<h2>
+			15. Gloss&aacute;rio T&eacute;cnico do PCMSO</h2>
+		<dl>
+			<dt>
+				<strong>ASO:&nbsp;</strong>Atestado de Sa&uacute;de Ocupacional: documento m&eacute;dico obrigat&oacute;rio emitido ap&oacute;s cada exame cl&iacute;nico, atestando aptid&atilde;o para a fun&ccedil;&atilde;o.</dt>
+			<dt>
+				<strong>Exame Complementar:&nbsp;</strong>Exame espec&iacute;fico (audiometria, espirometria, acuidade visual, etc.) indicado quando o PGR identifica risco que exige monitoramento m&eacute;dico especializado.</dt>
+			<dt>
+				<strong>Controle M&eacute;dico:&nbsp;</strong>Conjunto de medidas preventivas e de monitoramento da sa&uacute;de, definidas no PCMSO com base nos riscos identificados no PGR.</dt>
+			<dt>
+				<strong>Relat&oacute;rio Anual do PCMSO:&nbsp;</strong>Documento s&iacute;ntese elaborado pelo m&eacute;dico coordenador, contendo an&aacute;lise cr&iacute;tica dos dados de sa&uacute;de coletiva da empresa e recomenda&ccedil;&otilde;es para o pr&oacute;ximo per&iacute;odo.</dt>
+			<dt>
+				<strong>Nexo T&eacute;cnico Epidemiol&oacute;gico Previdenci&aacute;rio (NTEP):&nbsp;</strong>Mecanismo administrativo que presume nexo causal entre doen&ccedil;a e trabalho com base na rela&ccedil;&atilde;o CBO x CID; o PCMSO bem documentado &eacute; essencial para contestar presun&ccedil;&otilde;es indevidas.</dt>
+		</dl>
+</div>
+
+{% endblock titudos %}

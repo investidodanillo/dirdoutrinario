@@ -1,0 +1,28 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\base.html-->
+{% extends 'retencoes/retencoes_base.html' %}
+{% load static %}
+
+{% block conteudox %}
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="row">
+  <!-- Menu lateral -->
+  <div class="col-3 col-s-3 menu">
+    <ul>        
+      <li><a class="nav-link" href="{% url 'retencoes:Obrigacoes_Introducao_I' %}">Obrigações I</a></li>     
+      <li><a class="nav-link" href="{% url 'retencoes:Obrigacoes_Introducao_II' %}">Obrigações II</a></li>
+      <li><a class="nav-link" href="{% url 'retencoes:EfdReinf_I' %}">EFD-Reinf I</a></li>
+      <li><a class="nav-link" href="#">eSocial I</a></li>
+      <li><a class="nav-link" href="#">DCTFWeb</a></li>    
+      <li><a class="nav-link" href="{% url 'retencoes:dirf_I' %}">DIRF 2026</a></li>  
+    </ul>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div class="col-6 col-s-9">
+    {% block titudos %}
+    {% endblock titudos %}
+  </div>
+</div>
+
+{% endblock conteudox %}

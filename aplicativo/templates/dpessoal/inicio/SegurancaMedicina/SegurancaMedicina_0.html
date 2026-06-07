@@ -1,0 +1,720 @@
+{% extends 'dpessoal/inicio/SegurancaMedicina/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+    <p>
+			&Eacute; necess&aacute;rio alinhar melhor com&nbsp; <a class="nav-link menu-item" href="{% url 'dp:conceitosdp_6' %}">SEGURANÇA E MEDICINA</a></p>
+		
+<h1>
+			Seguran&ccedil;a e Medicina do Trabalho: Fundamentos, Normas e Conformidade Operacional</h1>
+		 
+			<p>
+				<strong>Nota t&eacute;cnica:</strong> A Seguran&ccedil;a e Medicina do Trabalho constituem conjunto integrado de normas, procedimentos e medidas preventivas destinadas a preservar a integridade f&iacute;sica e mental do trabalhador, reduzir acidentes e doen&ccedil;as ocupacionais, e garantir conformidade com o ordenamento jur&iacute;dico brasileiro. A observ&acirc;ncia das Normas Regulamentadoras (NRs) &eacute; obrigat&oacute;ria para todas as empresas regidas pela CLT.</p>
+		 
+		<h2>
+			1. Conceitos Fundamentais</h2>
+		<h3>
+			1.1. Medicina do Trabalho</h3>
+		<p>
+			Ramo da sa&uacute;de ocupacional focado na <strong>preven&ccedil;&atilde;o, diagn&oacute;stico e reabilita&ccedil;&atilde;o</strong> de agravos &agrave; sa&uacute;de relacionados ao trabalho.</p>
+		<ul>
+			<li>
+				<strong>Objetivo:</strong> Manter a capacidade laborativa e reduzir absente&iacute;smo por causas m&eacute;dicas</li>
+			<li>
+				<strong>Instrumentos:</strong> Exames ocupacionais (admissional, peri&oacute;dico, retorno, mudan&ccedil;a de fun&ccedil;&atilde;o, demissional), PCMSO, ASO</li>
+			<li>
+				<strong>Abordagem:</strong> Vigil&acirc;ncia epidemiol&oacute;gica, promo&ccedil;&atilde;o da sa&uacute;de, ergonomia cognitiva</li>
+		</ul>
+		<h3>
+			1.2. Seguran&ccedil;a do Trabalho</h3>
+		<p>
+			Conjunto de medidas t&eacute;cnicas, administrativas e educacionais para <strong>prevenir acidentes</strong> e controlar riscos inerentes &agrave;s condi&ccedil;&otilde;es de instala&ccedil;&atilde;o e opera&ccedil;&atilde;o.</p>
+		<ul>
+			<li>
+				<strong>Objetivo:</strong> Eliminar ou neutralizar riscos f&iacute;sicos, qu&iacute;micos, biol&oacute;gicos, ergon&ocirc;micos e de acidentes</li>
+			<li>
+				<strong>Instrumentos:</strong> EPIs, EPCs, PGR, an&aacute;lise de risco, treinamento, inspe&ccedil;&otilde;es, CIPA</li>
+			<li>
+				<strong>Abordagem:</strong> Engenharia de seguran&ccedil;a, gest&atilde;o de riscos, cultura preventiva</li>
+		</ul>
+		<h2>
+			2. Marco Legal e Normativo</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Objeto Principal</th>
+					<th>
+						Aplicabilidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CF/88, Art. 7&ordm;, XXII</strong></td>
+					<td>
+						Direito fundamental &agrave; redu&ccedil;&atilde;o dos riscos inerentes ao trabalho</td>
+					<td>
+						Todos os trabalhadores urbanos e rurais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT, Arts. 154-201</strong></td>
+					<td>
+						Disposi&ccedil;&otilde;es gerais sobre seguran&ccedil;a e medicina do trabalho</td>
+					<td>
+						Empresas regidas pela CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria MTE 3.214/1978</strong></td>
+					<td>
+						Aprova as Normas Regulamentadoras (NRs)</td>
+					<td>
+						Obrigat&oacute;rio para todas as empresas com empregados CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei 8.213/1991</strong></td>
+					<td>
+						Conceito de acidente de trabalho e benef&iacute;cios previdenci&aacute;rios</td>
+					<td>
+						Segurados do RGPS</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>NR-1 a NR-37</strong></td>
+					<td>
+						Normas t&eacute;cnicas espec&iacute;ficas por tema/setor</td>
+					<td>
+						Conforme atividade econ&ocirc;mica e grau de risco</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. Estrutura Organizacional Obrigat&oacute;ria</h2>
+		<h3>
+			3.1. SESMT - Servi&ccedil;o Especializado em Engenharia de Seguran&ccedil;a e em Medicina do Trabalho (NR-4)</h3>
+		<p>
+			Equipe multidisciplinar obrigat&oacute;ria conforme grau de risco e n&uacute;mero de empregados.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Grau de Risco</th>
+					<th>
+						N&ordm; de Empregados</th>
+					<th>
+						Composi&ccedil;&atilde;o M&iacute;nima do SESMT</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>1</strong> (baixo risco)</td>
+					<td>
+						&ge; 3.001</td>
+					<td>
+						1 M&eacute;dico do Trabalho + 1 Engenheiro de Seguran&ccedil;a</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>2</strong> (risco m&eacute;dio)</td>
+					<td>
+						&ge; 1.001</td>
+					<td>
+						1 M&eacute;dico + 1 Engenheiro + 1 T&eacute;cnico de Seguran&ccedil;a</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>3</strong> (risco alto)</td>
+					<td>
+						&ge; 251</td>
+					<td>
+						1 M&eacute;dico + 1 Engenheiro + 1 Enfermeiro + 1 T&eacute;cnico + 1 Auxiliar</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>4</strong> (risco muito alto)</td>
+					<td>
+						&ge; 101</td>
+					<td>
+						1 M&eacute;dico + 1 Engenheiro + 1 Enfermeiro + 2 T&eacute;cnicos + 1 Auxiliar</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			3.2. CIPA - Comiss&atilde;o Interna de Preven&ccedil;&atilde;o de Acidentes (NR-5)</h3>
+		<p>
+			Comiss&atilde;o parit&aacute;ria (empregador + empregados) com finalidade preventiva.</p>
+		<ul>
+			<li>
+				<strong>Composi&ccedil;&atilde;o:</strong> Titulares e suplentes eleitos pelos empregados + indicados pelo empregador</li>
+			<li>
+				<strong>Mandato:</strong> 1 ano, permitida uma reelei&ccedil;&atilde;o</li>
+			<li>
+				<strong>Atribui&ccedil;&otilde;es:</strong> Identificar riscos, propor medidas, investigar acidentes, promover treinamentos</li>
+			<li>
+				<strong>Estabilidade:</strong> Membros titulares t&ecirc;m estabilidade provis&oacute;ria de 1 ano ap&oacute;s o mandato (Art. 10, II, &quot;a&quot;, ADCT)</li>
+		</ul>
+		<h2>
+			4. Programas Obrigat&oacute;rios de Gest&atilde;o</h2>
+		<h3>
+			4.1. PCMSO - Programa de Controle M&eacute;dico de Sa&uacute;de Ocupacional (NR-7)</h3>
+		<p>
+			Instrumento de car&aacute;ter preventivo para monitoramento da sa&uacute;de dos trabalhadores.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Exame</th>
+					<th>
+						Momento</th>
+					<th>
+						Finalidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Admissional</strong></td>
+					<td>
+						Antes do in&iacute;cio das atividades</td>
+					<td>
+						Avaliar aptid&atilde;o para a fun&ccedil;&atilde;o; estabelecer baseline de sa&uacute;de</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Peri&oacute;dico</strong></td>
+					<td>
+						Anual, bienal ou conforme risco/idade</td>
+					<td>
+						Monitorar altera&ccedil;&otilde;es de sa&uacute;de; detectar precocemente agravos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Retorno ao Trabalho</strong></td>
+					<td>
+						Ap&oacute;s afastamento &ge; 30 dias por doen&ccedil;a ou acidente</td>
+					<td>
+						Avaliar condi&ccedil;&otilde;es de retorno seguro &agrave;s atividades</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Mudan&ccedil;a de Fun&ccedil;&atilde;o</strong></td>
+					<td>
+						Antes da assumir nova atividade com riscos distintos</td>
+					<td>
+						Verificar aptid&atilde;o para os novos riscos ocupacionais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Demissional</strong></td>
+					<td>
+						At&eacute; 10 dias antes da rescis&atilde;o (ou at&eacute; exame peri&oacute;dico recente)</td>
+					<td>
+						Documentar estado de sa&uacute;de ao t&eacute;rmino do v&iacute;nculo</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.2. PGR - Programa de Gerenciamento de Riscos (NR-1 e NR-9)</h3>
+		<p>
+			Substituiu o PPRA a partir de 2022. Instrumento din&acirc;mico de identifica&ccedil;&atilde;o, avalia&ccedil;&atilde;o e controle de riscos ocupacionais.</p>
+		<ul>
+			<li>
+				<strong>Etapas:</strong>
+				<ol>
+					<li>
+						Levantamento preliminar de perigos</li>
+					<li>
+						Identifica&ccedil;&atilde;o de riscos (f&iacute;sicos, qu&iacute;micos, biol&oacute;gicos, ergon&ocirc;micos, de acidentes)</li>
+					<li>
+						Avalia&ccedil;&atilde;o qualitativa/quantitativa (limites de toler&acirc;ncia, NHO, ACGIH)</li>
+					<li>
+						Plano de a&ccedil;&atilde;o com medidas de controle (coletivas &gt; administrativas &gt; EPI)</li>
+					<li>
+						Monitoramento e revis&atilde;o peri&oacute;dica</li>
+				</ol>
+			</li>
+			<li>
+				<strong>Documenta&ccedil;&atilde;o:</strong> Invent&aacute;rio de riscos, plano de a&ccedil;&atilde;o, cronograma, respons&aacute;veis</li>
+			<li>
+				<strong>Validade:</strong> 2 anos, ou antes se houver altera&ccedil;&atilde;o nos processos ou ambiente</li>
+		</ul>
+		<h2>
+			5. Adicionais de Risco: Insalubridade, Periculosidade e Penosidade</h2>
+		<h3>
+			5.1. Quadro Comparativo</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Aspecto</th>
+					<th>
+						Insalubridade (NR-15)</th>
+					<th>
+						Periculosidade (NR-16)</th>
+					<th>
+						Penosidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Conceito</strong></td>
+					<td>
+						Exposi&ccedil;&atilde;o habitual a agentes nocivos &agrave; sa&uacute;de</td>
+					<td>
+						Exposi&ccedil;&atilde;o permanente a riscos iminentes de vida</td>
+					<td>
+						Trabalho &aacute;rduo, doloroso, de alta exig&ecirc;ncia f&iacute;sica/cognitiva</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Exemplos</strong></td>
+					<td>
+						Ru&iacute;do, calor, produtos qu&iacute;micos, agentes biol&oacute;gicos</td>
+					<td>
+						Inflam&aacute;veis, explosivos, energia el&eacute;trica, viol&ecirc;ncia</td>
+					<td>
+						C&acirc;mara frigor&iacute;fica, esfor&ccedil;o extremo, precis&atilde;o visual intensa</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Percentual</strong></td>
+					<td>
+						10%, 20% ou 40% sobre sal&aacute;rio m&iacute;nimo</td>
+					<td>
+						30% sobre sal&aacute;rio contratual</td>
+					<td>
+						Sem previs&atilde;o legal fixa; definido em CCT/ACT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Base de C&aacute;lculo</strong></td>
+					<td>
+						Sal&aacute;rio m&iacute;nimo (S&uacute;mula Vinculante 4, STF)</td>
+					<td>
+						Sal&aacute;rio-base (sem gratifica&ccedil;&otilde;es, PLR, etc.)</td>
+					<td>
+						Conforme negocia&ccedil;&atilde;o coletiva</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Cumulatividade</strong></td>
+					<td colspan="2">
+						<strong>Vedada</strong> acumula&ccedil;&atilde;o entre si; empregado opta pelo mais favor&aacute;vel (S&uacute;mula 191, TST)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Reflexos</strong></td>
+					<td colspan="3">
+						Integram base de f&eacute;rias, 13&ordm;, FGTS, aviso pr&eacute;vio e horas extras</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.2. Neutraliza&ccedil;&atilde;o ou Redu&ccedil;&atilde;o do Risco</h3>
+		 
+			<p>
+				O adicional de insalubridade <strong>cessar&aacute; ou ser&aacute; reduzido</strong> quando forem adotadas medidas de prote&ccedil;&atilde;o coletiva que eliminem ou neutralizem o risco. A reavalia&ccedil;&atilde;o deve ser feita por laudo t&eacute;cnico peri&oacute;dico.</p>
+		 
+		<h2>
+			6. Acidentes e Doen&ccedil;as Relacionadas ao Trabalho</h2>
+		<h3>
+			6.1. Conceitos e Equipara&ccedil;&atilde;o Legal</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo</th>
+					<th>
+						Conceito</th>
+					<th>
+						Exemplo</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Acidente T&iacute;pico</strong></td>
+					<td>
+						Ocorr&ecirc;ncia s&uacute;bita durante a presta&ccedil;&atilde;o de servi&ccedil;o, causando les&atilde;o</td>
+					<td>
+						Queda, corte, choque el&eacute;trico, fratura</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Doen&ccedil;a Ocupacional</strong></td>
+					<td>
+						Desencadeada por <strong>condi&ccedil;&otilde;es espec&iacute;ficas</strong> do ambiente de trabalho</td>
+					<td>
+						Perda auditiva por ru&iacute;do; dermatite por produtos qu&iacute;micos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Doen&ccedil;a Profissional</strong></td>
+					<td>
+						Desencadeada pelo <strong>exerc&iacute;cio peculiar</strong> da atividade</td>
+					<td>
+						LER/DORT em digitadores; silicose em mineradores</td>
+				</tr>
+			</tbody>
+		</table>
+		 
+			<p>
+				<strong>Equival&ecirc;ncia legal (Art. 21, Lei 8.213/91):</strong> Doen&ccedil;a ocupacional e profissional s&atilde;o equiparadas a acidente de trabalho para efeitos previdenci&aacute;rios e trabalhistas.</p>
+		 
+		<h3>
+			6.2. Acidentes Equiparados</h3>
+		<p>
+			Para fins previdenci&aacute;rios, tamb&eacute;m se consideram acidente de trabalho:</p>
+		<ul>
+			<li>
+				Ocorrido no local e hor&aacute;rio de trabalho, ainda que fora da presta&ccedil;&atilde;o direta</li>
+			<li>
+				Ato de agress&atilde;o, ofensa f&iacute;sica ou sabotagem por terceiro ou colega</li>
+			<li>
+				Ato de imprud&ecirc;ncia, neglig&ecirc;ncia ou imper&iacute;cia do pr&oacute;prio segurado ou de terceiro</li>
+			<li>
+				Desabamento, inunda&ccedil;&atilde;o, inc&ecirc;ndio ou for&ccedil;a maior que cause dano</li>
+			<li>
+				Doen&ccedil;a end&ecirc;mica adquirida em regi&atilde;o de atua&ccedil;&atilde;o, com nexo causal comprovado</li>
+		</ul>
+		<h3>
+			6.3. Exclus&otilde;es</h3>
+		<p>
+			<strong>N&atilde;o se consideram</strong> doen&ccedil;as do trabalho as de car&aacute;ter degenerativo, heredit&aacute;rio ou adquiridas por condi&ccedil;&otilde;es n&atilde;o relacionadas ao labor.</p>
+		<h2>
+			7. Comunica&ccedil;&atilde;o de Acidente de Trabalho (CAT)</h2>
+		<h3>
+			7.1. Obrigatoriedade e Prazos</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Situa&ccedil;&atilde;o</th>
+					<th>
+						Prazo para Emiss&atilde;o</th>
+					<th>
+						Respons&aacute;vel</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Acidente t&iacute;pico com afastamento</strong></td>
+					<td>
+						At&eacute; 1&ordm; dia &uacute;til seguinte ao ocorrido</td>
+					<td>
+						Empregador</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Acidente sem afastamento</strong></td>
+					<td>
+						At&eacute; 15 dias ap&oacute;s o ocorrido</td>
+					<td>
+						Empregador</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Doen&ccedil;a ocupacional/profissional</strong></td>
+					<td>
+						At&eacute; 15 dias ap&oacute;s diagn&oacute;stico ou suspeita</td>
+					<td>
+						Empregador ou m&eacute;dico assistente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>&Oacute;bito</strong></td>
+					<td>
+						Imediato (comunica&ccedil;&atilde;o verbal + CAT em 24h)</td>
+					<td>
+						Empregador, autoridade policial ou familiar</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			7.2. Consequ&ecirc;ncias da N&atilde;o Emiss&atilde;o</h3>
+		<ul>
+			<li>
+				Multa previdenci&aacute;ria progressiva (Art. 121, Lei 8.213/91)</li>
+			<li>
+				Dificuldade de comprova&ccedil;&atilde;o do nexo causal em a&ccedil;&atilde;o trabalhista</li>
+			<li>
+				Responsabilidade criminal do empregador por omiss&atilde;o (Art. 297, CP)</li>
+			<li>
+				Preju&iacute;zo ao trabalhador no acesso a benef&iacute;cios acident&aacute;rios</li>
+		</ul>
+		<h2>
+			8. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Exames do PCMSO em atraso</strong></td>
+					<td>
+						Alerta sist&ecirc;mico 30 dias antes do vencimento; bloquear acesso a fun&ccedil;&otilde;es de risco</td>
+					<td>
+						Multa do MTE + nulidade de dispensa + passivo por doen&ccedil;a ocupacional</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>PGR n&atilde;o atualizado ap&oacute;s altera&ccedil;&atilde;o de processo</strong></td>
+					<td>
+						Exigir revis&atilde;o do PGR antes de cadastrar nova atividade ou equipamento</td>
+					<td>
+						Autua&ccedil;&atilde;o por descumprimento da NR-1 + responsabilidade em acidente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Adicional de risco sem laudo t&eacute;cnico</strong></td>
+					<td>
+						Validar upload de LTCAT/PGR antes de ativar rubrica de adicional na folha</td>
+					<td>
+						Pagamento indevido + glosa em fiscaliza&ccedil;&atilde;o + passivo retroativo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CAT n&atilde;o emitida no prazo</strong></td>
+					<td>
+						Integrar m&oacute;dulo de registro de acidente com gera&ccedil;&atilde;o autom&aacute;tica da CAT (eSocial S-2210)</td>
+					<td>
+						Multa previdenci&aacute;ria + agravamento de benef&iacute;cio + responsabilidade criminal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CIPA sem elei&ccedil;&atilde;o ou atas irregulares</strong></td>
+					<td>
+						Calend&aacute;rio autom&aacute;tico de elei&ccedil;&otilde;es; valida&ccedil;&atilde;o de qu&oacute;rum e documenta&ccedil;&atilde;o</td>
+					<td>
+						Multa do MTE + nulidade de atos da comiss&atilde;o + estabilidade question&aacute;vel</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			9. Regras de Neg&oacute;cio para Valida&ccedil;&atilde;o Automatizada (Exemplo Conceitual)</h2>
+		<pre>
+<code># Exemplo de l&oacute;gica para gest&atilde;o integrada de SST no ERP
+class GestaoSST:
+    
+    def validar_exames_pcms(self, empregado, data_referencia):
+        &quot;&quot;&quot;
+        Valida conformidade dos exames ocupacionais conforme NR-7.
+        Retorna status e a&ccedil;&otilde;es recomendadas.
+        &quot;&quot;&quot;
+        exames = {
+            &quot;admissional&quot;: {&quot;obrigatorio&quot;: empregado.data_admissao, &quot;prazo&quot;: None},
+            &quot;periodico&quot;: {
+                &quot;obrigatorio&quot;: self._calcular_proximo_periodico(empregado),
+                &quot;prazo&quot;: self._definir_periodicidade(empregado.grau_risco, empregado.idade)
+            },
+            &quot;retorno&quot;: {&quot;obrigatorio&quot;: empregado.data_retorno_afastamento, &quot;prazo&quot;: None},
+            &quot;mudanca_funcao&quot;: {&quot;obrigatorio&quot;: empregado.data_mudanca_cargo, &quot;prazo&quot;: None},
+            &quot;demissional&quot;: {
+                &quot;obrigatorio&quot;: empregado.data_desligamento,
+                &quot;prazo&quot;: -10  # at&eacute; 10 dias antes da rescis&atilde;o
+            }
+        }
+        
+        pendencias = []
+        for tipo, regra in exames.items():
+            if regra[&quot;obrigatorio&quot;]:
+                ultimo = empregado.historico_exames.get(tipo)
+                vencido = self._esta_vencido(ultimo, regra[&quot;prazo&quot;], data_referencia)
+                if vencido or not ultimo:
+                    pendencias.append({
+                        &quot;tipo&quot;: tipo,
+                        &quot;status&quot;: &quot;VENCIDO&quot; if vencido else &quot;PENDENTE&quot;,
+                        &quot;acao&quot;: f&quot;Agendar exame {tipo} imediatamente&quot;
+                    })
+        
+        return {
+            &quot;conforme&quot;: len(pendencias) == 0,
+            &quot;pendencias&quot;: pendencias,
+            &quot;bloquear_acesso_risco&quot;: any(p[&quot;tipo&quot;] in [&quot;admissional&quot;, &quot;periodico&quot;] for p in pendencias)
+        }
+    
+    def calcular_adicional_risco(self, empregado, laudo_tecnico, salario_base, salario_minimo):
+        &quot;&quot;&quot;
+        Calcula adicional de insalubridade/periculosidade com regra de n&atilde;o cumulatividade.
+        &quot;&quot;&quot;
+        if not laudo_tecnico or not laudo_tecnico.eh_valido():
+            return {&quot;erro&quot;: &quot;Laudo t&eacute;cnico obrigat&oacute;rio para adicional de risco&quot;}
+        
+        # Calcular insalubridade (se aplic&aacute;vel)
+        valor_insalubridade = 0
+        if laudo_tecnico.grau_insalubridade:
+            percentuais = {&quot;minimo&quot;: 0.10, &quot;medio&quot;: 0.20, &quot;maximo&quot;: 0.40}
+            valor_insalubridade = salario_minimo * percentuais[laudo_tecnico.grau_insalubridade]
+        
+        # Calcular periculosidade (se aplic&aacute;vel)
+        valor_periculosidade = 0
+        if laudo_tecnico.periculosidade:
+            valor_periculosidade = salario_base * 0.30
+        
+        # Regra de n&atilde;o cumulatividade: escolher o mais favor&aacute;vel
+        if valor_insalubridade and valor_periculosidade:
+            if valor_periculosidade &gt;= valor_insalubridade:
+                return {&quot;tipo&quot;: &quot;PERICULOSIDADE&quot;, &quot;valor&quot;: valor_periculosidade, &quot;base&quot;: &quot;salario_contratual&quot;}
+            else:
+                return {&quot;tipo&quot;: f&quot;INSALUBRIDADE_{laudo_tecnico.grau_insalubridade.upper()}&quot;, &quot;valor&quot;: valor_insalubridade, &quot;base&quot;: &quot;salario_minimo&quot;}
+        elif valor_insalubridade:
+            return {&quot;tipo&quot;: f&quot;INSALUBRIDADE_{laudo_tecnico.grau_insalubridade.upper()}&quot;, &quot;valor&quot;: valor_insalubridade, &quot;base&quot;: &quot;salario_minimo&quot;}
+        elif valor_periculosidade:
+            return {&quot;tipo&quot;: &quot;PERICULOSIDADE&quot;, &quot;valor&quot;: valor_periculosidade, &quot;base&quot;: &quot;salario_contratual&quot;}
+        
+        return {&quot;tipo&quot;: None, &quot;valor&quot;: 0}
+    
+    def gerar_cat_automatica(self, acidente):
+        &quot;&quot;&quot;
+        Gera evento S-2210 do eSocial para Comunica&ccedil;&atilde;o de Acidente de Trabalho.
+        &quot;&quot;&quot;
+        return {
+            &quot;tp_acid&quot;: self._classificar_tipo_acidente(acidente),
+            &quot;dat_acid&quot;: acidente.data_ocorrencia.isoformat(),
+            &quot;hr_acid&quot;: acidente.hora_ocorrencia,
+            &quot;desc_acid&quot;: acidente.descricao,
+            &quot;ind_cat_obito&quot;: &quot;S&quot; if acidente.resultou_em_obito else &quot;N&quot;,
+            &quot;ind_acid_transito&quot;: &quot;S&quot; if acidente.foi_transito else &quot;N&quot;,
+            &quot;cod_posto_atend&quot;: acidente.local_atendimento,
+            &quot;prontuario&quot;: acidente.numero_prontuario,
+            &quot;tp_insc_autor&quot;: &quot;1&quot;,  # CPF
+            &quot;nr_insc_autor&quot;: acidente.medico_responsavel.cpf,
+            &quot;dt_atestado&quot;: acidente.data_atestado.isoformat() if acidente.data_atestado else None
+        }</code></pre>
+		<h2>
+			10. Refer&ecirc;ncias Normativas Consolidadas</h2>
+		<ul>
+			<li>
+				<strong>CF/88:</strong> Art. 7&ordm;, XXII (redu&ccedil;&atilde;o de riscos), Art. 200, VIII (compet&ecirc;ncia do SUS)</li>
+			<li>
+				<strong>CLT:</strong> Arts. 154-201 (seguran&ccedil;a e medicina do trabalho)</li>
+			<li>
+				<strong>Portaria MTE 3.214/1978:</strong> Aprova as Normas Regulamentadoras (NRs)</li>
+			<li>
+				<strong>Lei 8.213/1991:</strong> Arts. 19-21 (conceito de acidente de trabalho), Arts. 86-95 (benef&iacute;cios acident&aacute;rios)</li>
+			<li>
+				<strong>NR-1:</strong> Disposi&ccedil;&otilde;es gerais e gerenciamento de riscos ocupacionais</li>
+			<li>
+				<strong>NR-4:</strong> SESMT - Servi&ccedil;o Especializado em Engenharia de Seguran&ccedil;a e em Medicina do Trabalho</li>
+			<li>
+				<strong>NR-5:</strong> CIPA - Comiss&atilde;o Interna de Preven&ccedil;&atilde;o de Acidentes</li>
+			<li>
+				<strong>NR-6:</strong> EPI - Equipamento de Prote&ccedil;&atilde;o Individual</li>
+			<li>
+				<strong>NR-7:</strong> PCMSO - Programa de Controle M&eacute;dico de Sa&uacute;de Ocupacional</li>
+			<li>
+				<strong>NR-9:</strong> PGR - Programa de Gerenciamento de Riscos</li>
+			<li>
+				<strong>NR-15:</strong> Atividades e Opera&ccedil;&otilde;es Insalubres</li>
+			<li>
+				<strong>NR-16:</strong> Atividades e Opera&ccedil;&otilde;es Perigosas</li>
+			<li>
+				<strong>S&uacute;mula Vinculante 4, STF:</strong> Base de c&aacute;lculo do adicional de insalubridade</li>
+			<li>
+				<strong>S&uacute;mula 191, TST:</strong> Veda&ccedil;&atilde;o &agrave; cumula&ccedil;&atilde;o de insalubridade e periculosidade</li>
+		</ul>
+		<h2>
+			11. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		 
+			<p>
+				A gest&atilde;o de Seguran&ccedil;a e Medicina do Trabalho &eacute; um diferencial estrat&eacute;gico para escrit&oacute;rios que atendem empresas do Simples Nacional. Recomenda-se: (i) parametrizar no ERP m&oacute;dulos de PCMSO e PGR com alertas autom&aacute;ticos de vencimento; (ii) integrar c&aacute;lculo de adicionais de risco com valida&ccedil;&atilde;o de laudos t&eacute;cnicos; (iii) automatizar gera&ccedil;&atilde;o da CAT e eventos do eSocial (S-2210, S-2220, S-2230); (iv) manter hist&oacute;rico imut&aacute;vel de exames, treinamentos e ocorr&ecirc;ncias para fins de auditoria; e (v) oferecer relat&oacute;rios de conformidade como servi&ccedil;o consultivo. A automa&ccedil;&atilde;o proativa reduz acidentes, mitiga passivos trabalhistas e previdenci&aacute;rios, e posiciona o escrit&oacute;rio como parceiro de governan&ccedil;a em SST.</p>
+		 
+		<h2>
+			12. Fluxograma Decis&oacute;rio: Gest&atilde;o Integrada de SST</h2>
+		<pre>
+<code>IN&Iacute;CIO: Cadastro de novo empregado ou altera&ccedil;&atilde;o de fun&ccedil;&atilde;o
+│
+├─► Classificar grau de risco da atividade (NR-4)
+│   │
+│   ├─► Definir composi&ccedil;&atilde;o do SESMT obrigat&oacute;ria
+│   ├─► Agendar exames do PCMSO conforme periodicidade
+│   └─► Vincular ao PGR da empresa para identifica&ccedil;&atilde;o de riscos espec&iacute;ficos
+│
+├─► Verificar exist&ecirc;ncia de riscos (insalubridade/periculosidade)
+│   │
+│   ├─► Existe laudo t&eacute;cnico v&aacute;lido (LTCAT/PGR)?
+│   │   │
+│   │   ├─► N&Atilde;O &rarr; Bloquear concess&atilde;o de adicional; exigir avalia&ccedil;&atilde;o pr&eacute;via
+│   │   │
+│   │   └─► SIM &rarr; Calcular adicional conforme regra de n&atilde;o cumulatividade
+│   │       │
+│   │       ├─► Registrar tipo, valor e base de c&aacute;lculo
+│   │       ├─► Integrar &agrave; folha de pagamento com reflexos autom&aacute;ticos
+│   │       └─► Programar reavalia&ccedil;&atilde;o anual do laudo
+│   │
+│   └─► Fornecer EPIs conforme riscos identificados
+│       │
+│       ├─► Validar CA de cada EPI via sistema CAEPI
+│       ├─► Registrar entrega com assinatura digital + v&iacute;nculo a treinamento
+│       └─► Programar alertas de troca conforme vida &uacute;til do equipamento
+│
+├─► Monitorar ocorr&ecirc;ncias (acidentes, doen&ccedil;as, afastamentos)
+│   │
+│   ├─► Ocorreu acidente ou doen&ccedil;a ocupacional?
+│   │   │
+│   │   ├─► SIM &rarr; Gerar CAT autom&aacute;tica (eSocial S-2210) no prazo legal
+│   │   │   ├─► Notificar empregador e empregado
+│   │   │   ├─► Vincular ao benef&iacute;cio previdenci&aacute;rio (B91/B94)
+│   │   │   └─► Atualizar estat&iacute;sticas de sinistralidade
+│   │   │
+│   │   └─► N&Atilde;O &rarr; Manter monitoramento preventivo
+│   │
+│   └─► Atualizar indicadores de conformidade:
+│       ├─► % de exames em dia
+│       ├─► % de EPIs com CA v&aacute;lido
+│       ├─► Tempo m&eacute;dio de emiss&atilde;o de CAT
+│       └─► Taxa de frequ&ecirc;ncia de acidentes
+│
+└─► Gerar relat&oacute;rio mensal de conformidade em SST
+    ├─► Para o empregador: dashboard com alertas e a&ccedil;&otilde;es pendentes
+    ├─► Para o contador: resumo para fechamento fiscal e eSocial
+    ├─► Para auditoria: hist&oacute;rico imut&aacute;vel com trilha de evid&ecirc;ncias
+    └─► Para o trabalhador: extrato de exames, EPIs e direitos
+    │
+    └─► Integrar com m&oacute;dulos de Folha, eSocial e Compliance do ERP</code></pre>
+		<h2>
+			13. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>ASO</strong></dt>
+			<dd>
+				Atestado de Sa&uacute;de Ocupacional: documento emitido ap&oacute;s cada exame do PCMSO, com c&oacute;pia para empregado e arquivo na empresa.</dd>
+			<dt>
+				<strong>LTCAT</strong></dt>
+			<dd>
+				Laudo T&eacute;cnico das Condi&ccedil;&otilde;es Ambientais do Trabalho: documento que avalia exposi&ccedil;&atilde;o a agentes nocivos para fins previdenci&aacute;rios (aposentadoria especial).</dd>
+			<dt>
+				<strong>NHO</strong></dt>
+			<dd>
+				Norma de Higiene Ocupacional: procedimentos t&eacute;cnicos para avalia&ccedil;&atilde;o quantitativa de riscos (ex: NHO-01 para ru&iacute;do).</dd>
+			<dt>
+				<strong>PPRA</strong></dt>
+			<dd>
+				Programa de Preven&ccedil;&atilde;o de Riscos Ambientais: substitu&iacute;do pelo PGR a partir de 2022, mas ainda v&aacute;lido para documentos emitidos anteriormente.</dd>
+			<dt>
+				<strong>Risco Ergon&ocirc;mico</strong></dt>
+			<dd>
+				Fatores que podem comprometer a sa&uacute;de por inadequa&ccedil;&atilde;o entre tarefa, posto de trabalho e caracter&iacute;sticas do trabalhador (NR-17).</dd>
+		</dl>
+</div>
+
+{% endblock titudos %}

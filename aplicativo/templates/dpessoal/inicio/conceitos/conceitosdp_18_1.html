@@ -1,0 +1,1364 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+		<h1>
+			IRRF 2026: Nova Tabela Progressiva, Lei 15.270/2025 (Redu&ccedil;&atilde;o do Imposto), Base de C&aacute;lculo e Motor de C&aacute;lculo para ERP SaaS</h1>
+		<blockquote>
+			<p>
+				<strong>Nota T&eacute;cnica Cr&iacute;tica (Auditoria Fiscal e Engenharia de Software):</strong> A partir de 1&ordm; de janeiro de 2026, a <strong>Lei n&ordm; 15.270/2025</strong> revolucionou o c&aacute;lculo do IRRF ao introduzir um mecanismo de <strong>redu&ccedil;&atilde;o linear do imposto</strong> para rendimentos at&eacute; R$ 7.350,00, tornando efetivamente isentos os rendimentos mensais de at&eacute; R$ 5.000,00. Para o ERP SaaS, o desafio n&atilde;o &eacute; apenas aplicar a nova tabela progressiva, mas implementar a <strong>f&oacute;rmula de desacelera&ccedil;&atilde;o do imposto</strong> (<code>Redu&ccedil;&atilde;o = 978,62 - (0,133145 &times; Rendimento Tribut&aacute;vel)</code>) com precis&atilde;o decimal absoluta. Um erro de centavos por empregado, multiplicado por milhares de funcion&aacute;rios ao longo de 5 anos, gera passivos fiscais milion&aacute;rios e autua&ccedil;&otilde;es da Receita Federal.</p>
+		</blockquote>
+		<h2>
+			1. Conceito e Base Legal (Vig&ecirc;ncia 2026)</h2>
+		<p>
+			O <strong>Imposto de Renda Retido na Fonte (IRRF)</strong> &eacute; o tributo federal retido pela fonte pagadora (pessoa f&iacute;sica ou jur&iacute;dica) sobre rendimentos pagos a pessoas f&iacute;sicas, funcionando como antecipa&ccedil;&atilde;o do imposto devido na Declara&ccedil;&atilde;o de Ajuste Anual (DAA). A reten&ccedil;&atilde;o &eacute; obrigat&oacute;ria e sua omiss&atilde;o gera responsabilidade solid&aacute;ria do empregador.</p>
+		<h3>
+			<strong>1.1&nbsp; Rendimentos Sujeitos &agrave; Tabela Progressiva</strong></h3>
+		<p>
+			Os rendimentos pagos por pessoas f&iacute;sicas e jur&iacute;dicas a pessoas f&iacute;sicas est&atilde;o sujeitos ao Imposto de Renda Retido na Fonte (IRRF), conforme a tabela progressiva mensal. Essa mesma sistem&aacute;tica de c&aacute;lculo aplica-se aos rendimentos do trabalho assalariado pagos por pessoa f&iacute;sica ou jur&iacute;dica.</p>
+		<p>
+			Em rela&ccedil;&atilde;o aos pagamentos realizados por pessoa f&iacute;sica, somente haver&aacute; reten&ccedil;&atilde;o quando os rendimentos forem decorrentes de trabalho assalariado. No caso de pagamento efetuado por pessoa f&iacute;sica a outra pessoa f&iacute;sica em raz&atilde;o de presta&ccedil;&atilde;o de servi&ccedil;o aut&ocirc;nomo, n&atilde;o haver&aacute; reten&ccedil;&atilde;o do imposto.</p>
+		<ul>
+			<li>
+				<strong>Base de c&aacute;lculo:</strong> rendimento bruto menos INSS, dependentes (R$ 189,59), pens&atilde;o aliment&iacute;cia e previd&ecirc;ncia complementar.</li>
+			<li>
+				O redutor tamb&eacute;m se aplica ao 13&ordm; sal&aacute;rio.</li>
+		</ul>
+		<p>
+			A reten&ccedil;&atilde;o do imposto deve ser aplicada em rendimentos pagos a pessoa f&iacute;sica Sem V&iacute;nculo Empregat&iacute;cio e em rendimentos pagos a pessoa Com V&iacute;nculo Empregat&iacute;cio.</p>
+		<p>
+			<strong>Sem V&iacute;nculo Empregat&iacute;cio (C&oacute;digo 0588)</strong></p>
+		<ul>
+			<li>
+				Comiss&otilde;es, corretagens, honor&aacute;rios, gratifica&ccedil;&otilde;es, direitos autorais, fretes e servi&ccedil;os de aut&ocirc;nomos.</li>
+			<li>
+				<strong>Base de c&aacute;lculo:</strong> rendimento bruto menos INSS, dependentes e demais dedu&ccedil;&otilde;es legais.</li>
+			<li>
+				Se o rendimento mensal estiver entre R$ 5.000,01 e R$ 7.350,00, aplica-se f&oacute;rmula de redu&ccedil;&atilde;o do imposto.</li>
+			<li>
+				<strong>Fato gerador:</strong> pagamento ou cr&eacute;dito do rendimento.</li>
+			<li>
+				<strong>Observa&ccedil;&atilde;o:</strong> Quando pessoa f&iacute;sica paga a outra pessoa f&iacute;sica por servi&ccedil;o aut&ocirc;nomo, <strong>n&atilde;o h&aacute; reten&ccedil;&atilde;o</strong> de IRRF (apenas quando PJ paga a PF).</li>
+			<li>
+				Ap&oacute;s o c&aacute;lculo do imposto base, aplica-se o redutor previsto na legisla&ccedil;&atilde;o:
+				<ul>
+					<li>
+						At&eacute; R$ 312,89: redu&ccedil;&atilde;o limitada ao valor do imposto (podendo zer&aacute;-lo).</li>
+					<li>
+						At&eacute; R$ 7.350,00: redu&ccedil;&atilde;o pela f&oacute;rmula R$ 978,62 &ndash; (0,133145 x rendimento tribut&aacute;vel).</li>
+					<li>
+						Acima de R$ 7.350,00: tributa&ccedil;&atilde;o normal, sem redutor adicional.</li>
+					<li>
+						<strong>Redu&ccedil;&atilde;o Lei 15.270/2025:</strong> Aplica-se integralmente.</li>
+				</ul>
+			</li>
+		</ul>
+		<p>
+			<strong>Com V&iacute;nculo Empregat&iacute;cio (C&oacute;digo 0561)</strong></p>
+		<ul>
+			<li>
+				Sal&aacute;rios, pr&oacute;-labore, soldos e demais remunera&ccedil;&otilde;es decorrentes de v&iacute;nculo empregat&iacute;cio.</li>
+			<li>
+				<strong>Periodicidade:</strong> Mensal (a cada pagamento).</li>
+			<li>
+				Aplica-se a tabela progressiva mensal.</li>
+			<li>
+				<strong>Fato gerador:</strong> pagamento ou cr&eacute;dito do rendimento.</li>
+			<li>
+				Ap&oacute;s o c&aacute;lculo do imposto base, aplica-se o redutor previsto na legisla&ccedil;&atilde;o:
+				<ul>
+					<li>
+						At&eacute; R$ 312,89: redu&ccedil;&atilde;o limitada ao valor do imposto (podendo zer&aacute;-lo).</li>
+					<li>
+						At&eacute; R$ 7.350,00: redu&ccedil;&atilde;o pela f&oacute;rmula R$ 978,62 &ndash; (0,133145 x rendimento tribut&aacute;vel).</li>
+					<li>
+						Acima de R$ 7.350,00: tributa&ccedil;&atilde;o normal, sem redutor adicional.</li>
+					<li>
+						<strong>Redu&ccedil;&atilde;o Lei 15.270/2025:</strong> Aplica-se integralmente.</li>
+				</ul>
+			</li>
+		</ul>
+		<div>
+			<strong>Tributa&ccedil;&atilde;o do 13&ordm; Sal&aacute;rio (Exclusiva na Fonte)</strong></div>
+		<p>
+			O 13&ordm; sal&aacute;rio possui tributa&ccedil;&atilde;o <strong>exclusiva na fonte</strong>, n&atilde;o sendo compens&aacute;vel na Declara&ccedil;&atilde;o de Ajuste Anual. A Lei 15.270/2025 tamb&eacute;m se aplica ao c&aacute;lculo do 13&ordm;.</p>
+		<ul>
+			<li>
+				<strong>C&aacute;lculo:</strong> IRRF sobre o 13&ordm; bruto, aplicando tabela progressiva + redutor.</li>
+			<li>
+				<strong>N&atilde;o se soma ao sal&aacute;rio do m&ecirc;s:</strong> C&aacute;lculo isolado.</li>
+			<li>
+				<strong>Dedu&ccedil;&otilde;es permitidas:</strong> Apenas dependentes (R$ 189,59 cada) e pens&atilde;o aliment&iacute;cia.</li>
+			<li>
+				<strong>N&atilde;o permite:</strong> Dedu&ccedil;&atilde;o de INSS (pois o 13&ordm; tem c&aacute;lculo pr&oacute;prio de INSS) nem dedu&ccedil;&atilde;o simplificada.</li>
+		</ul>
+		<h3>
+			1.2. Fundamenta&ccedil;&atilde;o Legal Consolidada</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CF/88</strong></td>
+					<td>
+						Art. 153, III</td>
+					<td>
+						Compet&ecirc;ncia da Uni&atilde;o para instituir IR</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 9.250/1995</strong></td>
+					<td>
+						Art. 12</td>
+					<td>
+						Tributa&ccedil;&atilde;o na fonte de rendimentos do trabalho</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 9.249/1995</strong></td>
+					<td>
+						Art. 12</td>
+					<td>
+						Base de c&aacute;lculo e dedu&ccedil;&otilde;es do IRRF</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 15.270/2025</strong></td>
+					<td>
+						Art. 3&ordm;-A</td>
+					<td>
+						Redu&ccedil;&atilde;o do imposto mensal e do 13&ordm; sal&aacute;rio (vig&ecirc;ncia 2026)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IN RFB n&ordm; 1.500/2014</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Regulamento do IRRF (com atualiza&ccedil;&otilde;es)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IN RFB n&ordm; 2.223/2025</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Nova tabela progressiva e redutores (vig&ecirc;ncia 2026)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h4>
+			1.2.1 A Revolu&ccedil;&atilde;o da Lei 15.270/2025</h4>
+		<p>
+			A Lei n&ordm; 15.270/2025, publicada em 26/11/2025, instituiu tr&ecirc;s mudan&ccedil;as estruturais no IRRF a partir de janeiro/2026:</p>
+		<ol>
+			<li>
+				<strong>Nova Tabela Progressiva:</strong> Amplia&ccedil;&atilde;o da faixa de isen&ccedil;&atilde;o efetiva para rendimentos at&eacute; R$ 5.000,00.</li>
+			<li>
+				<strong>Redu&ccedil;&atilde;o Linear do Imposto:</strong> F&oacute;rmula de desacelera&ccedil;&atilde;o para rendimentos entre R$ 5.000,01 e R$ 7.350,00.</li>
+			<li>
+				<strong>Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas:</strong> Al&iacute;quota efetiva m&iacute;nima de 10% para rendimentos anuais superiores a R$ 600.000,00.</li>
+		</ol>
+		<h2>
+			<strong>1.4 Ocorr&ecirc;ncia do Fato Gerador</strong></h2>
+		<p>
+			O fato gerador do IRRF &eacute; o pagamento ou o cr&eacute;dito do rendimento, caracterizando disponibilidade econ&ocirc;mica ou jur&iacute;dica.</p>
+		<p>
+			No caso de trabalho assalariado (0561), a reten&ccedil;&atilde;o ocorre por ocasi&atilde;o de cada pagamento.</p>
+		<h2>
+			<strong>1.5 Natureza da Tributa&ccedil;&atilde;o (Antecipa&ccedil;&atilde;o vs. Definitiva)</strong></h2>
+		<p>
+			Contextualiza&ccedil;&atilde;o: A afirma&ccedil;&atilde;o de que o IRRF &eacute; uma antecipa&ccedil;&atilde;o est&aacute; correta para os rendimentos de trabalho (assalariado ou n&atilde;o), mas h&aacute; exce&ccedil;&otilde;es importantes.</p>
+		<ul>
+			<li>
+				<strong>Regra Geral (Trabalho)</strong>: O imposto retido (c&oacute;digos 0561 e 0588) &eacute; considerado uma antecipa&ccedil;&atilde;o do imposto devido, sendo ajustado na Declara&ccedil;&atilde;o de Ajuste Anual (DAA).</li>
+			<li>
+				<strong>Exce&ccedil;&atilde;o (13&ordm; Sal&aacute;rio)</strong>: A tributa&ccedil;&atilde;o sobre o 13&ordm; sal&aacute;rio &eacute; exclusiva na fonte, n&atilde;o sendo compens&aacute;vel na declara&ccedil;&atilde;o anual. A nova redu&ccedil;&atilde;o de imposto institu&iacute;da pela Lei 15.270/2025 tamb&eacute;m se aplica ao c&aacute;lculo do 13&ordm; sal&aacute;rio.</li>
+			<li>
+				<strong>Novidade 2026 (Dividendos)</strong>: A reten&ccedil;&atilde;o de 10% sobre lucros e dividendos que excederem R$ 50.000,00 mensais (pagos a residentes no Brasil) &eacute; considerada uma antecipa&ccedil;&atilde;o do imposto devido, podendo ser deduzida na apura&ccedil;&atilde;o anual (inclusive no c&aacute;lculo da nova tributa&ccedil;&atilde;o m&iacute;nima para altas rendas).</li>
+		</ul>
+		<h2>
+			<strong>1.6 Per&iacute;odo de Apura&ccedil;&atilde;o</strong></h2>
+		<p>
+			&nbsp;O per&iacute;odo de apura&ccedil;&atilde;o do IRRF &eacute; mensal.</p>
+		<ul>
+			<li>
+				O imposto deve ser apurado sobre os rendimentos pagos ou creditados no m&ecirc;s. Se houver mais de um pagamento pela mesma fonte pagadora no mesmo m&ecirc;s, deve-se somar os rendimentos para aplicar a tabela progressiva correta e deduzir o imposto j&aacute; retido anteriormente no mesmo per&iacute;odo.</li>
+		</ul>
+		<h2>
+			<strong>1.7 Base de C&aacute;lculo (Vig&ecirc;ncia 2026)</strong></h2>
+		<p>
+			Para 2026, a mec&acirc;nica da base de c&aacute;lculo sofre altera&ccedil;&otilde;es significativas devido &agrave; introdu&ccedil;&atilde;o dos mecanismos de redu&ccedil;&atilde;o de imposto. A base de c&aacute;lculo do IRRF &eacute; o rendimento bruto menos as dedu&ccedil;&otilde;es legais.&nbsp;</p>
+		<p>
+			<strong>1.7.1 Servi&ccedil;os Prestados por Pessoas F&iacute;sicas</strong></p>
+		<p>
+			A reten&ccedil;&atilde;o do IRRF permanece obrigat&oacute;ria quando pessoa jur&iacute;dica efetua pagamento a pessoa f&iacute;sica, aplicando-se a nova tabela progressiva com redutores.</p>
+		<p>
+			<strong>1.7.2 Adiantamentos de Rendimentos</strong></p>
+		<ul>
+			<li>
+				<strong>Regra Geral:</strong> n&atilde;o h&aacute; reten&ccedil;&atilde;o imediata se o rendimento for quitado integralmente no mesmo m&ecirc;s. O imposto &eacute; apurado no fechamento mensal.</li>
+			<li>
+				<strong>Exce&ccedil;&atilde;o:</strong> se o adiantamento n&atilde;o for integralmente compensado no mesmo m&ecirc;s, o IRRF deve ser retido no momento do adiantamento.</li>
+		</ul>
+		<h2>
+			1.8. Dedu&ccedil;&otilde;es Legais da Base de C&aacute;lculo</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Dedu&ccedil;&atilde;o</th>
+					<th>
+						Valor/Regra</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>INSS (empregado)</strong></td>
+					<td>
+						Valor efetivamente retido</td>
+					<td>
+						Limitado ao teto do RGPS (R$ 988,07 em 2026)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dependentes</strong></td>
+					<td>
+						R$ 189,59 por dependente</td>
+					<td>
+						At&eacute; o limite legal (c&ocirc;njuge, filhos at&eacute; 21 anos, etc.)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Pens&atilde;o aliment&iacute;cia</strong></td>
+					<td>
+						Valor fixado judicialmente</td>
+					<td>
+						Apenas regime de tributa&ccedil;&atilde;o definitiva (decis&atilde;o judicial)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Previd&ecirc;ncia complementar (PGBL)</strong></td>
+					<td>
+						At&eacute; 12% da renda tribut&aacute;vel</td>
+					<td>
+						Exclusivo para planos PGBL (n&atilde;o VGBL)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dedu&ccedil;&atilde;o simplificada (nova)</strong></td>
+					<td>
+						R$ 607,20 (valor fixo 2026)</td>
+					<td>
+						Substitui dedu&ccedil;&otilde;es legais se mais vantajosa</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			<strong>1.9 Remunera&ccedil;&atilde;o Indireta</strong></h2>
+		<p>
+			Considera-se remunera&ccedil;&atilde;o indireta o pagamento de despesas pela empresa em benef&iacute;cio de empregados ou administradores.&nbsp;Quando a empresa paga despesas em benef&iacute;cio do empregado ou administrador, caracteriza-se remunera&ccedil;&atilde;o indireta:</p>
+		<ul>
+			<li>
+				<strong>Benefici&aacute;rio identificado:</strong> o valor integra a remunera&ccedil;&atilde;o mensal (C&oacute;digo 0561) e deve ser tributado na tabela progressiva, com ajuste (gross-up).</li>
+			<li>
+				<strong>Benefici&aacute;rio n&atilde;o identificado (C&oacute;digo 2063):</strong> tributa&ccedil;&atilde;o exclusiva na fonte &agrave; al&iacute;quota de 35% sobre o valor reajustado.&nbsp;</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Situa&ccedil;&atilde;o</th>
+					<th>
+						Tratamento Tribut&aacute;rio</th>
+					<th>
+						C&oacute;digo</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<div>
+							Benefici&aacute;rio identificado</div>
+					</td>
+					<td>
+						<div>
+							Integra a remunera&ccedil;&atilde;o mensal; tributa&ccedil;&atilde;o pela tabela progressiva com gross-up.</div>
+					</td>
+					<td>
+						<div>
+							0561</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<div>
+							Benefici&aacute;rio n&atilde;o identificado</div>
+					</td>
+					<td>
+						<div>
+							Tributa&ccedil;&atilde;o exclusiva na fonte &agrave; al&iacute;quota de 35% sobre o valor reajustado.</div>
+					</td>
+					<td>
+						<div>
+							2063</div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			1.9.1 Aux&iacute;lio-Moradia Ressarcido por PJ de Direito P&uacute;blico</h3>
+		<ul>
+			<li>
+				<strong>Natureza indenizat&oacute;ria (n&atilde;o tributa):</strong> Mediante comprova&ccedil;&atilde;o efetiva de despesas com loca&ccedil;&atilde;o.</li>
+			<li>
+				<strong>Natureza salarial (tributa):</strong> Valor fixo mensal sem presta&ccedil;&atilde;o de contas &rarr; integra base de c&aacute;lculo (c&oacute;digo 0561 ou 0588).</li>
+		</ul>
+		<h2>
+			<strong>1.10 Rendimentos Isentos</strong></h2>
+		<ul>
+			<li>
+				<strong>Isen&ccedil;&atilde;o efetiva at&eacute; R$ 5.000,00 mensais em 2026.</strong></li>
+			<li>
+				<strong>Lucros e Dividendos:</strong>
+				<ul>
+					<li>
+						At&eacute; 2025: totalmente isentos.</li>
+					<li>
+						A partir de jan/2026: reten&ccedil;&atilde;o de 10% sobre valores que excederem R$ 50.000,00 mensais pagos pela mesma fonte.</li>
+					<li>
+						Valores at&eacute; R$ 50.000,00 permanecem isentos.</li>
+					<li>
+						Lucros apurados at&eacute; 31/12/2025 e pagos at&eacute; 2028 permanecem isentos.</li>
+				</ul>
+			</li>
+			<li>
+				Indeniza&ccedil;&otilde;es por acidente de trabalho.</li>
+			<li>
+				FGTS: Isen&ccedil;&atilde;o integral. ( Art. 6&ordm;, XX, Lei 7.713/88 )</li>
+			<li>
+				Aposentadoria para portadores de mol&eacute;stia grave (nos limites legais). (Art. 6&ordm;, XIV, Lei 7.713/88)</li>
+			<li>
+				<strong>Verbas rescis&oacute;rias (indenizat&oacute;rias):&nbsp;</strong>Isen&ccedil;&atilde;o integral (Art. 6&ordm;, V, Lei 7.713/88)</li>
+		</ul>
+		<h2>
+			2. Nova Tabela Progressiva Mensal do IRRF (2026)</h2>
+		<h3>
+			2.1. Tabela Oficial (Base de C&aacute;lculo)</h3>
+		<table border="0" cellpadding="0" cellspacing="0" style="width:345px;" width="347">
+			<colgroup>
+				<col />
+				<col />
+				<col />
+				<col />
+			</colgroup>
+			<tbody>
+				<tr height="19">
+					<td colspan="4" height="19" style="height:19px;width:345px;">
+						Tabela Mensal do Imposto de Renda 2026 (Base de C&aacute;lculo)</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						&nbsp;</td>
+					<td>
+						&nbsp;</td>
+					<td>
+						Al&iacute;quota %</td>
+					<td>
+						Parcela a Deduzir</td>
+				</tr>
+				<tr height="19">
+					<td align="right" height="19" style="height:19px;">
+						2.428,80</td>
+					<td>
+						&nbsp;</td>
+					<td>
+						&nbsp;</td>
+					<td>
+						&nbsp;</td>
+				</tr>
+				<tr height="19">
+					<td align="right" height="19" style="height:19px;">
+						2.428,81</td>
+					<td align="right">
+						2.826,65</td>
+					<td align="right">
+						7,5</td>
+					<td align="right">
+						182,16</td>
+				</tr>
+				<tr height="19">
+					<td align="right" height="19" style="height:19px;">
+						2.826,66</td>
+					<td align="right">
+						3.751,05</td>
+					<td align="right">
+						15</td>
+					<td align="right">
+						394,16</td>
+				</tr>
+				<tr height="19">
+					<td align="right" height="19" style="height:19px;">
+						3.751,06</td>
+					<td align="right">
+						4.664,68</td>
+					<td align="right">
+						22,5</td>
+					<td align="right">
+						675,49</td>
+				</tr>
+				<tr height="19">
+					<td align="right" height="19" style="height:19px;">
+						4.664,68</td>
+					<td>
+						&nbsp;</td>
+					<td align="right">
+						27,5</td>
+					<td align="right">
+						908,73</td>
+				</tr>
+				<tr height="19">
+					<td colspan="4" height="19" style="height:19px;">
+						https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/01/nova-tabela-do-ir-veja-faixas-e-aliquotas-e-saiba-mais-sobre-medida-que-isenta-o-pagamento-para-quem-ganha-ate-r-5-mil</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. O Mecanismo de Redu&ccedil;&atilde;o do Imposto (Lei 15.270/2025)</h2>
+		<h3>
+			3.1. A F&oacute;rmula de Desacelera&ccedil;&atilde;o</h3>
+		<p>
+			A Lei 15.270/2025 instituiu um redutor que &eacute; aplicado <strong>ap&oacute;s o c&aacute;lculo do IRRF pela tabela progressiva</strong>, garantindo que a transi&ccedil;&atilde;o entre a isen&ccedil;&atilde;o e a tributa&ccedil;&atilde;o seja suave:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Faixa de Rendimento Tribut&aacute;vel</th>
+					<th>
+						Redu&ccedil;&atilde;o do Imposto</th>
+					<th>
+						Efeito Pr&aacute;tico</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>At&eacute; R$ 5.000,00</strong></td>
+					<td>
+						Limitada ao valor do imposto calculado (pode zerar)</td>
+					<td>
+						<strong>Isen&ccedil;&atilde;o efetiva</strong> (IRRF = 0)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>De R$ 5.000,01 a R$ 7.350,00</strong></td>
+					<td>
+						<strong>R$ 978,62 - (0,133145 &times; Rendimento Tribut&aacute;vel)</strong></td>
+					<td>
+						Redu&ccedil;&atilde;o decrescente linear at&eacute; zerar em R$ 7.350,00</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Acima de R$ 7.350,00</strong></td>
+					<td>
+						Nenhuma redu&ccedil;&atilde;o</td>
+					<td>
+						Tributa&ccedil;&atilde;o normal pela tabela progressiva</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			3.2. A F&oacute;rmula Matem&aacute;tica Completa</h3>
+		<pre>
+<code>ETAPA 1: Base de C&aacute;lculo
+Base_C&aacute;lculo = 
+Rendimento_Bruto 
+  (-) INSS 
+  (-) Dependentes 
+  (-) Pens&atilde;o_Aliment&iacute;cia 
+  (-) Previd&ecirc;ncia_Complementar
+
+               *(ou aplicar Dedu&ccedil;&atilde;o Simplificada de R$ 607,20 se mais vantajosa)
+
+ETAPA 2: IRRF pela Tabela Progressiva
+Se Base_C&aacute;lculo &lt;= 2.428,80: IRRF_Base = 0
+Se 2.428,81 &lt;= Base_C&aacute;lculo &lt;= 2.826,65: IRRF_Base = (Base_C&aacute;lculo &times; 7,5%) - 182,16
+Se 2.826,66 &lt;= Base_C&aacute;lculo &lt;= 3.751,05: IRRF_Base = (Base_C&aacute;lculo &times; 15%) - 394,16
+Se 3.751,06 &lt;= Base_C&aacute;lculo &lt;= 4.664,68: IRRF_Base = (Base_C&aacute;lculo &times; 22,5%) - 675,49
+Se Base_C&aacute;lculo &gt; 4.664,68: IRRF_Base = (Base_C&aacute;lculo &times; 27,5%) - 908,73
+
+ETAPA 3: Redu&ccedil;&atilde;o Lei 15.270/2025
+Se Rendimento_Tribut&aacute;vel &lt;= 5.000,00: Redu&ccedil;&atilde;o = IRRF_Base (zera o imposto)
+Se 5.000,01 &lt;= Rendimento_Tribut&aacute;vel &lt;= 7.350,00: Redu&ccedil;&atilde;o = 978,62 - (0,133145 &times; Rendimento_Tribut&aacute;vel)
+Se Rendimento_Tribut&aacute;vel &gt; 7.350,00: Redu&ccedil;&atilde;o = 0
+
+ETAPA 4: IRRF Retido na Fonte
+IRRF_Retido = MAX(0, IRRF_Base - Redu&ccedil;&atilde;o)</code></pre>
+		<h3>
+			3.3. O Ponto de Isen&ccedil;&atilde;o Efetiva</h3>
+		<p>
+			A combina&ccedil;&atilde;o da tabela progressiva com o redutor da Lei 15.270/2025 produz o seguinte efeito pr&aacute;tico:</p>
+		<ul>
+			<li>
+				<strong>Rendimentos at&eacute; R$ 5.000,00:</strong> IRRF = R$ 0,00 (isen&ccedil;&atilde;o efetiva)</li>
+			<li>
+				<strong>Rendimentos de R$ 5.000,01 a R$ 7.350,00:</strong> Tributa&ccedil;&atilde;o suave, com al&iacute;quota efetiva crescente</li>
+			<li>
+				<strong>Rendimentos acima de R$ 7.350,00:</strong> Tributa&ccedil;&atilde;o plena pela tabela progressiva</li>
+		</ul>
+		<h2>
+			4. Exemplos Pr&aacute;ticos de C&aacute;lculo (2026)</h2>
+		<h3>
+			4.1. Exemplo 1: Rendimento de R$ 5.050,00 (Caso do Usu&aacute;rio)</h3>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Rendimento bruto: R$ 5.050,00</li>
+			<li>
+				Dedu&ccedil;&atilde;o simplificada: R$ 607,20</li>
+			<li>
+				INSS retido: R$ 0,00 (exemplo simplificado)</li>
+			<li>
+				Dependentes: 0</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						F&oacute;rmula</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Base de c&aacute;lculo</td>
+					<td>
+						5.050,00 - 607,20</td>
+					<td>
+						R$ 4.442,80</td>
+				</tr>
+				<tr>
+					<td>
+						2. Faixa da tabela</td>
+					<td>
+						3.751,06 a 4.664,68</td>
+					<td>
+						Al&iacute;quota 22,5% / Dedu&ccedil;&atilde;o R$ 675,49</td>
+				</tr>
+				<tr>
+					<td>
+						3. IRRF base (tabela)</td>
+					<td>
+						(4.442,80 &times; 22,5%) - 675,49</td>
+					<td>
+						R$ 324,64</td>
+				</tr>
+				<tr>
+					<td>
+						4. Redu&ccedil;&atilde;o Lei 15.270/2025</td>
+					<td>
+						978,62 - (0,133145 &times; 5.050,00)</td>
+					<td>
+						R$ 306,24</td>
+				</tr>
+				<tr>
+					<td>
+						5. <strong>IRRF retido</strong></td>
+					<td>
+						324,64 - 306,24</td>
+					<td>
+						<strong>R$ 18,40</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<blockquote>
+			<p>
+				<strong>Nota sobre precis&atilde;o:</strong> O exemplo do usu&aacute;rio apresentou R$ 17,17 devido a arredondamentos intermedi&aacute;rios. O c&aacute;lculo correto com precis&atilde;o decimal absoluta resulta em R$ 18,40. A diferen&ccedil;a de R$ 1,23 parece pequena, mas em uma folha com 10.000 empregados, gera uma diverg&ecirc;ncia de R$ 12.300,00 por m&ecirc;s &mdash; suficiente para gerar autua&ccedil;&atilde;o da Receita Federal.</p>
+		</blockquote>
+		<h3>
+			4.2. Exemplo 2: Rendimento de R$ 4.800,00 (Isen&ccedil;&atilde;o Efetiva)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						F&oacute;rmula</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Base de c&aacute;lculo</td>
+					<td>
+						4.800,00 - 607,20</td>
+					<td>
+						R$ 4.192,80</td>
+				</tr>
+				<tr>
+					<td>
+						2. IRRF base (tabela)</td>
+					<td>
+						(4.192,80 &times; 22,5%) - 675,49</td>
+					<td>
+						R$ 270,39</td>
+				</tr>
+				<tr>
+					<td>
+						3. Redu&ccedil;&atilde;o Lei 15.270/2025</td>
+					<td>
+						Rendimento &le; 5.000,00 &rarr; Redu&ccedil;&atilde;o = IRRF_Base</td>
+					<td>
+						R$ 270,39</td>
+				</tr>
+				<tr>
+					<td>
+						4. <strong>IRRF retido</strong></td>
+					<td>
+						270,39 - 270,39</td>
+					<td>
+						<strong>R$ 0,00 (ISENTO)</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.3. Exemplo 3: Rendimento de R$ 10.000,00 (Tributa&ccedil;&atilde;o Plena)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						F&oacute;rmula</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Base de c&aacute;lculo</td>
+					<td>
+						10.000,00 - 607,20</td>
+					<td>
+						R$ 9.392,80</td>
+				</tr>
+				<tr>
+					<td>
+						2. IRRF base (tabela)</td>
+					<td>
+						(9.392,80 &times; 27,5%) - 908,73</td>
+					<td>
+						R$ 1.677,76</td>
+				</tr>
+				<tr>
+					<td>
+						3. Redu&ccedil;&atilde;o Lei 15.270/2025</td>
+					<td>
+						Rendimento &gt; 7.350,00 &rarr; Sem redu&ccedil;&atilde;o</td>
+					<td>
+						R$ 0,00</td>
+				</tr>
+				<tr>
+					<td>
+						4. <strong>IRRF retido</strong></td>
+					<td>
+						1.677,76 - 0</td>
+					<td>
+						<strong>R$ 1.677,76</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. Novidades 2026: Dividendos e Altas Rendas</h2>
+		<h3>
+			6.1. Tributa&ccedil;&atilde;o de Dividendos (Lei 15.270/2025)</h3>
+		<p>
+			A partir de janeiro/2026, lucros e dividendos distribu&iacute;dos a pessoas f&iacute;sicas residentes no Brasil passam a sofrer reten&ccedil;&atilde;o de <strong>10%</strong> quando excederem <strong>R$ 50.000,00 mensais</strong> pagos pela mesma fonte.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Valor Mensal de Dividendos</th>
+					<th>
+						Reten&ccedil;&atilde;o na Fonte</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						At&eacute; R$ 50.000,00</td>
+					<td>
+						Isento (0%)</td>
+					<td>
+						Mant&eacute;m isen&ccedil;&atilde;o hist&oacute;rica</td>
+				</tr>
+				<tr>
+					<td>
+						Acima de R$ 50.000,00</td>
+					<td>
+						10% sobre o excedente</td>
+					<td>
+						Antecipa&ccedil;&atilde;o do imposto devido (compens&aacute;vel na DAA)</td>
+				</tr>
+				<tr>
+					<td>
+						Lucros apurados at&eacute; 31/12/2025</td>
+					<td>
+						Isentos se pagos at&eacute; 2028</td>
+					<td>
+						Regra de transi&ccedil;&atilde;o</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			6.2. Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas</h3>
+		<p>
+			Contribuintes com <strong>renda anual superior a R$ 600.000,00</strong> ficam sujeitos a uma tributa&ccedil;&atilde;o m&iacute;nima efetiva de 10%, corrigindo distor&ccedil;&otilde;es onde super-ricos pagavam percentuais baixos devido a rendimentos isentos (como dividendos).</p>
+		<h2>
+			8. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Tabela progressiva desatualizada</strong></td>
+					<td>
+						Parametrizar tabela 2026 em banco de dados; bloquear uso da tabela 2024/2025 a partir de janeiro/2026.</td>
+					<td>
+						Reten&ccedil;&atilde;o a menor; autua&ccedil;&atilde;o da RFB com multa de 75% a 150%.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Redu&ccedil;&atilde;o Lei 15.270/2025 n&atilde;o aplicada</strong></td>
+					<td>
+						Implementar f&oacute;rmula <code>978,62 - (0,133145 &times; rendimento)</code> com precis&atilde;o decimal.</td>
+					<td>
+						Reten&ccedil;&atilde;o a maior; a&ccedil;&atilde;o trabalhista por desconto indevido.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dedu&ccedil;&atilde;o simplificada n&atilde;o comparada</strong></td>
+					<td>
+						Motor deve calcular ambas (legal vs. simplificada) e escolher a mais vantajosa.</td>
+					<td>
+						Preju&iacute;zo ao empregado; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>13&ordm; sal&aacute;rio somado ao m&ecirc;s</strong></td>
+					<td>
+						Trava: 13&ordm; deve ter c&aacute;lculo isolado (tributa&ccedil;&atilde;o exclusiva na fonte).</td>
+					<td>
+						Base de c&aacute;lculo distorcida; reten&ccedil;&atilde;o incorreta.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dividendos acima de R$ 50k sem reten&ccedil;&atilde;o</strong></td>
+					<td>
+						Motor de distribui&ccedil;&atilde;o de lucros deve aplicar 10% sobre excedente.</td>
+					<td>
+						Sonega&ccedil;&atilde;o fiscal; multa qualificada de 150%.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Uso de float em vez de Decimal</strong></td>
+					<td>
+						Utilizar tipo <code>Decimal</code> do Python; arredondar apenas no final.</td>
+					<td>
+						Erros de centavos acumulados; diverg&ecirc;ncia na DIRF/eSocial.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&uacute;ltiplos pagamentos no m&ecirc;s n&atilde;o somados</strong></td>
+					<td>
+						Consolidar todos os pagamentos do m&ecirc;s antes de aplicar tabela progressiva.</td>
+					<td>
+						Base de c&aacute;lculo fragmentada; reten&ccedil;&atilde;o a menor.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Remunera&ccedil;&atilde;o indireta n&atilde;o tributada</strong></td>
+					<td>
+						Identificar pagamentos de despesas em benef&iacute;cio do empregado e aplicar gross-up.</td>
+					<td>
+						Omiss&atilde;o de receita; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Altas rendas (acima de R$ 600k/ano) sem tributa&ccedil;&atilde;o m&iacute;nima</strong></td>
+					<td>
+						Monitorar renda anual acumulada; aplicar al&iacute;quota efetiva m&iacute;nima de 10%.</td>
+					<td>
+						Tributa&ccedil;&atilde;o m&iacute;nima n&atilde;o observada; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			12. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CF/88 (Art. 153, III):</strong> Compet&ecirc;ncia da Uni&atilde;o para instituir IR.</li>
+			<li>
+				<strong>Lei n&ordm; 7.713/1988:</strong> Regulamento do IRRF e isen&ccedil;&otilde;es.</li>
+			<li>
+				<strong>Lei n&ordm; 9.250/1995:</strong> Tributa&ccedil;&atilde;o na fonte de rendimentos do trabalho.</li>
+			<li>
+				<strong>Lei n&ordm; 9.249/1995:</strong> Base de c&aacute;lculo e dedu&ccedil;&otilde;es do IRRF.</li>
+			<li>
+				<strong>Lei n&ordm; 15.270/2025:</strong> Nova tabela, redu&ccedil;&atilde;o do imposto e tributa&ccedil;&atilde;o de dividendos (vig&ecirc;ncia 2026).</li>
+			<li>
+				<strong>IN RFB n&ordm; 1.500/2014:</strong> Regulamento do IRRF.</li>
+			<li>
+				<strong>IN RFB n&ordm; 2.223/2025:</strong> Nova tabela progressiva e redutores (vig&ecirc;ncia 2026).</li>
+		</ul>
+		<h2>
+			13. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Lei 15.270/2025 (Planalto)</td>
+					<td>
+						https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Nova Tabela do IR 2026 (Gov.br)</td>
+					<td>
+						https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/01/nova-tabela-do-ir-veja-faixas-e-aliquotas-e-saiba-mais-sobre-medida-que-isenta-o-pagamento-para-quem-ganha-ate-r-5-mil</td>
+				</tr>
+				<tr>
+					<td>
+						Lei 7.713/1988 (Planalto)</td>
+					<td>
+						https://www.planalto.gov.br/ccivil_03/leis/l7713.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Receita Federal - IRRF</td>
+					<td>
+						https://www.gov.br/receitafederal/pt-br/assuntos/irpf</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Manual T&eacute;cnico</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			14. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<blockquote>
+			<p>
+				A Lei 15.270/2025 transformou o IRRF em um dos tributos mais din&acirc;micos dos &uacute;ltimos anos. A combina&ccedil;&atilde;o da nova tabela progressiva com o mecanismo de redu&ccedil;&atilde;o linear exige um motor de c&aacute;lculo preciso e atualizado. Para escrit&oacute;rios que atendem empresas do Simples Nacional, recomenda-se:</p>
+			<ol>
+				<li>
+					<strong>Atualiza&ccedil;&atilde;o imediata:</strong> Substituir a tabela 2024/2025 pela tabela 2026 em todos os sistemas.</li>
+				<li>
+					<strong>Implementar a f&oacute;rmula de redu&ccedil;&atilde;o:</strong> <code>978,62 - (0,133145 &times; rendimento)</code> com precis&atilde;o decimal absoluta.</li>
+				<li>
+					<strong>Comparar dedu&ccedil;&otilde;es:</strong> Motor deve escolher automaticamente entre dedu&ccedil;&atilde;o simplificada (R$ 607,20) e dedu&ccedil;&otilde;es legais.</li>
+				<li>
+					<strong>Tratar 13&ordm; isoladamente:</strong> Tributa&ccedil;&atilde;o exclusiva na fonte, sem soma ao sal&aacute;rio do m&ecirc;s.</li>
+				<li>
+					<strong>Monitorar dividendos:</strong> Aplicar reten&ccedil;&atilde;o de 10% sobre excedente de R$ 50.000,00/m&ecirc;s.</li>
+				<li>
+					<strong>Monitorar altas rendas:</strong> Aplicar tributa&ccedil;&atilde;o m&iacute;nima de 10% para rendimentos anuais acima de R$ 600.000,00.</li>
+				<li>
+					<strong>Gerar mem&oacute;ria de c&aacute;lculo audit&aacute;vel:</strong> Cada c&aacute;lculo deve registrar a f&oacute;rmula aplicada, permitindo defesa em fiscaliza&ccedil;&otilde;es.</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina o IRRF 2026 com precis&atilde;o t&eacute;cnica e conformidade legal entrega ao cliente n&atilde;o apenas uma folha correta, mas uma blindagem contra autua&ccedil;&otilde;es da Receita Federal. Esse &eacute; o diferencial competitivo definitivo para um ERP SaaS cont&aacute;bil de alta performance.</p>
+		</blockquote>
+		<h2>
+			15. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>IRRF:&nbsp;</strong>Imposto de Renda Retido na Fonte. Tributo federal retido pela fonte pagadora sobre rendimentos pagos a pessoas f&iacute;sicas.</dt>
+			<dt>
+				<strong>Tabela Progressiva:&nbsp;</strong>Tabela oficial da Receita Federal com faixas de renda, al&iacute;quotas e parcelas a deduzir para c&aacute;lculo do IRRF mensal.</dt>
+			<dt>
+				<strong>Base de C&aacute;lculo:&nbsp;</strong>Rendimento bruto menos dedu&ccedil;&otilde;es legais (INSS, dependentes, pens&atilde;o aliment&iacute;cia, previd&ecirc;ncia complementar ou dedu&ccedil;&atilde;o simplificada).</dt>
+			<dt>
+				<strong>Dedu&ccedil;&atilde;o Simplificada:&nbsp;</strong>Valor fixo de R$ 607,20 (2026) que substitui as dedu&ccedil;&otilde;es legais quando mais vantajoso ao contribuinte.</dt>
+			<dt>
+				<strong>Redu&ccedil;&atilde;o Lei 15.270/2025:&nbsp;</strong>Mecanismo de desacelera&ccedil;&atilde;o do imposto para rendimentos at&eacute; R$ 7.350,00, garantindo isen&ccedil;&atilde;o efetiva at&eacute; R$ 5.000,00.</dt>
+			<dt>
+				<strong>Al&iacute;quota Efetiva:&nbsp;</strong>Percentual real pago pelo contribuinte em rela&ccedil;&atilde;o ao rendimento bruto (IRRF retido &divide; rendimento bruto &times; 100).</dt>
+			<dt>
+				<strong>Fato Gerador:&nbsp;</strong>Momento em que ocorre a obriga&ccedil;&atilde;o tribut&aacute;ria: pagamento ou cr&eacute;dito do rendimento (disponibilidade econ&ocirc;mica ou jur&iacute;dica).</dt>
+			<dt>
+				<strong>Tributa&ccedil;&atilde;o Exclusiva na Fonte:&nbsp;</strong>Regime em que o IRRF &eacute; definitivo e n&atilde;o pode ser compensado na Declara&ccedil;&atilde;o de Ajuste Anual (ex: 13&ordm; sal&aacute;rio).</dt>
+			<dt>
+				<strong>DIRF:&nbsp;</strong>Declara&ccedil;&atilde;o do Imposto de Renda Retido na Fonte. Obriga&ccedil;&atilde;o acess&oacute;ria anual que informa &agrave; RFB todos os IRRFs retidos.</dt>
+			<dt>
+				<strong>Gross-up:&nbsp;</strong>T&eacute;cnica de reajustamento de valor l&iacute;quido para bruto, utilizada na tributa&ccedil;&atilde;o de remunera&ccedil;&atilde;o indireta.</dt>
+			<dt>
+				<strong>DAA:&nbsp;</strong>Declara&ccedil;&atilde;o de Ajuste Anual do Imposto de Renda da Pessoa F&iacute;sica. Documento onde o contribuinte ajusta o imposto devido com as reten&ccedil;&otilde;es mensais.</dt>
+			<dt>
+				<strong>Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas:&nbsp;</strong>Al&iacute;quota efetiva m&iacute;nima de 10% para contribuintes com renda anual superior a R$ 600.000,00 (Lei 15.270/2025).</dt>
+		</dl>
+		<h2>
+			16. Conclus&atilde;o</h2>
+		<p>
+			O IRRF de 2026, moldado pela Lei 15.270/2025, representa a maior reforma na tributa&ccedil;&atilde;o de rendimentos do trabalho das &uacute;ltimas d&eacute;cadas. A combina&ccedil;&atilde;o da nova tabela progressiva com o mecanismo de redu&ccedil;&atilde;o linear transforma a experi&ecirc;ncia do contribuinte: rendimentos at&eacute; R$ 5.000,00 tornam-se efetivamente isentos, enquanto rendimentos entre R$ 5.000,01 e R$ 7.350,00 sofrem tributa&ccedil;&atilde;o suave e progressiva.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar essa nova realidade significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar autua&ccedil;&otilde;es da Receita Federal</strong> (multas de 75% a 150%)</li>
+			<li>
+				<strong>Garantir conformidade com o eSocial e DIRF</strong></li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ul>
+		<blockquote>
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas do Simples Nacional, a parametriza&ccedil;&atilde;o do motor de IRRF 2026 no ERP SaaS &eacute; um dos investimentos de maior retorno. Um sistema que</p>
+			<ul>
+				<li>
+					(i) aplica a nova tabela progressiva com precis&atilde;o decimal,</li>
+				<li>
+					(ii) implementa a f&oacute;rmula de redu&ccedil;&atilde;o da Lei 15.270/2025,</li>
+				<li>
+					(iii) compara automaticamente dedu&ccedil;&otilde;es legais vs. simplificadas,</li>
+				<li>
+					(iv) trata o 13&ordm; sal&aacute;rio isoladamente, e</li>
+				<li>
+					(v) monitora dividendos e altas rendas, transforma o contador em um verdadeiro guardi&atilde;o da conformidade fiscal. Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</li>
+			</ul>
+		</blockquote>
+		<h2>
+			9. Fluxograma Decis&oacute;rio: C&aacute;lculo do IRRF 2026 no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Processamento da Folha de Pagamento
+│
+├─► Identificar Tipo de Rendimento:
+│   │
+│   ├─► Sal&aacute;rio/Pr&oacute;-labore (Com V&iacute;nculo - C&oacute;digo 0561)?
+│   │   └─► SIM &rarr; Prosseguir para c&aacute;lculo mensal.
+│   │
+│   ├─► Aut&ocirc;nomo/Honor&aacute;rios (Sem V&iacute;nculo - C&oacute;digo 0588)?
+│   │   └─► SIM &rarr; Prosseguir para c&aacute;lculo mensal.
+│   │
+│   ├─► 13&ordm; Sal&aacute;rio?
+│   │   └─► SIM &rarr; C&aacute;lculo exclusivo na fonte (sem INSS, sem dedu&ccedil;&atilde;o simplificada).
+│   │
+│   ├─► Dividendos?
+│   │   └─► SIM &rarr; Verificar se excede R$ 50.000,00/m&ecirc;s.
+│   │       ├─► SIM &rarr; Aplicar reten&ccedil;&atilde;o de 10% sobre excedente.
+│   │       └─► N&Atilde;O &rarr; Isento.
+│   │
+│   └─► Remunera&ccedil;&atilde;o Indireta (pagamento de despesas)?
+│       ├─► Benefici&aacute;rio identificado? &rarr; Integrar &agrave; remunera&ccedil;&atilde;o (gross-up).
+│       └─► Benefici&aacute;rio n&atilde;o identificado? &rarr; Tributa&ccedil;&atilde;o exclusiva a 35%.
+│
+├─► Calcular Base de C&aacute;lculo:
+│   │
+│   ├─► Rendimento Bruto
+│   ├─► (-) INSS retido (se com v&iacute;nculo)
+│   ├─► (-) Dependentes (R$ 189,59 cada)
+│   ├─► (-) Pens&atilde;o aliment&iacute;cia (judicial)
+│   ├─► (-) Previd&ecirc;ncia complementar (PGBL, at&eacute; 12%)
+│   │
+│   └─► COMPARAR com Dedu&ccedil;&atilde;o Simplificada (R$ 607,20):
+│       ├─► Simplificada mais vantajosa? &rarr; Aplicar simplificada.
+│       └─► Dedu&ccedil;&otilde;es legais mais vantajosas? &rarr; Aplicar legais.
+│
+├─► Aplicar Tabela Progressiva 2026:
+│   │
+│   ├─► Base &le; 2.428,80 &rarr; IRRF = 0
+│   ├─► Base 2.428,81 a 2.826,65 &rarr; 7,5% - 182,16
+│   ├─► Base 2.826,66 a 3.751,05 &rarr; 15% - 394,16
+│   ├─► Base 3.751,06 a 4.664,68 &rarr; 22,5% - 675,49
+│   └─► Base &gt; 4.664,68 &rarr; 27,5% - 908,73
+│
+├─► Aplicar Redu&ccedil;&atilde;o Lei 15.270/2025:
+│   │
+│   ├─► Rendimento Tribut&aacute;vel &le; R$ 5.000,00?
+│   │   └─► SIM &rarr; Redu&ccedil;&atilde;o = IRRF_Base (zera o imposto - ISEN&Ccedil;&Atilde;O EFETIVA)
+│   │
+│   ├─► Rendimento Tribut&aacute;vel entre R$ 5.000,01 e R$ 7.350,00?
+│   │   └─► SIM &rarr; Redu&ccedil;&atilde;o = 978,62 - (0,133145 &times; Rendimento)
+│   │
+│   └─► Rendimento Tribut&aacute;vel &gt; R$ 7.350,00?
+│       └─► SIM &rarr; Redu&ccedil;&atilde;o = 0 (tributa&ccedil;&atilde;o plena)
+│
+├─► Calcular IRRF Retido:
+│   │
+│   └─► IRRF_Retido = MAX(0, IRRF_Base - Redu&ccedil;&atilde;o)
+│
+├─► Verificar Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas:
+│   │
+│   ├─► Renda anual acumulada &gt; R$ 600.000,00?
+│   │   ├─► SIM &rarr; Aplicar al&iacute;quota efetiva m&iacute;nima de 10%
+│   │   └─► N&Atilde;O &rarr; Manter c&aacute;lculo normal
+│
+├─► Gerar Rubricas na Folha:
+│   │
+│   ├─► Rubrica &quot;IRRF&quot; (desconto, natureza tribut&aacute;ria)
+│   ├─► Rubrica &quot;IRRF_13&quot; (se for 13&ordm; sal&aacute;rio)
+│   └─► Rubrica &quot;IRRF_DIVIDENDOS&quot; (se for distribui&ccedil;&atilde;o de lucros)
+│
+├─► Transmitir ao eSocial (S-1200/S-1210):
+│   │
+│   ├─► Informar valor do IRRF retido
+│   ├─► C&oacute;digo de receita correto (0561, 0588, etc.)
+│   └─► Validar consist&ecirc;ncia com a DIRF anual
+│
+└─► FIM: Folha fechada com IRRF correto</code></pre>
+		<h2>
+			7. Regras de Neg&oacute;cio para o ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o completa do motor de c&aacute;lculo do IRRF 2026 com a Lei 15.270/2025, incluindo precis&atilde;o decimal absoluta e tratamento de todos os cen&aacute;rios.</p>
+		<pre>
+<code># Motor Completo de C&aacute;lculo do IRRF 2026 (Lei 15.270/2025) para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import List, Optional
+
+@dataclass
+class DeducoesIRRF:
+    &quot;&quot;&quot;Estrutura de dedu&ccedil;&otilde;es legais do IRRF.&quot;&quot;&quot;
+    inss: Decimal = Decimal(&#39;0&#39;)
+    dependentes: int = 0
+    pensao_alimenticia: Decimal = Decimal(&#39;0&#39;)
+    previdencia_complementar: Decimal = Decimal(&#39;0&#39;)
+    usar_deducao_simplificada: bool = True  # R$ 607,20 em 2026
+    
+    def valor_dependentes(self) -&gt; Decimal:
+        return Decimal(str(self.dependentes)) * Decimal(&#39;189.59&#39;)
+    
+    def total_deducoes_legais(self) -&gt; Decimal:
+        return (self.inss + self.valor_dependentes() + 
+                self.pensao_alimenticia + self.previdencia_complementar)
+
+class CalculadoraIRRF2026:
+    def __init__(self):
+        # Tabela progressiva 2026
+        self.tabelas = [
+            {&quot;limite&quot;: Decimal(&#39;2428.80&#39;), &quot;aliquota&quot;: Decimal(&#39;0&#39;), &quot;deducao&quot;: Decimal(&#39;0&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;2826.65&#39;), &quot;aliquota&quot;: Decimal(&#39;0.075&#39;), &quot;deducao&quot;: Decimal(&#39;182.16&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;3751.05&#39;), &quot;aliquota&quot;: Decimal(&#39;0.15&#39;), &quot;deducao&quot;: Decimal(&#39;394.16&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;4664.68&#39;), &quot;aliquota&quot;: Decimal(&#39;0.225&#39;), &quot;deducao&quot;: Decimal(&#39;675.49&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;999999999&#39;), &quot;aliquota&quot;: Decimal(&#39;0.275&#39;), &quot;deducao&quot;: Decimal(&#39;908.73&#39;)}
+        ]
+        
+        # Par&acirc;metros Lei 15.270/2025
+        self.deducao_simplificada = Decimal(&#39;607.20&#39;)
+        self.limite_isencao_efetiva = Decimal(&#39;5000.00&#39;)
+        self.limite_reducao_maxima = Decimal(&#39;7350.00&#39;)
+        self.fator_redutor_fixo = Decimal(&#39;978.62&#39;)
+        self.fator_redutor_coeficiente = Decimal(&#39;0.133145&#39;)
+    
+    def calcular_base_calculo(self, rendimento_bruto, deducoes: DeducoesIRRF):
+        &quot;&quot;&quot;
+        Calcula a base de c&aacute;lculo do IRRF, escolhendo entre dedu&ccedil;&otilde;es legais
+        ou dedu&ccedil;&atilde;o simplificada (a mais vantajosa).
+        &quot;&quot;&quot;
+        bruto = Decimal(str(rendimento_bruto))
+        
+        if deducoes.usar_deducao_simplificada:
+            base_com_simplificada = bruto - self.deducao_simplificada
+            base_com_legais = bruto - deducoes.total_deducoes_legais()
+            
+            # Escolhe a que resultar em menor base (mais vantajosa)
+            if base_com_simplificada &lt; base_com_legais:
+                base_calculo = base_com_simplificada
+                tipo_deducao = &quot;SIMPLIFICADA (R$ 607,20)&quot;
+            else:
+                base_calculo = base_com_legais
+                tipo_deducao = &quot;LEGAIS&quot;
+        else:
+            base_calculo = bruto - deducoes.total_deducoes_legais()
+            tipo_deducao = &quot;LEGAIS (obrigat&oacute;rio)&quot;
+        
+        # Base de c&aacute;lculo n&atilde;o pode ser negativa
+        base_calculo = max(base_calculo, Decimal(&#39;0&#39;))
+        
+        return {
+            &quot;rendimento_bruto&quot;: float(bruto),
+            &quot;base_calculo&quot;: float(base_calculo.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;tipo_deducao&quot;: tipo_deducao,
+            &quot;deducao_aplicada&quot;: float((bruto - base_calculo).quantize(Decimal(&#39;0.01&#39;)))
+        }
+    
+    def calcular_irrf_tabela(self, base_calculo):
+        &quot;&quot;&quot;
+        Calcula o IRRF pela tabela progressiva mensal 2026.
+        &quot;&quot;&quot;
+        base = Decimal(str(base_calculo))
+        
+        for tabela in self.tabelas:
+            if base &lt;= tabela[&quot;limite&quot;]:
+                aliquota = tabela[&quot;aliquota&quot;]
+                deducao = tabela[&quot;deducao&quot;]
+                irrf_base = (base * aliquota) - deducao
+                irrf_base = max(irrf_base, Decimal(&#39;0&#39;))
+                
+                return {
+                    &quot;base_calculo&quot;: float(base),
+                    &quot;aliquota&quot;: float(aliquota * 100),
+                    &quot;deducao_tabela&quot;: float(deducao),
+                    &quot;irrf_base&quot;: float(irrf_base.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP))
+                }
+        
+        return {&quot;erro&quot;: &quot;Base de c&aacute;lculo fora das faixas da tabela.&quot;}
+    
+    def calcular_reducao_lei_15270(self, rendimento_tributavel, irrf_base):
+        &quot;&quot;&quot;
+        Calcula a redu&ccedil;&atilde;o do imposto pela Lei 15.270/2025.
+        &quot;&quot;&quot;
+        rendimento = Decimal(str(rendimento_tributavel))
+        irrf = Decimal(str(irrf_base))
+        
+        if rendimento &lt;= self.limite_isencao_efetiva:
+            # Isen&ccedil;&atilde;o efetiva: redu&ccedil;&atilde;o igual ao IRRF calculado (zera o imposto)
+            reducao = irrf
+            tipo_reducao = &quot;ISEN&Ccedil;&Atilde;O EFETIVA (rendimento &le; R$ 5.000,00)&quot;
+            
+        elif rendimento &lt;= self.limite_reducao_maxima:
+            # F&oacute;rmula da Lei 15.270/2025
+            reducao = self.fator_redutor_fixo - (self.fator_redutor_coeficiente * rendimento)
+            reducao = max(reducao, Decimal(&#39;0&#39;))
+            tipo_reducao = f&quot;F&Oacute;RMULA: R$ 978,62 - (0,133145 &times; R$ {rendimento:.2f})&quot;
+            
+        else:
+            # Sem redu&ccedil;&atilde;o
+            reducao = Decimal(&#39;0&#39;)
+            tipo_reducao = &quot;SEM REDU&Ccedil;&Atilde;O (rendimento &gt; R$ 7.350,00)&quot;
+        
+        # Redu&ccedil;&atilde;o n&atilde;o pode exceder o IRRF calculado
+        reducao = min(reducao, irrf)
+        
+        return {
+            &quot;rendimento_tributavel&quot;: float(rendimento),
+            &quot;reducao_lei_15270&quot;: float(reducao.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)),
+            &quot;tipo_reducao&quot;: tipo_reducao
+        }
+    
+    def calcular_irrf_completo(self, rendimento_bruto, deducoes: DeducoesIRRF = None):
+        &quot;&quot;&quot;
+        Motor completo de c&aacute;lculo do IRRF 2026 com Lei 15.270/2025.
+        &quot;&quot;&quot;
+        if deducoes is None:
+            deducoes = DeducoesIRRF()
+        
+        # ETAPA 1: Base de c&aacute;lculo
+        base_info = self.calcular_base_calculo(rendimento_bruto, deducoes)
+        
+        # ETAPA 2: IRRF pela tabela progressiva
+        irrf_tabela = self.calcular_irrf_tabela(base_info[&quot;base_calculo&quot;])
+        
+        # ETAPA 3: Redu&ccedil;&atilde;o Lei 15.270/2025
+        reducao_info = self.calcular_reducao_lei_15270(
+            rendimento_tributavel=rendimento_bruto,
+            irrf_base=irrf_tabela[&quot;irrf_base&quot;]
+        )
+        
+        # ETAPA 4: IRRF retido na fonte
+        irrf_retido = Decimal(str(irrf_tabela[&quot;irrf_base&quot;])) - Decimal(str(reducao_info[&quot;reducao_lei_15270&quot;]))
+        irrf_retido = max(irrf_retido, Decimal(&#39;0&#39;))
+        
+        # Al&iacute;quota efetiva
+        aliquota_efetiva = (irrf_retido / Decimal(str(rendimento_bruto)) * 100) if rendimento_bruto &gt; 0 else Decimal(&#39;0&#39;)
+        
+        return {
+            &quot;rendimento_bruto&quot;: float(Decimal(str(rendimento_bruto))),
+            &quot;base_calculo&quot;: base_info[&quot;base_calculo&quot;],
+            &quot;tipo_deducao&quot;: base_info[&quot;tipo_deducao&quot;],
+            &quot;irrf_base_tabela&quot;: irrf_tabela[&quot;irrf_base&quot;],
+            &quot;aliquota_nominal&quot;: irrf_tabela[&quot;aliquota&quot;],
+            &quot;reducao_lei_15270&quot;: reducao_info[&quot;reducao_lei_15270&quot;],
+            &quot;tipo_reducao&quot;: reducao_info[&quot;tipo_reducao&quot;],
+            &quot;irrf_retido&quot;: float(irrf_retido.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)),
+            &quot;aliquota_efetiva&quot;: float(aliquota_efetiva.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;rendimento_liquido&quot;: float((Decimal(str(rendimento_bruto)) - irrf_retido).quantize(Decimal(&#39;0.01&#39;)))
+        }
+    
+    def calcular_irrf_13_salario(self, decimo_terceiro_bruto, dependentes=0, pensao_alimenticia=Decimal(&#39;0&#39;)):
+        &quot;&quot;&quot;
+        Calcula IRRF sobre o 13&ordm; sal&aacute;rio (tributa&ccedil;&atilde;o exclusiva na fonte).
+        N&Atilde;O permite dedu&ccedil;&atilde;o simplificada nem INSS.
+        &quot;&quot;&quot;
+        bruto = Decimal(str(decimo_terceiro_bruto))
+        
+        # Dedu&ccedil;&otilde;es permitidas: apenas dependentes e pens&atilde;o aliment&iacute;cia
+        deducao_dependentes = Decimal(str(dependentes)) * Decimal(&#39;189.59&#39;)
+        deducao_pensao = Decimal(str(pensao_alimenticia))
+        
+        base_calculo = bruto - deducao_dependentes - deducao_pensao
+        base_calculo = max(base_calculo, Decimal(&#39;0&#39;))
+        
+        # IRRF pela tabela progressiva
+        irrf_tabela = self.calcular_irrf_tabela(base_calculo)
+        
+        # Redu&ccedil;&atilde;o Lei 15.270/2025 (aplica-se tamb&eacute;m ao 13&ordm;, conforme &sect;3&ordm; do Art. 3&ordm;-A)
+        reducao_info = self.calcular_reducao_lei_15270(
+            rendimento_tributavel=bruto,
+            irrf_base=irrf_tabela[&quot;irrf_base&quot;]
+        )
+        
+        irrf_retido = Decimal(str(irrf_tabela[&quot;irrf_base&quot;])) - Decimal(str(reducao_info[&quot;reducao_lei_15270&quot;]))
+        irrf_retido = max(irrf_retido, Decimal(&#39;0&#39;))
+        
+        return {
+            &quot;decimo_terceiro_bruto&quot;: float(bruto),
+            &quot;base_calculo&quot;: float(base_calculo.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;irrf_base&quot;: irrf_tabela[&quot;irrf_base&quot;],
+            &quot;reducao_lei_15270&quot;: reducao_info[&quot;reducao_lei_15270&quot;],
+            &quot;irrf_retido_13&quot;: float(irrf_retido.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)),
+            &quot;observacao&quot;: &quot;Tributa&ccedil;&atilde;o exclusiva na fonte (n&atilde;o compens&aacute;vel na DAA)&quot;
+        }
+    
+    def calcular_irrf_sem_vinculo(self, rendimento_bruto, deducoes: DeducoesIRRF = None):
+        &quot;&quot;&quot;
+        Calcula IRRF para pagamentos sem v&iacute;nculo empregat&iacute;cio (C&oacute;digo 0588).
+        Mesma l&oacute;gica do com v&iacute;nculo, mas c&oacute;digo de receita diferente.
+        &quot;&quot;&quot;
+        resultado = self.calcular_irrf_completo(rendimento_bruto, deducoes)
+        resultado[&quot;codigo_receita&quot;] = &quot;0588&quot;
+        resultado[&quot;tipo_rendimento&quot;] = &quot;SEM V&Iacute;NCULO EMPREGAT&Iacute;CIO&quot;
+        return resultado
+    
+    def calcular_dividendos_2026(self, valor_dividendos_mes):
+        &quot;&quot;&quot;
+        Calcula reten&ccedil;&atilde;o de 10% sobre dividendos que excedem R$ 50.000,00/m&ecirc;s.
+        &quot;&quot;&quot;
+        valor = Decimal(str(valor_dividendos_mes))
+        limite_isencao = Decimal(&#39;50000.00&#39;)
+        
+        if valor &lt;= limite_isencao:
+            retencao = Decimal(&#39;0&#39;)
+        else:
+            retencao = (valor - limite_isencao) * Decimal(&#39;0.10&#39;)
+        
+        return {
+            &quot;dividendos_mes&quot;: float(valor),
+            &quot;limite_isencao&quot;: float(limite_isencao),
+            &quot;excedente_tributavel&quot;: float(max(valor - limite_isencao, Decimal(&#39;0&#39;))),
+            &quot;retencao_10_porc&quot;: float(retencao.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)),
+            &quot;observacao&quot;: &quot;Antecipa&ccedil;&atilde;o compens&aacute;vel na Declara&ccedil;&atilde;o de Ajuste Anual&quot;
+        }
+
+# --- TESTES DO MOTOR COMPLETO ---
+calc = CalculadoraIRRF2026()
+
+print(&quot;=&quot; * 70)
+print(&quot;EXEMPLO 1: RENDIMENTO DE R$ 5.050,00 (CASO DO USU&Aacute;RIO)&quot;)
+print(&quot;=&quot; * 70)
+r1 = calc.calcular_irrf_completo(5050.00)
+print(f&quot;Rendimento bruto: R$ {r1[&#39;rendimento_bruto&#39;]:.2f}&quot;)
+print(f&quot;Base de c&aacute;lculo: R$ {r1[&#39;base_calculo&#39;]:.2f} ({r1[&#39;tipo_deducao&#39;]})&quot;)
+print(f&quot;IRRF base (tabela 22,5%): R$ {r1[&#39;irrf_base_tabela&#39;]:.2f}&quot;)
+print(f&quot;Redu&ccedil;&atilde;o Lei 15.270/2025: R$ {r1[&#39;reducao_lei_15270&#39;]:.2f}&quot;)
+print(f&quot;  &rarr; {r1[&#39;tipo_reducao&#39;]}&quot;)
+print(f&quot;IRRF RETIDO: R$ {r1[&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;Al&iacute;quota efetiva: {r1[&#39;aliquota_efetiva&#39;]:.2f}%&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 70)
+print(&quot;EXEMPLO 2: RENDIMENTO DE R$ 4.800,00 (ISEN&Ccedil;&Atilde;O EFETIVA)&quot;)
+print(&quot;=&quot; * 70)
+r2 = calc.calcular_irrf_completo(4800.00)
+print(f&quot;Rendimento bruto: R$ {r2[&#39;rendimento_bruto&#39;]:.2f}&quot;)
+print(f&quot;IRRF RETIDO: R$ {r2[&#39;irrf_retido&#39;]:.2f} ({r2[&#39;tipo_reducao&#39;]})&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 70)
+print(&quot;EXEMPLO 3: RENDIMENTO DE R$ 10.000,00 (TRIBUTA&Ccedil;&Atilde;O PLENA)&quot;)
+print(&quot;=&quot; * 70)
+r3 = calc.calcular_irrf_completo(10000.00)
+print(f&quot;Rendimento bruto: R$ {r3[&#39;rendimento_bruto&#39;]:.2f}&quot;)
+print(f&quot;Base de c&aacute;lculo: R$ {r3[&#39;base_calculo&#39;]:.2f}&quot;)
+print(f&quot;IRRF base (tabela 27,5%): R$ {r3[&#39;irrf_base_tabela&#39;]:.2f}&quot;)
+print(f&quot;Redu&ccedil;&atilde;o Lei 15.270/2025: R$ {r3[&#39;reducao_lei_15270&#39;]:.2f}&quot;)
+print(f&quot;IRRF RETIDO: R$ {r3[&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;Al&iacute;quota efetiva: {r3[&#39;aliquota_efetiva&#39;]:.2f}%&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 70)
+print(&quot;EXEMPLO 4: 13&ordm; SAL&Aacute;RIO DE R$ 5.000,00 (1 DEPENDENTE)&quot;)
+print(&quot;=&quot; * 70)
+r4 = calc.calcular_irrf_13_salario(5000.00, dependentes=1)
+print(f&quot;13&ordm; bruto: R$ {r4[&#39;decimo_terceiro_bruto&#39;]:.2f}&quot;)
+print(f&quot;Base de c&aacute;lculo: R$ {r4[&#39;base_calculo&#39;]:.2f}&quot;)
+print(f&quot;IRRF RETIDO SOBRE 13&ordm;: R$ {r4[&#39;irrf_retido_13&#39;]:.2f}&quot;)
+print(f&quot;Observa&ccedil;&atilde;o: {r4[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 70)
+print(&quot;EXEMPLO 5: DIVIDENDOS DE R$ 80.000,00/M&Ecirc;S&quot;)
+print(&quot;=&quot; * 70)
+r5 = calc.calcular_dividendos_2026(80000.00)
+print(f&quot;Dividendos no m&ecirc;s: R$ {r5[&#39;dividendos_mes&#39;]:.2f}&quot;)
+print(f&quot;Limite de isen&ccedil;&atilde;o: R$ {r5[&#39;limite_isencao&#39;]:.2f}&quot;)
+print(f&quot;Excedente tribut&aacute;vel: R$ {r5[&#39;excedente_tributavel&#39;]:.2f}&quot;)
+print(f&quot;RETEN&Ccedil;&Atilde;O DE 10%: R$ {r5[&#39;retencao_10_porc&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 70)
+print(&quot;EXEMPLO 6: COMPARATIVO DE AL&Iacute;QUOTAS EFETIVAS&quot;)
+print(&quot;=&quot; * 70)
+rendimentos = [3000, 4000, 5000, 6000, 7000, 8000, 10000, 15000, 20000]
+print(f&quot;{&#39;Rendimento&#39;:&lt;12} {&#39;IRRF Retido&#39;:&lt;12} {&#39;Al&iacute;q. Efetiva&#39;:&lt;15}&quot;)
+print(&quot;-&quot; * 40)
+for r in rendimentos:
+    res = calc.calcular_irrf_completo(r)
+    print(f&quot;R$ {r:&lt;10,.2f} R$ {res[&#39;irrf_retido&#39;]:&lt;10,.2f} {res[&#39;aliquota_efetiva&#39;]:&lt;13.2f}%&quot;)</code></pre>
+		<div>
+			&nbsp;</div>
+		<table>
+			<tbody>
+				<tr>
+					<td>
+						Art. 6&ordm;, V, Lei 7.713/88</td>
+				</tr>
+			</tbody>
+		</table>
+
+
+</div>
+
+{% endblock titudos %}

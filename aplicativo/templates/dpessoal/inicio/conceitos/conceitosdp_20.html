@@ -1,0 +1,1156 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+		<h1>
+			Comiss&otilde;es: Natureza Salarial, DSR sobre Comiss&otilde;es (S&uacute;mula 27 TST), Reflexos em F&eacute;rias/13&ordm;/Rescis&atilde;o e Motor de C&aacute;lculo Completo para ERP SaaS</h1>
+		 
+			<p>
+				<strong>Nota T&eacute;cnica Multidisciplinar (Trabalhista, Previdenci&aacute;ria e Engenharia de Software):</strong> As comiss&otilde;es s&atilde;o uma das formas mais comuns &mdash; e mais complexas &mdash; de remunera&ccedil;&atilde;o vari&aacute;vel no Brasil. Por terem <strong>natureza salarial</strong> (Art. 457, &sect;1&ordm;, CLT), integram a remunera&ccedil;&atilde;o para <strong>todos os efeitos legais</strong>: INSS, FGTS, IRRF, DSR (S&uacute;mula 27 TST), f&eacute;rias + 1/3, 13&ordm; sal&aacute;rio, aviso pr&eacute;vio e verbas rescis&oacute;rias. Para um ERP SaaS, o motor de comiss&otilde;es deve: (i) receber o valor apurado pelo setor comercial; (ii) calcular automaticamente o DSR sobre comiss&otilde;es; (iii) integrar o total &agrave; base de INSS/FGTS/IRRF; (iv) atualizar as m&eacute;dias para f&eacute;rias, 13&ordm; e rescis&atilde;o; e (v) validar o cumprimento do sal&aacute;rio m&iacute;nimo + piso da CCT. Um erro no c&aacute;lculo de DSR sobre comiss&otilde;es &eacute; o maior gerador de passivo oculto em empresas comerciais.</p>
+		 
+		<h2>
+			1. Conceito e Natureza Jur&iacute;dica</h2>
+		<h3>
+			1.1. O que s&atilde;o Comiss&otilde;es?</h3>
+		<p>
+			Comiss&otilde;es s&atilde;o valores pagos ao empregado como percentual sobre vendas, neg&oacute;cios fechados, metas alcan&ccedil;adas ou resultados produzidos. S&atilde;o uma forma de <strong>remunera&ccedil;&atilde;o vari&aacute;vel</strong>, diretamente vinculada ao desempenho do trabalhador.</p>
+		<h3>
+			1.2. Natureza Jur&iacute;dica: Salarial (Art. 457, &sect;1&ordm;, CLT)</h3>
+		<p>
+			As comiss&otilde;es t&ecirc;m <strong>natureza salarial</strong>, integrando a remunera&ccedil;&atilde;o do empregado para todos os efeitos legais. Isso significa que:</p>
+		<ul>
+			<li>
+				<strong>Incidem encargos:</strong> INSS, FGTS, IRRF</li>
+			<li>
+				<strong>Geram reflexos:</strong> DSR, f&eacute;rias + 1/3, 13&ordm; sal&aacute;rio, aviso pr&eacute;vio</li>
+			<li>
+				<strong>Integram rescis&atilde;o:</strong> Saldo de comiss&otilde;es, m&eacute;dias para f&eacute;rias e 13&ordm; proporcionais</li>
+			<li>
+				<strong>N&atilde;o podem ser suprimidas:</strong> Incorporam-se ao contrato ap&oacute;s 1 ano (S&uacute;mula 264 TST)</li>
+		</ul>
+		<h3>
+			1.3. Fundamenta&ccedil;&atilde;o Legal</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Art. 457, &sect;1&ordm;</td>
+					<td>
+						Comiss&otilde;es integram a remunera&ccedil;&atilde;o (natureza salarial)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Art. 459, par&aacute;grafo &uacute;nico</td>
+					<td>
+						Pagamento at&eacute; o 5&ordm; dia &uacute;til do m&ecirc;s subsequente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Art. 78</td>
+					<td>
+						Garantia do sal&aacute;rio m&iacute;nimo (complementa&ccedil;&atilde;o se necess&aacute;rio)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S&uacute;mula 27 TST</strong></td>
+					<td>
+						Enunciado</td>
+					<td>
+						DSR incide sobre comiss&otilde;es</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S&uacute;mula 264 TST</strong></td>
+					<td>
+						Enunciado</td>
+					<td>
+						Comiss&otilde;es incorporam-se ao contrato ap&oacute;s 1 ano</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S&uacute;mula 276 TST</strong></td>
+					<td>
+						Enunciado</td>
+					<td>
+						Horas extras refletem nas comiss&otilde;es e vice-versa</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CF/88</strong></td>
+					<td>
+						Art. 7&ordm;, IV</td>
+					<td>
+						Sal&aacute;rio m&iacute;nimo como piso inegoci&aacute;vel</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Aspectos Cr&iacute;ticos da Gest&atilde;o de Comiss&otilde;es</h2>
+		<h3>
+			2.1. Sal&aacute;rio Fixo + Comiss&atilde;o (Modelo Misto)</h3>
+		<p>
+			&Eacute; a modalidade mais comum: o empregado recebe um sal&aacute;rio fixo mensal mais comiss&otilde;es vari&aacute;veis. Ambos os valores t&ecirc;m natureza salarial e se somam para todos os efeitos legais.</p>
+		<h3>
+			2.2. Garantia do Sal&aacute;rio M&iacute;nimo (Art. 78, CLT)</h3>
+		<p>
+			Se o total (sal&aacute;rio fixo + comiss&otilde;es) for <strong>inferior ao sal&aacute;rio m&iacute;nimo</strong> (ou ao piso da categoria, se mais ben&eacute;fico), o empregador deve <strong>complementar a diferen&ccedil;a</strong>.</p>
+		<h4>
+			F&oacute;rmula de Complementa&ccedil;&atilde;o:</h4>
+		<pre>
+<code>Complementacao = MAX(0, Salario_Minimo_Ou_Piso - (Salario_Fixo + Comiss&otilde;es))</code></pre>
+		<h3>
+			2.3. Conven&ccedil;&atilde;o Coletiva de Trabalho (CCT)</h3>
+		<p>
+			A CCT da categoria pode estabelecer regras espec&iacute;ficas:</p>
+		<ul>
+			<li>
+				<strong>Piso salarial pr&oacute;prio:</strong> Valor m&iacute;nimo superior ao sal&aacute;rio m&iacute;nimo</li>
+			<li>
+				<strong>Percentuais m&iacute;nimos de comiss&atilde;o:</strong> Ex: m&iacute;nimo 3% sobre vendas</li>
+			<li>
+				<strong>Periodicidade obrigat&oacute;ria:</strong> Pagamento mensal at&eacute; dia espec&iacute;fico</li>
+			<li>
+				<strong>Regras de apura&ccedil;&atilde;o:</strong> Como calcular vendas canceladas, devolu&ccedil;&otilde;es, etc.</li>
+			<li>
+				<strong>Comiss&atilde;o sobre adiantamentos:</strong> Regras espec&iacute;ficas para vendas a prazo</li>
+		</ul>
+		<h3>
+			2.4. Prazo de Pagamento (Art. 459, par&aacute;grafo &uacute;nico, CLT)</h3>
+		<p>
+			As comiss&otilde;es devem ser pagas at&eacute; o <strong>5&ordm; dia &uacute;til do m&ecirc;s subsequente</strong> ao da apura&ccedil;&atilde;o. O descumprimento gera:</p>
+		<ul>
+			<li>
+				Multa administrativa do MTE</li>
+			<li>
+				Juros e corre&ccedil;&atilde;o monet&aacute;ria</li>
+			<li>
+				Poss&iacute;vel caracteriza&ccedil;&atilde;o de altera&ccedil;&atilde;o contratual lesiva</li>
+		</ul>
+		<h2>
+			3. Incid&ecirc;ncias Tribut&aacute;rias e Trabalhistas</h2>
+		<h3>
+			3.1. Matriz de Incid&ecirc;ncias</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Encargo</th>
+					<th>
+						Incid&ecirc;ncia sobre Comiss&otilde;es?</th>
+					<th>
+						Base Legal</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>INSS</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Art. 214, Decreto 3.048/99</td>
+					<td>
+						Integra base de c&aacute;lculo (limitada ao teto)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Art. 15, Lei 8.036/90</td>
+					<td>
+						8% sobre o valor total</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IRRF</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Lei 7.713/88</td>
+					<td>
+						Tabela progressiva mensal + redutor Lei 15.270/2025</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>DSR</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						S&uacute;mula 27 TST + Lei 605/49</td>
+					<td>
+						F&oacute;rmula espec&iacute;fica (ver se&ccedil;&atilde;o 4)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias + 1/3</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Art. 142, CLT</td>
+					<td>
+						M&eacute;dia dos &uacute;ltimos 12 meses</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>13&ordm; Sal&aacute;rio</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Lei 4.090/62</td>
+					<td>
+						M&eacute;dia dos meses trabalhados no ano</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aviso Pr&eacute;vio</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Lei 7.855/89</td>
+					<td>
+						M&eacute;dia dos &uacute;ltimos 12 meses</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Verbas Rescis&oacute;rias</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Art. 477, CLT</td>
+					<td>
+						Saldo de comiss&otilde;es + m&eacute;dias proporcionais</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			4. DSR sobre Comiss&otilde;es (S&uacute;mula 27 TST)</h2>
+		<h3>
+			4.1. A F&oacute;rmula Legal</h3>
+		<p>
+			O DSR incide sobre as comiss&otilde;es conforme a seguinte f&oacute;rmula:</p>
+		<pre>
+<code>DSR_sobre_Comissoes = (Total_Comissoes_Mes &divide; Dias_Uteis_Mes) &times; Domingos_e_Feriados_Mes</code></pre>
+		<h3>
+			4.2. Exemplo Pr&aacute;tico</h3>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Comiss&otilde;es do m&ecirc;s: R$ 5.000,00</li>
+			<li>
+				Dias &uacute;teis no m&ecirc;s: 22</li>
+			<li>
+				Domingos e feriados no m&ecirc;s: 5</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Total de comiss&otilde;es</td>
+					<td>
+						-</td>
+					<td>
+						R$ 5.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						2. M&eacute;dia di&aacute;ria</td>
+					<td>
+						5.000 &divide; 22</td>
+					<td>
+						R$ 227,27</td>
+				</tr>
+				<tr>
+					<td>
+						3. Reflexo nos 5 domingos/feriados</td>
+					<td>
+						227,27 &times; 5</td>
+					<td>
+						R$ 1.136,35</td>
+				</tr>
+				<tr>
+					<td>
+						4. <strong>DSR sobre comiss&otilde;es</strong></td>
+					<td>
+						-</td>
+					<td>
+						<strong>R$ 1.136,35</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.3. Exemplo Completo: Holerite com Comiss&otilde;es</h3>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Sal&aacute;rio fixo: R$ 2.000,00</li>
+			<li>
+				Comiss&otilde;es do m&ecirc;s: R$ 500,00</li>
+			<li>
+				Dias &uacute;teis: 26 | Domingos: 4</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Rubrica</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Valor</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Sal&aacute;rio Base</td>
+					<td>
+						-</td>
+					<td>
+						R$ 2.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						Comiss&otilde;es</td>
+					<td>
+						-</td>
+					<td>
+						R$ 500,00</td>
+				</tr>
+				<tr>
+					<td>
+						DSR sobre Comiss&otilde;es</td>
+					<td>
+						(500 &divide; 26) &times; 4</td>
+					<td>
+						R$ 76,92</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Total de Vencimentos</strong></td>
+					<td>
+						2.000 + 500 + 76,92</td>
+					<td>
+						<strong>R$ 2.576,92</strong></td>
+				</tr>
+				<tr>
+					<td>
+						(-) INSS (sobre total)</td>
+					<td>
+						Conforme tabela progressiva 2026</td>
+					<td>
+						R$ 232,04 (estimado)</td>
+				</tr>
+				<tr>
+					<td>
+						(-) IRRF (sobre base ap&oacute;s INSS)</td>
+					<td>
+						Tabela progressiva + redutor Lei 15.270/2025</td>
+					<td>
+						R$ 45,80 (estimado)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Total de Descontos</strong></td>
+					<td>
+						232,04 + 45,80</td>
+					<td>
+						<strong>R$ 277,84</strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Sal&aacute;rio L&iacute;quido</strong></td>
+					<td>
+						2.576,92 - 277,84</td>
+					<td>
+						<strong>R$ 2.299,08</strong></td>
+				</tr>
+				<tr>
+					<td>
+						FGTS (8% sobre total)</td>
+					<td>
+						2.576,92 &times; 8%</td>
+					<td>
+						R$ 206,15 (recolhimento patronal)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. Regras de Neg&oacute;cio para o ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor completo que trata comiss&otilde;es, DSR, complementa&ccedil;&atilde;o de sal&aacute;rio m&iacute;nimo, integra&ccedil;&atilde;o com INSS/FGTS/IRRF e atualiza&ccedil;&atilde;o de m&eacute;dias.</p>
+		<pre>
+<code># Motor Completo de C&aacute;lculo de Comiss&otilde;es para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import List, Optional
+from datetime import date
+
+@dataclass
+class Comissao:
+    &quot;&quot;&quot;Estrutura para representar uma comiss&atilde;o apurada.&quot;&quot;&quot;
+    valor: Decimal
+    data_venda: date
+    data_apuracao: date
+    tipo: str = &#39;VENDA&#39;  # VENDA, META, BONIFICACAO
+
+@dataclass
+class DadosMes:
+    &quot;&quot;&quot;Dados do m&ecirc;s de apura&ccedil;&atilde;o.&quot;&quot;&quot;
+    ano: int
+    mes: int
+    dias_uteis: int
+    domingos_feriados: int
+    salario_minimo: Decimal
+    piso_categoria: Optional[Decimal] = None
+
+class MotorComissoes_2026:
+    &quot;&quot;&quot;Motor completo para c&aacute;lculo de comiss&otilde;es com todos os reflexos.&quot;&quot;&quot;
+    
+    def __init__(self):
+        # Par&acirc;metros 2026
+        self.teto_inss = Decimal(&#39;988.07&#39;)
+        self.aliquota_fgts = Decimal(&#39;0.08&#39;)
+        
+        # Tabela progressiva IRRF 2026
+        self.tabela_irrf = [
+            {&quot;limite&quot;: Decimal(&#39;2428.80&#39;), &quot;aliquota&quot;: Decimal(&#39;0&#39;), &quot;deducao&quot;: Decimal(&#39;0&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;2826.65&#39;), &quot;aliquota&quot;: Decimal(&#39;0.075&#39;), &quot;deducao&quot;: Decimal(&#39;182.16&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;3751.05&#39;), &quot;aliquota&quot;: Decimal(&#39;0.15&#39;), &quot;deducao&quot;: Decimal(&#39;394.16&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;4664.68&#39;), &quot;aliquota&quot;: Decimal(&#39;0.225&#39;), &quot;deducao&quot;: Decimal(&#39;675.49&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;999999999&#39;), &quot;aliquota&quot;: Decimal(&#39;0.275&#39;), &quot;deducao&quot;: Decimal(&#39;908.73&#39;)}
+        ]
+        
+        # Lei 15.270/2025
+        self.deducao_simplificada = Decimal(&#39;607.20&#39;)
+        self.limite_isencao_efetiva = Decimal(&#39;5000.00&#39;)
+        self.limite_reducao_maxima = Decimal(&#39;7350.00&#39;)
+        self.fator_redutor_fixo = Decimal(&#39;978.62&#39;)
+        self.fator_redutor_coeficiente = Decimal(&#39;0.133145&#39;)
+    
+    def calcular_dsr_sobre_comissoes(self, total_comissoes: Decimal, dias_uteis: int, 
+                                      domingos_feriados: int) -&gt; Decimal:
+        &quot;&quot;&quot;
+        Calcula o DSR sobre comiss&otilde;es conforme S&uacute;mula 27 TST.
+        F&oacute;rmula: (Total Comiss&otilde;es / Dias &Uacute;teis) &times; Domingos/Feriados
+        &quot;&quot;&quot;
+        if dias_uteis == 0:
+            return Decimal(&#39;0&#39;)
+        
+        total = Decimal(str(total_comissoes))
+        du = Decimal(str(dias_uteis))
+        df = Decimal(str(domingos_feriados))
+        
+        dsr = (total / du) * df
+        return dsr.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+    
+    def validar_salario_minimo(self, salario_fixo: Decimal, total_comissoes: Decimal,
+                                dados_mes: DadosMes) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se o total (fixo + comiss&otilde;es) atinge o sal&aacute;rio m&iacute;nimo ou piso da categoria.
+        Retorna valor de complementa&ccedil;&atilde;o se necess&aacute;rio.
+        &quot;&quot;&quot;
+        fixo = Decimal(str(salario_fixo))
+        comissoes = Decimal(str(total_comissoes))
+        piso = dados_mes.piso_categoria if dados_mes.piso_categoria else dados_mes.salario_minimo
+        
+        total_recebido = fixo + comissoes
+        
+        if total_recebido &lt; piso:
+            complementacao = piso - total_recebido
+            return {
+                &quot;atende_piso&quot;: False,
+                &quot;total_recebido&quot;: float(total_recebido),
+                &quot;piso_aplicavel&quot;: float(piso),
+                &quot;complementacao_necessaria&quot;: float(complementacao.quantize(Decimal(&#39;0.01&#39;))),
+                &quot;alerta&quot;: &quot;COMPLEMENTA&Ccedil;&Atilde;O OBRIGAT&Oacute;RIA conforme Art. 78 CLT&quot;
+            }
+        
+        return {
+            &quot;atende_piso&quot;: True,
+            &quot;total_recebido&quot;: float(total_recebido),
+            &quot;piso_aplicavel&quot;: float(piso),
+            &quot;complementacao_necessaria&quot;: 0.0,
+            &quot;alerta&quot;: None
+        }
+    
+    def calcular_inss(self, base_calculo: Decimal) -&gt; Decimal:
+        &quot;&quot;&quot;Calcula INSS do empregado sobre a base (limitado ao teto).&quot;&quot;&quot;
+        base = min(Decimal(str(base_calculo)), self.teto_inss)
+        
+        # Tabela progressiva INSS 2026 (simplificada)
+        # Em produ&ccedil;&atilde;o, usar a tabela progressiva real com faixas
+        aliquota_efetiva = Decimal(&#39;0.14&#39;)  # Simplifica&ccedil;&atilde;o para exemplo
+        inss = base * aliquota_efetiva
+        return inss.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+    
+    def calcular_irrf(self, base_calculo: Decimal, rendimento_bruto: Decimal) -&gt; Decimal:
+        &quot;&quot;&quot;Calcula IRRF com redutor da Lei 15.270/2025.&quot;&quot;&quot;
+        base = max(Decimal(str(base_calculo)), Decimal(&#39;0&#39;))
+        bruto = Decimal(str(rendimento_bruto))
+        
+        # Aplicar tabela progressiva
+        irrf_base = Decimal(&#39;0&#39;)
+        for faixa in self.tabela_irrf:
+            if base &lt;= faixa[&quot;limite&quot;]:
+                irrf_base = (base * faixa[&quot;aliquota&quot;]) - faixa[&quot;deducao&quot;]
+                irrf_base = max(irrf_base, Decimal(&#39;0&#39;))
+                break
+        
+        # Aplicar redutor Lei 15.270/2025
+        if bruto &lt;= self.limite_isencao_efetiva:
+            reducao = irrf_base
+        elif bruto &lt;= self.limite_reducao_maxima:
+            reducao = self.fator_redutor_fixo - (self.fator_redutor_coeficiente * bruto)
+            reducao = max(reducao, Decimal(&#39;0&#39;))
+        else:
+            reducao = Decimal(&#39;0&#39;)
+        
+        irrf_final = max(irrf_base - reducao, Decimal(&#39;0&#39;))
+        return irrf_final.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+    
+    def calcular_fgts(self, base_calculo: Decimal) -&gt; Decimal:
+        &quot;&quot;&quot;Calcula FGTS patronal (8% sobre a base).&quot;&quot;&quot;
+        fgts = Decimal(str(base_calculo)) * self.aliquota_fgts
+        return fgts.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+    
+    def processar_folha_com_comissoes(self, salario_fixo: Decimal, 
+                                       comissoes: List[Comissao],
+                                       dados_mes: DadosMes,
+                                       inss_informado: Decimal = None,
+                                       dependentes: int = 0):
+        &quot;&quot;&quot;
+        Motor completo: processa folha com comiss&otilde;es, DSR, INSS, FGTS, IRRF.
+        &quot;&quot;&quot;
+        fixo = Decimal(str(salario_fixo))
+        
+        # 1. Somar comiss&otilde;es do m&ecirc;s
+        total_comissoes = sum(Decimal(str(c.valor)) for c in comissoes)
+        
+        # 2. Calcular DSR sobre comiss&otilde;es
+        dsr_comissoes = self.calcular_dsr_sobre_comissoes(
+            total_comissoes, 
+            dados_mes.dias_uteis, 
+            dados_mes.domingos_feriados
+        )
+        
+        # 3. Validar sal&aacute;rio m&iacute;nimo / piso
+        validacao_piso = self.validar_salario_minimo(
+            fixo, total_comissoes + dsr_comissoes, dados_mes
+        )
+        complementacao = Decimal(str(validacao_piso[&quot;complementacao_necessaria&quot;]))
+        
+        # 4. Total de vencimentos
+        total_vencimentos = fixo + total_comissoes + dsr_comissoes + complementacao
+        
+        # 5. Calcular INSS (sobre total de vencimentos)
+        if inss_informado is not None:
+            inss = Decimal(str(inss_informado))
+        else:
+            inss = self.calcular_inss(total_vencimentos)
+        
+        # 6. Calcular IRRF (base = total - INSS - dependentes - dedu&ccedil;&atilde;o simplificada)
+        deducao_dependentes = Decimal(str(dependentes)) * Decimal(&#39;189.59&#39;)
+        base_irrf = total_vencimentos - inss - deducao_dependentes
+        
+        # Comparar com dedu&ccedil;&atilde;o simplificada
+        base_com_simplificada = total_vencimentos - self.deducao_simplificada
+        if base_com_simplificada &lt; base_irrf:
+            base_irrf = base_com_simplificada
+        
+        irrf = self.calcular_irrf(base_irrf, total_vencimentos)
+        
+        # 7. Calcular FGTS (8% sobre total de vencimentos)
+        fgts = self.calcular_fgts(total_vencimentos)
+        
+        # 8. Total de descontos
+        total_descontos = inss + irrf
+        
+        # 9. Sal&aacute;rio l&iacute;quido
+        salario_liquido = total_vencimentos - total_descontos
+        
+        return {
+            &quot;dados_mes&quot;: f&quot;{dados_mes.mes}/{dados_mes.ano}&quot;,
+            &quot;salario_fixo&quot;: float(fixo),
+            &quot;total_comissoes&quot;: float(total_comissoes.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;dsr_sobre_comissoes&quot;: float(dsr_comissoes),
+            &quot;complementacao_piso&quot;: float(complementacao),
+            &quot;total_vencimentos&quot;: float(total_vencimentos.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;inss_retido&quot;: float(inss),
+            &quot;irrf_retido&quot;: float(irrf),
+            &quot;total_descontos&quot;: float(total_descontos.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;salario_liquido&quot;: float(salario_liquido.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fgts_patronal&quot;: float(fgts),
+            &quot;validacao_piso&quot;: validacao_piso,
+            &quot;rubricas_geradas&quot;: [
+                {&quot;codigo&quot;: &quot;SALARIO_BASE&quot;, &quot;valor&quot;: float(fixo)},
+                {&quot;codigo&quot;: &quot;COMISSOES&quot;, &quot;valor&quot;: float(total_comissoes)},
+                {&quot;codigo&quot;: &quot;DSR_COMISSOES&quot;, &quot;valor&quot;: float(dsr_comissoes)},
+                {&quot;codigo&quot;: &quot;COMPLEMENTACAO_PISO&quot;, &quot;valor&quot;: float(complementacao)},
+                {&quot;codigo&quot;: &quot;INSS&quot;, &quot;valor&quot;: -float(inss)},
+                {&quot;codigo&quot;: &quot;IRRF&quot;, &quot;valor&quot;: -float(irrf)}
+            ]
+        }
+    
+    def calcular_media_comissoes_para_ferias_13(self, historico_comissoes: List[Decimal],
+                                                 meses_trabalhados: int) -&gt; Decimal:
+        &quot;&quot;&quot;
+        Calcula a m&eacute;dia de comiss&otilde;es dos &uacute;ltimos 12 meses para fins de
+        f&eacute;rias, 13&ordm; sal&aacute;rio e aviso pr&eacute;vio (Art. 142 CLT).
+        &quot;&quot;&quot;
+        if not historico_comissoes or meses_trabalhados == 0:
+            return Decimal(&#39;0&#39;)
+        
+        # Pegar os &uacute;ltimos 12 meses (ou menos se n&atilde;o houver hist&oacute;rico completo)
+        meses_considerar = min(12, len(historico_comissoes))
+        comissoes_recentes = historico_comissoes[-meses_considerar:]
+        
+        total = sum(Decimal(str(c)) for c in comissoes_recentes)
+        media = total / Decimal(str(meses_considerar))
+        
+        return media.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+    
+    def calcular_comissoes_na_rescisao(self, salario_fixo: Decimal,
+                                        comissoes_mes_rescisao: Decimal,
+                                        historico_comissoes: List[Decimal],
+                                        meses_trabalhados_ano: int,
+                                        dias_trabalhados_mes: int,
+                                        dias_uteis_mes: int):
+        &quot;&quot;&quot;
+        Calcula comiss&otilde;es devidas na rescis&atilde;o contratual:
+        - Saldo de comiss&otilde;es do m&ecirc;s (proporcional)
+        - M&eacute;dia para f&eacute;rias proporcionais
+        - M&eacute;dia para 13&ordm; proporcional
+        &quot;&quot;&quot;
+        # 1. Saldo de comiss&otilde;es do m&ecirc;s (proporcional aos dias trabalhados)
+        comissoes_mes = Decimal(str(comissoes_mes_rescisao))
+        if dias_uteis_mes &gt; 0:
+            saldo_comissoes = (comissoes_mes / Decimal(str(dias_uteis_mes))) * Decimal(str(dias_trabalhados_mes))
+        else:
+            saldo_comissoes = Decimal(&#39;0&#39;)
+        
+        # 2. DSR sobre saldo de comiss&otilde;es
+        dsr_saldo = (saldo_comissoes / Decimal(str(dias_uteis_mes))) * Decimal(&#39;4&#39;)  # 4 domingos m&eacute;dios
+        
+        # 3. M&eacute;dia para f&eacute;rias e 13&ordm;
+        media_12_meses = self.calcular_media_comissoes_para_ferias_13(
+            historico_comissoes, meses_trabalhados_ano
+        )
+        
+        return {
+            &quot;saldo_comissoes_mes&quot;: float(saldo_comissoes.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;dsr_saldo_comissoes&quot;: float(dsr_saldo.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;media_comissoes_12_meses&quot;: float(media_12_meses),
+            &quot;total_comissoes_rescisao&quot;: float((saldo_comissoes + dsr_saldo).quantize(Decimal(&#39;0.01&#39;))),
+            &quot;observacao&quot;: &quot;M&eacute;dia de 12 meses integra f&eacute;rias proporcionais + 1/3, 13&ordm; proporcional e aviso pr&eacute;vio&quot;
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorComissoes_2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: FOLHA COMPLETA COM COMISS&Otilde;ES&quot;)
+print(&quot;=&quot; * 80)
+dados_junho_2026 = DadosMes(
+    ano=2026, mes=6, dias_uteis=22, domingos_feriados=4,
+    salario_minimo=Decimal(&#39;1621.00&#39;), piso_categoria=Decimal(&#39;1621.00&#39;)
+)
+comissoes_exemplo = [
+    Comissao(valor=Decimal(&#39;300.00&#39;), data_venda=date(2026,6,5), data_apuracao=date(2026,6,30)),
+    Comissao(valor=Decimal(&#39;200.00&#39;), data_venda=date(2026,6,15), data_apuracao=date(2026,6,30)),
+]
+r1 = motor.processar_folha_com_comissoes(
+    salario_fixo=2000.00,
+    comissoes=comissoes_exemplo,
+    dados_mes=dados_junho_2026,
+    dependentes=1
+)
+print(f&quot;M&ecirc;s: {r1[&#39;dados_mes&#39;]}&quot;)
+print(f&quot;Sal&aacute;rio Fixo: R$ {r1[&#39;salario_fixo&#39;]:.2f}&quot;)
+print(f&quot;Comiss&otilde;es: R$ {r1[&#39;total_comissoes&#39;]:.2f}&quot;)
+print(f&quot;DSR sobre Comiss&otilde;es: R$ {r1[&#39;dsr_sobre_comissoes&#39;]:.2f}&quot;)
+print(f&quot;Complementa&ccedil;&atilde;o Piso: R$ {r1[&#39;complementacao_piso&#39;]:.2f}&quot;)
+print(f&quot;Total Vencimentos: R$ {r1[&#39;total_vencimentos&#39;]:.2f}&quot;)
+print(f&quot;INSS Retido: R$ {r1[&#39;inss_retido&#39;]:.2f}&quot;)
+print(f&quot;IRRF Retido: R$ {r1[&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;Total Descontos: R$ {r1[&#39;total_descontos&#39;]:.2f}&quot;)
+print(f&quot;SAL&Aacute;RIO L&Iacute;QUIDO: R$ {r1[&#39;salario_liquido&#39;]:.2f}&quot;)
+print(f&quot;FGTS Patronal (8%): R$ {r1[&#39;fgts_patronal&#39;]:.2f}&quot;)
+print(f&quot;Valida&ccedil;&atilde;o Piso: {r1[&#39;validacao_piso&#39;][&#39;alerta&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: COMPLEMENTA&Ccedil;&Atilde;O DE SAL&Aacute;RIO M&Iacute;NIMO&quot;)
+print(&quot;=&quot; * 80)
+comissoes_baixas = [
+    Comissao(valor=Decimal(&#39;50.00&#39;), data_venda=date(2026,6,10), data_apuracao=date(2026,6,30)),
+]
+r2 = motor.processar_folha_com_comissoes(
+    salario_fixo=1400.00,  # Abaixo do m&iacute;nimo
+    comissoes=comissoes_baixas,
+    dados_mes=dados_junho_2026
+)
+print(f&quot;Sal&aacute;rio Fixo: R$ {r2[&#39;salario_fixo&#39;]:.2f}&quot;)
+print(f&quot;Comiss&otilde;es: R$ {r2[&#39;total_comissoes&#39;]:.2f}&quot;)
+print(f&quot;ALERTA: {r2[&#39;validacao_piso&#39;][&#39;alerta&#39;]}&quot;)
+print(f&quot;Complementa&ccedil;&atilde;o Obrigat&oacute;ria: R$ {r2[&#39;complementacao_piso&#39;]:.2f}&quot;)
+print(f&quot;Total Vencimentos (com complementa&ccedil;&atilde;o): R$ {r2[&#39;total_vencimentos&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: COMISS&Otilde;ES NA RESCIS&Atilde;O&quot;)
+print(&quot;=&quot; * 80)
+historico = [Decimal(&#39;800&#39;), Decimal(&#39;900&#39;), Decimal(&#39;750&#39;), Decimal(&#39;1100&#39;), 
+             Decimal(&#39;950&#39;), Decimal(&#39;850&#39;)]
+r3 = motor.calcular_comissoes_na_rescisao(
+    salario_fixo=2000.00,
+    comissoes_mes_rescisao=600.00,
+    historico_comissoes=historico,
+    meses_trabalhados_ano=6,
+    dias_trabalhados_mes=15,
+    dias_uteis_mes=22
+)
+print(f&quot;Saldo Comiss&otilde;es do M&ecirc;s (15/22 dias): R$ {r3[&#39;saldo_comissoes_mes&#39;]:.2f}&quot;)
+print(f&quot;DSR sobre Saldo: R$ {r3[&#39;dsr_saldo_comissoes&#39;]:.2f}&quot;)
+print(f&quot;M&eacute;dia Comiss&otilde;es (12 meses): R$ {r3[&#39;media_comissoes_12_meses&#39;]:.2f}&quot;)
+print(f&quot;Total Comiss&otilde;es na Rescis&atilde;o: R$ {r3[&#39;total_comissoes_rescisao&#39;]:.2f}&quot;)
+print(f&quot;Observa&ccedil;&atilde;o: {r3[&#39;observacao&#39;]}&quot;)</code></pre>
+		<h2>
+			6. Comiss&otilde;es em Situa&ccedil;&otilde;es Especiais</h2>
+		<h3>
+			6.1. Comiss&otilde;es e Horas Extras (Reflexo M&uacute;tuo - S&uacute;mula 276 TST)</h3>
+		<p>
+			Quando o empregado comissionista faz horas extras, ocorre um reflexo m&uacute;tuo:</p>
+		<ul>
+			<li>
+				<strong>HE refletem nas comiss&otilde;es:</strong> Se a comiss&atilde;o &eacute; calculada sobre produ&ccedil;&atilde;o, horas extras podem gerar mais vendas</li>
+			<li>
+				<strong>Comiss&otilde;es refletem nas HE:</strong> O valor da hora extra deve ser calculado sobre sal&aacute;rio + m&eacute;dia de comiss&otilde;es</li>
+		</ul>
+		<h3>
+			6.2. Comiss&otilde;es e Adicional Noturno</h3>
+		<p>
+			Se o empregado comissionista trabalha no per&iacute;odo noturno (22h &agrave;s 5h), o adicional noturno (20%) incide sobre o valor da hora, e as comiss&otilde;es integram a base de c&aacute;lculo do adicional.</p>
+		<h3>
+			6.3. Comiss&otilde;es em F&eacute;rias</h3>
+		<p>
+			Durante as f&eacute;rias, o empregado recebe:</p>
+		<ul>
+			<li>
+				Sal&aacute;rio fixo integral</li>
+			<li>
+				<strong>M&eacute;dia das comiss&otilde;es dos &uacute;ltimos 12 meses</strong> (Art. 142, CLT)</li>
+			<li>
+				1/3 constitucional sobre o total</li>
+		</ul>
+		<h3>
+			6.4. Comiss&otilde;es em Afastamentos</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Afastamento</th>
+					<th>
+						Comiss&otilde;es Devidas?</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Licen&ccedil;a-maternidade</strong></td>
+					<td>
+						Sim (pago pelo INSS, empregador complementa se CCT exigir)</td>
+					<td>
+						M&eacute;dia das comiss&otilde;es integra benef&iacute;cio</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aux&iacute;lio-doen&ccedil;a (at&eacute; 15 dias)</strong></td>
+					<td>
+						Sim (empregador paga)</td>
+					<td>
+						M&eacute;dia das comiss&otilde;es dos &uacute;ltimos 12 meses</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aux&iacute;lio-doen&ccedil;a (ap&oacute;s 15 dias)</strong></td>
+					<td>
+						N&atilde;o (INSS assume)</td>
+					<td>
+						Benef&iacute;cio calculado com base nas contribui&ccedil;&otilde;es</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias</strong></td>
+					<td>
+						Sim (m&eacute;dia dos &uacute;ltimos 12 meses)</td>
+					<td>
+						Art. 142, CLT</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			6.5. Comiss&otilde;es e Vendas Canceladas/Devolvidas</h3>
+		<p>
+			Se uma venda &eacute; cancelada ou o produto devolvido ap&oacute;s o pagamento da comiss&atilde;o:</p>
+		<ul>
+			<li>
+				<strong>Regra geral:</strong> O empregador pode descontar o valor da comiss&atilde;o j&aacute; paga</li>
+			<li>
+				<strong>Limite legal:</strong> O desconto n&atilde;o pode exceder 1 sal&aacute;rio do empregado (Art. 477-A, CLT)</li>
+			<li>
+				<strong>CCT pode vedar:</strong> Algumas conven&ccedil;&otilde;es pro&iacute;bem o estorno</li>
+		</ul>
+		<h2>
+			7. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>DSR sobre comiss&otilde;es omitido</strong></td>
+					<td>
+						Motor deve calcular automaticamente: (Comiss&otilde;es &divide; Dias &Uacute;teis) &times; Domingos/Feriados</td>
+					<td>
+						Maior gerador de passivo oculto. Condena&ccedil;&atilde;o certa em a&ccedil;&atilde;o trabalhista (S&uacute;mula 27 TST)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Complementa&ccedil;&atilde;o de sal&aacute;rio m&iacute;nimo ausente</strong></td>
+					<td>
+						Validar: (Sal&aacute;rio Fixo + Comiss&otilde;es + DSR) &ge; Sal&aacute;rio M&iacute;nimo/Piso CCT</td>
+					<td>
+						Viola&ccedil;&atilde;o do Art. 78 CLT; autua&ccedil;&atilde;o do MTE; a&ccedil;&atilde;o trabalhista</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Comiss&otilde;es n&atilde;o integram base do INSS/FGTS</strong></td>
+					<td>
+						Motor deve somar comiss&otilde;es + DSR ao total de vencimentos antes de calcular encargos</td>
+					<td>
+						Sonega&ccedil;&atilde;o previdenci&aacute;ria; multa de 75% a 225% sobre o n&atilde;o recolhido</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&eacute;dias para f&eacute;rias/13&ordm; n&atilde;o atualizadas</strong></td>
+					<td>
+						Manter hist&oacute;rico mensal de comiss&otilde;es; recalcular m&eacute;dias a cada folha</td>
+					<td>
+						F&eacute;rias e 13&ordm; pagos a menor; passivo rescis&oacute;rio massivo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Comiss&otilde;es pagas ap&oacute;s o 5&ordm; dia &uacute;til</strong></td>
+					<td>
+						Alerta se data de pagamento &gt; 5&ordm; dia &uacute;til do m&ecirc;s subsequente</td>
+					<td>
+						Multa administrativa; juros e corre&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Estorno de comiss&atilde;o sem limite</strong></td>
+					<td>
+						Trava: desconto por venda cancelada n&atilde;o pode exceder 1 sal&aacute;rio do m&ecirc;s</td>
+					<td>
+						Viola&ccedil;&atilde;o do Art. 477-A CLT; devolu&ccedil;&atilde;o em dobro</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Piso da CCT n&atilde;o parametrizado</strong></td>
+					<td>
+						Cadastrar piso salarial espec&iacute;fico da categoria (comissionistas)</td>
+					<td>
+						Diferen&ccedil;as salariais retroativas + multas sindicais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Comiss&otilde;es em rescis&atilde;o n&atilde;o calculadas</strong></td>
+					<td>
+						Motor de rescis&atilde;o deve incluir: saldo comiss&otilde;es + DSR + m&eacute;dias para f&eacute;rias/13&ordm;/aviso pr&eacute;vio</td>
+					<td>
+						TRCT incompleto; a&ccedil;&atilde;o trabalhista com reflexos em todas as verbas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Uso de float em vez de Decimal</strong></td>
+					<td>
+						Utilizar <code>Decimal</code> do Python; arredondar apenas no final</td>
+					<td>
+						Erros de centavos acumulados; diverg&ecirc;ncia na DCTFWeb</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. Fluxograma Decis&oacute;rio: Processamento de Comiss&otilde;es no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Fechamento do M&ecirc;s Comercial
+│
+├─► Setor Comercial/Vendas apura comiss&otilde;es do m&ecirc;s:
+│   │
+│   ├─► Lista de vendas com: valor, data, vendedor, percentual
+│   ├─► Considera devolu&ccedil;&otilde;es, cancelamentos, bonifica&ccedil;&otilde;es
+│   └─► Exporta arquivo (CSV/JSON) com comiss&otilde;es por empregado
+│
+├─► ERP recebe arquivo e processa por empregado:
+│   │
+│   ├─► 1. Somar comiss&otilde;es do empregado no m&ecirc;s
+│   ├─► 2. Calcular DSR sobre comiss&otilde;es (S&uacute;mula 27 TST)
+│   │   └─► (Total Comiss&otilde;es &divide; Dias &Uacute;teis) &times; Domingos/Feriados
+│   ├─► 3. Validar sal&aacute;rio m&iacute;nimo / piso da CCT
+│   │   ├─► (Fixo + Comiss&otilde;es + DSR) &lt; Piso?
+│   │   │   ├─► SIM &rarr; Gerar rubrica de complementa&ccedil;&atilde;o
+│   │   │   └─► N&Atilde;O &rarr; Prosseguir
+│   ├─► 4. Consolidar total de vencimentos
+│   │   └─► Fixo + Comiss&otilde;es + DSR + Complementa&ccedil;&atilde;o
+│   ├─► 5. Calcular INSS (sobre total, limitado ao teto)
+│   ├─► 6. Calcular IRRF (tabela progressiva + redutor Lei 15.270/2025)
+│   ├─► 7. Calcular FGTS (8% sobre total)
+│   └─► 8. Atualizar hist&oacute;rico de comiss&otilde;es (para m&eacute;dias futuras)
+│
+├─► Gerar Holerite:
+│   │
+│   ├─► Rubrica &quot;SALARIO_BASE&quot;
+│   ├─► Rubrica &quot;COMISSOES&quot;
+│   ├─► Rubrica &quot;DSR_COMISSOES&quot;
+│   ├─► Rubrica &quot;COMPLEMENTACAO_PISO&quot; (se aplic&aacute;vel)
+│   ├─► Rubrica &quot;INSS&quot; (desconto)
+│   ├─► Rubrica &quot;IRRF&quot; (desconto)
+│   └─► Rubrica &quot;FGTS&quot; (patronal, n&atilde;o descontada)
+│
+├─► Transmitir ao eSocial (S-1200):
+│   │
+│   ├─► Informar comiss&otilde;es como natureza salarial
+│   ├─► DSR integrado ao total
+│   └─► Valida&ccedil;&atilde;o com DCTFWeb
+│
+├─► Atualizar M&eacute;dias para:
+│   │
+│   ├─► F&eacute;rias (m&eacute;dia dos &uacute;ltimos 12 meses)
+│   ├─► 13&ordm; sal&aacute;rio (m&eacute;dia dos meses do ano)
+│   └─► Aviso pr&eacute;vio (m&eacute;dia dos &uacute;ltimos 12 meses)
+│
+└─► FIM: Folha fechada com comiss&otilde;es e todos os reflexos</code></pre>
+		<h2>
+			9. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CLT (Art. 457, &sect;1&ordm;):</strong> Comiss&otilde;es integram a remunera&ccedil;&atilde;o (natureza salarial)</li>
+			<li>
+				<strong>CLT (Art. 459, par&aacute;grafo &uacute;nico):</strong> Pagamento at&eacute; o 5&ordm; dia &uacute;til do m&ecirc;s subsequente</li>
+			<li>
+				<strong>CLT (Art. 78):</strong> Garantia do sal&aacute;rio m&iacute;nimo</li>
+			<li>
+				<strong>CLT (Art. 142):</strong> M&eacute;dia de comiss&otilde;es para f&eacute;rias</li>
+			<li>
+				<strong>CLT (Art. 477-A):</strong> Limite de desconto por venda cancelada</li>
+			<li>
+				<strong>Lei 4.090/62:</strong> 13&ordm; sal&aacute;rio (comiss&otilde;es integram base)</li>
+			<li>
+				<strong>Lei 7.855/89:</strong> Aviso pr&eacute;vio (comiss&otilde;es integram m&eacute;dia)</li>
+			<li>
+				<strong>Lei 8.036/90 (Art. 15):</strong> FGTS sobre comiss&otilde;es</li>
+			<li>
+				<strong>Decreto 3.048/99 (Art. 214):</strong> INSS sobre comiss&otilde;es</li>
+			<li>
+				<strong>Lei 7.713/88:</strong> IRRF sobre comiss&otilde;es</li>
+			<li>
+				<strong>Lei 15.270/2025:</strong> Redutor do IRRF (aplic&aacute;vel a comiss&otilde;es)</li>
+			<li>
+				<strong>S&uacute;mula 27 TST:</strong> DSR sobre comiss&otilde;es</li>
+			<li>
+				<strong>S&uacute;mula 264 TST:</strong> Incorpora&ccedil;&atilde;o das comiss&otilde;es ap&oacute;s 1 ano</li>
+			<li>
+				<strong>S&uacute;mula 276 TST:</strong> Reflexo m&uacute;tuo entre comiss&otilde;es e horas extras</li>
+		</ul>
+		<h2>
+			10. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						CLT Consolidada</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+				<tr>
+					<td>
+						S&uacute;mulas do TST</td>
+					<td>
+						https://www.tst.jus.br/sumulas</td>
+				</tr>
+				<tr>
+					<td>
+						Receita Federal - IRRF</td>
+					<td>
+						https://www.gov.br/receitafederal/pt-br/assuntos/irpf</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Manual T&eacute;cnico</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+				<tr>
+					<td>
+						Sistema Mediador (CCTs)</td>
+					<td>
+						http://www3.mte.gov.br/sistemas/mediador/</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			11. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		 
+			<p>
+				As comiss&otilde;es s&atilde;o a <strong>remunera&ccedil;&atilde;o vari&aacute;vel de maior complexidade</strong> no Brasil. Por terem natureza salarial, elas se irradiam por todas as demais verbas trabalhistas: DSR, INSS, FGTS, IRRF, f&eacute;rias, 13&ordm;, aviso pr&eacute;vio e rescis&atilde;o. Um erro no c&aacute;lculo de DSR sobre comiss&otilde;es (S&uacute;mula 27 TST) &eacute; o maior gerador de passivo oculto em empresas comerciais.</p>
+			<p>
+				Para o ERP SaaS, recomenda-se:</p>
+			<ol>
+				<li>
+					<strong>Implementar motor de DSR autom&aacute;tico:</strong> F&oacute;rmula (Comiss&otilde;es &divide; Dias &Uacute;teis) &times; Domingos/Feriados aplicada a cada folha.</li>
+				<li>
+					<strong>Validar sal&aacute;rio m&iacute;nimo/piso CCT:</strong> Trava que gera rubrica de complementa&ccedil;&atilde;o se necess&aacute;rio.</li>
+				<li>
+					<strong>Integrar comiss&otilde;es a todos os encargos:</strong> INSS, FGTS, IRRF calculados sobre o total (fixo + comiss&otilde;es + DSR).</li>
+				<li>
+					<strong>Manter hist&oacute;rico mensal:</strong> Para c&aacute;lculo de m&eacute;dias de f&eacute;rias, 13&ordm; e rescis&atilde;o.</li>
+				<li>
+					<strong>Validar prazo de pagamento:</strong> Alerta se pagamento ap&oacute;s 5&ordm; dia &uacute;til do m&ecirc;s subsequente.</li>
+				<li>
+					<strong>Limitar estorno de comiss&otilde;es:</strong> Trava de 1 sal&aacute;rio m&aacute;ximo por m&ecirc;s (Art. 477-A CLT).</li>
+				<li>
+					<strong>Parametrizar CCTs:</strong> Piso espec&iacute;fico da categoria para comissionistas.</li>
+				<li>
+					<strong>Motor de rescis&atilde;o completo:</strong> Saldo de comiss&otilde;es + DSR + m&eacute;dias para f&eacute;rias/13&ordm;/aviso pr&eacute;vio.</li>
+				<li>
+					<strong>Usar precis&atilde;o decimal absoluta:</strong> <code>Decimal</code> do Python em todos os c&aacute;lculos.</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina a engenharia do c&aacute;lculo de comiss&otilde;es entrega ao cliente n&atilde;o apenas uma folha correta, mas uma <strong>blindagem contra o maior passivo trabalhista do setor comercial</strong>.</p>
+		 
+		<h2>
+			12. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>Comiss&atilde;o</strong></dt>
+			<dd>
+				Remunera&ccedil;&atilde;o vari&aacute;vel paga ao empregado como percentual sobre vendas, neg&oacute;cios ou resultados produzidos.</dd>
+			<dt>
+				<strong>Natureza Salarial</strong></dt>
+			<dd>
+				Classifica&ccedil;&atilde;o jur&iacute;dica que integra a verba &agrave; remunera&ccedil;&atilde;o para todos os efeitos legais (encargos, reflexos, rescis&atilde;o).</dd>
+			<dt>
+				<strong>DSR sobre Comiss&otilde;es</strong></dt>
+			<dd>
+				Reflexo do Descanso Semanal Remunerado sobre as comiss&otilde;es, obrigat&oacute;rio pela S&uacute;mula 27 do TST.</dd>
+			<dt>
+				<strong>Complementa&ccedil;&atilde;o de Sal&aacute;rio M&iacute;nimo</strong></dt>
+			<dd>
+				Valor pago pelo empregador quando o total (fixo + comiss&otilde;es) n&atilde;o atinge o sal&aacute;rio m&iacute;nimo ou piso da categoria (Art. 78 CLT).</dd>
+			<dt>
+				<strong>S&uacute;mula 27 TST</strong></dt>
+			<dd>
+				Enunciado que consolida a obrigatoriedade do DSR sobre comiss&otilde;es, horas extras e adicionais.</dd>
+			<dt>
+				<strong>S&uacute;mula 264 TST</strong></dt>
+			<dd>
+				Enunciado que determina a incorpora&ccedil;&atilde;o das comiss&otilde;es ao contrato ap&oacute;s 1 ano de percep&ccedil;&atilde;o habitual.</dd>
+			<dt>
+				<strong>S&uacute;mula 276 TST</strong></dt>
+			<dd>
+				Enunciado que trata do reflexo m&uacute;tuo entre comiss&otilde;es e horas extras.</dd>
+			<dt>
+				<strong>M&eacute;dia de Comiss&otilde;es</strong></dt>
+			<dd>
+				C&aacute;lculo da m&eacute;dia dos &uacute;ltimos 12 meses de comiss&otilde;es, usado para f&eacute;rias, 13&ordm;, aviso pr&eacute;vio e rescis&atilde;o (Art. 142 CLT).</dd>
+			<dt>
+				<strong>Piso da Categoria</strong></dt>
+			<dd>
+				Valor m&iacute;nimo salarial estabelecido em Conven&ccedil;&atilde;o Coletiva de Trabalho, que pode ser superior ao sal&aacute;rio m&iacute;nimo nacional.</dd>
+			<dt>
+				<strong>Estorno de Comiss&atilde;o</strong></dt>
+			<dd>
+				Desconto no sal&aacute;rio do empregado quando uma venda &eacute; cancelada ou produto devolvido ap&oacute;s pagamento da comiss&atilde;o.</dd>
+		</dl>
+		<h2>
+			13. Conclus&atilde;o</h2>
+		<p>
+			As comiss&otilde;es representam uma das formas mais din&acirc;micas &mdash; e juridicamente complexas &mdash; de remunera&ccedil;&atilde;o no Brasil. Sua natureza salarial exige que o ERP SaaS trate cada centavo com precis&atilde;o cir&uacute;rgica, calculando automaticamente DSR, integrando a todos os encargos, atualizando m&eacute;dias e validando pisos. O motor de comiss&otilde;es &eacute;, sem d&uacute;vida, um dos componentes mais cr&iacute;ticos de qualquer sistema de folha de pagamento.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar essa engenharia significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar autua&ccedil;&otilde;es da Receita Federal e MTE</strong> (multas de 75% a 225%)</li>
+			<li>
+				<strong>Prevenir passivos trabalhistas milion&aacute;rios</strong> (S&uacute;mulas 27, 264 e 276 do TST)</li>
+			<li>
+				<strong>Garantir conformidade com eSocial e DCTFWeb</strong></li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ul>
+		 
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas comerciais (varejo, atacado, distribuidoras, ind&uacute;strias com for&ccedil;a de vendas), a parametriza&ccedil;&atilde;o do motor de comiss&otilde;es no ERP SaaS &eacute; um dos investimentos de maior retorno. Um sistema que (i) calcula DSR automaticamente, (ii) valida sal&aacute;rio m&iacute;nimo/piso, (iii) integra comiss&otilde;es a todos os encargos, (iv) atualiza m&eacute;dias para f&eacute;rias/13&ordm;/rescis&atilde;o, e (v) aplica precis&atilde;o decimal absoluta, transforma o contador em um verdadeiro <strong>guardi&atilde;o da conformidade trabalhista</strong> do setor comercial.</p>
+		 
+	
+
+</div>
+
+{% endblock titudos %}

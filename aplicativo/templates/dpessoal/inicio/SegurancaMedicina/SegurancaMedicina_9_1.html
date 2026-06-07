@@ -1,0 +1,691 @@
+{% extends 'dpessoal/inicio/SegurancaMedicina/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+		<h1>
+			LTCAT (Laudo T&eacute;cnico das Condi&ccedil;&otilde;es Ambientais de Trabalho): Foco Previdenci&aacute;rio, Aposentadoria Especial, eSocial (S-2240) e Automa&ccedil;&atilde;o no ERP</h1>
+		<blockquote>
+			<p>
+				<strong>Nota T&eacute;cnica Cr&iacute;tica (Auditoria Previdenci&aacute;ria e Engenharia de Software):</strong> O LTCAT &eacute; o documento t&eacute;cnico com <strong>f&eacute; p&uacute;blica previdenci&aacute;ria</strong>. Diferente do PGR e do PCMSO (que t&ecirc;m foco trabalhista e s&atilde;o exigidos pelo Minist&eacute;rio do Trabalho), o LTCAT &eacute; exigido pelo <strong>INSS</strong> para comprovar o direito &agrave; Aposentadoria Especial e para alimentar o PPP (Perfil Profissiogr&aacute;fico Previdenci&aacute;rio). Para um ERP SaaS, o LTCAT n&atilde;o &eacute; apenas um &quot;PDF arquivado&quot;; ele &eacute; a <strong>fonte da verdade</strong> que alimenta o evento S-2240 do eSocial e define os c&oacute;digos da Tabela 23 (Agentes Nocivos) que impactam diretamente o RAT, o FAP e o financiamento da Aposentadoria Especial. Um erro no LTCAT gera passivo trabalhista (a&ccedil;&atilde;o regressiva do INSS), passivo previdenci&aacute;rio (glosa de aposentadoria) e passivo fiscal (RAT indevido).</p>
+		</blockquote>
+		<h2>
+			1. Conceito e Natureza Jur&iacute;dica</h2>
+		<h3>
+			1.1. O que &eacute; o LTCAT?</h3>
+		<p>
+			O <strong>LTCAT (Laudo T&eacute;cnico das Condi&ccedil;&otilde;es Ambientais de Trabalho)</strong> &eacute; um documento t&eacute;cnico, obrigat&oacute;rio e de car&aacute;ter permanente, elaborado por profissional habilitado (Engenheiro de Seguran&ccedil;a do Trabalho ou M&eacute;dico do Trabalho), que certifica as condi&ccedil;&otilde;es ambientais de trabalho e a exposi&ccedil;&atilde;o dos trabalhadores a agentes nocivos (f&iacute;sicos, qu&iacute;micos e biol&oacute;gicos).</p>
+		<h3>
+			1.2. Natureza Previdenci&aacute;ria vs. Trabalhista</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Caracter&iacute;stica</th>
+					<th>
+						LTCAT</th>
+					<th>
+						PGR / PCMSO</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Foco Principal</strong></td>
+					<td>
+						<strong>Previdenci&aacute;rio</strong> (INSS)</td>
+					<td>
+						Trabalhista (Minist&eacute;rio do Trabalho)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Finalidade</strong></td>
+					<td>
+						Comprovar Aposentadoria Especial e alimentar o PPP</td>
+					<td>
+						Preven&ccedil;&atilde;o de acidentes e doen&ccedil;as ocupacionais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>&Oacute;rg&atilde;o Fiscalizador</strong></td>
+					<td>
+						Receita Federal / INSS</td>
+					<td>
+						Auditoria-Fiscal do Trabalho (MTE)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Profissional Respons&aacute;vel</strong></td>
+					<td>
+						Eng. de Seguran&ccedil;a ou M&eacute;dico do Trabalho</td>
+					<td>
+						Eng. de Seguran&ccedil;a / M&eacute;dico do Trabalho / T&eacute;c. de SST</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Impacto no ERP</strong></td>
+					<td>
+						Alimenta o eSocial (S-2240) e define c&oacute;digos do PPP</td>
+					<td>
+						Define EPIs, exames m&eacute;dicos e rotinas de SST</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Base Legal e Obrigatoriedade</h2>
+		<h3>
+			2.1. Fundamenta&ccedil;&atilde;o Legal</h3>
+		<ul>
+			<li>
+				<strong>Lei n&ordm; 8.213/1991 (Art. 58 e &sect;1&ordm;):</strong> Exige o LTCAT para comprova&ccedil;&atilde;o de atividade especial.</li>
+			<li>
+				<strong>Decreto n&ordm; 3.048/1999 (Arts. 64 a 68 e 166):</strong> Regulamento da Previd&ecirc;ncia Social (RPS).</li>
+			<li>
+				<strong>IN INSS/PRES n&ordm; 128/2022 (Arts. 266 a 280):</strong> Normas atualizadas sobre reconhecimento de atividades especiais e LTCAT.</li>
+			<li>
+				<strong>NR-15 e NR-16:</strong> Definem os limites de toler&acirc;ncia e as atividades perigosas/insalubres (base t&eacute;cnica do laudo).</li>
+		</ul>
+		<h3>
+			2.2. Obrigatoriedade Universal</h3>
+		<p>
+			<strong>Todas as empresas</strong> que possuam empregados s&atilde;o obrigadas a elaborar e manter o LTCAT atualizado, <strong>mesmo que n&atilde;o haja exposi&ccedil;&atilde;o a agentes nocivos</strong>. Nesse caso, o laudo ter&aacute; conclus&atilde;o negativa (inexist&ecirc;ncia de agentes), o que &eacute; fundamental para emitir o PPP com o c&oacute;digo de &quot;n&atilde;o ensejador de aposentadoria especial&quot;.</p>
+		<h2>
+			3. Aposentadoria Especial e o Impacto da EC 103/2019</h2>
+		<h3>
+			3.1. Os Prazos de Aposentadoria Especial</h3>
+		<p>
+			O LTCAT &eacute; a prova t&eacute;cnica para que o trabalhador se aposente mais cedo devido &agrave; exposi&ccedil;&atilde;o a agentes nocivos:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Grau de Nocividade</th>
+					<th>
+						Tempo de Contribui&ccedil;&atilde;o</th>
+					<th>
+						Agentes T&iacute;picos (Exemplos)</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>M&aacute;ximo</strong></td>
+					<td>
+						15 anos</td>
+					<td>
+						Minera&ccedil;&atilde;o subterr&acirc;nea (frente de produ&ccedil;&atilde;o)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&eacute;dio</strong></td>
+					<td>
+						20 anos</td>
+					<td>
+						Minera&ccedil;&atilde;o subterr&acirc;nea (fora da frente), exposi&ccedil;&atilde;o a amianto</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&iacute;nimo</strong></td>
+					<td>
+						25 anos</td>
+					<td>
+						Ru&iacute;do excessivo, agentes qu&iacute;micos (benzeno, chumbo), biol&oacute;gicos (hospitais), frio extremo</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			3.2. A Mudan&ccedil;a da Reforma da Previd&ecirc;ncia (EC 103/2019)</h3>
+		<blockquote>
+			<p>
+				<strong>Aten&ccedil;&atilde;o Cr&iacute;tica:</strong> A Reforma da Previd&ecirc;ncia (13/11/2019) <strong>acabou com a convers&atilde;o de tempo especial em comum</strong> para atividades realizadas ap&oacute;s essa data. No entanto, a <strong>Aposentadoria Especial continua existindo</strong> (por regras de transi&ccedil;&atilde;o e definitiva). O LTCAT permanece sendo o documento obrigat&oacute;rio para comprovar o direito a essas aposentadorias especiais e para preencher o PPP.</p>
+		</blockquote>
+		<h2>
+			4. O Ecossistema de Documentos de SST</h2>
+		<h3>
+			4.1. A Hierarquia Documental</h3>
+		<ol>
+			<li>
+				<strong>PGR (Programa de Gerenciamento de Riscos):</strong> Identifica os perigos e avalia os riscos no ambiente (NR-1).</li>
+			<li>
+				<strong>LTCAT:</strong> Utiliza os dados do PGR, mas aplica os crit&eacute;rios previdenci&aacute;rios (limites de toler&acirc;ncia da NR-15, EPIs eficazes) para definir se h&aacute; direito &agrave; Aposentadoria Especial.</li>
+			<li>
+				<strong>PCMSO:</strong> Define os exames m&eacute;dicos com base nos riscos identificados no LTCAT/PGR (NR-7).</li>
+			<li>
+				<strong>PPP (Perfil Profissiogr&aacute;fico Previdenci&aacute;rio):</strong> &Eacute; o espelho hist&oacute;rico do LTCAT. O PPP &eacute; emitido para o trabalhador e enviado ao INSS no momento da aposentadoria.</li>
+		</ol>
+		<h3>
+			4.2. A Regra do EPI no LTCAT (S&uacute;mula 52 TST e IN 128/2022)</h3>
+		<p>
+			Para fins previdenci&aacute;rios (LTCAT), o fornecimento de EPI <strong>pode neutralizar</strong> o agente nocivo e afastar o direito &agrave; aposentadoria especial, <strong>desde que</strong> sua efic&aacute;cia esteja comprovada no PGR/PCMSO e sua utiliza&ccedil;&atilde;o seja fiscalizada de forma cont&iacute;nua.</p>
+		<ul>
+			<li>
+				<strong>Exce&ccedil;&atilde;o (Regra da Aposentadoria Especial):</strong> Para agentes qu&iacute;micos (ex: ru&iacute;do n&atilde;o se enquadra aqui, mas alguns qu&iacute;micos espec&iacute;ficos), a jurisprud&ecirc;ncia e a legisla&ccedil;&atilde;o por vezes entendem que o EPI n&atilde;o elide totalmente o risco biol&oacute;gico/qu&iacute;mico para fins de aposentadoria especial (Tema 555 do STF - em an&aacute;lise).</li>
+		</ul>
+		<h2>
+			5. Integra&ccedil;&atilde;o com o eSocial (Evento S-2240)</h2>
+		<h3>
+			5.1. O Evento S-2240 (Condi&ccedil;&otilde;es Ambientais do Trabalho)</h3>
+		<p>
+			O eSocial substituiu o PPP em papel (para v&iacute;nculos a partir de 01/01/2023) pelos eventos de SST. O evento <strong>S-2240</strong> &eacute; o cora&ccedil;&atilde;o da escritura&ccedil;&atilde;o do LTCAT no sistema do governo.</p>
+		<h3>
+			5.2. Campos Cr&iacute;ticos do S-2240</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Campo eSocial</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Origem no LTCAT</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>iniEvt / finEvt</strong></td>
+					<td>
+						Data de in&iacute;cio e fim da exposi&ccedil;&atilde;o ao agente</td>
+					<td>
+						Per&iacute;odo de vig&ecirc;ncia do laudo / v&iacute;nculo do empregado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>infoAmb</strong></td>
+					<td>
+						Descri&ccedil;&atilde;o do setor, atividades e agentes nocivos</td>
+					<td>
+						Levantamento ambiental do LTCAT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>codAgNoc</strong></td>
+					<td>
+						C&oacute;digo do agente nocivo (Tabela 24 do eSocial)</td>
+					<td>
+						Agente f&iacute;sico, qu&iacute;mico ou biol&oacute;gico identificado (ex: 01.01.001 para Ru&iacute;do)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>avalQual</strong></td>
+					<td>
+						Avalia&ccedil;&atilde;o quantitativa (concentra&ccedil;&atilde;o/intensidade medida)</td>
+					<td>
+						Laudo t&eacute;cnico com medi&ccedil;&otilde;es (dosimetria de ru&iacute;do, etc.)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>epcEpi</strong></td>
+					<td>
+						Uso de EPI/EPC e sua efic&aacute;cia na neutraliza&ccedil;&atilde;o</td>
+					<td>
+						Conclus&atilde;o do LTCAT sobre a efic&aacute;cia do EPI (CA v&aacute;lido, fiscaliza&ccedil;&atilde;o)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>apfAposEsp</strong></td>
+					<td>
+						Aposentadoria Especial: 0 (N&atilde;o) ou 1 (Sim)</td>
+					<td>
+						Conclus&atilde;o final do LTCAT (Enseja ou n&atilde;o Aposentadoria Especial)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.3. A Tabela 24 do eSocial (Agentes Nocivos)</h3>
+		<p>
+			O ERP deve possuir um depara interno entre os agentes do LTCAT e os c&oacute;digos da Tabela 24 do eSocial. Exemplos:</p>
+		<ul>
+			<li>
+				<strong>01.01.001:</strong> Ru&iacute;do cont&iacute;nuo ou intermitente</li>
+			<li>
+				<strong>02.01.001:</strong> Chumbo (e seus compostos)</li>
+			<li>
+				<strong>02.01.015:</strong> Benzeno</li>
+			<li>
+				<strong>03.01.001:</strong> V&iacute;rus (Hepatite B, HIV, etc. - Hospitais)</li>
+		</ul>
+		<h2>
+			6. Prazos, Revis&atilde;o e Validade do LTCAT</h2>
+		<h3>
+			6.1. Validade do Documento</h3>
+		<p>
+			O LTCAT <strong>n&atilde;o possui prazo de validade fixo</strong> (n&atilde;o &quot;vence&quot; anualmente como o ASO). Ele &eacute; um documento de car&aacute;ter permanente.</p>
+		<h3>
+			6.2. Gatilhos para Revis&atilde;o Obrigat&oacute;ria</h3>
+		<p>
+			O laudo deve ser revisado imediatamente quando ocorrer:</p>
+		<ul>
+			<li>
+				Altera&ccedil;&atilde;o do <em>layout</em> ou do processo produtivo do setor.</li>
+			<li>
+				Substitui&ccedil;&atilde;o de m&aacute;quinas, equipamentos ou mat&eacute;rias-primas (ex: troca de produto qu&iacute;mico).</li>
+			<li>
+				Ado&ccedil;&atilde;o de novas medidas de prote&ccedil;&atilde;o coletiva (EPC) que neutralizem o risco.</li>
+			<li>
+				Mudan&ccedil;a na efic&aacute;cia do EPI (ex: o fabricante perde o CA ou o EPI deixa de ser adequado).</li>
+			<li>
+				Altera&ccedil;&atilde;o na legisla&ccedil;&atilde;o ou nos limites de toler&acirc;ncia (ex: novas NHOs da Fundacentro).</li>
+		</ul>
+		<h2>
+			7. Responsabilidade T&eacute;cnica e Penalidades</h2>
+		<h3>
+			7.1. Responsabilidade</h3>
+		<ul>
+			<li>
+				<strong>T&eacute;cnica:</strong> Do Engenheiro de Seguran&ccedil;a do Trabalho ou M&eacute;dico do Trabalho (com registro no CREA ou CRM e especializa&ccedil;&atilde;o em SST).</li>
+			<li>
+				<strong>Legal/Solid&aacute;ria:</strong> Da empresa empregadora. A terceiriza&ccedil;&atilde;o da elabora&ccedil;&atilde;o do laudo n&atilde;o exime a empresa da responsabilidade perante o INSS.</li>
+		</ul>
+		<h3>
+			7.2. Penalidades por Descumprimento ou Falsidade</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Infra&ccedil;&atilde;o</th>
+					<th>
+						Consequ&ecirc;ncia</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Aus&ecirc;ncia de LTCAT</strong></td>
+					<td>
+						Impossibilidade de emitir PPP; glosa de aposentadoria especial pelo INSS; a&ccedil;&atilde;o regressiva do INSS contra a empresa.</td>
+					<td>
+						Art. 121, Lei 8.213/91</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>LTCAT com informa&ccedil;&otilde;es falsas</strong></td>
+					<td>
+						Crime de falsidade ideol&oacute;gica; crime de estelionato previdenci&aacute;rio; responsabilidade civil e criminal do profissional e da empresa.</td>
+					<td>
+						Art. 299 CP / Art. 171 CP</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Diverg&ecirc;ncia entre LTCAT e eSocial (S-2240)</strong></td>
+					<td>
+						Multa por declara&ccedil;&atilde;o inexata; autua&ccedil;&atilde;o por sonega&ccedil;&atilde;o de RAT (se o agente enseja aposentadoria especial e a empresa n&atilde;o recolhe o RAT corretamente).</td>
+					<td>
+						Art. 32, &sect;8&ordm;, Lei 8.212/91</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>A&ccedil;&atilde;o Regressiva do INSS</strong></td>
+					<td>
+						O INSS pode processar a empresa para reaver todos os valores pagos a t&iacute;tulo de aposentadoria especial se ficar provado que a empresa n&atilde;o cumpriu as normas de SST (falta de EPI/EPC).</td>
+					<td>
+						Art. 120, Lei 8.213/91</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. Regras de Neg&oacute;cio para o ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que gerencia os laudos, cruza com o eSocial (S-2240) e valida a coer&ecirc;ncia entre o LTCAT e o RAT/FAP.</p>
+		<pre>
+<code># Motor de Gest&atilde;o do LTCAT e Integra&ccedil;&atilde;o com eSocial (S-2240)
+from decimal import Decimal
+from datetime import date
+
+class GestorLTCAT:
+    def __init__(self):
+        # Tabela 24 do eSocial (Simplificada)
+        self.tabela_24_esocial = {
+            &quot;RUIDO_CONTINUO&quot;: &quot;01.01.001&quot;,
+            &quot;CHUMBO&quot;: &quot;02.01.001&quot;,
+            &quot;BENZENO&quot;: &quot;02.01.015&quot;,
+            &quot;VIRUS_HIV&quot;: &quot;03.01.001&quot;,
+            &quot;FRIO_EXTREMO&quot;: &quot;01.04.001&quot;
+        }
+        
+        # Agentes que ensejam Aposentadoria Especial (Regra Geral)
+        self.agentes_aposentadoria_especial = [
+            &quot;RUIDO_CONTINUO&quot;, &quot;CHUMBO&quot;, &quot;BENZENO&quot;, &quot;VIRUS_HIV&quot;, 
+            &quot;AMIANTO&quot;, &quot;RADIAO_IONIZANTE&quot;, &quot;MINERACAO_SUBTERRANEA&quot;
+        ]
+
+    def validar_coerencia_ltcat_rat(self, ltcat, aliquota_rat_empresa):
+        &quot;&quot;&quot;
+        Valida&ccedil;&atilde;o Cruzada (Auditoria): Se o LTCAT aponta agente que enseja 
+        Aposentadoria Especial, a empresa DEVE estar recolhendo RAT (e FAP).
+        &quot;&quot;&quot;
+        agentes = ltcat.get(&quot;agentes_nocivos&quot;, [])
+        enseja_aposentadoria = any(ag in self.agentes_aposentadoria_especial for ag in agentes)
+        
+        if enseja_aposentadoria and aliquota_rat_empresa == 0:
+            return {
+                &quot;alerta&quot;: &quot;CRITICO&quot;,
+                &quot;mensagem&quot;: &quot;LTCAT aponta Aposentadoria Especial, mas empresa n&atilde;o recolhe RAT (Desonerada/Imune sem lastro).&quot;,
+                &quot;risco&quot;: &quot;A&ccedil;&atilde;o Regressiva do INSS e Glosa de Aposentadoria.&quot;
+            }
+        
+        return {&quot;alerta&quot;: &quot;OK&quot;, &quot;mensagem&quot;: &quot;Coer&ecirc;ncia entre LTCAT e RAT validada.&quot;}
+
+    def gerar_evento_s2240(self, empregado, ltcat, data_inicio_exposicao):
+        &quot;&quot;&quot;
+        Gera a estrutura do evento S-2240 do eSocial com base no LTCAT.
+        &quot;&quot;&quot;
+        agentes_nocivos_codificados = []
+        enseja_aposentadoria_especial = False
+        
+        for agente in ltcat.get(&quot;agentes_nocivos&quot;, []):
+            cod_esocial = self.tabela_24_esocial.get(agente)
+            if cod_esocial:
+                agentes_nocivos_codificados.append({
+                    &quot;codAgNoc&quot;: cod_esocial,
+                    &quot;dscAgNoc&quot;: agente,
+                    &quot;tpAval&quot;: &quot;Q&quot; if ltcat.get(&quot;avaliacao_quantitativa&quot;) else &quot;L&quot;,
+                    &quot;intConc&quot;: ltcat.get(&quot;intensidade_medida&quot;, &quot;N/A&quot;),
+                    &quot;limTol&quot;: ltcat.get(&quot;limite_tolerancia&quot;, &quot;N/A&quot;),
+                    &quot;epcEpi&quot;: {
+                        &quot;utilizEPI&quot;: &quot;S&quot; if ltcat.get(&quot;epi_utilizado&quot;) else &quot;N&quot;,
+                        &quot;eficEPI&quot;: &quot;S&quot; if ltcat.get(&quot;epi_eficaz_neutraliza&quot;) else &quot;N&quot;,
+                        &quot;utilizEPC&quot;: &quot;S&quot; if ltcat.get(&quot;epc_utilizado&quot;) else &quot;N&quot;
+                    }
+                })
+                
+                if agente in self.agentes_aposentadoria_especial:
+                    # Verifica se o EPI neutraliza (para fins previdenci&aacute;rios)
+                    if not ltcat.get(&quot;epi_eficaz_neutraliza&quot;):
+                        enseja_aposentadoria_especial = True
+        
+        return {
+            &quot;cpfTrabalhador&quot;: empregado.cpf,
+            &quot;iniEvt&quot;: data_inicio_exposicao.strftime(&#39;%Y-%m-%d&#39;),
+            &quot;fimEvt&quot;: None,  # Em aberto (v&iacute;nculo ativo)
+            &quot;infoAmb&quot;: {
+                &quot;localAmb&quot;: ltcat.get(&quot;cod_setor_esocial&quot;),
+                &quot;dscSetor&quot;: ltcat.get(&quot;nome_setor&quot;),
+                &quot;tpInsc&quot;: 1,  # CNPJ
+                &quot;nrInsc&quot;: empregado.empresa.cnpj
+            },
+            &quot;infoAtiv&quot;: {
+                &quot;dscAtivDes&quot;: ltcat.get(&quot;descricao_atividades&quot;),
+                &quot;exposicao&quot;: agentes_nocivos_codificados
+            },
+            &quot;agNoc&quot;: {
+                &quot;codAgNoc&quot;: agentes_nocivos_codificados[0][&quot;codAgNoc&quot;] if agentes_nocivos_codificados else &quot;00.00.000&quot;,
+                &quot;apfAposEsp&quot;: 1 if enseja_aposentadoria_especial else 0  # 1=Sim, 0=N&atilde;o enseja
+            },
+            &quot;observacoes&quot;: f&quot;LTCAT Vigente emitido em {ltcat.get(&#39;data_emissao&#39;)} por {ltcat.get(&#39;profissional_responsavel&#39;)}&quot;
+        }
+
+    def validar_ltcat_para_ppp(self, ltcat, vinculo_empregado):
+        &quot;&quot;&quot;
+        Valida se o LTCAT cobre todo o per&iacute;odo do v&iacute;nculo para emiss&atilde;o do PPP.
+        &quot;&quot;&quot;
+        data_admissao = vinculo_empregado.data_admissao
+        data_ltcat_inicio = ltcat.get(&quot;data_inicio_vigencia&quot;)
+        
+        if data_ltcat_inicio &gt; data_admissao:
+            return {
+                &quot;valido_para_ppp&quot;: False,
+                &quot;motivo&quot;: f&quot;LTCAT vigente a partir de {data_ltcat_inicio}, mas empregado admitido em {data_admissao}. Exige LTCAT retroativo ou complementar.&quot;
+            }
+        
+        return {
+            &quot;valido_para_ppp&quot;: True,
+            &quot;mensagem&quot;: &quot;LTCAT apto a subsidiar a emiss&atilde;o do PPP (ou S-2240) para o v&iacute;nculo.&quot;
+        }
+
+# --- TESTES DO MOTOR ---
+gestor = GestorLTCAT()
+
+print(&quot;=&quot; * 70)
+print(&quot;CEN&Aacute;RIO 1: HOSPITAL (EXPOSI&Ccedil;&Atilde;O A V&Iacute;RUS - BIOL&Oacute;GICO)&quot;)
+print(&quot;=&quot; * 70)
+ltcat_hospital = {
+    &quot;agentes_nocivos&quot;: [&quot;VIRUS_HIV&quot;],
+    &quot;avaliacao_quantitativa&quot;: False,
+    &quot;epi_utilizado&quot;: True,
+    &quot;epi_eficaz_neutraliza&quot;: False,  # EPI n&atilde;o neutraliza biol&oacute;gico para fins de Aposentadoria Especial (regra geral)
+    &quot;epc_utilizado&quot;: False,
+    &quot;data_emissao&quot;: &quot;2025-10-15&quot;,
+    &quot;profissional_responsavel&quot;: &quot;Dr. Silva (CRM 12345)&quot;,
+    &quot;cod_setor_esocial&quot;: &quot;001&quot;,
+    &quot;nome_setor&quot;: &quot;UTI&quot;,
+    &quot;descricao_atividades&quot;: &quot;Assist&ecirc;ncia direta a pacientes&quot;,
+    &quot;data_inicio_vigencia&quot;: date(2020, 1, 1)
+}
+
+s2240_hospital = gestor.gerar_evento_s2240(
+    empregado=type(&#39;Emp&#39;, (), {&#39;cpf&#39;: &#39;12345678900&#39;, &#39;empresa&#39;: type(&#39;Emp&#39;, (), {&#39;cnpj&#39;: &#39;11222333000181&#39;})})(),
+    ltcat=ltcat_hospital,
+    data_inicio_exposicao=date(2022, 3, 1)
+)
+print(f&quot;Evento S-2240 Gerado:&quot;)
+print(f&quot;  - Agente: {s2240_hospital[&#39;agNoc&#39;][&#39;codAgNoc&#39;]}&quot;)
+print(f&quot;  - Enseja Aposentadoria Especial? {s2240_hospital[&#39;agNoc&#39;][&#39;apfAposEsp&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 70)
+print(&quot;CEN&Aacute;RIO 2: ESCRIT&Oacute;RIO (SEM AGENTES NOCIVOS)&quot;)
+print(&quot;=&quot; * 70)
+ltcat_escritorio = {
+    &quot;agentes_nocivos&quot;: [],
+    &quot;epi_eficaz_neutraliza&quot;: False,
+    &quot;data_emissao&quot;: &quot;2025-10-15&quot;,
+    &quot;profissional_responsavel&quot;: &quot;Eng. Santos (CREA 98765)&quot;,
+    &quot;cod_setor_esocial&quot;: &quot;002&quot;,
+    &quot;nome_setor&quot;: &quot;Administrativo&quot;,
+    &quot;descricao_atividades&quot;: &quot;Atividades de escrit&oacute;rio&quot;,
+    &quot;data_inicio_vigencia&quot;: date(2018, 1, 1)
+}
+
+s2240_escritorio = gestor.gerar_evento_s2240(
+    empregado=type(&#39;Emp&#39;, (), {&#39;cpf&#39;: &#39;98765432100&#39;, &#39;empresa&#39;: type(&#39;Emp&#39;, (), {&#39;cnpj&#39;: &#39;11222333000181&#39;})})(),
+    ltcat=ltcat_escritorio,
+    data_inicio_exposicao=date(2023, 1, 10)
+)
+print(f&quot;Evento S-2240 Gerado:&quot;)
+print(f&quot;  - Agente: {s2240_escritorio[&#39;agNoc&#39;][&#39;codAgNoc&#39;]} (Sem agente nocivo)&quot;)
+print(f&quot;  - Enseja Aposentadoria Especial? {s2240_escritorio[&#39;agNoc&#39;][&#39;apfAposEsp&#39;]}&quot;)</code></pre>
+		<h2>
+			9. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Empresa sem LTCAT cadastrado</strong></td>
+					<td>
+						Trava no cadastro da empresa: exigir upload do LTCAT (PDF) e parametriza&ccedil;&atilde;o dos agentes nocivos por setor.</td>
+					<td>
+						Impossibilidade de emitir PPP; glosa de aposentadoria pelo INSS.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Diverg&ecirc;ncia LTCAT (PGR) x eSocial (S-2240)</strong></td>
+					<td>
+						O ERP deve ler os agentes do LTCAT e gerar o S-2240 automaticamente. Bloquear envio manual divergente.</td>
+					<td>
+						Multa por declara&ccedil;&atilde;o inexata; autua&ccedil;&atilde;o por sonega&ccedil;&atilde;o de RAT.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>LTCAT desatualizado (mudan&ccedil;a de processo)</strong></td>
+					<td>
+						Alerta para o contador sempre que o cliente alterar o CNAE secund&aacute;rio ou o <em>layout</em> fabril no sistema.</td>
+					<td>
+						Laudo obsoleto; a&ccedil;&atilde;o regressiva do INSS em caso de acidente.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>EPI declarado como eficaz, mas sem CA v&aacute;lido no sistema</strong></td>
+					<td>
+						Cruzar o EPI do LTCAT com o m&oacute;dulo de Gest&atilde;o de EPIs. Se o CA venceu, o S-2240 deve alterar a efic&aacute;cia para &quot;N&atilde;o&quot;.</td>
+					<td>
+						INSS desconsidera o EPI na aposentadoria; empresa perde a neutraliza&ccedil;&atilde;o do agente.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Profissional sem registro no conselho (CREA/CRM)</strong></td>
+					<td>
+						Validar o n&uacute;mero do registro do profissional que assina o LTCAT no cadastro do documento.</td>
+					<td>
+						Laudo nulo de pleno direito; crime de exerc&iacute;cio ilegal da profiss&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Setor com Aposentadoria Especial, mas empresa Imune/CEBAS</strong></td>
+					<td>
+						Gerar alerta de auditoria: &quot;Setor X enseja Aposentadoria Especial, mas a empresa &eacute; Imune. Risco de A&ccedil;&atilde;o Regressiva.&quot;</td>
+					<td>
+						INSS cobra da empresa o custo da aposentadoria especial concedida ao empregado.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			10. Fluxograma Decis&oacute;rio: Gest&atilde;o do LTCAT no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Admiss&atilde;o de Empregado ou Altera&ccedil;&atilde;o de Setor
+│
+├─► Consultar LTCAT Vigente do Setor:
+│   │
+│   ├─► Existe LTCAT para este setor/CNAE?
+│   │   ├─► N&Atilde;O &rarr; Bloquear admiss&atilde;o/v&iacute;nculo; exigir elabora&ccedil;&atilde;o do LTCAT.
+│   │   └─► SIM &rarr; Prosseguir.
+│   │
+│   └─► O LTCAT cobre a data de admiss&atilde;o do empregado?
+│       ├─► N&Atilde;O &rarr; Exigir LTCAT retroativo ou complementar.
+│       └─► SIM &rarr; Prosseguir.
+│
+├─► Analisar Agentes Nocivos do LTCAT:
+│   │
+│   ├─► H&aacute; agentes f&iacute;sicos, qu&iacute;micos ou biol&oacute;gicos?
+│   │   ├─► N&Atilde;O &rarr; Classificar como &quot;N&atilde;o Ensejador de Aposentadoria Especial&quot;.
+│   │   └─► SIM &rarr; Prosseguir.
+│   │
+│   └─► O agente est&aacute; na lista da Aposentadoria Especial (15, 20, 25 anos)?
+│       │
+│       ├─► N&Atilde;O &rarr; Classificar como &quot;N&atilde;o Ensejador&quot;.
+│       └─► SIM &rarr; Verificar EPI/EPC:
+│           │
+│           ├─► O EPI/EPC neutraliza o risco (comprovado no PGR/PCMSO)?
+│           │   ├─► SIM &rarr; Classificar como &quot;N&atilde;o Ensejador&quot; (para fins previdenci&aacute;rios).
+│           │   └─► N&Atilde;O &rarr; Classificar como &quot;ENSEJADOR DE APOSENTADORIA ESPECIAL&quot;.
+│
+├─► Gerar Evento S-2240 do eSocial:
+│   │
+│   ├─► Mapear Agente para Tabela 24 do eSocial
+│   ├─► Informar intensidade/concentra&ccedil;&atilde;o (se avalia&ccedil;&atilde;o quantitativa)
+│   ├─► Informar uso e efic&aacute;cia de EPI/EPC
+│   └─► Definir campo apfAposEsp (0 ou 1)
+│
+├─► Transmitir S-2240 ao eSocial (Prazo: at&eacute; dia 15 do m&ecirc;s seguinte &agrave; admiss&atilde;o/altera&ccedil;&atilde;o)
+│
+└─► Armazenar e Indexar:
+    │
+    ├─► Vincular o PDF do LTCAT ao evento S-2240
+    ├─► Atualizar o Hist&oacute;rico do Empregado (para futuro PPP)
+    └─► Gerar Alerta de Revis&atilde;o (se houver mudan&ccedil;a de processo/setor)
+    │
+    └─► FIM: LTCAT Integrado ao eSocial e ao PPP do Trabalhador</code></pre>
+		<h2>
+			11. Base Legal e Links Oficiais</h2>
+		<ul>
+			<li>
+				<strong>Lei n&ordm; 8.213/1991 (Art. 58):</strong> Comprova&ccedil;&atilde;o de atividade especial.</li>
+			<li>
+				<strong>Decreto n&ordm; 3.048/1999:</strong> Regulamento da Previd&ecirc;ncia Social.</li>
+			<li>
+				<strong>IN INSS/PRES n&ordm; 128/2022:</strong> Normas sobre reconhecimento de atividades especiais.</li>
+			<li>
+				<strong>Emenda Constitucional 103/2019:</strong> Reforma da Previd&ecirc;ncia (Regras de transi&ccedil;&atilde;o da Aposentadoria Especial).</li>
+			<li>
+				<strong>eSocial - Tabela 24:</strong> Agentes Nocivos - Fatores de Risco.</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						IN 128/2022 (INSS)</td>
+					<td>
+						https://www.inss.gov.br/legislacao/instrucao-normativa-inss-n-128-de-2022/</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Tabela 24 (Agentes Nocivos)</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/tabelas</td>
+				</tr>
+				<tr>
+					<td>
+						Manual de Orienta&ccedil;&atilde;o do eSocial (MOS) - Eventos de SST</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			12. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<blockquote>
+			<p>
+				O LTCAT &eacute; a <strong>espinha dorsal da escritura&ccedil;&atilde;o previdenci&aacute;ria de SST</strong>. Um escrit&oacute;rio de contabilidade que n&atilde;o integra o LTCAT ao seu ERP est&aacute; cego para os maiores riscos fiscais e trabalhistas de seus clientes (Aposentadoria Especial, A&ccedil;&atilde;o Regressiva do INSS, RAT/FAP).</p>
+			<p>
+				Para o ERP SaaS, recomenda-se: (i) Criar um m&oacute;dulo de &quot;Gest&atilde;o de Laudos (LTCAT/PGR)&quot; que armazene o PDF, os agentes nocivos e a data de vig&ecirc;ncia; (ii) Automatizar a gera&ccedil;&atilde;o do evento S-2240 do eSocial a partir dos dados do LTCAT, eliminando a digita&ccedil;&atilde;o manual e o erro humano; (iii) Implementar uma rotina de auditoria cruzada que alerte: &quot;Cliente X possui LTCAT com Aposentadoria Especial, mas o FAP est&aacute; 2.0. O contador deve orientar o cliente a investir em SST para reduzir o FAP e o custo do RAT&quot;; (iv) Gerar o PPP (ou o hist&oacute;rico digital via eSocial) automaticamente no momento da rescis&atilde;o ou solicita&ccedil;&atilde;o do empregado, cruzando todos os S-2240 do per&iacute;odo.</p>
+			<p>
+				Dominar o LTCAT no ERP eleva o escrit&oacute;rio cont&aacute;bil de um mero gerador de guias para um <strong>auditor previdenci&aacute;rio e trabalhista de alto n&iacute;vel</strong>.</p>
+		</blockquote>
+		<h2>
+			13. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>LTCAT</strong></dt>
+			<dd>
+				Laudo T&eacute;cnico das Condi&ccedil;&otilde;es Ambientais de Trabalho. Documento com f&eacute; p&uacute;blica previdenci&aacute;ria que comprova a exposi&ccedil;&atilde;o a agentes nocivos.</dd>
+			<dt>
+				<strong>PPP</strong></dt>
+			<dd>
+				Perfil Profissiogr&aacute;fico Previdenci&aacute;rio. Hist&oacute;rico laboral do empregado, alimentado pelo LTCAT e pelo eSocial, usado para pedir aposentadoria.</dd>
+			<dt>
+				<strong>Aposentadoria Especial</strong></dt>
+			<dd>
+				Benef&iacute;cio do INSS para quem trabalhou 15, 20 ou 25 anos exposto a agentes nocivos (m&aacute;ximo, m&eacute;dio ou m&iacute;nimo).</dd>
+			<dt>
+				<strong>Evento S-2240</strong></dt>
+			<dd>
+				Evento do eSocial que declara as Condi&ccedil;&otilde;es Ambientais do Trabalho e os Fatores de Risco (agentes nocivos) a que o empregado est&aacute; exposto.</dd>
+			<dt>
+				<strong>Tabela 24 do eSocial</strong></dt>
+			<dd>
+				Tabela oficial que lista os c&oacute;digos dos agentes nocivos (f&iacute;sicos, qu&iacute;micos, biol&oacute;gicos) para fins previdenci&aacute;rios.</dd>
+			<dt>
+				<strong>A&ccedil;&atilde;o Regressiva do INSS</strong></dt>
+			<dd>
+				A&ccedil;&atilde;o judicial onde o INSS cobra da empresa os valores gastos com aposentadoria especial ou aux&iacute;lio-doen&ccedil;a acident&aacute;rio, caso a empresa tenha descumprido as normas de SST.</dd>
+			<dt>
+				<strong>Neutraliza&ccedil;&atilde;o pelo EPI</strong></dt>
+			<dd>
+				Regra previdenci&aacute;ria onde o uso eficaz e cont&iacute;nuo de EPI (com CA v&aacute;lido) anula o direito &agrave; Aposentadoria Especial, pois o agente nocivo deixa de ser considerado prejudicial.</dd>
+		</dl>
+
+
+</div>
+
+{% endblock titudos %}

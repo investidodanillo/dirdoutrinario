@@ -1,0 +1,993 @@
+{% extends 'dpessoal/inicio/SegurancaMedicina/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+<h1>
+			Adicionais de Periculosidade e Insalubridade: Natureza Jur&iacute;dica, C&aacute;lculo e Conformidade no ERP</h1>
+		<blockquote>
+			<p>
+				<strong>Nota t&eacute;cnica:</strong> No Direito do Trabalho brasileiro, os adicionais de periculosidade e insalubridade s&atilde;o compensa&ccedil;&otilde;es financeiras obrigat&oacute;rias para trabalhadores expostos a agentes nocivos. Embora ambos visem &agrave; prote&ccedil;&atilde;o e compensa&ccedil;&atilde;o, possuem naturezas jur&iacute;dicas, bases de c&aacute;lculo e fundamentos normativos distintos. A correta parametriza&ccedil;&atilde;o desses adicionais no ERP &eacute; cr&iacute;tica para evitar passivos trabalhistas e fiscais de alta magnitude.</p>
+		</blockquote>
+		<h2>
+			1. Distin&ccedil;&atilde;o Conceitual Fundamental</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Aspecto</th>
+					<th>
+						Periculosidade (NR-16)</th>
+					<th>
+						Insalubridade (NR-15)</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Natureza do risco</strong></td>
+					<td>
+						Risco de <strong>morte s&uacute;bita</strong> ou ferimentos graves por acidente</td>
+					<td>
+						<strong>Desgaste progressivo</strong> da sa&uacute;de por exposi&ccedil;&atilde;o a agentes nocivos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Temporalidade</strong></td>
+					<td>
+						Evento imediato e catastr&oacute;fico (explos&atilde;o, choque, inc&ecirc;ndio)</td>
+					<td>
+						Efeito cumulativo e tardio (doen&ccedil;a ocupacional a longo prazo)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Base legal</strong></td>
+					<td>
+						Art. 193, CLT + NR-16</td>
+					<td>
+						Arts. 189-192, CLT + NR-15</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Percentual</strong></td>
+					<td>
+						30% fixo</td>
+					<td>
+						10%, 20% ou 40% conforme grau</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Base de c&aacute;lculo</strong></td>
+					<td>
+						Sal&aacute;rio-base (sem acr&eacute;scimos)</td>
+					<td>
+						Sal&aacute;rio m&iacute;nimo (S&uacute;mula Vinculante 4, STF)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Finalidade protetiva</strong></td>
+					<td>
+						Proteger contra risco de morte imediata</td>
+					<td>
+						Proteger contra dano progressivo &agrave; sa&uacute;de</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Comprova&ccedil;&atilde;o</strong></td>
+					<td>
+						Laudo t&eacute;cnico (Engenheiro/M&eacute;dico do Trabalho)</td>
+					<td>
+						Laudo t&eacute;cnico + avalia&ccedil;&atilde;o quantitativa/qualitativa</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Adicional de Periculosidade (NR-16)</h2>
+		<h3>
+			2.1. Conceito e Fundamenta&ccedil;&atilde;o Legal</h3>
+		<p>
+			A <strong>periculosidade</strong> est&aacute; ligada a situa&ccedil;&otilde;es que podem causar morte imediata ou ferimentos graves ao trabalhador devido a acidentes s&uacute;bitos. &Eacute; regulamentada pela <strong>Norma Regulamentadora 16 (NR-16)</strong> e pelo Art. 193 da CLT.</p>
+		<h3>
+			2.2. C&aacute;lculo do Adicional</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Elemento</th>
+					<th>
+						Regra</th>
+					<th>
+						Exemplo Pr&aacute;tico</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Percentual</strong></td>
+					<td>
+						30% fixo sobre o sal&aacute;rio-base</td>
+					<td>
+						Sal&aacute;rio R$ 1.000,00 &rarr; Adicional R$ 300,00</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Base de c&aacute;lculo</strong></td>
+					<td>
+						Sal&aacute;rio-base (sem acr&eacute;scimos de gratifica&ccedil;&otilde;es, pr&ecirc;mios ou PLR)</td>
+					<td>
+						Exclui: horas extras, adicionais, comiss&otilde;es</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Total recebido</strong></td>
+					<td>
+						Sal&aacute;rio-base + Adicional de 30%</td>
+					<td>
+						R$ 1.000,00 + R$ 300,00 = R$ 1.300,00</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Reflexos</strong></td>
+					<td>
+						Integra base de f&eacute;rias, 13&ordm;, FGTS, aviso pr&eacute;vio e horas extras</td>
+					<td>
+						Impacto em todas as verbas salariais</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.3. Laudo T&eacute;cnico Obrigat&oacute;rio</h3>
+		<p>
+			A periculosidade deve ser comprovada por <strong>laudo t&eacute;cnico</strong> elaborado por profissional habilitado:</p>
+		<ul>
+			<li>
+				<strong>Engenheiro de Seguran&ccedil;a do Trabalho:</strong> Registro no CREA</li>
+			<li>
+				<strong>M&eacute;dico do Trabalho:</strong> Registro no CRM com especializa&ccedil;&atilde;o</li>
+			<li>
+				<strong>Validade:</strong> O laudo deve ser revisado periodicamente ou quando houver altera&ccedil;&atilde;o nas condi&ccedil;&otilde;es de trabalho</li>
+		</ul>
+		<h3>
+			2.4. &Aacute;reas de Risco (Anexos da NR-16)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Anexo NR-16</th>
+					<th>
+						Atividade de Risco</th>
+					<th>
+						Exemplo Pr&aacute;tico</th>
+					<th>
+						Base de C&aacute;lculo Espec&iacute;fica</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Anexo 1</strong></td>
+					<td>
+						Explosivos</td>
+					<td>
+						Armazenamento, transporte e detona&ccedil;&atilde;o de explosivos</td>
+					<td>
+						Sal&aacute;rio-base</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Anexo 2</strong></td>
+					<td>
+						Inflam&aacute;veis</td>
+					<td>
+						Opera&ccedil;&otilde;es com l&iacute;quidos e gases inflam&aacute;veis ou liquefeitos</td>
+					<td>
+						Sal&aacute;rio-base</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Anexo 3</strong></td>
+					<td>
+						Radia&ccedil;&otilde;es Ionizantes</td>
+					<td>
+						Produ&ccedil;&atilde;o e manuseio de subst&acirc;ncias radioativas</td>
+					<td>
+						Sal&aacute;rio-base</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Anexo 4</strong></td>
+					<td>
+						Seguran&ccedil;a Pessoal/Patrimonial</td>
+					<td>
+						Exposi&ccedil;&atilde;o a roubos ou viol&ecirc;ncia f&iacute;sica (vigilantes, transportadores de valores)</td>
+					<td>
+						Sal&aacute;rio-base</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Anexo 5</strong></td>
+					<td>
+						Energia El&eacute;trica</td>
+					<td>
+						Atividades com alta tens&atilde;o e eletricidade (linhas energizadas)</td>
+					<td>
+						Sal&aacute;rio-base</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Anexo 6</strong></td>
+					<td>
+						Motocicleta</td>
+					<td>
+						Atividades profissionais com uso de moto em vias p&uacute;blicas (motoboys, entregadores)</td>
+					<td>
+						Sal&aacute;rio-base</td>
+				</tr>
+			</tbody>
+		</table>
+		<blockquote>
+			<p>
+				<strong>Aten&ccedil;&atilde;o:</strong> A Lei 12.997/2014 incluiu o Anexo 6 (motocicleta) na NR-16. A periculosidade &eacute; devida quando o trabalhador utiliza motocicleta como instrumento habitual de trabalho, independentemente da propriedade do ve&iacute;culo.</p>
+		</blockquote>
+		<h2>
+			3. Adicional de Insalubridade (NR-15)</h2>
+		<h3>
+			3.1. Conceito e Fundamenta&ccedil;&atilde;o Legal</h3>
+		<p>
+			A <strong>insalubridade</strong> ocorre quando o ambiente de trabalho &eacute; nocivo &agrave; sa&uacute;de, podendo causar doen&ccedil;as ao longo do tempo devido &agrave; exposi&ccedil;&atilde;o a agentes f&iacute;sicos, qu&iacute;micos ou biol&oacute;gicos. Regulamentada pela <strong>NR-15</strong> e Arts. 189-192 da CLT.</p>
+		<h3>
+			3.2. Graus de Insalubridade e Percentuais</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Grau</th>
+					<th>
+						Percentual</th>
+					<th>
+						Base de C&aacute;lculo</th>
+					<th>
+						Exemplo de Agente</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>M&iacute;nimo</strong></td>
+					<td>
+						10%</td>
+					<td>
+						Sal&aacute;rio m&iacute;nimo</td>
+					<td>
+						Ru&iacute;do cont&iacute;nuo entre 85-90 dB(A); umidade</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&eacute;dio</strong></td>
+					<td>
+						20%</td>
+					<td>
+						Sal&aacute;rio m&iacute;nimo</td>
+					<td>
+						Calor excessivo; agentes qu&iacute;micos com limite de toler&acirc;ncia</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&aacute;ximo</strong></td>
+					<td>
+						40%</td>
+					<td>
+						Sal&aacute;rio m&iacute;nimo</td>
+					<td>
+						Agentes biol&oacute;gicos graves (hospitais, esgoto); calor extremo</td>
+				</tr>
+			</tbody>
+		</table>
+		<blockquote>
+			<p>
+				<strong>S&uacute;mula Vinculante 4, STF:</strong> Salvo por previs&atilde;o em conven&ccedil;&atilde;o ou acordo coletivo, o adicional de insalubridade tem como base de c&aacute;lculo o <strong>sal&aacute;rio m&iacute;nimo</strong>, n&atilde;o sendo l&iacute;cito ao juiz substituir esse &iacute;ndice por outro (como o sal&aacute;rio profissional ou piso da categoria).</p>
+		</blockquote>
+		<h3>
+			3.3. Principais Agentes Insalubres (Anexos da NR-15)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Agente</th>
+					<th>
+						Exemplos</th>
+					<th>
+						Anexo NR-15</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>F&iacute;sicos</strong></td>
+					<td>
+						Ru&iacute;do cont&iacute;nuo ou de impacto, calor, radia&ccedil;&otilde;es n&atilde;o ionizantes, vibra&ccedil;&otilde;es, frio e umidade</td>
+					<td>
+						Anexos 1 a 12</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Qu&iacute;micos</strong></td>
+					<td>
+						Poeiras minerais, agentes qu&iacute;micos diversos, benzeno, chumbo, fumos met&aacute;licos</td>
+					<td>
+						Anexos 11, 12, 13</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Biol&oacute;gicos</strong></td>
+					<td>
+						Microorganismos, v&iacute;rus, bact&eacute;rias, fungos, contato com esgoto e lixo urbano (comum em hospitais)</td>
+					<td>
+						Anexo 14</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			4. Mem&oacute;ria de C&aacute;lculo: Insalubridade (Exemplo Pr&aacute;tico 2026)</h2>
+		<h3>
+			4.1. Cen&aacute;rio Atualizado</h3>
+		<p>
+			O c&aacute;lculo da insalubridade deve observar o valor do sal&aacute;rio m&iacute;nimo do ano vigente. Para o exerc&iacute;cio de 2026, considerando o sal&aacute;rio m&iacute;nimo de <strong>R$ 1.621,00</strong>:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Dado</th>
+					<th>
+						Valor</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Sal&aacute;rio-base do funcion&aacute;rio</strong></td>
+					<td>
+						R$ 2.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Sal&aacute;rio m&iacute;nimo vigente (2026)</strong></td>
+					<td>
+						R$ 1.621,00</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Grau de insalubridade</strong></td>
+					<td>
+						M&iacute;nimo (10%)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.2. C&aacute;lculo Passo a Passo</h3>
+		<pre>
+<code># Mem&oacute;ria de c&aacute;lculo do adicional de insalubridade (grau m&iacute;nimo)
+salario_base_funcionario = 2000.00
+salario_minimo_2026 = 1621.00
+percentual_grau_minimo = 0.10
+
+# C&aacute;lculo do adicional
+valor_adicional = salario_minimo_2026 * percentual_grau_minimo
+# R$ 1.621,00 &times; 0,10 = R$ 162,10
+
+# Sal&aacute;rio total final
+salario_total = salario_base_funcionario + valor_adicional
+# R$ 2.000,00 + R$ 162,10 = R$ 2.162,10
+
+print(f&quot;Valor do adicional: R$ {valor_adicional:.2f}&quot;)
+print(f&quot;Sal&aacute;rio total final: R$ {salario_total:.2f}&quot;)</code></pre>
+		<h3>
+			4.3. Tabela Comparativa por Grau (2026)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Grau</th>
+					<th>
+						Percentual</th>
+					<th>
+						C&aacute;lculo (Sal. M&iacute;n. R$ 1.621,00)</th>
+					<th>
+						Valor do Adicional</th>
+					<th>
+						Total com Sal&aacute;rio R$ 2.000,00</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>M&iacute;nimo</strong></td>
+					<td>
+						10%</td>
+					<td>
+						R$ 1.621,00 &times; 0,10</td>
+					<td>
+						R$ 162,10</td>
+					<td>
+						R$ 2.162,10</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&eacute;dio</strong></td>
+					<td>
+						20%</td>
+					<td>
+						R$ 1.621,00 &times; 0,20</td>
+					<td>
+						R$ 324,20</td>
+					<td>
+						R$ 2.324,20</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&aacute;ximo</strong></td>
+					<td>
+						40%</td>
+					<td>
+						R$ 1.621,00 &times; 0,40</td>
+					<td>
+						R$ 648,40</td>
+					<td>
+						R$ 2.648,40</td>
+				</tr>
+			</tbody>
+		</table>
+		<blockquote>
+			<p>
+				<strong>Aten&ccedil;&atilde;o:</strong> Se houver exposi&ccedil;&atilde;o a dois agentes insalubres de graus diferentes, o trabalhador receber&aacute; <strong>apenas o valor referente ao grau mais elevado</strong>. N&atilde;o h&aacute; cumula&ccedil;&atilde;o de adicionais de insalubridade entre si.</p>
+		</blockquote>
+		<h2>
+			5. Regras de Op&ccedil;&atilde;o e Cumulatividade</h2>
+		<h3>
+			5.1. Veda&ccedil;&atilde;o &agrave; Cumulatividade (S&uacute;mula 191, TST)</h3>
+		<blockquote>
+			<p>
+				<strong>Regra fundamental:</strong> O trabalhador <strong>n&atilde;o pode receber os dois adicionais simultaneamente</strong> (periculosidade + insalubridade). Quando exposto a ambos os riscos, o empregado deve optar pelo adicional que lhe for <strong>financeiramente mais vantajoso</strong>.</p>
+		</blockquote>
+		<h3>
+			5.2. Direito de Op&ccedil;&atilde;o do Empregado</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Situa&ccedil;&atilde;o</th>
+					<th>
+						Regra Aplic&aacute;vel</th>
+					<th>
+						Exemplo de C&aacute;lculo</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Apenas periculosidade</strong></td>
+					<td>
+						Adicional de 30% sobre sal&aacute;rio-base</td>
+					<td>
+						Sal&aacute;rio R$ 2.000,00 &rarr; Adicional R$ 600,00</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Apenas insalubridade (grau m&aacute;ximo)</strong></td>
+					<td>
+						Adicional de 40% sobre sal&aacute;rio m&iacute;nimo (R$ 1.621,00 em 2026)</td>
+					<td>
+						Sal. m&iacute;n. R$ 1.621,00 &rarr; Adicional R$ 648,40</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Ambos simultaneamente</strong></td>
+					<td>
+						Empregado opta pelo mais vantajoso</td>
+					<td>
+						Se sal&aacute;rio-base R$ 2.000,00: periculosidade (R$ 600,00) &lt; insalubridade grau m&aacute;ximo (R$ 648,40) &rarr; optar por insalubridade</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.3. Elimina&ccedil;&atilde;o ou Neutraliza&ccedil;&atilde;o do Risco</h3>
+		<p>
+			O pagamento do adicional pode ser <strong>interrompido</strong> quando:</p>
+		<ul>
+			<li>
+				<strong>Elimina&ccedil;&atilde;o do risco:</strong> A empresa adota medidas que eliminam completamente a exposi&ccedil;&atilde;o (ex: substitui&ccedil;&atilde;o de produto t&oacute;xico por alternativa segura)</li>
+			<li>
+				<strong>Neutraliza&ccedil;&atilde;o do risco:</strong> Uso eficaz de EPIs ou EPCs que reduzem a exposi&ccedil;&atilde;o a n&iacute;veis abaixo dos limites de toler&acirc;ncia (comprovado por laudo t&eacute;cnico)</li>
+			<li>
+				<strong>Revis&atilde;o do laudo:</strong> Novo laudo t&eacute;cnico atesta que as condi&ccedil;&otilde;es de trabalho n&atilde;o mais caracterizam periculosidade ou insalubridade</li>
+		</ul>
+		<blockquote>
+			<p>
+				<strong>Aten&ccedil;&atilde;o:</strong> A elimina&ccedil;&atilde;o ou neutraliza&ccedil;&atilde;o do risco deve ser comprovada por laudo t&eacute;cnico atualizado. A simples entrega de EPI n&atilde;o elimina automaticamente o direito ao adicional se o equipamento for insuficiente ou mal utilizado.</p>
+		</blockquote>
+		<h2>
+			6. Reflexos Trabalhistas e Previdenci&aacute;rios</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Verba / Encargo</th>
+					<th>
+						Periculosidade</th>
+					<th>
+						Insalubridade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>INSS (contribui&ccedil;&atilde;o previdenci&aacute;ria)</strong></td>
+					<td>
+						Incide integralmente</td>
+					<td>
+						Incide integralmente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS</strong></td>
+					<td>
+						Incide integralmente (8%)</td>
+					<td>
+						Incide integralmente (8%)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias + 1/3</strong></td>
+					<td>
+						Integra base de c&aacute;lculo</td>
+					<td>
+						Integra base de c&aacute;lculo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>13&ordm; Sal&aacute;rio</strong></td>
+					<td>
+						Integra base de c&aacute;lculo</td>
+					<td>
+						Integra base de c&aacute;lculo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aviso Pr&eacute;vio</strong></td>
+					<td>
+						Integra proje&ccedil;&atilde;o</td>
+					<td>
+						Integra proje&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Horas Extras</strong></td>
+					<td>
+						Integra base de c&aacute;lculo</td>
+					<td>
+						Integra base de c&aacute;lculo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Multa de 40% do FGTS</strong></td>
+					<td>
+						Reflexo indireto (via FGTS)</td>
+					<td>
+						Reflexo indireto (via FGTS)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aposentadoria Especial</strong></td>
+					<td>
+						N&atilde;o gera diretamente (depende de LTCAT)</td>
+					<td>
+						Pode gerar se agente insalubre enquadrado na legisla&ccedil;&atilde;o previdenci&aacute;ria</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			7. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Adicional sem laudo t&eacute;cnico v&aacute;lido</strong></td>
+					<td>
+						Exigir upload de laudo t&eacute;cnico (Engenheiro/M&eacute;dico do Trabalho) antes de ativar rubrica de adicional na folha</td>
+					<td>
+						Pagamento indevido + glosa em fiscaliza&ccedil;&atilde;o + passivo retroativo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Cumula&ccedil;&atilde;o indevida de adicionais</strong></td>
+					<td>
+						Trava sist&ecirc;mica: insalubridade e periculosidade s&atilde;o mutuamente exclusivas; exigir op&ccedil;&atilde;o do empregado documentada</td>
+					<td>
+						Pagamento em dobro + devolu&ccedil;&atilde;o de valores + autua&ccedil;&atilde;o trabalhista</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Base de c&aacute;lculo incorreta</strong></td>
+					<td>
+						Parametrizar: periculosidade = sal&aacute;rio-base; insalubridade = sal&aacute;rio m&iacute;nimo (salvo CCT em contr&aacute;rio)</td>
+					<td>
+						Diferen&ccedil;as salariais + reflexos em f&eacute;rias, 13&ordm;, FGTS + multa</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Sal&aacute;rio m&iacute;nimo desatualizado no sistema</strong></td>
+					<td>
+						Integrar tabela oficial do sal&aacute;rio m&iacute;nimo via API ou atualiza&ccedil;&atilde;o manual em janeiro de cada ano</td>
+					<td>
+						C&aacute;lculo incorreto do adicional de insalubridade + passivo retroativo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Laudo t&eacute;cnico vencido ou desatualizado</strong></td>
+					<td>
+						Alerta sist&ecirc;mico 60 dias antes do vencimento do laudo; bloquear pagamento se laudo expirado</td>
+					<td>
+						Manuten&ccedil;&atilde;o indevida de adicional + autua&ccedil;&atilde;o do MTE</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Elimina&ccedil;&atilde;o de risco n&atilde;o registrada</strong></td>
+					<td>
+						M&oacute;dulo de reavalia&ccedil;&atilde;o peri&oacute;dica: se EPI/EPC neutraliza risco, exigir novo laudo para cessar adicional</td>
+					<td>
+						Pagamento indevido de adicional + glosa fiscal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Reflexos n&atilde;o calculados automaticamente</strong></td>
+					<td>
+						Integrar adicional &agrave; base de c&aacute;lculo de todas as verbas salariais (f&eacute;rias, 13&ordm;, FGTS, horas extras)</td>
+					<td>
+						Passivo oculto com reflexos em rescis&atilde;o + condena&ccedil;&atilde;o em diferen&ccedil;as</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. Regras de Neg&oacute;cio para Valida&ccedil;&atilde;o Automatizada (Exemplo Conceitual)</h2>
+		<pre>
+<code># Exemplo de l&oacute;gica para c&aacute;lculo e valida&ccedil;&atilde;o de adicionais de risco no ERP
+class GestaoAdicionaisRisco:
+    
+    def __init__(self):
+        # Sal&aacute;rio m&iacute;nimo atualizado (2026)
+        self.salario_minimo_2026 = 1621.00
+    
+    def calcular_adicional_periculosidade(self, salario_base):
+        &quot;&quot;&quot;
+        Calcula adicional de periculosidade (30% sobre sal&aacute;rio-base).
+        &quot;&quot;&quot;
+        adicional = salario_base * 0.30
+        return {
+            &quot;tipo&quot;: &quot;PERICULOSIDADE&quot;,
+            &quot;percentual&quot;: 0.30,
+            &quot;base_calculo&quot;: &quot;salario_base&quot;,
+            &quot;valor_base&quot;: salario_base,
+            &quot;valor_adicional&quot;: adicional,
+            &quot;total_remuneracao&quot;: salario_base + adicional,
+            &quot;incide_inss&quot;: True,
+            &quot;incide_fgts&quot;: True,
+            &quot;gera_reflexos&quot;: True
+        }
+    
+    def calcular_adicional_insalubridade(self, grau, salario_minimo=None):
+        &quot;&quot;&quot;
+        Calcula adicional de insalubridade conforme grau (10%, 20% ou 40% sobre sal&aacute;rio m&iacute;nimo).
+        &quot;&quot;&quot;
+        if salario_minimo is None:
+            salario_minimo = self.salario_minimo_2026
+        
+        percentuais = {
+            &quot;minimo&quot;: 0.10,
+            &quot;medio&quot;: 0.20,
+            &quot;maximo&quot;: 0.40
+        }
+        
+        if grau not in percentuais:
+            return {&quot;erro&quot;: f&quot;Grau inv&aacute;lido: {grau}. Use: minimo, medio ou maximo&quot;}
+        
+        percentual = percentuais[grau]
+        adicional = salario_minimo * percentual
+        
+        return {
+            &quot;tipo&quot;: f&quot;INSALUBRIDADE_{grau.upper()}&quot;,
+            &quot;percentual&quot;: percentual,
+            &quot;base_calculo&quot;: &quot;salario_minimo&quot;,
+            &quot;valor_base&quot;: salario_minimo,
+            &quot;valor_adicional&quot;: adicional,
+            &quot;incide_inss&quot;: True,
+            &quot;incide_fgts&quot;: True,
+            &quot;gera_reflexos&quot;: True
+        }
+    
+    def validar_nao_cumulatividade(self, laudo_tecnico, salario_base):
+        &quot;&quot;&quot;
+        Aplica regra de n&atilde;o cumulatividade: empregado opta pelo adicional mais vantajoso.
+        &quot;&quot;&quot;
+        if not laudo_tecnico or not laudo_tecnico.eh_valido():
+            return {&quot;erro&quot;: &quot;Laudo t&eacute;cnico obrigat&oacute;rio para concess&atilde;o de adicional de risco&quot;}
+        
+        tem_periculosidade = laudo_tecnico.periculosidade
+        tem_insalubridade = laudo_tecnico.grau_insalubridade is not None
+        
+        if tem_periculosidade and tem_insalubridade:
+            # Calcular ambos os valores
+            periculosidade = self.calcular_adicional_periculosidade(salario_base)
+            insalubridade = self.calcular_adicional_insalubridade(laudo_tecnico.grau_insalubridade)
+            
+            # Comparar valores e escolher o mais vantajoso
+            if periculosidade[&quot;valor_adicional&quot;] &gt;= insalubridade[&quot;valor_adicional&quot;]:
+                adicional_escolhido = periculosidade
+                motivo = f&quot;Periculosidade (R$ {periculosidade[&#39;valor_adicional&#39;]:.2f}) &gt;= Insalubridade (R$ {insalubridade[&#39;valor_adicional&#39;]:.2f})&quot;
+            else:
+                adicional_escolhido = insalubridade
+                motivo = f&quot;Insalubridade (R$ {insalubridade[&#39;valor_adicional&#39;]:.2f}) &gt; Periculosidade (R$ {periculosidade[&#39;valor_adicional&#39;]:.2f})&quot;
+            
+            return {
+                &quot;conforme&quot;: True,
+                &quot;adicional_aplicado&quot;: adicional_escolhido,
+                &quot;motivo_escolha&quot;: motivo,
+                &quot;regra_aplicada&quot;: &quot;NAO_CUMULATIVIDADE_S&Uacute;MULA_191_TST&quot;
+            }
+        
+        elif tem_periculosidade:
+            return {
+                &quot;conforme&quot;: True,
+                &quot;adicional_aplicado&quot;: self.calcular_adicional_periculosidade(salario_base),
+                &quot;motivo_escolha&quot;: &quot;Apenas periculosidade identificada no laudo&quot;
+            }
+        
+        elif tem_insalubridade:
+            return {
+                &quot;conforme&quot;: True,
+                &quot;adicional_aplicado&quot;: self.calcular_adicional_insalubridade(laudo_tecnico.grau_insalubridade),
+                &quot;motivo_escolha&quot;: &quot;Apenas insalubridade identificada no laudo&quot;
+            }
+        
+        else:
+            return {
+                &quot;conforme&quot;: True,
+                &quot;adicional_aplicado&quot;: None,
+                &quot;motivo_escolha&quot;: &quot;Nenhum risco identificado&quot;
+            }
+    
+    def validar_multiplos_agentes_insalubres(self, graus_expostos):
+        &quot;&quot;&quot;
+        Se houver m&uacute;ltiplos agentes insalubres, aplicar apenas o grau mais elevado.
+        &quot;&quot;&quot;
+        if not graus_expostos:
+            return {&quot;erro&quot;: &quot;Nenhum grau de insalubridade informado&quot;}
+        
+        hierarquia_graus = {&quot;minimo&quot;: 1, &quot;medio&quot;: 2, &quot;maximo&quot;: 3}
+        grau_mais_elevado = max(graus_expostos, key=lambda g: hierarquia_graus.get(g, 0))
+        
+        return {
+            &quot;grau_aplicado&quot;: grau_mais_elevado,
+            &quot;graus_expostos&quot;: graus_expostos,
+            &quot;regra_aplicada&quot;: &quot;APENAS_GRAU_MAIS_ELEVADO&quot;,
+            &quot;adicional&quot;: self.calcular_adicional_insalubridade(grau_mais_elevado)
+        }
+    
+    def atualizar_salario_minimo(self, novo_valor, ano_referencia):
+        &quot;&quot;&quot;
+        Atualiza o sal&aacute;rio m&iacute;nimo no sistema para c&aacute;lculos de insalubridade.
+        Deve ser executado anualmente (geralmente em janeiro).
+        &quot;&quot;&quot;
+        self.salario_minimo_2026 = novo_valor
+        return {
+            &quot;sucesso&quot;: True,
+            &quot;novo_valor&quot;: novo_valor,
+            &quot;ano_referencia&quot;: ano_referencia,
+            &quot;mensagem&quot;: f&quot;Sal&aacute;rio m&iacute;nimo atualizado para R$ {novo_valor:.2f} ({ano_referencia})&quot;
+        }</code></pre>
+		<h2>
+			9. Refer&ecirc;ncias Normativas Consolidadas</h2>
+		<ul>
+			<li>
+				<strong>CLT:</strong> Arts. 189-192 (insalubridade), Art. 193 (periculosidade)</li>
+			<li>
+				<strong>NR-15:</strong> Atividades e Opera&ccedil;&otilde;es Insalubres (14 anexos)</li>
+			<li>
+				<strong>NR-16:</strong> Atividades e Opera&ccedil;&otilde;es Perigosas (6 anexos)</li>
+			<li>
+				<strong>Lei 12.997/2014:</strong> Incluiu periculosidade para motociclistas (Anexo 6 da NR-16)</li>
+			<li>
+				<strong>S&uacute;mula Vinculante 4, STF:</strong> Base de c&aacute;lculo do adicional de insalubridade (sal&aacute;rio m&iacute;nimo)</li>
+			<li>
+				<strong>S&uacute;mula 191, TST:</strong> Veda&ccedil;&atilde;o &agrave; cumula&ccedil;&atilde;o de insalubridade e periculosidade</li>
+			<li>
+				<strong>OJ 347, SDI-1, TST:</strong> Reflexos do adicional de periculosidade</li>
+			<li>
+				<strong>OJ 139, SDI-1, TST:</strong> Base de c&aacute;lculo do adicional de periculosidade (sal&aacute;rio-base sem acr&eacute;scimos)</li>
+		</ul>
+		<h2>
+			10. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Finalidade</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>NR-15 (Portal GOV.BR)</strong></td>
+					<td>
+						Acessar texto integral e anexos sobre atividades insalubres</td>
+					<td>
+						https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-15-nr-15</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>NR-16 (Portal GOV.BR)</strong></td>
+					<td>
+						Acessar texto integral e anexos sobre atividades perigosas</td>
+					<td>
+						https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-16-nr-16</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT Consolidada</strong></td>
+					<td>
+						Consultar Arts. 189-193 sobre adicionais de risco</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S&uacute;mula Vinculante 4, STF</strong></td>
+					<td>
+						Base de c&aacute;lculo do adicional de insalubridade</td>
+					<td>
+						https://portal.stf.jus.br/jurisprudencia/</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			11. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<blockquote>
+			<p>
+				A gest&atilde;o de adicionais de risco &eacute; um dos pontos de maior complexidade e exposi&ccedil;&atilde;o a passivos trabalhistas. Para escrit&oacute;rios que atendem empresas do Simples Nacional, recomenda-se:</p>
+			<ul>
+				<li>
+					(i) parametrizar no ERP c&aacute;lculo autom&aacute;tico de periculosidade (30% sobre sal&aacute;rio-base) e insalubridade (10/20/40% sobre sal&aacute;rio m&iacute;nimo);</li>
+				<li>
+					(ii) implementar trava sist&ecirc;mica de n&atilde;o cumulatividade com op&ccedil;&atilde;o autom&aacute;tica pelo adicional mais vantajoso;</li>
+				<li>
+					(iii) exigir upload de laudo t&eacute;cnico v&aacute;lido antes de ativar rubrica de adicional;</li>
+				<li>
+					(iv) integrar adicional &agrave; base de c&aacute;lculo de todas as verbas salariais (f&eacute;rias, 13&ordm;, FGTS, horas extras);</li>
+				<li>
+					(v) criar alertas de vencimento de laudos e reavalia&ccedil;&atilde;o peri&oacute;dica;</li>
+				<li>
+					(vi) atualizar anualmente o sal&aacute;rio m&iacute;nimo no sistema para c&aacute;lculos de insalubridade; e</li>
+				<li>
+					(vii) oferecer servi&ccedil;o de auditoria preventiva de adicionais como diferencial consultivo. A automa&ccedil;&atilde;o dessas rotinas reduz erros operacionais, mitiga riscos fiscais e agrega valor ao servi&ccedil;o cont&aacute;bil.</li>
+			</ul>
+		</blockquote>
+		<h2>
+			12. Fluxograma Decis&oacute;rio: Concess&atilde;o de Adicional de Risco</h2>
+		<pre>
+<code>IN&Iacute;CIO: Solicita&ccedil;&atilde;o de adicional de risco para empregado
+│
+├─► Existe laudo t&eacute;cnico v&aacute;lido (Engenheiro/M&eacute;dico do Trabalho)?
+│   │
+│   ├─► N&Atilde;O &rarr; Bloquear concess&atilde;o; exigir avalia&ccedil;&atilde;o t&eacute;cnica pr&eacute;via
+│   │
+│   └─► SIM &rarr; Validar laudo (profissional habilitado, registro, validade)
+│       │
+│       ├─► Laudo v&aacute;lido? &rarr; Continuar
+│       └─► Laudo inv&aacute;lido/vencido? &rarr; Bloquear; exigir revis&atilde;o
+│
+├─► Classificar tipo de risco identificado no laudo:
+│   │
+│   ├─► Apenas PERICULOSIDADE?
+│   │   ├─► Calcular: sal&aacute;rio-base &times; 30%
+│   │   ├─► Registrar rubrica &quot;ADICIONAL_PERICULOSIDADE&quot;
+│   │   └─► Integrar &agrave; base de f&eacute;rias, 13&ordm;, FGTS, horas extras
+│   │
+│   ├─► Apenas INSALUBRIDADE?
+│   │   ├─► Classificar grau (m&iacute;nimo/m&eacute;dio/m&aacute;ximo)
+│   │   ├─► Se m&uacute;ltiplos agentes? &rarr; Aplicar apenas o grau mais elevado
+│   │   ├─► Calcular: sal&aacute;rio m&iacute;nimo (R$ 1.621,00 em 2026) &times; percentual (10/20/40%)
+│   │   ├─► Registrar rubrica &quot;ADICIONAL_INSALUBRIDADE_GRAU_X&quot;
+│   │   └─► Integrar &agrave; base de f&eacute;rias, 13&ordm;, FGTS, horas extras
+│   │
+│   └─► AMBOS (periculosidade + insalubridade)?
+│       │
+│       ├─► Calcular ambos os valores
+│       ├─► Comparar: escolher o mais vantajoso financeiramente
+│       ├─► Registrar op&ccedil;&atilde;o documentada do empregado
+│       ├─► Aplicar regra de n&atilde;o cumulatividade (S&uacute;mula 191, TST)
+│       └─► Registrar apenas o adicional escolhido na folha
+│
+├─► Verificar se h&aacute; medidas de controle (EPI/EPC) que neutralizem o risco:
+│   │
+│   ├─► SIM &rarr; Solicitar novo laudo t&eacute;cnico para reavalia&ccedil;&atilde;o
+│   │   ├─► Novo laudo confirma elimina&ccedil;&atilde;o? &rarr; Cessar adicional
+│   │   └─► Novo laudo mant&eacute;m risco? &rarr; Manter adicional
+│   │
+│   └─► N&Atilde;O &rarr; Manter pagamento do adicional
+│
+├─► Validar reflexos autom&aacute;ticos:
+│   ├─► Integrar adicional ao c&aacute;lculo de horas extras
+│   ├─► Integrar adicional ao c&aacute;lculo de f&eacute;rias + 1/3
+│   ├─► Integrar adicional ao c&aacute;lculo de 13&ordm; sal&aacute;rio
+│   ├─► Integrar adicional ao c&aacute;lculo de FGTS (8%)
+│   └─► Integrar adicional ao c&aacute;lculo de aviso pr&eacute;vio
+│
+└─► Gerar relat&oacute;rio de conformidade:
+    ├─► Adicional concedido: [tipo/valor/base]
+    ├─► Laudo t&eacute;cnico vinculado: [n&uacute;mero/validade/profissional]
+    ├─► Sal&aacute;rio m&iacute;nimo utilizado: [valor/ano]
+    ├─► Reflexos calculados: [f&eacute;rias/13&ordm;/FGTS/HE]
+    ├─► Pr&oacute;ximas reavalia&ccedil;&otilde;es: [datas]
+    └─► Alertas de vencimento: [laudos/expira&ccedil;&otilde;es]
+    │
+    └─► Integrar com m&oacute;dulos de Folha, eSocial e Auditoria do ERP</code></pre>
+		<h2>
+			13. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>Periculosidade</strong></dt>
+			<dd>
+				Condi&ccedil;&atilde;o de trabalho que exp&otilde;e o trabalhador a risco de morte s&uacute;bita ou ferimentos graves por acidente, com adicional de 30% sobre o sal&aacute;rio-base (NR-16).</dd>
+			<dt>
+				<strong>Insalubridade</strong></dt>
+			<dd>
+				Condi&ccedil;&atilde;o de trabalho que exp&otilde;e o trabalhador a agentes nocivos &agrave; sa&uacute;de acima dos limites de toler&acirc;ncia, causando desgaste progressivo, com adicional de 10/20/40% sobre o sal&aacute;rio m&iacute;nimo (NR-15).</dd>
+			<dt>
+				<strong>Laudo T&eacute;cnico</strong></dt>
+			<dd>
+				Documento elaborado por Engenheiro de Seguran&ccedil;a ou M&eacute;dico do Trabalho que comprova a exist&ecirc;ncia (ou n&atilde;o) de periculosidade ou insalubridade no ambiente de trabalho.</dd>
+			<dt>
+				<strong>N&atilde;o Cumulatividade</strong></dt>
+			<dd>
+				Regra que veda o recebimento simult&acirc;neo de adicionais de periculosidade e insalubridade; o empregado opta pelo mais vantajoso (S&uacute;mula 191, TST).</dd>
+			<dt>
+				<strong>Neutraliza&ccedil;&atilde;o do Risco</strong></dt>
+			<dd>
+				Elimina&ccedil;&atilde;o da exposi&ccedil;&atilde;o ao agente nocivo por meio de EPIs, EPCs ou mudan&ccedil;as no ambiente, comprovada por laudo t&eacute;cnico, que cessa o direito ao adicional.</dd>
+			<dt>
+				<strong>LTCAT</strong></dt>
+			<dd>
+				Laudo T&eacute;cnico das Condi&ccedil;&otilde;es Ambientais do Trabalho: documento que avalia exposi&ccedil;&atilde;o a agentes nocivos para fins previdenci&aacute;rios (aposentadoria especial), distinto do laudo de periculosidade/insalubridade.</dd>
+			<dt>
+				<strong>S&uacute;mula Vinculante 4, STF</strong></dt>
+			<dd>
+				Decis&atilde;o do Supremo Tribunal Federal que fixa o sal&aacute;rio m&iacute;nimo como base de c&aacute;lculo do adicional de insalubridade, salvo previs&atilde;o em norma coletiva mais ben&eacute;fica.</dd>
+		</dl>
+		<h2>
+			14. Conclus&atilde;o</h2>
+		<p>
+			A compreens&atilde;o das diferen&ccedil;as entre periculosidade e insalubridade &eacute; fundamental para a correta gest&atilde;o de folha de pagamento e seguran&ccedil;a ocupacional. Enquanto a <strong>periculosidade</strong> protege contra o risco de morte s&uacute;bita (calculada sobre o sal&aacute;rio total), a <strong>insalubridade</strong> protege contra o desgaste progressivo da sa&uacute;de (calculada sobre o sal&aacute;rio m&iacute;nimo).</p>
+		<p>
+			A empresa tem o dever de identificar tais condi&ccedil;&otilde;es via laudo t&eacute;cnico e, sempre que poss&iacute;vel, trabalhar para neutralizar esses agentes nocivos, priorizando a integridade f&iacute;sica do colaborador sobre a compensa&ccedil;&atilde;o financeira.</p>
+		<blockquote>
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas do Simples Nacional, a parametriza&ccedil;&atilde;o dessas rotinas no ERP SaaS transforma uma obriga&ccedil;&atilde;o legal complexa em diferencial competitivo: reduz passivos trabalhistas, evita autua&ccedil;&otilde;es do MTE, mitiga riscos de a&ccedil;&otilde;es coletivas e demonstra maturidade em governan&ccedil;a trabalhista. A automa&ccedil;&atilde;o inteligente de valida&ccedil;&otilde;es de adicionais de risco, incluindo a atualiza&ccedil;&atilde;o anual do sal&aacute;rio m&iacute;nimo e a aplica&ccedil;&atilde;o autom&aacute;tica da regra de n&atilde;o cumulatividade, &eacute; um dos recursos de maior valor agregado para o contador moderno.</p>
+		</blockquote>
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,343 @@
+{% extends 'dpessoal/inicio/esocial/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+		<h1>
+			eSocial: Vis&atilde;o Geral, Arquitetura de Eventos, Prazos Cr&iacute;ticos e Motor de Integra&ccedil;&atilde;o para ERP SaaS</h1>
+		<blockquote>
+			<p>
+				<strong>Nota T&eacute;cnica Multidisciplinar (Compliance Fiscal, Trabalhista e Engenharia de Software):</strong> O eSocial n&atilde;o &eacute; apenas uma &quot;obriga&ccedil;&atilde;o acess&oacute;ria&quot;; &eacute; a <strong>espinha dorsal da intelig&ecirc;ncia tribut&aacute;ria e trabalhista do Brasil</strong>. Ao unificar informa&ccedil;&otilde;es fiscais, previdenci&aacute;rias e trabalhistas em tempo real, ele permite o cruzamento autom&aacute;tico de dados entre RFB, INSS, Caixa e MTP. Para um ERP SaaS, a integra&ccedil;&atilde;o com o eSocial exige arquitetura robusta, mapeamento preciso de eventos (S-xxxx), gest&atilde;o de certificados digitais, tratamento idempotente de rejei&ccedil;&otilde;es e sincroniza&ccedil;&atilde;o com DCTFWeb e FGTS Digital. Um erro de mapeamento ou atraso de transmiss&atilde;o gera multas autom&aacute;ticas, travas de folha e passivos em cascata.</p>
+		</blockquote>
+		<h2>
+			1. Conceito e Objetivos Estrat&eacute;gicos</h2>
+		<p>
+			O <strong>eSocial</strong> &eacute; o Sistema de Escritura&ccedil;&atilde;o Digital das Obriga&ccedil;&otilde;es Fiscais, Previdenci&aacute;rias e Trabalhistas. Mais do que um portal de envio, &eacute; uma plataforma de <strong>integra&ccedil;&atilde;o cont&iacute;nua de dados</strong> que transforma a rela&ccedil;&atilde;o entre empregadores, trabalhadores e o Estado.</p>
+		<h3>
+			1.1. Objetivos Estruturais</h3>
+		<ul>
+			<li>
+				<strong>Unifica&ccedil;&atilde;o:</strong> Substituir gradualmente mais de 15 obriga&ccedil;&otilde;es acess&oacute;rias (GFIP, RAIS, CAGED, DIRF, CAT, etc.) em um &uacute;nico fluxo de dados.</li>
+			<li>
+				<strong>Qualidade da Informa&ccedil;&atilde;o:</strong> Valida&ccedil;&atilde;o em tempo real (sint&aacute;tica e sem&acirc;ntica) no momento do envio, reduzindo inconsist&ecirc;ncias cr&ocirc;nicas.</li>
+			<li>
+				<strong>Garantia de Direitos:</strong> Rastreabilidade completa da vida laboral do trabalhador (admiss&atilde;o, remunera&ccedil;&otilde;es, afastamentos, desligamento, SST).</li>
+			<li>
+				<strong>Fiscaliza&ccedil;&atilde;o Integrada:</strong> Cruzamento autom&aacute;tico com declara&ccedil;&otilde;es fiscais (ECD, ECF), folha de pagamento e benef&iacute;cios previdenci&aacute;rios.</li>
+			<li>
+				<strong>Redu&ccedil;&atilde;o de Burocracia:</strong> Elimina&ccedil;&atilde;o de redund&acirc;ncias e automatiza&ccedil;&atilde;o do cumprimento de obriga&ccedil;&otilde;es legais.</li>
+		</ul>
+		<h2>
+			Obriga&ccedil;&otilde;es Acess&oacute;rias Substitu&iacute;das pelo eSocial</h2>
+		<p>
+			Um dos maiores benef&iacute;cios do eSocial &eacute; a extin&ccedil;&atilde;o de declara&ccedil;&otilde;es isoladas. O ERP deve parar de gerar as seguintes obriga&ccedil;&otilde;es (quando totalmente migradas para o eSocial):</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Obriga&ccedil;&atilde;o Acess&oacute;ria Antiga</th>
+					<th>
+						Status no eSocial</th>
+					<th>
+						Evento(s) Substituto(s)</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>RAIS</strong> (Rela&ccedil;&atilde;o Anual de Informa&ccedil;&otilde;es Sociais)</td>
+					<td>
+						Substitu&iacute;da</td>
+					<td>
+						Eventos Peri&oacute;dicos (S-1200, S-1210, S-1299) + S-2299</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CAGED</strong> (Cadastro Geral de Empregados e Desempregados)</td>
+					<td>
+						Substitu&iacute;da</td>
+					<td>
+						S-2200 (Admiss&atilde;o), S-2206 (Altera&ccedil;&atilde;o), S-2299 (Desligamento)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>DIRF</strong> (Declara&ccedil;&atilde;o do Imposto de Renda Retido na Fonte)</td>
+					<td>
+						Substitu&iacute;da</td>
+					<td>
+						S-1210 (Pagamentos) + S-5001/S-5003 (Tributos)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>GFIP / SEFIP</strong></td>
+					<td>
+						Substitu&iacute;da</td>
+					<td>
+						S-1210 + DCTFWeb (o eSocial alimenta a DCTFWeb)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CAT</strong> (Comunica&ccedil;&atilde;o de Acidente de Trabalho)</td>
+					<td>
+						Substitu&iacute;da</td>
+					<td>
+						S-2210</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>PPP</strong> (Perfil Profissiogr&aacute;fico Previdenci&aacute;rio)</td>
+					<td>
+						Substitu&iacute;da (parcialmente)</td>
+					<td>
+						S-2240 (Fatores de Risco) + S-2220 (Monitoramento da Sa&uacute;de)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Rela&ccedil;&atilde;o de Estagi&aacute;rios (CIEE)</strong></td>
+					<td>
+						Substitu&iacute;da</td>
+					<td>
+						S-2300 (Trabalhador Sem V&iacute;nculo de Emprego - Estagi&aacute;rio)<br />
+						&nbsp;</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Marco Legal e Evolu&ccedil;&atilde;o (Simplifica&ccedil;&atilde;o 2020 e Estado Atual)</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Marco Normativo</th>
+					<th>
+						Ano</th>
+					<th>
+						Impacto no eSocial</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Decreto n&ordm; 6.022</strong></td>
+					<td>
+						2007</td>
+					<td>
+						Cria o SPED (Sistema P&uacute;blico de Escritura&ccedil;&atilde;o Digital), base do eSocial</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Decreto n&ordm; 8.373</strong></td>
+					<td>
+						2014</td>
+					<td>
+						Institui oficialmente o eSocial como a&ccedil;&atilde;o conjunta RFB, INSS, Caixa e MTE</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria Conjunta RFB/INSS n&ordm; 3.967</strong></td>
+					<td>
+						2020</td>
+					<td>
+						<strong>Simplifica&ccedil;&atilde;o do eSocial:</strong> Redu&ccedil;&atilde;o de campos obrigat&oacute;rios, extin&ccedil;&atilde;o de eventos redundantes, layout mais enxuto</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Transi&ccedil;&atilde;o para API JSON</strong></td>
+					<td>
+						2022+</td>
+					<td>
+						Substitui&ccedil;&atilde;o gradual do envio por SOAP/XML por API REST/JSON, melhorando performance e seguran&ccedil;a</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Integra&ccedil;&atilde;o com DCTFWeb e FGTS Digital</strong></td>
+					<td>
+						2023-2024</td>
+					<td>
+						eSocial gera automaticamente as bases para DCTFWeb (previd&ecirc;ncia) e FGTS Digital (contas vinculadas)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. Arquitetura de Eventos: Taxonomia e Mapeamento ERP</h2>
+		<p>
+			O eSocial opera atrav&eacute;s de <strong>eventos</strong>, identificados pelo prefixo <code>S-</code> seguido de 4 d&iacute;gitos. Cada evento representa um fato jur&iacute;dico-trabalhista. Para o ERP, o mapeamento correto &eacute; cr&iacute;tico.</p>
+		<h3>
+			3.1. Grupos de Eventos</h3>
+		<table border="0" cellpadding="0" cellspacing="0" style="width:1108px;" width="1107">
+			<colgroup>
+				<col />
+				<col />
+				<col />
+				<col />
+				<col />
+			</colgroup>
+			<tbody>
+				<tr height="19">
+					<td height="19" style="height:19px;width:159px;">
+						Grupo</td>
+					<td style="width:113px;">
+						S</td>
+					<td style="width:280px;">
+						Descri&ccedil;&atilde;o</td>
+					<td style="width:319px;">
+						Exemplos de Eventos (C&oacute;digos)</td>
+					<td style="width:237px;">
+						Prazo T&iacute;pico de Envio</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height:38px;width:159px;">
+						1. Eventos Iniciais</td>
+					<td style="width:113px;">
+						(S-1xxx)</td>
+					<td style="width:280px;">
+						Dados cadastrais do empregador e tabelas base.</td>
+					<td style="width:319px;">
+						<p>
+							S-1000 (Empregador),</p>
+						<p>
+							S-1005 (Estabelecimento),</p>
+						<p>
+							S-1010 (Rubricas),</p>
+						<p>
+							S-1020 (Lota&ccedil;&otilde;es).</p>
+					</td>
+					<td style="width:237px;">
+						Antes de qualquer evento de trabalhador.</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height:38px;width:159px;">
+						2. Eventos de Tabelas</td>
+					<td style="width:113px;">
+						(S-1xxx/S-10xx)</td>
+					<td style="width:280px;">
+						Cadastros que servem de base para eventos n&atilde;o peri&oacute;dicos e peri&oacute;dicos.</td>
+					<td style="width:319px;">
+						<p>
+							S-1000 a S-1070</p>
+						<p>
+							(Hor&aacute;rios, Turnos, Ambientes de Trabalho, Processos Administrativos/Judiciais).</p>
+					</td>
+					<td style="width:237px;">
+						Antes do evento que os utiliza.</td>
+				</tr>
+				<tr height="58">
+					<td height="58" style="height:58px;width:159px;">
+						3. Eventos N&atilde;o Peri&oacute;dicos</td>
+					<td style="width:113px;">
+						(S-22xx)</td>
+					<td style="width:280px;">
+						Fatos jur&iacute;dicos que n&atilde;o possuem periodicidade fixa.</td>
+					<td style="width:319px;">
+						<p>
+							S-2190 (Pr&eacute;-admiss&atilde;o),</p>
+						<p>
+							S-2200 (Admiss&atilde;o),</p>
+						<p>
+							S-2205 (Altera&ccedil;&atilde;o Cadastral),</p>
+						<p>
+							S-2230 (Afastamento),</p>
+						<p>
+							S-2299 (Desligamento).</p>
+					</td>
+					<td style="width:237px;">
+						At&eacute; o dia 15 do m&ecirc;s subsequente (regra geral) ou prazos espec&iacute;ficos (ex: S-2200 at&eacute; o 1&ordm; dia de trabalho).</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height:38px;width:159px;">
+						4. Eventos Peri&oacute;dicos</td>
+					<td style="width:113px;">
+						(S-12xx/S-3xxx)</td>
+					<td style="width:280px;">
+						Informa&ccedil;&otilde;es que se repetem mensalmente.</td>
+					<td style="width:319px;">
+						<p>
+							S-1200 (Remunera&ccedil;&atilde;o),</p>
+						<p>
+							S-1202 (RPPS),</p>
+						<p>
+							S-1207 (Benef&iacute;cios Previdenci&aacute;rios),</p>
+						<p>
+							S-1210 (Pagamentos),</p>
+						<p>
+							S-1299 (Fechamento).</p>
+					</td>
+					<td style="width:237px;">
+						At&eacute; o dia 15 do m&ecirc;s subsequente ao da compet&ecirc;ncia.</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height:38px;width:159px;">
+						5. Eventos de SST</td>
+					<td style="width:113px;">
+						(S-22xx/S-5xxx)</td>
+					<td style="width:280px;">
+						Sa&uacute;de e Seguran&ccedil;a do Trabalho.</td>
+					<td style="width:319px;">
+						<p>
+							S-2210 (CAT),</p>
+						<p>
+							S-2220 (ASO/PCMSO),</p>
+						<p>
+							S-2240 (Fatores de Risco/PGR).</p>
+					</td>
+					<td style="width:237px;">
+						Conforme regras espec&iacute;ficas (ex: S-2210 at&eacute; o 1&ordm; dia &uacute;til seguinte ao acidente).</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height:38px;width:159px;">
+						6. Eventos Trabalhistas</td>
+					<td style="width:113px;">
+						(S-4xxx)</td>
+					<td style="width:280px;">
+						Informa&ccedil;&otilde;es sobre processos na Justi&ccedil;a do Trabalho.</td>
+					<td style="width:319px;">
+						<p>
+							S-2500 (Processo Trabalhista),</p>
+						<p>
+							S-2501 (Informa&ccedil;&otilde;es de Tributos),</p>
+						<p>
+							S-5001/5003 (Retifica&ccedil;&otilde;es de Tributos).</p>
+					</td>
+					<td style="width:237px;">
+						Conforme andamento processual ou determina&ccedil;&atilde;o judicial.</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			&nbsp;</p>
+		<h2>
+			4. Fluxo de Integra&ccedil;&atilde;o T&eacute;cnica para ERP SaaS</h2>
+		<ol>
+			<li>
+				<strong>Gera&ccedil;&atilde;o Interna:</strong> ERP consolida dados de admiss&atilde;o, folha, ponto, afastamentos.</li>
+			<li>
+				<strong>Mapeamento &amp; Valida&ccedil;&atilde;o:</strong> Motor de regras valida campos obrigat&oacute;rios, tipos de dados e consist&ecirc;ncia l&oacute;gica (ex: CNPJ v&aacute;lido, CEP formatado, rubricas cadastradas).</li>
+			<li>
+				<strong>Assinatura Digital:</strong> Evento XML/JSON &eacute; assinado com certificado digital A1/A3 (obrigat&oacute;rio para autenticidade e n&atilde;o-rep&uacute;dio).</li>
+			<li>
+				<strong>Transmiss&atilde;o:</strong> Envio via API REST/JSON ou SOAP/XML para o ambiente do eSocial (Produ&ccedil;&atilde;o ou Restrito).</li>
+			<li>
+				<strong>Receipt &amp; Polling:</strong> Recebe protocolo de recebimento. Sistema faz polling (consultas ass&iacute;ncronas) at&eacute; obter status de processamento.</li>
+			<li>
+				<strong>Tratamento de Resposta:</strong>
+				<ul>
+					<li>
+						<code>Sucesso:</code> Atualiza ERP, dispara notifica&ccedil;&atilde;o, libera fechamento.</li>
+					<li>
+						<code>Rejei&ccedil;&atilde;o:</code> Log detalhado, bloqueia evento relacionado, alerta contador/DP.</li>
+				</ul>
+			</li>
+			<li>
+				<strong>Reconcilia&ccedil;&atilde;o:</strong> Sincroniza status com DCTFWeb e FGTS Digital para apura&ccedil;&atilde;o de tributos e dep&oacute;sitos.</li>
+		</ol>
+		<h2>
+			&nbsp;</h2>
+		<h2>
+			&nbsp;</h2>
+
+
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+<title>PYTHON e DJANGO</title>
+{% endblock %}
+
+{% block content %}
+
+<!-- Link para o CSS da página -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container capa-monografia">
+
+    <div class="instituicao">
+        IMPLANTA - SISTEMAS PARA CONSELHOS PROFISSIONAIS
+    </div>
+
+    <div class="autor">
+        DANILLO ASSIS SOUZA
+    </div>
+    <div class="titulo-trabalho" style="text-align: center;">
+        <h1>Retenções na Fonte de impostos e contribuições:</h1>
+        <h2>Gia para entidades públicas.</h2>
+        <h2>Gestão de Tributos – atualizado com a Reforma Tributária (com o uso do SISCONT)</h2>
+    </div>
+    <div class="local-data">
+        <div>BRASÍLIA - DF</div>
+        <div>2026</div>
+    </div>
+
+</div>
+
+
+<!-- Botão flutuante no canto inferior direito -->
+<div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+    <button onclick="abrirModal()">Abrir Modal</button>
+</div>
+
+<!-- O Modal -->
+<div id="meuModal"
+    style="display:none; position:fixed; top:20%; left:30%; width:40%; padding:20px; background:white; border:1px solid black; box-shadow: 0px 0px 10px gray; z-index: 999;">
+    <h2>TREINE O CÓDIGO</h2>
+    <form>
+        <textarea id="message" name="message" rows="10" cols="70"></textarea>
+    </form>
+    <br>
+    <button onclick="fecharModal()">Fechar</button>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/modal.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,681 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+    <h1>Registro de Ponto: Obrigatoriedade, Modalidades e Conformidade no ERP SaaS</h1>
+
+    <blockquote>
+        <p><strong>Nota técnica:</strong> O registro de ponto é a espinha dorsal do controle de jornada e um dos maiores geradores de passivo trabalhista no Brasil. A Lei da Liberdade Econômica (Lei 13.874/2019) e a Portaria MTP 671/2021 alteraram significativamente as regras de obrigatoriedade e as modalidades de registro eletrônico. Para ERPs contábeis, a parametrização correta dessas regras é crítica para evitar autuações, inversão do ônus da prova e condenações em horas extras.</p>
+    </blockquote>
+
+    <h2>1. Conceito e Objetivo</h2>
+    
+    <h3>1.1. Definição</h3>
+    <p>O <strong>registro de ponto</strong> é o sistema de controle utilizado pelas empresas para anotar os horários de entrada, saída e intervalos dos empregados, documentando fielmente a jornada de trabalho efetivamente prestada.</p>
+
+    <h3>1.2. Objetivos Estratégicos</h3>
+    <ul>
+        <li><strong>Controle de jornada:</strong> Garantir o cumprimento dos limites legais (8h diárias / 44h semanais)</li>
+        <li><strong>Cálculo de folha:</strong> Base para apuração de salários, horas extras, adicionais noturnos e descontos</li>
+        <li><strong>Prova documental:</strong> Instrumento probatório em ações trabalhistas e fiscalizações do MTE</li>
+        <li><strong>Gestão de intervalos:</strong> Monitoramento de intrajornada e interjornada</li>
+        <li><strong>Integração com eSocial:</strong> Alimentação de eventos de jornada e afastamentos</li>
+    </ul>
+
+    <h2>2. Obrigatoriedade do Registro de Ponto</h2>
+    
+    <h3>2.1. Regra Geral (Art. 74, §2º, CLT)</h3>
+    <p>A obrigatoriedade de anotação da hora de entrada e saída aplica-se a <strong>estabelecimentos com mais de 20 trabalhadores</strong>.</p>
+
+    <blockquote>
+        <p><strong>Atenção - Alteração da Lei da Liberdade Econômica (Lei 13.874/2019):</strong> O limite foi elevado de <strong>10 para 20 trabalhadores</strong>. Empresas com até 20 empregados estão dispensadas do registro formal de ponto, mas <strong>não estão dispensadas do controle de jornada</strong>. A ausência de qualquer forma de controle pode levar à inversão do ônus da prova (Súmula 338, TST).</p>
+    </blockquote>
+
+    <h3>2.2. Tabela de Obrigatoriedade</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Nº de Empregados</th>
+                <th>Registro Formal Obrigatório?</th>
+                <th>Controle de Jornada Obrigatório?</th>
+                <th>Modalidade Permitida</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1 a 20 empregados</strong></td>
+                <td>Não (dispensado)</td>
+                <td>Sim (recomendado)</td>
+                <td>Livre (manual, planilha, app)</td>
+            </tr>
+            <tr>
+                <td><strong>21 ou mais empregados</strong></td>
+                <td>Sim (obrigatório)</td>
+                <td>Sim</td>
+                <td>Manual, mecânico ou eletrônico (REP-C, REP-A, REP-P)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.3. Exceções à Obrigatoriedade de Registro (Art. 74, CLT)</h3>
+    <p>Mesmo em empresas com mais de 20 empregados, estão dispensados do registro de ponto:</p>
+    <ul>
+        <li><strong>Empregados em cargo de confiança</strong> (Art. 62, II, CLT)</li>
+        <li><strong>Empregados em regime de teletrabalho</strong> (Art. 75-C, §3º, CLT - salvo acordo em contrário)</li>
+        <li><strong>Empregados em atividade externa incompatível com registro</strong> (Art. 62, I, CLT)</li>
+        <li><strong>Empregados sujeitos a horário especial</strong> (banqueiros, operadores de telemarketing - possuem regras próprias)</li>
+    </ul>
+
+    <h2>3. Modalidades de Registro de Ponto</h2>
+    
+    <h3>3.1. Quadro Comparativo das Modalidades</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Modalidade</th>
+                <th>Características</th>
+                <th>Vantagens</th>
+                <th>Desvantagens / Riscos</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Manual</strong></td>
+                <td>Livro ou folha de ponto com anotação à caneta</td>
+                <td>Simples; baixo custo inicial</td>
+                <td>Risco de fraudes, rasuras, erros de cálculo; difícil gestão em grande volume</td>
+            </tr>
+            <tr>
+                <td><strong>Mecânico</strong></td>
+                <td>Relógio cartográfico que imprime horário em cartão</td>
+                <td>Registro físico; relativo controle de horário</td>
+                <td>Permitência de "bater ponto" por terceiros; apuração manual sujeita a erros</td>
+            </tr>
+            <tr>
+                <td><strong>Eletrônico (REP-C)</strong></td>
+                <td>Relógio eletrônico convencional com certificação INMETRO</td>
+                <td>Alta segurança; emissão de comprovante; memória inviolável</td>
+                <td>Custo de aquisição; necessidade de manutenção técnica</td>
+            </tr>
+            <tr>
+                <td><strong>Eletrônico Alternativo (REP-A)</strong></td>
+                <td>Sistema online (app, web) autorizado por CCT/ACT</td>
+                <td>Flexibilidade; ideal para externos e teletrabalho</td>
+                <td>Exige autorização de CCT/ACT; depende de infraestrutura de rede</td>
+            </tr>
+            <tr>
+                <td><strong>Eletrônico via Programa (REP-P)</strong></td>
+                <td>Software de registro com registro no INPI</td>
+                <td>Integração nativa com ERP; sem hardware dedicado</td>
+                <td>Exige registro no INPI; validação de requisitos da Portaria 671/2021</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>3.2. Detalhamento do Registro Eletrônico (Portaria MTP 671/2021)</h3>
+    
+    <h4>REP-C: Registrador Eletrônico de Ponto Convencional</h4>
+    <ul>
+        <li>Equipamento físico (relógio de ponto) com certificação do <strong>INMETRO</strong></li>
+        <li>Emissão obrigatória de comprovante de registro (via impressora térmica)</li>
+        <li>Memória de registro inviolável (fiscal)</li>
+        <li>Identificação do empregado por: biometria (digital/facial), cartão magnético/proximidade, senha ou QR Code</li>
+        <li>Restrição de uso para empregados de uma mesma empresa (com exceções para grupos econômicos)</li>
+    </ul>
+
+    <h4>REP-A: Registrador Eletrônico de Ponto Alternativo</h4>
+    <ul>
+        <li>Sistema alternativo (aplicativo móvel, web, etc.)</li>
+        <li><strong>Requisito obrigatório:</strong> Previsão em Acordo ou Convenção Coletiva de Trabalho (CCT/ACT)</li>
+        <li>Permite registro por computador, tablet ou celular</li>
+        <li>Ideal para empregados externos, teletrabalho ou empresas com múltiplas filiais</li>
+    </ul>
+
+    <h4>REP-P: Registrador Eletrônico de Ponto via Programa</h4>
+    <ul>
+        <li>Software (programa de computador) exclusivo para registro de jornada</li>
+        <li>Deve possuir registro no <strong>INPI</strong> (Instituto Nacional da Propriedade Industrial)</li>
+        <li>Emissão de comprovante de registro de ponto (Ajuste de Ponto - AP)</li>
+        <li>Permite integração nativa com sistemas de folha e ERP</li>
+        <li>Substitui o antigo sistema alternativo da Portaria 373/2011 em muitos aspectos</li>
+    </ul>
+
+    <h2>4. Tolerância para Atrasos (Art. 58, §1º, CLT)</h2>
+    
+    <h3>4.1. Regra dos 5 Minutos</h3>
+    <p>A CLT estabelece uma tolerância para variações de horário no registro de ponto:</p>
+    <ul>
+        <li><strong>Tolerância individual:</strong> Até <strong>5 minutos</strong> de atraso na entrada ou antecipação na saída</li>
+        <li><strong>Limite diário:</strong> Máximo de <strong>10 minutos por dia</strong> (5 min de entrada + 5 min de saída)</li>
+        <li><strong>Efeito:</strong> Não são descontados do salário nem computados como hora extra</li>
+    </ul>
+
+    <h3>4.2. Exemplo Prático de Cálculo</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Situação</th>
+                <th>Entrada Contratual</th>
+                <th>Entrada Real</th>
+                <th>Atraso</th>
+                <th>Desconto?</th>
+                <th>Hora Extra?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Atraso de 3 minutos</td>
+                <td>08:00</td>
+                <td>08:03</td>
+                <td>3 min</td>
+                <td>Não (dentro da tolerância)</td>
+                <td>Não</td>
+            </tr>
+            <tr>
+                <td>Atraso de 7 minutos</td>
+                <td>08:00</td>
+                <td>08:07</td>
+                <td>7 min</td>
+                <td>Sim (2 minutos descontados)</td>
+                <td>Não</td>
+            </tr>
+            <tr>
+                <td>Antecipação de 4 minutos na saída</td>
+                <td>17:00</td>
+                <td>16:56</td>
+                <td>4 min</td>
+                <td>Não (dentro da tolerância)</td>
+                <td>Não</td>
+            </tr>
+            <tr>
+                <td>Permanência 8 minutos após saída</td>
+                <td>17:00</td>
+                <td>17:08</td>
+                <td>8 min</td>
+                <td>Não</td>
+                <td>Sim (3 minutos HE)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <blockquote>
+        <p><strong>Atenção:</strong> A tolerância de 5 minutos aplica-se <strong>individualmente</strong> a cada marcação (entrada e saída). O limite de 10 minutos diários é a soma das variações. Se o empregado atrasar 6 minutos na entrada e 5 minutos na saída, o desconto será de 1 minuto (entrada) + 0 minutos (saída) = 1 minuto total.</p>
+    </blockquote>
+
+    <h3>4.3. Regra de Negócio para Cálculo de Tolerância</h3>
+    <pre><code># Exemplo de lógica para cálculo de tolerância de ponto no ERP
+def calcular_tolerancia_ponto(entrada_contratual, entrada_real, saida_contratual, saida_real):
+    """
+    Aplica a regra dos 5 minutos do Art. 58, §1º da CLT.
+    Retorna minutos a descontar e minutos de hora extra.
+    """
+    from datetime import datetime, timedelta
+    
+    # Calcular diferenças em minutos
+    atraso_entrada = (entrada_real - entrada_contratual).total_seconds() / 60
+    antecipacao_saida = (saida_contratual - saida_real).total_seconds() / 60
+    
+    # Aplicar tolerância de 5 minutos para cada marcação
+    desconto_entrada = max(0, atraso_entrada - 5) if atraso_entrada > 0 else 0
+    desconto_saida = max(0, antecipacao_saida - 5) if antecipacao_saida > 0 else 0
+    
+    # Calcular horas extras (permanência após saída ou chegada antes da entrada)
+    he_saida = max(0, -antecipacao_saida - 5) if antecipacao_saida < -5 else 0
+    he_entrada = max(0, -atraso_entrada - 5) if atraso_entrada < -5 else 0
+    
+    total_desconto = desconto_entrada + desconto_saida
+    total_he = he_entrada + he_saida
+    
+    return {
+        "atraso_entrada_min": atraso_entrada,
+        "antecipacao_saida_min": antecipacao_saida,
+        "desconto_entrada_min": desconto_entrada,
+        "desconto_saida_min": desconto_saida,
+        "total_desconto_min": total_desconto,
+        "hora_extra_entrada_min": he_entrada,
+        "hora_extra_saida_min": he_saida,
+        "total_hora_extra_min": total_he,
+        "aplica_tolerancia": True,
+        "fundamento": "Art. 58, §1º, CLT"
+    }</code></pre>
+
+    <h2>5. Ajuste de Ponto e Pré-Assinalação</h2>
+    
+    <h3>5.1. Pré-Assinalação de Período de Repouso</h3>
+    <p>A legislação permite a <strong>pré-assinalação do período de repouso</strong> (intervalo intrajornada), desde que haja controle efetivo da jornada e o empregado possa alterar a marcação se necessário.</p>
+
+    <h3>5.2. Ajuste de Ponto (AP)</h3>
+    <p>O ajuste de ponto é a correção de marcações incorretas ou ausentes. Requisitos:</p>
+    <ul>
+        <li><strong>Justificativa obrigatória:</strong> Motivo do ajuste (esquecimento, falha técnica, erro de digitação)</li>
+        <li><strong>Validação hierárquica:</strong> Aprovação do gestor ou RH</li>
+        <li><strong>Trilha de auditoria:</strong> Registro imutável da marcação original, data/hora do ajuste, usuário responsável</li>
+        <li><strong>Assinatura do empregado:</strong> Concordância com o ajuste (digital ou física)</li>
+    </ul>
+
+    <blockquote>
+        <p><strong>Atenção:</strong> A Portaria 671/2021 veda a utilização de ajustes de ponto para <strong>ocultar fraudes</strong> ou suprimir direitos. Ajustes excessivos ou sem justificativa plausível podem ser considerados indício de fraude pelo MTE e pela Justiça do Trabalho.</p>
+    </blockquote>
+
+    <h2>6. Integração com Convenção Coletiva (CCT/ACT)</h2>
+    
+    <h3>6.1. Aspectos Críticos</h3>
+    <p>A Convenção Coletiva de Trabalho pode estabelecer regras específicas sobre registro de ponto:</p>
+    <ul>
+        <li><strong>Autorização de REP-A:</strong> Algumas CCTs exigem autorização específica para uso de sistemas alternativos</li>
+        <li><strong>Ampliação da tolerância:</strong> Algumas CCTs ampliam a tolerância para 10 ou 15 minutos</li>
+        <li><strong>Modalidade obrigatória:</strong> Certas categorias exigem registro eletrônico (REP-C) independente do número de empregados</li>
+        <li><strong>Intervalos específicos:</strong> Regras próprias para telefonistas, bancários, motoristas</li>
+    </ul>
+
+    <h3>6.2. Hierarquia Normativa (Pós-Reforma 2017)</h3>
+    <p>Conforme Art. 611-A da CLT, a negociação coletiva prevalece sobre a lei em temas de registro de ponto, desde que respeitados os limites constitucionais.</p>
+
+    <h2>7. Checklist de Conformidade para ERP/Compliance</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Empresa com &gt;20 empregados sem registro formal</strong></td>
+                <td>Alerta sistêmico ao cadastrar 21º empregado; exigir configuração de modalidade de ponto</td>
+                <td>Autuação do MTE + inversão do ônus da prova (Súmula 338, TST)</td>
+            </tr>
+            <tr>
+                <td><strong>REP-A sem CCT/ACT autorizativo</strong></td>
+                <td>Validar existência de cláusula em CCT/ACT antes de liberar uso de sistema alternativo</td>
+                <td>Nulidade dos registros + autuação por descumprimento da Portaria 671/2021</td>
+            </tr>
+            <tr>
+                <td><strong>REP-P sem registro no INPI</strong></td>
+                <td>Validar certificado de registro no INPI antes de homologar software de ponto no ERP</td>
+                <td>Impossibilidade de uso legal do sistema + multa administrativa</td>
+            </tr>
+            <tr>
+                <td><strong>Cálculo de tolerância incorreto</strong></td>
+                <td>Implementar algoritmo do Art. 58, §1º CLT com validação de limite diário de 10 min</td>
+                <td>Descontos indevidos + ações trabalhistas individuais e coletivas</td>
+            </tr>
+            <tr>
+                <td><strong>Ajustes de ponto sem justificativa</strong></td>
+                <td>Exigir campo obrigatório de justificativa + validação hierárquica + trilha de auditoria</td>
+                <td>Presunção de fraude + nulidade dos ajustes + condenação em horas extras</td>
+            </tr>
+            <tr>
+                <td><strong>Registro de ponto sem assinatura do empregado</strong></td>
+                <td>Exigir assinatura digital (ICP-Brasil) ou biometria para validação do espelho de ponto</td>
+                <td>Ônus da prova invertido + nulidade do documento em ação trabalhista</td>
+            </tr>
+            <tr>
+                <td><strong>CCT com regra específica não parametrizada</strong></td>
+                <td>Mapear CCTs por categoria e aplicar regras de tolerância/modalidade automaticamente</td>
+                <td>Descumprimento normativo + multas sindicais + passivo retroativo</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>8. Regras de Negócio para Validação Automatizada (Exemplo Conceitual)</h2>
+    <pre><code># Exemplo de lógica para gestão de registro de ponto no ERP
+class GestaoRegistroPonto:
+    
+    def validar_obrigatoriedade_registro(self, numero_empregados, categoria_cbo):
+        """
+        Valida se a empresa é obrigada a manter registro formal de ponto.
+        """
+        # Regra geral: mais de 20 empregados
+        if numero_empregados > 20:
+            return {
+                "obrigatorio": True,
+                "modalidades_permitidas": ["manual", "mecanico", "REP-C", "REP-A", "REP-P"],
+                "fundamento": "Art. 74, §2º, CLT (alterado pela Lei 13.874/2019)"
+            }
+        
+        # Exceções: mesmo com &lt;=20, algumas categorias exigem registro
+        categorias_exigentes = ["bancario", "telefonista", "motorista_profissional"]
+        if any(cat in categoria_cbo.lower() for cat in categorias_exigentes):
+            return {
+                "obrigatorio": True,
+                "modalidades_permitidas": ["REP-C", "REP-A"],  # Eletrônico obrigatório
+                "fundamento": "Norma específica da categoria / CCT"
+            }
+        
+        return {
+            "obrigatorio": False,
+            "recomendado": True,
+            "modalidades_permitidas": ["qualquer_forma_controle"],
+            "fundamento": "Dispensado pelo Art. 74, §2º, CLT, mas controle recomendado"
+        }
+    
+    def validar_modalidade_eletronica(self, tipo_rep, cct_aplicavel=None, inpi_registro=None):
+        """
+        Valida requisitos para uso de cada tipo de registrador eletrônico.
+        """
+        if tipo_rep == "REP-C":
+            return {
+                "valido": True,
+                "requisitos": [
+                    "Certificação INMETRO válida",
+                    "Emissão de comprovante de registro",
+                    "Memória fiscal inviolável",
+                    "Identificação biométrica, cartão ou senha"
+                ]
+            }
+        
+        elif tipo_rep == "REP-A":
+            # REP-A exige autorização de CCT/ACT
+            if not cct_aplicavel or not cct_aplicavel.autoriza_rep_a:
+                return {
+                    "valido": False,
+                    "motivo": "REP-A exige autorização em Acordo ou Convenção Coletiva de Trabalho",
+                    "fundamento": "Portaria MTP 671/2021, Art. 53"
+                }
+            return {
+                "valido": True,
+                "requisitos": [
+                    "CCT/ACT autorizativo vigente",
+                    "Sistema online (app/web)",
+                    "Emissão de comprovante de registro"
+                ]
+            }
+        
+        elif tipo_rep == "REP-P":
+            # REP-P exige registro no INPI
+            if not inpi_registro or not inpi_registro.eh_valido:
+                return {
+                    "valido": False,
+                    "motivo": "REP-P exige registro no INPI (Instituto Nacional da Propriedade Industrial)",
+                    "fundamento": "Portaria MTP 671/2021, Art. 62"
+                }
+            return {
+                "valido": True,
+                "requisitos": [
+                    "Registro no INPI válido",
+                    "Emissão de Ajuste de Ponto (AP)",
+                    "Trilha de auditoria imutável",
+                    "Assinatura digital do empregado"
+                ]
+            }
+        
+        return {"valido": False, "motivo": f"Tipo de REP desconhecido: {tipo_rep}"}
+    
+    def processar_ajuste_ponto(self, empregado_id, marcação_original, nova_marcacao, justificativa, usuario_responsavel):
+        """
+        Registra ajuste de ponto com trilha de auditoria completa.
+        """
+        if not justificativa or len(justificativa.strip()) < 10:
+            return {
+                "sucesso": False,
+                "erro": "Justificativa obrigatória com mínimo de 10 caracteres"
+            }
+        
+        # Validar se ajuste não oculta supressão de direitos
+        if self._ajuste_indica_fraude(marcacao_original, nova_marcacao):
+            return {
+                "sucesso": False,
+                "erro": "Ajuste identificado como potencial fraude. Revisão manual necessária.",
+                "alerta_compliance": True
+            }
+        
+        # Registrar ajuste com trilha de auditoria
+        ajuste = AjustePonto.objects.create(
+            empregado_id=empregado_id,
+            marcacao_original=marcacao_original,
+            nova_marcacao=nova_marcacao,
+            justificativa=justificativa,
+            usuario_responsavel=usuario_responsavel,
+            data_hora_ajuste=datetime.now(),
+            ip_origem=usuario_responsavel.ip_atual,
+            status="PENDENTE_VALIDACAO"
+        )
+        
+        return {
+            "sucesso": True,
+            "ajuste_id": ajuste.id,
+            "status": "PENDENTE_VALIDACAO",
+            "acao": "Aguardando validação hierárquica e assinatura do empregado"
+        }
+    
+    def _ajuste_indica_fraude(self, marcacao_original, nova_marcacao):
+        """
+        Heurística para detectar ajustes suspeitos (ex: supressão sistemática de horas extras).
+        """
+        # Exemplo: se ajustes sempre reduzem horas trabalhadas, gerar alerta
+        diferenca_minutos = (marcacao_original.saida - marcacao_original.entrada).total_seconds() / 60
+        nova_diferenca = (nova_marcacao.saida - nova_marcacao.entrada).total_seconds() / 60
+        
+        if nova_diferenca < diferenca_minutos - 60:  # Redução de mais de 1h
+            return True
+        
+        return False
+    
+    def gerar_espelho_ponto(self, empregado_id, mes_referencia):
+        """
+        Gera espelho de ponto mensal para assinatura do empregado.
+        """
+        registros = RegistroPonto.objects.filter(
+            empregado_id=empregado_id,
+            data__month=mes_referencia.month,
+            data__year=mes_referencia.year
+        ).order_by('data')
+        
+        ajustes = AjustePonto.objects.filter(
+            empregado_id=empregado_id,
+            data__month=mes_referencia.month,
+            data__year=mes_referencia.year
+        )
+        
+        return {
+            "empregado_id": empregado_id,
+            "mes_referencia": mes_referencia.strftime('%m/%Y'),
+            "registros": registros,
+            "ajustes_realizados": ajustes.count(),
+            "total_horas_trabalhadas": self._calcular_total_horas(registros),
+            "horas_extras": self._calcular_horas_extras(registros),
+            "atrasos_descontados": self._calcular_atrasos(registros),
+            "status": "AGUARDANDO_ASSINATURA",
+            "acao": "Enviar para assinatura digital do empregado (ICP-Brasil ou biometria)"
+        }</code></pre>
+
+    <h2>9. Penalidades e Fiscalização</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo de Infração</th>
+                <th>Base Legal</th>
+                <th>Consequência</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Empresa com &gt;20 empregados sem registro</strong></td>
+                <td>Art. 74, §2º, CLT</td>
+                <td>Multa administrativa + inversão do ônus da prova</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de REP não homologado</strong></td>
+                <td>Portaria 671/2021</td>
+                <td>Nulidade dos registros + autuação do MTE</td>
+            </tr>
+            <tr>
+                <td><strong>REP-A sem CCT autorizativa</strong></td>
+                <td>Portaria 671/2021, Art. 53</td>
+                <td>Nulidade dos registros + multa</td>
+            </tr>
+            <tr>
+                <td><strong>Registro de ponto com fraudes</strong></td>
+                <td>Art. 299, CP (falsidade ideológica)</td>
+                <td>Responsabilidade criminal + indenização por danos morais coletivos</td>
+            </tr>
+            <tr>
+                <td><strong>Não fornecimento de cópia do ponto</strong></td>
+                <td>Art. 74, §3º, CLT</td>
+                <td>Multa + presunção de veracidade da jornada alegada pelo empregado</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>10. Base Legal Consolidada</h2>
+    <ul>
+        <li><strong>CLT:</strong> Art. 58, §1º (tolerância de 5 minutos); Art. 74, §2º (obrigatoriedade do registro)</li>
+        <li><strong>Lei 13.874/2019:</strong> Lei da Liberdade Econômica (alterou limite de 10 para 20 empregados)</li>
+        <li><strong>Portaria MTP 671/2021:</strong> Regulamenta REP-C, REP-A e REP-P (unificou Portarias 1510/2009 e 373/2011)</li>
+        <li><strong>Portaria MTP 1.486/2022:</strong> Complementa e ajusta a Portaria 671/2021</li>
+        <li><strong>Súmula 338, TST:</strong> Ônus da prova do controle de jornada</li>
+        <li><strong>OJ 259, SDI-1, TST:</strong> Espelho de ponto sem assinatura do empregado</li>
+    </ul>
+
+    <h2>11. Links Oficiais para Consulta</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Finalidade</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>CLT Consolidada</strong></td>
+                <td>Consultar Arts. 58 e 74</td>
+                <td>http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+            </tr>
+            <tr>
+                <td><strong>Lei 13.874/2019</strong></td>
+                <td>Lei da Liberdade Econômica</td>
+                <td>http://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/L13874.htm</td>
+            </tr>
+            <tr>
+                <td><strong>Portaria MTP 671/2021</strong></td>
+                <td>Regulamentação do REP-C, REP-A e REP-P</td>
+                <td>https://www.in.gov.br/en/web/dou/-/portaria-n-671-de-5-de-novembro-de-2021-357368160</td>
+            </tr>
+            <tr>
+                <td><strong>Portaria MTP 1.486/2022</strong></td>
+                <td>Complementação da Portaria 671/2021</td>
+                <td>https://www.in.gov.br/en/web/dou/-/portaria-mtp-n-1.486-de-3-de-junho-de-2022-405577190</td>
+            </tr>
+            <tr>
+                <td><strong>Sistema Mediador (MTE)</strong></td>
+                <td>Consultar CCT/ACT com regras de ponto</td>
+                <td>http://www3.mte.gov.br/sistemas/mediador/</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>12. Síntese Operacional para Escritórios de Contabilidade</h2>
+    <blockquote>
+        <p>O registro de ponto é um dos pilares da conformidade trabalhista e um dos maiores geradores de passivo oculto. Para escritórios que atendem empresas do Simples Nacional, recomenda-se: (i) parametrizar no ERP validação automática de obrigatoriedade conforme número de empregados (limite de 20); (ii) implementar cálculo automático da tolerância de 5 minutos (Art. 58, §1º, CLT) com limite diário de 10 minutos; (iii) validar modalidade de REP (C, A ou P) conforme requisitos legais e CCT aplicável; (iv) implementar workflow de ajuste de ponto com justificativa, validação hierárquica e trilha de auditoria; (v) gerar espelho de ponto mensal com assinatura digital do empregado; e (vi) mapear CCTs por categoria para aplicar regras específicas de tolerância e modalidade. A automação dessas rotinas reduz passivos trabalhistas, evita autuações do MTE e posiciona o escritório como parceiro estratégico em governança trabalhista.</p>
+    </blockquote>
+
+    <h2>13. Fluxograma Decisório: Gestão de Registro de Ponto no ERP</h2>
+    <pre><code>INÍCIO: Cadastro de novo empregado ou alteração no quadro
+│
+├─► Verificar obrigatoriedade de registro formal:
+│   │
+│   ├─► Empresa possui mais de 20 empregados?
+│   │   ├─► SIM → Registro formal obrigatório (manual, mecânico ou eletrônico)
+│   │   └─► NÃO → Verificar se categoria exige registro (ex: bancários)
+│   │       ├─► SIM → Registro formal obrigatório (eletrônico)
+│   │       └─► NÃO → Dispensado, mas controle recomendado
+│   │
+│   └─► Empregado é exceção (cargo de confiança, externo, teletrabalho)?
+│       ├─► SIM → Dispensado do registro (registrar justificativa legal)
+│       └─► NÃO → Submeter ao registro de ponto da empresa
+│
+├─► Definir modalidade de registro eletrônico (se aplicável):
+│   │
+│   ├─► REP-C (Convencional)?
+│   │   ├─► Validar certificação INMETRO
+│   │   ├─► Configurar identificação (biometria/cartão/senha)
+│   │   └─► Testar emissão de comprovante
+│   │
+│   ├─► REP-A (Alternativo)?
+│   │   ├─► Validar autorização em CCT/ACT vigente
+│   │   ├─► Configurar app/web com geolocalização (opcional)
+│   │   └─► Testar emissão de comprovante
+│   │
+│   └─► REP-P (Programa/Software)?
+│       ├─► Validar registro no INPI
+│       ├─► Integrar com ERP (API de marcações)
+│       ├─► Configurar trilha de auditoria imutável
+│       └─► Testar emissão de Ajuste de Ponto (AP)
+│
+├─► Processar marcações diárias:
+│   │
+│   ├─► Aplicar tolerância de 5 minutos (Art. 58, §1º, CLT)
+│   │   ├─► Atraso ≤5min → Não descontar
+│   │   ├─► Atraso &gt;5min → Descontar diferença
+│   │   ├─► Permanência ≤5min após saída → Não contar como HE
+│   │   └─► Permanência &gt;5min → Contar como hora extra
+│   │
+│   ├─► Validar intervalo intrajornada (mínimo 1h ou 30min se CCT permitir)
+│   │
+│   ├─► Validar intervalo interjornada (mínimo 11h)
+│   │
+│   └─► Detectar inconsistências:
+│       ├─► Marcações ausentes → Solicitar ajuste com justificativa
+│       ├─► Jornada superior a 10h → Alerta de excesso de HE
+│       └─► Ajustes suspeitos → Bloquear e notificar compliance
+│
+├─► Gerar espelho de ponto mensal:
+│   │
+│   ├─► Consolidar marcações, ajustes, HE e atrasos
+│   ├─► Enviar para assinatura digital do empregado (ICP-Brasil/biometria)
+│   ├─► Armazenar cópia assinada por 5 anos (prazo prescricional)
+│   └─► Disponibilizar via portal do empregado
+│
+└─► Integrar com folha de pagamento e eSocial:
+    ├─► Calcular horas extras, adicionais e descontos
+    ├─► Gerar eventos S-1200 (remuneração) e S-1210 (pagamentos)
+    ├─► Validar consistência com CCT/ACT aplicável
+    └─► Gerar relatório de conformidade para auditoria
+    │
+    └─► Disponibilizar dashboard para o cliente e auditoria interna</code></pre>
+
+    <h2>14. Glossário Técnico</h2>
+    <dl>
+        <dt><strong>REP-C</strong></dt>
+        <dd>Registrador Eletrônico de Ponto Convencional: equipamento físico com certificação INMETRO, emissão de comprovante e memória fiscal inviolável.</dd>
+        
+        <dt><strong>REP-A</strong></dt>
+        <dd>Registrador Eletrônico de Ponto Alternativo: sistema online (app/web) autorizado por CCT/ACT, ideal para externos e teletrabalho.</dd>
+        
+        <dt><strong>REP-P</strong></dt>
+        <dd>Registrador Eletrônico de Ponto via Programa: software com registro no INPI, exclusivo para registro de jornada, integrado ao ERP.</dd>
+        
+        <dt><strong>Tolerância de 5 Minutos</strong></dt>
+        <dd>Período máximo de variação no registro de ponto que não é descontado nem computado como hora extra (Art. 58, §1º, CLT).</dd>
+        
+        <dt><strong>Ajuste de Ponto (AP)</strong></dt>
+        <dd>Correção de marcação incorreta ou ausente, com justificativa, validação hierárquica e trilha de auditoria.</dd>
+        
+        <dt><strong>Pré-Assinalação</strong></dt>
+        <dd>Marcação automática do período de repouso (intervalo intrajornada), permitida quando há controle efetivo da jornada.</dd>
+        
+        <dt><strong>Espelho de Ponto</strong></dt>
+        <dd>Documento consolidado com todas as marcações do mês, que deve ser assinado pelo empregado para validação.</dd>
+        
+        <dt><strong>Súmula 338, TST</strong></dt>
+        <dd>Ônus da prova do controle de jornada: na ausência de registros válidos, presume-se verdadeira a jornada alegada pelo empregado.</dd>
+    </dl>
+
+    <h2>15. Conclusão</h2>
+    <p>O registro de ponto é uma ferramenta essencial para o controle da jornada de trabalho e a conformidade trabalhista. A correta escolha da modalidade (manual, mecânico ou eletrônico), a observância das regras de tolerância e a integração com convenções coletivas são fundamentais para evitar passivos e autuações.</p>
+    
+    <blockquote>
+        <p><strong>Recomendação final:</strong> Para escritórios que atendem empresas do Simples Nacional, a parametrização dessas rotinas no ERP SaaS transforma uma obrigação legal complexa em diferencial competitivo: reduz passivos trabalhistas, evita autuações do MTE, mitiga riscos de ações coletivas e demonstra maturidade em governança trabalhista. A automação inteligente de validações de ponto, incluindo a aplicação automática da tolerância de 5 minutos e a gestão de ajustes com trilha de auditoria, é um dos recursos de maior valor agregado para o contador moderno.</p>
+    </blockquote>
+
+
+</div>
+
+{% endblock titudos %}

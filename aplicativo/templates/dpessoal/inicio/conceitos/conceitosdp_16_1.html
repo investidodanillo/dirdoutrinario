@@ -1,0 +1,767 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+    <h1>Vale Transporte (VT): Lei 7.418/85, Regra dos 6%, Pagamento em Dinheiro e Motor de Cálculo para ERP SaaS</h1>
+
+    <blockquote>
+        <p><strong>Nota Técnica Crítica (Auditoria Trabalhista, Tributária e de Software):</strong> O Vale Transporte é um dos benefícios com maior volume de processamento na folha de pagamento e, paradoxalmente, um dos mais mal compreendidos. A "Regra dos 6%" possui nuances que geram passivos ocultos: (i) o desconto é obrigatório mesmo quando o gasto é inferior a 6%? (ii) o VT pago em dinheiro em situações excepcionais incide FGTS? (iii) como tratar o VT em meses de férias ou afastamentos? Para um ERP SaaS, o motor de VT deve ser uma peça de engenharia tributária precisa, capaz de lidar com transporte fretado parcial, múltiplos meios de transporte e a polêmica do pagamento em espécie. Um erro de centavos por empregado, multiplicado por milhares de funcionários ao longo de 5 anos, gera passivos milionários.</p>
+    </blockquote>
+
+    <h2>1. Conceito e Base Legal</h2>
+    
+    <h3>1.1. O que é o Vale Transporte?</h3>
+    <p>O <strong>Vale Transporte (VT)</strong> é um benefício obrigatório instituído pela <strong>Lei nº 7.418/1985</strong>, regulamentado pelo <strong>Decreto nº 95.247/1987</strong> e consolidado pelo <strong>Decreto nº 10.854/2021</strong> (Art. 107 a 114). Seu objetivo é custear o deslocamento do trabalhador entre sua <strong>residência e o local de trabalho</strong> (e vice-versa), utilizando transporte público coletivo.</p>
+
+    <h3>1.2. Características Essenciais</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Característica</th>
+                <th>Descrição</th>
+                <th>Impacto no ERP</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Obrigatoriedade</strong></td>
+                <td>Todos os empregados CLT têm direito (salvo exceções)</td>
+                <td>Cadastro deve exigir declaração de opção (optante/não optante)</td>
+            </tr>
+            <tr>
+                <td><strong>Natureza Indenizatória</strong></td>
+                <td>Não integra salário para quaisquer efeitos</td>
+                <td>Rubrica com natureza indenizatória (sem INSS/FGTS/IRRF)</td>
+            </tr>
+            <tr>
+                <td><strong>Desconto do Empregado</strong></td>
+                <td>6% sobre o salário básico (obrigatório)</td>
+                <td>Motor de cálculo deve aplicar os 6% automaticamente</td>
+            </tr>
+            <tr>
+                <td><strong>Finalidade Específica</strong></td>
+                <td>Apenas deslocamento residência-trabalho-residência</td>
+                <td>Não pode ser usado para deslocamentos internos ou intermunicipais não habituais</td>
+            </tr>
+            <tr>
+                <td><strong>Antecipação</strong></td>
+                <td>Empregador antecipa o valor mensalmente</td>
+                <td>Fornecimento deve ocorrer até o 5º dia útil do mês</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. A Polêmica da Regra dos 6% (O Ponto Crítico)</h2>
+    
+    <h3>2.1. O que diz a Lei?</h3>
+    <p>O Art. 114 do Decreto 10.854/2021 estabelece que o empregado contribui com <strong>6% do salário básico</strong>, e o empregador arca com o que exceder esse valor. Porém, a interpretação dessa regra gera quatro cenários distintos:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Cenário</th>
+                <th>Gasto com VT</th>
+                <th>6% do Salário</th>
+                <th>Desconto Aplicado</th>
+                <th>Custo Empresa</th>
+                <th>Interpretação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Cenário 1: Gasto > 6%</strong></td>
+                <td>R$ 200,00</td>
+                <td>R$ 120,00</td>
+                <td>R$ 120,00</td>
+                <td>R$ 80,00</td>
+                <td>Regra clássica: empregado paga 6%, empresa paga o excedente</td>
+            </tr>
+            <tr>
+                <td><strong>Cenário 2: Gasto = 6%</strong></td>
+                <td>R$ 120,00</td>
+                <td>R$ 120,00</td>
+                <td>R$ 120,00</td>
+                <td>R$ 0,00</td>
+                <td>Empregado arca integralmente com o deslocamento</td>
+            </tr>
+            <tr>
+                <td><strong>Cenário 3: Gasto &lt; 6% (empregado opta por receber)</strong></td>
+                <td>R$ 100,00</td>
+                <td>R$ 120,00</td>
+                <td><strong>R$ 100,00</strong></td>
+                <td>R$ 0,00</td>
+                <td>Empregado recebe VT integral; desconto limitado ao valor do VT</td>
+            </tr>
+            <tr>
+                <td><strong>Cenário 4: Gasto &lt; 6% (empregado NÃO opta)</strong></td>
+                <td>R$ 100,00</td>
+                <td>R$ 120,00</td>
+                <td><strong>R$ 120,00</strong></td>
+                <td>R$ 0,00 (empresa não fornece VT)</td>
+                <td>Empresa desconta 6% e não fornece VT (prática questionável)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <blockquote>
+        <p><strong>Alerta Vermelho para o ERP:</strong> O cenário 4 é uma zona cinzenta jurídica. A lei diz que o desconto de 6% é obrigatório, mas se o empregado não necessita do VT (gasto inferior a 6%), a empresa não pode simplesmente descontar 6% e não fornecer o benefício. O sistema deve permitir que o empregado formalize a opção de receber apenas o VT necessário (Cenário 3), evitando o desconto indevido.</p>
+    </blockquote>
+
+    <h3>2.2. A Regra de Ouro do VT</h3>
+    <pre><code>SE gasto_vt > (salario_base × 0,06):
+    desconto_empregado = salario_base × 0,06
+    custo_empresa = gasto_vt - desconto_empregado
+    empresa_fornece = gasto_vt
+    
+SENÃO (gasto_vt <= salario_base × 0,06):
+    SE empregado_opta_receber_vt_integral:
+        desconto_empregado = gasto_vt
+        custo_empresa = 0
+        empresa_fornece = gasto_vt
+    SENÃO:
+        desconto_empregado = salario_base × 0,06
+        custo_empresa = 0
+        empresa_fornece = 0  # Prática questionável juridicamente</code></pre>
+
+    <h2>3. Natureza Jurídica e Incidências Tributárias</h2>
+    
+    <h3>3.1. VT Fornecido Conforme a Lei (Ticket/Cartão/Crédito)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Encargo</th>
+                <th>Incidência</th>
+                <th>Base Legal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>INSS (empregado e patronal)</strong></td>
+                <td>NÃO INCIDE</td>
+                <td>Art. 111, II, Decreto 10.854/2021</td>
+            </tr>
+            <tr>
+                <td><strong>FGTS</strong></td>
+                <td>NÃO INCIDE</td>
+                <td>Art. 111, II, Decreto 10.854/2021</td>
+            </tr>
+            <tr>
+                <td><strong>IRRF</strong></td>
+                <td>NÃO INCIDE</td>
+                <td>Art. 111, IV, Decreto 10.854/2021</td>
+            </tr>
+            <tr>
+                <td><strong>Férias + 1/3</strong></td>
+                <td>NÃO INCIDE</td>
+                <td>Art. 111, I, Decreto 10.854/2021</td>
+            </tr>
+            <tr>
+                <td><strong>13º Salário</strong></td>
+                <td>NÃO INCIDE</td>
+                <td>Art. 111, III, Decreto 10.854/2021</td>
+            </tr>
+            <tr>
+                <td><strong>DSR</strong></td>
+                <td>NÃO INCIDE</td>
+                <td>Natureza indenizatória</td>
+            </tr>
+            <tr>
+                <td><strong>Aviso Prévio</strong></td>
+                <td>NÃO INCIDE</td>
+                <td>Natureza indenizatória</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>3.2. VT Pago em Dinheiro (Situações Excepcionais)</h3>
+    <p>O Art. 110 do Decreto 10.854/2021 veda o pagamento em dinheiro, <strong>exceto</strong> em três hipóteses:</p>
+    <ol>
+        <li><strong>Empregador doméstico</strong> (LC 150/2015)</li>
+        <li><strong>Indisponibilidade operacional</strong> da empresa operadora de transporte</li>
+        <li><strong>Falta de estoque</strong> de VT pela empresa fornecedora</li>
+    </ol>
+
+    <p>Nesses casos excepcionais, a natureza jurídica do VT pago em dinheiro é <strong>híbrida</strong>:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Encargo</th>
+                <th>Incidência</th>
+                <th>Base Legal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>INSS</strong></td>
+                <td>NÃO INCIDE</td>
+                <td>Art. 214, §9º, VI, Decreto 3.048/99</td>
+            </tr>
+            <tr>
+                <td><strong>FGTS</strong></td>
+                <td><strong>INCIDE</strong> (entendimento majoritário)</td>
+                <td>Interpretação sistemática (não há isenção expressa)</td>
+            </tr>
+            <tr>
+                <td><strong>IRRF</strong></td>
+                <td><strong>INCIDE</strong> (entendimento majoritário)</td>
+                <td>Interpretação sistemática (não há isenção expressa)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <blockquote>
+        <p><strong>Alerta de Compliance:</strong> O pagamento de VT em dinheiro deve ser <strong>excepcional e documentado</strong>. O ERP deve exigir upload de "Declaração de Indisponibilidade" assinada pelo responsável, sob pena de reclassificação como salário-utilidade (com todos os encargos).</p>
+    </blockquote>
+
+    <h2>4. Situações Especiais e Tratamento no ERP</h2>
+    
+    <h3>4.1. VT em Férias e Afastamentos</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Situação</th>
+                <th>VT Devido?</th>
+                <th>Desconto 6%?</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Férias</strong></td>
+                <td>NÃO (empregado não trabalha)</td>
+                <td>NÃO</td>
+                <td>Suspensão do contrato; VT suspenso</td>
+            </tr>
+            <tr>
+                <td><strong>Licença-maternidade</strong></td>
+                <td>NÃO</td>
+                <td>NÃO</td>
+                <td>Empregada não se desloca ao trabalho</td>
+            </tr>
+            <tr>
+                <td><strong>Auxílio-doença (até 15 dias)</strong></td>
+                <td>SIM (se trabalhou parte do mês)</td>
+                <td>Proporcional</td>
+                <td>Desconto proporcional aos dias trabalhados</td>
+            </tr>
+            <tr>
+                <td><strong>Auxílio-doença (após 15 dias)</strong></td>
+                <td>NÃO</td>
+                <td>NÃO</td>
+                <td>Contrato suspenso; VT suspenso</td>
+            </tr>
+            <tr>
+                <td><strong>Teletrabalho (home office)</strong></td>
+                <td>NÃO</td>
+                <td>NÃO</td>
+                <td>Empregado não se desloca ao trabalho</td>
+            </tr>
+            <tr>
+                <td><strong>Trabalho externo (vendedor)</strong></td>
+                <td>Depende</td>
+                <td>Depende</td>
+                <td>Se há deslocamento residência-trabalho, VT devido</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.2. Transporte Fretado Próprio (Art. 109, Decreto 10.854/2021)</h3>
+    <p>Se a empresa fornece transporte próprio ou fretado, fica <strong>desobrigada</strong> de fornecer VT, <strong>desde que</strong> cubra integralmente o deslocamento residência-trabalho-residência.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Situação</th>
+                <th>VT Devido?</th>
+                <th>Desconto 6%?</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Transporte fretado integral</strong></td>
+                <td>NÃO</td>
+                <td>NÃO</td>
+                <td>Empresa desobrigada do VT</td>
+            </tr>
+            <tr>
+                <td><strong>Transporte fretado parcial</strong></td>
+                <td>SIM (para o trecho não coberto)</td>
+                <td>SIM (6%)</td>
+                <td>Empresa fornece VT complementar</td>
+            </tr>
+            <tr>
+                <td><strong>Transporte fretado + VT complementar</strong></td>
+                <td>SIM (complementar)</td>
+                <td>SIM (6%)</td>
+                <td>Desconto sobre o VT complementar</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.3. Múltiplos Meios de Transporte</h3>
+    <p>O empregado pode utilizar <strong>mais de um meio de transporte</strong> (ônibus + metrô, por exemplo). O VT deve cobrir a soma de todos os segmentos da viagem.</p>
+    <pre><code>VT_Total = (Passagem_Ônibus × 2) + (Passagem_Metrô × 2)
+VT_Total_Diário = Soma de todos os segmentos (ida + volta)
+VT_Mensal = VT_Total_Diário × Dias_Úteis_Mês</code></pre>
+
+    <h2>5. Regras de Negócio para o ERP (Python/Django)</h2>
+    
+    <p>Abaixo, a implementação de um motor completo de VT que resolve as nuances da regra dos 6%, transporte fretado parcial e situações especiais.</p>
+
+    <pre><code># Motor de Cálculo do Vale Transporte para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+import calendar
+from datetime import date
+
+class CalculadoraValeTransporte:
+    def __init__(self):
+        self.percentual_desconto = Decimal('0.06')  # 6% obrigatório
+        self.multa_por_empregado = Decimal('170.26')  # Art. 1º, Portaria 667/2021
+    
+    def contar_dias_uteis_mes(self, ano, mes, lista_feriados=None):
+        """
+        Conta dias úteis do mês (exclui domingos e feriados).
+        """
+        if lista_feriados is None:
+            lista_feriados = []
+            
+        num_dias = calendar.monthrange(ano, mes)[1]
+        dias_uteis = 0
+        
+        for dia in range(1, num_dias + 1):
+            data_atual = date(ano, mes, dia)
+            # Exclui domingos (weekday == 6) e feriados
+            if data_atual.weekday() != 6 and data_atual not in lista_feriados:
+                dias_uteis += 1
+        
+        return dias_uteis
+    
+    def calcular_gasto_vt(self, segmentos_transporte, dias_uteis):
+        """
+        Calcula o gasto total com VT considerando múltiplos meios de transporte.
+        segmentos_transporte: lista de dicionários com {'meio': 'ônibus', 'valor': 4.40, 'quantidade': 2}
+        """
+        gasto_diario = Decimal('0')
+        
+        for segmento in segmentos_transporte:
+            valor = Decimal(str(segmento['valor']))
+            quantidade = Decimal(str(segmento['quantidade']))
+            gasto_diario += valor * quantidade
+        
+        gasto_mensal = gasto_diario * Decimal(str(dias_uteis))
+        
+        return {
+            "gasto_diario": float(gasto_diario.quantize(Decimal('0.01'))),
+            "gasto_mensal": float(gasto_mensal.quantize(Decimal('0.01'))),
+            "dias_uteis": dias_uteis
+        }
+    
+    def calcular_vt_completo(self, salario_base, segmentos_transporte, ano, mes,
+                             dias_trabalhados=None, lista_feriados=None,
+                             transporte_fretado_cobertura=Decimal('0'),
+                             empregado_opta_receber_integral=True):
+        """
+        Motor completo de cálculo do VT com todas as nuances.
+        """
+        # 1. Contar dias úteis
+        dias_uteis = self.contar_dias_uteis_mes(ano, mes, lista_feriados)
+        
+        # 2. Calcular gasto com VT
+        gasto_info = self.calcular_gasto_vt(segmentos_transporte, dias_uteis)
+        gasto_mensal = Decimal(str(gasto_info['gasto_mensal']))
+        
+        # 3. Ajustar por dias trabalhados (férias, afastamentos)
+        if dias_trabalhados is not None and dias_trabalhados < dias_uteis:
+            gasto_mensal = (gasto_mensal / Decimal(str(dias_uteis))) * Decimal(str(dias_trabalhados))
+            dias_uteis = dias_trabalhados
+        
+        # 4. Ajustar por transporte fretado (cobertura parcial)
+        if transporte_fretado_cobertura > 0:
+            gasto_mensal = gasto_mensal * (Decimal('1') - transporte_fretado_cobertura)
+        
+        # 5. Calcular 6% do salário
+        salario = Decimal(str(salario_base))
+        desconto_6_porc = salario * self.percentual_desconto
+        
+        # 6. Aplicar a regra dos 6% (a polêmica)
+        if gasto_mensal > desconto_6_porc:
+            # Cenário 1: Gasto > 6% (regra clássica)
+            desconto_empregado = desconto_6_porc
+            custo_empresa = gasto_mensal - desconto_empregado
+            empresa_fornece = gasto_mensal
+            cenario = "CENÁRIO_1: Gasto > 6%"
+            
+        else:
+            # Cenário 2/3/4: Gasto <= 6%
+            if empregado_opta_receber_integral:
+                # Cenário 3: Empregado opta por receber VT integral
+                desconto_empregado = gasto_mensal
+                custo_empresa = Decimal('0')
+                empresa_fornece = gasto_mensal
+                cenario = "CENÁRIO_3: Gasto <= 6% (empregado opta por receber VT)"
+            else:
+                # Cenário 4: Empregado NÃO opta (prática questionável)
+                desconto_empregado = desconto_6_porc
+                custo_empresa = Decimal('0')
+                empresa_fornece = Decimal('0')
+                cenario = "CENÁRIO_4: Gasto <= 6% (empregado NÃO opta - ALERTA JURÍDICO)"
+        
+        return {
+            "salario_base": float(salario),
+            "gasto_vt_mensal": float(gasto_mensal.quantize(Decimal('0.01'))),
+            "desconto_6_porc": float(desconto_6_porc.quantize(Decimal('0.01'))),
+            "desconto_empregado": float(desconto_empregado.quantize(Decimal('0.01'))),
+            "custo_empresa": float(custo_empresa.quantize(Decimal('0.01'))),
+            "empresa_fornece": float(empresa_fornece.quantize(Decimal('0.01'))),
+            "dias_uteis": dias_uteis,
+            "cenario": cenario,
+            "alerta": "PRÁTICA QUESTIONÁVEL JURIDICAMENTE" if "CENÁRIO_4" in cenario else None,
+            "natureza_juridica": "INDENIZATORIA (sem INSS/FGTS/IRRF)",
+            "fundamento": "Lei 7.418/85 + Decreto 10.854/2021"
+        }
+    
+    def validar_situacao_especial(self, tipo_afastamento, dias_trabalhados, dias_uteis_mes):
+        """
+        Valida se o VT é devido em situações especiais (férias, afastamentos).
+        """
+        situacoes = {
+            "ferias": {"vt_devido": False, "desconto": False, "motivo": "Suspensão do contrato"},
+            "licenca_maternidade": {"vt_devido": False, "desconto": False, "motivo": "Empregada não trabalha"},
+            "auxilio_doenca_ate_15": {"vt_devido": True, "desconto": True, "motivo": "Trabalhou parte do mês"},
+            "auxilio_doenca_apos_15": {"vt_devido": False, "desconto": False, "motivo": "Contrato suspenso"},
+            "teletrabalho": {"vt_devido": False, "desconto": False, "motivo": "Não há deslocamento"},
+            "trabalho_externo": {"vt_devido": True, "desconto": True, "motivo": "Há deslocamento residência-trabalho"}
+        }
+        
+        return situacoes.get(tipo_afastamento, {"vt_devido": True, "desconto": True, "motivo": "Regra geral"})
+    
+    def calcular_multa_nao_fornecimento(self, num_empregados_prejudicados):
+        """
+        Calcula a multa por não fornecimento do VT (Art. 1º, Portaria 667/2021).
+        """
+        multa_total = Decimal(str(num_empregados_prejudicados)) * self.multa_por_empregado
+        
+        return {
+            "num_empregados": num_empregados_prejudicados,
+            "multa_unitaria": float(self.multa_por_empregado),
+            "multa_total": float(multa_total.quantize(Decimal('0.01'))),
+            "fundamento": "Portaria MTP nº 667/2021, Anexo I"
+        }
+
+# --- TESTES DO MOTOR COMPLETO ---
+calc = CalculadoraValeTransporte()
+
+print("=" * 70)
+print("EXEMPLO 1: CENÁRIO CLÁSSICO (Gasto > 6%)")
+print("=" * 70)
+segmentos = [
+    {"meio": "ônibus", "valor": 4.40, "quantidade": 2},  # Ida e volta
+]
+resultado1 = calc.calcular_vt_completo(
+    salario_base=1500.00,
+    segmentos_transporte=segmentos,
+    ano=2026,
+    mes=6
+)
+print(f"Salário: R$ {resultado1['salario_base']}")
+print(f"Gasto VT: R$ {resultado1['gasto_vt_mensal']}")
+print(f"6% do salário: R$ {resultado1['desconto_6_porc']}")
+print(f"Desconto empregado: R$ {resultado1['desconto_empregado']}")
+print(f"Custo empresa: R$ {resultado1['custo_empresa']}")
+print(f"Cenário: {resultado1['cenario']}")
+
+print("\n" + "=" * 70)
+print("EXEMPLO 2: CENÁRIO COM MÚLTIPLOS MEIOS (Ônibus + Metrô)")
+print("=" * 70)
+segmentos_multiplos = [
+    {"meio": "ônibus", "valor": 4.40, "quantidade": 2},
+    {"meio": "metrô", "valor": 5.00, "quantidade": 2},
+]
+resultado2 = calc.calcular_vt_completo(
+    salario_base=2000.00,
+    segmentos_transporte=segmentos_multiplos,
+    ano=2026,
+    mes=6
+)
+print(f"Gasto VT: R$ {resultado2['gasto_vt_mensal']}")
+print(f"Desconto empregado: R$ {resultado2['desconto_empregado']}")
+print(f"Custo empresa: R$ {resultado2['custo_empresa']}")
+
+print("\n" + "=" * 70)
+print("EXEMPLO 3: CENÁRIO COM TRANSPORTE FRETADO PARCIAL (50%)")
+print("=" * 70)
+resultado3 = calc.calcular_vt_completo(
+    salario_base=2000.00,
+    segmentos_transporte=segmentos,
+    ano=2026,
+    mes=6,
+    transporte_fretado_cobertura=Decimal('0.50')  # Fretado cobre 50%
+)
+print(f"Gasto VT original: R$ {calc.calcular_gasto_vt(segmentos, 22)['gasto_mensal']}")
+print(f"Gasto VT após fretado: R$ {resultado3['gasto_vt_mensal']}")
+print(f"Desconto empregado: R$ {resultado3['desconto_empregado']}")
+print(f"Custo empresa: R$ {resultado3['custo_empresa']}")
+
+print("\n" + "=" * 70)
+print("EXEMPLO 4: SITUAÇÃO ESPECIAL (FÉRIAS)")
+print("=" * 70)
+situacao = calc.validar_situacao_especial("ferias", dias_trabalhados=0, dias_uteis_mes=22)
+print(f"VT devido? {situacao['vt_devido']}")
+print(f"Desconto 6%? {situacao['desconto']}")
+print(f"Motivo: {situacao['motivo']}")
+
+print("\n" + "=" * 70)
+print("EXEMPLO 5: MULTA POR NÃO FORNECIMENTO")
+print("=" * 70)
+multa = calc.calcular_multa_nao_fornecimento(num_empregados_prejudicados=50)
+print(f"Empregados prejudicados: {multa['num_empregados']}")
+print(f"Multa unitária: R$ {multa['multa_unitaria']}")
+print(f"Multa total: R$ {multa['multa_total']}")</code></pre>
+
+    <h2>6. Checklist de Conformidade para ERP/Compliance</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Empregado sem declaração de opção</strong></td>
+                <td>Bloquear processamento de VT se não houver declaração assinada no cadastro.</td>
+                <td>Multa de R$ 170,26 por empregado; autuação do MTE.</td>
+            </tr>
+            <tr>
+                <td><strong>Desconto de 6% aplicado incorretamente</strong></td>
+                <td>Motor de cálculo deve aplicar a regra dos 6% conforme cenário (gasto > 6% ou ≤ 6%).</td>
+                <td>Desconto indevido; ação trabalhista por devolução em dobro.</td>
+            </tr>
+            <tr>
+                <td><strong>VT em férias ou afastamentos</strong></td>
+                <td>Trava: se empregado em férias/licença-maternidade, suspender VT automaticamente.</td>
+                <td>Desconto indevido durante suspensão contratual.</td>
+            </tr>
+            <tr>
+                <td><strong>VT em dinheiro sem justificativa</strong></td>
+                <td>Exigir upload de "Declaração de Indisponibilidade" para VT pago em espécie.</td>
+                <td>Reclassificação como salário-utilidade; incidência de INSS/FGTS/IRRF.</td>
+            </tr>
+            <tr>
+                <td><strong>Transporte fretado parcial sem VT complementar</strong></td>
+                <td>Se fretado não cobre 100%, gerar VT complementar automaticamente.</td>
+                <td>Multa por não fornecimento integral do VT.</td>
+            </tr>
+            <tr>
+                <td><strong>Teletrabalhador recebendo VT</strong></td>
+                <td>Se regime = teletrabalho, bloquear VT automaticamente.</td>
+                <td>Desconto indevido; passivo trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>Múltiplos meios de transporte não considerados</strong></td>
+                <td>Permitir cadastro de múltiplos segmentos (ônibus + metrô + trem).</td>
+                <td>VT insuficiente; empregado arca com diferença.</td>
+            </tr>
+            <tr>
+                <td><strong>Endereço não atualizado</strong></td>
+                <td>Alerta anual para empregado atualizar endereço e recalcular VT.</td>
+                <td>VT incorreto (a maior ou a menor); passivo trabalhista.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>7. Fluxograma Decisório: Processamento do VT no ERP</h2>
+    <pre><code>INÍCIO: Fechamento da Folha de Pagamento
+│
+├─► Verificar Situação Contratual do Empregado:
+│   │
+│   ├─► Empregado em Férias?
+│   │   └─► SIM → Suspender VT. Não descontar 6%. FIM.
+│   │
+│   ├─► Empregado em Licença-Maternidade?
+│   │   └─► SIM → Suspender VT. Não descontar 6%. FIM.
+│   │
+│   ├─► Empregado em Teletrabalho?
+│   │   └─► SIM → Suspender VT. Não descontar 6%. FIM.
+│   │
+│   ├─► Empregado em Auxílio-Doença (após 15 dias)?
+│   │   └─► SIM → Suspender VT. Não descontar 6%. FIM.
+│   │
+│   └─► Empregado ativo (trabalhando)?
+│       └─► Prosseguir para cálculo do VT.
+│
+├─► Verificar Declaração de Opção:
+│   │
+│   ├─► Empregado optante pelo VT?
+│   │   ├─► SIM → Prosseguir
+│   │   └─► NÃO → Não fornecer VT. Não descontar 6%. FIM.
+│   │
+│   └─► Declaração assinada e atualizada?
+│       ├─► SIM → Prosseguir
+│       └─► NÃO → Alerta: "Exigir declaração atualizada"
+│
+├─► Verificar Transporte Fretado:
+│   │
+│   ├─► Empresa fornece transporte fretado?
+│   │   ├─► SIM → Cobre 100% do trajeto?
+│   │   │   ├─► SIM → Não fornecer VT. Não descontar 6%. FIM.
+│   │   │   └─► NÃO → Calcular VT complementar (trecho não coberto).
+│   │   └─► NÃO → Prosseguir para cálculo do VT integral.
+│
+├─► Calcular Gasto com VT:
+│   │
+│   ├─► Consultar segmentos de transporte (ônibus, metrô, trem)
+│   ├─► Calcular gasto diário (ida + volta)
+│   ├─► Multiplicar por dias úteis do mês
+│   └─► Ajustar por dias trabalhados (se admissão/demissão no mês)
+│
+├─► Aplicar Regra dos 6%:
+│   │
+│   ├─► Gasto VT > 6% do salário?
+│   │   ├─► SIM → Desconto = 6% do salário
+│   │   │         Custo empresa = Gasto - 6%
+│   │   │
+│   │   └─► NÃO → Empregado opta por receber VT integral?
+│   │       ├─► SIM → Desconto = Valor do VT (menor que 6%)
+│   │       │         Custo empresa = 0
+│   │       │
+│   │       └─► NÃO → Desconto = 6% do salário (prática questionável)
+│   │                 Custo empresa = 0
+│   │                 ALERTA: "Prática juridicamente questionável"
+│
+├─► Verificar Forma de Fornecimento:
+│   │
+│   ├─► Ticket/Cartão/Crédito?
+│   │   └─► SIM → Natureza indenizatória (sem INSS/FGTS/IRRF)
+│   │
+│   └─► Dinheiro (excepcional)?
+│       ├─► SIM → Há declaração de indisponibilidade?
+│       │   ├─► SIM → INSS isento; FGTS/IRRF incidem (entendimento majoritário)
+│       │   └─► NÃO → BLOQUEAR. Exigir declaração.
+│
+├─► Gerar Rubricas na Folha:
+│   │
+│   ├─► Rubrica "VALE_TRANSPORTE" (provento, natureza indenizatória)
+│   ├─► Rubrica "DESCONTO_VT" (desconto, 6% ou valor do VT)
+│   └─► Ambas sem incidência de INSS/FGTS/IRRF (se fornecido conforme lei)
+│
+└─► Transmitir ao eSocial (S-1200/S-1210):
+    ├─► Informar rubricas de VT
+    ├─► Validar consistência com a DCTFWeb
+    └─► Arquivar declaração de opção e comprovantes
+    │
+    └─► FIM: Folha fechada com VT correto</code></pre>
+
+    <h2>8. Casos Especiais e Situações Particulares</h2>
+    
+    <h3>8.1. Admissão e Demissão no Mês</h3>
+    <p>O VT deve ser calculado <strong>proporcionalmente</strong> aos dias efetivamente trabalhados no mês de admissão ou demissão.</p>
+    <pre><code>VT_Proporcional = (Gasto_VT_Mensal ÷ Dias_Úteis_Mês) × Dias_Trabalhados
+Desconto_6% = (Salário_Base ÷ Dias_Úteis_Mês) × Dias_Trabalhados × 0,06</code></pre>
+
+    <h3>8.2. Empregado que Muda de Endereço</h3>
+    <p>O empregado deve comunicar a mudança ao Departamento Pessoal em até <strong>5 dias úteis</strong>. O VT deve ser recalculado com base no novo trajeto.</p>
+
+    <h3>8.3. Aumento de Tarifa</h3>
+    <p>Se houver aumento da tarifa de transporte, o VT deve ser reajustado automaticamente a partir do mês subsequente à majoração.</p>
+
+    <h3>8.4. Empregado que Passa a Usar Veículo Próprio</h3>
+    <p>Se o empregado opta por usar veículo próprio, ele <strong>renuncia ao VT</strong>. O empregador deve solicitar declaração de renúncia e suspender o fornecimento e o desconto.</p>
+
+    <h2>9. Base Legal Consolidada</h2>
+    <ul>
+        <li><strong>Lei nº 7.418/1985:</strong> Institui o Vale Transporte.</li>
+        <li><strong>Decreto nº 95.247/1987:</strong> Regulamenta a Lei 7.418/85.</li>
+        <li><strong>Decreto nº 10.854/2021 (Arts. 107 a 114):</strong> Consolida as normas do VT.</li>
+        <li><strong>Decreto nº 3.048/1999 (Art. 214, §9º, VI):</strong> Não incidência de INSS sobre VT.</li>
+        <li><strong>Portaria MTP nº 667/2021:</strong> Tabela de multas por infrações trabalhistas.</li>
+        <li><strong>Portaria MTP nº 4.098/2022:</strong> Atualiza valores de multas.</li>
+    </ul>
+
+    <h2>10. Links Oficiais para Consulta</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lei 7.418/1985 (Planalto)</td>
+                <td>https://www.planalto.gov.br/ccivil_03/leis/l7418.htm</td>
+            </tr>
+            <tr>
+                <td>Decreto 10.854/2021 (Planalto)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm</td>
+            </tr>
+            <tr>
+                <td>Portaria MTP 667/2021 (Multas)</td>
+                <td>https://in.gov.br/en/web/dou/-/portaria/mtp-n-667-de-8-de-novembro-de-2021-359094059</td>
+            </tr>
+            <tr>
+                <td>eSocial - Manual Técnico</td>
+                <td>https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>11. Síntese Operacional para Escritórios de Contabilidade</h2>
+    <blockquote>
+        <p>O Vale Transporte é um dos benefícios com maior volume de processamento na folha de pagamento, mas também um dos mais negligenciados em termos de conformidade. A "Regra dos 6%" possui nuances que geram passivos ocultos: o desconto é obrigatório mesmo quando o gasto é inferior a 6%? O VT pago em dinheiro em situações excepcionais incide FGTS? Como tratar o VT em meses de férias ou afastamentos?</p>
+        <p>Para o ERP SaaS, recomenda-se: (i) Implementar um motor de cálculo que resolva as quatro nuances da regra dos 6% (gasto > 6%, gasto = 6%, gasto &lt; 6% com opção, gasto &lt; 6% sem opção); (ii) Cadastrar múltiplos segmentos de transporte (ônibus + metrô + trem); (iii) Tratar automaticamente situações especiais (férias, afastamentos, teletrabalho); (iv) Exigir declaração de opção assinada e atualizada; (v) Permitir transporte fretado parcial com VT complementar; (vi) Gerar alertas de multa por não fornecimento (R$ 170,26 por empregado).</p>
+        <p>O escritório que domina o VT com precisão técnica e conformidade legal entrega ao cliente não apenas uma folha correta, mas uma blindagem contra autuações do MTE e passivos trabalhistas. Esse é o diferencial competitivo definitivo para um ERP SaaS contábil de alta performance.</p>
+    </blockquote>
+
+    <h2>12. Glossário Técnico</h2>
+    <dl>
+        <dt><strong>VT</strong></dt>
+        <dd>Vale Transporte. Benefício obrigatório para custeio do deslocamento residência-trabalho-residência.</dd>
+        
+        <dt><strong>Regra dos 6%</strong></dt>
+        <dd>Mecanismo legal que determina a participação do empregado no custeio do VT (6% do salário básico).</dd>
+        
+        <dt><strong>Declaração de Opção</strong></dt>
+        <dd>Documento obrigatório onde o empregado informa endereço, meios de transporte e opta pelo VT.</dd>
+        
+        <dt><strong>Segmentos de Transporte</strong></dt>
+        <dd>Diferentes meios de transporte utilizados no trajeto (ônibus, metrô, trem, barca).</dd>
+        
+        <dt><strong>Transporte Fretado</strong></dt>
+        <dd>Veículo fornecido pela empresa para deslocamento dos empregados. Se cobre 100% do trajeto, desobriga o VT.</dd>
+        
+        <dt><strong>Natureza Indenizatória</strong></dt>
+        <dd>Classificação jurídica que exclui o VT da base de cálculo de INSS, FGTS, IRRF e demais encargos.</dd>
+        
+        <dt><strong>Multa por Não Fornecimento</strong></dt>
+        <dd>Sanção administrativa de R$ 170,26 por empregado prejudicado (Portaria MTP 667/2021).</dd>
+        
+        <dt><strong>VT em Dinheiro</strong></dt>
+        <dd>Pagamento excepcional do VT em espécie, permitido apenas em situações específicas (doméstico, indisponibilidade).</dd>
+    </dl>
+
+    <h2>13. Conclusão</h2>
+    <p>O Vale Transporte é muito mais do que um simples "benefício de deslocamento". É um direito constitucional com nuances jurídicas complexas que, se mal implementadas, geram passivos trabalhistas, fiscais e previdenciários em cascata. A regra dos 6%, o transporte fretado parcial, o VT em dinheiro e as situações especiais (férias, afastamentos) são os quatro pilares que sustentam a conformidade legal.</p>
+    
+    <p>Para escritórios de contabilidade e ERPs SaaS, dominar esses quatro pilares significa:</p>
+    <ul>
+        <li><strong>Evitar multas administrativas</strong> (R$ 170,26 por empregado)</li>
+        <li><strong>Garantir conformidade com o eSocial e DCTFWeb</strong></li>
+        <li><strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+        <li><strong>Se diferenciar no mercado</strong> como um escritório tecnicamente impecável</li>
+    </ul>
+    
+    <blockquote>
+        <p><strong>Recomendação final:</strong> Para escritórios que atendem empresas do Simples Nacional, a parametrização do motor de VT no ERP SaaS é um dos investimentos de maior retorno. Um sistema que (i) resolve as quatro nuances da regra dos 6%, (ii) trata automaticamente situações especiais, (iii) permite múltiplos segmentos de transporte, e (iv) exige declaração de opção atualizada, transforma o contador em um verdadeiro guardião da conformidade trabalhista. Isso fideliza o cliente, reduz o risco de autuações e posiciona o escritório como líder técnico no mercado.</p>
+    </blockquote>
+
+
+</div>
+
+{% endblock titudos %}

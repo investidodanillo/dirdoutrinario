@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        /* CalculadoraIRRF.css Content */
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            background-color: #fff;
+            color: #000;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 5px;
+        }
+
+        .subsection-title {
+            font-weight: bold;
+            margin: 15px 0 5px 0;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-label {
+            display: block;
+            font-weight: bold;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .btn-calculate {
+            width: 100%;
+            padding: 10px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn-calculate:hover {
+            background-color: #000;
+        }
+
+        .result-row,
+        .deduction-item,
+        .reduction-item,
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .deduction-item {
+            border-bottom: 1px solid #eee;
+        }
+
+        .tax-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .tax-table th,
+        .tax-table td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .tax-table th {
+            background-color: #f0f0f0;
+        }
+
+        .final-result {
+            margin-top: 30px;
+            text-align: center;
+            border: 2px solid #000;
+            padding: 20px;
+            font-weight: bold;
+        }
+
+        .final-result-value {
+            font-size: 24px;
+        }
+
+        .rendimento-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 5px;
+        }
+
+        .rendimento-info {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .rendimento-index {
+            font-weight: bold;
+        }
+
+        .rendimento-total {
+            margin-top: 10px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .add-rendimento-group {
+            display: flex;
+            gap: 5px;
+        }
+
+        .hr-divider {
+            border-top: 1px solid #ccc;
+            margin: 10px 0;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>PAGAMENTO</h1>
+        </div>
+
+        <div class="section">
+            <div class="section-title">DADOS DO PAGAMENTO</div>
+            <form id="pagamentoForm">
+                <!-- Valor Bruto -->
+                <div class="input-group">
+                    <label for="valorBruto" class="input-label">Valor Bruto</label>
+                    <input type="text" class="input-field" id="valorBruto" placeholder="0,00">
+                </div>
+
+                <!-- Tributo -->
+                <div class="input-group">
+                    <label for="tributo" class="input-label">Tributo</label>
+                    <select class="input-field" id="tributo" style="background-color: white;">
+                        <option value="IR">IR</option>
+                        <option value="IRRF">IRRF</option>
+                        <option value="COSIRF">COSIRF</option>
+                    </select>
+                </div>
+
+                <!-- Alíquota -->
+                <div class="input-group">
+                    <label for="aliquota" class="input-label">Alíquota (%)</label>
+                    <input type="text" class="input-field" id="aliquota" placeholder="0,00">
+                </div>
+
+                <!-- Base de Cálculo -->
+                <div class="input-group">
+                    <label for="baseCalculo" class="input-label">Base de Calculo</label>
+                    <input type="text" class="input-field" id="baseCalculo" placeholder="0,00">
+                </div>
+
+                <!-- Retenção -->
+                <div class="input-group">
+                    <label for="retencao" class="input-label">Retenção</label>
+                    <input type="text" class="input-field" id="retencao" readonly placeholder="0,00"
+                        style="background-color: #f9f9f9;">
+                </div>
+
+                <!-- Favorecido -->
+                <div class="input-group">
+                    <label for="favorecido" class="input-label">Favorecido</label>
+                    <input type="text" class="input-field" id="favorecido">
+                </div>
+
+                <!-- Favorecido Retenção -->
+                <div class="input-group">
+                    <label for="favorecidoRetencao" class="input-label">Favorecido Retenção</label>
+                    <input type="text" class="input-field" id="favorecidoRetencao" readonly
+                        style="background-color: #f9f9f9;">
+                </div>
+
+                <!-- Botão Modal -->
+                <div style="margin-top: 20px; text-align: center;">
+                    <button type="button" class="btn-calculate" data-bs-toggle="modal"
+                        data-bs-target="#modalCalculadora">
+                        <i class="bi bi-calculator"></i> Abrir Calculadora IRRF
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Calculadora -->
+    <div class="modal fade" id="modalCalculadora" tabindex="-1" aria-labelledby="modalCalculadoraLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCalculadoraLabel">Calculadora IRRF</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="padding: 20px;">
+                    <!-- CONTEÚDO DA CALCULADORA -->
+                    <div class="header">
+                        <h1>CÁLCULO IRPF</h1>
+                        <p style="color: #7f8c8d;">Cálculo do Imposto de Renda Pessoa Física com Redução</p>
+                    </div>
+
+                    <!-- Formulário de Entrada -->
+                    <div class="section no-print">
+                        <div class="section-title">DADOS PARA CÁLCULO</div>
+
+                        <!-- Rendimentos Tributáveis -->
+                        <div class="input-group">
+                            <label class="input-label">Rendimentos Tributáveis</label>
+                            <input type="number" id="rendimentoValor" class="input-field" placeholder="Ex: 3000.00"
+                                step="0.01" min="0">
+                        </div>
+
+                        <!-- Outras entradas -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <label class="input-label">Dependentes (quantidade)</label>
+                                    <input type="number" id="dependentes" class="input-field" value="0" min="0">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <label class="input-label">Pensão Alimentícia (R$)</label>
+                                    <input type="number" id="pensao" class="input-field" value="0" step="0.01">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <label class="input-label">Previdência Oficial (INSS) (R$)</label>
+                                    <input type="number" id="inss" class="input-field" value="0" step="0.01">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <label class="input-label">Outras Deduções (R$)</label>
+                                    <input type="number" id="outrasDeducoes" class="input-field" value="0" step="0.01">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="calcular" class="btn-calculate">
+                            <i class="bi bi-calculator"></i> CALCULAR IRPF
+                        </button>
+                    </div>
+
+                    <!-- Resultados -->
+                    <div id="resultado" style="display: none;">
+                        <!-- Seção 1: Rendimento -->
+                        <div class="section">
+                            <div class="section-title">RENDIMENTO MENSAL</div>
+                            <div class="result-row">
+                                <span class="result-label">Total dos Rendimentos</span>
+                                <span class="result-value" id="rendimentoBruto">0,00</span>
+                            </div>
+                            <div id="rendimentosDetalhados" style="margin-top: 10px; font-size: 14px; color: #666;">
+                            </div>
+                        </div>
+
+                        <!-- Seção 2: Dedução Simplificada -->
+                        <div class="section">
+                            <div class="section-title">DEDUÇÃO SIMPLIFICADA</div>
+
+                            <div class="deduction-item">
+                                <span class="deduction-label">Desconto Simplificado</span>
+                                <span class="deduction-value" id="deducaoSimplificada">0,00</span>
+                            </div>
+
+                            <hr class="hr-divider">
+
+                            <div class="section-title">DEDUÇÕES LEGAIS</div>
+
+                            <div class="deduction-item">
+                                <span class="deduction-label">Previdência oficial (INSS)</span>
+                                <span class="deduction-value" id="deducaoINSS">0,00</span>
+                            </div>
+
+                            <div class="deduction-item">
+                                <span class="deduction-label">Dependente (quantidade) <span id="qtdDependentes">0</span>
+                                    × <span id="valorDependente">0,00</span></span>
+                                <span class="deduction-value" id="deducaoDependentes">0,00</span>
+                            </div>
+
+                            <div class="deduction-item">
+                                <span class="deduction-label">Pensão alimentícia</span>
+                                <span class="deduction-value" id="deducaoPensao">0,00</span>
+                            </div>
+
+                            <div class="deduction-item">
+                                <span class="deduction-label">Outras deduções</span>
+                                <span class="deduction-value" id="deducaoOutras">0,00</span>
+                            </div>
+                        </div>
+
+                        <!-- Base de Cálculo -->
+                        <div class="section">
+                            <div class="section-title">BASE DE CÁLCULO</div>
+                            <div class="result-row">
+                                <span class="result-label">Rendimento Total - Desconto Simplificado</span>
+                                <span class="result-value" id="baseCalculo">0,00</span>
+                            </div>
+                        </div>
+
+                        <!-- Tabela Progressiva -->
+                        <div class="section">
+                            <div class="section-title">TABELA PROGRESSIVA</div>
+
+                            <table class="tax-table">
+                                <thead>
+                                    <tr>
+                                        <th>Faixa de Rendimento</th>
+                                        <th>Alíquota %</th>
+                                        <th>Parcela a Deduzir</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabelaProgressiva">
+                                    <!-- Tabela será preenchida via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- IRRF Desconto Simplificado -->
+                        <div class="section">
+                            <div class="section-title">IRRF (DESCONTO SIMPLIFICADO)</div>
+                            <div class="result-row">
+                                <span class="result-label">Valor Calculado</span>
+                                <span class="result-value" id="irrfSimplificado">0,00</span>
+                            </div>
+                        </div>
+
+                        <!-- Redução Lei 15.270/2025 -->
+                        <div class="section">
+                            <div class="section-title">REDUÇÃO (LEI Nº 15.270/2025)</div>
+
+                            <div class="result-row">
+                                <span class="result-label">Valor da Redução</span>
+                                <span class="result-value" id="valorReducao">0,00</span>
+                            </div>
+
+                            <div class="reduction-details">
+                                <div class="subsection-title">Detalhamento do Cálculo</div>
+
+                                <div class="reduction-item">
+                                    <span>Rendimento Total</span>
+                                    <span id="reducaoRendimento">0,00</span>
+                                </div>
+
+                                <div class="reduction-item">
+                                    <span>(×) Fator Multiplicador</span>
+                                    <span id="fatorMultiplicador">0,00</span>
+                                </div>
+
+                                <div class="reduction-item">
+                                    <span>(-) Fator Redutor</span>
+                                    <span id="fatorRedutor">0,00</span>
+                                </div>
+
+                                <div class="hr-divider" style="margin: 10px 0;"></div>
+
+                                <div class="reduction-item" style="font-weight: 600;">
+                                    <span>Redução Aplicada</span>
+                                    <span id="reducaoAplicada">0,00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Resultados Finais -->
+                        <div class="final-result"
+                            style="text-align: left; background-color: #f8f9fa; border: 1px solid #dee2e6;">
+                            <div class="mb-3 border-bottom pb-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span>1) IRR, DEDUÇÃO SIMPLIFICADA</span>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span id="resSimplificado" class="fw-bold">0,00</span>
+                                        <button class="btn btn-sm btn-outline-primary btn-select"
+                                            data-target="resSimplificado">Usar</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3 border-bottom pb-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span>2) IRRF, DEDUÇÕES LEGAIS</span>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span id="resLegal" class="fw-bold">0,00</span>
+                                        <button class="btn btn-sm btn-outline-primary btn-select"
+                                            data-target="resLegal">Usar</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3 border-bottom pb-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span>3) IRRF, DEDUÇÃO SIMPLIFICADA E REDUÇÃO (Lei Nº 15.270/2025)</span>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span id="resSimplificadoReducao" class="fw-bold">0,00</span>
+                                        <button class="btn btn-sm btn-outline-primary btn-select"
+                                            data-target="resSimplificadoReducao">Usar</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span>4) IRRF, DEDUÇÕES LEGAIS E REDUÇÃO (Lei Nº 15.270/2025)</span>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span id="resLegalReducao" class="fw-bold">0,00</span>
+                                        <button class="btn btn-sm btn-outline-primary btn-select"
+                                            data-target="resLegalReducao">Usar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Mask Plugin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+
+    <script>
+        // ============================================
+        //  CÓDIGO DA CALCULADORA
+        // ============================================
+
+        // Parâmetros por período
+        const PARAM_PERIODS = [
+            {
+                name: "2026 em diante — Lei 15.270/2025",
+                start: "2026-01-01",
+                end: "2026-12-31",
+                dependente: 189.59,
+                simplificadoMensal: 607.20,
+                redutor: {
+                    capThreshold: 5000.00,
+                    capAmount: 312.89,
+                    transitionThreshold: 7350.00,
+                    a: 978.62,
+                    b: 0.133145
+                },
+                tabela: [
+                    { de: 0.00, ate: 2428.80, rate: 0.00, ded: 0.00 },
+                    { de: 2428.81, ate: 2826.65, rate: 0.075, ded: 182.16 },
+                    { de: 2826.66, ate: 3751.05, rate: 0.15, ded: 394.16 },
+                    { de: 3751.06, ate: 4664.68, rate: 0.225, ded: 675.49 },
+                    { de: 4664.69, ate: Infinity, rate: 0.275, ded: 908.73 }
+                ]
+            }
+        ];
+
+        // Variáveis Globais
+        let rendimentos = [];
+
+        // Funções de Formatação (GLOBAL)
+        const fmtBRL = (v) => {
+            return new Intl.NumberFormat('pt-BR', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(v || 0);
+        };
+
+        // Função de Reset (Acessível externamente)
+        window.resetCalculadora = function () {
+            // Limpar inputs
+            $('#rendimentoValor').val('');
+            $('#dependentes').val('0');
+            $('#pensao').val('0');
+            $('#inss').val('0');
+            $('#outrasDeducoes').val('0');
+
+            // Ocultar resultados
+            $('#resultado').hide();
+
+            // Scroll to top (do modal, se necessário, ou só deixar assim)
+            const modalBody = document.querySelector('.modal-body');
+            if (modalBody) modalBody.scrollTop = 0;
+        };
+
+        // Função simplificada para ler o valor direto do input
+        function calcularTotalRendimentos() {
+            const valor = parseFloat($('#rendimentoValor').val());
+            return isNaN(valor) ? 0 : valor;
+        }
+
+        // Funções de Cálculo
+        function getParamsForDate(dateStr) {
+            const d = new Date(dateStr);
+            const target = d.toISOString().slice(0, 10);
+            const found = PARAM_PERIODS.find(p => target >= p.start && target <= p.end);
+            return found || PARAM_PERIODS[PARAM_PERIODS.length - 1];
+        }
+
+        function calcularTabelaProgressiva(base, tabela) {
+            if (base <= 0) return 0;
+            for (const faixa of tabela) {
+                if (base <= faixa.ate) {
+                    return base * faixa.rate - faixa.ded;
+                }
+            }
+            return 0;
+        }
+
+        function calcularReducaoLei(rendaBruta, impostoBase, red) {
+            if (rendaBruta <= red.capThreshold) {
+                const reducao = Math.min(impostoBase, red.capAmount);
+                return Math.max(reducao, 0);
+            }
+            if (rendaBruta <= red.transitionThreshold) {
+                const reducao = red.a - (red.b * rendaBruta);
+                return Math.max(Math.min(reducao, impostoBase), 0);
+            }
+            return 0;
+        }
+
+        // Atualizar Interface
+        function atualizarInterface(resultados) {
+            const params = resultados.params;
+            const rendimentoTotal = calcularTotalRendimentos();
+
+            // Renderizar tabela progressiva
+            let tabelaHTML = '';
+            params.tabela.forEach(faixa => {
+                const ate = faixa.ate === Infinity ? '' : fmtBRL(faixa.ate);
+                const aliq = (faixa.rate * 100).toFixed(2).replace('.', ',');
+                const ded = fmtBRL(faixa.ded);
+
+                tabelaHTML += `
+            <tr>
+              <td class="range-cell">${fmtBRL(faixa.de)} ${ate ? 'a ' + ate : 'em diante'}</td>
+              <td>${aliq}%</td>
+              <td>${ded}</td>
+            </tr>
+          `;
+            });
+            $('#tabelaProgressiva').html(tabelaHTML);
+
+            $('#rendimentosDetalhados').empty();
+
+            // Atualizar valores
+            $('#rendimentoBruto').text(fmtBRL(rendimentoTotal));
+            $('#deducaoSimplificada').text(fmtBRL(params.simplificadoMensal));
+            $('#deducaoINSS').text(fmtBRL(resultados.inss));
+            $('#qtdDependentes').text(resultados.dependentes);
+            $('#valorDependente').text(fmtBRL(params.dependente));
+            $('#deducaoDependentes').text(fmtBRL(resultados.deducaoDependentes));
+            $('#deducaoPensao').text(fmtBRL(resultados.pensao));
+            $('#deducaoOutras').text(fmtBRL(resultados.outrasDeducoes));
+            $('#baseCalculo').text(fmtBRL(resultados.baseCalculo));
+            $('#irrfSimplificado').text(fmtBRL(resultados.impostoBase));
+            $('#valorReducao').text(fmtBRL(resultados.reducao));
+            $('#reducaoRendimento').text(fmtBRL(rendimentoTotal));
+            $('#fatorMultiplicador').text(fmtBRL(rendimentoTotal * params.redutor.b) + ` (${params.redutor.b.toFixed(6)})`);
+            $('#fatorRedutor').text(fmtBRL(params.redutor.a));
+            $('#reducaoAplicada').text(fmtBRL(resultados.reducao));
+            $('#irrfRetido').text(fmtBRL(resultados.impostoFinal));
+
+            // Atualizar Novos Resultados (4 Cenários)
+            $('#resSimplificado').text(fmtBRL(resultados.cenarios.finalSimplificado));
+            $('#resLegal').text(fmtBRL(resultados.cenarios.finalLegal));
+            $('#resSimplificadoReducao').text(fmtBRL(resultados.cenarios.finalSimplificadoComReducao));
+            $('#resLegalReducao').text(fmtBRL(resultados.cenarios.finalLegalComReducao));
+
+            // Mostrar resultados
+            $('#resultado').show();
+        }
+
+        // ============================================
+        //  CÓDIGO DA PÁGINA DE PAGAMENTO (E INTEGRAÇÃO)
+        // ============================================
+
+        $(document).ready(function () {
+            // -- Inicialização Calculadora --
+
+            // Calcular IRPF Logic
+            $('#calcular').on('click', function () {
+                const rendimentoTotal = calcularTotalRendimentos();
+
+                if (rendimentoTotal <= 0) {
+                    alert('Por favor, informe um valor válido para o rendimento.');
+                    return;
+                }
+
+                const dependentes = parseInt($('#dependentes').val()) || 0;
+                const pensao = parseFloat($('#pensao').val()) || 0;
+                const inss = parseFloat($('#inss').val()) || 0;
+                const outrasDeducoes = parseFloat($('#outrasDeducoes').val()) || 0;
+                const competencia = '2026-01-01'; // Hardcoded date
+
+                const params = getParamsForDate(competencia);
+                const deducaoDependentes = dependentes * params.dependente;
+                const baseCalculo = Math.max(rendimentoTotal - params.simplificadoMensal, 0);
+
+                // Cenário 1: Simplificado
+                const impostoSimplificado = calcularTabelaProgressiva(baseCalculo, params.tabela);
+
+                // Cenário 2: Legal
+                const totalDeducoesLegais = inss + deducaoDependentes + pensao + outrasDeducoes;
+                const baseLegal = Math.max(rendimentoTotal - totalDeducoesLegais, 0);
+                const impostoLegal = calcularTabelaProgressiva(baseLegal, params.tabela);
+
+                // ReduçõesLei 15.270
+                const reducaoSimplificada = calcularReducaoLei(rendimentoTotal, impostoSimplificado, params.redutor);
+                const reducaoLegal = calcularReducaoLei(rendimentoTotal, impostoLegal, params.redutor);
+
+                const finalSimplificado = impostoSimplificado;
+                const finalLegal = impostoLegal;
+                const finalSimplificadoComReducao = Math.max(impostoSimplificado - reducaoSimplificada, 0);
+                const finalLegalComReducao = Math.max(impostoLegal - reducaoLegal, 0);
+
+                const resultados = {
+                    rendaBruta: rendimentoTotal,
+                    dependentes: dependentes,
+                    pensao: pensao,
+                    inss: inss,
+                    outrasDeducoes: outrasDeducoes,
+                    deducaoDependentes: deducaoDependentes,
+                    baseCalculo: baseCalculo,
+                    impostoBase: impostoSimplificado,
+                    reducao: reducaoSimplificada,
+                    impostoFinal: finalSimplificadoComReducao,
+                    cenarios: {
+                        finalSimplificado,
+                        finalLegal,
+                        finalSimplificadoComReducao,
+                        finalLegalComReducao
+                    },
+                    params: params
+                };
+
+                atualizarInterface(resultados);
+
+                // Rolagem suave dentro do modal
+                const modalBody = document.querySelector('.modal-body');
+                if (modalBody) {
+                    // Try to scroll to result inside modal
+                    const resultEl = document.getElementById('resultado');
+                    if (resultEl) resultEl.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+
+            // Selecionar valor e enviar (INTEGRAÇÃO DIRETA)
+            $(document).on('click', '.btn-select', function () {
+                const targetId = $(this).data('target');
+                const valorTexto = $('#' + targetId).text();
+
+                // Chamada direta pois agora é o mesmo arquivo
+                receberValorRetencao(valorTexto);
+            });
+
+
+            // -- Inicialização Pagamento --
+
+            // Máscaras de moeda
+            $('#valorBruto, #baseCalculo, #retencao').mask('#.##0,00', { reverse: true });
+            $('#aliquota').mask('##0,00', { reverse: true });
+
+            // Função para converter string brl para float
+            function parseMoney(value) {
+                if (!value) return 0;
+                return parseFloat(value.replace(/\./g, '').replace(',', '.')) || 0;
+            }
+
+            // Função para formatar float para BRL (Local wrapper using the global logic pattern)
+            function formatMoney(value) {
+                return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            // Atualizar Base de Cálculo quando Valor Bruto mudar
+            $('#valorBruto').on('input', function () {
+                let valor = $(this).val();
+                $('#baseCalculo').val(valor).trigger('input');
+            });
+
+            // Calcular Retenção (se houver alíquota)
+            function calcularRetencao() {
+                let baseCalculo = parseMoney($('#baseCalculo').val());
+                let aliquota = parseMoney($('#aliquota').val());
+
+                let retencao = (baseCalculo * aliquota) / 100;
+
+                $('#retencao').val(formatMoney(retencao));
+            }
+
+            // Ouvintes para cálculo
+            $('#baseCalculo, #aliquota').on('input', function () {
+                calcularRetencao();
+            });
+
+            // Sincronizar Favorecido
+            $('#favorecido').on('input', function () {
+                $('#favorecidoRetencao').val($(this).val());
+            });
+
+            // Transferir Valor Bruto para a Calculadora no Modal (INTEGRAÇÃO)
+            const modalCalculadora = document.getElementById('modalCalculadora');
+            modalCalculadora.addEventListener('shown.bs.modal', function () {
+                const valorBrutoStr = $('#valorBruto').val();
+                const valorBruto = parseMoney(valorBrutoStr); // Retorna float
+
+                // Resetar calculadora
+                if (window.resetCalculadora) {
+                    window.resetCalculadora();
+                }
+
+                // Preencher valor
+                const inputRendimento = document.getElementById('rendimentoValor');
+
+                if (inputRendimento) {
+                    inputRendimento.value = valorBruto > 0 ? valorBruto.toFixed(2) : '';
+                }
+            });
+        });
+
+        // Função global para receber o valor da Calculadora
+        window.receberValorRetencao = function (valor) {
+            $('#retencao').val(valor);
+
+            // Fechar modal
+            const modalEl = document.getElementById('modalCalculadora');
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) {
+                modal.hide();
+            }
+        };
+    </script>
+</body>
+
+</html>

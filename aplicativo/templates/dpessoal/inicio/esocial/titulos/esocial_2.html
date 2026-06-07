@@ -1,0 +1,949 @@
+{% extends 'dpessoal/inicio/esocial/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+		<h1>
+			Acesso ao Portal eSocial: M&oacute;dulos (Simplificado, Web Geral, SST, Processo Trabalhista), Certificados Digitais, Perfis de Acesso e Troubleshooting para ERP SaaS</h1>
+		<blockquote>
+			<p>
+				<strong>Nota T&eacute;cnica Multidisciplinar (Compliance, TI e Contabilidade):</strong> O portal do eSocial n&atilde;o &eacute; um sistema monol&iacute;tico; &eacute; uma arquitetura modular com perfis de acesso, requisitos de autentica&ccedil;&atilde;o e escopos de eventos distintos. Para um ERP SaaS, compreender essas nuances &eacute; cr&iacute;tico: um MEI acessa via Gov.br (CPF), uma empresa de m&eacute;dio porte via certificado digital e-CNPJ (A1 ou A3), e cada m&oacute;dulo suporta um subconjunto espec&iacute;fico de eventos S-xxxx. Erros de mapeamento entre perfil do cliente e m&oacute;dulo correto geram bloqueios de transmiss&atilde;o, eventos rejeitados e suporte t&eacute;cnico desnecess&aacute;rio. Este guia consolida a arquitetura de acesso, os requisitos criptogr&aacute;ficos e as regras de neg&oacute;cio para cada m&oacute;dulo.</p>
+		</blockquote>
+		<h2>
+			1. Arquitetura de M&oacute;dulos do eSocial</h2>
+		<h3>
+			1.1. Vis&atilde;o Geral da Arquitetura</h3>
+		<p>
+			O eSocial &eacute; estruturado em <strong>quatro m&oacute;dulos principais</strong>, cada um com p&uacute;blico-alvo, requisitos de autentica&ccedil;&atilde;o e escopo de eventos espec&iacute;ficos:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						M&oacute;dulo</th>
+					<th>
+						P&uacute;blico-Alvo</th>
+					<th>
+						Autentica&ccedil;&atilde;o</th>
+					<th>
+						Eventos Suportados</th>
+					<th>
+						Complexidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>M&oacute;dulo Simplificado (Web)</strong></td>
+					<td>
+						MEI, Empregador Dom&eacute;stico, Segurado Especial (produtor rural PF)</td>
+					<td>
+						Login Gov.br (CPF) ou Certificado Digital e-CPF/e-CNPJ</td>
+					<td>
+						Eventos b&aacute;sicos: S-2200 (admiss&atilde;o simplificada), S-1200 (remunera&ccedil;&atilde;o), S-2299 (desligamento)</td>
+					<td>
+						Baixa</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&oacute;dulo Web Geral (Empresas)</strong></td>
+					<td>
+						Empresas de todos os portes (exceto dom&eacute;sticas), &oacute;rg&atilde;os p&uacute;blicos, pessoas f&iacute;sicas empregadoras</td>
+					<td>
+						Certificado Digital e-CNPJ ou e-CPF (obrigat&oacute;rio)</td>
+					<td>
+						Todos os eventos S-1xxx, S-2xxx, S-3xxx, S-4xxx, S-5xxx</td>
+					<td>
+						Alta</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&oacute;dulo SST (Sa&uacute;de e Seguran&ccedil;a)</strong></td>
+					<td>
+						Todos os empregadores com obriga&ccedil;&otilde;es de SST</td>
+					<td>
+						Certificado Digital (mesmo do m&oacute;dulo principal)</td>
+					<td>
+						S-2210 (CAT), S-2220 (PCMSO/ASO), S-2240 (Ambiente/FAP)</td>
+					<td>
+						M&eacute;dia</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&oacute;dulo Processo Trabalhista</strong></td>
+					<td>
+						Empresas com a&ccedil;&otilde;es judiciais trabalhistas</td>
+					<td>
+						Certificado Digital (mesmo do m&oacute;dulo principal)</td>
+					<td>
+						S-4500 (honor&aacute;rios/per&iacute;cia), S-4600 (c&aacute;lculos judiciais)</td>
+					<td>
+						M&eacute;dia-Alta</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			1.2. Fluxograma de Decis&atilde;o: Qual M&oacute;dulo Utilizar?</h3>
+		<pre>
+<code>IN&Iacute;CIO: Identificar perfil do empregador
+│
+├─► &Eacute; MEI (Microempreendedor Individual)?
+│   ├─► SIM &rarr; M&Oacute;DULO SIMPLIFICADO
+│   │   └─► Autentica&ccedil;&atilde;o: Gov.br (CPF) ou e-CPF
+│   └─► N&Atilde;O &rarr; Prosseguir
+│
+├─► &Eacute; Empregador Dom&eacute;stico (LC 150/2015)?
+│   ├─► SIM &rarr; M&Oacute;DULO SIMPLIFICADO (Dom&eacute;stico)
+│   │   └─► Autentica&ccedil;&atilde;o: Gov.br (CPF) ou e-CPF
+│   └─► N&Atilde;O &rarr; Prosseguir
+│
+├─► &Eacute; Segurado Especial (Produtor Rural PF)?
+│   ├─► SIM &rarr; M&Oacute;DULO SIMPLIFICADO (Segurado Especial)
+│   │   └─► Autentica&ccedil;&atilde;o: Gov.br (CPF) ou e-CPF
+│   └─► N&Atilde;O &rarr; Prosseguir
+│
+├─► &Eacute; Empresa (PJ) ou Pessoa F&iacute;sica Empregadora?
+│   ├─► SIM &rarr; M&Oacute;DULO WEB GERAL
+│   │   └─► Autentica&ccedil;&atilde;o: Certificado Digital e-CNPJ ou e-CPF (obrigat&oacute;rio)
+│   │
+│   ├─► Possui obriga&ccedil;&otilde;es de SST (PCMSO, LTCAT, PGR)?
+│   │   ├─► SIM &rarr; Acessar tamb&eacute;m M&Oacute;DULO SST
+│   │   │   └─► Eventos: S-2210, S-2220, S-2240
+│   │   └─► N&Atilde;O &rarr; Apenas m&oacute;dulo principal
+│   │
+│   └─► Possui processos trabalhistas ativos?
+│       ├─► SIM &rarr; Acessar tamb&eacute;m M&Oacute;DULO PROCESSO TRABALHISTA
+│       │   └─► Eventos: S-4500, S-4600
+│       └─► N&Atilde;O &rarr; Apenas m&oacute;dulo principal
+│
+└─► FIM: M&oacute;dulo(s) identificado(s) para o perfil do cliente</code></pre>
+		<h2>
+			2. Requisitos de Autentica&ccedil;&atilde;o e Certificados Digitais</h2>
+		<h3>
+			2.1. Tipos de Certificado Digital Aceitos</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo</th>
+					<th>
+						Formato</th>
+					<th>
+						Validade</th>
+					<th>
+						Armazenamento</th>
+					<th>
+						Custo M&eacute;dio</th>
+					<th>
+						Uso no eSocial</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>A1</strong></td>
+					<td>
+						Arquivo digital (.pfx/.p12)</td>
+					<td>
+						1 ano</td>
+					<td>
+						Disco r&iacute;gido do computador/servidor</td>
+					<td>
+						R$ 150-300/ano</td>
+					<td>
+						Recomendado para ERP SaaS (automa&ccedil;&atilde;o via API)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>A3</strong></td>
+					<td>
+						Token USB ou Cart&atilde;o Inteligente</td>
+					<td>
+						2-3 anos</td>
+					<td>
+						Dispositivo f&iacute;sico criptogr&aacute;fico</td>
+					<td>
+						R$ 200-400 (bienal)</td>
+					<td>
+						Uso manual (web); dif&iacute;cil automa&ccedil;&atilde;o via API</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>e-CPF</strong></td>
+					<td>
+						Pessoa F&iacute;sica (PF)</td>
+					<td>
+						1-3 anos</td>
+					<td>
+						A1 ou A3</td>
+					<td>
+						Varia conforme tipo</td>
+					<td>
+						MEI, dom&eacute;stico, segurado especial, representante legal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>e-CNPJ</strong></td>
+					<td>
+						Pessoa Jur&iacute;dica (PJ)</td>
+					<td>
+						1-3 anos</td>
+					<td>
+						A1 ou A3</td>
+					<td>
+						Varia conforme tipo</td>
+					<td>
+						Empresas em geral (obrigat&oacute;rio para m&oacute;dulo web geral)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.2. Requisitos por M&oacute;dulo</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						M&oacute;dulo</th>
+					<th>
+						Certificado Obrigat&oacute;rio?</th>
+					<th>
+						Tipo Aceito</th>
+					<th>
+						Titularidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Simplificado</strong></td>
+					<td>
+						N&Atilde;O (opcional)</td>
+					<td>
+						e-CPF ou e-CNPJ (A1 ou A3)</td>
+					<td>
+						Do respons&aacute;vel (MEI, dom&eacute;stico, segurado especial)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Web Geral</strong></td>
+					<td>
+						<strong>SIM (obrigat&oacute;rio)</strong></td>
+					<td>
+						e-CNPJ (A1 ou A3)</td>
+					<td>
+						Da empresa (CNPJ raiz ou filial)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>SST</strong></td>
+					<td>
+						<strong>SIM (obrigat&oacute;rio)</strong></td>
+					<td>
+						Mesmo do m&oacute;dulo principal</td>
+					<td>
+						Da empresa</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Processo Trabalhista</strong></td>
+					<td>
+						<strong>SIM (obrigat&oacute;rio)</strong></td>
+					<td>
+						Mesmo do m&oacute;dulo principal</td>
+					<td>
+						Da empresa</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.3. Automa&ccedil;&atilde;o via API: A1 vs. A3</h3>
+		<blockquote>
+			<p>
+				<strong>Aten&ccedil;&atilde;o Cr&iacute;tica para ERP SaaS:</strong> Para integra&ccedil;&atilde;o via API REST/JSON, o certificado <strong>A1</strong> &eacute; praticamente obrigat&oacute;rio. O certificado A3 (token USB) exige intera&ccedil;&atilde;o f&iacute;sica do usu&aacute;rio (digita&ccedil;&atilde;o de PIN) a cada assinatura, inviabilizando automa&ccedil;&atilde;o em lote. ERPs que tentam usar A3 para automa&ccedil;&atilde;o enfrentam problemas cr&ocirc;nicos de timeout e falhas de assinatura.</p>
+		</blockquote>
+		<h2>
+			3. URLs Oficiais e Endpoints de Acesso</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						URL</th>
+					<th>
+						Finalidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Portal Principal</strong></td>
+					<td>
+						https://www.gov.br/esocial</td>
+					<td>
+						Ponto de entrada para documenta&ccedil;&atilde;o e acesso</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Login Unificado</strong></td>
+					<td>
+						https://login.esocial.gov.br</td>
+					<td>
+						Autentica&ccedil;&atilde;o para todos os m&oacute;dulos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&oacute;dulo Simplificado</strong></td>
+					<td>
+						https://login.esocial.gov.br/autenticacao/segurado</td>
+					<td>
+						Acesso para MEI, dom&eacute;stico, segurado especial</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&oacute;dulo Web Geral</strong></td>
+					<td>
+						https://login.esocial.gov.br/autenticacao/empresa</td>
+					<td>
+						Acesso para empresas (certificado obrigat&oacute;rio)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&oacute;dulo SST</strong></td>
+					<td>
+						https://login.esocial.gov.br/autenticacao/sst</td>
+					<td>
+						Acesso para eventos de sa&uacute;de e seguran&ccedil;a</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&oacute;dulo Processo Trabalhista</strong></td>
+					<td>
+						https://login.esocial.gov.br/autenticacao/judicial</td>
+					<td>
+						Acesso para eventos de processos judiciais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>API de Produ&ccedil;&atilde;o</strong></td>
+					<td>
+						https://webservices.envio.esocial.gov.br</td>
+					<td>
+						Endpoint para transmiss&atilde;o via sistema pr&oacute;prio</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>API de Produ&ccedil;&atilde;o Restrita</strong></td>
+					<td>
+						https://webservices.producaorestrita.esocial.gov.br</td>
+					<td>
+						Endpoint para testes com dados fict&iacute;cios</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			4. Motor de Valida&ccedil;&atilde;o de Certificados Digitais (Python)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor para valida&ccedil;&atilde;o de certificados digitais antes do envio de eventos ao eSocial.</p>
+		<pre>
+<code># Motor de Valida&ccedil;&atilde;o de Certificados Digitais para eSocial
+from cryptography import x509
+from cryptography.hazmat.backends import default_backend
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import padding
+from datetime import datetime, timedelta
+import logging
+from typing import Tuple, Dict, Optional
+
+logger = logging.getLogger(__name__)
+
+class ValidadorCertificadoESocial:
+    def __init__(self):
+        self.dias_alerta_vencimento = 30
+        self.algoritmos_aceitos = [&#39;sha256&#39;, &#39;sha384&#39;, &#39;sha512&#39;]
+        
+    def carregar_certificado(self, caminho_certificado: str, senha: str) -&gt; x509.Certificate:
+        &quot;&quot;&quot;Carrega certificado digital A1 (.pfx/.p12) do disco.&quot;&quot;&quot;
+        try:
+            with open(caminho_certificado, &#39;rb&#39;) as f:
+                dados_cert = f.read()
+            
+            certificado = x509.load_pkcs12(
+                dados_cert,
+                senha.encode(&#39;utf-8&#39;),
+                default_backend()
+            )
+            return certificado
+        except Exception as e:
+            logger.error(f&quot;Erro ao carregar certificado: {str(e)}&quot;)
+            raise
+    
+    def validar_certificado(self, certificado: x509.Certificate) -&gt; Dict:
+        &quot;&quot;&quot;Valida certificado digital para uso no eSocial.&quot;&quot;&quot;
+        resultado = {
+            &quot;valido&quot;: True,
+            &quot;mensagens&quot;: [],
+            &quot;dados_certificado&quot;: {}
+        }
+        
+        # 1. Validar data de validade
+        data_atual = datetime.utcnow()
+        data_validade = certificado.not_valid_after
+        dias_restantes = (data_validade - data_atual).days
+        
+        resultado[&quot;dados_certificado&quot;][&quot;validade&quot;] = data_validade.isoformat()
+        resultado[&quot;dados_certificado&quot;][&quot;dias_restantes&quot;] = dias_restantes
+        
+        if dias_restantes &lt;= 0:
+            resultado[&quot;valido&quot;] = False
+            resultado[&quot;mensagens&quot;].append(&quot;CERTIFICADO VENCIDO. Renove imediatamente.&quot;)
+        elif dias_restantes &lt;= self.dias_alerta_vencimento:
+            resultado[&quot;mensagens&quot;].append(f&quot;ALERTA: Certificado vence em {dias_restantes} dias.&quot;)
+        
+        # 2. Validar algoritmo de assinatura
+        algoritmo = certificado.signature_algorithm_oid._name
+        resultado[&quot;dados_certificado&quot;][&quot;algoritmo&quot;] = algoritmo
+        
+        if not any(alg in algoritmo.lower() for alg in self.algoritmos_aceitos):
+            resultado[&quot;valido&quot;] = False
+            resultado[&quot;mensagens&quot;].append(f&quot;Algoritmo de assinatura n&atilde;o aceito: {algoritmo}&quot;)
+        
+        # 3. Validar tamanho da chave (m&iacute;nimo 2048 bits)
+        chave_publica = certificado.public_key()
+        tamanho_chave = chave_publica.key_size
+        resultado[&quot;dados_certificado&quot;][&quot;tamanho_chave&quot;] = tamanho_chave
+        
+        if tamanho_chave &lt; 2048:
+            resultado[&quot;valido&quot;] = False
+            resultado[&quot;mensagens&quot;].append(f&quot;Chave muito pequena: {tamanho_chave} bits (m&iacute;nimo 2048)&quot;)
+        
+        # 4. Extrair informa&ccedil;&otilde;es do titular
+        try:
+            nome_titular = certificado.subject.get_attributes_for_oid(x509.oid.NameOID.COMMON_NAME)[0].value
+            cnpj_cpf = certificado.subject.get_attributes_for_oid(x509.oid.NameOID.USER_ID)[0].value if certificado.subject.get_attributes_for_oid(x509.oid.NameOID.USER_ID) else None
+            
+            resultado[&quot;dados_certificado&quot;][&quot;titular&quot;] = nome_titular
+            resultado[&quot;dados_certificado&quot;][&quot;cnpj_cpf&quot;] = cnpj_cpf
+            
+            # 5. Validar tipo de certificado (e-CPF vs e-CNPJ)
+            if cnpj_cpf:
+                if len(cnpj_cpf) == 11:
+                    resultado[&quot;dados_certificado&quot;][&quot;tipo&quot;] = &quot;e-CPF&quot;
+                elif len(cnpj_cpf) == 14:
+                    resultado[&quot;dados_certificado&quot;][&quot;tipo&quot;] = &quot;e-CNPJ&quot;
+                else:
+                    resultado[&quot;mensagens&quot;].append(f&quot;Documento inv&aacute;lido: {cnpj_cpf}&quot;)
+        except Exception as e:
+            logger.warning(f&quot;N&atilde;o foi poss&iacute;vel extrair dados do titular: {str(e)}&quot;)
+        
+        # 6. Validar cadeia de certifica&ccedil;&atilde;o (ICP-Brasil)
+        # Em produ&ccedil;&atilde;o, validar contra cadeia completa da AC Raiz Brasileira
+        resultado[&quot;dados_certificado&quot;][&quot;emissor&quot;] = certificado.issuer.get_attributes_for_oid(x509.oid.NameOID.COMMON_NAME)[0].value
+        
+        if &quot;ICP-Brasil&quot; not in resultado[&quot;dados_certificado&quot;][&quot;emissor&quot;]:
+            resultado[&quot;mensagens&quot;].append(&quot;ALERTA: Certificado n&atilde;o emitido por AC ICP-Brasil&quot;)
+        
+        return resultado
+    
+    def validar_para_modulo(self, certificado: x509.Certificate, modulo: str, cnpj_empresa: str = None) -&gt; Dict:
+        &quot;&quot;&quot;Valida se certificado &eacute; adequado para o m&oacute;dulo espec&iacute;fico do eSocial.&quot;&quot;&quot;
+        validacao_base = self.validar_certificado(certificado)
+        
+        if not validacao_base[&quot;valido&quot;]:
+            return validacao_base
+        
+        tipo_cert = validacao_base[&quot;dados_certificado&quot;].get(&quot;tipo&quot;)
+        
+        # Regras por m&oacute;dulo
+        if modulo == &quot;SIMPLIFICADO&quot;:
+            # Aceita e-CPF ou e-CNPJ
+            if tipo_cert not in [&quot;e-CPF&quot;, &quot;e-CNPJ&quot;]:
+                validacao_base[&quot;valido&quot;] = False
+                validacao_base[&quot;mensagens&quot;].append(&quot;M&oacute;dulo Simplificado exige e-CPF ou e-CNPJ&quot;)
+        
+        elif modulo == &quot;WEB_GERAL&quot;:
+            # Exige e-CNPJ da empresa
+            if tipo_cert != &quot;e-CNPJ&quot;:
+                validacao_base[&quot;valido&quot;] = False
+                validacao_base[&quot;mensagens&quot;].append(&quot;M&oacute;dulo Web Geral exige e-CNPJ&quot;)
+            elif cnpj_empresa and validacao_base[&quot;dados_certificado&quot;].get(&quot;cnpj_cpf&quot;) != cnpj_empresa:
+                validacao_base[&quot;valido&quot;] = False
+                validacao_base[&quot;mensagens&quot;].append(&quot;CNPJ do certificado n&atilde;o corresponde ao da empresa&quot;)
+        
+        elif modulo in [&quot;SST&quot;, &quot;PROCESSO_TRABALHISTA&quot;]:
+            # Mesmo requisito do m&oacute;dulo principal
+            if tipo_cert != &quot;e-CNPJ&quot;:
+                validacao_base[&quot;valido&quot;] = False
+                validacao_base[&quot;mensagens&quot;].append(f&quot;M&oacute;dulo {modulo} exige e-CNPJ&quot;)
+        
+        return validacao_base
+    
+    def assinar_evento(self, certificado: x509.Certificate, chave_privada, evento_xml: bytes) -&gt; bytes:
+        &quot;&quot;&quot;Assina digitalmente evento XML para envio ao eSocial.&quot;&quot;&quot;
+        try:
+            assinatura = chave_privada.sign(
+                evento_xml,
+                padding.PKCS1v15(),
+                hashes.SHA256()
+            )
+            return assinatura
+        except Exception as e:
+            logger.error(f&quot;Erro ao assinar evento: {str(e)}&quot;)
+            raise
+    
+    def verificar_expiracao_proativa(self, caminho_certificado: str, senha: str) -&gt; Dict:
+        &quot;&quot;&quot;Verifica&ccedil;&atilde;o proativa para alertar sobre certificados pr&oacute;ximos do vencimento.&quot;&quot;&quot;
+        try:
+            cert = self.carregar_certificado(caminho_certificado, senha)
+            validacao = self.validar_certificado(cert)
+            
+            dias_restantes = validacao[&quot;dados_certificado&quot;][&quot;dias_restantes&quot;]
+            
+            if dias_restantes &lt;= 0:
+                nivel = &quot;CRITICO&quot;
+                acao = &quot;Renovar certificado IMEDIATAMENTE. Sistema bloqueado.&quot;
+            elif dias_restantes &lt;= 7:
+                nivel = &quot;ALTO&quot;
+                acao = &quot;Renovar certificado em at&eacute; 7 dias.&quot;
+            elif dias_restantes &lt;= 30:
+                nivel = &quot;MEDIO&quot;
+                acao = &quot;Agendar renova&ccedil;&atilde;o do certificado.&quot;
+            else:
+                nivel = &quot;BAIXO&quot;
+                acao = &quot;Nenhuma a&ccedil;&atilde;o necess&aacute;ria.&quot;
+            
+            return {
+                &quot;nivel_alerta&quot;: nivel,
+                &quot;dias_restantes&quot;: dias_restantes,
+                &quot;acao_recomendada&quot;: acao,
+                &quot;titular&quot;: validacao[&quot;dados_certificado&quot;].get(&quot;titular&quot;),
+                &quot;validade&quot;: validacao[&quot;dados_certificado&quot;].get(&quot;validade&quot;)
+            }
+        except Exception as e:
+            return {
+                &quot;nivel_alerta&quot;: &quot;ERRO&quot;,
+                &quot;mensagem&quot;: f&quot;N&atilde;o foi poss&iacute;vel verificar certificado: {str(e)}&quot;
+            }
+
+
+# ============================================================
+# TESTES DO MOTOR DE VALIDA&Ccedil;&Atilde;O
+# ============================================================
+if __name__ == &quot;__main__&quot;:
+    validador = ValidadorCertificadoESocial()
+    
+    print(&quot;=&quot; * 80)
+    print(&quot;EXEMPLO 1: VALIDA&Ccedil;&Atilde;O DE CERTIFICADO A1&quot;)
+    print(&quot;=&quot; * 80)
+    # Exemplo conceitual (em produ&ccedil;&atilde;o, usar certificado real)
+    # cert = validador.carregar_certificado(&quot;/caminho/certificado.pfx&quot;, &quot;senha&quot;)
+    # resultado = validador.validar_certificado(cert)
+    # print(f&quot;V&aacute;lido: {resultado[&#39;valido&#39;]}&quot;)
+    # print(f&quot;Mensagens: {resultado[&#39;mensagens&#39;]}&quot;)
+    
+    print(&quot;\n&quot; + &quot;=&quot; * 80)
+    print(&quot;EXEMPLO 2: VALIDA&Ccedil;&Atilde;O PARA M&Oacute;DULO WEB GERAL&quot;)
+    print(&quot;=&quot; * 80)
+    # resultado_modulo = validador.validar_para_modulo(cert, &quot;WEB_GERAL&quot;, &quot;00000000000000&quot;)
+    # print(f&quot;Adequado para Web Geral: {resultado_modulo[&#39;valido&#39;]}&quot;)
+    
+    print(&quot;\n&quot; + &quot;=&quot; * 80)
+    print(&quot;EXEMPLO 3: VERIFICA&Ccedil;&Atilde;O PROATIVA DE EXPIRA&Ccedil;&Atilde;O&quot;)
+    print(&quot;=&quot; * 80)
+    # alerta = validador.verificar_expiracao_proativa(&quot;/caminho/certificado.pfx&quot;, &quot;senha&quot;)
+    # print(f&quot;N&iacute;vel de alerta: {alerta[&#39;nivel_alerta&#39;]}&quot;)
+    # print(f&quot;Dias restantes: {alerta[&#39;dias_restantes&#39;]}&quot;)
+    # print(f&quot;A&ccedil;&atilde;o recomendada: {alerta[&#39;acao_recomendada&#39;]}&quot;)</code></pre>
+		<h2>
+			5. Troubleshooting: Problemas Comuns de Acesso</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Problema</th>
+					<th>
+						Causa Prov&aacute;vel</th>
+					<th>
+						Solu&ccedil;&atilde;o</th>
+					<th>
+						Preven&ccedil;&atilde;o no ERP</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>&quot;Certificado inv&aacute;lido ou expirado&quot;</strong></td>
+					<td>
+						Certificado vencido ou revogado</td>
+					<td>
+						Renovar certificado junto &agrave; AC (Autoridade Certificadora)</td>
+					<td>
+						Monitoramento di&aacute;rio da validade; alerta 30 dias antes</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>&quot;Erro de assinatura digital&quot;</strong></td>
+					<td>
+						Chave privada incorreta ou arquivo .pfx corrompido</td>
+					<td>
+						Verificar senha do certificado; reexportar .pfx</td>
+					<td>
+						Validar integridade do certificado antes de cada uso</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>&quot;CNPJ do certificado n&atilde;o corresponde&quot;</strong></td>
+					<td>
+						Usando certificado de filial para matriz (ou vice-versa)</td>
+					<td>
+						Usar certificado do CNPJ raiz ou da filial espec&iacute;fica</td>
+					<td>
+						Mapear certificados por CNPJ no cadastro do cliente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>&quot;Acesso negado ao m&oacute;dulo&quot;</strong></td>
+					<td>
+						Tentando acessar m&oacute;dulo Web Geral com e-CPF (ou vice-versa)</td>
+					<td>
+						Usar certificado adequado ao m&oacute;dulo</td>
+					<td>
+						Validar tipo de certificado antes de tentar acesso</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>&quot;Timeout na conex&atilde;o com API&quot;</strong></td>
+					<td>
+						Problemas de rede, firewall ou certificado n&atilde;o confi&aacute;vel</td>
+					<td>
+						Verificar conectividade; adicionar AC Raiz ao truststore</td>
+					<td>
+						Implementar retry com backoff exponencial</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>&quot;Evento rejeitado: assinatura inv&aacute;lida&quot;</strong></td>
+					<td>
+						Certificado usado para assinar n&atilde;o corresponde ao CNPJ do evento</td>
+					<td>
+						Assinar evento com certificado do mesmo CNPJ do empregador</td>
+					<td>
+						Validar consist&ecirc;ncia CNPJ evento vs. CNPJ certificado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>&quot;Login Gov.br n&atilde;o funciona&quot;</strong></td>
+					<td>
+						Conta Gov.br n&atilde;o validada ou n&iacute;vel de seguran&ccedil;a insuficiente</td>
+					<td>
+						Elevar conta Gov.br para n&iacute;vel &quot;Prata&quot; ou &quot;Ouro&quot;</td>
+					<td>
+						Orientar cliente sobre requisitos do Gov.br</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>&quot;Certificado A3 n&atilde;o reconhecido&quot;</strong></td>
+					<td>
+						Driver do token/cart&atilde;o n&atilde;o instalado ou PIN incorreto</td>
+					<td>
+						Instalar driver do fabricante; verificar PIN</td>
+					<td>
+						Para automa&ccedil;&atilde;o, migrar cliente para certificado A1</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. Checklist de Conformidade para Acesso ao eSocial</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Certificado digital vencido</strong></td>
+					<td>
+						Monitorar validade diariamente; alertar 30 dias antes; bloquear envio se vencido</td>
+					<td>
+						Impossibilidade de transmitir eventos; perda de prazos; multas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Certificado A3 usado para automa&ccedil;&atilde;o</strong></td>
+					<td>
+						Orientar cliente a migrar para A1; implementar fallback manual para A3</td>
+					<td>
+						Timeouts cr&ocirc;nicos; falhas de assinatura; suporte excessivo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CNPJ do certificado inconsistente</strong></td>
+					<td>
+						Validar CNPJ do certificado vs. CNPJ do evento antes de assinar</td>
+					<td>
+						Eventos rejeitados; retrabalho; atraso na transmiss&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&oacute;dulo incorreto para o perfil</strong></td>
+					<td>
+						Mapear perfil do cliente (MEI, dom&eacute;stico, empresa) no cadastro</td>
+					<td>
+						Bloqueio de acesso; eventos n&atilde;o suportados; confus&atilde;o operacional</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Conta Gov.br com n&iacute;vel insuficiente</strong></td>
+					<td>
+						Orientar cliente a elevar conta para n&iacute;vel &quot;Prata&quot; ou &quot;Ouro&quot;</td>
+					<td>
+						Impossibilidade de acessar m&oacute;dulo simplificado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Senha do certificado n&atilde;o armazenada com seguran&ccedil;a</strong></td>
+					<td>
+						Usar cofre de secrets (AWS Secrets Manager, Azure Key Vault, HashiCorp Vault)</td>
+					<td>
+						Vazamento de chave privada; comprometimento de seguran&ccedil;a</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Backup do certificado n&atilde;o realizado</strong></td>
+					<td>
+						Armazenar c&oacute;pia segura do .pfx em cofre digital</td>
+					<td>
+						Perda do certificado; parada operacional at&eacute; reemiss&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>AC Raiz ICP-Brasil n&atilde;o no truststore</strong></td>
+					<td>
+						Importar cadeia completa de ACs brasileiras no servidor</td>
+					<td>
+						Rejei&ccedil;&atilde;o de certificado v&aacute;lido; erros de valida&ccedil;&atilde;o</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			7. Fluxograma: Do Cadastro do Cliente &agrave; Transmiss&atilde;o</h2>
+		<pre>
+<code>IN&Iacute;CIO: Cadastro de novo cliente no ERP SaaS
+│
+├─► Identificar Perfil do Cliente:
+│   │
+│   ├─► MEI? &rarr; M&oacute;dulo Simplificado (Gov.br ou e-CPF)
+│   ├─► Dom&eacute;stico? &rarr; M&oacute;dulo Simplificado (Gov.br ou e-CPF)
+│   ├─► Segurado Especial? &rarr; M&oacute;dulo Simplificado (Gov.br ou e-CPF)
+│   └─► Empresa (PJ)? &rarr; M&oacute;dulo Web Geral (e-CNPJ obrigat&oacute;rio)
+│
+├─► Coletar Certificado Digital:
+│   │
+│   ├─► Tipo: A1 (recomendado) ou A3?
+│   ├─► Titular: e-CPF ou e-CNPJ?
+│   ├─► Validade: quantos dias restantes?
+│   ├─► CNPJ/CPF do titular: corresponde ao cliente?
+│   └─► Armazenar em cofre de secrets (nunca em texto puro)
+│
+├─► Validar Certificado:
+│   │
+│   ├─► Executar valida&ccedil;&atilde;o completa (validade, algoritmo, chave, cadeia)
+│   ├─► Validar adequa&ccedil;&atilde;o ao m&oacute;dulo (e-CNPJ para Web Geral, etc.)
+│   ├─► Validar consist&ecirc;ncia CNPJ certificado vs. CNPJ cliente
+│   └─► Se inv&aacute;lido &rarr; Bloquear cadastro; solicitar corre&ccedil;&atilde;o
+│
+├─► Configurar Acesso &agrave; API:
+│   │
+│   ├─► Ambiente: Produ&ccedil;&atilde;o ou Produ&ccedil;&atilde;o Restrita (testes)?
+│   ├─► Endpoint: https://webservices.envio.esocial.gov.br
+│   ├─► Autentica&ccedil;&atilde;o: mTLS + JWT
+│   └─► Timeout: 30 segundos (configur&aacute;vel)
+│
+├─► Testar Conex&atilde;o:
+│   │
+│   ├─► Enviar evento de teste (S-1000 simplificado)
+│   ├─► Verificar resposta: sucesso ou rejei&ccedil;&atilde;o?
+│   ├─► Se sucesso &rarr; Liberar transmiss&atilde;o oficial
+│   └─► Se rejei&ccedil;&atilde;o &rarr; Analisar erro; ajustar configura&ccedil;&atilde;o
+│
+├─► Monitoramento Cont&iacute;nuo:
+│   │
+│   ├─► Job di&aacute;rio: verificar validade do certificado
+│   ├─► Alerta 30 dias antes do vencimento
+│   ├─► Bloqueio preventivo 7 dias antes (se n&atilde;o renovado)
+│   └─► Log de todas as transmiss&otilde;es (XML, resposta, protocolo)
+│
+└─► FIM: Cliente configurado e pronto para transmitir</code></pre>
+		<h2>
+			8. Base Legal e Links Oficiais</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						URL</th>
+					<th>
+						Finalidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Portal eSocial</strong></td>
+					<td>
+						https://www.gov.br/esocial</td>
+					<td>
+						Documenta&ccedil;&atilde;o oficial, manuais, schemas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Login Unificado</strong></td>
+					<td>
+						https://login.esocial.gov.br</td>
+					<td>
+						Autentica&ccedil;&atilde;o para todos os m&oacute;dulos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Gov.br</strong></td>
+					<td>
+						https://www.gov.br</td>
+					<td>
+						Cadastro e valida&ccedil;&atilde;o de conta para m&oacute;dulo simplificado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>ICP-Brasil</strong></td>
+					<td>
+						https://www.gov.br/iti/pt-br</td>
+					<td>
+						Infraestrutura de Chaves P&uacute;blicas Brasileira</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>AC Raiz ICP-Brasil</strong></td>
+					<td>
+						https://acraiz.icpbrasil.gov.br</td>
+					<td>
+						Cadeia de certifica&ccedil;&atilde;o oficial</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Documenta&ccedil;&atilde;o T&eacute;cnica API</strong></td>
+					<td>
+						https://www.gov.br/esocial/pt-br/assuntos/documentacao-tecnica</td>
+					<td>
+						Endpoints, autentica&ccedil;&atilde;o, schemas</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			9. S&iacute;ntese Operacional para ERP SaaS</h2>
+		<blockquote>
+			<p>
+				O acesso ao eSocial n&atilde;o &eacute; um &quot;formul&aacute;rio de login&quot;; &eacute; uma <strong>arquitetura de autentica&ccedil;&atilde;o multin&iacute;vel</strong> com requisitos criptogr&aacute;ficos rigorosos. Para o ERP SaaS, dominar essa arquitetura significa:</p>
+			<ol>
+				<li>
+					<strong>Mapear perfis de clientes:</strong> MEI, dom&eacute;stico, segurado especial &rarr; M&oacute;dulo Simplificado; Empresa &rarr; M&oacute;dulo Web Geral.</li>
+				<li>
+					<strong>Validar certificados digitalmente:</strong> Antes de cada transmiss&atilde;o, verificar validade, algoritmo, tamanho de chave e consist&ecirc;ncia de CNPJ.</li>
+				<li>
+					<strong>Monitorar expira&ccedil;&atilde;o proativamente:</strong> Alertar 30 dias antes; bloquear preventivamente 7 dias antes se n&atilde;o renovado.</li>
+				<li>
+					<strong>Armazenar com seguran&ccedil;a:</strong> Usar cofre de secrets (nunca texto puro no banco); criptografar em repouso e tr&acirc;nsito.</li>
+				<li>
+					<strong>Preferir A1 sobre A3:</strong> Para automa&ccedil;&atilde;o via API, A1 &eacute; praticamente obrigat&oacute;rio; A3 gera problemas cr&ocirc;nicos.</li>
+				<li>
+					<strong>Implementar retry inteligente:</strong> Timeouts e falhas de rede s&atilde;o comuns; backoff exponencial &eacute; essencial.</li>
+				<li>
+					<strong>Logar tudo:</strong> XML enviado, resposta da API, protocolo, recibo. Essencial para auditoria e defesa em fiscaliza&ccedil;&atilde;o.</li>
+			</ol>
+			<p>
+				O ERP SaaS que domina a engenharia de autentica&ccedil;&atilde;o e certificados do eSocial n&atilde;o apenas evita bloqueios operacionais, mas se posiciona como <strong>parceiro de confian&ccedil;a em compliance digital</strong> para seus clientes.</p>
+		</blockquote>
+		<h2>
+			10. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>e-CPF</strong></dt>
+			<dd>
+				Certificado digital para pessoa f&iacute;sica, emitido no padr&atilde;o ICP-Brasil.</dd>
+			<dt>
+				<strong>e-CNPJ</strong></dt>
+			<dd>
+				Certificado digital para pessoa jur&iacute;dica, emitido no padr&atilde;o ICP-Brasil.</dd>
+			<dt>
+				<strong>A1</strong></dt>
+			<dd>
+				Tipo de certificado digital armazenado em arquivo (.pfx/.p12) no disco. Validade de 1 ano.</dd>
+			<dt>
+				<strong>A3</strong></dt>
+			<dd>
+				Tipo de certificado digital armazenado em token USB ou cart&atilde;o inteligente. Validade de 2-3 anos.</dd>
+			<dt>
+				<strong>ICP-Brasil</strong></dt>
+			<dd>
+				Infraestrutura de Chaves P&uacute;blicas Brasileira. Hierarquia de autoridades certificadoras que emite certificados digitais v&aacute;lidos no Brasil.</dd>
+			<dt>
+				<strong>AC (Autoridade Certificadora)</strong></dt>
+			<dd>
+				Entidade respons&aacute;vel por emitir certificados digitais (ex: Serasa, Certisign, SPC).</dd>
+			<dt>
+				<strong>mTLS (Mutual TLS)</strong></dt>
+			<dd>
+				Protocolo de seguran&ccedil;a onde cliente e servidor se autenticam mutuamente via certificado digital.</dd>
+			<dt>
+				<strong>JWT (JSON Web Token)</strong></dt>
+			<dd>
+				Token de acesso usado na API do eSocial para autentica&ccedil;&atilde;o de requisi&ccedil;&otilde;es.</dd>
+			<dt>
+				<strong>Gov.br</strong></dt>
+			<dd>
+				Plataforma de autentica&ccedil;&atilde;o do Governo Federal. N&iacute;veis: Bronze, Prata, Ouro (cada um com requisitos de valida&ccedil;&atilde;o diferentes).</dd>
+			<dt>
+				<strong>Truststore</strong></dt>
+			<dd>
+				Reposit&oacute;rio de certificados de autoridades certificadoras confi&aacute;veis. Usado para validar cadeia de certifica&ccedil;&atilde;o.</dd>
+			<dt>
+				<strong>Cofre de Secrets</strong></dt>
+			<dd>
+				Sistema seguro para armazenamento de credenciais sens&iacute;veis (senhas, chaves privadas, tokens). Ex: AWS Secrets Manager, Azure Key Vault.</dd>
+			<dt>
+				<strong>Backoff Exponencial</strong></dt>
+			<dd>
+				Estrat&eacute;gia de retry onde o tempo de espera entre tentativas aumenta exponencialmente (ex: 1s, 2s, 4s, 8s).</dd>
+		</dl>
+		<h2>
+			11. Conclus&atilde;o</h2>
+		<p>
+			O acesso ao portal do eSocial &eacute; a <strong>porta de entrada para toda a comunica&ccedil;&atilde;o digital entre empregadores e o Estado brasileiro</strong>. Dominar sua arquitetura modular, os requisitos de certificados digitais e os perfis de acesso n&atilde;o &eacute; apenas uma quest&atilde;o t&eacute;cnica &mdash; &eacute; um requisito fundamental para a conformidade fiscal e trabalhista.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, a engenharia de autentica&ccedil;&atilde;o do eSocial representa:</p>
+		<ul>
+			<li>
+				<strong>Evitar bloqueios operacionais:</strong> Certificados vencidos ou inv&aacute;lidos travam a transmiss&atilde;o de eventos</li>
+			<li>
+				<strong>Garantir seguran&ccedil;a:</strong> Armazenamento adequado de chaves privadas previne comprometimento</li>
+			<li>
+				<strong>Automatizar com confian&ccedil;a:</strong> Certificados A1 + valida&ccedil;&atilde;o proativa = transmiss&atilde;o sem interven&ccedil;&atilde;o manual</li>
+			<li>
+				<strong>Posicionar como l&iacute;der:</strong> ERP que domina certificados e m&oacute;dulos &eacute; visto como parceiro estrat&eacute;gico</li>
+		</ul>
+		<blockquote>
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para ERPs SaaS cont&aacute;beis, investir em um motor robusto de valida&ccedil;&atilde;o de certificados digitais &mdash; com monitoramento proativo, armazenamento seguro em cofre de secrets, e suporte a m&uacute;ltiplos perfis de cliente (MEI, dom&eacute;stico, empresa) &mdash; &eacute; um dos investimentos de maior ROI que existe. Transforma uma obriga&ccedil;&atilde;o regulat&oacute;ria complexa em vantagem competitiva sustent&aacute;vel, reduz suporte t&eacute;cnico e fideliza clientes.</p>
+		</blockquote>
+
+
+</div>
+
+{% endblock titudos %}

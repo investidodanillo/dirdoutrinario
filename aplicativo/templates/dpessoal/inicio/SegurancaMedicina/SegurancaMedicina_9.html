@@ -1,0 +1,841 @@
+{% extends 'dpessoal/inicio/SegurancaMedicina/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+<h1>
+			GRO e PGR: Gerenciamento de Riscos Ocupacionais e Programa de Gerenciamento de Riscos (NR-1)</h1>
+		<blockquote>
+			<p>
+				<strong>Nota t&eacute;cnica:</strong> O Gerenciamento de Riscos Ocupacionais (GRO) e o Programa de Gerenciamento de Riscos (PGR) constituem o n&uacute;cleo da gest&atilde;o preventiva em seguran&ccedil;a e sa&uacute;de no trabalho brasileiro. Regulamentados pela NR-1, substitu&iacute;ram o PPRA e ampliam o escopo de gest&atilde;o para todos os riscos ocupacionais, incluindo ergon&ocirc;micos e de acidentes.</p>
+		</blockquote>
+		<h2>
+			1. Conceitos Fundamentais</h2>
+		<h3>
+			1.1. GRO - Gerenciamento de Riscos Ocupacionais</h3>
+		<p>
+			O <strong>GRO</strong> &eacute; o macroprocesso estrat&eacute;gico de gest&atilde;o, um &quot;guarda-chuva&quot; que abrange todas as a&ccedil;&otilde;es coordenadas para assegurar ambientes de trabalho seguros e saud&aacute;veis.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Elemento do GRO</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Resultado Esperado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Identifica&ccedil;&atilde;o de Perigos</strong></td>
+					<td>
+						Reconhecimento de fontes ou situa&ccedil;&otilde;es com potencial de causar dano</td>
+					<td>
+						Invent&aacute;rio preliminar de perigos por processo/atividade</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Avalia&ccedil;&atilde;o de Riscos</strong></td>
+					<td>
+						An&aacute;lise da probabilidade x severidade do dano potencial</td>
+					<td>
+						Classifica&ccedil;&atilde;o de riscos por prioridade de interven&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Controle de Riscos</strong></td>
+					<td>
+						Implementa&ccedil;&atilde;o de medidas de preven&ccedil;&atilde;o e prote&ccedil;&atilde;o</td>
+					<td>
+						Redu&ccedil;&atilde;o ou elimina&ccedil;&atilde;o dos riscos a n&iacute;veis aceit&aacute;veis</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Monitoramento</strong></td>
+					<td>
+						Acompanhamento cont&iacute;nuo da efic&aacute;cia das medidas</td>
+					<td>
+						Melhoria cont&iacute;nua do sistema de gest&atilde;o</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			1.2. PGR - Programa de Gerenciamento de Riscos</h3>
+		<p>
+			O <strong>PGR</strong> &eacute; a ferramenta documental de execu&ccedil;&atilde;o do GRO: o plano pr&aacute;tico que materializa a estrat&eacute;gia de gest&atilde;o em a&ccedil;&otilde;es concretas, prazos e responsabilidades.</p>
+		<blockquote>
+			<p>
+				<strong>Diferen&ccedil;a crucial:</strong> Enquanto o PPRA (substitu&iacute;do) focava apenas em riscos f&iacute;sicos, qu&iacute;micos e biol&oacute;gicos, o PGR abrange <strong>todos os riscos ocupacionais</strong>: f&iacute;sicos, qu&iacute;micos, biol&oacute;gicos, ergon&ocirc;micos e de acidentes.</p>
+		</blockquote>
+		<h2>
+			2. Documentos Obrigat&oacute;rios do PGR (Anexo I da NR-1)</h2>
+		<h3>
+			2.1. Invent&aacute;rio de Riscos Ocupacionais</h3>
+		<p>
+			Documento que formaliza a avalia&ccedil;&atilde;o de riscos da empresa, devendo conter:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Componente Obrigat&oacute;rio</th>
+					<th>
+						Conte&uacute;do M&iacute;nimo</th>
+					<th>
+						Finalidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Caracteriza&ccedil;&atilde;o dos processos</strong></td>
+					<td>
+						Descri&ccedil;&atilde;o das atividades, ambientes, equipamentos e subst&acirc;ncias utilizadas</td>
+					<td>
+						Contextualizar a exposi&ccedil;&atilde;o aos riscos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Descri&ccedil;&atilde;o dos perigos</strong></td>
+					<td>
+						Identifica&ccedil;&atilde;o de fontes de dano e poss&iacute;veis les&otilde;es ou agravos &agrave; sa&uacute;de</td>
+					<td>
+						Base para avalia&ccedil;&atilde;o qualitativa/quantitativa</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Grupos expostos</strong></td>
+					<td>
+						Identifica&ccedil;&atilde;o dos trabalhadores ou categorias sujeitas a cada risco</td>
+					<td>
+						Dimensionar medidas de prote&ccedil;&atilde;o adequadas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dados de an&aacute;lise de exposi&ccedil;&atilde;o</strong></td>
+					<td>
+						Resultados de medi&ccedil;&otilde;es de agentes f&iacute;sicos, qu&iacute;micos e biol&oacute;gicos (quando aplic&aacute;vel)</td>
+					<td>
+						Subsidiar avalia&ccedil;&atilde;o quantitativa e compara&ccedil;&atilde;o com limites de toler&acirc;ncia</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Avalia&ccedil;&atilde;o e crit&eacute;rios de decis&atilde;o</strong></td>
+					<td>
+						Classifica&ccedil;&atilde;o de riscos (baixo/m&eacute;dio/alto) e justificativa das prioridades</td>
+					<td>
+						Definir ordem de implementa&ccedil;&atilde;o das medidas de controle</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.2. Plano de A&ccedil;&atilde;o</h3>
+		<p>
+			Documento que indica as medidas de preven&ccedil;&atilde;o a serem implementadas, com:</p>
+		<ul>
+			<li>
+				<strong>Medidas propostas:</strong> Descri&ccedil;&atilde;o t&eacute;cnica das a&ccedil;&otilde;es de controle (EPC, administrativas, EPI)</li>
+			<li>
+				<strong>Respons&aacute;veis:</strong> Designa&ccedil;&atilde;o clara de quem executar&aacute; cada a&ccedil;&atilde;o</li>
+			<li>
+				<strong>Cronograma:</strong> Prazos realistas para implementa&ccedil;&atilde;o</li>
+			<li>
+				<strong>Recursos:</strong> Estimativa de investimentos necess&aacute;rios</li>
+			<li>
+				<strong>Indicadores:</strong> M&eacute;tricas para acompanhamento da efic&aacute;cia</li>
+			<li>
+				<strong>Formas de acompanhamento:</strong> Frequ&ecirc;ncia de revis&atilde;o e crit&eacute;rios de conclus&atilde;o</li>
+		</ul>
+		<blockquote>
+			<p>
+				<strong>Disponibilidade obrigat&oacute;ria:</strong> Ambos os documentos devem estar acess&iacute;veis aos empregados e fiscais do trabalho, preferencialmente em formato digital com controle de vers&atilde;o.</p>
+		</blockquote>
+		<h2>
+			3. Periodicidade de Avalia&ccedil;&atilde;o e Revis&atilde;o do PGR</h2>
+		<h3>
+			3.1. Prazos M&aacute;ximos de Revis&atilde;o</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Condi&ccedil;&atilde;o da Empresa</th>
+					<th>
+						Prazo M&aacute;ximo de Revis&atilde;o</th>
+					<th>
+						Fundamento</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Regra geral</strong></td>
+					<td>
+						2 (dois) anos</td>
+					<td>
+						Art. 1.1.5, NR-1</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Com certifica&ccedil;&atilde;o ISO 45001 ou equivalente</strong></td>
+					<td>
+						3 (tr&ecirc;s) anos</td>
+					<td>
+						Art. 1.1.5, &sect;1&ordm;, NR-1</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			3.2. Hip&oacute;teses de Revis&atilde;o Antecipada (Obrigat&oacute;ria)</h3>
+		<p>
+			O PGR deve ser revisado imediatamente quando ocorrer:</p>
+		<ul>
+			<li>
+				<strong>Implementa&ccedil;&atilde;o de novas medidas:</strong> Ap&oacute;s ado&ccedil;&atilde;o de controles que alterem o perfil de risco</li>
+			<li>
+				<strong>Modifica&ccedil;&otilde;es tecnol&oacute;gicas ou ambientais:</strong> Mudan&ccedil;as em processos, equipamentos, layout ou subst&acirc;ncias que impliquem novos riscos</li>
+			<li>
+				<strong>Inadequa&ccedil;&atilde;o das medidas:</strong> Quando monitoramento indicar que controles existentes s&atilde;o insuficientes</li>
+			<li>
+				<strong>Ocorr&ecirc;ncia de acidentes ou doen&ccedil;as:</strong> Investiga&ccedil;&atilde;o revela falhas no gerenciamento de riscos</li>
+			<li>
+				<strong>Mudan&ccedil;as legais:</strong> Atualiza&ccedil;&atilde;o de normas regulamentadoras ou legisla&ccedil;&atilde;o aplic&aacute;vel</li>
+			<li>
+				<strong>Solicita&ccedil;&atilde;o da CIPA ou representa&ccedil;&atilde;o dos trabalhadores:</strong> Quando houver justificativa t&eacute;cnica</li>
+		</ul>
+		<h2>
+			4. Responsabilidade e Obrigatoriedade</h2>
+		<h3>
+			4.1. Respons&aacute;vel pela Elabora&ccedil;&atilde;o</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Aspecto</th>
+					<th>
+						Regra</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Designa&ccedil;&atilde;o</strong></td>
+					<td>
+						Empregador define quem elaborar&aacute; o PGR</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Recomenda&ccedil;&atilde;o t&eacute;cnica</strong></td>
+					<td>
+						Profissionais do SESMT (Engenheiro de Seguran&ccedil;a, M&eacute;dico do Trabalho, T&eacute;cnico de Seguran&ccedil;a)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Terceiriza&ccedil;&atilde;o permitida</strong></td>
+					<td>
+						Sim, desde que o profissional tenha compet&ecirc;ncia t&eacute;cnica comprovada</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Responsabilidade final</strong></td>
+					<td>
+						Empregador responde solidariamente por inadequa&ccedil;&otilde;es do PGR</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.2. Abrang&ecirc;ncia da Obrigatoriedade</h3>
+		<p>
+			<strong>Obrigat&oacute;rio para:</strong> Todas as empresas que admitam trabalhadores como empregados (regime CLT), &oacute;rg&atilde;os p&uacute;blicos e cooperativas com pessoal assalariado.</p>
+		<p>
+			<strong>Exce&ccedil;&otilde;es (dispensa do PGR completo):</strong></p>
+		<ul>
+			<li>
+				MEI, ME e EPP enquadradas nos <strong>graus de risco 1 ou 2</strong> (conforme NR-4)</li>
+			<li>
+				Que declararem <strong>n&atilde;o possuir riscos f&iacute;sicos, qu&iacute;micos ou biol&oacute;gicos</strong></li>
+			<li>
+				Nestes casos: manter apenas <strong>invent&aacute;rio simplificado</strong> de riscos ergon&ocirc;micos e de acidente</li>
+		</ul>
+		<h2>
+			5. Finalidade do PGR/GRO: Distin&ccedil;&atilde;o Previdenci&aacute;ria</h2>
+		<blockquote>
+			<p>
+				<strong>Aten&ccedil;&atilde;o crucial:</strong> O PGR e o GRO <strong>n&atilde;o t&ecirc;m finalidade previdenci&aacute;ria</strong>. Eles n&atilde;o substituem documentos como LTCAT ou PPP, usados para aposentadoria especial e benef&iacute;cios do INSS.</p>
+		</blockquote>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Documento</th>
+					<th>
+						Finalidade Principal</th>
+					<th>
+						Base Legal</th>
+					<th>
+						Interface com PGR</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>PGR/GRO</strong></td>
+					<td>
+						Preven&ccedil;&atilde;o e gerenciamento de riscos ocupacionais</td>
+					<td>
+						NR-1, NR-9</td>
+					<td>
+						Fonte prim&aacute;ria de dados para avalia&ccedil;&atilde;o de riscos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>LTCAT</strong></td>
+					<td>
+						Comprovar exposi&ccedil;&atilde;o a agentes para aposentadoria especial</td>
+					<td>
+						Lei 8.213/91, IN 77/2015</td>
+					<td>
+						Deve considerar dados do invent&aacute;rio de riscos do PGR</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>PPP</strong></td>
+					<td>
+						Registro hist&oacute;rico das condi&ccedil;&otilde;es de trabalho do segurado</td>
+					<td>
+						Lei 8.213/91</td>
+					<td>
+						Alimenta-se de informa&ccedil;&otilde;es do PGR e LTCAT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>PCMSO</strong></td>
+					<td>
+						Monitoramento da sa&uacute;de dos trabalhadores</td>
+					<td>
+						NR-7</td>
+					<td>
+						Recebe do PGR os riscos que exigem controle m&eacute;dico</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. PGR e eSocial: Evento S-2240</h2>
+		<h3>
+			6.1. Conceito do Evento</h3>
+		<p>
+			O evento <strong>S-2240 - Condi&ccedil;&otilde;es Ambientais do Trabalho - Fatores de Risco</strong> &eacute; o instrumento de comunica&ccedil;&atilde;o ao eSocial das informa&ccedil;&otilde;es sobre exposi&ccedil;&atilde;o a agentes nocivos, integrando o PGR &agrave; escritura&ccedil;&atilde;o fiscal digital.</p>
+		<h3>
+			6.2. Informa&ccedil;&otilde;es Obrigat&oacute;rias no S-2240</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Campo eSocial</th>
+					<th>
+						Correspond&ecirc;ncia no PGR</th>
+					<th>
+						Prazo de Envio</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>iniEvt</strong></td>
+					<td>
+						Data de in&iacute;cio da exposi&ccedil;&atilde;o ao risco</td>
+					<td>
+						At&eacute; o dia 15 do m&ecirc;s subsequente ao do in&iacute;cio</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>finEvt</strong></td>
+					<td>
+						Data de t&eacute;rmino da exposi&ccedil;&atilde;o (se aplic&aacute;vel)</td>
+					<td>
+						At&eacute; o dia 15 do m&ecirc;s subsequente ao do t&eacute;rmino</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>tpAmb</strong></td>
+					<td>
+						Tipo de ambiente (produ&ccedil;&atilde;o, administrativo, externo, etc.)</td>
+					<td>
+						Conforme caracteriza&ccedil;&atilde;o do PGR</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>procEmit</strong></td>
+					<td>
+						Processo de emiss&atilde;o do laudo (1=Empresa, 2=Terceiro)</td>
+					<td>
+						Conforme respons&aacute;vel t&eacute;cnico pelo PGR</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>observacoes</strong></td>
+					<td>
+						Descri&ccedil;&atilde;o dos fatores de risco e medidas de controle</td>
+					<td>
+						Resumo do invent&aacute;rio de riscos do PGR</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>agentes</strong></td>
+					<td>
+						C&oacute;digos dos agentes f&iacute;sicos, qu&iacute;micos ou biol&oacute;gicos (Tabela 23)</td>
+					<td>
+						Conforme classifica&ccedil;&atilde;o do PGR e Tabela 23 do eSocial</td>
+				</tr>
+			</tbody>
+		</table>
+		<blockquote>
+			<p>
+				<strong>Aten&ccedil;&atilde;o:</strong> O evento S-2240 &eacute; obrigat&oacute;rio apenas quando houver exposi&ccedil;&atilde;o a agentes que possam gerar direito a aposentadoria especial ou adicional de insalubridade. Riscos ergon&ocirc;micos e de acidente, embora devam constar no PGR, n&atilde;o exigem envio do S-2240.</p>
+		</blockquote>
+		<h2>
+			7. Penalidades por Descumprimento</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de San&ccedil;&atilde;o</th>
+					<th>
+						Base Legal</th>
+					<th>
+						Impacto Pr&aacute;tico</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Multa administrativa</strong></td>
+					<td>
+						Art. 201, CLT + Portaria MTE 1.113/2023</td>
+					<td>
+						Valores progressivos por infra&ccedil;&atilde;o; reincid&ecirc;ncia agrava penalidade</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Embargo ou Interdi&ccedil;&atilde;o</strong></td>
+					<td>
+						Art. 161, CLT</td>
+					<td>
+						Paralisa&ccedil;&atilde;o de m&aacute;quina, setor ou estabelecimento at&eacute; regulariza&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Responsabilidade civil</strong></td>
+					<td>
+						Arts. 186 e 927, C&oacute;digo Civil</td>
+					<td>
+						Indeniza&ccedil;&atilde;o por danos em caso de acidente por risco n&atilde;o gerenciado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Responsabilidade criminal</strong></td>
+					<td>
+						Arts. 132, 121, 129, CP</td>
+					<td>
+						Processo por exposi&ccedil;&atilde;o a risco, les&atilde;o corporal ou homic&iacute;dio culposo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>&Ocirc;nus processual</strong></td>
+					<td>
+						S&uacute;mula 338, TST</td>
+					<td>
+						Invers&atilde;o do &ocirc;nus da prova em a&ccedil;&atilde;o trabalhista por aus&ecirc;ncia de PGR</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. Checklist de Conformidade PGR para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>PGR n&atilde;o elaborado ou desatualizado</strong></td>
+					<td>
+						Alerta sist&ecirc;mico para revis&atilde;o bienal; bloquear cadastro de novos riscos sem PGR vigente</td>
+					<td>
+						Multa do MTE + responsabilidade em acidente + nulidade de defesa trabalhista</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Invent&aacute;rio de riscos incompleto</strong></td>
+					<td>
+						Validar campos obrigat&oacute;rios do Anexo I da NR-1 antes de considerar PGR conclu&iacute;do</td>
+					<td>
+						Autua&ccedil;&atilde;o por descumprimento da NR-1 + inefic&aacute;cia preventiva</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Plano de a&ccedil;&atilde;o sem cronograma ou respons&aacute;veis</strong></td>
+					<td>
+						Exigir preenchimento de todos os campos do plano antes de salvar o PGR</td>
+					<td>
+						Programa inexecut&aacute;vel + autua&ccedil;&atilde;o por formalidade inadequada</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Evento S-2240 n&atilde;o enviado para riscos previdenci&aacute;rios</strong></td>
+					<td>
+						Integrar m&oacute;dulo de PGR com valida&ccedil;&atilde;o autom&aacute;tica: risco com potencial de aposentadoria especial &rarr; exigir S-2240</td>
+					<td>
+						Inconsist&ecirc;ncia fiscal + dificuldade de comprova&ccedil;&atilde;o de exposi&ccedil;&atilde;o em benef&iacute;cio previdenci&aacute;rio</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>PGR n&atilde;o integrado ao PCMSO</strong></td>
+					<td>
+						Exigir v&iacute;nculo entre riscos do PGR e exames do PCMSO no cadastro do programa</td>
+					<td>
+						Programas desconexos + inefic&aacute;cia do monitoramento da sa&uacute;de + autua&ccedil;&atilde;o cruzada</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			9. Regras de Neg&oacute;cio para Valida&ccedil;&atilde;o Automatizada (Exemplo Conceitual)</h2>
+		<pre>
+<code># Exemplo de l&oacute;gica para gest&atilde;o do PGR/GRO no ERP
+class GestaoPGR:
+    
+    def calcular_prazo_revisao_pgr(self, empresa):
+        &quot;&quot;&quot;
+        Define prazo m&aacute;ximo para revis&atilde;o do PGR conforme NR-1.
+        &quot;&quot;&quot;
+        # Verificar certifica&ccedil;&atilde;o em SST (ISO 45001 ou equivalente)
+        if empresa.tem_certificacao_sst_valida():
+            return 365 * 3  # 3 anos
+        return 365 * 2  # 2 anos (regra geral)
+    
+    def validar_inventario_riscos(self, inventario):
+        &quot;&quot;&quot;
+        Valida se o invent&aacute;rio de riscos atende aos requisitos do Anexo I da NR-1.
+        &quot;&quot;&quot;
+        campos_obrigatorios = [
+            &quot;caracterizacao_processos&quot;,
+            &quot;descricao_perigos&quot;,
+            &quot;grupos_expostos&quot;,
+            &quot;dados_analise_exposicao&quot;,
+            &quot;avaliacao_riscos&quot;,
+            &quot;criterios_decisao&quot;
+        ]
+        
+        campos_preenchidos = [
+            campo for campo in campos_obrigatorios 
+            if getattr(inventario, campo, None)
+        ]
+        
+        if len(campos_preenchidos) &lt; len(campos_obrigatorios):
+            faltantes = set(campos_obrigatorios) - set(campos_preenchidos)
+            return {
+                &quot;valido&quot;: False,
+                &quot;motivo&quot;: f&quot;Campos obrigat&oacute;rios faltantes: {&#39;, &#39;.join(faltantes)}&quot;,
+                &quot;acao&quot;: &quot;Completar invent&aacute;rio conforme Anexo I da NR-1&quot;
+            }
+        
+        return {&quot;valido&quot;: True, &quot;motivo&quot;: &quot;Invent&aacute;rio conforme requisitos da NR-1&quot;}
+    
+    def classificar_risco(self, probabilidade, severidade):
+        &quot;&quot;&quot;
+        Classifica risco conforme matriz probabilidade x severidade.
+        Escala: 1-3 para cada dimens&atilde;o; resultado: baixo/m&eacute;dio/alto.
+        &quot;&quot;&quot;
+        score = probabilidade * severidade
+        
+        if score &lt;= 3:
+            return {&quot;nivel&quot;: &quot;BAIXO&quot;, &quot;cor&quot;: &quot;verde&quot;, &quot;prioridade&quot;: 3}
+        elif score &lt;= 6:
+            return {&quot;nivel&quot;: &quot;MEDIO&quot;, &quot;cor&quot;: &quot;amarelo&quot;, &quot;prioridade&quot;: 2}
+        else:
+            return {&quot;nivel&quot;: &quot;ALTO&quot;, &quot;cor&quot;: &quot;vermelho&quot;, &quot;prioridade&quot;: 1}
+    
+    def gerar_evento_s2240(self, exposicao_risco, empregado):
+        &quot;&quot;&quot;
+        Gera estrutura do evento S-2240 do eSocial para exposi&ccedil;&atilde;o a agente nocivo.
+        &quot;&quot;&quot;
+        # Mapear agente do PGR para c&oacute;digo da Tabela 23 do eSocial
+        codigo_agente = self._mapear_agente_tabela23(exposicao_risco.tipo_agente)
+        
+        if not codigo_agente:
+            return {&quot;enviar&quot;: False, &quot;motivo&quot;: &quot;Agente n&atilde;o mapeado para Tabela 23 do eSocial&quot;}
+        
+        return {
+            &quot;ideEmpregador&quot;: {
+                &quot;tpInsc&quot;: &quot;1&quot;,  # CNPJ
+                &quot;nrInsc&quot;: exposicao_risco.empresa.cnpj
+            },
+            &quot;cpfTrabalhador&quot;: empregado.cpf,
+            &quot;iniEvt&quot;: exposicao_risco.data_inicio.isoformat(),
+            &quot;finEvt&quot;: exposicao_risco.data_fim.isoformat() if exposicao_risco.data_fim else None,
+            &quot;tpAmb&quot;: exposicao_risco.tipo_ambiente,
+            &quot;procEmit&quot;: &quot;1&quot; if exposicao_risco.elaborado_pela_empresa else &quot;2&quot;,
+            &quot;observacoes&quot;: exposicao_risco.descricao_medidas_controle,
+            &quot;agentes&quot;: {
+                &quot;codAgente&quot;: codigo_agente,
+                &quot;tpAvaliacao&quot;: exposicao_risco.tipo_avaliacao,  # 1=Qualitativa, 2=Quantitativa
+                &quot;intConcentracao&quot;: exposicao_risco.valor_medido,  # Se quantitativa
+                &quot;limiteTolerancia&quot;: exposicao_risco.limite_tolerancia,  # Se aplic&aacute;vel
+                &quot;dosagem&quot;: exposicao_risco.dosagem  # Se aplic&aacute;vel
+            }
+        }
+    
+    def _mapear_agente_tabela23(self, tipo_agente_interno):
+        &quot;&quot;&quot;Mapeia tipo interno de agente para c&oacute;digo da Tabela 23 do eSocial.&quot;&quot;&quot;
+        # Exemplo simplificado - na pr&aacute;tica, usar tabela completa do manual do eSocial
+        mapeamento = {
+            &quot;ruido_continuo&quot;: &quot;01.01.001&quot;,
+            &quot;calor&quot;: &quot;01.02.001&quot;,
+            &quot;vibracao_maos_bracos&quot;: &quot;01.03.001&quot;,
+            &quot;poeira_mineral&quot;: &quot;02.01.001&quot;,
+            &quot;solvente_organico&quot;: &quot;02.02.001&quot;,
+            &quot;agente_biologico_grupo3&quot;: &quot;03.03.001&quot;
+        }
+        return mapeamento.get(tipo_agente_interno)
+    
+    def verificar_necessidade_s2240(self, risco_pgr):
+        &quot;&quot;&quot;
+        Verifica se risco do PGR exige envio do evento S-2240.
+        Regra: apenas agentes com potencial de aposentadoria especial ou insalubridade.
+        &quot;&quot;&quot;
+        agentes_previdenciarios = [
+            &quot;ruido&quot;, &quot;calor&quot;, &quot;vibracao&quot;, &quot;poeira_mineral&quot;, 
+            &quot;agente_quimico_cancerigeno&quot;, &quot;agente_biologico_grupo3_4&quot;,
+            &quot;radiacao_ionizante&quot;
+        ]
+        
+        return any(agente in risco_pgr.tipo_agente.lower() for agente in agentes_previdenciarios)
+    
+    def gerar_alertas_revisao_pgr(self, empresa, data_referencia=None):
+        &quot;&quot;&quot;
+        Gera alertas para revis&atilde;o do PGR conforme prazos da NR-1.
+        &quot;&quot;&quot;
+        if data_referencia is None:
+            data_referencia = date.today()
+        
+        prazo_revisao = self.calcular_prazo_revisao_pgr(empresa)
+        data_ultima_revisao = empresa.pgr.data_ultima_revisao
+        data_proxima_revisao = data_ultima_revisao + timedelta(days=prazo_revisao)
+        dias_restantes = (data_proxima_revisao - data_referencia).days
+        
+        alertas = []
+        if dias_restantes &lt;= 90:  # Alerta com 90 dias de anteced&ecirc;ncia
+            alertas.append({
+                &quot;tipo&quot;: &quot;REVISAO_PGR&quot;,
+                &quot;urgencia&quot;: &quot;ALTA&quot; if dias_restantes &lt;= 30 else &quot;MEDIA&quot;,
+                &quot;data_vencimento&quot;: data_proxima_revisao.isoformat(),
+                &quot;dias_restantes&quot;: dias_restantes,
+                &quot;acao&quot;: f&quot;Agendar revis&atilde;o do PGR (prazo: {prazo_revisao//365} ano(s))&quot;
+            })
+        
+        # Verificar hip&oacute;teses de revis&atilde;o antecipada
+        if empresa.teve_acidente_recente() or empresa.alterou_processos():
+            alertas.append({
+                &quot;tipo&quot;: &quot;REVISAO_ANTICIPADA_OBRIGATORIA&quot;,
+                &quot;urgencia&quot;: &quot;ALTA&quot;,
+                &quot;motivo&quot;: &quot;Ocorr&ecirc;ncia que exige revis&atilde;o imediata do PGR&quot;,
+                &quot;acao&quot;: &quot;Revisar PGR antes do prazo bienal/trienal&quot;
+            })
+        
+        return alertas</code></pre>
+		<h2>
+			10. Refer&ecirc;ncias Normativas Consolidadas</h2>
+		<ul>
+			<li>
+				<strong>NR-1 (Portaria MTE 3.214/1978 + atualiza&ccedil;&otilde;es):</strong> Disposi&ccedil;&otilde;es gerais e Anexo I (PGR)</li>
+			<li>
+				<strong>NR-9:</strong> Programa de Gerenciamento de Riscos (detalhamento t&eacute;cnico)</li>
+			<li>
+				<strong>CLT:</strong> Arts. 154-201 (seguran&ccedil;a e medicina do trabalho)</li>
+			<li>
+				<strong>Lei 8.213/1991:</strong> Arts. 57-58 (aposentadoria especial), Arts. 19-21 (acidente de trabalho)</li>
+			<li>
+				<strong>Portaria MTE 1.113/2023:</strong> Tabela de multas por infra&ccedil;&atilde;o &agrave; NR-1</li>
+			<li>
+				<strong>Manual do eSocial - S-2240:</strong> Especifica&ccedil;&otilde;es t&eacute;cnicas do evento de condi&ccedil;&otilde;es ambientais</li>
+			<li>
+				<strong>ISO 45001:2018:</strong> Sistemas de gest&atilde;o da seguran&ccedil;a e sa&uacute;de ocupacional (refer&ecirc;ncia para prazos estendidos)</li>
+		</ul>
+		<h2>
+			11. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Finalidade</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>NR-1 Atualizada</strong></td>
+					<td>
+						Acessar texto integral com Anexo I (PGR)</td>
+					<td>
+						https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-1-nr-1</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>NR-9 (PGR)</strong></td>
+					<td>
+						Detalhamento t&eacute;cnico do Programa de Gerenciamento de Riscos</td>
+					<td>
+						https://www.gov.br/trabalho-e-previdencia/pt-br/composicao/orgaos-especificos/secretaria-de-trabalho/inspecao/seguranca-e-saude-no-trabalho/normas-regulamentadoras/nr-09-atualizada-2021-com-anexos-vibra-e-calor.pdf</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Manual eSocial - S-2240</strong></td>
+					<td>
+						Documenta&ccedil;&atilde;o t&eacute;cnica do evento de condi&ccedil;&otilde;es ambientais do trabalho</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-0-consolidada-ate-a-no-s-1-0-08-2021.pdf</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Tabela 23 do eSocial</strong></td>
+					<td>
+						C&oacute;digos de agentes f&iacute;sicos, qu&iacute;micos e biol&oacute;gicos para S-2240</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/empresas/tabelas/tabela-23-agentes-quimicos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>ISO 45001</strong></td>
+					<td>
+						Refer&ecirc;ncia para sistemas de gest&atilde;o de SST (prazo de 3 anos)</td>
+					<td>
+						https://www.iso.org/iso-45001-occupational-health-and-safety.html</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			12. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<blockquote>
+			<p>
+				O PGR/GRO &eacute; o cora&ccedil;&atilde;o da conformidade preventiva em SST. Para escrit&oacute;rios que atendem empresas do Simples Nacional, recomenda-se: (i) parametrizar no ERP m&oacute;dulo de PGR com invent&aacute;rio de riscos din&acirc;mico, classifica&ccedil;&atilde;o por matriz probabilidade x severidade e plano de a&ccedil;&atilde;o rastre&aacute;vel; (ii) implementar alertas autom&aacute;ticos de revis&atilde;o bienal/trienal e de hip&oacute;teses de revis&atilde;o antecipada; (iii) validar integra&ccedil;&atilde;o obrigat&oacute;ria entre PGR, PCMSO e evento S-2240 do eSocial; (iv) oferecer servi&ccedil;o de &quot;auditoria preventiva de riscos&quot; como diferencial consultivo; e (v) manter hist&oacute;rico imut&aacute;vel de vers&otilde;es do PGR para fins de defesa trabalhista. A automa&ccedil;&atilde;o dessas rotinas transforma obriga&ccedil;&atilde;o legal em vantagem competitiva, reduzindo passivos e posicionando o escrit&oacute;rio como parceiro estrat&eacute;gico em governan&ccedil;a de SST.</p>
+		</blockquote>
+		<h2>
+			13. Fluxograma Decis&oacute;rio: Gest&atilde;o do PGR/GRO</h2>
+		<pre>
+<code>IN&Iacute;CIO: Cadastro de nova atividade ou altera&ccedil;&atilde;o de processo
+│
+├─► Atualizar invent&aacute;rio de riscos do PGR?
+│   │
+│   ├─► SIM &rarr; Identificar perigos por processo/atividade
+│   │   ├─► Descrever poss&iacute;veis les&otilde;es/agravos &agrave; sa&uacute;de
+│   │   ├─► Identificar grupos de trabalhadores expostos
+│   │   ├─► Inserir dados de an&aacute;lise de exposi&ccedil;&atilde;o (se houver medi&ccedil;&atilde;o)
+│   │   ├─► Classificar riscos: probabilidade x severidade &rarr; baixo/m&eacute;dio/alto
+│   │   └─► Definir crit&eacute;rios de prioriza&ccedil;&atilde;o para plano de a&ccedil;&atilde;o
+│   │
+│   └─► N&Atilde;O &rarr; Manter PGR vigente; registrar justificativa da n&atilde;o altera&ccedil;&atilde;o
+│
+├─► Elaborar/Atualizar Plano de A&ccedil;&atilde;o:
+│   │
+│   ├─► Para cada risco classificado como M&Eacute;DIO ou ALTO:
+│   │   ├─► Definir medida de controle conforme hierarquia:
+│   │   │   ├─► 1&ordm;: Prote&ccedil;&atilde;o coletiva (EPC) - priorizar sempre
+│   │   │   ├─► 2&ordm;: Medidas administrativas (rod&iacute;zio, sinaliza&ccedil;&atilde;o, treinamento)
+│   │   │   └─► 3&ordm;: EPI - apenas se EPC for invi&aacute;vel ou insuficiente
+│   │   │
+│   │   ├─► Designar respons&aacute;vel t&eacute;cnico pela implementa&ccedil;&atilde;o
+│   │   ├─► Estabelecer prazo realista de conclus&atilde;o
+│   │   ├─► Estimar recursos necess&aacute;rios (or&ccedil;amento)
+│   │   └─► Definir indicador de efic&aacute;cia e forma de monitoramento
+│   │
+│   └─► Registrar cronograma consolidado e formas de acompanhamento
+│
+├─► Verificar necessidade de evento S-2240 do eSocial:
+│   │
+│   ├─► Risco envolve agente com potencial de aposentadoria especial?
+│   │   │
+│   │   ├─► SIM &rarr; Mapear agente para Tabela 23 do eSocial
+│   │   │   ├─► Gerar estrutura do S-2240 com dados do PGR
+│   │   │   ├─► Validar consist&ecirc;ncia antes do envio
+│   │   │   └─► Transmitir at&eacute; dia 15 do m&ecirc;s subsequente
+│   │   │
+│   │   └─► N&Atilde;O &rarr; Risco ergon&ocirc;mico ou de acidente: manter apenas no PGR
+│   │
+│   └─► Integrar informa&ccedil;&otilde;es ao PCMSO:
+│       ├─► Riscos que exigem controle m&eacute;dico &rarr; informar ao m&eacute;dico coordenador
+│       ├─► Definir exames complementares e periodicidades no PCMSO
+│       └─► Registrar v&iacute;nculo PGR &rarr; PCMSO no sistema
+│
+├─► Monitorar implementa&ccedil;&atilde;o e efic&aacute;cia:
+│   │
+│   ├─► Acompanhar conclus&atilde;o das a&ccedil;&otilde;es do plano conforme cronograma
+│   ├─► Medir indicadores de efic&aacute;cia (redu&ccedil;&atilde;o de incidentes, conformidade, etc.)
+│   ├─► Reavaliar riscos ap&oacute;s implementa&ccedil;&atilde;o de novas medidas
+│   └─► Registrar li&ccedil;&otilde;es aprendidas e ajustes no PGR
+│
+├─► Verificar hip&oacute;teses de revis&atilde;o antecipada:
+│   │
+│   ├─► Ocorreu acidente ou doen&ccedil;a relacionada ao trabalho?
+│   ├─► Houve modifica&ccedil;&atilde;o tecnol&oacute;gica ou ambiental significativa?
+│   ├─► Medidas de controle mostraram-se inadequadas?
+│   ├─► Mudan&ccedil;a na legisla&ccedil;&atilde;o aplic&aacute;vel?
+│   │
+│   └─► Se SIM para qualquer item &rarr; Agendar revis&atilde;o imediata do PGR
+│
+└─► Gerar relat&oacute;rio executivo de conformidade PGR:
+    ├─► Status do invent&aacute;rio de riscos: completo/atualizado/pendente
+    ├─► Plano de a&ccedil;&atilde;o: % conclu&iacute;do, a&ccedil;&otilde;es vencidas, pr&oacute;ximas entregas
+    ├─► Eventos S-2240: enviados/pendentes/inconsistentes
+    ├─► Integra&ccedil;&atilde;o com PCMSO: riscos mapeados x exames definidos
+    ├─► Pr&oacute;ximas revis&otilde;es: prazo bienal/trienal e alertas de antecipa&ccedil;&atilde;o
+    └─► Score de conformidade (0-100) com classifica&ccedil;&atilde;o A/B/C/D
+    │
+    └─► Integrar com m&oacute;dulos de SST, eSocial e Auditoria do ERP</code></pre>
+		<h2>
+			14. Gloss&aacute;rio T&eacute;cnico do PGR/GRO</h2>
+		<dl>
+			<dt>
+				<strong>GRO</strong></dt>
+			<dd>
+				Gerenciamento de Riscos Ocupacionais: macroprocesso estrat&eacute;gico de gest&atilde;o de todos os riscos no ambiente de trabalho, conforme NR-1.</dd>
+			<dt>
+				<strong>PGR</strong></dt>
+			<dd>
+				Programa de Gerenciamento de Riscos: documento obrigat&oacute;rio que materializa o GRO, contendo invent&aacute;rio de riscos e plano de a&ccedil;&atilde;o (Anexo I da NR-1).</dd>
+			<dt>
+				<strong>Perigo</strong></dt>
+			<dd>
+				Fonte ou situa&ccedil;&atilde;o com potencial para causar dano &agrave; sa&uacute;de ou integridade do trabalhador (ex: m&aacute;quina sem prote&ccedil;&atilde;o, produto t&oacute;xico).</dd>
+			<dt>
+				<strong>Risco</strong></dt>
+			<dd>
+				Combina&ccedil;&atilde;o da probabilidade de ocorr&ecirc;ncia de um evento perigoso com a severidade do dano resultante.</dd>
+			<dt>
+				<strong>Matriz de Risco</strong></dt>
+			<dd>
+				Ferramenta de classifica&ccedil;&atilde;o que cruza probabilidade (1-3) e severidade (1-3) para definir n&iacute;vel de risco (baixo/m&eacute;dio/alto) e prioridade de interven&ccedil;&atilde;o.</dd>
+			<dt>
+				<strong>Tabela 23 do eSocial</strong></dt>
+			<dd>
+				Rela&ccedil;&atilde;o oficial de c&oacute;digos de agentes f&iacute;sicos, qu&iacute;micos e biol&oacute;gicos para preenchimento do evento S-2240.</dd>
+			<dt>
+				<strong>Medida de Prote&ccedil;&atilde;o Coletiva (EPC)</strong></dt>
+			<dd>
+				Dispositivo ou sistema que protege simultaneamente todos os trabalhadores expostos a um risco, priorizado sobre o EPI na hierarquia de controle.</dd>
+		</dl>
+</div>
+
+{% endblock titudos %}

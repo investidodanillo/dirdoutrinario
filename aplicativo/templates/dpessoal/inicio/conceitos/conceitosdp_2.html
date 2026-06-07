@@ -1,0 +1,549 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+<h1>
+			<strong>JORNADA DE TRABALHO</strong></h1>
+		
+			<p>
+				<strong>Conceito legal:</strong> Jornada de trabalho &eacute; o per&iacute;odo em que o empregado permanece &agrave; disposi&ccedil;&atilde;o do empregador, aguardando ou executando ordens, salvo disposi&ccedil;&atilde;o especial expressa (Art. 4&ordm;, caput, CLT).</p>
+		
+		<h2>
+			1. Dura&ccedil;&atilde;o Normal da Jornada (Art. 7&ordm;, XIII, CF/88 e Art. 58, CLT)</h2>
+		<h3>
+			1.1. Limites Constitucionais e Legais</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Par&acirc;metro</th>
+					<th>
+						Limite Legal</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Jornada di&aacute;ria</strong></td>
+					<td>
+						8 (oito) horas</td>
+					<td>
+						Salvo regimes especiais (turnos ininterruptos, 12x36, etc.)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Jornada semanal</strong></td>
+					<td>
+						44 (quarenta e quatro) horas</td>
+					<td>
+						Base para c&aacute;lculo de horas extras</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Intervalo intrajornada</strong></td>
+					<td>
+						M&iacute;nimo de 1 hora (jornada &gt;6h) ou 15 min (jornada &le;6h)</td>
+					<td>
+						Art. 71, CLT; n&atilde;o computado na jornada efetiva</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Intervalo interjornada</strong></td>
+					<td>
+						M&iacute;nimo de 11 horas consecutivas</td>
+					<td>
+						Art. 66, CLT; descanso entre duas jornadas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Repouso semanal remunerado</strong></td>
+					<td>
+						24 horas consecutivas, preferencialmente aos domingos</td>
+					<td>
+						Art. 67, CLT + Lei 605/49</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			1.2. Flexibiliza&ccedil;&atilde;o da Jornada</h3>
+		<p>
+			A compensa&ccedil;&atilde;o de hor&aacute;rios e a redu&ccedil;&atilde;o da jornada s&atilde;o facultativas e dependem de instrumento coletivo v&aacute;lido:</p>
+		<ul>
+			<li>
+				<strong>Banco de horas:</strong> Compensa&ccedil;&atilde;o em at&eacute; 1 ano, mediante acordo ou conven&ccedil;&atilde;o coletiva (Art. 59, &sect;2&ordm;, CLT)</li>
+			<li>
+				<strong>Jornada 12x36:</strong> Permitida por acordo escrito ou norma coletiva, observados intervalos legais (Art. 59-A, CLT)</li>
+			<li>
+				<strong>Hor&aacute;rio flex&iacute;vel:</strong> Entrada/sa&iacute;da vari&aacute;vel dentro de faixa pr&eacute;-estabelecida, com controle de saldo</li>
+			<li>
+				<strong>Redu&ccedil;&atilde;o com redu&ccedil;&atilde;o salarial:</strong> Poss&iacute;vel mediante conven&ccedil;&atilde;o coletiva, em situa&ccedil;&otilde;es excepcionais (Art. 7&ordm;, VI e XIII, CF)</li>
+		</ul>
+		<h2>
+			2. Teorias da Jornada de Trabalho</h2>
+		<p>
+			A defini&ccedil;&atilde;o do que integra ou n&atilde;o a jornada varia conforme a teoria adotada. A CLT adota, como regra, a teoria do tempo &agrave; disposi&ccedil;&atilde;o.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Teoria</th>
+					<th>
+						Conceito</th>
+					<th>
+						Aplica&ccedil;&atilde;o Pr&aacute;tica</th>
+					<th>
+						Exemplo</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Tempo Efetivamente Trabalhado</strong></td>
+					<td>
+						Considera apenas o per&iacute;odo de execu&ccedil;&atilde;o efetiva das tarefas</td>
+					<td>
+						Restritiva; pouco aplicada no Brasil</td>
+					<td>
+						Operador de m&aacute;quina: conta apenas o tempo com equipamento em funcionamento</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Tempo &agrave; Disposi&ccedil;&atilde;o (Ado&ccedil;&atilde;o da CLT)</strong></td>
+					<td>
+						Computa todo per&iacute;odo em que o empregado aguarda ou executa ordens, mesmo sem atividade produtiva</td>
+					<td>
+						Regra geral do Art. 4&ordm;, caput, CLT</td>
+					<td>
+						Vigilante em posto de espera: tempo de aguarda conta como jornada</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Tempo &agrave; Disposi&ccedil;&atilde;o no Centro de Trabalho</strong></td>
+					<td>
+						Limita a jornada ao per&iacute;odo em que o empregado permanece nas depend&ecirc;ncias do empregador</td>
+					<td>
+						Aplicada em casos espec&iacute;ficos (ex: sobreaviso)</td>
+					<td>
+						M&eacute;dico de plant&atilde;o em hospital: conta apenas o tempo dentro da unidade</td>
+				</tr>
+			</tbody>
+		</table>
+	
+			<p>
+				<strong>Aten&ccedil;&atilde;o:</strong> A CLT considera como servi&ccedil;o efetivo o per&iacute;odo em que o empregado esteja &agrave; disposi&ccedil;&atilde;o do empregador, aguardando ou executando ordens, salvo disposi&ccedil;&atilde;o especial expressa (Art. 4&ordm;, caput). Tempo de espera com restri&ccedil;&atilde;o de liberdade integra a jornada.</p>
+		
+		<h2>
+			3. Tipos de Jornada de Trabalho</h2>
+		<h3>
+			3.1. Jornada Integral (Padr&atilde;o)</h3>
+		<p>
+			A jornada integral &eacute; o modelo padr&atilde;o, com a carga hor&aacute;ria m&aacute;xima permitida pela CLT. Essa jornada pode ser distribu&iacute;da de segunda a sexta ou de segunda a s&aacute;bado, desde que o limite de 44 horas semanais n&atilde;o seja ultrapassado.</p>
+		<ul>
+			<li>
+				Jornada di&aacute;ria: At&eacute; 8 horas.</li>
+			<li>
+				Jornada semanal: At&eacute; 44 horas.</li>
+			<li>
+				Jornada mensal: At&eacute; 220 horas.</li>
+		</ul>
+		<p>
+			&nbsp;</p>
+		<h4>
+			3.1.1.&nbsp; Escalas de Jornada de 44 horas</h4>
+		<p>
+			Existem diferentes formas de organizar a jornada de 44 horas semanais na pr&aacute;tica:</p>
+		<ul>
+			<li>
+				Modelo mais comum: 8 horas por dia, de segunda a sexta-feira, e 4 horas aos s&aacute;bados.</li>
+			<li>
+				Jornada compactada: As 44 horas s&atilde;o distribu&iacute;das ao longo de 5 dias (de segunda a sexta), resultando em aproximadamente 8 horas e 48 minutos de trabalho por dia, com o s&aacute;bado livre.</li>
+			<li>
+				Jornada reduzida por acordo: Este modelo, com 40 horas semanais, tamb&eacute;m tem o s&aacute;bado livre.</li>
+		</ul>
+		<h3>
+			3.2. Jornada de 40 horas</h3>
+		<p>
+			A jornada de 40 horas semanais n&atilde;o &eacute; o padr&atilde;o da CLT, mas pode ser adotada por meio de acordo individual, conven&ccedil;&atilde;o ou acordo coletivo de trabalho. Neste modelo, o colaborador trabalha 8 horas por dia, de segunda a sexta, e tem o s&aacute;bado de folga.</p>
+		<h3>
+			3.3. Escala 5x2</h3>
+		<p>
+			Este &eacute; um dos modelos mais comuns sob o regime da CLT.</p>
+		<ul>
+			<li>
+				Dias trabalhados: 5 dias consecutivos, geralmente de segunda a sexta.</li>
+			<li>
+				Folga: 2 dias seguidos, normalmente s&aacute;bado e domingo.</li>
+			<li>
+				Carga hor&aacute;ria di&aacute;ria: Para uma jornada de 44 horas semanais, a carga &eacute; de 8 horas e 48 minutos por dia. Se o total for de 40 horas, a carga &eacute; de 8 horas di&aacute;rias.</li>
+			<li>
+				Exemplos de aplica&ccedil;&atilde;o: Comum em escrit&oacute;rios, bancos, escolas e empresas administrativas.</li>
+		</ul>
+		<h4>
+			3.4. Escala 6x1</h4>
+		<p>
+			Regime de trabalho previsto na CLT onde o empregado trabalha 6 dias consecutivos e folga 1.</p>
+		<ul>
+			<li>
+				Dias trabalhados: 6 dias por semana, geralmente de segunda a s&aacute;bado.</li>
+			<li>
+				Folga: 1 dia por semana, que deve ser concedido preferencialmente aos domingos, mas pode ser em outro dia conforme acordo coletivo.</li>
+			<li>
+				Carga hor&aacute;ria di&aacute;ria: Geralmente 7 horas e 20 minutos por dia para totalizar 44 horas semanais.</li>
+			<li>
+				Exemplos de aplica&ccedil;&atilde;o: Comum em com&eacute;rcios, supermercados, ind&uacute;strias, hospitais e servi&ccedil;os essenciais.</li>
+		</ul>
+		<p>
+			Embora haja debates sobre o fim da escala 6x1 por quest&otilde;es sociais, de sa&uacute;de e qualidade de vida, at&eacute; o momento n&atilde;o h&aacute; lei que a extinga, e ela continua sendo legal e permitida pela CLT.</p>
+		<p>
+			<span id="cke_bm_249E" style="display: none;">&nbsp;</span></p>
+		<h4>
+			3.5. Escala 12x36</h4>
+		<p>
+			Modelo especial de jornada previsto na CLT, ideal para atividades que exigem funcionamento cont&iacute;nuo, como hospitais e seguran&ccedil;a patrimonial. Pode ser aplicada por acordo individual ou coletivo.</p>
+		<ul>
+			<li>
+				Funcionamento: O colaborador trabalha 12 horas seguidas e descansa nas 36 horas seguintes. Isso resulta em trabalho em dias alternados.</li>
+			<li>
+				Exemplos de aplica&ccedil;&atilde;o: Comum em hospitais, portarias e vigil&acirc;ncia.</li>
+			<li>
+				Observa&ccedil;&atilde;o: Apesar da jornada de 12 horas em um dia, o descanso de 36 horas reduz a carga hor&aacute;ria ao longo da semana, sendo comum o empregado trabalhar cerca de 15 dias no m&ecirc;s.</li>
+		</ul>
+		<p>
+			O trabalho aos domingos n&atilde;o exige adicional se houver acordo</p>
+		<h4>
+			3.6. Jornada por Tempo Parcial</h4>
+		<p>
+			Este modelo de contrata&ccedil;&atilde;o, previsto na CLT, &eacute; para colaboradores que trabalham menos horas que a jornada integral (44 horas semanais). A legisla&ccedil;&atilde;o estabelece duas faixas poss&iacute;veis:</p>
+		<ul>
+			<li>
+				At&eacute; 30 horas semanais: O colaborador n&atilde;o pode fazer horas extras.</li>
+			<li>
+				At&eacute; 26 horas semanais: O colaborador pode fazer at&eacute; 6 horas extras por semana. A jornada pode ser distribu&iacute;da de acordo com o empregador, respeitando os limites legais.</li>
+		</ul>
+		<p>
+			Exemplos de distribui&ccedil;&atilde;o de horas:</p>
+		<ul>
+			<li>
+				6 horas por dia, de segunda a sexta (30h/semana).</li>
+			<li>
+				5 horas por dia, de segunda a s&aacute;bado (30h/semana).</li>
+			<li>
+				4 horas por dia, de segunda a sexta (20h/semana). ● Comum para: Jovem aprendiz e profissionais com contrato flex&iacute;vel</li>
+		</ul>
+		<h3>
+			3.7. Jornada Noturna</h3>
+		<p>
+			A jornada noturna possui regras especiais, pois afeta o ciclo natural de sono e descanso do trabalhador, garantindo direitos e compensa&ccedil;&otilde;es espec&iacute;ficas pela CLT.</p>
+		<ul>
+			<li>
+				Hor&aacute;rios de trabalho noturno:
+				<ul>
+					<li>
+						Trabalho urbano: Das 22h &agrave;s 5h.</li>
+					<li>
+						Trabalho rural (pecu&aacute;ria): Das 20h &agrave;s 4h.</li>
+					<li>
+						Trabalho rural (agricultura): Das 21h &agrave;s 5h.</li>
+				</ul>
+			</li>
+			<li>
+				Convers&atilde;o da hora noturna: Uma hora noturna equivale a 52 minutos e 30 segundos. Por exemplo, 7 horas de trabalho (das 22h &agrave;s 5h) s&atilde;o computadas como 8 horas para fins de pagamento e controle de jornada.</li>
+		</ul>
+		<h4>
+			3.8. Jornada Intermitente</h4>
+		<p>
+			A jornada intermitente &eacute; um modelo de contrato previsto pela Reforma Trabalhista para servi&ccedil;os n&atilde;o cont&iacute;nuos. A presta&ccedil;&atilde;o de servi&ccedil;o ocorre com altern&acirc;ncia de per&iacute;odos de trabalho, podendo ser em horas, dias ou meses.</p>
+		<ul>
+			<li>
+				Convoca&ccedil;&atilde;o: O empregador convoca o trabalhador com pelo menos 3 dias de anteced&ecirc;ncia.</li>
+			<li>
+				Aceita&ccedil;&atilde;o/Recusa: O trabalhador pode aceitar ou recusar a convoca&ccedil;&atilde;o sem sofrer puni&ccedil;&atilde;o. Caso aceite, as condi&ccedil;&otilde;es de data, dura&ccedil;&atilde;o e remunera&ccedil;&atilde;o devem ser formalizadas por escrito.</li>
+			<li>
+				Comum em: Bares, restaurantes, eventos, constru&ccedil;&atilde;o civil e agropecu&aacute;ria.</li>
+		</ul>
+		<h4>
+			3.9. Turno Ininterrupto de Revezamento</h4>
+		<p>
+			Modelo de jornada da CLT para atividades que operam 24 horas por dia. Os trabalhadores se revezam em turnos (manh&atilde;, tarde e noite) para garantir o funcionamento cont&iacute;nuo.</p>
+		<ul>
+			<li>
+				Jornada padr&atilde;o: 6 horas por dia, totalizando 36 horas semanais.</li>
+			<li>
+				Extens&atilde;o: A jornada pode ser estendida para at&eacute; 8 horas di&aacute;rias por meio de acordo coletivo ou conven&ccedil;&atilde;o coletiva de trabalho.</li>
+			<li>
+				Justificativa: A jornada reduzida compensa os efeitos na sa&uacute;de e no ritmo biol&oacute;gico do trabalhador causados pelo revezamento constante de turnos.</li>
+			<li>
+				Exemplos de aplica&ccedil;&atilde;o: Ind&uacute;strias com fornos, usinas sider&uacute;rgicas, servi&ccedil;os de energia el&eacute;trica e transporte ferrovi&aacute;rio.</li>
+		</ul>
+		<p>
+			Exemplo de organiza&ccedil;&atilde;o de turnos:</p>
+		<ul>
+			<li>
+				1&ordm; Turno: 6h &agrave;s 14h.</li>
+			<li>
+				2&ordm; Turno: 14h &agrave;s 22h.</li>
+			<li>
+				3&ordm; Turno: 22h &agrave;s 6h.</li>
+		</ul>
+		<p>
+			Os trabalhadores se revezam entre esses turnos periodicamente (semanalmente, quinzenalmente, etc.).</p>
+		<h4>
+			3.10. Semana Espanhola</h4>
+		<p>
+			Embora n&atilde;o seja um termo oficial na legisla&ccedil;&atilde;o, a semana espanhola &eacute; uma forma de jornada adotada por algumas empresas para compensa&ccedil;&atilde;o de horas. &Eacute; necess&aacute;ria a exist&ecirc;ncia de acordo ou conven&ccedil;&atilde;o coletiva de trabalho.</p>
+		<ul>
+			<li>
+				Funcionamento: Alterna semanas de 40 horas com semanas de 48 horas, resultando em uma m&eacute;dia de 44 horas semanais, conforme previsto na CLT.</li>
+			<li>
+				Carga hor&aacute;ria alternada:
+				<ul>
+					<li>
+						Semana 1: Segunda a s&aacute;bado, com 8 horas di&aacute;rias (totalizando 48h).</li>
+					<li>
+						Semana 2: Segunda a sexta, com 8 horas di&aacute;rias (totalizando 40h).</li>
+				</ul>
+			</li>
+			<li>
+				Compensa&ccedil;&atilde;o: O colaborador trabalha 8 horas em um s&aacute;bado e folga no outro. As horas excedentes da semana de 48h compensam a jornada menor da semana de 40h, mantendo a m&eacute;dia legal de 44 horas semanais a cada 15 dias.</li>
+			<li>
+				Comum em: Postos de gasolina, com&eacute;rcios, restaurantes e hot&eacute;is.</li>
+		</ul>
+		<h2>
+			4. Tempo de Deslocamento: Regras e Controv&eacute;rsias</h2>
+		<h3>
+			4.1. Regra Geral: Trajeto Resid&ecirc;ncia-Trabalho</h3>
+		<p>
+			O tempo despendido pelo empregado no deslocamento entre sua resid&ecirc;ncia e o local de trabalho <strong>n&atilde;o integra a jornada</strong>, por se tratar de tempo livre do empregado (Art. 58, &sect;1&ordm;, CLT).</p>
+		<h3>
+			4.2. Exce&ccedil;&atilde;o: Horas <em>In Itinere</em></h3>
+		<p>
+			Quando o empregador fornece transporte em locais de dif&iacute;cil acesso ou n&atilde;o servidos por transporte p&uacute;blico, o tempo de deslocamento <strong>integra a jornada</strong> e deve ser remunerado como hora extra ou tempo &agrave; disposi&ccedil;&atilde;o.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Requisito</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Base Legal / Jurisprudencial</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Local de dif&iacute;cil acesso</strong></td>
+					<td>
+						Regi&atilde;o n&atilde;o atendida por transporte p&uacute;blico regular</td>
+					<td>
+						S&uacute;mula 90, TST</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Transporte fornecido pelo empregador</strong></td>
+					<td>
+						Ve&iacute;culo custeado ou disponibilizado pela empresa</td>
+					<td>
+						Art. 58, &sect;2&ordm;, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Incompatibilidade de hor&aacute;rios</strong></td>
+					<td>
+						Transporte p&uacute;blico n&atilde;o compat&iacute;vel com a jornada do empregado</td>
+					<td>
+						Jurisprud&ecirc;ncia consolidada do TST</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Obrigatoriedade do uso</strong></td>
+					<td>
+						Empregado n&atilde;o tem alternativa vi&aacute;vel de deslocamento</td>
+					<td>
+						Interpreta&ccedil;&atilde;o teleol&oacute;gica protetiva</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.3. Situa&ccedil;&otilde;es Espec&iacute;ficas</h3>
+		<ul>
+			<li>
+				<strong>Teletrabalho:</strong> N&atilde;o h&aacute; horas in itinere, pois o domic&iacute;lio &eacute; o local de presta&ccedil;&atilde;o do servi&ccedil;o (Art. 75-B, CLT)</li>
+			<li>
+				<strong>Trabalho externo:</strong> Deslocamento entre clientes ou unidades da empresa integra a jornada (tempo &agrave; disposi&ccedil;&atilde;o)</li>
+			<li>
+				<strong>Viagens:</strong> Tempo de deslocamento em viagem a servi&ccedil;o conta como jornada, exceto per&iacute;odo de descanso em pernoite (Art. 58, &sect;3&ordm;, CLT)</li>
+			<li>
+				<strong>Sobreaviso:</strong> Per&iacute;odo em que o empregado aguarda chamado, em sua resid&ecirc;ncia, com restri&ccedil;&atilde;o de liberdade: remunera&ccedil;&atilde;o de 1/3 do valor da hora normal (Art. 244, &sect;2&ordm;, CLT)</li>
+		</ul>
+		<h2>
+			5. Controle de Jornada: Obrigatoriedade e Formalidades</h2>
+		<h3>
+			5.1. Quando &eacute; Obrigat&oacute;rio (Art. 74, CLT + Portaria 373/2011)</h3>
+		<ul>
+			<li>
+				Empregados que n&atilde;o exer&ccedil;am cargo de confian&ccedil;a (Art. 62, CLT)</li>
+			<li>
+				Jornada superior a 6 horas di&aacute;rias</li>
+			<li>
+				Empresas com mais de 10 empregados (regra geral)</li>
+			<li>
+				Atividades insalubres, perigosas ou penosas (exig&ecirc;ncia refor&ccedil;ada)</li>
+		</ul>
+		<h3>
+			5.2. Sistemas de Registro Admitidos</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo</th>
+					<th>
+						Requisitos</th>
+					<th>
+						Vantagens / Riscos</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Manual (livro, ficha, cart&atilde;o)</strong></td>
+					<td>
+						Assinatura do empregado; preserva&ccedil;&atilde;o por 5 anos</td>
+					<td>
+						Simples; risco de rasuras e questionamentos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Mec&acirc;nico (rel&oacute;gio ponto)</strong></td>
+					<td>
+						Equipamento aprovado pelo INMETRO; lacre de seguran&ccedil;a</td>
+					<td>
+						Confiabilidade; custo de manuten&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Eletr&ocirc;nico (REP)</strong></td>
+					<td>
+						Portaria 373/2011: mem&oacute;ria de prote&ccedil;&atilde;o, emiss&atilde;o de recibo, veda&ccedil;&atilde;o de altera&ccedil;&atilde;o</td>
+					<td>
+						Integra&ccedil;&atilde;o com ERP; exig&ecirc;ncia de conformidade t&eacute;cnica</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Alternativo (RAA)</strong></td>
+					<td>
+						Portaria 671/2021: sistema com valida&ccedil;&atilde;o em nuvem, auditoria e acesso do empregado</td>
+					<td>
+						Flexibilidade; necessidade de valida&ccedil;&atilde;o pr&eacute;via pelo MTE</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. Horas Extras: C&aacute;lculo e Limites</h2>
+		<h3>
+			6.1. Conceito e Remunera&ccedil;&atilde;o</h3>
+		<p>
+			&Eacute; a presta&ccedil;&atilde;o de servi&ccedil;o al&eacute;m da jornada contratual/legal. Deve ser remunerada com acr&eacute;scimo m&iacute;nimo de <strong>50%</strong> sobre a hora normal (Art. 7&ordm;, XVI, CF/88 e Art. 59, CLT), podendo ser superior por norma coletiva.</p>
+		<h3>
+			6.2. F&oacute;rmula de C&aacute;lculo</h3>
+		<pre>
+<code># C&aacute;lculo do valor da hora extra (exemplo conceitual)
+def calcular_hora_extra(salario_mensal, horas_extras, percentual_adicional=0.50):
+    # Sal&aacute;rio-hora normal (divisor 220 para 44h semanais)
+    hora_normal = salario_mensal / 220
+    # Valor da hora extra com adicional
+    valor_hora_extra = hora_normal * (1 + percentual_adicional)
+    # Total devido
+    return valor_hora_extra * horas_extras</code></pre>
+		<h3>
+			6.3. Limites e Controles</h3>
+		<ul>
+			<li>
+				<strong>Limite di&aacute;rio:</strong> M&aacute;ximo de 2 horas extras por dia (Art. 59, caput, CLT), salvo acordo de compensa&ccedil;&atilde;o</li>
+			<li>
+				<strong>Controle sist&ecirc;mico:</strong> Implementar alertas no ERP para ultrapassagem de limites contratuais</li>
+			<li>
+				<strong>Banco de horas:</strong> Compensa&ccedil;&atilde;o deve ocorrer no prazo m&aacute;ximo de 1 ano, sob pena de pagamento em dinheiro</li>
+		</ul>
+		<h2>
+			7. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Jornada superior a 44h sem controle</strong></td>
+					<td>
+						Implementar m&oacute;dulo de registro eletr&ocirc;nico integrado ao ponto</td>
+					<td>
+						Multa administrativa + pagamento de horas extras n&atilde;o registradas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Intervalo intrajornada suprimido</strong></td>
+					<td>
+						Configurar travas sist&ecirc;micas que impe&ccedil;am registro cont&iacute;nuo &gt;6h sem pausa</td>
+					<td>
+						Pagamento do intervalo + multa de 50% sobre o valor (Art. 71, &sect;4&ordm;, CLT)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Horas in itinere n&atilde;o computadas</strong></td>
+					<td>
+						Criar campo para registro de transporte fornecido e local de dif&iacute;cil acesso</td>
+					<td>
+						Reconhecimento judicial de horas extras retroativas + reflexos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Banco de horas sem acordo coletivo</strong></td>
+					<td>
+						Vincular compensa&ccedil;&atilde;o &agrave; exist&ecirc;ncia de instrumento coletivo v&aacute;lido no sistema</td>
+					<td>
+						Nulidade da compensa&ccedil;&atilde;o + pagamento como hora extra com adicional</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Registro de ponto alterado</strong></td>
+					<td>
+						Implementar log de auditoria com impossibilidade de exclus&atilde;o de registros</td>
+					<td>
+						Presun&ccedil;&atilde;o de veracidade da jornada alegada pelo empregado (S&uacute;mula 338, TST)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. Refer&ecirc;ncias Normativas</h2>
+		<ul>
+			<li>
+				<strong>CF/88:</strong> Art. 7&ordm;, XIII (dura&ccedil;&atilde;o da jornada), Art. 7&ordm;, XVI (hora extra)</li>
+			<li>
+				<strong>CLT:</strong> Arts. 4&ordm;, 58 a 75 (jornada, intervalos, controle), Art. 244 (sobreaviso)</li>
+			<li>
+				<strong>Portaria MTE 373/2011:</strong> Regulamenta o registro eletr&ocirc;nico de ponto (REP)</li>
+			<li>
+				<strong>Portaria MTE 671/2021:</strong> Institui o Registro Alternativo de Ponto (RAA)</li>
+			<li>
+				<strong>S&uacute;mulas TST:</strong> S&uacute;mula 90 (horas in itinere), S&uacute;mula 338 (&ocirc;nus da prova do ponto), S&uacute;mula 437 (intervalo intrajornada)</li>
+		</ul>
+		<h2>
+			&nbsp;</h2>
+		<h2>
+			&nbsp;</h2>
+</div>
+
+{% endblock titudos %}

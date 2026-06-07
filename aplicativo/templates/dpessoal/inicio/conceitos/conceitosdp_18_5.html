@@ -1,0 +1,1515 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+		<h1>
+			RRA 2026: Rendimentos Recebidos Acumuladamente (C&oacute;digo 1889) &mdash; Tributa&ccedil;&atilde;o Exclusiva, Tabela Acumulada, Dedu&ccedil;&otilde;es Espec&iacute;ficas e Motor de C&aacute;lculo para ERP SaaS</h1>
+		 
+			<p>
+				Os Rendimentos Recebidos Acumuladamente (RRA) representam um dos c&aacute;lculos mais complexos do IRRF, exigindo a multiplica&ccedil;&atilde;o da tabela progressiva mensal pelo <strong>n&uacute;mero de meses (NM)</strong> a que se referem os rendimentos. A partir de 2026, a <strong>Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas</strong> (para rendimentos anuais acima de R$ 600.000,00) trouxe uma nuance cr&iacute;tica: RRA tributado exclusivamente na fonte <strong>n&atilde;o entra na base de c&aacute;lculo</strong> da tributa&ccedil;&atilde;o m&iacute;nima. Para o ERP SaaS, o motor deve implementar a tabela acumulada com precis&atilde;o decimal absoluta, permitir dedu&ccedil;&otilde;es espec&iacute;ficas (honor&aacute;rios advocat&iacute;cios, pens&atilde;o aliment&iacute;cia) e oferecer ao contribuinte a op&ccedil;&atilde;o irretrat&aacute;vel entre tributa&ccedil;&atilde;o exclusiva na fonte ou ajuste anual.</p>
+		 
+		<h2>
+			1. Conceito e Base Legal</h2>
+		<h3>
+			1.1. O que s&atilde;o RRA?</h3>
+		<p>
+			Os <strong>Rendimentos Recebidos Acumuladamente (RRA)</strong> referem-se a rendimentos sujeitos &agrave; tabela progressiva (como sal&aacute;rios, aposentadorias, pens&otilde;es) pagos de forma acumulada e correspondentes a <strong>anos-calend&aacute;rio anteriores</strong> ao do recebimento.</p>
+		<h3>
+			1.2. Exemplos T&iacute;picos de RRA</h3>
+		<ul>
+			<li>
+				<strong>Sal&aacute;rios atrasados:</strong> Diferen&ccedil;as salariais pagas ap&oacute;s a&ccedil;&atilde;o trabalhista</li>
+			<li>
+				<strong>Aposentadorias retroativas:</strong> Benef&iacute;cios do INSS pagos com atraso</li>
+			<li>
+				<strong>Pens&otilde;es aliment&iacute;cias atrasadas:</strong> Valores acumulados de pens&otilde;es judiciais</li>
+			<li>
+				<strong>Diferen&ccedil;as de corre&ccedil;&atilde;o monet&aacute;ria:</strong> Atualiza&ccedil;&otilde;es de benef&iacute;cios previdenci&aacute;rios</li>
+			<li>
+				<strong>Gratifica&ccedil;&otilde;es retroativas:</strong> Adicionais n&atilde;o pagos no per&iacute;odo devido</li>
+		</ul>
+		<h3>
+			1.3. Fundamenta&ccedil;&atilde;o Legal</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 7.713/1988</strong></td>
+					<td>
+						Art. 12-A</td>
+					<td>
+						Regime de compet&ecirc;ncia para RRA; tabela progressiva multiplicada por NM</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IN RFB n&ordm; 1.500/2014</strong></td>
+					<td>
+						Arts. 6&ordm; a 12</td>
+					<td>
+						Regulamenta&ccedil;&atilde;o do c&aacute;lculo de RRA; dedu&ccedil;&otilde;es permitidas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 15.270/2025</strong></td>
+					<td>
+						Art. 5&ordm;</td>
+					<td>
+						Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas; exclus&atilde;o de RRA exclusivo na fonte</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IN RFB n&ordm; 2.223/2025</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Nova tabela progressiva aplic&aacute;vel a RRA (vig&ecirc;ncia 2026)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Tributa&ccedil;&atilde;o dos RRA: Exclusiva na Fonte vs. Ajuste Anual</h2>
+		<h3>
+			2.1. Regra Geral: Tributa&ccedil;&atilde;o Exclusiva na Fonte</h3>
+		<p>
+			O RRA &eacute; tributado <strong>exclusivamente na fonte</strong> no m&ecirc;s do recebimento, em separado dos demais rendimentos. Essa tributa&ccedil;&atilde;o &eacute; <strong>definitiva</strong>, n&atilde;o sendo compens&aacute;vel na Declara&ccedil;&atilde;o de Ajuste Anual (DAA).</p>
+		<h3>
+			2.2. Op&ccedil;&atilde;o pelo Ajuste Anual (Irretrat&aacute;vel)</h3>
+		<p>
+			O contribuinte pode optar, de forma <strong>irretrat&aacute;vel</strong>, por incluir o RRA na base de c&aacute;lculo do ajuste anual, somando-o aos demais rendimentos do ano.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Aspecto</th>
+					<th>
+						Exclusivo na Fonte</th>
+					<th>
+						Ajuste Anual</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Momento da tributa&ccedil;&atilde;o</strong></td>
+					<td>
+						No recebimento (reten&ccedil;&atilde;o na fonte)</td>
+					<td>
+						Na Declara&ccedil;&atilde;o de Ajuste Anual</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Base de c&aacute;lculo</strong></td>
+					<td>
+						Tabela acumulada (tabela mensal &times; NM)</td>
+					<td>
+						Soma de todos os rendimentos do ano</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Al&iacute;quota efetiva</strong></td>
+					<td>
+						Geralmente menor (dilu&iacute;da pelo NM)</td>
+					<td>
+						Pode ser maior (soma todos os rendimentos)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas</strong></td>
+					<td>
+						<strong>N&Atilde;O entra na base</strong> (se &gt; R$ 600k/ano)</td>
+					<td>
+						<strong>ENTRA na base</strong> (pode acionar tributa&ccedil;&atilde;o m&iacute;nima)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Irretratabilidade</strong></td>
+					<td>
+						Op&ccedil;&atilde;o definitiva</td>
+					<td>
+						Op&ccedil;&atilde;o definitiva</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Quando vale a pena</strong></td>
+					<td>
+						Quando NM &eacute; alto (dilui al&iacute;quota) ou quando contribuinte j&aacute; tem alta renda</td>
+					<td>
+						Quando NM &eacute; baixo e contribuinte tem poucas outras rendas</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.3. Impacto da Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas (2026)</h3>
+		 
+			<p>
+				<strong>Aten&ccedil;&atilde;o Cr&iacute;tica:</strong> A partir de 2026, contribuintes com renda anual superior a R$ 600.000,00 ficam sujeitos a uma al&iacute;quota efetiva m&iacute;nima de 10%. Os RRA tributados <strong>exclusivamente na fonte</strong> s&atilde;o <strong>exclu&iacute;dos</strong> da base de c&aacute;lculo dessa tributa&ccedil;&atilde;o m&iacute;nima. Portanto, para contribuintes de alta renda, manter o RRA como &quot;exclusivo na fonte&quot; pode representar uma economia significativa.</p>
+		 
+		<h2>
+			3. Base de C&aacute;lculo e Dedu&ccedil;&otilde;es Permitidas</h2>
+		<h3>
+			3.1. Dedu&ccedil;&otilde;es Espec&iacute;ficas do RRA</h3>
+		<p>
+			A base de c&aacute;lculo do RRA admite dedu&ccedil;&otilde;es espec&iacute;ficas, distintas das dedu&ccedil;&otilde;es do sal&aacute;rio mensal:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Dedu&ccedil;&atilde;o</th>
+					<th>
+						Regra</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Despesas com a&ccedil;&atilde;o judicial</strong></td>
+					<td>
+						Honor&aacute;rios advocat&iacute;cios e custas processuais</td>
+					<td>
+						Proporcionais aos rendimentos tribut&aacute;veis</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Pens&atilde;o aliment&iacute;cia</strong></td>
+					<td>
+						Paga em cumprimento de decis&atilde;o judicial ou escritura p&uacute;blica</td>
+					<td>
+						Valor efetivamente pago</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Contribui&ccedil;&otilde;es previdenci&aacute;rias</strong></td>
+					<td>
+						Destinadas &agrave; Previd&ecirc;ncia Social (INSS, RPPS)</td>
+					<td>
+						Valores retidos ou pagos pelo contribuinte</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Juros de mora</strong></td>
+					<td>
+						N&Atilde;O incidem IR (isentos)</td>
+					<td>
+						Decorrentes de atraso no pagamento de remunera&ccedil;&atilde;o</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			3.2. F&oacute;rmula da Base de C&aacute;lculo</h3>
+		<pre>
+<code>Base_C&aacute;lculo_RRA = 
+Valor_Bruto_RRA 
+(-) Honor&aacute;rios_Advocat&iacute;cios 
+(-) Pens&atilde;o_Aliment&iacute;cia 
+(-) Contribui&ccedil;&otilde;es_Previdenci&aacute;rias
+(-) Juros_de_Mora (isentos)</code></pre>
+		<h2>
+			4. A Tabela Acumulada: Multiplica&ccedil;&atilde;o por NM (N&uacute;mero de Meses)</h2>
+		<h3>
+			4.1. O Conceito de NM (N&uacute;mero de Meses)</h3>
+		<p>
+			O <strong>NM</strong> representa o n&uacute;mero de meses a que se referem os rendimentos acumulados. A tabela progressiva mensal &eacute; multiplicada pelo NM para formar a <strong>tabela acumulada</strong>.</p>
+		<p>
+			Multiplica toda a Tabela Progressiva por NM, menos a coluna de Al&iacute;quota %.</p>
+		<h3>
+			4.2. Tabela Progressiva Mensal 2026 (Base)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Faixa</th>
+					<th>
+						Base Mensal (R$)</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						Parcela a Deduzir Mensal (R$)</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1&ordf;</td>
+					<td>
+						At&eacute; R$ 2.428,80</td>
+					<td>
+						0%</td>
+					<td>
+						R$ 0,00</td>
+				</tr>
+				<tr>
+					<td>
+						2&ordf;</td>
+					<td>
+						De R$ 2.428,81 a R$ 2.826,65</td>
+					<td>
+						7,5%</td>
+					<td>
+						R$ 182,16</td>
+				</tr>
+				<tr>
+					<td>
+						3&ordf;</td>
+					<td>
+						De R$ 2.826,66 a R$ 3.751,05</td>
+					<td>
+						15%</td>
+					<td>
+						R$ 394,16</td>
+				</tr>
+				<tr>
+					<td>
+						4&ordf;</td>
+					<td>
+						De R$ 3.751,06 a R$ 4.664,68</td>
+					<td>
+						22,5%</td>
+					<td>
+						R$ 675,49</td>
+				</tr>
+				<tr>
+					<td>
+						5&ordf;</td>
+					<td>
+						Acima de R$ 4.664,68</td>
+					<td>
+						27,5%</td>
+					<td>
+						R$ 908,73</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.3. Tabela Acumulada (Exemplo: NM = 20 meses)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Faixa</th>
+					<th>
+						Base Acumulada (R$)</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						Parcela a Deduzir Acumulada (R$)</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1&ordf;</td>
+					<td>
+						At&eacute; R$ 48.576,00 (2.428,80 &times; 20)</td>
+					<td>
+						0%</td>
+					<td>
+						R$ 0,00</td>
+				</tr>
+				<tr>
+					<td>
+						2&ordf;</td>
+					<td>
+						De R$ 48.576,01 a R$ 56.533,00</td>
+					<td>
+						7,5%</td>
+					<td>
+						R$ 3.643,20 (182,16 &times; 20)</td>
+				</tr>
+				<tr>
+					<td>
+						3&ordf;</td>
+					<td>
+						De R$ 56.533,01 a R$ 75.021,00</td>
+					<td>
+						15%</td>
+					<td>
+						R$ 7.883,20 (394,16 &times; 20)</td>
+				</tr>
+				<tr>
+					<td>
+						4&ordf;</td>
+					<td>
+						De R$ 75.021,01 a R$ 93.293,60</td>
+					<td>
+						22,5%</td>
+					<td>
+						R$ 13.509,80 (675,49 &times; 20)</td>
+				</tr>
+				<tr>
+					<td>
+						5&ordf;</td>
+					<td>
+						Acima de R$ 93.293,60</td>
+					<td>
+						27,5%</td>
+					<td>
+						R$ 18.174,60 (908,73 &times; 20)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.4. F&oacute;rmula do C&aacute;lculo do IRRF sobre RRA</h3>
+		<pre>
+<code>IRRF_RRA = 
+(Base_C&aacute;lculo_RRA &times; Al&iacute;quota_Acumulada) 
+(-) Parcela_a_Deduzir_Acumulada
+
+Onde:
+- Al&iacute;quota_Acumulada e Parcela_a_Deduzir_Acumulada s&atilde;o obtidas da tabela acumulada
+- Tabela_Acumulada = Tabela_Mensal &times; NM</code></pre>
+		<h2>
+			5. Exemplos Pr&aacute;ticos de C&aacute;lculo</h2>
+		<h3>
+			5.1. Exemplo 1: RRA Simples (NM = 20 meses, sem dedu&ccedil;&otilde;es)</h3>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Valor bruto do RRA: R$ 100.000,00</li>
+			<li>
+				NM (n&uacute;mero de meses): 20</li>
+			<li>
+				Dedu&ccedil;&otilde;es: R$ 0,00</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Base de c&aacute;lculo</td>
+					<td>
+						100.000 - 0</td>
+					<td>
+						R$ 100.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						2. Tabela acumulada (NM = 20)</td>
+					<td>
+						Tabela mensal &times; 20</td>
+					<td>
+						Ver tabela acima</td>
+				</tr>
+				<tr>
+					<td>
+						3. Faixa da base (R$ 100.000)</td>
+					<td>
+						Acima de R$ 93.293,60</td>
+					<td>
+						Al&iacute;quota 27,5% / Dedu&ccedil;&atilde;o R$ 18.174,60</td>
+				</tr>
+				<tr>
+					<td>
+						4. IRRF base</td>
+					<td>
+						(100.000 &times; 27,5%) - 18.174,60</td>
+					<td>
+						R$ 9.325,40</td>
+				</tr>
+				<tr>
+					<td>
+						5. <strong>IRRF retido</strong></td>
+					<td>
+						9.325,40</td>
+					<td>
+						<strong>R$ 9.325,40</strong></td>
+				</tr>
+				<tr>
+					<td>
+						6. Al&iacute;quota efetiva</td>
+					<td>
+						9.325,40 / 100.000</td>
+					<td>
+						9,33%</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.2. Exemplo 2: RRA com Dedu&ccedil;&otilde;es (Honor&aacute;rios e Pens&atilde;o)</h3>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Valor bruto do RRA: R$ 80.000,00</li>
+			<li>
+				NM: 15 meses</li>
+			<li>
+				Honor&aacute;rios advocat&iacute;cios: R$ 16.000,00 (20% do valor)</li>
+			<li>
+				Pens&atilde;o aliment&iacute;cia: R$ 5.000,00</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Valor bruto</td>
+					<td>
+						-</td>
+					<td>
+						R$ 80.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						2. (-) Honor&aacute;rios</td>
+					<td>
+						-</td>
+					<td>
+						R$ 16.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						3. (-) Pens&atilde;o aliment&iacute;cia</td>
+					<td>
+						-</td>
+					<td>
+						R$ 5.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						4. Base de c&aacute;lculo</td>
+					<td>
+						80.000 - 16.000 - 5.000</td>
+					<td>
+						R$ 59.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						5. Tabela acumulada (NM = 15)</td>
+					<td>
+						Tabela mensal &times; 15</td>
+					<td>
+						Limites multiplicados por 15</td>
+				</tr>
+				<tr>
+					<td>
+						6. Faixa da base (R$ 59.000)</td>
+					<td>
+						Entre R$ 56.533,01 e R$ 75.021,00</td>
+					<td>
+						Al&iacute;quota 15% / Dedu&ccedil;&atilde;o R$ 5.912,40 (394,16 &times; 15)</td>
+				</tr>
+				<tr>
+					<td>
+						7. IRRF base</td>
+					<td>
+						(59.000 &times; 15%) - 5.912,40</td>
+					<td>
+						R$ 2.937,60</td>
+				</tr>
+				<tr>
+					<td>
+						8. <strong>IRRF retido</strong></td>
+					<td>
+						2.937,60</td>
+					<td>
+						<strong>R$ 2.937,60</strong></td>
+				</tr>
+				<tr>
+					<td>
+						9. Al&iacute;quota efetiva (sobre base)</td>
+					<td>
+						2.937,60 / 59.000</td>
+					<td>
+						4,98%</td>
+				</tr>
+				<tr>
+					<td>
+						10. Al&iacute;quota efetiva (sobre bruto)</td>
+					<td>
+						2.937,60 / 80.000</td>
+					<td>
+						3,67%</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.3. Exemplo 3: Comparativo Exclusivo na Fonte vs. Ajuste Anual</h3>
+		<p>
+			<strong>Cen&aacute;rio:</strong> Contribuinte com renda mensal de R$ 30.000,00 recebe RRA de R$ 100.000,00 (NM = 20).</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Op&ccedil;&atilde;o</th>
+					<th>
+						Base de C&aacute;lculo</th>
+					<th>
+						IRRF</th>
+					<th>
+						Al&iacute;quota Efetiva</th>
+					<th>
+						Entra na Tributa&ccedil;&atilde;o M&iacute;nima?</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Exclusivo na Fonte</strong></td>
+					<td>
+						R$ 100.000,00 (tabela acumulada)</td>
+					<td>
+						R$ 9.325,40</td>
+					<td>
+						9,33%</td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Ajuste Anual</strong></td>
+					<td>
+						R$ 460.000,00 (30k &times; 12) + R$ 100.000,00 = R$ 560.000,00</td>
+					<td>
+						~R$ 126.000,00 (estimado)</td>
+					<td>
+						~22,5%</td>
+					<td>
+						<strong>SIM</strong> (se &gt; R$ 600k)</td>
+				</tr>
+			</tbody>
+		</table>
+		 
+			<p>
+				<strong>Conclus&atilde;o:</strong> Para contribuintes de alta renda, manter o RRA como &quot;exclusivo na fonte&quot; &eacute; geralmente mais vantajoso, pois (i) a al&iacute;quota efetiva &eacute; menor (9,33% vs. 22,5%) e (ii) o valor n&atilde;o entra na base da Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas.</p>
+		 
+		<h2>
+			6. RRA Parcelado</h2>
+		<h3>
+			6.1. Parcelas em Meses Distintos</h3>
+		<p>
+			Quando o RRA &eacute; pago em parcelas em meses distintos, a quantidade de meses (NM) de cada parcela ser&aacute; <strong>proporcional ao valor da parcela em rela&ccedil;&atilde;o ao total</strong>.</p>
+		<h4>
+			F&oacute;rmula:</h4>
+		<pre>
+<code>NM_Parcela = (Valor_Parcela / Valor_Total_RRA) &times; NM_Total</code></pre>
+		<h4>
+			Exemplo:</h4>
+		<ul>
+			<li>
+				RRA total: R$ 100.000,00 (NM = 20)</li>
+			<li>
+				Parcela 1 (Janeiro): R$ 40.000,00 &rarr; NM = (40.000 / 100.000) &times; 20 = 8 meses</li>
+			<li>
+				Parcela 2 (Mar&ccedil;o): R$ 60.000,00 &rarr; NM = (60.000 / 100.000) &times; 20 = 12 meses</li>
+		</ul>
+		<h3>
+			6.2. Parcelas no Mesmo M&ecirc;s</h3>
+		<p>
+			Quando h&aacute; parcelas no mesmo m&ecirc;s, soma-se o valor da parcela atual &agrave;s anteriores para recalcular o imposto, deduzindo-se o que j&aacute; foi retido.</p>
+		<h4>
+			F&oacute;rmula:</h4>
+		<pre>
+<code>IRRF_Devido = IRRF_Calculado_Sobre_Total - IRRF_J&aacute;_Retido_Anteriormente</code></pre>
+		<h2>
+			7. RRA Complementar (Diferen&ccedil;as Apuradas)</h2>
+		<h3>
+			7.1. Conceito</h3>
+		<p>
+			Se houver pagamento complementar (diferen&ccedil;as apuradas posteriormente), o imposto a ser retido corresponder&aacute; &agrave; <strong>diferen&ccedil;a</strong> entre:</p>
+		<ul>
+			<li>
+				O imposto calculado sobre o valor total (original + complementar)</li>
+			<li>
+				O imposto j&aacute; retido anteriormente</li>
+		</ul>
+		<h3>
+			7.2. Diferen&ccedil;as Negativas</h3>
+		<p>
+			Diferen&ccedil;as negativas (quando o c&aacute;lculo sobre o total resulta em imposto menor que o j&aacute; retido) <strong>n&atilde;o s&atilde;o restitu&iacute;das na fonte</strong>. O contribuinte deve solicitar restitui&ccedil;&atilde;o via Declara&ccedil;&atilde;o de Ajuste Anual.</p>
+		<h2>
+			8. Decis&otilde;es Judiciais: Justi&ccedil;a Federal vs. Estadual/Trabalho</h2>
+		<h3>
+			8.1. Justi&ccedil;a Federal (C&oacute;digo 5928)</h3>
+		<ul>
+			<li>
+				<strong>Regra geral:</strong> Reten&ccedil;&atilde;o de 3% sobre o montante pago, sem dedu&ccedil;&otilde;es</li>
+			<li>
+				<strong>Exce&ccedil;&atilde;o (RRA):</strong> Se o pagamento se referir a RRA (anos anteriores), aplica-se a regra do C&oacute;digo 1889 (tabela acumulada), e n&atilde;o a reten&ccedil;&atilde;o de 3%</li>
+		</ul>
+		<h3>
+			8.2. Justi&ccedil;a Estadual ou do Trabalho</h3>
+		<p>
+			Deve-se observar a natureza do rendimento. Se caracterizado como RRA, aplica-se o C&oacute;digo 1889.</p>
+		<h3>
+			8.3. Tabela Comparativa</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Justi&ccedil;a</th>
+					<th>
+						Natureza do Rendimento</th>
+					<th>
+						C&oacute;digo</th>
+					<th>
+						Tributa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Justi&ccedil;a Federal</strong></td>
+					<td>
+						Rendimento do ano corrente</td>
+					<td>
+						5928</td>
+					<td>
+						Reten&ccedil;&atilde;o de 3% (sem dedu&ccedil;&otilde;es)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Justi&ccedil;a Federal</strong></td>
+					<td>
+						RRA (anos anteriores)</td>
+					<td>
+						1889</td>
+					<td>
+						Tabela acumulada (tabela mensal &times; NM)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Justi&ccedil;a Estadual</strong></td>
+					<td>
+						RRA</td>
+					<td>
+						1889</td>
+					<td>
+						Tabela acumulada</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Justi&ccedil;a do Trabalho</strong></td>
+					<td>
+						RRA (sal&aacute;rios atrasados)</td>
+					<td>
+						1889</td>
+					<td>
+						Tabela acumulada</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			9. Prazo e Responsabilidade pelo Recolhimento</h2>
+		<h3>
+			9.1. Prazo de Recolhimento</h3>
+		<p>
+			O IRRF sobre RRA deve ser recolhido at&eacute; o <strong>&uacute;ltimo dia &uacute;til do 2&ordm; dec&ecirc;ndio do m&ecirc;s subsequente</strong> ao m&ecirc;s de ocorr&ecirc;ncia do pagamento.</p>
+		<h4>
+			Exemplo:</h4>
+		<ul>
+			<li>
+				Pagamento em 15/06/2026</li>
+			<li>
+				Prazo de recolhimento: at&eacute; o &uacute;ltimo dia &uacute;til do 2&ordm; dec&ecirc;ndio de julho/2026 (aproximadamente 20/07/2026)</li>
+		</ul>
+		<h3>
+			9.2. Responsabilidade</h3>
+		<ul>
+			<li>
+				<strong>Fonte pagadora:</strong> Pessoa f&iacute;sica ou jur&iacute;dica que efetua o pagamento</li>
+			<li>
+				<strong>Institui&ccedil;&atilde;o financeira deposit&aacute;ria:</strong> No caso de precat&oacute;rios ou RPV (Requisi&ccedil;&atilde;o de Pequeno Valor)</li>
+			<li>
+				<strong>Benefici&aacute;rio:</strong> Caso a fonte pagadora n&atilde;o efetue a reten&ccedil;&atilde;o (responsabilidade subsidi&aacute;ria)</li>
+		</ul>
+		<h2>
+			10. Comprovante de Rendimentos</h2>
+		<h3>
+			10.1. Informa&ccedil;&otilde;es Obrigat&oacute;rias</h3>
+		<p>
+			A fonte pagadora deve fornecer comprovante indicando:</p>
+		<ul>
+			<li>
+				Valor total recebido</li>
+			<li>
+				Quantidade de meses (NM)</li>
+			<li>
+				Imposto retido na fonte</li>
+			<li>
+				Dedu&ccedil;&otilde;es aplicadas (honor&aacute;rios, pens&atilde;o, previd&ecirc;ncia)</li>
+			<li>
+				C&oacute;digo de receita (1889)</li>
+		</ul>
+		<h3>
+			10.2. Utiliza&ccedil;&atilde;o na DAA</h3>
+		<p>
+			Essas informa&ccedil;&otilde;es devem ser utilizadas pelo contribuinte na Declara&ccedil;&atilde;o de Ajuste Anual, na ficha espec&iacute;fica &quot;Rendimentos Recebidos Acumuladamente&quot;.</p>
+		<h2>
+			11. Motor Completo de C&aacute;lculo (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor modular que trata todos os cen&aacute;rios de RRA: c&aacute;lculo simples, com dedu&ccedil;&otilde;es, parcelado, complementar e comparativo (exclusivo vs. ajuste anual).</p>
+		<pre>
+<code># Motor Completo de C&aacute;lculo de RRA 2026 para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import List, Optional
+
+@dataclass
+class DeducoesRRA:
+    &quot;&quot;&quot;Estrutura de dedu&ccedil;&otilde;es espec&iacute;ficas do RRA.&quot;&quot;&quot;
+    honorarios_advocaticios: Decimal = Decimal(&#39;0&#39;)
+    pensao_alimenticia: Decimal = Decimal(&#39;0&#39;)
+    contribuicoes_previdenciarias: Decimal = Decimal(&#39;0&#39;)
+    juros_de_mora: Decimal = Decimal(&#39;0&#39;)  # Isentos
+    
+    def total_deducoes_tributaveis(self) -&gt; Decimal:
+        return (self.honorarios_advocaticios + 
+                self.pensao_alimenticia + 
+                self.contribuicoes_previdenciarias)
+    
+    def total_geral(self) -&gt; Decimal:
+        return self.total_deducoes_tributaveis() + self.juros_de_mora
+
+
+class MotorRRA_2026:
+    &quot;&quot;&quot;Motor completo para c&aacute;lculo de Rendimentos Recebidos Acumuladamente.&quot;&quot;&quot;
+    
+    def __init__(self):
+        # Tabela progressiva mensal 2026
+        self.tabela_mensal = [
+            {&quot;limite&quot;: Decimal(&#39;2428.80&#39;), &quot;aliquota&quot;: Decimal(&#39;0&#39;), &quot;deducao&quot;: Decimal(&#39;0&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;2826.65&#39;), &quot;aliquota&quot;: Decimal(&#39;0.075&#39;), &quot;deducao&quot;: Decimal(&#39;182.16&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;3751.05&#39;), &quot;aliquota&quot;: Decimal(&#39;0.15&#39;), &quot;deducao&quot;: Decimal(&#39;394.16&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;4664.68&#39;), &quot;aliquota&quot;: Decimal(&#39;0.225&#39;), &quot;deducao&quot;: Decimal(&#39;675.49&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;999999999&#39;), &quot;aliquota&quot;: Decimal(&#39;0.275&#39;), &quot;deducao&quot;: Decimal(&#39;908.73&#39;)}
+        ]
+        
+        # Limite Tributa&ccedil;&atilde;o M&iacute;nima Altas Rendas 2026
+        self.limite_tributacao_minima = Decimal(&#39;600000.00&#39;)
+    
+    def _gerar_tabela_acumulada(self, nm: int):
+        &quot;&quot;&quot;Gera a tabela acumulada multiplicando a tabela mensal por NM.&quot;&quot;&quot;
+        tabela_acumulada = []
+        nm_decimal = Decimal(str(nm))
+        
+        for faixa in self.tabela_mensal:
+            faixa_acumulada = {
+                &quot;limite&quot;: faixa[&quot;limite&quot;] * nm_decimal,
+                &quot;aliquota&quot;: faixa[&quot;aliquota&quot;],
+                &quot;deducao&quot;: faixa[&quot;deducao&quot;] * nm_decimal
+            }
+            tabela_acumulada.append(faixa_acumulada)
+        
+        return tabela_acumulada
+    
+    def _calcular_irrf_tabela_acumulada(self, base_calculo: Decimal, nm: int):
+        &quot;&quot;&quot;Aplica a tabela acumulada sobre a base de c&aacute;lculo.&quot;&quot;&quot;
+        tabela_acumulada = self._gerar_tabela_acumulada(nm)
+        base = Decimal(str(base_calculo))
+        
+        for faixa in tabela_acumulada:
+            if base &lt;= faixa[&quot;limite&quot;]:
+                irrf = (base * faixa[&quot;aliquota&quot;]) - faixa[&quot;deducao&quot;]
+                return {
+                    &quot;aliquota&quot;: float(faixa[&quot;aliquota&quot;] * 100),
+                    &quot;deducao_tabela&quot;: float(faixa[&quot;deducao&quot;].quantize(Decimal(&#39;0.01&#39;))),
+                    &quot;irrf_base&quot;: float(max(irrf, Decimal(&#39;0&#39;)).quantize(Decimal(&#39;0.01&#39;))),
+                    &quot;nm&quot;: nm
+                }
+        return {&quot;irrf_base&quot;: 0.0, &quot;aliquota&quot;: 0.0}
+    
+    def calcular_rra_simples(self, valor_bruto: Decimal, nm: int, 
+                             deducoes: DeducoesRRA = None,
+                             opcao_ajuste_anual: bool = False):
+        &quot;&quot;&quot;
+        Calcula IRRF sobre RRA (tributa&ccedil;&atilde;o exclusiva na fonte ou ajuste anual).
+        &quot;&quot;&quot;
+        if deducoes is None:
+            deducoes = DeducoesRRA()
+        
+        bruto = Decimal(str(valor_bruto))
+        
+        # 1. Calcular base de c&aacute;lculo (com dedu&ccedil;&otilde;es espec&iacute;ficas)
+        deducoes_tributaveis = deducoes.total_deducoes_tributaveis()
+        base_calculo = bruto - deducoes_tributaveis
+        base_calculo = max(base_calculo, Decimal(&#39;0&#39;))
+        
+        # 2. Calcular IRRF pela tabela acumulada
+        irrf_info = self._calcular_irrf_tabela_acumulada(base_calculo, nm)
+        
+        # 3. Calcular al&iacute;quota efetiva
+        aliquota_efetiva = (Decimal(str(irrf_info[&quot;irrf_base&quot;])) / base_calculo * 100) if base_calculo &gt; 0 else Decimal(&#39;0&#39;)
+        
+        return {
+            &quot;tipo_rendimento&quot;: &quot;RRA (Rendimentos Recebidos Acumuladamente)&quot;,
+            &quot;codigo_receita&quot;: &quot;1889&quot;,
+            &quot;valor_bruto&quot;: float(bruto),
+            &quot;nm&quot;: nm,
+            &quot;deducoes_tributaveis&quot;: float(deducoes_tributaveis.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;juros_de_mora_isentos&quot;: float(deducoes.juros_de_mora.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;base_calculo&quot;: float(base_calculo.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;aliquota_nominal&quot;: irrf_info[&quot;aliquota&quot;],
+            &quot;deducao_tabela_acumulada&quot;: irrf_info[&quot;deducao_tabela&quot;],
+            &quot;irrf_retido&quot;: irrf_info[&quot;irrf_base&quot;],
+            &quot;aliquota_efetiva&quot;: float(aliquota_efetiva.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;opcao_ajuste_anual&quot;: opcao_ajuste_anual,
+            &quot;entra_tributacao_minima&quot;: opcao_ajuste_anual,
+            &quot;observacao&quot;: &quot;Tributa&ccedil;&atilde;o exclusiva na fonte (n&atilde;o compens&aacute;vel na DAA)&quot; if not opcao_ajuste_anual else &quot;Inclu&iacute;do na base do ajuste anual&quot;
+        }
+    
+    def calcular_rra_parcelado_meses_distintos(self, valor_total: Decimal, nm_total: int,
+                                                 parcelas: List[Decimal],
+                                                 deducoes: DeducoesRRA = None):
+        &quot;&quot;&quot;
+        Calcula IRRF sobre RRA parcelado em meses distintos.
+        O NM de cada parcela &eacute; proporcional ao valor da parcela em rela&ccedil;&atilde;o ao total.
+        &quot;&quot;&quot;
+        if deducoes is None:
+            deducoes = DeducoesRRA()
+        
+        total = Decimal(str(valor_total))
+        resultados_parcelas = []
+        irrf_total = Decimal(&#39;0&#39;)
+        
+        for i, parcela in enumerate(parcelas, 1):
+            parcela_decimal = Decimal(str(parcela))
+            
+            # NM proporcional
+            nm_parcela = int((parcela_decimal / total * Decimal(str(nm_total))).quantize(Decimal(&#39;1&#39;), rounding=ROUND_HALF_UP))
+            nm_parcela = max(nm_parcela, 1)  # M&iacute;nimo 1 m&ecirc;s
+            
+            # Dedu&ccedil;&otilde;es proporcionais
+            proporcao = parcela_decimal / total
+            deducoes_proporcionais = DeducoesRRA(
+                honorarios_advocaticios=deducoes.honorarios_advocaticios * proporcao,
+                pensao_alimenticia=deducoes.pensao_alimenticia * proporcao,
+                contribuicoes_previdenciarias=deducoes.contribuicoes_previdenciarias * proporcao,
+                juros_de_mora=deducoes.juros_de_mora * proporcao
+            )
+            
+            # Calcular IRRF da parcela
+            resultado_parcela = self.calcular_rra_simples(parcela_decimal, nm_parcela, deducoes_proporcionais)
+            resultados_parcelas.append(resultado_parcela)
+            irrf_total += Decimal(str(resultado_parcela[&quot;irrf_retido&quot;]))
+        
+        return {
+            &quot;tipo_rendimento&quot;: &quot;RRA PARCELADO (meses distintos)&quot;,
+            &quot;valor_total&quot;: float(total),
+            &quot;nm_total&quot;: nm_total,
+            &quot;numero_parcelas&quot;: len(parcelas),
+            &quot;parcelas&quot;: resultados_parcelas,
+            &quot;irrf_total_retido&quot;: float(irrf_total.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;aliquota_efetiva_total&quot;: float((irrf_total / total * 100).quantize(Decimal(&#39;0.01&#39;))) if total &gt; 0 else 0.0
+        }
+    
+    def calcular_rra_complementar(self, valor_original: Decimal, valor_complementar: Decimal,
+                                   nm: int, irrf_ja_retido: Decimal,
+                                   deducoes: DeducoesRRA = None):
+        &quot;&quot;&quot;
+        Calcula IRRF sobre RRA complementar (diferen&ccedil;as apuradas posteriormente).
+        &quot;&quot;&quot;
+        if deducoes is None:
+            deducoes = DeducoesRRA()
+        
+        original = Decimal(str(valor_original))
+        complementar = Decimal(str(valor_complementar))
+        valor_total = original + complementar
+        
+        # Calcular IRRF sobre o total
+        resultado_total = self.calcular_rra_simples(valor_total, nm, deducoes)
+        irrf_sobre_total = Decimal(str(resultado_total[&quot;irrf_retido&quot;]))
+        
+        # IRRF a reter = IRRF sobre total - IRRF j&aacute; retido
+        irrf_a_reter = irrf_sobre_total - Decimal(str(irrf_ja_retido))
+        
+        # Se diferen&ccedil;a negativa, n&atilde;o restitui na fonte
+        restituicao_na_fonte = False
+        if irrf_a_reter &lt; 0:
+            restituicao_na_fonte = True
+            irrf_a_reter = Decimal(&#39;0&#39;)
+        
+        return {
+            &quot;tipo_rendimento&quot;: &quot;RRA COMPLEMENTAR&quot;,
+            &quot;valor_original&quot;: float(original),
+            &quot;valor_complementar&quot;: float(complementar),
+            &quot;valor_total&quot;: float(valor_total),
+            &quot;nm&quot;: nm,
+            &quot;irrf_sobre_total&quot;: float(irrf_sobre_total.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;irrf_ja_retido&quot;: float(Decimal(str(irrf_ja_retido))),
+            &quot;irrf_a_reter_complementar&quot;: float(irrf_a_reter.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;restituicao_na_fonte&quot;: restituicao_na_fonte,
+            &quot;observacao&quot;: &quot;Diferen&ccedil;a negativa n&atilde;o restitu&iacute;da na fonte. Solicitar restitui&ccedil;&atilde;o na DAA.&quot; if restituicao_na_fonte else &quot;Complemento tributado normalmente&quot;
+        }
+    
+    def comparar_exclusivo_vs_ajuste_anual(self, valor_rra: Decimal, nm: int,
+                                            renda_mensal_outros_rendimentos: Decimal,
+                                            deducoes: DeducoesRRA = None):
+        &quot;&quot;&quot;
+        Compara tributa&ccedil;&atilde;o exclusiva na fonte vs. ajuste anual para RRA.
+        &quot;&quot;&quot;
+        if deducoes is None:
+            deducoes = DeducoesRRA()
+        
+        rra = Decimal(str(valor_rra))
+        renda_mensal = Decimal(str(renda_mensal_outros_rendimentos))
+        
+        # 1. Exclusivo na fonte
+        resultado_exclusivo = self.calcular_rra_simples(rra, nm, deducoes, opcao_ajuste_anual=False)
+        
+        # 2. Ajuste anual (simplificado)
+        renda_anual_outros = renda_mensal * Decimal(&#39;12&#39;)
+        base_ajuste_anual = renda_anual_outros + rra - deducoes.total_deducoes_tributaveis()
+        
+        # Aplicar tabela progressiva anual (simplificada - na pr&aacute;tica seria mais complexo)
+        # Para compara&ccedil;&atilde;o, usamos a tabela mensal multiplicada por 12
+        irrf_ajuste_anual_info = self._calcular_irrf_tabela_acumulada(base_ajuste_anual, 12)
+        irrf_ajuste_anual = Decimal(str(irrf_ajuste_anual_info[&quot;irrf_base&quot;]))
+        
+        # Verificar se entra na Tributa&ccedil;&atilde;o M&iacute;nima
+        entra_tributacao_minima = base_ajuste_anual &gt; self.limite_tributacao_minima
+        
+        economia = irrf_ajuste_anual - Decimal(str(resultado_exclusivo[&quot;irrf_retido&quot;]))
+        
+        return {
+            &quot;valor_rra&quot;: float(rra),
+            &quot;nm&quot;: nm,
+            &quot;renda_anual_outros&quot;: float(renda_anual_outros),
+            &quot;exclusivo_na_fonte&quot;: {
+                &quot;irrf_retido&quot;: resultado_exclusivo[&quot;irrf_retido&quot;],
+                &quot;aliquota_efetiva&quot;: resultado_exclusivo[&quot;aliquota_efetiva&quot;],
+                &quot;entra_tributacao_minima&quot;: False
+            },
+            &quot;ajuste_anual&quot;: {
+                &quot;base_calculo&quot;: float(base_ajuste_anual.quantize(Decimal(&#39;0.01&#39;))),
+                &quot;irrf_estimado&quot;: float(irrf_ajuste_anual.quantize(Decimal(&#39;0.01&#39;))),
+                &quot;aliquota_efetiva_estimada&quot;: float((irrf_ajuste_anual / base_ajuste_anual * 100).quantize(Decimal(&#39;0.01&#39;))) if base_ajuste_anual &gt; 0 else 0.0,
+                &quot;entra_tributacao_minima&quot;: entra_tributacao_minima
+            },
+            &quot;economia_exclusivo&quot;: float(economia.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;recomendacao&quot;: &quot;EXCLUSIVO NA FONTE&quot; if economia &gt; 0 else &quot;AJUSTE ANUAL&quot;,
+            &quot;observacao&quot;: &quot;Manter como exclusivo na fonte para evitar Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas&quot; if entra_tributacao_minima else &quot;Comparar al&iacute;quotas efetivas&quot;
+        }
+    
+    def validar_decisao_judicial(self, tipo_justica: str, natureza_rendimento: str,
+                                  valor_bruto: Decimal, nm: int = None):
+        &quot;&quot;&quot;
+        Valida o tratamento tribut&aacute;rio de decis&atilde;o judicial (Justi&ccedil;a Federal, Estadual, Trabalho).
+        &quot;&quot;&quot;
+        valor = Decimal(str(valor_bruto))
+        
+        if tipo_justica.upper() == &quot;FEDERAL&quot;:
+            if natureza_rendimento.upper() == &quot;RRA&quot;:
+                # Aplica regra do C&oacute;digo 1889
+                return {
+                    &quot;tipo_justica&quot;: &quot;Justi&ccedil;a Federal&quot;,
+                    &quot;natureza&quot;: &quot;RRA (anos anteriores)&quot;,
+                    &quot;codigo_receita&quot;: &quot;1889&quot;,
+                    &quot;tributacao&quot;: &quot;Tabela acumulada (tabela mensal &times; NM)&quot;,
+                    &quot;nm&quot;: nm,
+                    &quot;retencao_3_porc&quot;: False,
+                    &quot;observacao&quot;: &quot;RRA tributado pela tabela acumulada, n&atilde;o pela reten&ccedil;&atilde;o de 3%&quot;
+                }
+            else:
+                # Reten&ccedil;&atilde;o de 3%
+                irrf = valor * Decimal(&#39;0.03&#39;)
+                return {
+                    &quot;tipo_justica&quot;: &quot;Justi&ccedil;a Federal&quot;,
+                    &quot;natureza&quot;: &quot;Rendimento do ano corrente&quot;,
+                    &quot;codigo_receita&quot;: &quot;5928&quot;,
+                    &quot;tributacao&quot;: &quot;Reten&ccedil;&atilde;o de 3% sobre o montante&quot;,
+                    &quot;irrf_retido&quot;: float(irrf.quantize(Decimal(&#39;0.01&#39;))),
+                    &quot;retencao_3_porc&quot;: True,
+                    &quot;observacao&quot;: &quot;Sem dedu&ccedil;&otilde;es permitidas&quot;
+                }
+        
+        elif tipo_justica.upper() in [&quot;ESTADUAL&quot;, &quot;TRABALHO&quot;]:
+            if natureza_rendimento.upper() == &quot;RRA&quot;:
+                return {
+                    &quot;tipo_justica&quot;: f&quot;Justi&ccedil;a {tipo_justica.title()}&quot;,
+                    &quot;natureza&quot;: &quot;RRA&quot;,
+                    &quot;codigo_receita&quot;: &quot;1889&quot;,
+                    &quot;tributacao&quot;: &quot;Tabela acumulada (tabela mensal &times; NM)&quot;,
+                    &quot;nm&quot;: nm,
+                    &quot;observacao&quot;: &quot;Aplicar regra do C&oacute;digo 1889&quot;
+                }
+            else:
+                return {
+                    &quot;tipo_justica&quot;: f&quot;Justi&ccedil;a {tipo_justica.title()}&quot;,
+                    &quot;natureza&quot;: natureza_rendimento,
+                    &quot;codigo_receita&quot;: &quot;Vari&aacute;vel&quot;,
+                    &quot;tributacao&quot;: &quot;Conforme natureza do rendimento&quot;,
+                    &quot;observacao&quot;: &quot;Verificar natureza espec&iacute;fica&quot;
+                }
+        
+        return {&quot;erro&quot;: &quot;Tipo de justi&ccedil;a n&atilde;o reconhecido&quot;}
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorRRA_2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: RRA SIMPLES (R$ 100.000, NM = 20)&quot;)
+print(&quot;=&quot; * 80)
+r1 = motor.calcular_rra_simples(100000.00, 20)
+print(f&quot;Valor bruto: R$ {r1[&#39;valor_bruto&#39;]:.2f}&quot;)
+print(f&quot;NM: {r1[&#39;nm&#39;]} meses&quot;)
+print(f&quot;Base c&aacute;lculo: R$ {r1[&#39;base_calculo&#39;]:.2f}&quot;)
+print(f&quot;Al&iacute;quota nominal: {r1[&#39;aliquota_nominal&#39;]}%&quot;)
+print(f&quot;Dedu&ccedil;&atilde;o tabela acumulada: R$ {r1[&#39;deducao_tabela_acumulada&#39;]:.2f}&quot;)
+print(f&quot;IRRF RETIDO: R$ {r1[&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;Al&iacute;quota efetiva: {r1[&#39;aliquota_efetiva&#39;]}%&quot;)
+print(f&quot;Entra Tributa&ccedil;&atilde;o M&iacute;nima: {r1[&#39;entra_tributacao_minima&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: RRA COM DEDU&Ccedil;&Otilde;ES (Honor&aacute;rios + Pens&atilde;o)&quot;)
+print(&quot;=&quot; * 80)
+deducoes2 = DeducoesRRA(
+    honorarios_advocaticios=Decimal(&#39;16000.00&#39;),
+    pensao_alimenticia=Decimal(&#39;5000.00&#39;)
+)
+r2 = motor.calcular_rra_simples(80000.00, 15, deducoes2)
+print(f&quot;Valor bruto: R$ {r2[&#39;valor_bruto&#39;]:.2f}&quot;)
+print(f&quot;Dedu&ccedil;&otilde;es tribut&aacute;veis: R$ {r2[&#39;deducoes_tributaveis&#39;]:.2f}&quot;)
+print(f&quot;Base c&aacute;lculo: R$ {r2[&#39;base_calculo&#39;]:.2f}&quot;)
+print(f&quot;IRRF RETIDO: R$ {r2[&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;Al&iacute;quota efetiva (sobre base): {r2[&#39;aliquota_efetiva&#39;]}%&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: RRA PARCELADO (3 parcelas em meses distintos)&quot;)
+print(&quot;=&quot; * 80)
+parcelas = [Decimal(&#39;40000.00&#39;), Decimal(&#39;30000.00&#39;), Decimal(&#39;30000.00&#39;)]
+r3 = motor.calcular_rra_parcelado_meses_distintos(100000.00, 20, parcelas)
+print(f&quot;Valor total: R$ {r3[&#39;valor_total&#39;]:.2f}&quot;)
+print(f&quot;NM total: {r3[&#39;nm_total&#39;]} meses&quot;)
+print(f&quot;N&uacute;mero de parcelas: {r3[&#39;numero_parcelas&#39;]}&quot;)
+for i, p in enumerate(r3[&#39;parcelas&#39;], 1):
+    print(f&quot;  Parcela {i}: R$ {p[&#39;valor_bruto&#39;]:.2f} (NM={p[&#39;nm&#39;]}) &rarr; IRRF: R$ {p[&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;IRRF TOTAL RETIDO: R$ {r3[&#39;irrf_total_retido&#39;]:.2f}&quot;)
+print(f&quot;Al&iacute;quota efetiva total: {r3[&#39;aliquota_efetiva_total&#39;]}%&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 4: RRA COMPLEMENTAR (Diferen&ccedil;a apurada)&quot;)
+print(&quot;=&quot; * 80)
+r4 = motor.calcular_rra_complementar(
+    valor_original=80000.00,
+    valor_complementar=20000.00,
+    nm=20,
+    irrf_ja_retido=7500.00
+)
+print(f&quot;Valor original: R$ {r4[&#39;valor_original&#39;]:.2f}&quot;)
+print(f&quot;Valor complementar: R$ {r4[&#39;valor_complementar&#39;]:.2f}&quot;)
+print(f&quot;Valor total: R$ {r4[&#39;valor_total&#39;]:.2f}&quot;)
+print(f&quot;IRRF sobre total: R$ {r4[&#39;irrf_sobre_total&#39;]:.2f}&quot;)
+print(f&quot;IRRF j&aacute; retido: R$ {r4[&#39;irrf_ja_retido&#39;]:.2f}&quot;)
+print(f&quot;IRRF A RETER (complementar): R$ {r4[&#39;irrf_a_reter_complementar&#39;]:.2f}&quot;)
+print(f&quot;Observa&ccedil;&atilde;o: {r4[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 5: COMPARATIVO EXCLUSIVO vs. AJUSTE ANUAL&quot;)
+print(&quot;=&quot; * 80)
+r5 = motor.comparar_exclusivo_vs_ajuste_anual(
+    valor_rra=100000.00,
+    nm=20,
+    renda_mensal_outros_rendimentos=30000.00
+)
+print(f&quot;Valor RRA: R$ {r5[&#39;valor_rra&#39;]:.2f}&quot;)
+print(f&quot;Renda anual outros rendimentos: R$ {r5[&#39;renda_anual_outros&#39;]:.2f}&quot;)
+print(f&quot;\nEXCLUSIVO NA FONTE:&quot;)
+print(f&quot;  IRRF retido: R$ {r5[&#39;exclusivo_na_fonte&#39;][&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;  Al&iacute;quota efetiva: {r5[&#39;exclusivo_na_fonte&#39;][&#39;aliquota_efetiva&#39;]}%&quot;)
+print(f&quot;  Entra Tributa&ccedil;&atilde;o M&iacute;nima: {r5[&#39;exclusivo_na_fonte&#39;][&#39;entra_tributacao_minima&#39;]}&quot;)
+print(f&quot;\nAJUSTE ANUAL:&quot;)
+print(f&quot;  Base c&aacute;lculo: R$ {r5[&#39;ajuste_anual&#39;][&#39;base_calculo&#39;]:.2f}&quot;)
+print(f&quot;  IRRF estimado: R$ {r5[&#39;ajuste_anual&#39;][&#39;irrf_estimado&#39;]:.2f}&quot;)
+print(f&quot;  Al&iacute;quota efetiva estimada: {r5[&#39;ajuste_anual&#39;][&#39;aliquota_efetiva_estimada&#39;]}%&quot;)
+print(f&quot;  Entra Tributa&ccedil;&atilde;o M&iacute;nima: {r5[&#39;ajuste_anual&#39;][&#39;entra_tributacao_minima&#39;]}&quot;)
+print(f&quot;\nEconomia (Exclusivo - Ajuste): R$ {r5[&#39;economia_exclusivo&#39;]:.2f}&quot;)
+print(f&quot;RECOMENDA&Ccedil;&Atilde;O: {r5[&#39;recomendacao&#39;]}&quot;)
+print(f&quot;Observa&ccedil;&atilde;o: {r5[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 6: DECIS&Atilde;O JUDICIAL - JUSTI&Ccedil;A FEDERAL (RRA)&quot;)
+print(&quot;=&quot; * 80)
+r6 = motor.validar_decisao_judicial(&quot;FEDERAL&quot;, &quot;RRA&quot;, 100000.00, 20)
+print(f&quot;Tipo de Justi&ccedil;a: {r6[&#39;tipo_justica&#39;]}&quot;)
+print(f&quot;Natureza: {r6[&#39;natureza&#39;]}&quot;)
+print(f&quot;C&oacute;digo Receita: {r6[&#39;codigo_receita&#39;]}&quot;)
+print(f&quot;Tributa&ccedil;&atilde;o: {r6[&#39;tributacao&#39;]}&quot;)
+print(f&quot;NM: {r6[&#39;nm&#39;]}&quot;)
+print(f&quot;Reten&ccedil;&atilde;o 3%: {r6[&#39;retencao_3_porc&#39;]}&quot;)
+print(f&quot;Observa&ccedil;&atilde;o: {r6[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 7: DECIS&Atilde;O JUDICIAL - JUSTI&Ccedil;A FEDERAL (Ano Corrente)&quot;)
+print(&quot;=&quot; * 80)
+r7 = motor.validar_decisao_judicial(&quot;FEDERAL&quot;, &quot;Ano Corrente&quot;, 50000.00)
+print(f&quot;Tipo de Justi&ccedil;a: {r7[&#39;tipo_justica&#39;]}&quot;)
+print(f&quot;Natureza: {r7[&#39;natureza&#39;]}&quot;)
+print(f&quot;C&oacute;digo Receita: {r7[&#39;codigo_receita&#39;]}&quot;)
+print(f&quot;Tributa&ccedil;&atilde;o: {r7[&#39;tributacao&#39;]}&quot;)
+print(f&quot;IRRF retido (3%): R$ {r7[&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;Observa&ccedil;&atilde;o: {r7[&#39;observacao&#39;]}&quot;)</code></pre>
+		<h2>
+			12. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Tabela acumulada n&atilde;o multiplicada por NM</strong></td>
+					<td>
+						Motor deve multiplicar tabela mensal por NM antes de aplicar.</td>
+					<td>
+						IRRF retido a maior; passivo para o benefici&aacute;rio.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dedu&ccedil;&otilde;es espec&iacute;ficas n&atilde;o aplicadas</strong></td>
+					<td>
+						Permitir dedu&ccedil;&atilde;o de honor&aacute;rios advocat&iacute;cios, pens&atilde;o aliment&iacute;cia e contribui&ccedil;&otilde;es previdenci&aacute;rias.</td>
+					<td>
+						Base de c&aacute;lculo inflada; reten&ccedil;&atilde;o excessiva.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Juros de mora tributados</strong></td>
+					<td>
+						Trava: juros de mora s&atilde;o isentos (n&atilde;o integram base de c&aacute;lculo).</td>
+					<td>
+						Reten&ccedil;&atilde;o indevida; passivo para o benefici&aacute;rio.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>RRA da Justi&ccedil;a Federal tributado a 3%</strong></td>
+					<td>
+						Se natureza = RRA, aplicar C&oacute;digo 1889 (tabela acumulada), n&atilde;o reten&ccedil;&atilde;o de 3%.</td>
+					<td>
+						Reten&ccedil;&atilde;o incorreta; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>RRA parcelado com NM fixo</strong></td>
+					<td>
+						Motor deve calcular NM proporcional para cada parcela (meses distintos).</td>
+					<td>
+						Base de c&aacute;lculo distorcida; reten&ccedil;&atilde;o incorreta.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>RRA complementar sem dedu&ccedil;&atilde;o do j&aacute; retido</strong></td>
+					<td>
+						Motor deve calcular IRRF sobre total e subtrair IRRF j&aacute; retido.</td>
+					<td>
+						Bitributa&ccedil;&atilde;o; passivo para o benefici&aacute;rio.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Op&ccedil;&atilde;o ajuste anual n&atilde;o documentada</strong></td>
+					<td>
+						Exigir termo de op&ccedil;&atilde;o irretrat&aacute;vel assinado pelo contribuinte.</td>
+					<td>
+						Contesta&ccedil;&atilde;o da op&ccedil;&atilde;o; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas n&atilde;o considerada</strong></td>
+					<td>
+						Alertar contribuinte: RRA exclusivo na fonte N&Atilde;O entra na base da Tributa&ccedil;&atilde;o M&iacute;nima.</td>
+					<td>
+						Contribuinte opta por ajuste anual e aciona tributa&ccedil;&atilde;o m&iacute;nima indevidamente.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Uso de float em vez de Decimal</strong></td>
+					<td>
+						Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+					<td>
+						Erros de centavos acumulados; diverg&ecirc;ncia na DIRF.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			13. Fluxograma Decis&oacute;rio: C&aacute;lculo de RRA no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Recebimento de Rendimento Acumulado (Anos Anteriores)
+│
+├─► Identificar Natureza do Rendimento:
+│   │
+│   ├─► &Eacute; RRA (rendimentos de anos anteriores)?
+│   │   └─► SIM &rarr; Prosseguir para c&aacute;lculo de RRA (C&oacute;digo 1889)
+│   │
+│   └─► &Eacute; rendimento do ano corrente?
+│       └─► SIM &rarr; Tributa&ccedil;&atilde;o normal (tabela progressiva mensal)
+│
+├─► Verificar Origem do RRA:
+│   │
+│   ├─► Justi&ccedil;a Federal?
+│   │   ├─► SIM &rarr; Aplicar C&oacute;digo 1889 (tabela acumulada)
+│   │   │       └─► N&Atilde;O aplicar reten&ccedil;&atilde;o de 3%
+│   │   └─► N&Atilde;O &rarr; Prosseguir
+│   │
+│   ├─► Justi&ccedil;a Estadual ou do Trabalho?
+│   │   └─► SIM &rarr; Aplicar C&oacute;digo 1889 (tabela acumulada)
+│   │
+│   └─► Fonte pagadora privada?
+│       └─► SIM &rarr; Aplicar C&oacute;digo 1889 (tabela acumulada)
+│
+├─► Calcular Base de C&aacute;lculo:
+│   │
+│   ├─► Valor bruto do RRA
+│   ├─► (-) Honor&aacute;rios advocat&iacute;cios (proporcionais)
+│   ├─► (-) Pens&atilde;o aliment&iacute;cia (judicial)
+│   ├─► (-) Contribui&ccedil;&otilde;es previdenci&aacute;rias
+│   └─► (-) Juros de mora (ISENTOS)
+│
+├─► Identificar NM (N&uacute;mero de Meses):
+│   │
+│   ├─► RRA pago integralmente?
+│   │   └─► SIM &rarr; NM = total de meses a que se refere
+│   │
+│   ├─► RRA parcelado (meses distintos)?
+│   │   └─► SIM &rarr; NM de cada parcela = proporcional ao valor
+│   │
+│   └─► RRA parcelado (mesmo m&ecirc;s)?
+│       └─► SIM &rarr; Somar parcelas; recalcular; deduzir j&aacute; retido
+│
+├─► Gerar Tabela Acumulada:
+│   │
+│   └─► Tabela_Acumulada = Tabela_Mensal &times; NM
+│
+├─► Aplicar Tabela Acumulada:
+│   │
+│   ├─► Identificar faixa da base de c&aacute;lculo
+│   ├─► IRRF = (Base &times; Al&iacute;quota_Acumulada) - Dedu&ccedil;&atilde;o_Acumulada
+│   └─► Resultado: IRRF retido na fonte
+│
+├─► Verificar Op&ccedil;&atilde;o do Contribuinte:
+│   │
+│   ├─► Optou por Tributa&ccedil;&atilde;o Exclusiva na Fonte?
+│   │   ├─► SIM &rarr; Manter IRRF retido
+│   │   │       └─► N&Atilde;O entra na base da Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas
+│   │   │
+│   │   └─► Optou por Ajuste Anual?
+│   │       ├─► SIM &rarr; Somar RRA aos demais rendimentos na DAA
+│   │       │       └─► ENTRA na base da Tributa&ccedil;&atilde;o M&iacute;nima (se &gt; R$ 600k/ano)
+│   │       └─► Exigir termo de op&ccedil;&atilde;o irretrat&aacute;vel assinado
+│
+├─► Verificar RRA Complementar:
+│   │
+│   ├─► H&aacute; pagamento complementar (diferen&ccedil;as apuradas)?
+│   │   ├─► SIM &rarr; Calcular IRRF sobre total (original + complementar)
+│   │   │       ├─► IRRF a reter = IRRF_total - IRRF_j&aacute;_retido
+│   │   │       └─► Se diferen&ccedil;a negativa: N&Atilde;O restituir na fonte
+│   │   │
+│   │   └─► N&Atilde;O &rarr; Prosseguir
+│
+├─► Gerar Comprovante de Rendimentos:
+│   │
+│   ├─► Valor total recebido
+│   ├─► NM (n&uacute;mero de meses)
+│   ├─► Dedu&ccedil;&otilde;es aplicadas
+│   ├─► IRRF retido na fonte
+│   └─► C&oacute;digo de receita (1889)
+│
+├─► Transmitir ao eSocial / DIRF:
+│   │
+│   ├─► C&oacute;digo 1889 (RRA)
+│   ├─► Valor bruto, dedu&ccedil;&otilde;es, IRRF retido
+│   └─► NM informado
+│
+└─► FIM: RRA processado com tributa&ccedil;&atilde;o correta</code></pre>
+		<h2>
+			14. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>Lei n&ordm; 7.713/1988 (Art. 12-A):</strong> Regime de compet&ecirc;ncia para RRA; tabela progressiva multiplicada por NM.</li>
+			<li>
+				<strong>IN RFB n&ordm; 1.500/2014 (Arts. 6&ordm; a 12):</strong> Regulamenta&ccedil;&atilde;o do c&aacute;lculo de RRA; dedu&ccedil;&otilde;es permitidas.</li>
+			<li>
+				<strong>Lei n&ordm; 15.270/2025 (Art. 5&ordm;):</strong> Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas; exclus&atilde;o de RRA exclusivo na fonte.</li>
+			<li>
+				<strong>IN RFB n&ordm; 2.223/2025:</strong> Nova tabela progressiva aplic&aacute;vel a RRA (vig&ecirc;ncia 2026).</li>
+			<li>
+				<strong>Lei n&ordm; 10.865/2004:</strong> Isen&ccedil;&atilde;o de IR sobre juros de mora.</li>
+		</ul>
+		<h2>
+			15. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Lei 7.713/1988 (Art. 12-A)</td>
+					<td>
+						https://www.planalto.gov.br/ccivil_03/leis/l7713.htm</td>
+				</tr>
+				<tr>
+					<td>
+						IN RFB 1.500/2014 (RRA)</td>
+					<td>
+						https://www.gov.br/receitafederal/pt-br/assuntos/legislacao/instrucoes-normativas/2014/in-rfb-1500-2014</td>
+				</tr>
+				<tr>
+					<td>
+						Receita Federal - IRRF</td>
+					<td>
+						https://www.gov.br/receitafederal/pt-br/assuntos/irpf</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Manual T&eacute;cnico</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			16. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		 
+			<p>
+				Os Rendimentos Recebidos Acumuladamente (RRA) representam um dos c&aacute;lculos mais complexos do IRRF, exigindo um motor de c&aacute;lculo <strong>modular, preciso e audit&aacute;vel</strong>. A multiplica&ccedil;&atilde;o da tabela progressiva pelo NM (n&uacute;mero de meses) &eacute; o cora&ccedil;&atilde;o do c&aacute;lculo, e um erro nessa etapa gera reten&ccedil;&otilde;es incorretas (a maior ou a menor).</p>
+			<p>
+				Para o ERP SaaS, recomenda-se:</p>
+			<ol>
+				<li>
+					<strong>Implementar a tabela acumulada</strong>: multiplicar tabela mensal por NM antes de aplicar sobre a base de c&aacute;lculo.</li>
+				<li>
+					<strong>Permitir dedu&ccedil;&otilde;es espec&iacute;ficas</strong>: honor&aacute;rios advocat&iacute;cios, pens&atilde;o aliment&iacute;cia, contribui&ccedil;&otilde;es previdenci&aacute;rias.</li>
+				<li>
+					<strong>Tratar juros de mora como isentos</strong>: n&atilde;o integram a base de c&aacute;lculo.</li>
+				<li>
+					<strong>Diferenciar Justi&ccedil;a Federal (RRA vs. ano corrente)</strong>: RRA usa C&oacute;digo 1889; ano corrente usa reten&ccedil;&atilde;o de 3%.</li>
+				<li>
+					<strong>Calcular NM proporcional</strong> para RRA parcelado em meses distintos.</li>
+				<li>
+					<strong>Oferecer comparativo Exclusivo vs. Ajuste Anual</strong>: alertar sobre impacto na Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas.</li>
+				<li>
+					<strong>Usar precis&atilde;o decimal absoluta</strong> para evitar erros de centavos.</li>
+				<li>
+					<strong>Gerar comprovante audit&aacute;vel</strong> com NM, dedu&ccedil;&otilde;es e IRRF retido.</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina o c&aacute;lculo de RRA entrega ao cliente n&atilde;o apenas uma reten&ccedil;&atilde;o correta, mas uma <strong>otimiza&ccedil;&atilde;o tribut&aacute;ria</strong> que pode representar economia significativa (especialmente para contribuintes de alta renda que optam por manter o RRA como exclusivo na fonte, evitando a Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas).</p>
+		 
+		<h2>
+			17. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>RRA</strong></dt>
+			<dd>
+				Rendimentos Recebidos Acumuladamente. Rendimentos de anos-calend&aacute;rio anteriores pagos de forma acumulada.</dd>
+			<dt>
+				<strong>NM (N&uacute;mero de Meses)</strong></dt>
+			<dd>
+				N&uacute;mero de meses a que se referem os rendimentos acumulados. Usado para multiplicar a tabela progressiva mensal.</dd>
+			<dt>
+				<strong>Tabela Acumulada</strong></dt>
+			<dd>
+				Tabela progressiva mensal multiplicada pelo NM, usada para calcular o IRRF sobre RRA.</dd>
+			<dt>
+				<strong>Tributa&ccedil;&atilde;o Exclusiva na Fonte</strong></dt>
+			<dd>
+				Regime em que o IRRF &eacute; retido no recebimento e n&atilde;o &eacute; compens&aacute;vel na Declara&ccedil;&atilde;o de Ajuste Anual.</dd>
+			<dt>
+				<strong>Ajuste Anual</strong></dt>
+			<dd>
+				Op&ccedil;&atilde;o de incluir o RRA na base de c&aacute;lculo da Declara&ccedil;&atilde;o de Ajuste Anual, somando-o aos demais rendimentos.</dd>
+			<dt>
+				<strong>Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas</strong></dt>
+			<dd>
+				Al&iacute;quota efetiva m&iacute;nima de 10% para contribuintes com renda anual superior a R$ 600.000,00 (Lei 15.270/2025).</dd>
+			<dt>
+				<strong>Honor&aacute;rios Advocat&iacute;cios</strong></dt>
+			<dd>
+				Despesas com advogado dedut&iacute;veis da base de c&aacute;lculo do RRA (proporcionais aos rendimentos tribut&aacute;veis).</dd>
+			<dt>
+				<strong>Juros de Mora</strong></dt>
+			<dd>
+				Valores pagos como compensa&ccedil;&atilde;o por atraso no pagamento. Isentos de IRRF.</dd>
+			<dt>
+				<strong>Precat&oacute;rio</strong></dt>
+			<dd>
+				Requisi&ccedil;&atilde;o de pagamento expedida pela Justi&ccedil;a para que a Fazenda P&uacute;blica pague d&iacute;vida de pequeno, m&eacute;dio ou grande valor.</dd>
+			<dt>
+				<strong>RPV (Requisi&ccedil;&atilde;o de Pequeno Valor)</strong></dt>
+			<dd>
+				Requisi&ccedil;&atilde;o de pagamento de pequeno valor, expedida pela Justi&ccedil;a contra a Fazenda P&uacute;blica.</dd>
+			<dt>
+				<strong>C&oacute;digo 1889</strong></dt>
+			<dd>
+				C&oacute;digo de receita para Rendimentos Recebidos Acumuladamente na DIRF e eSocial.</dd>
+			<dt>
+				<strong>C&oacute;digo 5928</strong></dt>
+			<dd>
+				C&oacute;digo de receita para rendimentos pagos por Justi&ccedil;a Federal (reten&ccedil;&atilde;o de 3% para ano corrente).</dd>
+		</dl>
+		<h2>
+			18. Conclus&atilde;o</h2>
+		<p>
+			Os Rendimentos Recebidos Acumuladamente (RRA) representam um dos c&aacute;lculos mais complexos do IRRF, exigindo um motor de c&aacute;lculo <strong>modular, preciso e audit&aacute;vel</strong>. A multiplica&ccedil;&atilde;o da tabela progressiva pelo NM, as dedu&ccedil;&otilde;es espec&iacute;ficas (honor&aacute;rios, pens&atilde;o, previd&ecirc;ncia), a isen&ccedil;&atilde;o de juros de mora e a op&ccedil;&atilde;o entre tributa&ccedil;&atilde;o exclusiva na fonte ou ajuste anual s&atilde;o os pilares que sustentam a conformidade legal.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar essas regras significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar autua&ccedil;&otilde;es da Receita Federal</strong> (multas de 75% a 150%)</li>
+			<li>
+				<strong>Otimizar a carga tribut&aacute;ria dos contribuintes</strong> (especialmente para alta renda)</li>
+			<li>
+				<strong>Garantir conformidade com o eSocial e DIRF</strong></li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ul>
+		 
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem contribuintes com a&ccedil;&otilde;es judiciais (trabalhista, previdenci&aacute;ria, fiscal), a parametriza&ccedil;&atilde;o do motor de RRA no ERP SaaS &eacute; um dos investimentos de maior retorno. Um sistema que (i) multiplica a tabela progressiva pelo NM com precis&atilde;o decimal, (ii) permite dedu&ccedil;&otilde;es espec&iacute;ficas, (iii) trata juros de mora como isentos, (iv) diferencia Justi&ccedil;a Federal (RRA vs. ano corrente), e (v) oferece comparativo Exclusivo vs. Ajuste Anual com alerta sobre Tributa&ccedil;&atilde;o M&iacute;nima de Altas Rendas, transforma o contador em um verdadeiro <strong>consultor de otimiza&ccedil;&atilde;o tribut&aacute;ria</strong> para seus clientes. Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</p>
+		 
+
+
+
+</div>
+
+{% endblock titudos %}

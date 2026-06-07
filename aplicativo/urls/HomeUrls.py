@@ -1,8 +1,10 @@
-
-#dirprojeto\aplicativo\urls\HomeUrls.py
+#dirprojeto\aplicativo\urls\Assunto01Urls.py
 from django.urls import path
-from aplicativo.views.HomeView import home_view
+from aplicativo.views.HomeView import HomeView
+
+app_name = 'home'
+
 
 urlpatterns = [
-    path('', home_view),
+    path('home/', HomeView.as_view(), name='home'),
 ]

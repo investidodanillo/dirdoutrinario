@@ -1,0 +1,1905 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+<h1>
+			FGTS: Fundo de Garantia do Tempo de Servi&ccedil;o - Gest&atilde;o, Recolhimento, Saques e Conformidade no ERP</h1>
+		 
+			<p>
+				<strong>Nota t&eacute;cnica (atualiza&ccedil;&atilde;o 2024/2026):</strong> Desde outubro de 2024, o FGTS &eacute; administrado pelo <strong>FGTS Digital</strong>, que substituiu o sistema anterior da Caixa Econ&ocirc;mica Federal e a GFIP/SEFIP. O recolhimento &eacute; feito via DCTFWeb/eSocial, com al&iacute;quotas diferenciadas conforme tipo de contrato e multa rescis&oacute;ria de 40% (ou 50% em contratos de experi&ecirc;ncia). Para ERPs cont&aacute;beis, a parametriza&ccedil;&atilde;o correta das al&iacute;quotas, prazos, multas e integra&ccedil;&otilde;es com o FGTS Digital/eSocial &eacute; cr&iacute;tica para evitar encargos morat&oacute;rios (multa de 5% + juros + corre&ccedil;&atilde;o) e passivos trabalhistas.</p>
+		 
+		<h2>
+			1. Conceito e Natureza Jur&iacute;dica</h2>
+		<h3>
+			1.1. Defini&ccedil;&atilde;o</h3>
+		<p>
+			O <strong>Fundo de Garantia do Tempo de Servi&ccedil;o (FGTS)</strong> &eacute; um dep&oacute;sito mensal obrigat&oacute;rio, de natureza vinculada ao contrato de trabalho, constitu&iacute;do em nome do trabalhador, com o objetivo de proteg&ecirc;-lo em situa&ccedil;&otilde;es de demiss&atilde;o sem justa causa, aposentadoria, compra da casa pr&oacute;pria e outras hip&oacute;teses legais.</p>
+		<h3>
+			1.2. Natureza da Verba</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Aspecto</th>
+					<th>
+						Classifica&ccedil;&atilde;o</th>
+					<th>
+						Impacto</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Natureza jur&iacute;dica</strong></td>
+					<td>
+						Verba vinculada ao contrato (indenizat&oacute;ria)</td>
+					<td>
+						N&atilde;o integra sal&aacute;rio para fins trabalhistas, mas integra base de c&aacute;lculo previdenci&aacute;ria</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Titularidade</strong></td>
+					<td>
+						Pertence ao trabalhador (conta vinculada)</td>
+					<td>
+						Empregador &eacute; mero depositante</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Incid&ecirc;ncia de INSS</strong></td>
+					<td>
+						N&atilde;o incide contribui&ccedil;&atilde;o do empregado</td>
+					<td>
+						Empregador recolhe integralmente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Incid&ecirc;ncia de IRRF</strong></td>
+					<td>
+						N&atilde;o incide no dep&oacute;sito mensal</td>
+					<td>
+						Isento no momento do dep&oacute;sito</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Responsabilidade</strong></td>
+					<td>
+						Exclusiva do empregador</td>
+					<td>
+						N&atilde;o pode ser descontado do sal&aacute;rio</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Atualiza&ccedil;&atilde;o monet&aacute;ria</strong></td>
+					<td>
+						TR + juros de 3% ao ano</td>
+					<td>
+						Regra constitucional (Art. 7&ordm;, III, CF/88)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			1.3. Fundamenta&ccedil;&atilde;o Legal</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CF/88</strong></td>
+					<td>
+						Art. 7&ordm;, III</td>
+					<td>
+						Direito fundamental ao FGTS</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei 8.036/1990</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Regulamenta o FGTS (al&iacute;quotas, saques, multa)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Decreto 99.684/1990</strong></td>
+					<td>
+						Regulamento</td>
+					<td>
+						Procedimentos operacionais do FGTS</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei Complementar 110/2001</strong></td>
+					<td>
+						Arts. 1&ordm; e 2&ordm;</td>
+					<td>
+						Contribui&ccedil;&atilde;o social de 10% em rescis&atilde;o (extinta em 2023)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei 13.932/2019</strong></td>
+					<td>
+						Saque-anivers&aacute;rio</td>
+					<td>
+						Modalidade opcional de saque anual</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Resolu&ccedil;&atilde;o CGFITS 1/2024</strong></td>
+					<td>
+						FGTS Digital</td>
+					<td>
+						Institui o FGTS Digital (substitui sistema anterior)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria MTE 2.625/2024</strong></td>
+					<td>
+						FGTS Digital</td>
+					<td>
+						Regras operacionais do FGTS Digital</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Al&iacute;quotas do FGTS por Tipo de Contrato</h2>
+		<h3>
+			2.1. Tabela de Al&iacute;quotas (Vigente 2026)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Contrato</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						Base Legal</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Contrato CLT padr&atilde;o (prazo indeterminado)</strong></td>
+					<td>
+						8%</td>
+					<td>
+						Art. 15, Lei 8.036/90</td>
+					<td>
+						Regra geral para todos os empregados regidos pela CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aprendiz (Contrato de Aprendizagem)</strong></td>
+					<td>
+						2%</td>
+					<td>
+						Art. 15, &sect;7&ordm;, Lei 8.036/90</td>
+					<td>
+						Aplic&aacute;vel apenas a menores aprendizes (14 a 24 anos)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empregado dom&eacute;stico</strong></td>
+					<td>
+						8%</td>
+					<td>
+						LC 150/2015</td>
+					<td>
+						Recolhido via DAE (Documento de Arrecada&ccedil;&atilde;o do eSocial)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Contrato de experi&ecirc;ncia (prazo determinado)</strong></td>
+					<td>
+						8%</td>
+					<td>
+						Art. 18, &sect;2&ordm;, Lei 8.036/90</td>
+					<td>
+						Mesma al&iacute;quota; multa rescis&oacute;ria diferenciada (50%)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empregado rural (pequeno produtor)</strong></td>
+					<td>
+						8%</td>
+					<td>
+						Lei 8.036/90</td>
+					<td>
+						Regra geral, com possibilidade de parcelamento em situa&ccedil;&otilde;es espec&iacute;ficas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dirigente sindical (destacado)</strong></td>
+					<td>
+						8%</td>
+					<td>
+						Art. 543, &sect;3&ordm;, CLT</td>
+					<td>
+						Empregador original mant&eacute;m o dep&oacute;sito</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.2. Base de C&aacute;lculo do FGTS</h3>
+		<p>
+			O FGTS incide sobre a <strong>remunera&ccedil;&atilde;o mensal devida ao empregado</strong>, composta por:</p>
+		<ul>
+			<li>
+				Sal&aacute;rio-base contratual</li>
+			<li>
+				Horas extras habituais</li>
+			<li>
+				Adicionais (noturno, insalubridade, periculosidade, transfer&ecirc;ncia)</li>
+			<li>
+				Comiss&otilde;es e percentagens</li>
+			<li>
+				Gratifica&ccedil;&otilde;es habituais</li>
+			<li>
+				F&eacute;rias vencidas (quando gozadas) + 1/3</li>
+			<li>
+				F&eacute;rias proporcionais + 1/3 (na rescis&atilde;o)</li>
+			<li>
+				13&ordm; sal&aacute;rio (na rescis&atilde;o ou por ocasi&atilde;o do pagamento da 1&ordf; parcela)</li>
+			<li>
+				Aviso pr&eacute;vio indenizado (proje&ccedil;&atilde;o)</li>
+			<li>
+				Sal&aacute;rio-fam&iacute;lia (n&atilde;o incide)</li>
+		</ul>
+		 
+			<p>
+				<strong>Aten&ccedil;&atilde;o:</strong> Verbas indenizat&oacute;rias puras (indeniza&ccedil;&atilde;o de f&eacute;rias vencidas n&atilde;o gozadas, multa do Art. 477 da CLT, indeniza&ccedil;&atilde;o por danos morais) <strong>n&atilde;o integram</strong> a base de c&aacute;lculo do FGTS, salvo disposi&ccedil;&atilde;o em contr&aacute;rio em norma coletiva.</p>
+		 
+		<h2>
+			3. Prazo e Forma de Recolhimento</h2>
+		<h3>
+			3.1. FGTS Digital (Vigente desde outubro/2024)</h3>
+		<p>
+			O <strong>FGTS Digital</strong> substituiu o sistema anterior da Caixa Econ&ocirc;mica Federal, unificando o recolhimento com as demais obriga&ccedil;&otilde;es previdenci&aacute;rias via DCTFWeb/eSocial.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Aspecto</th>
+					<th>
+						Regra</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Prazo de recolhimento</strong></td>
+					<td>
+						At&eacute; o dia 20 do m&ecirc;s subsequente ao da compet&ecirc;ncia</td>
+					<td>
+						Antecipado em rela&ccedil;&atilde;o ao prazo antigo (dia 7)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Forma de pagamento</strong></td>
+					<td>
+						PIX ou DAE gerado no sistema FGTS Digital</td>
+					<td>
+						Integra&ccedil;&atilde;o com eSocial e DCTFWeb</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Transmiss&atilde;o de informa&ccedil;&otilde;es</strong></td>
+					<td>
+						Via eSocial (eventos S-1200, S-1210, S-2299)</td>
+					<td>
+						Substituiu a GFIP/SEFIP</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Consulta de extrato</strong></td>
+					<td>
+						App FGTS, site fgts.br ou ag&ecirc;ncias da CEF</td>
+					<td>
+						Trabalhador acessa sua conta vinculada</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Respons&aacute;vel pelo recolhimento</strong></td>
+					<td>
+						Empregador (pessoa jur&iacute;dica ou f&iacute;sica)</td>
+					<td>
+						N&atilde;o pode ser descontado do empregado</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			3.2. Regras Especiais de Recolhimento</h3>
+		<ul>
+			<li>
+				<strong>Empregador dom&eacute;stico:</strong> Recolhimento via DAE do eSocial at&eacute; o dia 7 do m&ecirc;s seguinte</li>
+			<li>
+				<strong>MEI (Microempreendedor Individual):</strong> Se tiver empregado, recolhe normalmente via DAE</li>
+			<li>
+				<strong>Entidades sem fins lucrativos:</strong> Mesmas regras gerais, com possibilidade de parcelamento em situa&ccedil;&otilde;es espec&iacute;ficas</li>
+			<li>
+				<strong>Empresas em recupera&ccedil;&atilde;o judicial:</strong> Podem aderir ao parcelamento especial do FGTS (Lei 11.101/2005)</li>
+		</ul>
+		<h2>
+			4. Multa Rescis&oacute;ria do FGTS</h2>
+		<h3>
+			4.1. Multa de 40% (Dispensa Sem Justa Causa)</h3>
+		<p>
+			Em caso de dispensa sem justa causa (individual, indireta ou por culpa rec&iacute;proca em alguns casos), o empregador deve pagar multa de <strong>40% sobre o saldo total do FGTS</strong>, incluindo dep&oacute;sitos, corre&ccedil;&atilde;o monet&aacute;ria e juros.</p>
+		<h3>
+			4.2. Multa de 50% (Contrato de Experi&ecirc;ncia)</h3>
+		<p>
+			Na rescis&atilde;o antecipada de contrato por prazo determinado (incluindo contrato de experi&ecirc;ncia) sem justa causa:</p>
+		<ul>
+			<li>
+				<strong>Por iniciativa do empregador:</strong> Multa de 50% sobre os dias que faltam at&eacute; o termo final</li>
+			<li>
+				<strong>Por iniciativa do empregado:</strong> Indeniza&ccedil;&atilde;o de at&eacute; 50% dos dias restantes (limitada ao preju&iacute;zo causado)</li>
+		</ul>
+		<h3>
+			4.3. Tabela Comparativa de Multas</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Situa&ccedil;&atilde;o Rescis&oacute;ria</th>
+					<th>
+						Multa do FGTS</th>
+					<th>
+						Saque do FGTS</th>
+					<th>
+						Seguro-Desemprego</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Dispensa sem justa causa</strong></td>
+					<td>
+						40% sobre o saldo</td>
+					<td>
+						Sim (integral)</td>
+					<td>
+						Sim (se eleg&iacute;vel)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dispensa por justa causa</strong></td>
+					<td>
+						Nenhuma</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Pedido de demiss&atilde;o</strong></td>
+					<td>
+						Nenhuma (aplica-se multa de 20% se houver saldo - regra antiga)</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Rescis&atilde;o indireta</strong></td>
+					<td>
+						40% sobre o saldo</td>
+					<td>
+						Sim (integral)</td>
+					<td>
+						Sim (se eleg&iacute;vel)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Acordo m&uacute;tuo (Art. 484-A, CLT)</strong></td>
+					<td>
+						20% sobre o saldo</td>
+					<td>
+						80% do saldo (limitado)</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Culpa rec&iacute;proca (Art. 484, CLT)</strong></td>
+					<td>
+						20% sobre o saldo</td>
+					<td>
+						80% do saldo (limitado)</td>
+					<td>
+						N&atilde;o (an&aacute;lise caso a caso)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Contrato de experi&ecirc;ncia (antecipado pelo empregador)</strong></td>
+					<td>
+						40% sobre o saldo + indeniza&ccedil;&atilde;o do Art. 479, CLT</td>
+					<td>
+						Sim (integral)</td>
+					<td>
+						Sim (se eleg&iacute;vel)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aposentadoria</strong></td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Sim (saque das contas)</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. Hip&oacute;teses de Saque do FGTS</h2>
+		<h3>
+			5.1. Saques Permanentes (Art. 20, Lei 8.036/90)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Hip&oacute;tese de Saque</th>
+					<th>
+						Valor Permitido</th>
+					<th>
+						Documenta&ccedil;&atilde;o Exigida</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Dispensa sem justa causa</strong></td>
+					<td>
+						Integral (saldo + multa 40%)</td>
+					<td>
+						TRCT, chave de conectividade social</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aposentadoria</strong></td>
+					<td>
+						Integral (todas as contas)</td>
+					<td>
+						Carteira de trabalho, documento de aposentadoria</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aquisi&ccedil;&atilde;o de moradia pr&oacute;pria</strong></td>
+					<td>
+						Limitado ao valor do im&oacute;vel (SFH)</td>
+					<td>
+						Contrato de compra e venda, escritura</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Amortiza&ccedil;&atilde;o de financiamento habitacional</strong></td>
+					<td>
+						Conforme regras do SFH</td>
+					<td>
+						Contrato de financiamento ativo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Doen&ccedil;as graves (c&acirc;ncer, HIV, cardiopatia, etc.)</strong></td>
+					<td>
+						Integral</td>
+					<td>
+						Laudo m&eacute;dico, CID, atestado de validade</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Idade igual ou superior a 70 anos</strong></td>
+					<td>
+						Integral</td>
+					<td>
+						Documento de identidade</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Est&aacute;gio portador de neoplasia maligna (dependente)</strong></td>
+					<td>
+						Integral</td>
+					<td>
+						Laudo m&eacute;dico do dependente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desastre natural (reconhecido pelo Governo Federal)</strong></td>
+					<td>
+						Limitado ao preju&iacute;zo comprovado</td>
+					<td>
+						Boletim de ocorr&ecirc;ncia, laudo t&eacute;cnico</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Falecimento do trabalhador</strong></td>
+					<td>
+						Integral (herdeiros/dependentes)</td>
+					<td>
+						Certid&atilde;o de &oacute;bito, invent&aacute;rio ou alvar&aacute;</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Trabalhador com 3 anos fora do regime do FGTS</strong></td>
+					<td>
+						Integral (contas inativas)</td>
+					<td>
+						Comprova&ccedil;&atilde;o do per&iacute;odo</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.2. Saques Tempor&aacute;rios (Medidas Governamentais)</h3>
+		<ul>
+			<li>
+				<strong>Saque-Anivers&aacute;rio (desde 2020):</strong> Retirada anual de parcela do saldo, conforme tabela progressiva</li>
+			<li>
+				<strong>Saque Extraordin&aacute;rio (medidas emergenciais):</strong> Valores definidos por medida provis&oacute;ria (ex: pandemia 2020)</li>
+			<li>
+				<strong>Saque Rescis&atilde;o (regra geral):</strong> Em caso de acordo m&uacute;tuo ou culpa rec&iacute;proca (80% do saldo)</li>
+		</ul>
+		<h3>
+			5.3. Saque-Anivers&aacute;rio: Regras Detalhadas</h3>
+		<p>
+			Modalidade opcional introduzida pela Lei 13.932/2019, que permite ao trabalhador retirar anualmente uma parcela do saldo do FGTS.</p>
+		<h4>
+			Caracter&iacute;sticas:</h4>
+		<ul>
+			<li>
+				<strong>Ades&atilde;o:</strong> Opcional e irretrat&aacute;vel (mas pode retornar ao saque-rescis&atilde;o ap&oacute;s 25 meses)</li>
+			<li>
+				<strong>Per&iacute;odo de saque:</strong> M&ecirc;s de anivers&aacute;rio do trabalhador + 2 meses seguintes</li>
+			<li>
+				<strong>Valor:</strong> Conforme tabela progressiva (parcela fixa + percentual do saldo)</li>
+			<li>
+				<strong>Efeito na rescis&atilde;o:</strong> Em caso de demiss&atilde;o sem justa causa, <strong>n&atilde;o h&aacute; saque integral</strong> - apenas a multa de 40% pode ser sacada</li>
+		</ul>
+		<h4>
+			Tabela do Saque-Anivers&aacute;rio (2026):</h4>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Faixa de Saldo</th>
+					<th>
+						Parcela Fixa</th>
+					<th>
+						Percentual Adicional</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						At&eacute; R$ 500,00</td>
+					<td>
+						50% do saldo</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td>
+						De R$ 500,01 at&eacute; R$ 1.000,00</td>
+					<td>
+						R$ 250,00 + 40% do excedente</td>
+					<td>
+						40%</td>
+				</tr>
+				<tr>
+					<td>
+						De R$ 1.000,01 at&eacute; R$ 5.000,00</td>
+					<td>
+						R$ 450,00 + 30% do excedente</td>
+					<td>
+						30%</td>
+				</tr>
+				<tr>
+					<td>
+						De R$ 5.000,01 at&eacute; R$ 10.000,00</td>
+					<td>
+						R$ 1.650,00 + 20% do excedente</td>
+					<td>
+						20%</td>
+				</tr>
+				<tr>
+					<td>
+						De R$ 10.000,01 at&eacute; R$ 15.000,00</td>
+					<td>
+						R$ 2.650,00 + 15% do excedente</td>
+					<td>
+						15%</td>
+				</tr>
+				<tr>
+					<td>
+						De R$ 15.000,01 at&eacute; R$ 20.000,00</td>
+					<td>
+						R$ 3.400,00 + 10% do excedente</td>
+					<td>
+						10%</td>
+				</tr>
+				<tr>
+					<td>
+						Acima de R$ 20.000,00</td>
+					<td>
+						R$ 3.900,00 + 5% do excedente</td>
+					<td>
+						5%</td>
+				</tr>
+			</tbody>
+		</table>
+		<h4>
+			Exemplo de C&aacute;lculo do Saque-Anivers&aacute;rio:</h4>
+		<pre>
+<code># Exemplo de c&aacute;lculo do saque-anivers&aacute;rio
+def calcular_saque_aniversario(saldo_fgts):
+    &quot;&quot;&quot;
+    Calcula o valor do saque-anivers&aacute;rio conforme tabela progressiva.
+    &quot;&quot;&quot;
+    if saldo_fgts &lt;= 500:
+        return round(saldo_fgts * 0.50, 2)
+    elif saldo_fgts &lt;= 1000:
+        return round(250 + (saldo_fgts - 500) * 0.40, 2)
+    elif saldo_fgts &lt;= 5000:
+        return round(450 + (saldo_fgts - 1000) * 0.30, 2)
+    elif saldo_fgts &lt;= 10000:
+        return round(1650 + (saldo_fgts - 5000) * 0.20, 2)
+    elif saldo_fgts &lt;= 15000:
+        return round(2650 + (saldo_fgts - 10000) * 0.15, 2)
+    elif saldo_fgts &lt;= 20000:
+        return round(3400 + (saldo_fgts - 15000) * 0.10, 2)
+    else:
+        return round(3900 + (saldo_fgts - 20000) * 0.05, 2)
+
+# Exemplos pr&aacute;ticos:
+print(f&quot;Saldo R$ 800,00: R$ {calcular_saque_aniversario(800):.2f}&quot;)
+# R$ 250 + (300 &times; 0,40) = R$ 370,00
+
+print(f&quot;Saldo R$ 3.000,00: R$ {calcular_saque_aniversario(3000):.2f}&quot;)
+# R$ 450 + (2.000 &times; 0,30) = R$ 1.050,00
+
+print(f&quot;Saldo R$ 12.000,00: R$ {calcular_saque_aniversario(12000):.2f}&quot;)
+# R$ 2.650 + (2.000 &times; 0,15) = R$ 2.950,00
+
+print(f&quot;Saldo R$ 25.000,00: R$ {calcular_saque_aniversario(25000):.2f}&quot;)
+# R$ 3.900 + (5.000 &times; 0,05) = R$ 4.150,00</code></pre>
+		<h2>
+			6. Encargos por Atraso no Recolhimento</h2>
+		<h3>
+			6.1. Multa, Juros e Corre&ccedil;&atilde;o Monet&aacute;ria</h3>
+		<p>
+			O empregador que n&atilde;o recolher o FGTS no prazo est&aacute; sujeito a encargos morat&oacute;rios significativos:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Encargo</th>
+					<th>
+						Percentual / Valor</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Multa por atraso</strong></td>
+					<td>
+						5% sobre o valor devido</td>
+					<td>
+						Art. 47, &sect;3&ordm;, Lei 8.036/90</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Juros de mora</strong></td>
+					<td>
+						0,5% ao m&ecirc;s (ou fra&ccedil;&atilde;o), a partir do primeiro dia do m&ecirc;s seguinte ao da compet&ecirc;ncia</td>
+					<td>
+						Art. 47, &sect;3&ordm;, Lei 8.036/90</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Atualiza&ccedil;&atilde;o monet&aacute;ria</strong></td>
+					<td>
+						IPCA-E ou &iacute;ndice oficial substitutivo</td>
+					<td>
+						Art. 47, &sect;3&ordm;, Lei 8.036/90</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Multa por n&atilde;o recolhimento (fiscaliza&ccedil;&atilde;o)</strong></td>
+					<td>
+						Valor vari&aacute;vel conforme n&uacute;mero de empregados e reincid&ecirc;ncia</td>
+					<td>
+						Art. 23, &sect;4&ordm;, Lei 8.036/90</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Responsabilidade trabalhista</strong></td>
+					<td>
+						Empregado pode ajuizar a&ccedil;&atilde;o trabalhista para cobran&ccedil;a do FGTS n&atilde;o depositado</td>
+					<td>
+						S&uacute;mula 362, TST</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			6.2. Prescri&ccedil;&atilde;o da A&ccedil;&atilde;o Trabalhista para Cobran&ccedil;a do FGTS</h3>
+		 
+			<p>
+				<strong>Importante:</strong> O prazo prescricional para cobran&ccedil;a do FGTS em a&ccedil;&atilde;o trabalhista &eacute; de <strong>5 anos</strong>, contados do t&eacute;rmino do contrato de trabalho (Art. 7&ordm;, XXIX, CF/88 + Lei Complementar 110/2001). Ap&oacute;s esse prazo, o trabalhador perde o direito de cobrar judicialmente o empregador.</p>
+		 
+		<h2>
+			7. Integra&ccedil;&atilde;o com eSocial e DCTFWeb</h2>
+		<h3>
+			7.1. Eventos do eSocial Relacionados ao FGTS</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Evento eSocial</th>
+					<th>
+						Informa&ccedil;&atilde;o Transmitida</th>
+					<th>
+						Prazo</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>S-1200 (Remunera&ccedil;&atilde;o)</strong></td>
+					<td>
+						Base de c&aacute;lculo do FGTS do m&ecirc;s</td>
+					<td>
+						At&eacute; dia 15 do m&ecirc;s subsequente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-1210 (Pagamentos)</strong></td>
+					<td>
+						Detalhamento das rubricas que integram a base do FGTS</td>
+					<td>
+						At&eacute; dia 15 do m&ecirc;s subsequente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2299 (Afastamento/Rescis&atilde;o)</strong></td>
+					<td>
+						Verbas rescis&oacute;rias que integram a base do FGTS</td>
+					<td>
+						At&eacute; 10 dias ap&oacute;s a rescis&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-1299 (Fechamento de Per&iacute;odos)</strong></td>
+					<td>
+						Consolida&ccedil;&atilde;o das informa&ccedil;&otilde;es do m&ecirc;s</td>
+					<td>
+						At&eacute; dia 15 do m&ecirc;s subsequente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2205 (Altera&ccedil;&atilde;o Cadastral)</strong></td>
+					<td>
+						Altera&ccedil;&atilde;o de dados do empregado que impactam o FGTS</td>
+					<td>
+						At&eacute; dia 15 do m&ecirc;s subsequente</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			7.2. Fluxo de Recolhimento via FGTS Digital</h3>
+		<ol>
+			<li>
+				<strong>Processamento da folha:</strong> ERP calcula base de c&aacute;lculo do FGTS (remunera&ccedil;&atilde;o mensal)</li>
+			<li>
+				<strong>Transmiss&atilde;o ao eSocial:</strong> Envio dos eventos S-1200, S-1210, S-1299 at&eacute; dia 15</li>
+			<li>
+				<strong>Gera&ccedil;&atilde;o da DCTFWeb:</strong> Consolida&ccedil;&atilde;o das contribui&ccedil;&otilde;es e do FGTS devido</li>
+			<li>
+				<strong>Acesso ao FGTS Digital:</strong> Empregador acessa o sistema com certificado digital</li>
+			<li>
+				<strong>Confer&ecirc;ncia dos valores:</strong> Sistema cruza informa&ccedil;&otilde;es do eSocial com valores a recolher</li>
+			<li>
+				<strong>Emiss&atilde;o da guia:</strong> Gera&ccedil;&atilde;o do DAE para pagamento via PIX ou boleto</li>
+			<li>
+				<strong>Pagamento:</strong> At&eacute; o dia 20 do m&ecirc;s subsequente</li>
+			<li>
+				<strong>Concilia&ccedil;&atilde;o:</strong> Sistema registra o pagamento e atualiza o status das obriga&ccedil;&otilde;es</li>
+		</ol>
+		<h2>8. Mem&oacute;ria de C&aacute;lculo: Exemplo Completo</h2>
+        		<p>
+			Exemplos de C&aacute;lculo</p>
+		<p>
+			Exemplo 1:</p>
+		<ul>
+			<li>
+				Sal&aacute;rio: R$ 1.400,00</li>
+			<li>
+				FGTS (8%): R$ 112,00</li>
+		</ul>
+		<p>
+			Exemplo 2:</p>
+		<ul>
+			<li>
+				Sal&aacute;rio: R$ 1.500,00</li>
+			<li>
+				Adicional de Insalubridade: R$ 450,00</li>
+			<li>
+				Total de Vencimentos: R$ 1.950,00</li>
+			<li>
+				FGTS (8%): R$ 156,00</li>
+		</ul>
+		<p>
+			Exemplo 3:</p>
+		<ul>
+			<li>
+				Sal&aacute;rio: R$ 2.000,00</li>
+			<li>
+				Horas Extras: Valor X</li>
+			<li>
+				Adicional Noturno: Valor Y</li>
+			<li>
+				DSR: Valor Z</li>
+			<li>
+				Total de Vencimentos: R$ 2.150,48</li>
+			<li>
+				FGTS (8%): R$ 172,03</li>
+		</ul>
+		<h3>Cen&aacute;rio</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Dado</th>
+					<th>
+						Valor</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Sal&aacute;rio-base</td>
+					<td>
+						R$ 3.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						Horas extras no m&ecirc;s</td>
+					<td>
+						R$ 400,00</td>
+				</tr>
+				<tr>
+					<td>
+						Adicional noturno</td>
+					<td>
+						R$ 200,00</td>
+				</tr>
+				<tr>
+					<td>
+						Comiss&otilde;es</td>
+					<td>
+						R$ 300,00</td>
+				</tr>
+				<tr>
+					<td>
+						Adicional de insalubridade</td>
+					<td>
+						R$ 162,10 (10% do sal&aacute;rio m&iacute;nimo)</td>
+				</tr>
+				<tr>
+					<td>
+						Ajuda de custo (indenizat&oacute;ria)</td>
+					<td>
+						R$ 500,00</td>
+				</tr>
+				<tr>
+					<td>
+						Al&iacute;quota do FGTS</td>
+					<td>
+						8% (contrato padr&atilde;o)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			8.2. C&aacute;lculo Passo a Passo</h3>
+		<pre>
+<code># Mem&oacute;ria de c&aacute;lculo do FGTS mensal
+def calcular_fgts_mensal(remuneracao):
+    &quot;&quot;&quot;
+    Calcula o FGTS mensal considerando as parcelas que integram a base de c&aacute;lculo.
+    &quot;&quot;&quot;
+    # Parcelas que INTEGRAM a base do FGTS (natureza salarial)
+    base_fgts = (
+        remuneracao[&quot;salario_base&quot;] +
+        remuneracao[&quot;horas_extras&quot;] +
+        remuneracao[&quot;adicional_noturno&quot;] +
+        remuneracao[&quot;comissoes&quot;] +
+        remuneracao[&quot;adicional_insalubridade&quot;]
+    )
+    
+    # Parcelas que N&Atilde;O INTEGRAM (natureza indenizat&oacute;ria)
+    # ajuda_custo, di&aacute;rias at&eacute; 50%, PLR, pr&ecirc;mios (Art. 457, &sect;4&ordm;, CLT)
+    
+    # C&aacute;lculo do FGTS
+    al&iacute;quota = 0.08  # 8%
+    valor_fgts = base_fgts * al&iacute;quota
+    
+    return {
+        &quot;base_calculo&quot;: round(base_fgts, 2),
+        &quot;aliquota&quot;: al&iacute;quota,
+        &quot;valor_fgts&quot;: round(valor_fgts, 2),
+        &quot;parcelas_incluidas&quot;: {
+            &quot;salario_base&quot;: remuneracao[&quot;salario_base&quot;],
+            &quot;horas_extras&quot;: remuneracao[&quot;horas_extras&quot;],
+            &quot;adicional_noturno&quot;: remuneracao[&quot;adicional_noturno&quot;],
+            &quot;comissoes&quot;: remuneracao[&quot;comissoes&quot;],
+            &quot;adicional_insalubridade&quot;: remuneracao[&quot;adicional_insalubridade&quot;]
+        },
+        &quot;parcelas_excluidas&quot;: {
+            &quot;ajuda_custo&quot;: remuneracao.get(&quot;ajuda_custo&quot;, 0)
+        }
+    }
+
+# Dados do cen&aacute;rio
+remuneracao = {
+    &quot;salario_base&quot;: 3000.00,
+    &quot;horas_extras&quot;: 400.00,
+    &quot;adicional_noturno&quot;: 200.00,
+    &quot;comissoes&quot;: 300.00,
+    &quot;adicional_insalubridade&quot;: 162.10,
+    &quot;ajuda_custo&quot;: 500.00
+}
+
+resultado = calcular_fgts_mensal(remuneracao)
+
+print(&quot;=&quot; * 60)
+print(&quot;MEM&Oacute;RIA DE C&Aacute;LCULO - FGTS MENSAL&quot;)
+print(&quot;=&quot; * 60)
+print(f&quot;Sal&aacute;rio-base: R$ {resultado[&#39;parcelas_incluidas&#39;][&#39;salario_base&#39;]:.2f}&quot;)
+print(f&quot;Horas extras: R$ {resultado[&#39;parcelas_incluidas&#39;][&#39;horas_extras&#39;]:.2f}&quot;)
+print(f&quot;Adicional noturno: R$ {resultado[&#39;parcelas_incluidas&#39;][&#39;adicional_noturno&#39;]:.2f}&quot;)
+print(f&quot;Comiss&otilde;es: R$ {resultado[&#39;parcelas_incluidas&#39;][&#39;comissoes&#39;]:.2f}&quot;)
+print(f&quot;Adicional insalubridade: R$ {resultado[&#39;parcelas_incluidas&#39;][&#39;adicional_insalubridade&#39;]:.2f}&quot;)
+print(f&quot;\nBase de c&aacute;lculo do FGTS: R$ {resultado[&#39;base_calculo&#39;]:.2f}&quot;)
+print(f&quot;Al&iacute;quota: {resultado[&#39;aliquota&#39;]*100:.0f}%&quot;)
+print(f&quot;Valor do FGTS: R$ {resultado[&#39;valor_fgts&#39;]:.2f}&quot;)
+print(f&quot;\nParcelas exclu&iacute;das (indenizat&oacute;rias):&quot;)
+print(f&quot;Ajuda de custo: R$ {resultado[&#39;parcelas_excluidas&#39;][&#39;ajuda_custo&#39;]:.2f}&quot;)
+print(&quot;=&quot; * 60)</code></pre>
+		<h3>
+			8.3. Resultado Consolidado</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Parcela</th>
+					<th>
+						Valor</th>
+					<th>
+						Integra Base FGTS?</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Sal&aacute;rio-base</td>
+					<td>
+						R$ 3.000,00</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Horas extras</td>
+					<td>
+						R$ 400,00</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Adicional noturno</td>
+					<td>
+						R$ 200,00</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Comiss&otilde;es</td>
+					<td>
+						R$ 300,00</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Adicional de insalubridade</td>
+					<td>
+						R$ 162,10</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Base de c&aacute;lculo do FGTS</strong></td>
+					<td>
+						<strong>R$ 4.062,10</strong></td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td>
+						Ajuda de custo</td>
+					<td>
+						R$ 500,00</td>
+					<td>
+						N&atilde;o (indenizat&oacute;ria)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS devido (8%)</strong></td>
+					<td>
+						<strong>R$ 324,97</strong></td>
+					<td>
+						-</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			9. FGTS na Rescis&atilde;o Contratual: Exemplo Completo</h2>
+		<h3>
+			9.1. Cen&aacute;rio de Rescis&atilde;o Sem Justa Causa</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Dado</th>
+					<th>
+						Valor</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Saldo do FGTS acumulado</td>
+					<td>
+						R$ 24.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						Motivo da rescis&atilde;o</td>
+					<td>
+						Dispensa sem justa causa</td>
+				</tr>
+				<tr>
+					<td>
+						Multa rescis&oacute;ria</td>
+					<td>
+						40% sobre o saldo</td>
+				</tr>
+				<tr>
+					<td>
+						Verbas rescis&oacute;rias que integram FGTS</td>
+					<td>
+						R$ 8.500,00</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			9.2. C&aacute;lculo na Rescis&atilde;o</h3>
+		<pre>
+<code># C&aacute;lculo do FGTS na rescis&atilde;o sem justa causa
+def calcular_fgts_rescisao(saldo_acumulado, verbas_rescisorias_fgts, tipo_rescisao):
+    &quot;&quot;&quot;
+    Calcula o FGTS devido na rescis&atilde;o, incluindo multa e dep&oacute;sitos sobre verbas rescis&oacute;rias.
+    &quot;&quot;&quot;
+    # 1. FGTS sobre verbas rescis&oacute;rias (dep&oacute;sito normal)
+    fgts_verbas_rescisorias = verbas_rescisorias_fgts * 0.08
+    
+    # 2. Saldo total atualizado (saldo acumulado + dep&oacute;sito sobre verbas rescis&oacute;rias)
+    saldo_total = saldo_acumulado + fgts_verbas_rescisorias
+    
+    # 3. Multa rescis&oacute;ria conforme tipo de rescis&atilde;o
+    multas = {
+        &quot;sem_justa_causa&quot;: 0.40,  # 40%
+        &quot;rescisao_indireta&quot;: 0.40,  # 40%
+        &quot;acordo_mutuo&quot;: 0.20,  # 20%
+        &quot;culpa_reciproca&quot;: 0.20,  # 20%
+        &quot;justa_causa&quot;: 0.00,  # Sem multa
+        &quot;pedido_demissao&quot;: 0.00  # Sem multa
+    }
+    
+    percentual_multa = multas.get(tipo_rescisao, 0)
+    valor_multa = saldo_total * percentual_multa
+    
+    # 4. Valor total devido ao trabalhador (saque)
+    valor_saque = saldo_total + valor_multa
+    
+    # 5. Percentual de saque permitido
+    percentuais_saque = {
+        &quot;sem_justa_causa&quot;: 1.00,  # 100%
+        &quot;rescisao_indireta&quot;: 1.00,  # 100%
+        &quot;acordo_mutuo&quot;: 0.80,  # 80% do saldo (multa de 20% integral)
+        &quot;culpa_reciproca&quot;: 0.80,  # 80% do saldo
+        &quot;justa_causa&quot;: 0.00,  # N&atilde;o pode sacar
+        &quot;pedido_demissao&quot;: 0.00  # N&atilde;o pode sacar
+    }
+    
+    percentual_saque = percentuais_saque.get(tipo_rescisao, 0)
+    valor_saque_permitido = valor_saque * percentual_saque
+    
+    return {
+        &quot;saldo_acumulado&quot;: round(saldo_acumulado, 2),
+        &quot;fgts_verbas_rescisorias&quot;: round(fgts_verbas_rescisorias, 2),
+        &quot;saldo_total&quot;: round(saldo_total, 2),
+        &quot;percentual_multa&quot;: percentual_multa * 100,
+        &quot;valor_multa&quot;: round(valor_multa, 2),
+        &quot;valor_total_devido&quot;: round(valor_saque, 2),
+        &quot;percentual_saque&quot;: percentual_saque * 100,
+        &quot;valor_saque_permitido&quot;: round(valor_saque_permitido, 2),
+        &quot;tipo_rescisao&quot;: tipo_rescisao
+    }
+
+# Exemplo: Dispensa sem justa causa
+resultado = calcular_fgts_rescisao(
+    saldo_acumulado=24000.00,
+    verbas_rescisorias_fgts=8500.00,
+    tipo_rescisao=&quot;sem_justa_causa&quot;
+)
+
+print(&quot;=&quot; * 60)
+print(&quot;MEM&Oacute;RIA DE C&Aacute;LCULO - FGTS NA RESCIS&Atilde;O&quot;)
+print(&quot;=&quot; * 60)
+print(f&quot;Saldo acumulado do FGTS: R$ {resultado[&#39;saldo_acumulado&#39;]:.2f}&quot;)
+print(f&quot;FGTS sobre verbas rescis&oacute;rias (8%): R$ {resultado[&#39;fgts_verbas_rescisorias&#39;]:.2f}&quot;)
+print(f&quot;Saldo total atualizado: R$ {resultado[&#39;saldo_total&#39;]:.2f}&quot;)
+print(f&quot;Multa rescis&oacute;ria ({resultado[&#39;percentual_multa&#39;]:.0f}%): R$ {resultado[&#39;valor_multa&#39;]:.2f}&quot;)
+print(f&quot;Valor total devido ao trabalhador: R$ {resultado[&#39;valor_total_devido&#39;]:.2f}&quot;)
+print(f&quot;Percentual de saque permitido: {resultado[&#39;percentual_saque&#39;]:.0f}%&quot;)
+print(f&quot;Valor que o trabalhador pode sacar: R$ {resultado[&#39;valor_saque_permitido&#39;]:.2f}&quot;)
+print(&quot;=&quot; * 60)</code></pre>
+		<h3>
+			9.3. Resultado Consolidado</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Componente</th>
+					<th>
+						Valor</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Saldo acumulado do FGTS</td>
+					<td>
+						R$ 24.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS sobre verbas rescis&oacute;rias (8% &times; R$ 8.500,00)</td>
+					<td>
+						R$ 680,00</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo total atualizado</td>
+					<td>
+						R$ 24.680,00</td>
+				</tr>
+				<tr>
+					<td>
+						Multa rescis&oacute;ria de 40%</td>
+					<td>
+						R$ 9.872,00</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Valor total devido ao trabalhador</strong></td>
+					<td>
+						<strong>R$ 34.552,00</strong></td>
+				</tr>
+				<tr>
+					<td>
+						Percentual de saque permitido</td>
+					<td>
+						100%</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Valor que o trabalhador pode sacar</strong></td>
+					<td>
+						<strong>R$ 34.552,00</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			10. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Base de c&aacute;lculo incorreta do FGTS</strong></td>
+					<td>
+						Parametrizar rubricas salariais vs indenizat&oacute;rias; validar base conforme Art. 28 da Lei 8.036/90</td>
+					<td>
+						Recolhimento a menor + multa de 5% + juros + corre&ccedil;&atilde;o + glosa fiscal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Al&iacute;quota incorreta (aprendiz, dom&eacute;stico)</strong></td>
+					<td>
+						Parametrizar al&iacute;quotas diferenciadas por tipo de contrato; validar no cadastro do empregado</td>
+					<td>
+						Recolhimento indevido + passivo previdenci&aacute;rio</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Recolhimento fora do prazo (ap&oacute;s dia 20)</strong></td>
+					<td>
+						Alerta sist&ecirc;mico 5 dias antes do vencimento; bloquear processamento se em atraso</td>
+					<td>
+						Multa de 5% + juros de 0,5% ao m&ecirc;s + corre&ccedil;&atilde;o monet&aacute;ria</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Multa de 40% n&atilde;o calculada na rescis&atilde;o</strong></td>
+					<td>
+						Integrar c&aacute;lculo autom&aacute;tico da multa rescis&oacute;ria ao processamento do TRCT</td>
+					<td>
+						Pagamento a menor + a&ccedil;&atilde;o trabalhista + juros e corre&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS n&atilde;o depositado em verbas rescis&oacute;rias</strong></td>
+					<td>
+						Validar que todas as verbas rescis&oacute;rias salariais integram a base do FGTS</td>
+					<td>
+						Recolhimento a menor + multa + juros + a&ccedil;&atilde;o trabalhista</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Inconsist&ecirc;ncia entre eSocial e FGTS Digital</strong></td>
+					<td>
+						Implementar concilia&ccedil;&atilde;o autom&aacute;tica entre valores transmitidos ao eSocial e guias geradas no FGTS Digital</td>
+					<td>
+						Multa por declara&ccedil;&atilde;o inexata + inconsist&ecirc;ncia fiscal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Saque-anivers&aacute;rio n&atilde;o parametrizado</strong></td>
+					<td>
+						Cadastrar op&ccedil;&atilde;o do empregado (saque-rescis&atilde;o vs saque-anivers&aacute;rio); validar no eSocial</td>
+					<td>
+						Reten&ccedil;&atilde;o indevida de valores + a&ccedil;&atilde;o trabalhista</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Contrato de experi&ecirc;ncia sem tratamento diferenciado</strong></td>
+					<td>
+						Parametrizar multa de 50% (Art. 479, CLT) em rescis&atilde;o antecipada de prazo determinado</td>
+					<td>
+						Pagamento a menor + indeniza&ccedil;&atilde;o + a&ccedil;&atilde;o trabalhista</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			11. Regras de Neg&oacute;cio para Valida&ccedil;&atilde;o Automatizada (Exemplo Conceitual)</h2>
+		<pre>
+<code># Exemplo de l&oacute;gica para gest&atilde;o do FGTS no ERP
+class GestaoFGTS:
+    
+    def __init__(self):
+        self.aliquota_padrao = 0.08  # 8%
+        self.aliquota_aprendiz = 0.02  # 2%
+        self.aliquota_domestico = 0.08  # 8%
+        self.multa_sem_justa_causa = 0.40  # 40%
+        self.multa_acordo_mutuo = 0.20  # 20%
+    
+    def calcular_base_fgts(self, folha_pagamento):
+        &quot;&quot;&quot;
+        Calcula a base de c&aacute;lculo do FGTS, incluindo parcelas salariais e excluindo indenizat&oacute;rias.
+        &quot;&quot;&quot;
+        # Parcelas que INTEGRAM a base do FGTS
+        parcelas_incluidas = {
+            &quot;salario_base&quot;: folha_pagamento.salario_base,
+            &quot;horas_extras&quot;: folha_pagamento.valor_horas_extras,
+            &quot;dsr_horas_extras&quot;: folha_pagamento.dsr_horas_extras,
+            &quot;adicional_noturno&quot;: folha_pagamento.adicional_noturno,
+            &quot;adicional_insalubridade&quot;: folha_pagamento.adicional_insalubridade,
+            &quot;adicional_periculosidade&quot;: folha_pagamento.adicional_periculosidade,
+            &quot;comissoes&quot;: folha_pagamento.comissoes,
+            &quot;gratificacoes_habituais&quot;: folha_pagamento.gratificacoes,
+            &quot;funcao_gratificada&quot;: folha_pagamento.funcao_gratificada
+        }
+        
+        # Parcelas que N&Atilde;O INTEGRAM (indenizat&oacute;rias)
+        parcelas_excluidas = {
+            &quot;ajuda_custo&quot;: folha_pagamento.ajuda_custo,
+            &quot;diarias_viagem&quot;: folha_pagamento.diarias_viagem,  # at&eacute; 50% do sal&aacute;rio
+            &quot;plr&quot;: folha_pagamento.plr,
+            &quot;premio&quot;: folha_pagamento.premio,  # Art. 457, &sect;4&ordm;, CLT
+            &quot;indenizacao_ferias&quot;: folha_pagamento.indenizacao_ferias,
+            &quot;multa_art_477&quot;: folha_pagamento.multa_art_477
+        }
+        
+        base_fgts = sum(parcelas_incluidas.values())
+        
+        return {
+            &quot;base_fgts&quot;: round(base_fgts, 2),
+            &quot;parcelas_incluidas&quot;: parcelas_incluidas,
+            &quot;parcelas_excluidas&quot;: parcelas_excluidas
+        }
+    
+    def calcular_fgts_mensal(self, empregado, folha_pagamento):
+        &quot;&quot;&quot;
+        Calcula o FGTS mensal conforme tipo de contrato do empregado.
+        &quot;&quot;&quot;
+        base_fgts = self.calcular_base_fgts(folha_pagamento)[&quot;base_fgts&quot;]
+        
+        # Definir al&iacute;quota conforme tipo de contrato
+        if empregado.tipo_contrato == &quot;aprendiz&quot;:
+            aliquota = self.aliquota_aprendiz
+        elif empregado.tipo_contrato == &quot;domestico&quot;:
+            aliquota = self.aliquota_domestico
+        else:
+            aliquota = self.aliquota_padrao
+        
+        valor_fgts = base_fgts * aliquota
+        
+        return {
+            &quot;empregado&quot;: empregado.nome,
+            &quot;tipo_contrato&quot;: empregado.tipo_contrato,
+            &quot;base_calculo&quot;: round(base_fgts, 2),
+            &quot;aliquota&quot;: aliquota,
+            &quot;valor_fgts&quot;: round(valor_fgts, 2),
+            &quot;competencia&quot;: folha_pagamento.competencia.strftime(&#39;%Y-%m&#39;),
+            &quot;prazo_recolhimento&quot;: self._calcular_prazo_recolhimento(folha_pagamento.competencia)
+        }
+    
+    def calcular_fgts_rescisao(self, empregado, trct, saldo_acumulado):
+        &quot;&quot;&quot;
+        Calcula o FGTS devido na rescis&atilde;o, incluindo multa e dep&oacute;sitos sobre verbas rescis&oacute;rias.
+        &quot;&quot;&quot;
+        # Calcular base do FGTS sobre verbas rescis&oacute;rias
+        base_rescisao = self._calcular_base_verbas_rescisorias(trct)
+        fgts_verbas_rescisorias = base_rescisao * self.aliquota_padrao
+        
+        # Saldo total atualizado
+        saldo_total = saldo_acumulado + fgts_verbas_rescisorias
+        
+        # Definir multa conforme tipo de rescis&atilde;o
+        multas = {
+            &quot;sem_justa_causa&quot;: self.multa_sem_justa_causa,
+            &quot;rescisao_indireta&quot;: self.multa_sem_justa_causa,
+            &quot;acordo_mutuo&quot;: self.multa_acordo_mutuo,
+            &quot;culpa_reciproca&quot;: self.multa_acordo_mutuo,
+            &quot;justa_causa&quot;: 0.00,
+            &quot;pedido_demissao&quot;: 0.00
+        }
+        
+        percentual_multa = multas.get(trct.tipo_rescisao, 0)
+        valor_multa = saldo_total * percentual_multa
+        
+        # Percentual de saque permitido
+        percentuais_saque = {
+            &quot;sem_justa_causa&quot;: 1.00,
+            &quot;rescisao_indireta&quot;: 1.00,
+            &quot;acordo_mutuo&quot;: 0.80,
+            &quot;culpa_reciproca&quot;: 0.80,
+            &quot;justa_causa&quot;: 0.00,
+            &quot;pedido_demissao&quot;: 0.00
+        }
+        
+        percentual_saque = percentuais_saque.get(trct.tipo_rescisao, 0)
+        valor_saque = (saldo_total + valor_multa) * percentual_saque
+        
+        return {
+            &quot;saldo_acumulado&quot;: round(saldo_acumulado, 2),
+            &quot;base_verbas_rescisorias&quot;: round(base_rescisao, 2),
+            &quot;fgts_verbas_rescisorias&quot;: round(fgts_verbas_rescisorias, 2),
+            &quot;saldo_total&quot;: round(saldo_total, 2),
+            &quot;percentual_multa&quot;: percentual_multa * 100,
+            &quot;valor_multa&quot;: round(valor_multa, 2),
+            &quot;valor_total_devido&quot;: round(saldo_total + valor_multa, 2),
+            &quot;percentual_saque&quot;: percentual_saque * 100,
+            &quot;valor_saque_permitido&quot;: round(valor_saque, 2),
+            &quot;tipo_rescisao&quot;: trct.tipo_rescisao
+        }
+    
+    def calcular_saque_aniversario(self, saldo_fgts, mes_aniversario):
+        &quot;&quot;&quot;
+        Calcula o valor do saque-anivers&aacute;rio conforme tabela progressiva.
+        &quot;&quot;&quot;
+        from datetime import datetime
+        
+        if saldo_fgts &lt;= 500:
+            valor = saldo_fgts * 0.50
+        elif saldo_fgts &lt;= 1000:
+            valor = 250 + (saldo_fgts - 500) * 0.40
+        elif saldo_fgts &lt;= 5000:
+            valor = 450 + (saldo_fgts - 1000) * 0.30
+        elif saldo_fgts &lt;= 10000:
+            valor = 1650 + (saldo_fgts - 5000) * 0.20
+        elif saldo_fgts &lt;= 15000:
+            valor = 2650 + (saldo_fgts - 10000) * 0.15
+        elif saldo_fgts &lt;= 20000:
+            valor = 3400 + (saldo_fgts - 15000) * 0.10
+        else:
+            valor = 3900 + (saldo_fgts - 20000) * 0.05
+        
+        # Definir per&iacute;odo de saque (m&ecirc;s de anivers&aacute;rio + 2 meses)
+        mes_atual = datetime.now().month
+        ano_atual = datetime.now().year
+        
+        if mes_aniversario &lt;= mes_atual &lt;= mes_aniversario + 2:
+            periodo_saque = &quot;DENTRO_DO_PRAZO&quot;
+        else:
+            periodo_saque = &quot;FORA_DO_PRAZO&quot;
+        
+        return {
+            &quot;saldo_fgts&quot;: round(saldo_fgts, 2),
+            &quot;valor_saque_aniversario&quot;: round(valor, 2),
+            &quot;mes_aniversario&quot;: mes_aniversario,
+            &quot;periodo_saque&quot;: periodo_saque,
+            &quot;observacao&quot;: &quot;Saque dispon&iacute;vel apenas no m&ecirc;s de anivers&aacute;rio + 2 meses seguintes&quot;
+        }
+    
+    def validar_prazo_recolhimento(self, competencia, data_pagamento=None):
+        &quot;&quot;&quot;
+        Valida se o recolhimento do FGTS foi efetuado dentro do prazo legal.
+        &quot;&quot;&quot;
+        from datetime import datetime, timedelta
+        
+        if data_pagamento is None:
+            data_pagamento = datetime.now()
+        
+        # Prazo: dia 20 do m&ecirc;s subsequente &agrave; compet&ecirc;ncia
+        if competencia.month == 12:
+            prazo_limite = datetime(competencia.year + 1, 1, 20)
+        else:
+            prazo_limite = datetime(competencia.year, competencia.month + 1, 20)
+        
+        # Se dia 20 cair em fim de semana ou feriado, antecipa para dia &uacute;til anterior
+        while prazo_limite.weekday() &gt;= 5:  # 5 = s&aacute;bado, 6 = domingo
+            prazo_limite -= timedelta(days=1)
+        
+        atraso_dias = (data_pagamento - prazo_limite).days
+        
+        if atraso_dias &lt;= 0:
+            return {
+                &quot;em_dia&quot;: True,
+                &quot;prazo_limite&quot;: prazo_limite.strftime(&#39;%d/%m/%Y&#39;),
+                &quot;dias_atraso&quot;: 0,
+                &quot;encargos&quot;: 0
+            }
+        
+        # Calcular encargos por atraso
+        multa = 0.05  # 5%
+        juros_mensais = 0.005  # 0,5% ao m&ecirc;s
+        meses_atraso = atraso_dias / 30
+        
+        encargos = {
+            &quot;multa_percentual&quot;: multa,
+            &quot;juros_total&quot;: juros_mensais * meses_atraso,
+            &quot;encargos_totais&quot;: multa + (juros_mensais * meses_atraso)
+        }
+        
+        return {
+            &quot;em_dia&quot;: False,
+            &quot;prazo_limite&quot;: prazo_limite.strftime(&#39;%d/%m/%Y&#39;),
+            &quot;dias_atraso&quot;: atraso_dias,
+            &quot;encargos&quot;: encargos,
+            &quot;alerta&quot;: &quot;Recolhimento fora do prazo. Sujeito a multa de 5% + juros de 0,5% ao m&ecirc;s.&quot;
+        }
+    
+    def _calcular_prazo_recolhimento(self, competencia):
+        &quot;&quot;&quot;Calcula prazo de recolhimento do FGTS (dia 20 do m&ecirc;s subsequente).&quot;&quot;&quot;
+        from datetime import datetime, timedelta
+        
+        if competencia.month == 12:
+            prazo = datetime(competencia.year + 1, 1, 20)
+        else:
+            prazo = datetime(competencia.year, competencia.month + 1, 20)
+        
+        while prazo.weekday() &gt;= 5:
+            prazo -= timedelta(days=1)
+        
+        return prazo
+    
+    def _calcular_base_verbas_rescisorias(self, trct):
+        &quot;&quot;&quot;Calcula base do FGTS sobre verbas rescis&oacute;rias.&quot;&quot;&quot;
+        base = (
+            trct.saldo_salario +
+            trct.ferias_vencidas +
+            trct.ferias_vencidas_terco +
+            trct.ferias_proporcionais +
+            trct.ferias_proporcionais_terco +
+            trct.decimo_terceiro_vencido +
+            trct.decimo_terceiro_proporcional +
+            trct.aviso_previo_indenizado
+        )
+        return base
+    
+    def gerar_evento_s1200_fgts(self, empregado, competencia, base_fgts, valor_fgts):
+        &quot;&quot;&quot;
+        Gera evento S-1200 do eSocial com informa&ccedil;&otilde;es do FGTS.
+        &quot;&quot;&quot;
+        return {
+            &quot;cpfTrabalhador&quot;: empregado.cpf,
+            &quot;competencia&quot;: competencia.strftime(&#39;%Y-%m&#39;),
+            &quot;remuneracao&quot;: [
+                {
+                    &quot;tpRubrica&quot;: &quot;BaseFGTS&quot;,
+                    &quot;valor&quot;: round(base_fgts, 2)
+                }
+            ],
+            &quot;infoFGTS&quot;: {
+                &quot;dtAdmissao&quot;: empregado.data_admissao.strftime(&#39;%Y-%m-%d&#39;),
+                &quot;tpContrato&quot;: empregado.tipo_contrato,
+                &quot;aliquota&quot;: 0.08 if empregado.tipo_contrato != &quot;aprendiz&quot; else 0.02,
+                &quot;valorFGTS&quot;: round(valor_fgts, 2)
+            }
+        }</code></pre>
+		<h2>
+			12. Penalidades e Fiscaliza&ccedil;&atilde;o</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Irregularidade</th>
+					<th>
+						Consequ&ecirc;ncia</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Recolhimento fora do prazo</strong></td>
+					<td>
+						Multa de 5% + juros de 0,5% ao m&ecirc;s + corre&ccedil;&atilde;o monet&aacute;ria</td>
+					<td>
+						Art. 47, &sect;3&ordm;, Lei 8.036/90</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>N&atilde;o recolhimento do FGTS</strong></td>
+					<td>
+						A&ccedil;&atilde;o trabalhista + multa administrativa + juros + corre&ccedil;&atilde;o</td>
+					<td>
+						Art. 23, Lei 8.036/90</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Base de c&aacute;lculo incorreta</strong></td>
+					<td>
+						Recolhimento complementar + multa de 5% + juros + corre&ccedil;&atilde;o</td>
+					<td>
+						Art. 47, Lei 8.036/90</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Informa&ccedil;&otilde;es inexatas no eSocial</strong></td>
+					<td>
+						Multa por declara&ccedil;&atilde;o inexata + inconsist&ecirc;ncia fiscal</td>
+					<td>
+						Art. 32, &sect;8&ordm;, Lei 8.212/91</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>N&atilde;o pagamento da multa de 40% na rescis&atilde;o</strong></td>
+					<td>
+						A&ccedil;&atilde;o trabalhista + juros + corre&ccedil;&atilde;o + honor&aacute;rios advocat&iacute;cios</td>
+					<td>
+						Art. 18, &sect;1&ordm;, Lei 8.036/90</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desconto indevido do FGTS do sal&aacute;rio</strong></td>
+					<td>
+						Devolu&ccedil;&atilde;o em dobro + multa administrativa + a&ccedil;&atilde;o trabalhista</td>
+					<td>
+						Art. 15, Lei 8.036/90</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			13. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CF/88:</strong> Art. 7&ordm;, III (direito ao FGTS), Art. 7&ordm;, XXI (multa de 40%)</li>
+			<li>
+				<strong>Lei 8.036/1990:</strong> Regulamenta o FGTS (al&iacute;quotas, saques, multas)</li>
+			<li>
+				<strong>Decreto 99.684/1990:</strong> Regulamento do FGTS</li>
+			<li>
+				<strong>Lei 13.932/2019:</strong> Saque-anivers&aacute;rio</li>
+			<li>
+				<strong>Lei Complementar 110/2001:</strong> Contribui&ccedil;&atilde;o social de 10% (extinta em 2023)</li>
+			<li>
+				<strong>Resolu&ccedil;&atilde;o CGFITS 1/2024:</strong> Institui o FGTS Digital</li>
+			<li>
+				<strong>Portaria MTE 2.625/2024:</strong> Regras operacionais do FGTS Digital</li>
+			<li>
+				<strong>LC 150/2015:</strong> FGTS do empregado dom&eacute;stico</li>
+			<li>
+				<strong>S&uacute;mula 362, TST:</strong> Prescri&ccedil;&atilde;o quinquenal do FGTS</li>
+		</ul>
+		<h2>
+			14. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Finalidade</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>FGTS Digital</strong></td>
+					<td>
+						Sistema oficial de recolhimento do FGTS</td>
+					<td>
+						https://www.gov.br/fgtsdigital</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>App FGTS</strong></td>
+					<td>
+						Consulta de extrato, saques e informa&ccedil;&otilde;es pelo trabalhador</td>
+					<td>
+						https://www.caixa.gov.br/atendimento/aplicativos/fgts</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei 8.036/1990</strong></td>
+					<td>
+						Texto integral da Lei do FGTS</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/LEIS/L8036compilado.htm</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Decreto 99.684/1990</strong></td>
+					<td>
+						Regulamento do FGTS</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/DECRETO/1990-1994/D99684.htm</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>eSocial - Manual T&eacute;cnico</strong></td>
+					<td>
+						Eventos S-1200, S-1210, S-2299 (remunera&ccedil;&atilde;o e rescis&atilde;o)</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>DCTFWeb - Portal e-CAC</strong></td>
+					<td>
+						Apura&ccedil;&atilde;o de contribui&ccedil;&otilde;es e FGTS</td>
+					<td>
+						https://cav.receita.fazenda.gov.br/</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portal GOV.BR - FGTS</strong></td>
+					<td>
+						Informa&ccedil;&otilde;es oficiais sobre o FGTS</td>
+					<td>
+						https://www.gov.br/pt-br/servicos/consultar-extrato-e-saldo-do-fgts</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			15. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		 
+			<p>
+				A gest&atilde;o do FGTS &eacute; uma das rotinas de maior impacto fiscal e trabalhista no Departamento Pessoal. Com a implanta&ccedil;&atilde;o do FGTS Digital em 2024, o processo foi unificado com o eSocial e a DCTFWeb, exigindo parametriza&ccedil;&atilde;o rigorosa no ERP. Para escrit&oacute;rios que atendem empresas do Simples Nacional, recomenda-se: (i) parametrizar al&iacute;quotas diferenciadas por tipo de contrato (8% padr&atilde;o, 2% aprendiz, 8% dom&eacute;stico); (ii) validar automaticamente a base de c&aacute;lculo incluindo todas as parcelas salariais e excluindo indenizat&oacute;rias; (iii) implementar alertas de prazo de recolhimento (dia 20 do m&ecirc;s subsequente); (iv) integrar c&aacute;lculo autom&aacute;tico da multa de 40% (ou 20% em acordo m&uacute;tuo) na rescis&atilde;o; (v) parametrizar tabela do saque-anivers&aacute;rio para empregados optantes; (vi) conciliar automaticamente valores transmitidos ao eSocial com guias geradas no FGTS Digital; (vii) manter hist&oacute;rico imut&aacute;vel de dep&oacute;sitos por empregado para fins de rescis&atilde;o e fiscaliza&ccedil;&atilde;o; e (viii) oferecer servi&ccedil;o de auditoria preventiva de FGTS como diferencial consultivo. A automa&ccedil;&atilde;o dessas rotinas mitiga riscos de encargos morat&oacute;rios, evita passivos trabalhistas e agrega valor ao servi&ccedil;o cont&aacute;bil.</p>
+		 
+		<h2>
+			16. Fluxograma Decis&oacute;rio: Gest&atilde;o do FGTS no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Processamento da folha de pagamento mensal
+│
+├─► Calcular base de c&aacute;lculo do FGTS:
+│   │
+│   ├─► Identificar parcelas salariais (integram base):
+│   │   ├─► Sal&aacute;rio-base
+│   │   ├─► Horas extras + DSR
+│   │   ├─► Adicionais (noturno, insalubridade, periculosidade)
+│   │   ├─► Comiss&otilde;es e gratifica&ccedil;&otilde;es habituais
+│   │   └─► Fun&ccedil;&atilde;o gratificada
+│   │
+│   ├─► Excluir parcelas indenizat&oacute;rias (n&atilde;o integram base):
+│   │   ├─► Ajuda de custo
+│   │   ├─► Di&aacute;rias de viagem (at&eacute; 50% do sal&aacute;rio)
+│   │   ├─► PLR (Lei 10.101/2000)
+│   │   ├─► Pr&ecirc;mios (Art. 457, &sect;4&ordm;, CLT)
+│   │   └─► Indeniza&ccedil;&otilde;es (f&eacute;rias vencidas n&atilde;o gozadas, multa Art. 477)
+│   │
+│   └─► Consolidar base de c&aacute;lculo do FGTS
+│
+├─► Definir al&iacute;quota conforme tipo de contrato:
+│   │
+│   ├─► Contrato CLT padr&atilde;o &rarr; 8%
+│   ├─► Aprendiz (14 a 24 anos) &rarr; 2%
+│   ├─► Empregado dom&eacute;stico &rarr; 8% (via DAE)
+│   └─► Contrato de experi&ecirc;ncia &rarr; 8% (mesma al&iacute;quota)
+│
+├─► Calcular valor do FGTS mensal:
+│   │
+│   ├─► FGTS = Base de c&aacute;lculo &times; Al&iacute;quota
+│   ├─► Registrar no sistema por empregado e compet&ecirc;ncia
+│   └─► Atualizar saldo acumulado do empregado
+│
+├─► Transmitir informa&ccedil;&otilde;es ao eSocial:
+│   │
+│   ├─► Evento S-1200 (Remunera&ccedil;&atilde;o): base de c&aacute;lculo do FGTS
+│   ├─► Evento S-1210 (Pagamentos): detalhamento das rubricas
+│   ├─► Evento S-1299 (Fechamento): consolida&ccedil;&atilde;o do m&ecirc;s
+│   └─► Prazo: at&eacute; dia 15 do m&ecirc;s subsequente
+│
+├─► Gerar guia de recolhimento no FGTS Digital:
+│   │
+│   ├─► Acessar sistema com certificado digital
+│   ├─► Conferir valores transmitidos ao eSocial
+│   ├─► Gerar DAE para pagamento
+│   └─► Prazo: at&eacute; dia 20 do m&ecirc;s subsequente
+│       │
+│       ├─► Prazo dentro do limite? &rarr; Pagar via PIX ou boleto
+│       └─► Prazo vencido? &rarr; Calcular encargos (multa 5% + juros 0,5%/m&ecirc;s)
+│
+├─► Em caso de rescis&atilde;o contratual:
+│   │
+│   ├─► Calcular FGTS sobre verbas rescis&oacute;rias (8%):
+│   │   ├─► Saldo de sal&aacute;rio
+│   │   ├─► F&eacute;rias vencidas + proporcionais + 1/3
+│   │   ├─► 13&ordm; vencido + proporcional
+│   │   └─► Aviso pr&eacute;vio indenizado
+│   │
+│   ├─► Atualizar saldo acumulado do empregado
+│   │
+│   ├─► Calcular multa rescis&oacute;ria:
+│   │   ├─► Dispensa sem justa causa &rarr; 40% sobre saldo total
+│   │   ├─► Rescis&atilde;o indireta &rarr; 40% sobre saldo total
+│   │   ├─► Acordo m&uacute;tuo &rarr; 20% sobre saldo total
+│   │   ├─► Culpa rec&iacute;proca &rarr; 20% sobre saldo total
+│   │   ├─► Justa causa &rarr; Sem multa
+│   │   └─► Pedido de demiss&atilde;o &rarr; Sem multa
+│   │
+│   ├─► Definir percentual de saque permitido:
+│   │   ├─► Sem justa causa / indireta &rarr; 100% do saldo + multa
+│   │   ├─► Acordo m&uacute;tuo / culpa rec&iacute;proca &rarr; 80% do saldo + multa
+│   │   └─► Justa causa / pedido &rarr; 0% (n&atilde;o pode sacar)
+│   │
+│   ├─► Gerar chave de conectividade social (para saque)
+│   ├─► Transmitir evento S-2299 ao eSocial (rescis&atilde;o)
+│   └─► Recolher FGTS das verbas rescis&oacute;rias at&eacute; dia 20 do m&ecirc;s seguinte
+│
+├─► Verificar op&ccedil;&atilde;o do empregado pelo saque-anivers&aacute;rio:
+│   │
+│   ├─► Empregado optante?
+│   │   ├─► SIM &rarr; Calcular valor do saque-anivers&aacute;rio (tabela progressiva)
+│   │   │   ├─► Disponibilizar no m&ecirc;s de anivers&aacute;rio + 2 meses
+│   │   │   └─► Em caso de demiss&atilde;o sem justa causa: sacar apenas multa de 40%
+│   │   │
+│   │   └─► N&Atilde;O &rarr; Regra geral do saque-rescis&atilde;o
+│   │
+│   └─► Registrar op&ccedil;&atilde;o no cadastro do empregado (eSocial)
+│
+├─► Conciliar informa&ccedil;&otilde;es:
+│   │
+│   ├─► Comparar valores do eSocial com guias do FGTS Digital
+│   ├─► Identificar diverg&ecirc;ncias e corrigir antes do vencimento
+│   └─► Manter hist&oacute;rico de concilia&ccedil;&otilde;es para auditoria
+│
+└─► Gerar relat&oacute;rios de conformidade:
+    ├─► Total de FGTS recolhido no m&ecirc;s/ano
+    ├─► Empregados com saldo acumulado
+    ├─► Alertas de prazo de recolhimento
+    ├─► Rescis&otilde;es processadas com multa de 40%
+    ├─► Empregados optantes pelo saque-anivers&aacute;rio
+    ├─► Diverg&ecirc;ncias entre eSocial e FGTS Digital
+    └─► Proje&ccedil;&atilde;o de passivo trabalhista (FGTS n&atilde;o recolhido)
+    │
+    └─► Disponibilizar dashboard para auditoria e fiscaliza&ccedil;&atilde;o</code></pre>
+		<h2>
+			17. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>FGTS</strong></dt>
+			<dd>
+				Fundo de Garantia do Tempo de Servi&ccedil;o: dep&oacute;sito mensal obrigat&oacute;rio de 8% sobre a remunera&ccedil;&atilde;o do empregado, constitu&iacute;do em conta vinculada.</dd>
+			<dt>
+				<strong>FGTS Digital</strong></dt>
+			<dd>
+				Sistema oficial de recolhimento do FGTS, implantado em outubro/2024, que substituiu o sistema anterior da CEF e a GFIP/SEFIP.</dd>
+			<dt>
+				<strong>Conta Vinculada</strong></dt>
+			<dd>
+				Conta individual do trabalhador no FGTS, onde s&atilde;o depositados os valores mensais, corrigidos monetariamente e acrescidos de juros.</dd>
+			<dt>
+				<strong>Multa Rescis&oacute;ria de 40%</strong></dt>
+			<dd>
+				Valor pago pelo empregador sobre o saldo total do FGTS em caso de dispensa sem justa causa ou rescis&atilde;o indireta.</dd>
+			<dt>
+				<strong>Saque-Anivers&aacute;rio</strong></dt>
+			<dd>
+				Modalidade opcional que permite ao trabalhador retirar anualmente uma parcela do saldo do FGTS, conforme tabela progressiva.</dd>
+			<dt>
+				<strong>Saque-Rescis&atilde;o</strong></dt>
+			<dd>
+				Regra geral de saque do FGTS em caso de demiss&atilde;o sem justa causa, aposentadoria, compra de im&oacute;vel, doen&ccedil;as graves, etc.</dd>
+			<dt>
+				<strong>Base de C&aacute;lculo do FGTS</strong></dt>
+			<dd>
+				Remunera&ccedil;&atilde;o mensal do empregado composta por parcelas salariais (sal&aacute;rio, HE, adicionais, comiss&otilde;es), excluindo indenizat&oacute;rias.</dd>
+			<dt>
+				<strong>Chave de Conectividade Social</strong></dt>
+			<dd>
+				C&oacute;digo gerado pelo empregador que permite ao trabalhador sacar o FGTS em caso de rescis&atilde;o sem justa causa.</dd>
+			<dt>
+				<strong>DCTFWeb</strong></dt>
+			<dd>
+				Declara&ccedil;&atilde;o de D&eacute;bitos e Cr&eacute;ditos Tribut&aacute;rios Federais Previdenci&aacute;rios, escrita e mensal, que unificou a apura&ccedil;&atilde;o de contribui&ccedil;&otilde;es e FGTS.</dd>
+			<dt>
+				<strong>Encargos Morat&oacute;rios</strong></dt>
+			<dd>
+				Multa de 5%, juros de 0,5% ao m&ecirc;s e corre&ccedil;&atilde;o monet&aacute;ria incidentes sobre o FGTS recolhido fora do prazo.</dd>
+			<dt>
+				<strong>Prescri&ccedil;&atilde;o Quinquenal</strong></dt>
+			<dd>
+				Prazo de 5 anos para o trabalhador ajuizar a&ccedil;&atilde;o trabalhista cobrando FGTS n&atilde;o depositado, contados do t&eacute;rmino do contrato.</dd>
+		</dl>
+		<h2>
+			18. Conclus&atilde;o</h2>
+		<p>
+			O FGTS &eacute; uma das obriga&ccedil;&otilde;es trabalhistas de maior impacto financeiro e fiscal para as empresas. Com a implanta&ccedil;&atilde;o do FGTS Digital em 2024, o processo foi modernizado e unificado com o eSocial e a DCTFWeb, exigindo parametriza&ccedil;&atilde;o rigorosa no ERP para evitar encargos morat&oacute;rios e passivos trabalhistas.</p>
+		<p>
+			A correta gest&atilde;o do FGTS envolve n&atilde;o apenas o dep&oacute;sito mensal de 8% sobre a remunera&ccedil;&atilde;o, mas tamb&eacute;m o c&aacute;lculo preciso da base de c&aacute;lculo (incluindo todas as parcelas salariais), a aplica&ccedil;&atilde;o de al&iacute;quotas diferenciadas conforme tipo de contrato, o c&aacute;lculo da multa rescis&oacute;ria de 40% (ou 20% em acordo m&uacute;tuo), a parametriza&ccedil;&atilde;o do saque-anivers&aacute;rio para empregados optantes e a concilia&ccedil;&atilde;o autom&aacute;tica entre eSocial e FGTS Digital.</p>
+		 
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas do Simples Nacional, a parametriza&ccedil;&atilde;o dessas rotinas no ERP SaaS transforma uma obriga&ccedil;&atilde;o legal complexa em diferencial competitivo: mitiga riscos de encargos morat&oacute;rios (multa de 5% + juros + corre&ccedil;&atilde;o), evita passivos trabalhistas, assegura conformidade com FGTS Digital/eSocial/DCTFWeb e demonstra maturidade em governan&ccedil;a trabalhista. A automa&ccedil;&atilde;o inteligente de c&aacute;lculos de base, al&iacute;quotas, multas rescis&oacute;rias, saque-anivers&aacute;rio e concilia&ccedil;&atilde;o &eacute; um dos recursos de maior valor agregado para o contador moderno.</p>
+		 
+</div>
+
+{% endblock titudos %}

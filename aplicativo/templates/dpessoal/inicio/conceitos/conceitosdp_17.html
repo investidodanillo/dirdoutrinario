@@ -1,0 +1,487 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+		<h1>
+			Vale Refei&ccedil;&atilde;o (VR) e Vale Alimenta&ccedil;&atilde;o (VA): Matriz de Incid&ecirc;ncia, Lei 14.442/2022 e Motor de C&aacute;lculo para ERP SaaS</h1>
+		<blockquote>
+			<p>
+				<strong>Nota T&eacute;cnica Cr&iacute;tica (Auditoria Trabalhista, Tribut&aacute;ria e de Software):</strong> A gest&atilde;o do VR/VA &eacute; um dos campos mais densos do Departamento Pessoal devido &agrave; colis&atilde;o de normas. Enquanto a CLT (Art. 458) trata a alimenta&ccedil;&atilde;o <em>in natura</em> como sal&aacute;rio, a Receita Federal (COSIT 35/2019) a isenta de INSS, e o Minist&eacute;rio do Trabalho (IN 02/2021) exige o PAT para afastar reflexos trabalhistas. Al&eacute;m disso, a <strong>Lei 14.442/2022</strong> imp&ocirc;s regras r&iacute;gidas de destina&ccedil;&atilde;o (apenas alimentos) e portabilidade. Para um ERP SaaS, o motor de folha n&atilde;o pode tratar &quot;Vale Refei&ccedil;&atilde;o&quot; como uma rubrica &uacute;nica; &eacute; obrigat&oacute;rio segmentar por <strong>Modalidade (Ticket vs. In Natura)</strong> e <strong>Status no PAT</strong>, sob pena de gerar passivos fiscais (INSS/FGTS) e multas de at&eacute; R$ 50.000,00.</p>
+		</blockquote>
+		<h2>
+			1. Conceitos e Modalidades de Fornecimento</h2>
+		<h3>
+			1.1. Tipologia do Benef&iacute;cio</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Modalidade</th>
+					<th>
+						Finalidade</th>
+					<th>
+						Periodicidade</th>
+					<th>
+						Formato</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Vale Refei&ccedil;&atilde;o (VR)</strong></td>
+					<td>
+						Refei&ccedil;&otilde;es prontas (restaurantes, padarias) durante a jornada.</td>
+					<td>
+						Di&aacute;ria (proporcional aos dias trabalhados).</td>
+					<td>
+						Tickets, Cart&otilde;es Magn&eacute;ticos, Apps.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Vale Alimenta&ccedil;&atilde;o (VA)</strong></td>
+					<td>
+						Compra de g&ecirc;neros aliment&iacute;cios (supermercados, sacol&otilde;es).</td>
+					<td>
+						Mensal (independe de dias trabalhados).</td>
+					<td>
+						Tickets, Cart&otilde;es, Cesta B&aacute;sica F&iacute;sica.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Alimenta&ccedil;&atilde;o In Natura</strong></td>
+					<td>
+						Fornecimento direto pela empresa (refeit&oacute;rio, cesta b&aacute;sica).</td>
+					<td>
+						Di&aacute;ria ou Mensal.</td>
+					<td>
+						Refeit&oacute;rio pr&oacute;prio, cestas entregues.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			1.2. A Veda&ccedil;&atilde;o do Pagamento em Dinheiro</h3>
+		<p>
+			O Art. 457, &sect; 2&ordm; da CLT e o Art. 611-B, XXIX da CLT s&atilde;o taxativos: <strong>&eacute; nula a cl&aacute;usula que autorize o pagamento de aux&iacute;lio-alimenta&ccedil;&atilde;o em esp&eacute;cie (dinheiro)</strong>, mesmo que haja previs&atilde;o em Conven&ccedil;&atilde;o Coletiva (CCT).</p>
+		<ul>
+			<li>
+				<strong>Consequ&ecirc;ncia Trabalhista:</strong> Integra o sal&aacute;rio para todos os fins (reflexos em HE, F&eacute;rias, 13&ordm;, DSR, FGTS).</li>
+			<li>
+				<strong>Consequ&ecirc;ncia Previdenci&aacute;ria:</strong> Incide INSS patronal e do empregado.</li>
+			<li>
+				<strong>Consequ&ecirc;ncia Fiscal (PAT):</strong> Cancelamento imediato da inscri&ccedil;&atilde;o da empresa no PAT (Art. 142, &sect;1&ordm;, III, Portaria MTP 672/2021).</li>
+		</ul>
+		<h2>
+			2. A Matriz de Incid&ecirc;ncia (O Cora&ccedil;&atilde;o do Motor do ERP)</h2>
+		<p>
+			A defini&ccedil;&atilde;o da natureza jur&iacute;dica (Salarial vs. Indenizat&oacute;ria) depende do cruzamento entre a <strong>Forma de Fornecimento</strong> e a <strong>Ades&atilde;o ao PAT</strong>.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Forma de Fornecimento</th>
+					<th>
+						Status no PAT</th>
+					<th>
+						Natureza (MTE/CLT)</th>
+					<th>
+						INSS</th>
+					<th>
+						FGTS</th>
+					<th>
+						IRRF</th>
+					<th>
+						Reflexos (F&eacute;rias/13&ordm;)</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>VR / VA (Ticket/Cart&atilde;o)</strong></td>
+					<td>
+						Com PAT ou Sem PAT</td>
+					<td>
+						Indenizat&oacute;ria (Art. 457, &sect;2&ordm;, CLT)</td>
+					<td>
+						N&atilde;o Incide</td>
+					<td>
+						N&atilde;o Incide</td>
+					<td>
+						N&atilde;o Incide</td>
+					<td>
+						Nenhum</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>In Natura (Refeit&oacute;rio/Cesta)</strong></td>
+					<td>
+						<strong>COM PAT</strong></td>
+					<td>
+						Indenizat&oacute;ria (IN MTP 02/2021)</td>
+					<td>
+						N&atilde;o Incide</td>
+					<td>
+						N&atilde;o Incide</td>
+					<td>
+						N&atilde;o Incide</td>
+					<td>
+						Nenhum</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>In Natura (Refeit&oacute;rio/Cesta)</strong></td>
+					<td>
+						<strong>SEM PAT</strong></td>
+					<td>
+						Salarial (Art. 458, CLT)</td>
+					<td>
+						<strong>N&atilde;o Incide</strong> (COSIT 35/2019)</td>
+					<td>
+						<strong>INCIDE</strong></td>
+					<td>
+						N&atilde;o Incide (Lei 6.321/76)</td>
+					<td>
+						<strong>INTEGRA</strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dinheiro (Esp&eacute;cie)</strong></td>
+					<td>
+						Qualquer</td>
+					<td>
+						Salarial (Nulo de pleno direito)</td>
+					<td>
+						INCIDE</td>
+					<td>
+						INCIDE</td>
+					<td>
+						INCIDE</td>
+					<td>
+						INTEGRA</td>
+				</tr>
+			</tbody>
+		</table>
+		<blockquote>
+			<p>
+				<strong>Alerta de Engenharia de Software:</strong> O cen&aacute;rio &quot;In Natura SEM PAT&quot; &eacute; uma anomalia jur&iacute;dica que o ERP deve suportar. O sistema deve gerar uma rubrica com natureza trabalhista (para FGTS e F&eacute;rias), mas com exce&ccedil;&atilde;o previdenci&aacute;ria (baseado na COSIT 35/2019 e IN RFB 2.110/2022) e isen&ccedil;&atilde;o de IRRF. O eSocial exige o mapeamento correto dessas rubricas na tabela S-1010.</p>
+		</blockquote>
+		<h2>
+			3. Regras de Desconto e Abono de Faltas</h2>
+		<h3>
+			3.1. Desconto de Participa&ccedil;&atilde;o do Empregado</h3>
+		<ul>
+			<li>
+				<strong>Empresa no PAT:</strong> Desconto de at&eacute; <strong>20%</strong> do valor do benef&iacute;cio (Art. 14, &sect;2&ordm;, Lei 6.321/76).</li>
+			<li>
+				<strong>Previs&atilde;o em CCT/ACT:</strong> O percentual definido na norma coletiva prevalece (Art. 611-A, CLT).</li>
+			<li>
+				<strong>Mera Liberalidade (Sem PAT/CCT):</strong> Exige <strong>autoriza&ccedil;&atilde;o expressa e escrita</strong> do empregado (Art. 462, CLT).</li>
+		</ul>
+		<h3>
+			3.2. O Impacto das Faltas e Afastamentos (A &quot;Pegadinha&quot; da Cartilha PAT)</h3>
+		<p>
+			A regra de desconto proporcional em caso de falta n&atilde;o &eacute; &uacute;nica. O ERP deve distinguir a periodicidade do benef&iacute;cio:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Benef&iacute;cio</th>
+					<th>
+						Regra em caso de Falta/Afastamento</th>
+					<th>
+						L&oacute;gica do ERP</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>VR (Di&aacute;rio) / Refei&ccedil;&atilde;o no Refeit&oacute;rio</strong></td>
+					<td>
+						Pode ser descontado proporcionalmente aos dias n&atilde;o trabalhados.</td>
+					<td>
+						<code>valor_dia * dias_faltados</code></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>VA (Mensal) / Cesta B&aacute;sica F&iacute;sica</strong></td>
+					<td>
+						<strong>N&Atilde;O PODE SER DESCONTADO</strong> em caso de falta (Cartilha PAT - Pergunta 38).</td>
+					<td>
+						Manter carga integral, exceto se afastamento &gt; 15 dias (INSS).</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			4. O Impacto da Lei 14.442/2022 (Programa de Alimenta&ccedil;&atilde;o do Trabalhador)</h2>
+		<p>
+			A lei alterou a Lei 6.321/76 e imp&ocirc;s novas obriga&ccedil;&otilde;es operacionais e de compliance para empregadores e operadoras (Ticket, Sodexo, Alelo, VR, etc.).</p>
+		<ul>
+			<li>
+				<strong>Destina&ccedil;&atilde;o Exclusiva:</strong> O saldo do VR/VA s&oacute; pode ser usado para compra de <strong>produtos aliment&iacute;cios</strong> (exceto bebidas alco&oacute;licas). O ERP deve alertar o RH sobre as multas de R$ 5.000 a R$ 50.000 para a operadora e empregador em caso de fraude.</li>
+			<li>
+				<strong>Ampla Rede e Fim do Lock-in:</strong> A operadora n&atilde;o pode limitar o uso a uma rede credenciada exclusiva. O trabalhador pode usar em qualquer estabelecimento com o c&oacute;digo de categoria de mercadorias (MCC) de alimentos.</li>
+			<li>
+				<strong>Portabilidade:</strong> O empregado pode pedir a portabilidade do saldo para outra operadora, gratuitamente. O DP deve estar preparado para receber solicita&ccedil;&otilde;es de cancelamento e migra&ccedil;&atilde;o de fornecedor sem burocracia.</li>
+			<li>
+				<strong>Veda&ccedil;&atilde;o de Saque:</strong> &Eacute; proibido sacar o saldo em dinheiro. Qualquer &quot;gato&quot; ou acordo com a operadora para transformar saldo em cr&eacute;dito banc&aacute;rio configura fraude grave.</li>
+			<li>
+				<strong>Fim dos Descontos B2B:</strong> As operadoras n&atilde;o podem mais conceder descontos ou bonifica&ccedil;&otilde;es para a empresa contratante em troca da exclusividade de carteira.</li>
+		</ul>
+		<h2>
+			5. Regras de Neg&oacute;cio para o ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que resolve a Matriz de Incid&ecirc;ncia e a l&oacute;gica de desconto por faltas, protegendo o contador de erros manuais.</p>
+		<pre>
+<code># Motor de Gest&atilde;o de VR/VA e Matriz de Incid&ecirc;ncia para ERP SaaS
+from decimal import Decimal
+
+class GestorValeRefeicao:
+    def __init__(self, pat_ativo=False):
+        self.pat_ativo = pat_ativo
+        self.percentual_desconto_pat = Decimal(&#39;0.20&#39;) # 20% m&aacute;ximo PAT
+
+    def definir_incidencias(self, modalidade, pago_em_dinheiro=False):
+        &quot;&quot;&quot;
+        Retorna a matriz de incid&ecirc;ncias tribut&aacute;rias e trabalhistas.
+        &quot;&quot;&quot;
+        if pago_em_dinheiro:
+            return {
+                &quot;natureza&quot;: &quot;SALARIAL_PURO&quot;,
+                &quot;inss&quot;: True, &quot;fgts&quot;: True, &quot;irrf&quot;: True, &quot;reflexos&quot;: True,
+                &quot;alerta&quot;: &quot;CR&Iacute;TICO: Pagamento em dinheiro &eacute; nulo (Art. 457, &sect;2&ordm; CLT). Gera passivo total e cancela o PAT.&quot;
+            }
+
+        if modalidade in [&quot;VR_TICKET&quot;, &quot;VA_TICKET&quot;]:
+            # Ticket/Cart&atilde;o: Sempre indenizat&oacute;rio (Art. 457, &sect;2&ordm; CLT)
+            return {
+                &quot;natureza&quot;: &quot;INDENIZATORIA&quot;,
+                &quot;inss&quot;: False, &quot;fgts&quot;: False, &quot;irrf&quot;: False, &quot;reflexos&quot;: False,
+                &quot;alerta&quot;: &quot;Sem incid&ecirc;ncias. N&atilde;o integra sal&aacute;rio.&quot;
+            }
+            
+        elif modalidade == &quot;IN_NATURA&quot;:
+            if self.pat_ativo:
+                # In Natura COM PAT: Indenizat&oacute;rio total
+                return {
+                    &quot;natureza&quot;: &quot;INDENIZATORIA&quot;,
+                    &quot;inss&quot;: False, &quot;fgts&quot;: False, &quot;irrf&quot;: False, &quot;reflexos&quot;: False,
+                    &quot;alerta&quot;: &quot;In Natura com PAT. Sem incid&ecirc;ncias.&quot;
+                }
+            else:
+                # In Natura SEM PAT: A Anomalia Jur&iacute;dica
+                return {
+                    &quot;natureza&quot;: &quot;SALARIAL_COM_EXCECOES&quot;,
+                    &quot;inss&quot;: False,      # Isento por COSIT 35/2019 e IN RFB 2110/2022
+                    &quot;fgts&quot;: True,       # Incide FGTS (Art. 458 CLT / IN MTP 02/2021)
+                    &quot;irrf&quot;: False,      # Isento por Lei 6.321/76
+                    &quot;reflexos&quot;: True,   # Integra F&eacute;rias, 13&ordm;, DSR
+                    &quot;alerta&quot;: &quot;ATEN&Ccedil;&Atilde;O: In Natura sem PAT. Incide FGTS e integra F&eacute;rias/13&ordm;, mas &eacute; isento de INSS e IRRF.&quot;
+                }
+
+    def calcular_desconto_faltas(self, modalidade, valor_total, dias_trabalhados, dias_uteis_mes):
+        &quot;&quot;&quot;
+        Calcula o desconto proporcional em caso de faltas.
+        Regra de ouro: VR (di&aacute;rio) desconta. VA/Cesta (mensal) N&Atilde;O desconta.
+        &quot;&quot;&quot;
+        if modalidade == &quot;VR_TICKET&quot; or (modalidade == &quot;IN_NATURA&quot; and dias_uteis_mes &gt; 0):
+            # Refei&ccedil;&atilde;o Di&aacute;ria: Desconta os dias n&atilde;o trabalhados
+            if dias_uteis_mes == 0:
+                valor_dia = Decimal(&#39;0&#39;)
+            else:
+                valor_dia = valor_total / dias_uteis_mes
+                
+            dias_faltados = dias_uteis_mes - dias_trabalhados
+            valor_desconto = valor_dia * dias_faltados
+            
+            return {
+                &quot;modalidade&quot;: &quot;DIARIA (VR)&quot;,
+                &quot;permite_desconto_falta&quot;: True,
+                &quot;dias_faltados&quot;: dias_faltados,
+                &quot;valor_desconto&quot;: float(valor_desconto.quantize(Decimal(&#39;0.01&#39;))),
+                &quot;valor_liquido&quot;: float((valor_total - valor_desconto).quantize(Decimal(&#39;0.01&#39;)))
+            }
+            
+        elif modalidade in [&quot;VA_TICKET&quot;, &quot;CESTA_BASICA&quot;]:
+            # Alimenta&ccedil;&atilde;o Mensal: N&Atilde;O desconta faltas (Cartilha PAT)
+            return {
+                &quot;modalidade&quot;: &quot;MENSAL (VA/CESTA)&quot;,
+                &quot;permite_desconto_falta&quot;: False,
+                &quot;dias_faltados&quot;: dias_uteis_mes - dias_trabalhados,
+                &quot;valor_desconto&quot;: 0.00,
+                &quot;valor_liquido&quot;: float(valor_total),
+                &quot;alerta&quot;: &quot;Benef&iacute;cio mensal. A falta n&atilde;o gera desconto do VA/Cesta, apenas do sal&aacute;rio base.&quot;
+            }
+
+    def calcular_participacao_empregado(self, valor_beneficio, tem_cct=False, percentual_cct=None):
+        &quot;&quot;&quot;
+        Calcula o desconto de participa&ccedil;&atilde;o do empregado (coparticipa&ccedil;&atilde;o).
+        &quot;&quot;&quot;
+        if tem_cct and percentual_cct is not None:
+            percentual = Decimal(str(percentual_cct)) / Decimal(&#39;100&#39;)
+        elif self.pat_ativo:
+            percentual = self.percentual_desconto_pat # 20%
+        else:
+            return {&quot;erro&quot;: &quot;Sem PAT e sem CCT. Exige autoriza&ccedil;&atilde;o escrita do empregado (Art. 462 CLT).&quot;}
+            
+        desconto = valor_beneficio * percentual
+        return {
+            &quot;percentual_aplicado&quot;: float(percentual * 100),
+            &quot;valor_desconto&quot;: float(desconto.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;base_legal&quot;: &quot;CCT&quot; if tem_cct else &quot;PAT (at&eacute; 20%)&quot;
+        }
+
+# --- TESTES DO MOTOR ---
+gestor_com_pat = GestorValeRefeicao(pat_ativo=True)
+gestor_sem_pat = GestorValeRefeicao(pat_ativo=False)
+
+print(&quot;=&quot; * 70)
+print(&quot;CEN&Aacute;RIO 1: REFEIT&oacute;rio PR&oacute;PRIO (IN NATURA) SEM PAT&quot;)
+print(&quot;=&quot; * 70)
+incidencia = gestor_sem_pat.definir_incidencias(&quot;IN_NATURA&quot;)
+print(f&quot;Natureza: {incidencia[&#39;natureza&#39;]}&quot;)
+print(f&quot;INSS: {incidencia[&#39;inss&#39;]} | FGTS: {incidencia[&#39;fgts&#39;]} | IRRF: {incidencia[&#39;irrf&#39;]}&quot;)
+print(f&quot;Alerta do ERP: {incidencia[&#39;alerta&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 70)
+print(&quot;CEN&Aacute;RIO 2: DESCONTO DE FALTAS (VR DI&Aacute;RIO vs VA MENSAL)&quot;)
+print(&quot;=&quot; * 70)
+# VR de R$ 600,00 (22 dias), faltou 2 dias
+vr = gestor_com_pat.calcular_desconto_faltas(&quot;VR_TICKET&quot;, Decimal(&#39;600.00&#39;), dias_trabalhados=20, dias_uteis_mes=22)
+print(f&quot;VR: Desconto de R$ {vr[&#39;valor_desconto&#39;]} ({vr[&#39;dias_faltados&#39;]} dias faltados). L&iacute;quido: R$ {vr[&#39;valor_liquido&#39;]}&quot;)
+
+# VA de R$ 400,00 (Mensal), faltou 2 dias
+va = gestor_com_pat.calcular_desconto_faltas(&quot;VA_TICKET&quot;, Decimal(&#39;400.00&#39;), dias_trabalhados=20, dias_uteis_mes=22)
+print(f&quot;VA: Desconto de R$ {va[&#39;valor_desconto&#39;]}. L&iacute;quido: R$ {va[&#39;valor_liquido&#39;]} ({va[&#39;alerta&#39;]})&quot;)</code></pre>
+		<h2>
+			6. Checklist de Conformidade e Integra&ccedil;&atilde;o com eSocial</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Rubrica de VR/VA em Dinheiro</strong></td>
+					<td>
+						Bloquear a cria&ccedil;&atilde;o de rubricas de alimenta&ccedil;&atilde;o com meio de pagamento &quot;Folha/Dinheiro&quot;. Exigir CNPJ de Operadora.</td>
+					<td>
+						Natureza salarial obrigat&oacute;ria; autua&ccedil;&atilde;o do MTE e cancelamento do PAT.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>In Natura sem PAT gerando FGTS</strong></td>
+					<td>
+						Se o cliente n&atilde;o tem PAT e usa refeit&oacute;rio/cesta, o ERP deve <strong>automaticamente</strong> incluir o valor na base do FGTS e nas m&eacute;dias de F&eacute;rias/13&ordm;.</td>
+					<td>
+						Passivo trabalhista massivo (omiss&atilde;o de reflexos) e autua&ccedil;&atilde;o da Caixa Econ&ocirc;mica (FGTS).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desconto de VA/Cesta por Falta</strong></td>
+					<td>
+						Trava l&oacute;gica: <code>IF modalidade == &#39;MENSAL&#39; THEN desconto_falta = 0</code>.</td>
+					<td>
+						Desconto ilegal (Art. 462 CLT); a&ccedil;&atilde;o trabalhista por devolu&ccedil;&atilde;o em dobro.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desconto &gt; 20% sem PAT/CCT</strong></td>
+					<td>
+						Validar se existe CCT cadastrada ou PAT ativo. Se n&atilde;o, exigir upload de &quot;Autoriza&ccedil;&atilde;o Escrita&quot; do empregado.</td>
+					<td>
+						Desconto nulo; passivo por reten&ccedil;&atilde;o indevida de sal&aacute;rio.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>eSocial (Tabela S-1010)</strong></td>
+					<td>
+						Mapear as rubricas com os c&oacute;digos de incid&ecirc;ncia corretos (ex: 90 para INSS/FGTS no In Natura sem PAT).</td>
+					<td>
+						Rejei&ccedil;&atilde;o do eSocial ou cruzamento incorreto na DCTFWeb.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			7. Fluxograma Decis&oacute;rio: Processamento no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Fechamento da Folha / Lan&ccedil;amento de Benef&iacute;cios
+│
+├─► Consultar Modalidade do Benef&iacute;cio:
+│   │
+│   ├─► &Eacute; VR ou VA via Operadora (Ticket/Cart&atilde;o)?
+│   │   └─► SIM &rarr; Natureza Indenizat&oacute;ria. Sem INSS, FGTS, IRRF. FIM.
+│   │
+│   ├─► &Eacute; Alimenta&ccedil;&atilde;o In Natura (Refeit&oacute;rio/Cesta)?
+│   │   │
+│   │   ├─► Empresa possui PAT Ativo?
+│   │   │   ├─► SIM &rarr; Natureza Indenizat&oacute;ria. Sem encargos. FIM.
+│   │   │   └─► N&Atilde;O &rarr; Natureza Salarial com Exce&ccedil;&otilde;es.
+│   │   │       ├─► INSS: Isento (COSIT 35/2019).
+│   │   │       ├─► IRRF: Isento (Lei 6.321/76).
+│   │   │       ├─► FGTS: INCIDE (8%).
+│   │   │       └─► F&eacute;rias/13&ordm;: INTEGRA.
+│   │
+│   └─► &Eacute; Pagamento em Dinheiro?
+│       └─► SIM &rarr; BLOQUEAR. Alertar: &quot;Nulo de pleno direito. Gerar como Sal&aacute;rio Bruto.&quot;
+│
+├─► Processar Desconto de Coparticipa&ccedil;&atilde;o:
+│   │
+│   ├─► Tem CCT definindo %?
+│   │   └─► SIM &rarr; Aplicar % da CCT.
+│   │
+│   ├─► Tem PAT?
+│   │   └─► SIM &rarr; Aplicar at&eacute; 20%.
+│   │
+│   └─► Liberalidade (Sem PAT/CCT)?
+│       └─► Exigir Autoriza&ccedil;&atilde;o Escrita. Se n&atilde;o houver, desconto = 0.
+│
+├─► Processar Faltas e Afastamentos:
+│   │
+│   ├─► Benef&iacute;cio &eacute; DI&Aacute;RIO (VR)?
+│   │   └─► SIM &rarr; Descontar proporcionalmente aos dias faltados.
+│   │
+│   └─► Benef&iacute;cio &eacute; MENSAL (VA/Cesta)?
+│       └─► SIM &rarr; N&Atilde;O DESCONTAR. Manter valor integral.
+│
+└─► FIM: Gerar Rubricas, Transmitir S-1200/S-1210 e Recibo de Pagamento</code></pre>
+		<h2>
+			8. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CLT (Art. 457, &sect; 2&ordm; e Art. 458):</strong> Natureza salarial e indenizat&oacute;ria da alimenta&ccedil;&atilde;o.</li>
+			<li>
+				<strong>Lei n&ordm; 6.321/1976:</strong> Institui o PAT e a isen&ccedil;&atilde;o de IRRF.</li>
+			<li>
+				<strong>Lei n&ordm; 14.442/2022:</strong> Regras de destina&ccedil;&atilde;o exclusiva, ampla rede, portabilidade e multas.</li>
+			<li>
+				<strong>Decreto n&ordm; 10.854/2021 e Portaria MTP n&ordm; 672/2021:</strong> Regulamenta&ccedil;&atilde;o do PAT.</li>
+			<li>
+				<strong>IN MTP n&ordm; 02/2021 (Art. 221 e 222):</strong> Regras trabalhistas do In Natura e PAT.</li>
+			<li>
+				<strong>Solu&ccedil;&atilde;o de Consulta COSIT n&ordm; 35/2019 e IN RFB n&ordm; 2.110/2022:</strong> N&atilde;o incid&ecirc;ncia de INSS sobre alimenta&ccedil;&atilde;o In Natura.</li>
+			<li>
+				<strong>Cartilha do PAT (Pergunta 38):</strong> Veda&ccedil;&atilde;o de desconto de cesta b&aacute;sica/VA em caso de faltas.</li>
+		</ul>
+		<h2>
+			9. S&iacute;ntese Operacional para o SaaS Cont&aacute;bil</h2>
+		<blockquote>
+			<p>
+				O m&oacute;dulo de VR/VA do seu ERP SaaS deve ser uma ferramenta de <strong>blindagem compliance</strong>. O maior erro dos sistemas gen&eacute;ricos &eacute; tratar todo &quot;Vale Refei&ccedil;&atilde;o&quot; como uma rubrica indenizat&oacute;ria simples, ignorando que um refeit&oacute;rio pr&oacute;prio sem PAT gera FGTS e reflexos.</p>
+			<p>
+				Recomenda&ccedil;&otilde;es de Arquitetura: (i) Crie uma entidade <code>OperadoraAlimentacao</code> no banco de dados, vinculando o CNPJ da operadora (Ticket, VR, etc.) ao benef&iacute;cio, o que impede o pagamento em dinheiro; (ii) Implemente a matriz de incid&ecirc;ncia condicional (In Natura + Sem PAT = Incide FGTS); (iii) A regra de desconto por faltas deve ser parametrizada por <strong>periodicidade</strong> (Di&aacute;ria vs Mensal), e n&atilde;o apenas pelo nome da rubrica; (iv) Adicione um campo de <code>status_pat</code> no cadastro da empresa que, se desativado, dispare automaticamente os alertas de passivo trabalhista para o contador. Isso eleva o valor do seu SaaS de um simples &quot;emissor de holerites&quot; para um &quot;consultor de conformidade automatizado&quot;.</p>
+		</blockquote>
+
+
+</div>
+
+{% endblock titudos %}

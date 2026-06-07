@@ -1,0 +1,874 @@
+{% extends 'dpessoal/inicio/SegurancaMedicina/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+<h1>
+			NR-1: Disposi&ccedil;&otilde;es Gerais e Gerenciamento de Riscos Ocupacionais</h1>
+		<blockquote>
+			<p>
+				<strong>Nota t&eacute;cnica:</strong> A Norma Regulamentadora n&ordm; 1 (NR-1) estabelece as disposi&ccedil;&otilde;es gerais, o campo de aplica&ccedil;&atilde;o, os termos t&eacute;cnicos e as diretrizes para o gerenciamento de riscos ocupacionais em todas as empresas regidas pela CLT. &Eacute; a norma &quot;m&atilde;e&quot; do sistema de seguran&ccedil;a e sa&uacute;de no trabalho brasileiro, servindo de base para todas as demais NRs.</p>
+		</blockquote>
+		<h2>
+			1. Campo de Aplica&ccedil;&atilde;o e Abrang&ecirc;ncia</h2>
+		<h3>
+			1.1. A Quem se Aplica</h3>
+		<p>
+			A NR-1 aplica-se a:</p>
+		<ul>
+			<li>
+				<strong>Empresas privadas e p&uacute;blicas</strong> com empregados regidos pela CLT</li>
+			<li>
+				<strong>&Oacute;rg&atilde;os da administra&ccedil;&atilde;o direta e indireta</strong> (Uni&atilde;o, Estados, Munic&iacute;pios, DF)</li>
+			<li>
+				<strong>Cooperativas de trabalho</strong> e entidades sem fins lucrativos com pessoal assalariado</li>
+			<li>
+				<strong>Trabalhadores avulsos</strong> e tempor&aacute;rios, no que couber</li>
+		</ul>
+		<h3>
+			1.2. Exce&ccedil;&otilde;es e Especificidades</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Categoria</th>
+					<th>
+						Aplica&ccedil;&atilde;o da NR-1</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Empregado dom&eacute;stico</strong></td>
+					<td>
+						Aplica&ccedil;&atilde;o parcial</td>
+					<td>
+						Rege-se prioritariamente pela LC 150/2015; normas de SST aplicam-se subsidiariamente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Servidor p&uacute;blico estatut&aacute;rio</strong></td>
+					<td>
+						N&atilde;o se aplica diretamente</td>
+					<td>
+						Regido por normas pr&oacute;prias do ente federativo, mas princ&iacute;pios da NR-1 s&atilde;o refer&ecirc;ncia</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Trabalhador aut&ocirc;nomo</strong></td>
+					<td>
+						N&atilde;o se aplica</td>
+					<td>
+						Sem v&iacute;nculo empregat&iacute;cio; responsabilidade individual pela pr&oacute;pria seguran&ccedil;a</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Estagi&aacute;rio</strong></td>
+					<td>
+						Aplica&ccedil;&atilde;o por analogia</td>
+					<td>
+						Lei 11.788/2008 exige condi&ccedil;&otilde;es de seguran&ccedil;a; NR-1 serve como par&acirc;metro t&eacute;cnico</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Defini&ccedil;&otilde;es T&eacute;cnicas Fundamentais (Anexo I da NR-1)</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Termo</th>
+					<th>
+						Defini&ccedil;&atilde;o Legal</th>
+					<th>
+						Aplica&ccedil;&atilde;o Pr&aacute;tica</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Risco Ocupacional</strong></td>
+					<td>
+						Fator presente no ambiente de trabalho com potencial de causar dano &agrave; sa&uacute;de ou integridade do trabalhador</td>
+					<td>
+						Base para elabora&ccedil;&atilde;o do PGR e implementa&ccedil;&atilde;o de medidas de controle</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Perigo</strong></td>
+					<td>
+						Fonte ou situa&ccedil;&atilde;o com potencial para causar dano</td>
+					<td>
+						Identifica&ccedil;&atilde;o preliminar no invent&aacute;rio de riscos do PGR</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Risco</strong></td>
+					<td>
+						Combina&ccedil;&atilde;o da probabilidade de ocorr&ecirc;ncia de um evento perigoso com a severidade do dano</td>
+					<td>
+						Avalia&ccedil;&atilde;o qualitativa/quantitativa para prioriza&ccedil;&atilde;o de a&ccedil;&otilde;es</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Medida de Preven&ccedil;&atilde;o</strong></td>
+					<td>
+						A&ccedil;&atilde;o adotada para eliminar ou reduzir riscos ocupacionais</td>
+					<td>
+						Implementa&ccedil;&atilde;o no plano de a&ccedil;&atilde;o do PGR</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Medida de Prote&ccedil;&atilde;o Coletiva (EPC)</strong></td>
+					<td>
+						Dispositivo ou sistema que protege coletivamente os trabalhadores</td>
+					<td>
+						Ex: enclausuramento de m&aacute;quina, ventila&ccedil;&atilde;o exaustora, guarda-corpo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Medida de Prote&ccedil;&atilde;o Individual (EPI)</strong></td>
+					<td>
+						Dispositivo de uso pessoal para proteger contra riscos</td>
+					<td>
+						&Uacute;ltimo recurso na hierarquia de controle; exige CA v&aacute;lido</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Compet&ecirc;ncia Profissional</strong></td>
+					<td>
+						Habilita&ccedil;&atilde;o legal para exerc&iacute;cio de atividade, com registro no conselho de classe</td>
+					<td>
+						Valida&ccedil;&atilde;o de respons&aacute;veis t&eacute;cnicos por laudos e programas de SST</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. Obriga&ccedil;&otilde;es Gerais das Partes</h2>
+		<h3>
+			3.1. Obriga&ccedil;&otilde;es do Empregador (Art. 1.1.3, NR-1)</h3>
+		<ul>
+			<li>
+				<strong>Cumprir e fazer cumprir</strong> as disposi&ccedil;&otilde;es legais e regulamentares sobre SST</li>
+			<li>
+				<strong>Elaborar e implementar</strong> o PGR (Programa de Gerenciamento de Riscos)</li>
+			<li>
+				<strong>Informar os trabalhadores</strong> sobre:
+				<ul>
+					<li>
+						Riscos ocupacionais identificados no PGR</li>
+					<li>
+						Medidas de preven&ccedil;&atilde;o e prote&ccedil;&atilde;o dispon&iacute;veis</li>
+					<li>
+						Procedimentos em caso de emerg&ecirc;ncia</li>
+					<li>
+						Resultados de avalia&ccedil;&otilde;es ambientais e exames m&eacute;dicos</li>
+				</ul>
+			</li>
+			<li>
+				<strong>Adotar medidas de prote&ccedil;&atilde;o coletiva</strong> sempre que tecnicamente vi&aacute;vel</li>
+			<li>
+				<strong>Fornecer EPIs gratuitamente</strong>, em perfeito estado e com CA v&aacute;lido</li>
+			<li>
+				<strong>Capacitar os trabalhadores</strong> sobre riscos e medidas de prote&ccedil;&atilde;o</li>
+			<li>
+				<strong>Comunicar acidentes</strong> e doen&ccedil;as ocupacionais via CAT</li>
+			<li>
+				<strong>Manter documenta&ccedil;&atilde;o</strong> do PGR e registros de SST dispon&iacute;veis para fiscaliza&ccedil;&atilde;o</li>
+		</ul>
+		<h3>
+			3.2. Obriga&ccedil;&otilde;es do Empregado (Art. 1.1.4, NR-1)</h3>
+		<ul>
+			<li>
+				<strong>Cumprir as disposi&ccedil;&otilde;es</strong> legais e regulamentares sobre SST</li>
+			<li>
+				<strong>Utilizar corretamente</strong> EPIs e EPCs fornecidos</li>
+			<li>
+				<strong>Submeter-se</strong> aos exames m&eacute;dicos e avalia&ccedil;&otilde;es previstas no PCMSO</li>
+			<li>
+				<strong>Colaborar</strong> com a empresa na aplica&ccedil;&atilde;o das normas de SST</li>
+			<li>
+				<strong>Comunicar imediatamente</strong> situa&ccedil;&otilde;es de risco ou falhas nos equipamentos de prote&ccedil;&atilde;o</li>
+			<li>
+				<strong>Participar dos treinamentos</strong> e capacita&ccedil;&otilde;es oferecidos</li>
+		</ul>
+		<h2>
+			4. PGR - Programa de Gerenciamento de Riscos (Substituiu o PPRA)</h2>
+		<h3>
+			4.1. Conceito e Finalidade</h3>
+		<p>
+			O <strong>Programa de Gerenciamento de Riscos (PGR)</strong> &eacute; o instrumento obrigat&oacute;rio de gest&atilde;o preventiva, com objetivo de identificar, avaliar e controlar riscos ocupacionais, promovendo a melhoria cont&iacute;nua das condi&ccedil;&otilde;es de trabalho.</p>
+		<h3>
+			4.2. Estrutura M&iacute;nima do PGR (Anexo I da NR-1)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Componente</th>
+					<th>
+						Conte&uacute;do Obrigat&oacute;rio</th>
+					<th>
+						Periodicidade de Atualiza&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Invent&aacute;rio de Riscos</strong></td>
+					<td>
+						Identifica&ccedil;&atilde;o de perigos, avalia&ccedil;&atilde;o de riscos (probabilidade x severidade), classifica&ccedil;&atilde;o por tipo (f&iacute;sico, qu&iacute;mico, biol&oacute;gico, ergon&ocirc;mico, acidente)</td>
+					<td>
+						Imediata ap&oacute;s altera&ccedil;&atilde;o nos processos ou ambiente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Plano de A&ccedil;&atilde;o</strong></td>
+					<td>
+						Medidas de preven&ccedil;&atilde;o, respons&aacute;veis, prazos, recursos necess&aacute;rios, indicadores de acompanhamento</td>
+					<td>
+						Revis&atilde;o anual ou conforme cronograma estabelecido</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Monitoramento</strong></td>
+					<td>
+						Registro de implementa&ccedil;&atilde;o das medidas, verifica&ccedil;&atilde;o de efic&aacute;cia, ajustes necess&aacute;rios</td>
+					<td>
+						Cont&iacute;nuo, com relat&oacute;rios semestrais no m&iacute;nimo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Documenta&ccedil;&atilde;o</strong></td>
+					<td>
+						Relat&oacute;rio do PGR, laudos t&eacute;cnicos, registros de treinamentos, atas de CIPA, comunica&ccedil;&otilde;es de acidentes</td>
+					<td>
+						Manuten&ccedil;&atilde;o por no m&iacute;nimo 20 anos (prazo prescricional trabalhista)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.3. Microempresas e Empresas de Pequeno Porte (ME/EPP)</h3>
+		<blockquote>
+			<p>
+				<strong>Flexibiliza&ccedil;&atilde;o (Art. 1.1.6, NR-1):</strong> ME/EPP grau de risco 1 ou 2, que declararem n&atilde;o possuir riscos f&iacute;sicos, qu&iacute;micos ou biol&oacute;gicos, ficam dispensadas de elaborar o PGR, devendo apenas manter invent&aacute;rio simplificado de riscos ergon&ocirc;micos e de acidente.</p>
+		</blockquote>
+		<h2>
+			5. Hierarquia das Medidas de Preven&ccedil;&atilde;o</h2>
+		<p>
+			A NR-1 estabelece ordem de prioridade para ado&ccedil;&atilde;o de medidas de controle de riscos:</p>
+		<ol>
+			<li>
+				<strong>Medidas de Prote&ccedil;&atilde;o Coletiva (EPC)</strong>
+				<ul>
+					<li>
+						Elimina&ccedil;&atilde;o do risco na fonte (ex: substitui&ccedil;&atilde;o de produto t&oacute;xico)</li>
+					<li>
+						Controle de engenharia (ex: enclausuramento, ventila&ccedil;&atilde;o)</li>
+					<li>
+						Medidas administrativas (ex: rod&iacute;zio de fun&ccedil;&atilde;o, sinaliza&ccedil;&atilde;o)</li>
+				</ul>
+			</li>
+			<li>
+				<strong>Medidas de Prote&ccedil;&atilde;o Individual (EPI)</strong>
+				<ul>
+					<li>
+						&Uacute;ltimo recurso, quando EPC for invi&aacute;vel ou insuficiente</li>
+					<li>
+						Exige CA v&aacute;lido, treinamento e registro de entrega</li>
+				</ul>
+			</li>
+		</ol>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						N&iacute;vel de Controle</th>
+					<th>
+						Exemplo Pr&aacute;tico</th>
+					<th>
+						Efic&aacute;cia Relativa</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>1. Elimina&ccedil;&atilde;o</strong></td>
+					<td>
+						Substituir solvente t&oacute;xico por produto &agrave; base de &aacute;gua</td>
+					<td>
+						Alta (risco eliminado na fonte)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>2. Substitui&ccedil;&atilde;o</strong></td>
+					<td>
+						Trocar m&aacute;quina ruidosa por modelo mais silencioso</td>
+					<td>
+						Alta (redu&ccedil;&atilde;o significativa do risco)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>3. Controle de Engenharia</strong></td>
+					<td>
+						Instalar exaustor para remover vapores qu&iacute;micos</td>
+					<td>
+						M&eacute;dia-Alta (depende de manuten&ccedil;&atilde;o)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>4. Controle Administrativo</strong></td>
+					<td>
+						Implementar rod&iacute;zio para reduzir tempo de exposi&ccedil;&atilde;o</td>
+					<td>
+						M&eacute;dia (depende de disciplina operacional)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>5. EPI</strong></td>
+					<td>
+						Fornecer m&aacute;scara respirat&oacute;ria com filtro adequado</td>
+					<td>
+						Baixa-M&eacute;dia (depende de uso correto e cont&iacute;nuo)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. Capacita&ccedil;&atilde;o, Treinamento e Informa&ccedil;&atilde;o</h2>
+		<h3>
+			6.1. Requisitos para Treinamentos de SST</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Elemento</th>
+					<th>
+						Exig&ecirc;ncia da NR-1</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Conte&uacute;do program&aacute;tico</strong></td>
+					<td>
+						Deve ser espec&iacute;fico para os riscos da fun&ccedil;&atilde;o e da empresa</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Carga hor&aacute;ria</strong></td>
+					<td>
+						Definida conforme complexidade do risco e norma espec&iacute;fica aplic&aacute;vel</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Qualifica&ccedil;&atilde;o do instrutor</strong></td>
+					<td>
+						Profissional com compet&ecirc;ncia t&eacute;cnica e did&aacute;tica comprovada</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Registro de participa&ccedil;&atilde;o</strong></td>
+					<td>
+						Lista de presen&ccedil;a com assinatura, conte&uacute;do ministrado, data e carga hor&aacute;ria</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Validade</strong></td>
+					<td>
+						Reciclagem peri&oacute;dica conforme norma espec&iacute;fica ou altera&ccedil;&atilde;o de riscos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Modalidade</strong></td>
+					<td>
+						Presencial, semipresencial ou EAD, desde que atendidos requisitos de intera&ccedil;&atilde;o e avalia&ccedil;&atilde;o</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			6.2. Informa&ccedil;&atilde;o aos Trabalhadores</h3>
+		<p>
+			Al&eacute;m do treinamento formal, o empregador deve garantir acesso permanente a:</p>
+		<ul>
+			<li>
+				C&oacute;pia do PGR e do PCMSO</li>
+			<li>
+				Fichas de informa&ccedil;&atilde;o de produtos qu&iacute;micos (FISPQ)</li>
+			<li>
+				Procedimentos operacionais de seguran&ccedil;a</li>
+			<li>
+				Resultados de avalia&ccedil;&otilde;es ambientais (laudos de ru&iacute;do, calor, etc.)</li>
+			<li>
+				Atestados de Sa&uacute;de Ocupacional (ASO) individuais</li>
+		</ul>
+		<h2>
+			7. Documenta&ccedil;&atilde;o e Prazos de Guarda</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Documento</th>
+					<th>
+						Prazo M&iacute;nimo de Guarda</th>
+					<th>
+						Finalidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>PGR (Relat&oacute;rio + Plano de A&ccedil;&atilde;o)</strong></td>
+					<td>
+						20 anos</td>
+					<td>
+						Comprovar gest&atilde;o preventiva em fiscaliza&ccedil;&atilde;o ou a&ccedil;&atilde;o judicial</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>PCMSO + ASOs</strong></td>
+					<td>
+						20 anos</td>
+					<td>
+						Documentar monitoramento da sa&uacute;de do trabalhador</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Registros de Treinamento</strong></td>
+					<td>
+						5 anos (ou conforme norma espec&iacute;fica)</td>
+					<td>
+						Comprovar capacita&ccedil;&atilde;o em caso de acidente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Registro de Entrega de EPI</strong></td>
+					<td>
+						5 anos</td>
+					<td>
+						Validar cumprimento da obriga&ccedil;&atilde;o em a&ccedil;&atilde;o trabalhista</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CAT (Comunica&ccedil;&atilde;o de Acidente)</strong></td>
+					<td>
+						20 anos</td>
+					<td>
+						Comprovar nexo causal e acesso a benef&iacute;cios previdenci&aacute;rios</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Atas da CIPA</strong></td>
+					<td>
+						5 anos</td>
+					<td>
+						Documentar participa&ccedil;&atilde;o dos trabalhadores na preven&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Laudos T&eacute;cnicos (LTCAT, PPP)</strong></td>
+					<td>
+						20 anos</td>
+					<td>
+						Comprovar exposi&ccedil;&atilde;o a agentes para fins de aposentadoria especial</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. Fiscaliza&ccedil;&atilde;o e San&ccedil;&otilde;es</h2>
+		<h3>
+			8.1. Compet&ecirc;ncia Fiscalizat&oacute;ria</h3>
+		<ul>
+			<li>
+				<strong>Minist&eacute;rio do Trabalho e Emprego (MTE):</strong> Auditoria-Fiscal do Trabalho</li>
+			<li>
+				<strong>&Oacute;rg&atilde;os regionais:</strong> Superintend&ecirc;ncias Regionais do Trabalho (SRT)</li>
+			<li>
+				<strong>Entidades conveniadas:</strong> Bombeiros (AVCB), Vigil&acirc;ncia Sanit&aacute;ria, ANM (minera&ccedil;&atilde;o)</li>
+		</ul>
+		<h3>
+			8.2. San&ccedil;&otilde;es por Descumprimento</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de San&ccedil;&atilde;o</th>
+					<th>
+						Base Legal</th>
+					<th>
+						Impacto Pr&aacute;tico</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Multa administrativa</strong></td>
+					<td>
+						Art. 201, CLT + Portaria MTE 1.113/2023</td>
+					<td>
+						Valores progressivos por infra&ccedil;&atilde;o; reincid&ecirc;ncia agrava penalidade</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Embargo ou Interdi&ccedil;&atilde;o</strong></td>
+					<td>
+						Art. 161, CLT</td>
+					<td>
+						Paralisa&ccedil;&atilde;o de m&aacute;quina, setor ou estabelecimento at&eacute; regulariza&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Responsabilidade civil</strong></td>
+					<td>
+						Arts. 186 e 927, C&oacute;digo Civil</td>
+					<td>
+						Indeniza&ccedil;&atilde;o por danos materiais e morais em caso de acidente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Responsabilidade criminal</strong></td>
+					<td>
+						Arts. 132, 121, 129, CP</td>
+					<td>
+						Processo por exposi&ccedil;&atilde;o a risco, les&atilde;o corporal ou homic&iacute;dio culposo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Responsabilidade previdenci&aacute;ria</strong></td>
+					<td>
+						Art. 121, Lei 8.213/91</td>
+					<td>
+						Multa por n&atilde;o emiss&atilde;o de CAT; agravamento de benef&iacute;cio acident&aacute;rio</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			9. Checklist de Conformidade NR-1 para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>PGR n&atilde;o elaborado ou desatualizado</strong></td>
+					<td>
+						Alerta sist&ecirc;mico para revis&atilde;o anual; bloquear cadastro de novos riscos sem PGR vigente</td>
+					<td>
+						Multa do MTE + responsabilidade em acidente + nulidade de defesa trabalhista</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Treinamento sem registro v&aacute;lido</strong></td>
+					<td>
+						Exigir upload de lista de presen&ccedil;a assinada e conte&uacute;do program&aacute;tico antes de considerar conclu&iacute;do</td>
+					<td>
+						Nulidade de justa causa por recusa de EPI + multa por descumprimento da NR-1</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>EPI fornecido sem CA v&aacute;lido</strong></td>
+					<td>
+						Integrar valida&ccedil;&atilde;o autom&aacute;tica via API do CAEPI no cadastro de produtos</td>
+					<td>
+						Autua&ccedil;&atilde;o do MTE + responsabilidade civil em caso de acidente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Informa&ccedil;&atilde;o aos trabalhadores n&atilde;o documentada</strong></td>
+					<td>
+						M&oacute;dulo de &quot;ci&ecirc;ncia digital&quot; para registro de acesso a PGR, laudos e procedimentos</td>
+					<td>
+						Presun&ccedil;&atilde;o de omiss&atilde;o em fiscaliza&ccedil;&atilde;o + &ocirc;nus da prova invertido</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Documenta&ccedil;&atilde;o de SST com prazo de guarda vencido</strong></td>
+					<td>
+						Calend&aacute;rio autom&aacute;tico de reten&ccedil;&atilde;o documental; alerta 6 meses antes do descarte permitido</td>
+					<td>
+						Impossibilidade de comprova&ccedil;&atilde;o em a&ccedil;&atilde;o judicial + condena&ccedil;&atilde;o por presun&ccedil;&atilde;o</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			10. Regras de Neg&oacute;cio para Valida&ccedil;&atilde;o Automatizada (Exemplo Conceitual)</h2>
+		<pre>
+<code># Exemplo de l&oacute;gica para gest&atilde;o de conformidade da NR-1 no ERP
+class GestaoNR1:
+    
+    def validar_pgr_vigente(self, empresa, data_referencia=None):
+        &quot;&quot;&quot;
+        Valida se a empresa possui PGR elaborado e dentro do prazo de atualiza&ccedil;&atilde;o.
+        &quot;&quot;&quot;
+        if data_referencia is None:
+            data_referencia = date.today()
+        
+        pgr = empresa.pgr_ativo
+        if not pgr:
+            return {
+                &quot;conforme&quot;: False,
+                &quot;motivo&quot;: &quot;PGR n&atilde;o elaborado&quot;,
+                &quot;acao&quot;: &quot;Elaborar PGR conforme Anexo I da NR-1&quot;
+            }
+        
+        # Verificar prazo de atualiza&ccedil;&atilde;o (m&aacute;ximo 2 anos ou antes se houver altera&ccedil;&atilde;o)
+        dias_desde_atualizacao = (data_referencia - pgr.data_ultima_atualizacao).days
+        if dias_desde_atualizacao &gt; 730:  # 2 anos
+            return {
+                &quot;conforme&quot;: False,
+                &quot;motivo&quot;: f&quot;PGR desatualizado h&aacute; {dias_desde_atualizacao} dias&quot;,
+                &quot;acao&quot;: &quot;Revisar e atualizar PGR imediatamente&quot;
+            }
+        
+        # Verificar se houve altera&ccedil;&atilde;o nos processos que exija atualiza&ccedil;&atilde;o antecipada
+        if empresa.alteracao_processos_recente and not pgr.foi_atualizado_apos_alteracao:
+            return {
+                &quot;conforme&quot;: False,
+                &quot;motivo&quot;: &quot;Altera&ccedil;&atilde;o nos processos sem atualiza&ccedil;&atilde;o do PGR&quot;,
+                &quot;acao&quot;: &quot;Atualizar invent&aacute;rio de riscos e plano de a&ccedil;&atilde;o&quot;
+            }
+        
+        return {
+            &quot;conforme&quot;: True,
+            &quot;validade_restante_dias&quot;: 730 - dias_desde_atualizacao,
+            &quot;proxima_revisao&quot;: pgr.data_ultima_atualizacao + timedelta(days=730)
+        }
+    
+    def validar_treinamento_sst(self, empregado, tipo_treinamento, data_referencia=None):
+        &quot;&quot;&quot;
+        Valida se o empregado possui treinamento de SST v&aacute;lido para sua fun&ccedil;&atilde;o.
+        &quot;&quot;&quot;
+        if data_referencia is None:
+            data_referencia = date.today()
+        
+        # Buscar treinamento mais recente do tipo solicitado
+        treinamento = empregado.treinamentos.filter(
+            tipo=tipo_treinamento,
+            data_conclusao__isnull=False
+        ).order_by(&#39;-data_conclusao&#39;).first()
+        
+        if not treinamento:
+            return {
+                &quot;valido&quot;: False,
+                &quot;motivo&quot;: f&quot;Treinamento &#39;{tipo_treinamento}&#39; n&atilde;o realizado&quot;,
+                &quot;acao&quot;: &quot;Agendar e realizar treinamento antes de assumir a fun&ccedil;&atilde;o&quot;
+            }
+        
+        # Verificar validade (conforme norma espec&iacute;fica ou padr&atilde;o de 12 meses)
+        validade_meses = treinamento.norma_especifica.validade_meses or 12
+        data_vencimento = treinamento.data_conclusao + timedelta(days=validade_meses*30)
+        
+        if data_referencia &gt; data_vencimento:
+            return {
+                &quot;valido&quot;: False,
+                &quot;motivo&quot;: f&quot;Treinamento vencido em {data_vencimento.strftime(&#39;%d/%m/%Y&#39;)}&quot;,
+                &quot;acao&quot;: &quot;Realizar reciclagem do treinamento&quot;
+            }
+        
+        # Verificar se conte&uacute;do program&aacute;tico cobre riscos da fun&ccedil;&atilde;o atual
+        if not treinamento.cobre_riscos_da_funcao(empregado.funcao_atual):
+            return {
+                &quot;valido&quot;: False,
+                &quot;motivo&quot;: &quot;Conte&uacute;do do treinamento n&atilde;o abrange riscos da fun&ccedil;&atilde;o atual&quot;,
+                &quot;acao&quot;: &quot;Complementar treinamento com m&oacute;dulos espec&iacute;ficos&quot;
+            }
+        
+        return {
+            &quot;valido&quot;: True,
+            &quot;data_vencimento&quot;: data_vencimento,
+            &quot;dias_restantes&quot;: (data_vencimento - data_referencia).days
+        }
+    
+    def gerar_relatorio_conformidade_nr1(self, empresa, periodo):
+        &quot;&quot;&quot;
+        Gera relat&oacute;rio executivo de conformidade com a NR-1 para auditoria.
+        &quot;&quot;&quot;
+        indicadores = {
+            &quot;pgr&quot;: self.validar_pgr_vigente(empresa),
+            &quot;treinamentos&quot;: {
+                &quot;total_empregados&quot;: empresa.empregados.count(),
+                &quot;com_treinamento_valido&quot;: self._contar_treinamentos_validos(empresa),
+                &quot;pendentes&quot;: self._listar_treinamentos_pendentes(empresa)
+            },
+            &quot;epis&quot;: {
+                &quot;entregues_com_ca_valido&quot;: self._contar_epis_regulares(empresa),
+                &quot;pendentes_troca&quot;: self._listar_epis_vencidos(empresa)
+            },
+            &quot;documentacao&quot;: {
+                &quot;dentro_prazo_guarada&quot;: self._contar_documentos_em_prazo(empresa),
+                &quot;proximos_vencimento&quot;: self._listar_documentos_proximos_vencimento(empresa, dias=180)
+            }
+        }
+        
+        # Calcular score de conformidade (0-100)
+        score = self._calcular_score_conformidade(indicadores)
+        
+        return {
+            &quot;empresa&quot;: empresa.razao_social,
+            &quot;periodo&quot;: periodo,
+            &quot;score_conformidade&quot;: score,
+            &quot;classificacao&quot;: self._classificar_score(score),
+            &quot;indicadores&quot;: indicadores,
+            &quot;acoes_prioritarias&quot;: self._gerar_acoes_prioritarias(indicadores),
+            &quot;data_geracao&quot;: datetime.now().isoformat()
+        }</code></pre>
+		<h2>
+			11. Refer&ecirc;ncias Normativas Consolidadas</h2>
+		<ul>
+			<li>
+				<strong>NR-1 (Portaria MTE 3.214/1978 + atualiza&ccedil;&otilde;es):</strong> Texto integral com anexos</li>
+			<li>
+				<strong>CLT:</strong> Arts. 154-201 (seguran&ccedil;a e medicina do trabalho), Art. 161 (embargo/interdi&ccedil;&atilde;o)</li>
+			<li>
+				<strong>Lei 6.514/1977:</strong> Altera Cap&iacute;tulo V do T&iacute;tulo II da CLT</li>
+			<li>
+				<strong>Portaria MTE 1.113/2023:</strong> Tabela de multas por infra&ccedil;&atilde;o &agrave; NR-1</li>
+			<li>
+				<strong>Lei 8.213/1991:</strong> Arts. 19-21 (acidente de trabalho), Art. 121 (multa por n&atilde;o emiss&atilde;o de CAT)</li>
+			<li>
+				<strong>Portaria MTE 6.730/2020:</strong> Diretrizes para treinamento a dist&acirc;ncia em SST</li>
+			<li>
+				<strong>NR-7:</strong> PCMSO (interface obrigat&oacute;ria com PGR)</li>
+			<li>
+				<strong>NR-9:</strong> PGR (detalhamento t&eacute;cnico do programa)</li>
+		</ul>
+		<h2>
+			12. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Finalidade</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>NR-1 Atualizada</strong></td>
+					<td>
+						Acessar texto integral com anexos</td>
+					<td>
+						https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-1-nr-1</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CAEPI (Consulta de CA de EPI)</strong></td>
+					<td>
+						Validar Certificado de Aprova&ccedil;&atilde;o de EPI</td>
+					<td>
+						http://caepi.mte.gov.br/internet/consultacainternet.aspx</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Sistema Mediador (MTE)</strong></td>
+					<td>
+						Consultar CCT/ACT que possam flexibilizar normas de SST</td>
+					<td>
+						http://www3.mte.gov.br/sistemas/mediador/</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>eSocial - Eventos de SST</strong></td>
+					<td>
+						Documenta&ccedil;&atilde;o t&eacute;cnica para S-2210, S-2220, S-2230</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			13. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<blockquote>
+			<p>
+				A NR-1 &eacute; a espinha dorsal da conformidade em seguran&ccedil;a e sa&uacute;de no trabalho. Para escrit&oacute;rios que atendem empresas do Simples Nacional, recomenda-se: (i) parametrizar no ERP m&oacute;dulo de PGR com invent&aacute;rio de riscos din&acirc;mico e plano de a&ccedil;&atilde;o rastre&aacute;vel; (ii) integrar valida&ccedil;&atilde;o autom&aacute;tica de treinamentos e EPIs com alertas de vencimento; (iii) oferecer servi&ccedil;o de &quot;auditoria preventiva de SST&quot; como diferencial consultivo; (iv) manter hist&oacute;rico imut&aacute;vel de documenta&ccedil;&atilde;o para fins de defesa trabalhista; e (v) gerar relat&oacute;rios executivos de conformidade para apresenta&ccedil;&atilde;o aos clientes. A automa&ccedil;&atilde;o dessas rotinas transforma obriga&ccedil;&atilde;o legal em vantagem competitiva, reduzindo passivos e fortalecendo a governan&ccedil;a corporativa.</p>
+		</blockquote>
+		<h2>
+			14. Fluxograma Decis&oacute;rio: Conformidade com a NR-1</h2>
+		<pre>
+<code>IN&Iacute;CIO: Admiss&atilde;o de novo empregado ou altera&ccedil;&atilde;o de processo
+│
+├─► Atualizar invent&aacute;rio de riscos do PGR?
+│   │
+│   ├─► SIM &rarr; Reavaliar probabilidade x severidade dos riscos
+│   │   ├─► Classificar por tipo (f&iacute;sico, qu&iacute;mico, biol&oacute;gico, ergon&ocirc;mico, acidente)
+│   │   ├─► Atualizar plano de a&ccedil;&atilde;o com novas medidas de controle
+│   │   └─► Registrar data de atualiza&ccedil;&atilde;o e respons&aacute;vel t&eacute;cnico
+│   │
+│   └─► N&Atilde;O &rarr; Manter PGR vigente; registrar justificativa
+│
+├─► Definir medidas de preven&ccedil;&atilde;o conforme hierarquia:
+│   │
+│   ├─► &Eacute; vi&aacute;vel medida de prote&ccedil;&atilde;o coletiva (EPC)?
+│   │   ├─► SIM &rarr; Implementar EPC; registrar no plano de a&ccedil;&atilde;o
+│   │   └─► N&Atilde;O &rarr; Avaliar necessidade de EPI
+│   │       │
+│   │       ├─► EPI necess&aacute;rio? &rarr; Fornecer com CA v&aacute;lido + treinamento + registro
+│   │       └─► Nenhum risco residual? &rarr; Documentar avalia&ccedil;&atilde;o no PGR
+│   │
+│   └─► Informar trabalhador sobre riscos e medidas?
+│       ├─► SIM &rarr; Registrar ci&ecirc;ncia digital com data/hora/IP
+│       └─► N&Atilde;O &rarr; Bloquear in&iacute;cio das atividades at&eacute; regulariza&ccedil;&atilde;o
+│
+├─► Agendar treinamentos obrigat&oacute;rios conforme fun&ccedil;&atilde;o:
+│   │
+│   ├─► Mapear riscos da fun&ccedil;&atilde;o x matriz de treinamento aplic&aacute;vel
+│   ├─► Verificar validade de treinamentos anteriores do empregado
+│   ├─► Agendar capacita&ccedil;&atilde;o com instrutor qualificado e conte&uacute;do espec&iacute;fico
+│   └─► Registrar conclus&atilde;o com lista de presen&ccedil;a e avalia&ccedil;&atilde;o de aprendizado
+│
+├─► Monitorar documenta&ccedil;&atilde;o e prazos de guarda:
+│   │
+│   ├─► Classificar documentos por tipo e prazo legal de reten&ccedil;&atilde;o
+│   ├─► Programar alertas 6 meses antes do descarte permitido
+│   ├─► Manter c&oacute;pia digital com assinatura eletr&ocirc;nica e trilha de auditoria
+│   └─► Integrar com m&oacute;dulo de gest&atilde;o documental do ERP
+│
+└─► Gerar relat&oacute;rio mensal de conformidade NR-1:
+    ├─► Score de conformidade (0-100) com classifica&ccedil;&atilde;o (A/B/C/D)
+    ├─► Indicadores-chave: PGR vigente, treinamentos em dia, EPIs regulares
+    ├─► A&ccedil;&otilde;es priorit&aacute;rias com respons&aacute;veis e prazos
+    ├─► Hist&oacute;rico de atualiza&ccedil;&otilde;es e justificativas de n&atilde;o conformidade
+    └─► Exportar para PDF/Excel para apresenta&ccedil;&atilde;o ao cliente e fiscaliza&ccedil;&atilde;o
+    │
+    └─► Integrar com m&oacute;dulos de Folha, eSocial e Auditoria do ERP</code></pre>
+		<h2>
+			15. Gloss&aacute;rio T&eacute;cnico da NR-1</h2>
+		<dl>
+			<dt>
+				<strong>PGR</strong></dt>
+			<dd>
+				Programa de Gerenciamento de Riscos: instrumento obrigat&oacute;rio de gest&atilde;o preventiva que substituiu o PPRA a partir de 2022.</dd>
+			<dt>
+				<strong>Invent&aacute;rio de Riscos</strong></dt>
+			<dd>
+				Rela&ccedil;&atilde;o sistematizada de perigos identificados, com avalia&ccedil;&atilde;o de probabilidade e severidade, classificada por tipo de risco.</dd>
+			<dt>
+				<strong>Medida de Prote&ccedil;&atilde;o Coletiva (EPC)</strong></dt>
+			<dd>
+				Dispositivo ou sistema que protege simultaneamente todos os trabalhadores expostos a um risco, priorizado sobre o EPI na hierarquia de controle.</dd>
+			<dt>
+				<strong>Compet&ecirc;ncia Profissional</strong></dt>
+			<dd>
+				Habilita&ccedil;&atilde;o legal para exerc&iacute;cio de atividade t&eacute;cnica em SST, com registro no conselho de classe competente (CREA, CRM, Coren, etc.).</dd>
+			<dt>
+				<strong>Microempresa de Baixo Risco</strong></dt>
+			<dd>
+				ME/EPP enquadrada no grau de risco 1 ou 2, que pode optar pelo invent&aacute;rio simplificado de riscos ergon&ocirc;micos e de acidente, dispensada do PGR completo.</dd>
+		</dl>
+</div>
+
+{% endblock titudos %}

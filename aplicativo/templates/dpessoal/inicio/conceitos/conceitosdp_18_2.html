@@ -1,0 +1,1475 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+	
+		<h1>
+			IRRF 2026 - Regras Especiais: F&eacute;rias, PLR, 13&ordm; Sal&aacute;rio, Ausentes no Exterior e Motor de C&aacute;lculo Completo para ERP SaaS</h1>
+		 
+			<p>
+				O ano-calend&aacute;rio de 2026 trouxe altera&ccedil;&otilde;es estruturais profundas no c&aacute;lculo do IRRF sobre rendimentos do trabalho assalariado (C&oacute;digo 0561). Al&eacute;m da nova tabela progressiva e do redutor da Lei 15.270/2025, regras especiais para <strong>f&eacute;rias</strong> (c&aacute;lculo em separado), <strong>PLR</strong> (tabela exclusiva), <strong>13&ordm; sal&aacute;rio</strong> (tributa&ccedil;&atilde;o exclusiva com redutor) e <strong>ausentes no exterior</strong> (regra dos 25% tribut&aacute;veis) exigem um motor de c&aacute;lculo modular e preciso. Para o ERP SaaS, o desafio &eacute; tratar cada tipo de rendimento com sua l&oacute;gica espec&iacute;fica, evitando somas indevidas que distor&ccedil;am a base de c&aacute;lculo e gerem autua&ccedil;&otilde;es da Receita Federal.</p>
+		 
+		<h2>
+			1. Vis&atilde;o Geral: Rendimentos do Trabalho Assalariado em 2026</h2>
+		<h3>
+			1.1. A Altera&ccedil;&atilde;o Estrutural</h3>
+		<p>
+			Para o ano-calend&aacute;rio de 2026, a tributa&ccedil;&atilde;o dos rendimentos do trabalho assalariado (C&oacute;digo 0561) passou por uma reforma estrutural:</p>
+		<ul>
+			<li>
+				<strong>Tabela Progressiva:</strong> Mantida em 7,5% a 27,5% (com nova faixa de isen&ccedil;&atilde;o at&eacute; R$ 2.428,80).</li>
+			<li>
+				<strong>Redutor Lei 15.270/2025:</strong> Mecanismo que garante isen&ccedil;&atilde;o efetiva at&eacute; R$ 5.000,00 e redu&ccedil;&atilde;o linear at&eacute; R$ 7.350,00.</li>
+			<li>
+				<strong>Dedu&ccedil;&atilde;o Simplificada:</strong> R$ 607,20 (valor fixo que substitui dedu&ccedil;&otilde;es legais quando mais vantajoso).</li>
+			<li>
+				<strong>Regras Especiais:</strong> F&eacute;rias, PLR, 13&ordm; e ausentes no exterior com l&oacute;gicas pr&oacute;prias.</li>
+		</ul>
+		<h3>
+			1.2. Esclarecimento T&eacute;cnico Importante</h3>
+		 
+			<p>
+				<strong>Corre&ccedil;&atilde;o T&eacute;cnica:</strong> H&aacute; uma confus&atilde;o comum entre dois valores distintos:</p>
+			<ul>
+				<li>
+					<strong>R$ 607,20:</strong> &Eacute; a <strong>dedu&ccedil;&atilde;o simplificada</strong> (valor fixo que substitui INSS, dependentes, etc. quando mais vantajoso).</li>
+				<li>
+					<strong>R$ 189,59:</strong> &Eacute; o valor <strong>por dependente</strong> (mantido desde 2015, sem altera&ccedil;&atilde;o).</li>
+			</ul>
+			<p>
+				O motor do ERP deve tratar esses dois valores separadamente e escolher automaticamente o mais vantajoso para o contribuinte.</p>
+		 
+		<h2>
+			2. Rendimentos do Trabalho Assalariado (C&oacute;digo 0561)</h2>
+		<h3>
+			2.1. Regra Geral de Reten&ccedil;&atilde;o</h3>
+		<p>
+			O imposto &eacute; retido <strong>por ocasi&atilde;o de cada pagamento</strong>, aplicando-se a tabela progressiva mensal sobre a base de c&aacute;lculo do m&ecirc;s.</p>
+		<h3>
+			2.2. Dedu&ccedil;&otilde;es Permitidas (antes da tabela e do redutor)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Dedu&ccedil;&atilde;o</th>
+					<th>
+						Valor/Regra</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>INSS (empregado)</strong></td>
+					<td>
+						Valor efetivamente retido</td>
+					<td>
+						Limitado ao teto do RGPS (R$ 988,07 em 2026)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dependentes</strong></td>
+					<td>
+						R$ 189,59 por dependente</td>
+					<td>
+						C&ocirc;njuge, filhos at&eacute; 21 anos, pais, etc.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Pens&atilde;o aliment&iacute;cia</strong></td>
+					<td>
+						Valor fixado judicialmente</td>
+					<td>
+						Apenas regime de tributa&ccedil;&atilde;o definitiva</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Previd&ecirc;ncia complementar (PGBL)</strong></td>
+					<td>
+						At&eacute; 12% da renda tribut&aacute;vel</td>
+					<td>
+						Exclusivo para planos PGBL</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dedu&ccedil;&atilde;o Simplificada</strong></td>
+					<td>
+						R$ 607,20 (fixo)</td>
+					<td>
+						Substitui as dedu&ccedil;&otilde;es legais se mais vantajosa</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.3. Aplica&ccedil;&atilde;o do Redutor Lei 15.270/2025</h3>
+		<p>
+			Ap&oacute;s o c&aacute;lculo do IRRF pela tabela progressiva, aplica-se o redutor:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Faixa de Rendimento Tribut&aacute;vel</th>
+					<th>
+						Redu&ccedil;&atilde;o do Imposto</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>At&eacute; R$ 5.000,00</strong></td>
+					<td>
+						Limitada ao valor do imposto (pode zerar) &mdash; at&eacute; R$ 312,89 de redu&ccedil;&atilde;o m&aacute;xima</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>De R$ 5.000,01 a R$ 7.350,00</strong></td>
+					<td>
+						F&oacute;rmula: <strong>R$ 978,62 - (0,133145 &times; rendimento tribut&aacute;vel)</strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Acima de R$ 7.350,00</strong></td>
+					<td>
+						Sem redutor &mdash; tributa&ccedil;&atilde;o normal pela tabela</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. F&eacute;rias de Empregados (C&aacute;lculo em Separado)</h2>
+		<h3>
+			3.1. A Regra de Ouro</h3>
+		 
+			<p>
+				<strong>Aten&ccedil;&atilde;o Cr&iacute;tica:</strong> O c&aacute;lculo do IRRF sobre as f&eacute;rias deve ser efetuado <strong>em separado</strong> dos demais rendimentos pagos no m&ecirc;s (como o sal&aacute;rio regular). O imposto incide no <strong>m&ecirc;s do pagamento</strong> das f&eacute;rias, e n&atilde;o no m&ecirc;s do gozo.</p>
+		 
+		<h3>
+			3.2. Passo a Passo do C&aacute;lculo</h3>
+		<ol>
+			<li>
+				Somar o valor das f&eacute;rias + 1/3 constitucional.</li>
+			<li>
+				Aplicar dedu&ccedil;&otilde;es permitidas (dependentes, pens&atilde;o aliment&iacute;cia).</li>
+			<li>
+				Aplicar a tabela progressiva mensal.</li>
+			<li>
+				Aplicar o redutor da Lei 15.270/2025 (se cab&iacute;vel).</li>
+			<li>
+				O resultado &eacute; o IRRF sobre f&eacute;rias, <strong>independente</strong> do IRRF do sal&aacute;rio do m&ecirc;s.</li>
+		</ol>
+		<h3>
+			3.3. Exemplo Pr&aacute;tico</h3>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Sal&aacute;rio do m&ecirc;s: R$ 5.000,00</li>
+			<li>
+				F&eacute;rias + 1/3: R$ 6.000,00</li>
+			<li>
+				Dependentes: 1 (R$ 189,59)</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Rendimento</th>
+					<th>
+						Base C&aacute;lculo</th>
+					<th>
+						IRRF Base</th>
+					<th>
+						Redutor Lei 15.270</th>
+					<th>
+						IRRF Retido</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Sal&aacute;rio (R$ 5.000)</strong></td>
+					<td>
+						R$ 4.392,80 (com simplificada)</td>
+					<td>
+						R$ 317,18</td>
+					<td>
+						R$ 306,97</td>
+					<td>
+						<strong>R$ 10,21</strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias + 1/3 (R$ 6.000)</strong></td>
+					<td>
+						R$ 5.810,41 (com dependente)</td>
+					<td>
+						R$ 687,12</td>
+					<td>
+						R$ 201,55</td>
+					<td>
+						<strong>R$ 485,57</strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>TOTAL NO M&Ecirc;S</strong></td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						<strong>R$ 495,78</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			4. Verbas que N&Atilde;O Sofrem Reten&ccedil;&atilde;o de IRRF</h2>
+		<h3>
+			4.1. Verbas Indenizat&oacute;rias Isentas</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Verba</th>
+					<th>
+						Tratamento</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>F&eacute;rias n&atilde;o gozadas (integrais)</strong></td>
+					<td>
+						Isentas quando convertidas em pec&uacute;nia na rescis&atilde;o</td>
+					<td>
+						Art. 6&ordm;, IV, Lei 7.713/88</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias proporcionais</strong></td>
+					<td>
+						Isentas na rescis&atilde;o</td>
+					<td>
+						Art. 6&ordm;, IV, Lei 7.713/88</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias em dobro</strong></td>
+					<td>
+						Isentas (parcela indenizat&oacute;ria)</td>
+					<td>
+						Art. 6&ordm;, IV, Lei 7.713/88</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Abono pecuni&aacute;rio (venda de 1/3)</strong></td>
+					<td>
+						Isento</td>
+					<td>
+						S&uacute;mula 125 STJ</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Ter&ccedil;o constitucional do abono</strong></td>
+					<td>
+						Isento</td>
+					<td>
+						Art. 6&ordm;, IV, Lei 7.713/88</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS + multa 40%</strong></td>
+					<td>
+						Isentos</td>
+					<td>
+						Art. 6&ordm;, XX, Lei 7.713/88</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Indeniza&ccedil;&otilde;es trabalhistas</strong></td>
+					<td>
+						Isentas (aviso pr&eacute;vio indenizado, etc.)</td>
+					<td>
+						Art. 6&ordm;, V, Lei 7.713/88</td>
+				</tr>
+			</tbody>
+		</table>
+		 
+			<p>
+				<strong>Alerta para o ERP:</strong> O sistema deve classificar cada rubrica rescis&oacute;ria como &quot;tribut&aacute;vel&quot; ou &quot;isenta&quot; conforme a tabela acima. Um erro comum &eacute; tributar f&eacute;rias indenizadas, gerando passivo para o empregado e autua&ccedil;&atilde;o para a empresa.</p>
+		 
+		<h2>
+			5. PLR - Participa&ccedil;&atilde;o nos Lucros e Resultados</h2>
+		<h3>
+			5.1. Tributa&ccedil;&atilde;o Exclusiva na Fonte</h3>
+		<p>
+			A PLR possui <strong>tributa&ccedil;&atilde;o exclusiva na fonte</strong>, com tabela progressiva <strong>espec&iacute;fica</strong>, distinta da tabela mensal aplic&aacute;vel aos sal&aacute;rios. <strong>N&atilde;o se soma</strong> aos rendimentos mensais.</p>
+		<h3>
+			5.2. Tabela Espec&iacute;fica da PLR (2026)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Faixa (R$)</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						Parcela a Deduzir (R$)</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						At&eacute; R$ 2.428,80</td>
+					<td>
+						0%</td>
+					<td>
+						R$ 0,00</td>
+				</tr>
+				<tr>
+					<td>
+						De R$ 2.428,81 a R$ 2.826,65</td>
+					<td>
+						7,5%</td>
+					<td>
+						R$ 182,16</td>
+				</tr>
+				<tr>
+					<td>
+						De R$ 2.826,66 a R$ 3.751,05</td>
+					<td>
+						15%</td>
+					<td>
+						R$ 394,16</td>
+				</tr>
+				<tr>
+					<td>
+						De R$ 3.751,06 a R$ 4.664,68</td>
+					<td>
+						22,5%</td>
+					<td>
+						R$ 675,49</td>
+				</tr>
+				<tr>
+					<td>
+						Acima de R$ 4.664,68</td>
+					<td>
+						27,5%</td>
+					<td>
+						R$ 908,73</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.3. Observa&ccedil;&atilde;o Importante</h3>
+		<p>
+			A PLR <strong>n&atilde;o se beneficia</strong> do redutor da Lei 15.270/2025 (que &eacute; exclusivo para rendimentos mensais e 13&ordm; sal&aacute;rio). Aplica-se apenas a tabela progressiva espec&iacute;fica.</p>
+		<h2>
+			6. D&eacute;cimo Terceiro Sal&aacute;rio (Gratifica&ccedil;&atilde;o de Natal)</h2>
+		<h3>
+			6.1. Caracter&iacute;sticas da Tributa&ccedil;&atilde;o</h3>
+		<ul>
+			<li>
+				<strong>Tributa&ccedil;&atilde;o exclusiva na fonte:</strong> N&atilde;o se soma aos rendimentos mensais.</li>
+			<li>
+				<strong>Fato gerador:</strong> Momento da quita&ccedil;&atilde;o (geralmente dezembro ou rescis&atilde;o).</li>
+			<li>
+				<strong>1&ordf; parcela (antecipa&ccedil;&atilde;o):</strong> <strong>N&Atilde;O h&aacute; reten&ccedil;&atilde;o de IRRF</strong>.</li>
+			<li>
+				<strong>2&ordf; parcela (quita&ccedil;&atilde;o):</strong> IRRF calculado sobre o valor total, deduzindo o que j&aacute; foi pago na 1&ordf; parcela (se houver).</li>
+			<li>
+				<strong>C&aacute;lculo em separado:</strong> N&atilde;o se soma ao sal&aacute;rio do m&ecirc;s.</li>
+		</ul>
+		<h3>
+			6.2. Dedu&ccedil;&otilde;es Permitidas no 13&ordm;</h3>
+		<ul>
+			<li>
+				Dependentes (R$ 189,59 cada)</li>
+			<li>
+				Pens&atilde;o aliment&iacute;cia (judicial)</li>
+			<li>
+				Previd&ecirc;ncia oficial (INSS sobre o 13&ordm;)</li>
+			<li>
+				<strong>N&Atilde;O permite dedu&ccedil;&atilde;o simplificada</strong> (R$ 607,20)</li>
+		</ul>
+		<h3>
+			6.3. Aplica&ccedil;&atilde;o do Redutor Lei 15.270/2025 ao 13&ordm;</h3>
+		<p>
+			Conforme &sect;3&ordm; do Art. 3&ordm;-A da Lei 15.270/2025, o redutor <strong>tamb&eacute;m se aplica</strong> ao c&aacute;lculo do IRRF sobre o 13&ordm; sal&aacute;rio.</p>
+		<h3>
+			6.4. Exemplo Pr&aacute;tico</h3>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				13&ordm; sal&aacute;rio: R$ 5.000,00</li>
+			<li>
+				INSS sobre 13&ordm;: R$ 529,86</li>
+			<li>
+				Dependentes: 1 (R$ 189,59)</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. 13&ordm; bruto</td>
+					<td>
+						-</td>
+					<td>
+						R$ 5.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						2. (-) INSS sobre 13&ordm;</td>
+					<td>
+						-</td>
+					<td>
+						R$ 529,86</td>
+				</tr>
+				<tr>
+					<td>
+						3. (-) Dependente</td>
+					<td>
+						-</td>
+					<td>
+						R$ 189,59</td>
+				</tr>
+				<tr>
+					<td>
+						4. Base de c&aacute;lculo</td>
+					<td>
+						5.000 - 529,86 - 189,59</td>
+					<td>
+						R$ 4.280,55</td>
+				</tr>
+				<tr>
+					<td>
+						5. IRRF base (tabela 22,5%)</td>
+					<td>
+						(4.280,55 &times; 22,5%) - 675,49</td>
+					<td>
+						R$ 288,92</td>
+				</tr>
+				<tr>
+					<td>
+						6. Redutor Lei 15.270/2025</td>
+					<td>
+						978,62 - (0,133145 &times; 5.000)</td>
+					<td>
+						R$ 312,90</td>
+				</tr>
+				<tr>
+					<td>
+						7. <strong>IRRF retido sobre 13&ordm;</strong></td>
+					<td>
+						MAX(0, 288,92 - 312,90)</td>
+					<td>
+						<strong>R$ 0,00 (ISENTO)</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			7. Ausentes no Exterior a Servi&ccedil;o do Pa&iacute;s</h2>
+		<h3>
+			7.1. Quem se Enquadra?</h3>
+		<p>
+			Pessoas f&iacute;sicas <strong>residentes no Brasil</strong> que se ausentem para prestar servi&ccedil;os assalariados a <strong>autarquias ou reparti&ccedil;&otilde;es do Governo Brasileiro</strong> situadas no exterior.</p>
+		<h3>
+			7.2. A Regra dos 25% Tribut&aacute;veis</h3>
+		<p>
+			O rendimento tribut&aacute;vel corresponde a apenas <strong>25% do total</strong> dos rendimentos do trabalho assalariado recebidos em moeda estrangeira. Os <strong>75% restantes s&atilde;o considerados n&atilde;o tribut&aacute;veis</strong>.</p>
+		<h3>
+			7.3. Convers&atilde;o Cambial</h3>
+		<p>
+			Os rendimentos em moeda estrangeira devem ser convertidos em Reais utilizando o <strong>c&acirc;mbio de compra do Banco Central do &uacute;ltimo dia &uacute;til da primeira quinzena do m&ecirc;s anterior ao recebimento</strong>.</p>
+		<h3>
+			7.4. Passo a Passo do C&aacute;lculo</h3>
+		<ol>
+			<li>
+				Converter o rendimento em moeda estrangeira para Reais (c&acirc;mbio BC).</li>
+			<li>
+				Calcular a base tribut&aacute;vel: 25% do valor convertido.</li>
+			<li>
+				Aplicar dedu&ccedil;&otilde;es legais (INSS, dependentes, pens&atilde;o).</li>
+			<li>
+				Aplicar a tabela progressiva mensal.</li>
+			<li>
+				Aplicar o redutor da Lei 15.270/2025 (se cab&iacute;vel).</li>
+		</ol>
+		<h3>
+			7.5. Exemplo Pr&aacute;tico</h3>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Rendimento em USD: US$ 5.000,00</li>
+			<li>
+				C&acirc;mbio de compra (BC): R$ 5,50</li>
+			<li>
+				Dependentes: 0</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Rendimento em Reais</td>
+					<td>
+						5.000 &times; 5,50</td>
+					<td>
+						R$ 27.500,00</td>
+				</tr>
+				<tr>
+					<td>
+						2. Base tribut&aacute;vel (25%)</td>
+					<td>
+						27.500 &times; 0,25</td>
+					<td>
+						R$ 6.875,00</td>
+				</tr>
+				<tr>
+					<td>
+						3. Parcela n&atilde;o tribut&aacute;vel (75%)</td>
+					<td>
+						27.500 &times; 0,75</td>
+					<td>
+						R$ 20.625,00</td>
+				</tr>
+				<tr>
+					<td>
+						4. IRRF base (tabela 27,5%)</td>
+					<td>
+						(6.875 &times; 27,5%) - 908,73</td>
+					<td>
+						R$ 983,64</td>
+				</tr>
+				<tr>
+					<td>
+						5. Redutor Lei 15.270/2025</td>
+					<td>
+						Rendimento &gt; 7.350 &rarr; sem redutor</td>
+					<td>
+						R$ 0,00</td>
+				</tr>
+				<tr>
+					<td>
+						6. <strong>IRRF retido</strong></td>
+					<td>
+						983,64 - 0</td>
+					<td>
+						<strong>R$ 983,64</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. Regra de Consolida&ccedil;&atilde;o Mensal (M&uacute;ltiplos Pagamentos)</h2>
+		<h3>
+			8.1. A Regra da Soma</h3>
+		 
+			<p>
+				<strong>Aten&ccedil;&atilde;o:</strong> Caso haja mais de um pagamento referente ao mesmo m&ecirc;s e mesma natureza (ex: dois adiantamentos de sal&aacute;rio), os valores devem ser <strong>somados</strong> para recalcular o imposto, deduzindo-se o valor j&aacute; retido anteriormente no mesmo per&iacute;odo.</p>
+		 
+		<h3>
+			8.2. F&oacute;rmula</h3>
+		<pre>
+<code>IRRF_Devido = IRRF_Calculado_Sobre_Total - IRRF_J&aacute;_Retido_Anteriormente</code></pre>
+		<h3>
+			8.3. Exemplo Pr&aacute;tico</h3>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				1&ordm; pagamento (adiantamento): R$ 2.000,00 (IRRF retido: R$ 0,00)</li>
+			<li>
+				2&ordm; pagamento (saldo): R$ 3.000,00</li>
+			<li>
+				Total do m&ecirc;s: R$ 5.000,00</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Total do m&ecirc;s</td>
+					<td>
+						2.000 + 3.000</td>
+					<td>
+						R$ 5.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						2. Base c&aacute;lculo (com simplificada)</td>
+					<td>
+						5.000 - 607,20</td>
+					<td>
+						R$ 4.392,80</td>
+				</tr>
+				<tr>
+					<td>
+						3. IRRF base (tabela 22,5%)</td>
+					<td>
+						(4.392,80 &times; 22,5%) - 675,49</td>
+					<td>
+						R$ 317,18</td>
+				</tr>
+				<tr>
+					<td>
+						4. Redutor Lei 15.270/2025</td>
+					<td>
+						978,62 - (0,133145 &times; 5.000)</td>
+					<td>
+						R$ 312,90</td>
+				</tr>
+				<tr>
+					<td>
+						5. IRRF total devido</td>
+					<td>
+						317,18 - 312,90</td>
+					<td>
+						R$ 4,28</td>
+				</tr>
+				<tr>
+					<td>
+						6. (-) IRRF j&aacute; retido (adiantamento)</td>
+					<td>
+						-</td>
+					<td>
+						R$ 0,00</td>
+				</tr>
+				<tr>
+					<td>
+						7. <strong>IRRF a reter no 2&ordm; pagamento</strong></td>
+					<td>
+						4,28 - 0</td>
+					<td>
+						<strong>R$ 4,28</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			9. Motor Completo de C&aacute;lculo do IRRF 2026 (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor modular que trata todos os cen&aacute;rios: sal&aacute;rio mensal, f&eacute;rias, 13&ordm;, PLR, ausentes no exterior e m&uacute;ltiplos pagamentos.</p>
+		<pre>
+<code># Motor Completo e Modular do IRRF 2026 para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass, field
+from typing import List, Optional
+from datetime import datetime
+
+@dataclass
+class DeducoesIRRF:
+    &quot;&quot;&quot;Estrutura de dedu&ccedil;&otilde;es legais do IRRF.&quot;&quot;&quot;
+    inss: Decimal = Decimal(&#39;0&#39;)
+    dependentes: int = 0
+    pensao_alimenticia: Decimal = Decimal(&#39;0&#39;)
+    previdencia_complementar: Decimal = Decimal(&#39;0&#39;)
+    usar_deducao_simplificada: bool = True
+    
+    def valor_dependentes(self) -&gt; Decimal:
+        return Decimal(str(self.dependentes)) * Decimal(&#39;189.59&#39;)
+    
+    def total_deducoes_legais(self) -&gt; Decimal:
+        return (self.inss + self.valor_dependentes() + 
+                self.pensao_alimenticia + self.previdencia_complementar)
+
+class MotorIRRF2026:
+    &quot;&quot;&quot;Motor completo e modular do IRRF 2026.&quot;&quot;&quot;
+    
+    def __init__(self):
+        # Tabela progressiva 2026
+        self.tabela_progressiva = [
+            {&quot;limite&quot;: Decimal(&#39;2428.80&#39;), &quot;aliquota&quot;: Decimal(&#39;0&#39;), &quot;deducao&quot;: Decimal(&#39;0&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;2826.65&#39;), &quot;aliquota&quot;: Decimal(&#39;0.075&#39;), &quot;deducao&quot;: Decimal(&#39;182.16&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;3751.05&#39;), &quot;aliquota&quot;: Decimal(&#39;0.15&#39;), &quot;deducao&quot;: Decimal(&#39;394.16&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;4664.68&#39;), &quot;aliquota&quot;: Decimal(&#39;0.225&#39;), &quot;deducao&quot;: Decimal(&#39;675.49&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;999999999&#39;), &quot;aliquota&quot;: Decimal(&#39;0.275&#39;), &quot;deducao&quot;: Decimal(&#39;908.73&#39;)}
+        ]
+        
+        # Par&acirc;metros Lei 15.270/2025
+        self.deducao_simplificada = Decimal(&#39;607.20&#39;)
+        self.valor_dependente = Decimal(&#39;189.59&#39;)
+        self.limite_isencao_efetiva = Decimal(&#39;5000.00&#39;)
+        self.limite_reducao_maxima = Decimal(&#39;7350.00&#39;)
+        self.fator_redutor_fixo = Decimal(&#39;978.62&#39;)
+        self.fator_redutor_coeficiente = Decimal(&#39;0.133145&#39;)
+        
+        # Ausentes no exterior
+        self.percentual_tributavel_exterior = Decimal(&#39;0.25&#39;)
+    
+    def _calcular_base_calculo(self, rendimento_bruto, deducoes: DeducoesIRRF, 
+                                permite_simplificada=True):
+        &quot;&quot;&quot;Calcula a base de c&aacute;lculo escolhendo a dedu&ccedil;&atilde;o mais vantajosa.&quot;&quot;&quot;
+        bruto = Decimal(str(rendimento_bruto))
+        
+        if permite_simplificada and deducoes.usar_deducao_simplificada:
+            base_com_simplificada = bruto - self.deducao_simplificada
+            base_com_legais = bruto - deducoes.total_deducoes_legais()
+            
+            if base_com_simplificada &lt; base_com_legais:
+                return base_com_simplificada, &quot;SIMPLIFICADA&quot;
+            return base_com_legais, &quot;LEGAIS&quot;
+        
+        return max(bruto - deducoes.total_deducoes_legais(), Decimal(&#39;0&#39;)), &quot;LEGAIS&quot;
+    
+    def _calcular_irrf_tabela(self, base_calculo):
+        &quot;&quot;&quot;Aplica a tabela progressiva.&quot;&quot;&quot;
+        base = Decimal(str(base_calculo))
+        
+        for faixa in self.tabela_progressiva:
+            if base &lt;= faixa[&quot;limite&quot;]:
+                irrf = (base * faixa[&quot;aliquota&quot;]) - faixa[&quot;deducao&quot;]
+                return {
+                    &quot;aliquota&quot;: float(faixa[&quot;aliquota&quot;] * 100),
+                    &quot;deducao_tabela&quot;: float(faixa[&quot;deducao&quot;]),
+                    &quot;irrf_base&quot;: float(max(irrf, Decimal(&#39;0&#39;)).quantize(Decimal(&#39;0.01&#39;)))
+                }
+        return {&quot;irrf_base&quot;: 0.0}
+    
+    def _calcular_redutor_lei_15270(self, rendimento_tributavel, irrf_base, 
+                                     aplica_redutor=True):
+        &quot;&quot;&quot;Aplica o redutor da Lei 15.270/2025.&quot;&quot;&quot;
+        if not aplica_redutor:
+            return Decimal(&#39;0&#39;)
+        
+        rendimento = Decimal(str(rendimento_tributavel))
+        irrf = Decimal(str(irrf_base))
+        
+        if rendimento &lt;= self.limite_isencao_efetiva:
+            reducao = irrf
+        elif rendimento &lt;= self.limite_reducao_maxima:
+            reducao = self.fator_redutor_fixo - (self.fator_redutor_coeficiente * rendimento)
+            reducao = max(reducao, Decimal(&#39;0&#39;))
+        else:
+            reducao = Decimal(&#39;0&#39;)
+        
+        return min(reducao, irrf)
+    
+    # ============================================================
+    # M&Eacute;TODOS P&Uacute;BLICOS - UM PARA CADA CEN&Aacute;RIO
+    # ============================================================
+    
+    def calcular_salario_mensal(self, salario_bruto, deducoes: DeducoesIRRF = None,
+                                 irrf_ja_retido_mesmo_mes: Decimal = Decimal(&#39;0&#39;)):
+        &quot;&quot;&quot;
+        Calcula IRRF sobre sal&aacute;rio mensal (C&oacute;digo 0561).
+        Considera m&uacute;ltiplos pagamentos no mesmo m&ecirc;s.
+        &quot;&quot;&quot;
+        if deducoes is None:
+            deducoes = DeducoesIRRF()
+        
+        # Base de c&aacute;lculo (permite dedu&ccedil;&atilde;o simplificada)
+        base, tipo_deducao = self._calcular_base_calculo(
+            salario_bruto, deducoes, permite_simplificada=True
+        )
+        
+        # IRRF pela tabela
+        irrf_tabela = self._calcular_irrf_tabela(base)
+        
+        # Redutor Lei 15.270/2025
+        reducao = self._calcular_redutor_lei_15270(
+            salario_bruto, irrf_tabela[&quot;irrf_base&quot;], aplica_redutor=True
+        )
+        
+        # IRRF total devido no m&ecirc;s
+        irrf_total_devido = max(
+            Decimal(str(irrf_tabela[&quot;irrf_base&quot;])) - reducao, 
+            Decimal(&#39;0&#39;)
+        )
+        
+        # Descontar o que j&aacute; foi retido no mesmo m&ecirc;s (m&uacute;ltiplos pagamentos)
+        irrf_reter_agora = irrf_total_devido - Decimal(str(irrf_ja_retido_mesmo_mes))
+        irrf_reter_agora = max(irrf_reter_agora, Decimal(&#39;0&#39;))
+        
+        return {
+            &quot;tipo_rendimento&quot;: &quot;SAL&Aacute;RIO MENSAL (0561)&quot;,
+            &quot;rendimento_bruto&quot;: float(Decimal(str(salario_bruto))),
+            &quot;base_calculo&quot;: float(base.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;tipo_deducao&quot;: tipo_deducao,
+            &quot;irrf_base_tabela&quot;: irrf_tabela[&quot;irrf_base&quot;],
+            &quot;reducao_lei_15270&quot;: float(reducao.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;irrf_total_devido_mes&quot;: float(irrf_total_devido.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;irrf_ja_retido&quot;: float(Decimal(str(irrf_ja_retido_mesmo_mes))),
+            &quot;irrf_reter_agora&quot;: float(irrf_reter_agora.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;codigo_receita&quot;: &quot;0561&quot;
+        }
+    
+    def calcular_ferias(self, valor_ferias_mais_terco, deducoes: DeducoesIRRF = None):
+        &quot;&quot;&quot;
+        Calcula IRRF sobre F&Eacute;RIAS (c&aacute;lculo EM SEPARADO do sal&aacute;rio do m&ecirc;s).
+        &quot;&quot;&quot;
+        if deducoes is None:
+            deducoes = DeducoesIRRF(usar_deducao_simplificada=False)
+        
+        # F&eacute;rias N&Atilde;O permite dedu&ccedil;&atilde;o simplificada
+        base, tipo_deducao = self._calcular_base_calculo(
+            valor_ferias_mais_terco, deducoes, permite_simplificada=False
+        )
+        
+        irrf_tabela = self._calcular_irrf_tabela(base)
+        
+        reducao = self._calcular_redutor_lei_15270(
+            valor_ferias_mais_terco, irrf_tabela[&quot;irrf_base&quot;], aplica_redutor=True
+        )
+        
+        irrf_retido = max(
+            Decimal(str(irrf_tabela[&quot;irrf_base&quot;])) - reducao,
+            Decimal(&#39;0&#39;)
+        )
+        
+        return {
+            &quot;tipo_rendimento&quot;: &quot;F&Eacute;RIAS (c&aacute;lculo em separado)&quot;,
+            &quot;valor_ferias_mais_terco&quot;: float(Decimal(str(valor_ferias_mais_terco))),
+            &quot;base_calculo&quot;: float(base.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;tipo_deducao&quot;: tipo_deducao,
+            &quot;irrf_base_tabela&quot;: irrf_tabela[&quot;irrf_base&quot;],
+            &quot;reducao_lei_15270&quot;: float(reducao.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;irrf_retido_ferias&quot;: float(irrf_retido.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;observacao&quot;: &quot;C&Aacute;LCULO EM SEPARADO DO SAL&Aacute;RIO DO M&Ecirc;S&quot;,
+            &quot;codigo_receita&quot;: &quot;0561&quot;
+        }
+    
+    def calcular_plr(self, valor_plr):
+        &quot;&quot;&quot;
+        Calcula IRRF sobre PLR (tabela espec&iacute;fica, SEM redutor Lei 15.270).
+        &quot;&quot;&quot;
+        valor = Decimal(str(valor_plr))
+        
+        # PLR usa a mesma tabela progressiva, mas SEM dedu&ccedil;&atilde;o simplificada
+        # e SEM redutor da Lei 15.270/2025
+        irrf_tabela = self._calcular_irrf_tabela(valor)
+        
+        # N&Atilde;O aplica redutor
+        irrf_retido = Decimal(str(irrf_tabela[&quot;irrf_base&quot;]))
+        
+        return {
+            &quot;tipo_rendimento&quot;: &quot;PLR (tributa&ccedil;&atilde;o exclusiva)&quot;,
+            &quot;valor_plr&quot;: float(valor),
+            &quot;base_calculo&quot;: float(valor),
+            &quot;irrf_base_tabela&quot;: irrf_tabela[&quot;irrf_base&quot;],
+            &quot;reducao_lei_15270&quot;: 0.0,
+            &quot;irrf_retido_plr&quot;: float(irrf_retido.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;observacao&quot;: &quot;PLR N&Atilde;O se soma ao sal&aacute;rio mensal. N&Atilde;O aplica redutor Lei 15.270.&quot;,
+            &quot;codigo_receita&quot;: &quot;0561&quot;
+        }
+    
+    def calcular_decimo_terceiro(self, decimo_terceiro_bruto, inss_sobre_13, 
+                                  deducoes: DeducoesIRRF = None):
+        &quot;&quot;&quot;
+        Calcula IRRF sobre 13&ordm; sal&aacute;rio (tributa&ccedil;&atilde;o exclusiva, com redutor).
+        &quot;&quot;&quot;
+        if deducoes is None:
+            deducoes = DeducoesIRRF(usar_deducao_simplificada=False)
+        
+        bruto = Decimal(str(decimo_terceiro_bruto))
+        deducoes.inss = Decimal(str(inss_sobre_13))
+        
+        # 13&ordm; N&Atilde;O permite dedu&ccedil;&atilde;o simplificada
+        base, tipo_deducao = self._calcular_base_calculo(
+            bruto, deducoes, permite_simplificada=False
+        )
+        
+        irrf_tabela = self._calcular_irrf_tabela(base)
+        
+        # Redutor Lei 15.270/2025 APLICA-SE ao 13&ordm; (&sect;3&ordm; Art. 3&ordm;-A)
+        reducao = self._calcular_redutor_lei_15270(
+            bruto, irrf_tabela[&quot;irrf_base&quot;], aplica_redutor=True
+        )
+        
+        irrf_retido = max(
+            Decimal(str(irrf_tabela[&quot;irrf_base&quot;])) - reducao,
+            Decimal(&#39;0&#39;)
+        )
+        
+        return {
+            &quot;tipo_rendimento&quot;: &quot;13&ordm; SAL&Aacute;RIO (tributa&ccedil;&atilde;o exclusiva)&quot;,
+            &quot;decimo_terceiro_bruto&quot;: float(bruto),
+            &quot;inss_sobre_13&quot;: float(deducoes.inss),
+            &quot;base_calculo&quot;: float(base.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;tipo_deducao&quot;: tipo_deducao,
+            &quot;irrf_base_tabela&quot;: irrf_tabela[&quot;irrf_base&quot;],
+            &quot;reducao_lei_15270&quot;: float(reducao.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;irrf_retido_13&quot;: float(irrf_retido.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;observacao&quot;: &quot;1&ordf; parcela: SEM reten&ccedil;&atilde;o. 2&ordf; parcela: c&aacute;lculo sobre total.&quot;,
+            &quot;codigo_receita&quot;: &quot;0561&quot;
+        }
+    
+    def calcular_ausentes_exterior(self, rendimento_moeda_estrangeira, 
+                                    cambio_compra_bc, deducoes: DeducoesIRRF = None):
+        &quot;&quot;&quot;
+        Calcula IRRF para ausentes no exterior a servi&ccedil;o do pa&iacute;s (regra dos 25%).
+        &quot;&quot;&quot;
+        if deducoes is None:
+            deducoes = DeducoesIRRF()
+        
+        valor_usd = Decimal(str(rendimento_moeda_estrangeira))
+        cambio = Decimal(str(cambio_compra_bc))
+        
+        # 1. Converter para Reais
+        rendimento_em_reais = valor_usd * cambio
+        
+        # 2. Base tribut&aacute;vel = 25% do total
+        base_tributavel = rendimento_em_reais * self.percentual_tributavel_exterior
+        parcela_nao_tributavel = rendimento_em_reais - base_tributavel
+        
+        # 3. Aplicar dedu&ccedil;&otilde;es sobre a base tribut&aacute;vel
+        base_calculo = base_tributavel - deducoes.total_deducoes_legais()
+        base_calculo = max(base_calculo, Decimal(&#39;0&#39;))
+        
+        # 4. IRRF pela tabela
+        irrf_tabela = self._calcular_irrf_tabela(base_calculo)
+        
+        # 5. Redutor Lei 15.270/2025 (sobre o rendimento tribut&aacute;vel = 25%)
+        reducao = self._calcular_redutor_lei_15270(
+            base_tributavel, irrf_tabela[&quot;irrf_base&quot;], aplica_redutor=True
+        )
+        
+        irrf_retido = max(
+            Decimal(str(irrf_tabela[&quot;irrf_base&quot;])) - reducao,
+            Decimal(&#39;0&#39;)
+        )
+        
+        return {
+            &quot;tipo_rendimento&quot;: &quot;AUSENTES NO EXTERIOR (regra dos 25%)&quot;,
+            &quot;rendimento_moeda_estrangeira&quot;: float(valor_usd),
+            &quot;cambio_compra_bc&quot;: float(cambio),
+            &quot;rendimento_em_reais&quot;: float(rendimento_em_reais.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;parcela_tributavel_25_porc&quot;: float(base_tributavel.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;parcela_nao_tributavel_75_porc&quot;: float(parcela_nao_tributavel.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;base_calculo&quot;: float(base_calculo.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;irrf_base_tabela&quot;: irrf_tabela[&quot;irrf_base&quot;],
+            &quot;reducao_lei_15270&quot;: float(reducao.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;irrf_retido&quot;: float(irrf_retido.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;observacao&quot;: &quot;75% do rendimento em moeda estrangeira &eacute; N&Atilde;O TRIBUT&Aacute;VEL.&quot;,
+            &quot;codigo_receita&quot;: &quot;0561&quot;
+        }
+    
+    def calcular_ferias_indenizadas_rescisao(self, valor_ferias_indenizadas):
+        &quot;&quot;&quot;
+        F&eacute;rias indenizadas na rescis&atilde;o s&atilde;o ISENTAS de IRRF.
+        &quot;&quot;&quot;
+        return {
+            &quot;tipo_rendimento&quot;: &quot;F&Eacute;RIAS INDENIZADAS (rescis&atilde;o)&quot;,
+            &quot;valor&quot;: float(Decimal(str(valor_ferias_indenizadas))),
+            &quot;irrf_retido&quot;: 0.0,
+            &quot;observacao&quot;: &quot;ISENTO conforme Art. 6&ordm;, IV, Lei 7.713/88&quot;,
+            &quot;codigo_receita&quot;: &quot;ISENTO&quot;
+        }
+    
+    def calcular_abono_pecuniario(self, valor_abono):
+        &quot;&quot;&quot;
+        Abono pecuni&aacute;rio (venda de 1/3 das f&eacute;rias) &eacute; ISENTO de IRRF.
+        &quot;&quot;&quot;
+        return {
+            &quot;tipo_rendimento&quot;: &quot;ABONO PECUNI&Aacute;RIO (venda de 1/3 f&eacute;rias)&quot;,
+            &quot;valor&quot;: float(Decimal(str(valor_abono))),
+            &quot;irrf_retido&quot;: 0.0,
+            &quot;observacao&quot;: &quot;ISENTO conforme S&uacute;mula 125 STJ&quot;,
+            &quot;codigo_receita&quot;: &quot;ISENTO&quot;
+        }
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorIRRF2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: SAL&Aacute;RIO MENSAL DE R$ 5.050,00&quot;)
+print(&quot;=&quot; * 80)
+r1 = motor.calcular_salario_mensal(5050.00)
+print(f&quot;Rendimento: R$ {r1[&#39;rendimento_bruto&#39;]:.2f}&quot;)
+print(f&quot;Base c&aacute;lculo ({r1[&#39;tipo_deducao&#39;]}): R$ {r1[&#39;base_calculo&#39;]:.2f}&quot;)
+print(f&quot;IRRF base: R$ {r1[&#39;irrf_base_tabela&#39;]:.2f}&quot;)
+print(f&quot;Redutor Lei 15.270: R$ {r1[&#39;reducao_lei_15270&#39;]:.2f}&quot;)
+print(f&quot;IRRF RETIDO: R$ {r1[&#39;irrf_reter_agora&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: F&Eacute;RIAS + 1/3 DE R$ 6.000,00 (EM SEPARADO)&quot;)
+print(&quot;=&quot; * 80)
+r2 = motor.calcular_ferias(6000.00)
+print(f&quot;F&eacute;rias + 1/3: R$ {r2[&#39;valor_ferias_mais_terco&#39;]:.2f}&quot;)
+print(f&quot;Base c&aacute;lculo: R$ {r2[&#39;base_calculo&#39;]:.2f}&quot;)
+print(f&quot;IRRF RETIDO SOBRE F&Eacute;RIAS: R$ {r2[&#39;irrf_retido_ferias&#39;]:.2f}&quot;)
+print(f&quot;Observa&ccedil;&atilde;o: {r2[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: PLR DE R$ 10.000,00 (TABELA ESPEC&Iacute;FICA)&quot;)
+print(&quot;=&quot; * 80)
+r3 = motor.calcular_plr(10000.00)
+print(f&quot;PLR: R$ {r3[&#39;valor_plr&#39;]:.2f}&quot;)
+print(f&quot;IRRF base (tabela 27,5%): R$ {r3[&#39;irrf_base_tabela&#39;]:.2f}&quot;)
+print(f&quot;Redutor Lei 15.270: R$ {r3[&#39;reducao_lei_15270&#39;]:.2f} (N&Atilde;O APLICA)&quot;)
+print(f&quot;IRRF RETIDO SOBRE PLR: R$ {r3[&#39;irrf_retido_plr&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 4: 13&ordm; SAL&Aacute;RIO DE R$ 5.000,00 (INSS R$ 529,86, 1 DEPENDENTE)&quot;)
+print(&quot;=&quot; * 80)
+r4 = motor.calcular_decimo_terceiro(5000.00, 529.86, DeducoesIRRF(dependentes=1))
+print(f&quot;13&ordm; bruto: R$ {r4[&#39;decimo_terceiro_bruto&#39;]:.2f}&quot;)
+print(f&quot;INSS sobre 13&ordm;: R$ {r4[&#39;inss_sobre_13&#39;]:.2f}&quot;)
+print(f&quot;Base c&aacute;lculo: R$ {r4[&#39;base_calculo&#39;]:.2f}&quot;)
+print(f&quot;IRRF base: R$ {r4[&#39;irrf_base_tabela&#39;]:.2f}&quot;)
+print(f&quot;Redutor Lei 15.270: R$ {r4[&#39;reducao_lei_15270&#39;]:.2f}&quot;)
+print(f&quot;IRRF RETIDO SOBRE 13&ordm;: R$ {r4[&#39;irrf_retido_13&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 5: AUSENTE NO EXTERIOR (US$ 5.000, c&acirc;mbio R$ 5,50)&quot;)
+print(&quot;=&quot; * 80)
+r5 = motor.calcular_ausentes_exterior(5000.00, 5.50)
+print(f&quot;Rendimento em USD: US$ {r5[&#39;rendimento_moeda_estrangeira&#39;]:.2f}&quot;)
+print(f&quot;C&acirc;mbio BC: R$ {r5[&#39;cambio_compra_bc&#39;]:.2f}&quot;)
+print(f&quot;Rendimento em Reais: R$ {r5[&#39;rendimento_em_reais&#39;]:.2f}&quot;)
+print(f&quot;Parcela tribut&aacute;vel (25%): R$ {r5[&#39;parcela_tributavel_25_porc&#39;]:.2f}&quot;)
+print(f&quot;Parcela N&Atilde;O tribut&aacute;vel (75%): R$ {r5[&#39;parcela_nao_tributavel_75_porc&#39;]:.2f}&quot;)
+print(f&quot;IRRF RETIDO: R$ {r5[&#39;irrf_retido&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 6: F&Eacute;RIAS INDENIZADAS NA RESCIS&Atilde;O (R$ 8.000,00)&quot;)
+print(&quot;=&quot; * 80)
+r6 = motor.calcular_ferias_indenizadas_rescisao(8000.00)
+print(f&quot;F&eacute;rias indenizadas: R$ {r6[&#39;valor&#39;]:.2f}&quot;)
+print(f&quot;IRRF RETIDO: R$ {r6[&#39;irrf_retido&#39;]:.2f} ({r6[&#39;observacao&#39;]})&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 7: M&Uacute;LTIPLOS PAGAMENTOS NO MESMO M&Ecirc;S&quot;)
+print(&quot;=&quot; * 80)
+# 1&ordm; pagamento: R$ 2.000 (IRRF retido: R$ 0)
+# 2&ordm; pagamento: R$ 3.000 (total do m&ecirc;s: R$ 5.000)
+r7_1 = motor.calcular_salario_mensal(2000.00)
+print(f&quot;1&ordm; pagamento (R$ 2.000): IRRF retido = R$ {r7_1[&#39;irrf_reter_agora&#39;]:.2f}&quot;)
+
+# No 2&ordm; pagamento, informar o IRRF j&aacute; retido
+r7_2 = motor.calcular_salario_mensal(
+    5000.00,  # Total do m&ecirc;s
+    irrf_ja_retido_mesmo_mes=Decimal(str(r7_1[&#39;irrf_reter_agora&#39;]))
+)
+print(f&quot;2&ordm; pagamento (R$ 3.000, total R$ 5.000):&quot;)
+print(f&quot;  IRRF total devido no m&ecirc;s: R$ {r7_2[&#39;irrf_total_devido_mes&#39;]:.2f}&quot;)
+print(f&quot;  IRRF j&aacute; retido: R$ {r7_2[&#39;irrf_ja_retido&#39;]:.2f}&quot;)
+print(f&quot;  IRRF a reter AGORA: R$ {r7_2[&#39;irrf_reter_agora&#39;]:.2f}&quot;)</code></pre>
+		<h2>
+			10. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>F&eacute;rias somadas ao sal&aacute;rio do m&ecirc;s</strong></td>
+					<td>
+						Motor deve tratar f&eacute;rias em c&aacute;lculo isolado (m&eacute;todo <code>calcular_ferias</code>).</td>
+					<td>
+						Base de c&aacute;lculo distorcida; reten&ccedil;&atilde;o incorreta; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>PLR somada ao sal&aacute;rio mensal</strong></td>
+					<td>
+						PLR deve usar tabela espec&iacute;fica e c&aacute;lculo isolado.</td>
+					<td>
+						Base de c&aacute;lculo inflada; reten&ccedil;&atilde;o excessiva; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>13&ordm; tributado na 1&ordf; parcela</strong></td>
+					<td>
+						Trava: 1&ordf; parcela do 13&ordm; n&atilde;o gera reten&ccedil;&atilde;o de IRRF.</td>
+					<td>
+						Reten&ccedil;&atilde;o indevida; a&ccedil;&atilde;o trabalhista por desconto ilegal.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>13&ordm; com dedu&ccedil;&atilde;o simplificada</strong></td>
+					<td>
+						Motor do 13&ordm; deve bloquear dedu&ccedil;&atilde;o simplificada (R$ 607,20).</td>
+					<td>
+						Base de c&aacute;lculo distorcida; reten&ccedil;&atilde;o a menor.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>PLR com redutor Lei 15.270/2025</strong></td>
+					<td>
+						Motor da PLR deve bloquear aplica&ccedil;&atilde;o do redutor.</td>
+					<td>
+						Reten&ccedil;&atilde;o a menor; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias indenizadas tributadas</strong></td>
+					<td>
+						Rubricas de f&eacute;rias indenizadas devem ser marcadas como &quot;isentas&quot;.</td>
+					<td>
+						Reten&ccedil;&atilde;o indevida; passivo para o empregado.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Abono pecuni&aacute;rio tributado</strong></td>
+					<td>
+						Rubrica de abono pecuni&aacute;rio deve ser marcada como &quot;isenta&quot;.</td>
+					<td>
+						Reten&ccedil;&atilde;o indevida; viola&ccedil;&atilde;o da S&uacute;mula 125 STJ.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&uacute;ltiplos pagamentos n&atilde;o consolidados</strong></td>
+					<td>
+						Motor deve somar pagamentos do m&ecirc;s e descontar IRRF j&aacute; retido.</td>
+					<td>
+						Base fragmentada; reten&ccedil;&atilde;o a menor.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Ausentes no exterior sem regra dos 25%</strong></td>
+					<td>
+						Motor espec&iacute;fico deve aplicar 25% tribut&aacute;vel + c&acirc;mbio BC.</td>
+					<td>
+						Base de c&aacute;lculo distorcida; reten&ccedil;&atilde;o excessiva ou a menor.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Uso de float em vez de Decimal</strong></td>
+					<td>
+						Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+					<td>
+						Erros de centavos acumulados; diverg&ecirc;ncia na DIRF.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			11. Fluxograma Decis&oacute;rio: C&aacute;lculo do IRRF 2026 no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Processamento da Folha de Pagamento
+│
+├─► Identificar Tipo de Rendimento:
+│   │
+│   ├─► SAL&Aacute;RIO MENSAL (C&oacute;digo 0561)?
+│   │   └─► SIM &rarr; M&eacute;todo: calcular_salario_mensal()
+│   │       ├─► Permite dedu&ccedil;&atilde;o simplificada (R$ 607,20)? SIM
+│   │       ├─► Aplica redutor Lei 15.270/2025? SIM
+│   │       └─► Considera m&uacute;ltiplos pagamentos no m&ecirc;s? SIM
+│   │
+│   ├─► F&Eacute;RIAS (gozadas + 1/3)?
+│   │   └─► SIM &rarr; M&eacute;todo: calcular_ferias()
+│   │       ├─► C&aacute;lculo EM SEPARADO do sal&aacute;rio do m&ecirc;s? SIM
+│   │       ├─► Permite dedu&ccedil;&atilde;o simplificada? N&Atilde;O
+│   │       └─► Aplica redutor Lei 15.270/2025? SIM
+│   │
+│   ├─► F&Eacute;RIAS INDENIZADAS (rescis&atilde;o)?
+│   │   └─► SIM &rarr; M&eacute;todo: calcular_ferias_indenizadas_rescisao()
+│   │       └─► ISENTO (Art. 6&ordm;, IV, Lei 7.713/88)
+│   │
+│   ├─► ABONO PECUNI&Aacute;RIO (venda de 1/3)?
+│   │   └─► SIM &rarr; M&eacute;todo: calcular_abono_pecuniario()
+│   │       └─► ISENTO (S&uacute;mula 125 STJ)
+│   │
+│   ├─► PLR (Participa&ccedil;&atilde;o nos Lucros)?
+│   │   └─► SIM &rarr; M&eacute;todo: calcular_plr()
+│   │       ├─► C&aacute;lculo EM SEPARADO do sal&aacute;rio? SIM
+│   │       ├─► Tabela espec&iacute;fica? SIM
+│   │       └─► Aplica redutor Lei 15.270/2025? N&Atilde;O
+│   │
+│   ├─► 13&ordm; SAL&Aacute;RIO?
+│   │   │
+│   │   ├─► 1&ordf; parcela (antecipa&ccedil;&atilde;o)?
+│   │   │   └─► SEM reten&ccedil;&atilde;o de IRRF
+│   │   │
+│   │   └─► 2&ordf; parcela (quita&ccedil;&atilde;o)?
+│   │       └─► M&eacute;todo: calcular_decimo_terceiro()
+│   │           ├─► C&aacute;lculo EM SEPARADO do sal&aacute;rio? SIM
+│   │           ├─► Permite dedu&ccedil;&atilde;o simplificada? N&Atilde;O
+│   │           ├─► Permite INSS sobre 13&ordm;? SIM
+│   │           └─► Aplica redutor Lei 15.270/2025? SIM (&sect;3&ordm; Art. 3&ordm;-A)
+│   │
+│   ├─► AUSENTE NO EXTERIOR (a servi&ccedil;o do pa&iacute;s)?
+│   │   └─► SIM &rarr; M&eacute;todo: calcular_ausentes_exterior()
+│   │       ├─► Converter moeda estrangeira &rarr; Reais (c&acirc;mbio BC)
+│   │       ├─► Base tribut&aacute;vel = 25% do total
+│   │       ├─► Parcela n&atilde;o tribut&aacute;vel = 75%
+│   │       └─► Aplica tabela progressiva + redutor Lei 15.270/2025
+│   │
+│   └─► OUTROS RENDIMENTOS?
+│       └─► Aplicar regras espec&iacute;ficas (aut&ocirc;nomos, aluguel, etc.)
+│
+├─► Consolidar Reten&ccedil;&otilde;es do M&ecirc;s:
+│   │
+│   ├─► IRRF sobre sal&aacute;rio (C&oacute;digo 0561)
+│   ├─► IRRF sobre f&eacute;rias (C&oacute;digo 0561 - c&aacute;lculo separado)
+│   ├─► IRRF sobre 13&ordm; (C&oacute;digo 0561 - tributa&ccedil;&atilde;o exclusiva)
+│   ├─► IRRF sobre PLR (C&oacute;digo espec&iacute;fico)
+│   └─► IRRF sobre ausentes no exterior (C&oacute;digo 0561)
+│
+├─► Transmitir ao eSocial (S-1200/S-1210):
+│   │
+│   ├─► Informar cada rubrica com seu c&oacute;digo de receita
+│   ├─► Validar consist&ecirc;ncia com a DIRF anual
+│   └─► Arquivar mem&oacute;ria de c&aacute;lculo para auditoria
+│
+└─► FIM: Folha fechada com IRRF correto por tipo de rendimento</code></pre>
+		<h2>
+			12. Tabela Resumo: Tratamento por Tipo de Rendimento</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Rendimento</th>
+					<th>
+						C&aacute;lculo em Separado?</th>
+					<th>
+						Dedu&ccedil;&atilde;o Simplificada?</th>
+					<th>
+						Redutor Lei 15.270?</th>
+					<th>
+						Tabela</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Sal&aacute;rio mensal</strong></td>
+					<td>
+						N&atilde;o (soma pagamentos do m&ecirc;s)</td>
+					<td>
+						SIM</td>
+					<td>
+						SIM</td>
+					<td>
+						Progressiva mensal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias (gozadas + 1/3)</strong></td>
+					<td>
+						SIM (separado do sal&aacute;rio)</td>
+					<td>
+						N&Atilde;O</td>
+					<td>
+						SIM</td>
+					<td>
+						Progressiva mensal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias indenizadas</strong></td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						ISENTO</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Abono pecuni&aacute;rio</strong></td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						ISENTO</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>PLR</strong></td>
+					<td>
+						SIM (nunca soma ao sal&aacute;rio)</td>
+					<td>
+						N&Atilde;O</td>
+					<td>
+						N&Atilde;O</td>
+					<td>
+						Espec&iacute;fica PLR</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>13&ordm; sal&aacute;rio (2&ordf; parcela)</strong></td>
+					<td>
+						SIM (separado do sal&aacute;rio)</td>
+					<td>
+						N&Atilde;O</td>
+					<td>
+						SIM (&sect;3&ordm; Art. 3&ordm;-A)</td>
+					<td>
+						Progressiva mensal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Ausentes no exterior</strong></td>
+					<td>
+						SIM</td>
+					<td>
+						N&Atilde;O (apenas legais)</td>
+					<td>
+						SIM</td>
+					<td>
+						Progressiva mensal (sobre 25%)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			13. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>Lei n&ordm; 7.713/1988 (Art. 6&ordm;):</strong> Isen&ccedil;&otilde;es do IRRF (f&eacute;rias indenizadas, abono pecuni&aacute;rio, FGTS, etc.).</li>
+			<li>
+				<strong>Lei n&ordm; 9.250/1995:</strong> Tributa&ccedil;&atilde;o na fonte de rendimentos do trabalho.</li>
+			<li>
+				<strong>Lei n&ordm; 10.101/2000:</strong> Regime espec&iacute;fico da PLR.</li>
+			<li>
+				<strong>Lei n&ordm; 15.270/2025:</strong> Redutor do imposto, nova tabela, tributa&ccedil;&atilde;o de dividendos.</li>
+			<li>
+				<strong>IN RFB n&ordm; 1.500/2014:</strong> Regulamento do IRRF.</li>
+			<li>
+				<strong>IN RFB n&ordm; 2.223/2025:</strong> Nova tabela progressiva e redutores (vig&ecirc;ncia 2026).</li>
+			<li>
+				<strong>S&uacute;mula 125 do STJ:</strong> Isen&ccedil;&atilde;o do abono pecuni&aacute;rio.</li>
+		</ul>
+		<h2>
+			14. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		 
+			<p>
+				O IRRF de 2026 exige um motor de c&aacute;lculo <strong>modular</strong>, onde cada tipo de rendimento possui sua l&oacute;gica espec&iacute;fica. O erro mais comum dos sistemas de folha &eacute; tratar todos os rendimentos da mesma forma, somando f&eacute;rias, 13&ordm; e PLR ao sal&aacute;rio mensal &mdash; o que distorce completamente a base de c&aacute;lculo e gera autua&ccedil;&otilde;es da Receita Federal.</p>
+			<p>
+				Para o ERP SaaS, recomenda-se:</p>
+			<ol>
+				<li>
+					<strong>Implementar m&eacute;todos espec&iacute;ficos</strong> para cada tipo de rendimento (sal&aacute;rio, f&eacute;rias, 13&ordm;, PLR, ausentes no exterior).</li>
+				<li>
+					<strong>Bloquear somas indevidas</strong>: f&eacute;rias n&atilde;o se somam ao sal&aacute;rio; PLR n&atilde;o se soma a nada; 13&ordm; tem c&aacute;lculo isolado.</li>
+				<li>
+					<strong>Aplicar corretamente o redutor</strong>: sal&aacute;rio, f&eacute;rias e 13&ordm; t&ecirc;m redutor; PLR N&Atilde;O tem.</li>
+				<li>
+					<strong>Classificar rubricas rescis&oacute;rias</strong> como tribut&aacute;veis ou isentas conforme a tabela legal.</li>
+				<li>
+					<strong>Tratar m&uacute;ltiplos pagamentos</strong> no mesmo m&ecirc;s com consolida&ccedil;&atilde;o e dedu&ccedil;&atilde;o do j&aacute; retido.</li>
+				<li>
+					<strong>Usar precis&atilde;o decimal absoluta</strong> (Decimal do Python) para evitar erros de centavos.</li>
+				<li>
+					<strong>Gerar mem&oacute;ria de c&aacute;lculo audit&aacute;vel</strong> para cada tipo de rendimento, permitindo defesa em fiscaliza&ccedil;&otilde;es.</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina essas regras modulares entrega ao cliente n&atilde;o apenas uma folha correta, mas uma blindagem contra autua&ccedil;&otilde;es da Receita Federal. Esse &eacute; o diferencial competitivo definitivo para um ERP SaaS cont&aacute;bil de alta performance.</p>
+		 
+		<h2>
+			15. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>C&oacute;digo 0561</strong></dt>
+			<dd>
+				C&oacute;digo de receita para rendimentos do trabalho assalariado com v&iacute;nculo empregat&iacute;cio.</dd>
+			<dt>
+				<strong>C&oacute;digo 0588</strong></dt>
+			<dd>
+				C&oacute;digo de receita para rendimentos do trabalho sem v&iacute;nculo empregat&iacute;cio (aut&ocirc;nomos).</dd>
+			<dt>
+				<strong>C&aacute;lculo em Separado</strong></dt>
+			<dd>
+				T&eacute;cnica de processar certos rendimentos (f&eacute;rias, 13&ordm;, PLR) isoladamente, sem somar ao sal&aacute;rio do m&ecirc;s.</dd>
+			<dt>
+				<strong>Tributa&ccedil;&atilde;o Exclusiva na Fonte</strong></dt>
+			<dd>
+				Regime em que o IRRF &eacute; definitivo e n&atilde;o pode ser compensado na Declara&ccedil;&atilde;o de Ajuste Anual (ex: 13&ordm;, PLR).</dd>
+			<dt>
+				<strong>Abono Pecuni&aacute;rio</strong></dt>
+			<dd>
+				Convers&atilde;o de 1/3 das f&eacute;rias em dinheiro. Isento de IRRF conforme S&uacute;mula 125 STJ.</dd>
+			<dt>
+				<strong>PLR</strong></dt>
+			<dd>
+				Participa&ccedil;&atilde;o nos Lucros e Resultados. Tributa&ccedil;&atilde;o exclusiva com tabela espec&iacute;fica, sem redutor Lei 15.270.</dd>
+			<dt>
+				<strong>Regra dos 25% (Ausentes no Exterior)</strong></dt>
+			<dd>
+				Mecanismo que tributa apenas 25% dos rendimentos em moeda estrangeira de servidores brasileiros no exterior.</dd>
+			<dt>
+				<strong>C&acirc;mbio de Compra BC</strong></dt>
+			<dd>
+				Taxa de c&acirc;mbio de compra do Banco Central do Brasil do &uacute;ltimo dia &uacute;til da primeira quinzena do m&ecirc;s anterior ao recebimento.</dd>
+			<dt>
+				<strong>DIRF</strong></dt>
+			<dd>
+				Declara&ccedil;&atilde;o do Imposto de Renda Retido na Fonte. Obriga&ccedil;&atilde;o acess&oacute;ria anual.</dd>
+			<dt>
+				<strong>Dedu&ccedil;&atilde;o Simplificada</strong></dt>
+			<dd>
+				Valor fixo de R$ 607,20 que substitui dedu&ccedil;&otilde;es legais quando mais vantajoso (apenas para sal&aacute;rio mensal).</dd>
+			<dt>
+				<strong>Redutor Lei 15.270/2025</strong></dt>
+			<dd>
+				Mecanismo de desacelera&ccedil;&atilde;o do imposto para rendimentos at&eacute; R$ 7.350,00, garantindo isen&ccedil;&atilde;o efetiva at&eacute; R$ 5.000,00.</dd>
+			<dt>
+				<strong>F&eacute;rias Indenizadas</strong></dt>
+			<dd>
+				F&eacute;rias n&atilde;o gozadas convertidas em dinheiro na rescis&atilde;o. Isentas de IRRF (Art. 6&ordm;, IV, Lei 7.713/88).</dd>
+		</dl>
+		<h2>
+			16. Conclus&atilde;o</h2>
+		<p>
+			O ano-calend&aacute;rio de 2026 consolidou um dos sistemas mais complexos de tributa&ccedil;&atilde;o de rendimentos do trabalho da hist&oacute;ria brasileira. A combina&ccedil;&atilde;o da nova tabela progressiva, do redutor da Lei 15.270/2025, das regras espec&iacute;ficas para f&eacute;rias, PLR, 13&ordm; sal&aacute;rio e ausentes no exterior exige um motor de c&aacute;lculo <strong>modular, preciso e audit&aacute;vel</strong>.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar essas regras modulares significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar autua&ccedil;&otilde;es da Receita Federal</strong> (multas de 75% a 150%)</li>
+			<li>
+				<strong>Garantir conformidade com o eSocial e DIRF</strong></li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ul>
+		 
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas do Simples Nacional, a parametriza&ccedil;&atilde;o do motor modular de IRRF 2026 no ERP SaaS &eacute; um dos investimentos de maior retorno. Um sistema que trata sal&aacute;rio, f&eacute;rias, 13&ordm;, PLR e ausentes no exterior com m&eacute;todos espec&iacute;ficos e precis&atilde;o decimal absoluta transforma o contador em um verdadeiro guardi&atilde;o da conformidade fiscal. Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</p>
+		 
+
+
+</div>
+
+{% endblock titudos %}

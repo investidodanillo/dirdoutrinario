@@ -1,0 +1,942 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+
+    <h1>Pensão Alimentícia em Folha de Pagamento: Gestão, Conformidade e Impactos no ERP</h1>
+
+    <blockquote>
+        <p><strong>Nota técnica:</strong> O desconto de pensão alimentícia é uma das retenções de maior sensibilidade jurídica no Departamento Pessoal. Diferente de contribuições previdenciárias ou fiscais, a pensão alimentícia decorre de decisão judicial com força de mandado, cujo descumprimento pelo empregador configura <strong>crime contra a administração da Justiça</strong> (Art. 22, Lei 5.478/1968). Para ERPs contábeis, a parametrização rigorosa das bases de cálculo, prazos de repasse e integrações com eSocial é crítica para evitar passivos trabalhistas, cíveis e criminais.</p>
+    </blockquote>
+
+    <h2>1. Conceito e Natureza Jurídica</h2>
+    
+    <h3>1.1. Definição</h3>
+    <p>A <strong>pensão alimentícia</strong> é obrigação jurídica de prover sustento a pessoa que não pode prover a si própria (cônjuge, filhos, ascendentes), fixada por decisão judicial ou acordo homologado. Quando o devedor é empregado, o empregador atua como <strong>terceiro retentor</strong>, devendo efetuar o desconto diretamente em folha e repassar ao beneficiário.</p>
+
+    <h3>1.2. Fundamentação Legal</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Norma</th>
+                <th>Dispositivo</th>
+                <th>Conteúdo Principal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Lei 5.478/1968</strong></td>
+                <td>Art. 22</td>
+                <td>Tipifica o crime de descumprimento de ordem judicial de alimentos</td>
+            </tr>
+            <tr>
+                <td><strong>Código Civil</strong></td>
+                <td>Arts. 1.694 a 1.710</td>
+                <td>Disciplina o direito de família e a obrigação alimentar</td>
+            </tr>
+            <tr>
+                <td><strong>CPC (Lei 13.105/2015)</strong></td>
+                <td>Arts. 528 a 533</td>
+                <td>Procedimento de execução de alimentos (prisão civil, desconto em folha)</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Art. 462, §1º</td>
+                <td>Permite descontos determinados por decisão judicial</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Determinação Judicial: Base de Cálculo e Modalidades</h2>
+    
+    <h3>2.1. Competência Exclusiva do Juiz</h3>
+    <p>A base de cálculo da pensão alimentícia é definida <strong>exclusivamente pelo juiz</strong> na sentença ou acordo homologado. O empregador não pode alterar, questionar ou reinterpretar a decisão judicial.</p>
+
+    <h3>2.2. Modalidades de Base de Cálculo</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Modalidade</th>
+                <th>Descrição</th>
+                <th>Complexidade de Cálculo</th>
+                <th>Exemplo Prático</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Salário Mínimo</strong></td>
+                <td>Percentual fixo sobre o salário mínimo vigente</td>
+                <td>Baixa</td>
+                <td>30% de R$ 1.621,00 = R$ 486,30 (2026)</td>
+            </tr>
+            <tr>
+                <td><strong>Salário-Base</strong></td>
+                <td>Percentual sobre o salário contratual, sem acréscimos</td>
+                <td>Média</td>
+                <td>20% de R$ 3.000,00 = R$ 600,00</td>
+            </tr>
+            <tr>
+                <td><strong>Salário Bruto</strong></td>
+                <td>Percentual sobre a remuneração bruta total (salário + adicionais + horas extras)</td>
+                <td>Alta</td>
+                <td>25% de R$ 4.500,00 = R$ 1.125,00</td>
+            </tr>
+            <tr>
+                <td><strong>Salário Líquido</strong></td>
+                <td>Percentual sobre o salário após descontos legais (INSS, IRRF)</td>
+                <td>Altíssima</td>
+                <td>30% de R$ 3.200,00 (líquido) = R$ 960,00</td>
+            </tr>
+            <tr>
+                <td><strong>Valor Fixo</strong></td>
+                <td>Valor em reais, atualizado periodicamente</td>
+                <td>Baixa</td>
+                <td>R$ 800,00 fixos mensais</td>
+            </tr>
+            <tr>
+                <td><strong>Múltiplos Beneficiários</strong></td>
+                <td>Percentuais distintos para cada beneficiário</td>
+                <td>Altíssima</td>
+                <td>15% para filho A + 15% para filho B = 30% total</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <blockquote>
+        <p><strong>Atenção crítica:</strong> A modalidade "salário líquido" exige que o ERP calcule primeiro todos os descontos legais (INSS, IRRF, outros) e aplique o percentual da pensão sobre o resultado. Esta é a modalidade de maior complexidade operacional e risco de erro.</p>
+    </blockquote>
+
+    <h2>3. Incidência sobre Verbas Trabalhistas</h2>
+    
+    <h3>3.1. Regra Geral</h3>
+    <p>A incidência da pensão alimentícia sobre verbas trabalhistas depende <strong>exclusivamente</strong> do que consta na decisão judicial. Na ausência de previsão expressa, aplica-se a interpretação mais restritiva (apenas sobre salário mensal).</p>
+
+    <h3>3.2. Tabela de Incidência por Verba</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Verba</th>
+                <th>Incidência Padrão (sem previsão judicial)</th>
+                <th>Incidência com Previsão Judicial Expressa</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Salário mensal</strong></td>
+                <td>Sim (obrigatório)</td>
+                <td>Sim</td>
+                <td>Base natural da pensão</td>
+            </tr>
+            <tr>
+                <td><strong>Horas extras habituais</strong></td>
+                <td>Depende da base (bruto inclui; base não inclui)</td>
+                <td>Conforme decisão judicial</td>
+                <td>Súmula 376, TST (reflexo em outras verbas)</td>
+            </tr>
+            <tr>
+                <td><strong>13º Salário</strong></td>
+                <td>Não (salvo previsão expressa)</td>
+                <td>Sim, se judicialmente determinado</td>
+                <td>Desconto na 1ª ou 2ª parcela</td>
+            </tr>
+            <tr>
+                <td><strong>Férias + 1/3</strong></td>
+                <td>Não (salvo previsão expressa)</td>
+                <td>Sim, se judicialmente determinado</td>
+                <td>Desconto no pagamento de férias</td>
+            </tr>
+            <tr>
+                <td><strong>Comissões</strong></td>
+                <td>Depende da base (bruto inclui)</td>
+                <td>Conforme decisão judicial</td>
+                <td>Integra remuneração se base for bruta</td>
+            </tr>
+            <tr>
+                <td><strong>Aviso Prévio Indenizado</strong></td>
+                <td>Não (salvo previsão expressa)</td>
+                <td>Sim, se judicialmente determinado</td>
+                <td>Desconto na rescisão</td>
+            </tr>
+            <tr>
+                <td><strong>Multa de 40% do FGTS</strong></td>
+                <td>Não (verba indenizatória)</td>
+                <td>Raramente incluída</td>
+                <td>Natureza indenizatória dificulta incidência</td>
+            </tr>
+            <tr>
+                <td><strong>Verbas Rescisórias</strong></td>
+                <td>Parcial (saldo salário, férias vencidas)</td>
+                <td>Conforme decisão judicial</td>
+                <td>Desconto no TRCT</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Obrigações do Empregador (Retenção e Repasse)</h2>
+    
+    <h3>4.1. Deveres Legais do Empregador</h3>
+    <ul>
+        <li><strong>Receber a decisão judicial:</strong> Oficial de justiça ou correio entrega o mandado ao RH/DP</li>
+        <li><strong>Analisar criteriosamente:</strong> Identificar base de cálculo, beneficiários, percentuais e verbas incidentes</li>
+        <li><strong>Parametrizar no sistema:</strong> Cadastrar a pensão no ERP com todas as regras da decisão</li>
+        <li><strong>Efetuar o desconto mensal:</strong> Aplicar na folha de pagamento conforme determinado</li>
+        <li><strong>Repassar ao beneficiário:</strong> Transferir o valor diretamente para a conta indicada na decisão judicial</li>
+        <li><strong>Discriminar no holerite:</strong> Informar o desconto no recibo de pagamento do empregado</li>
+        <li><strong>Manter comprovantes:</strong> Arquivar comprovantes de transferência por 5 anos (prazo prescricional trabalhista)</li>
+        <li><strong>Comunicar alterações:</strong> Notificar o juiz em caso de demissão, afastamento ou mudança de salário</li>
+    </ul>
+
+    <h3>4.2. Vedações ao Empregador</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Conduta Vedada</th>
+                <th>Motivo</th>
+                <th>Consequência</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Entregar valor integral ao empregado</strong></td>
+                <td>Transferência indevida da obrigação de retenção</td>
+                <td>Crime do Art. 22, Lei 5.478/68 + responsabilidade civil</td>
+            </tr>
+            <tr>
+                <td><strong>Repassar para conta diversa da judicial</strong></td>
+                <td>Descumprimento da ordem judicial</td>
+                <td>Desconto em dobro + crime contra administração da Justiça</td>
+            </tr>
+            <tr>
+                <td><strong>Alterar base de cálculo unilateralmente</strong></td>
+                <td>Usurpação de competência judicial</td>
+                <td>Nulidade do ato + passivo retroativo</td>
+            </tr>
+            <tr>
+                <td><strong>Questionar a decisão judicial</strong></td>
+                <td>Empregador é terceiro retentor, não parte no processo</td>
+                <td>Desobediência a ordem judicial</td>
+            </tr>
+            <tr>
+                <td><strong>Deixar de informar o juiz sobre demissão</strong></td>
+                <td>Omissão de informação essencial à execução</td>
+                <td>Crime do Art. 22, Lei 5.478/68</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>5. Consequências Penais do Descumprimento (Art. 22, Lei 5.478/1968)</h2>
+    
+    <h3>5.1. Tipificação Criminal</h3>
+    <blockquote>
+        <p><strong>Art. 22 da Lei 5.478/1968:</strong> "Deixar o empregador ou funcionário público de prestar ao juízo competente as informações necessárias à instrução de processo ou execução de sentença ou acordo que fixe pensão alimentícia, ou deixar de efetuar o desconto em folha de pagamento de seu empregado: Pena - detenção, de seis meses a um ano, e suspensão do emprego, de trinta a noventa dias."</p>
+    </blockquote>
+
+    <h3>5.2. Condutas que Configuram o Crime</h3>
+    <ul>
+        <li>Deixar de prestar informações ao juízo sobre o empregado devedor</li>
+        <li>Não efetuar o desconto em folha de pagamento</li>
+        <li>Ajudar o devedor a se eximir do pagamento (conluio, fraude)</li>
+        <li>Recusar ou atrasar a execução da ordem judicial de desconto</li>
+        <li>Omitir informações sobre verbas rescisórias, férias ou 13º</li>
+    </ul>
+
+    <h3>5.3. Penas Aplicáveis</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo de Pena</th>
+                <th>Duração / Valor</th>
+                <th>Aplicação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Detenção</strong></td>
+                <td>6 meses a 1 ano</td>
+                <td>Pena principal para o empregador ou preposto responsável</td>
+            </tr>
+            <tr>
+                <td><strong>Suspensão do emprego</strong></td>
+                <td>30 a 90 dias</td>
+                <td>Pena acessória para funcionário público ou empregado envolvido</td>
+            </tr>
+            <tr>
+                <td><strong>Multa cível</strong></td>
+                <td>Valor do débito + correção + juros</td>
+                <td>Responsabilidade civil por danos ao beneficiário</td>
+            </tr>
+            <tr>
+                <td><strong>Responsabilidade solidária</strong></td>
+                <td>Valor integral da pensão não repassada</td>
+                <td>Empresa responde pelo débito não descontado</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>6. Procedimento em Caso de Demissão do Empregado</h2>
+    
+    <h3>6.1. Obrigações na Rescisão</h3>
+    <ol>
+        <li><strong>Calcular verbas rescisórias:</strong> Incluir desconto de pensão nas verbas incidentes (conforme decisão judicial)</li>
+        <li><strong>Efetuar o desconto no TRCT:</strong> Aplicar o percentual sobre saldo de salário, férias proporcionais, 13º proporcional, aviso prévio (se previsto)</li>
+        <li><strong>Repassar ao beneficiário:</strong> Transferir o valor retido na rescisão para a conta judicial</li>
+        <li><strong>Comunicar o juízo:</strong> Enviar ofício ao juiz informando:
+            <ul>
+                <li>Data da dispensa</li>
+                <li>Motivo da rescisão (justa causa, sem justa causa, pedido)</li>
+                <li>Valores retidos e repassados</li>
+                <li>Novo empregador (se conhecido)</li>
+                <li>Endereço atualizado do empregado</li>
+            </ul>
+        </li>
+        <li><strong>Arquivar documentação:</strong> Manter cópia do ofício e comprovantes de repasse</li>
+    </ol>
+
+    <h3>6.2. Modelo de Ofício ao Juízo (Estrutura)</h3>
+    <pre><code>EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) DE DIREITO DA ___ VARA DE FAMÍLIA DA COMARCA DE _______
+
+Processo nº: _______
+Alimentando: _______
+Alimentante (empregado): _______
+
+Prezado(a) Magistrado(a),
+
+Vimos, por meio deste, na qualidade de empregador do Sr.(a) _______ (CPF: ___), 
+comunicar a Vossa Excelência que o referido empregado foi desligado desta empresa 
+em __/__/____, motivado por _______.
+
+Informamos ainda que:
+- Foram retidos e repassados os valores de pensão alimentícia nas verbas rescisórias, 
+  conforme decisão judicial, totalizando R$ _______;
+- O comprovante de transferência segue anexo;
+- Até a presente data, não temos conhecimento de novo vínculo empregatício do ex-empregado.
+
+Colocamo-nos à disposição para prestar demais informações necessárias.
+
+Atenciosamente,
+[Nome do responsável pelo RH/DP]
+[Cargo]
+[Empresa]
+[Data]</code></pre>
+
+    <h2>7. Integração com eSocial</h2>
+    
+    <h3>7.1. Eventos Relacionados à Pensão Alimentícia</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Evento eSocial</th>
+                <th>Informação Transmitida</th>
+                <th>Campo Específico</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>S-2200 (Cadastramento Inicial)</strong></td>
+                <td>Dados cadastrais do empregado</td>
+                <td>Não há campo específico para pensão</td>
+            </tr>
+            <tr>
+                <td><strong>S-1210 (Pagamentos)</strong></td>
+                <td>Descontos efetuados na folha</td>
+                <td><strong>infoPgtoExt</strong> ou <strong>infoIRRF</strong> (depende da natureza)</td>
+            </tr>
+            <tr>
+                <td><strong>S-2299 (Afastamento/Rescisão)</strong></td>
+                <td>Verbas rescisórias e descontos</td>
+                <td>Desconto de pensão nas verbas rescisórias</td>
+            </tr>
+            <tr>
+                <td><strong>S-1200 (Remuneração)</strong></td>
+                <td>Remuneração mensal do trabalhador</td>
+                <td>Base de cálculo da pensão (se bruto)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <blockquote>
+        <p><strong>Atenção:</strong> O eSocial ainda não possui evento específico para "Pensão Alimentícia" como informação cadastral. O desconto deve ser informado nos eventos de pagamento (S-1210) como "infoPgtoExt" (pagamento a terceiro) ou em campo específico de descontos, conforme manual técnico vigente.</p>
+    </blockquote>
+
+    <h2>8. Memória de Cálculo: Exemplos Práticos</h2>
+    
+    <h3>8.1. Cenário 1: Pensão sobre Salário-Base (20%)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Verba</th>
+                <th>Valor</th>
+                <th>Incidência da Pensão</th>
+                <th>Valor do Desconto</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Salário-base</td>
+                <td>R$ 3.000,00</td>
+                <td>Sim (20%)</td>
+                <td>R$ 600,00</td>
+            </tr>
+            <tr>
+                <td>Horas extras</td>
+                <td>R$ 400,00</td>
+                <td>Não (base é salário-base)</td>
+                <td>R$ 0,00</td>
+            </tr>
+            <tr>
+                <td>Adicional noturno</td>
+                <td>R$ 200,00</td>
+                <td>Não</td>
+                <td>R$ 0,00</td>
+            </tr>
+            <tr>
+                <td><strong>Total de Proventos</strong></td>
+                <td><strong>R$ 3.600,00</strong></td>
+                <td>-</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td><strong>Desconto Pensão</strong></td>
+                <td>-</td>
+                <td>-</td>
+                <td><strong>R$ 600,00</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>8.2. Cenário 2: Pensão sobre Salário Bruto (25%)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Verba</th>
+                <th>Valor</th>
+                <th>Incidência da Pensão</th>
+                <th>Valor do Desconto</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Salário-base</td>
+                <td>R$ 3.000,00</td>
+                <td>Sim (25%)</td>
+                <td>R$ 750,00</td>
+            </tr>
+            <tr>
+                <td>Horas extras</td>
+                <td>R$ 400,00</td>
+                <td>Sim (25%)</td>
+                <td>R$ 100,00</td>
+            </tr>
+            <tr>
+                <td>Adicional noturno</td>
+                <td>R$ 200,00</td>
+                <td>Sim (25%)</td>
+                <td>R$ 50,00</td>
+            </tr>
+            <tr>
+                <td><strong>Total de Proventos</strong></td>
+                <td><strong>R$ 3.600,00</strong></td>
+                <td>-</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td><strong>Desconto Pensão</strong></td>
+                <td>-</td>
+                <td>-</td>
+                <td><strong>R$ 900,00</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>8.3. Cenário 3: Pensão sobre Salário Líquido (30%)</h3>
+    <pre><code># Cálculo da pensão sobre salário líquido (passo a passo)
+salario_base = 3000.00
+horas_extras = 400.00
+adicional_noturno = 200.00
+
+# 1. Calcular total de proventos
+total_proventos = salario_base + horas_extras + adicional_noturno
+# R$ 3.600,00
+
+# 2. Calcular INSS (tabela progressiva 2026 - exemplo simplificado)
+inss = calcular_inss(total_proventos)  # Ex: R$ 380,00
+
+# 3. Calcular IRRF (após INSS)
+base_irrf = total_proventos - inss
+irrf = calcular_irrf(base_irrf)  # Ex: R$ 150,00
+
+# 4. Calcular salário líquido
+salario_liquido = total_proventos - inss - irrf
+# R$ 3.600,00 - R$ 380,00 - R$ 150,00 = R$ 3.070,00
+
+# 5. Aplicar pensão sobre salário líquido (30%)
+pensao_alimenticia = salario_liquido * 0.30
+# R$ 3.070,00 × 0,30 = R$ 921,00
+
+# 6. Salário final do empregado
+salario_final = salario_liquido - pensao_alimenticia
+# R$ 3.070,00 - R$ 921,00 = R$ 2.149,00
+
+print(f"Total de proventos: R$ {total_proventos:.2f}")
+print(f"INSS: R$ {inss:.2f}")
+print(f"IRRF: R$ {irrf:.2f}")
+print(f"Salário líquido: R$ {salario_liquido:.2f}")
+print(f"Pensão alimentícia (30% do líquido): R$ {pensao_alimenticia:.2f}")
+print(f"Salário final do empregado: R$ {salario_final:.2f}")</code></pre>
+
+    <h2>9. Checklist de Conformidade para ERP/Compliance</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Decisão judicial não cadastrada no ERP</strong></td>
+                <td>Exigir upload da decisão judicial + parametrização obrigatória de base de cálculo e beneficiários</td>
+                <td>Crime do Art. 22, Lei 5.478/68 + responsabilidade civil</td>
+            </tr>
+            <tr>
+                <td><strong>Base de cálculo incorreta</strong></td>
+                <td>Parametrizar tipo de base (mínimo/base/bruto/líquido) conforme decisão; validar cálculos mensalmente</td>
+                <td>Desconto indevido + ação de repetição de indébito + crime</td>
+            </tr>
+            <tr>
+                <td><strong>Repasse para conta diversa da judicial</strong></td>
+                <td>Travar sistema para aceitar apenas conta bancária constante na decisão judicial</td>
+                <td>Desconto em dobro + crime contra administração da Justiça</td>
+            </tr>
+            <tr>
+                <td><strong>Não comunicação de demissão ao juízo</strong></td>
+                <td>Workflow automático: ao processar rescisão de empregado com pensão, gerar ofício ao juízo</td>
+                <td>Crime do Art. 22, Lei 5.478/68</td>
+            </tr>
+            <tr>
+                <td><strong>Pensão não descontada em verbas rescisórias</strong></td>
+                <td>Validar decisão judicial: se inclui verbas rescisórias, aplicar desconto automaticamente no TRCT</td>
+                <td>Responsabilidade solidária pelo valor não retido</td>
+            </tr>
+            <tr>
+                <td><strong>Desconto não discriminado no holerite</strong></td>
+                <td>Gerar rubrica específica "PENSAO_ALIMENTICIA" no recibo de pagamento</td>
+                <td>Autuação do MTE + dificuldade de comprovação em ação trabalhista</td>
+            </tr>
+            <tr>
+                <td><strong>Alteração unilateral da base de cálculo</strong></td>
+                <td>Bloquear alteração de base sem nova decisão judicial anexada</td>
+                <td>Usurpação de competência judicial + passivo retroativo</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>10. Regras de Negócio para Validação Automatizada (Exemplo Conceitual)</h2>
+    <pre><code># Exemplo de lógica para gestão de pensão alimentícia no ERP
+class GestaoPensaoAlimenticia:
+    
+    def cadastrar_pensao(self, empregado_id, decisao_judicial):
+        """
+        Cadastra pensão alimentícia no ERP com validação da decisão judicial.
+        """
+        # Validar campos obrigatórios da decisão
+        campos_obrigatorios = [
+            "numero_processo", "vara_competente", "data_decisao",
+            "base_calculo", "percentual_ou_valor", "beneficiarios",
+            "conta_bancaria_beneficiario", "verbas_incidentes"
+        ]
+        
+        for campo in campos_obrigatorios:
+            if not decisao_judicial.get(campo):
+                return {
+                    "sucesso": False,
+                    "erro": f"Campo obrigatório ausente na decisão judicial: {campo}"
+                }
+        
+        # Validar conta bancária (deve ser a da decisão, não outra)
+        if not self._validar_conta_bancaria(decisao_judicial["conta_bancaria_beneficiario"]):
+            return {
+                "sucesso": False,
+                "erro": "Conta bancária inválida ou não constante na decisão judicial"
+            }
+        
+        # Cadastrar pensão no sistema
+        pensao = PensaoAlimenticia.objects.create(
+            empregado_id=empregado_id,
+            numero_processo=decisao_judicial["numero_processo"],
+            vara_competente=decisao_judicial["vara_competente"],
+            data_decisao=decisao_judicial["data_decisao"],
+            base_calculo=decisao_judicial["base_calculo"],
+            percentual=decisao_judicial.get("percentual_ou_valor"),
+            valor_fixo=decisao_judicial.get("valor_fixo"),
+            beneficiarios=decisao_judicial["beneficiarios"],
+            conta_bancaria=decisao_judicial["conta_bancaria_beneficiario"],
+            verbas_incidentes=decisao_judicial["verbas_incidentes"],
+            decisao_judicial_arquivo=decisao_judicial["arquivo_pdf"],
+            status="ATIVA"
+        )
+        
+        return {
+            "sucesso": True,
+            "pensao_id": pensao.id,
+            "mensagem": "Pensão cadastrada com sucesso. Sistema aplicará descontos automaticamente."
+        }
+    
+    def calcular_pensao_mensal(self, empregado, folha_pagamento):
+        """
+        Calcula o valor da pensão alimentícia conforme base de cálculo definida.
+        """
+        pensao = empregao.pensao_alimenticia_ativa
+        
+        if not pensao:
+            return {"desconto": 0, "motivo": "Empregado sem pensão cadastrada"}
+        
+        # Definir base de cálculo conforme decisão judicial
+        if pensao.base_calculo == "SALARIO_MINIMO":
+            base = self._obter_salario_minimo_vigente()
+            valor_pensao = base * (pensao.percentual / 100)
+        
+        elif pensao.base_calculo == "SALARIO_BASE":
+            base = folha_pagamento.salario_base
+            valor_pensao = base * (pensao.percentual / 100)
+        
+        elif pensao.base_calculo == "SALARIO_BRUTO":
+            # Bruto inclui todas as verbas salariais
+            base = folha_pagamento.total_proventos
+            valor_pensao = base * (pensao.percentual / 100)
+        
+        elif pensao.base_calculo == "SALARIO_LIQUIDO":
+            # Líquido = proventos - INSS - IRRF
+            proventos = folha_pagamento.total_proventos
+            inss = folha_pagamento.inss
+            irrf = folha_pagamento.irrf
+            base = proventos - inss - irrf
+            valor_pensao = base * (pensao.percentual / 100)
+        
+        elif pensao.base_calculo == "VALOR_FIXO":
+            valor_pensao = pensao.valor_fixo
+        
+        else:
+            return {"erro": f"Base de cálculo não reconhecida: {pensao.base_calculo}"}
+        
+        # Validar verbas incidentes (13º, férias, rescisão)
+        verbas_incidentes = pensao.verbas_incidentes
+        
+        return {
+            "desconto": valor_pensao,
+            "base_calculo": pensao.base_calculo,
+            "valor_base": base,
+            "percentual": pensao.percentual,
+            "verbas_incidentes": verbas_incidentes,
+            "conta_destino": pensao.conta_bancaria,
+            "rubrica": "PENSAO_ALIMENTICIA"
+        }
+    
+    def processar_rescisao_com_pensao(self, empregado, trct):
+        """
+        Processa rescisão de empregado com pensão alimentícia.
+        Gera ofício ao juízo e aplica descontos nas verbas rescisórias.
+        """
+        pensao = empregado.pensao_alimenticia_ativa
+        
+        if not pensao:
+            return {"sucesso": True, "mensagem": "Empregado sem pensão"}
+        
+        # Calcular descontos nas verbas rescisórias
+        descontos_rescisorios = {}
+        total_retido = 0
+        
+        # Saldo de salário
+        if "saldo_salario" in pensao.verbas_incidentes:
+            desconto = trct.saldo_salario * (pensao.percentual / 100)
+            descontos_rescisorios["saldo_salario"] = desconto
+            total_retido += desconto
+        
+        # Férias proporcionais + 1/3
+        if "ferias_proporcionais" in pensao.verbas_incidentes:
+            base_ferias = trct.ferias_proporcionais + (trct.ferias_proporcionais / 3)
+            desconto = base_ferias * (pensao.percentual / 100)
+            descontos_rescisorios["ferias_proporcionais"] = desconto
+            total_retido += desconto
+        
+        # 13º proporcional
+        if "decimo_terceiro" in pensao.verbas_incidentes:
+            desconto = trct.decimo_terceiro_proporcional * (pensao.percentual / 100)
+            descontos_rescisorios["decimo_terceiro"] = desconto
+            total_retido += desconto
+        
+        # Aviso prévio indenizado
+        if "aviso_previo" in pensao.verbas_incidentes:
+            desconto = trct.aviso_previo_indenizado * (pensao.percentual / 100)
+            descontos_rescisorios["aviso_previo"] = desconto
+            total_retido += desconto
+        
+        # Gerar ofício ao juízo automaticamente
+        oficio = self._gerar_oficio_juizo(empregado, pensao, trct, descontos_rescisorios, total_retido)
+        
+        # Repassar valor ao beneficiário
+        repasse = self._efetuar_repasse_beneficiario(pensao.conta_bancaria, total_retido)
+        
+        # Desativar pensão no sistema (empregado foi desligado)
+        pensao.status = "INATIVA_MOTIVO_DESLIGAMENTO"
+        pensao.data_desligamento = trct.data_desligamento
+        pensao.save()
+        
+        return {
+            "sucesso": True,
+            "total_retido_rescisao": total_retido,
+            "descontos_por_verba": descontos_rescisorios,
+            "oficio_gerado": oficio.id,
+            "repasse_efetuado": repasse.sucesso,
+            "mensagem": "Rescisão processada com desconto de pensão. Ofício enviado ao juízo."
+        }
+    
+    def _gerar_oficio_juizo(self, empregado, pensao, trct, descontos, total):
+        """
+        Gera ofício automático ao juízo informando desligamento.
+        """
+        oficio = OficioJuizo.objects.create(
+            empregado=empregado,
+            pensao=pensao,
+            numero_processo=pensao.numero_processo,
+            vara_competente=pensao.vara_competente,
+            data_desligamento=trct.data_desligamento,
+            motivo_desligamento=trct.motivo_rescisao,
+            total_retido=total,
+            descontos_detalhados=descontos,
+            data_geracao=datetime.now(),
+            status="ENVIADO"
+        )
+        
+        # Enviar por e-mail ao juízo (se disponível) ou gerar PDF para protocolo
+        self._enviar_oficio_eletronico(oficio)
+        
+        return oficio
+    
+    def validar_repasse_mensal(self, pensao, competencia):
+        """
+        Valida se o repasse mensal da pensão foi efetuado corretamente.
+        """
+        # Verificar se desconto foi aplicado na folha
+        folha = FolhaPagamento.objects.get(empregado=pensao.empregado, competencia=competencia)
+        desconto_aplicado = folha.descontos.filter(rubrica="PENSAO_ALIMENTICIA").first()
+        
+        if not desconto_aplicado:
+            return {
+                "conforme": False,
+                "motivo": "Desconto de pensão não aplicado na folha",
+                "alerta_compliance": True,
+                "risco": "Crime do Art. 22, Lei 5.478/68"
+            }
+        
+        # Verificar se repasse foi efetuado ao beneficiário
+        repasse = RepassePensao.objects.filter(
+            pensao=pensao,
+            competencia=competencia,
+            status="EFETUADO"
+        ).first()
+        
+        if not repasse:
+            return {
+                "conforme": False,
+                "motivo": "Repasse ao beneficiário não efetuado",
+                "alerta_compliance": True,
+                "risco": "Responsabilidade solidária pelo valor não repassado"
+            }
+        
+        # Verificar se valor repassado confere com desconto
+        if abs(repasse.valor - desconto_aplicado.valor) > 0.01:
+            return {
+                "conforme": False,
+                "motivo": f"Divergência entre desconto (R$ {desconto_aplicado.valor:.2f}) e repasse (R$ {repasse.valor:.2f})",
+                "alerta_compliance": True
+            }
+        
+        return {
+            "conforme": True,
+            "valor_descontado": desconto_aplicado.valor,
+            "valor_repassado": repasse.valor,
+            "data_repasse": repasse.data_repasse,
+            "comprovante": repasse.numero_comprovante
+        }</code></pre>
+
+    <h2>11. Referências Normativas Consolidadas</h2>
+    <ul>
+        <li><strong>Lei 5.478/1968:</strong> Arts. 19 e 22 (obrigação do empregador e crime de descumprimento)</li>
+        <li><strong>CLT:</strong> Art. 462, §1º (descontos determinados por decisão judicial)</li>
+        <li><strong>Código Civil:</strong> Arts. 1.694 a 1.710 (direito de família e obrigação alimentar)</li>
+        <li><strong>CPC (Lei 13.105/2015):</strong> Arts. 528 a 533 (execução de alimentos)</li>
+        <li><strong>Lei 13.105/2015:</strong> Código de Processo Civil</li>
+        <li><strong>eSocial:</strong> Manual Técnico dos Eventos S-1210, S-2299 (descontos e rescisão)</li>
+    </ul>
+
+    <h2>12. Links Oficiais para Consulta</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Finalidade</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Lei 5.478/1968</strong></td>
+                <td>Texto integral da Lei de Alimentos</td>
+                <td>http://www.planalto.gov.br/ccivil_03/LEIS/L5478.htm</td>
+            </tr>
+            <tr>
+                <td><strong>CLT Consolidada</strong></td>
+                <td>Consultar Art. 462, §1º</td>
+                <td>http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+            </tr>
+            <tr>
+                <td><strong>Código Civil</strong></td>
+                <td>Direito de família (Arts. 1.694-1.710)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/LEIS/2002/L10406compilada.htm</td>
+            </tr>
+            <tr>
+                <td><strong>CPC (Lei 13.105/2015)</strong></td>
+                <td>Execução de alimentos</td>
+                <td>http://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2015/Lei/L13105.htm</td>
+            </tr>
+            <tr>
+                <td><strong>eSocial - Manual Técnico</strong></td>
+                <td>Eventos de remuneração e rescisão</td>
+                <td>https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>13. Síntese Operacional para Escritórios de Contabilidade</h2>
+    <blockquote>
+        <p>A gestão de pensão alimentícia é uma das rotinas de maior sensibilidade jurídica no Departamento Pessoal. Para escritórios que atendem empresas do Simples Nacional, recomenda-se: (i) parametrizar no ERP módulo específico de pensão alimentícia com upload obrigatório da decisão judicial; (ii) implementar cálculo automático conforme base definida (mínimo/base/bruto/líquido); (iii) travar sistema para repasse apenas à conta bancária indicada na decisão; (iv) gerar workflow automático de ofício ao juízo em caso de demissão; (v) discriminar rubrica "PENSAO_ALIMENTICIA" no holerite; (vi) manter histórico imutável de descontos e repasses por 5 anos; e (vii) oferecer treinamento ao DP sobre responsabilidades penais do Art. 22, Lei 5.478/68. A automação dessas rotinas mitiga riscos criminais, cíveis e trabalhistas, posicionando o escritório como parceiro estratégico em conformidade jurídica.</p>
+    </blockquote>
+
+    <h2>14. Fluxograma Decisório: Gestão de Pensão Alimentícia no ERP</h2>
+    <pre><code>INÍCIO: Recebimento de decisão judicial de pensão alimentícia
+│
+├─► Analisar decisão judicial:
+│   │
+│   ├─► Identificar partes (alimentante/empregado, alimentandos/beneficiários)
+│   ├─► Identificar base de cálculo (mínimo/base/bruto/líquido/fixo)
+│   ├─► Identificar percentual ou valor fixo
+│   ├─► Identificar verbas incidentes (13º, férias, rescisão, HE)
+│   ├─► Identificar conta bancária do beneficiário
+│   └─► Identificar vara competente e número do processo
+│
+├─► Cadastrar pensão no ERP:
+│   │
+│   ├─► Upload da decisão judicial (PDF)
+│   ├─► Preencher todos os campos obrigatórios
+│   ├─► Validar conta bancária (deve ser a da decisão)
+│   ├─► Parametrizar base de cálculo e percentual
+│   ├─► Definir verbas incidentes
+│   └─► Ativar pensão com status "ATIVA"
+│
+├─► Processamento mensal da folha:
+│   │
+│   ├─► Calcular proventos do empregado
+│   ├─► Aplicar base de cálculo conforme decisão:
+│   │   ├─► Salário mínimo? → Usar SM vigente × percentual
+│   │   ├─► Salário-base? → Usar salário contratual × percentual
+│   │   ├─► Salário bruto? → Usar total proventos × percentual
+│   │   ├─► Salário líquido? → Calcular INSS+IRRF primeiro, depois aplicar percentual
+│   │   └─► Valor fixo? → Usar valor definido na decisão
+│   │
+│   ├─► Gerar rubrica "PENSAO_ALIMENTICIA" no holerite
+│   ├─► Discriminar desconto no recibo de pagamento
+│   └─► Efetuar repasse à conta bancária do beneficiário
+│       ├─► Gerar comprovante de transferência
+│       ├─► Arquivar comprovante por 5 anos
+│       └─► Vincular comprovante à competência da folha
+│
+├─► Verificar situações especiais:
+│   │
+│   ├─► Pagamento de 13º salário?
+│   │   ├─► Decisão inclui 13º? → Aplicar desconto na 1ª ou 2ª parcela
+│   │   └─► Decisão não inclui? → Não aplicar desconto
+│   │
+│   ├─► Pagamento de férias?
+│   │   ├─► Decisão inclui férias? → Aplicar desconto sobre férias + 1/3
+│   │   └─► Decisão não inclui? → Não aplicar desconto
+│   │
+│   └─► Horas extras no mês?
+│       ├─► Base é bruto? → Incluir HE no cálculo
+│       └─► Base é salário-base? → Não incluir HE
+│
+├─► Em caso de demissão do empregado:
+│   │
+│   ├─► Calcular verbas rescisórias
+│   ├─► Aplicar desconto de pensão nas verbas incidentes (conforme decisão)
+│   ├─► Efetuar repasse ao beneficiário
+│   ├─► Gerar ofício automático ao juízo informando:
+│   │   ├─► Data e motivo da dispensa
+│   │   ├─► Valores retidos e repassados na rescisão
+│   │   ├─► Novo empregador (se conhecido)
+│   │   └─► Endereço atualizado do empregado
+│   ├─► Enviar ofício ao juízo (e-mail ou protocolo físico)
+│   └─► Desativar pensão no sistema (status: INATIVA_MOTIVO_DESLIGAMENTO)
+│
+├─► Em caso de nova decisão judicial (alteração de valor/percentual):
+│   │
+│   ├─► Receber nova decisão
+│   ├─► Atualizar cadastro da pensão no ERP
+│   ├─► Aplicar novos valores a partir da competência definida
+│   └─► Manter histórico da decisão anterior
+│
+└─► Gerar relatórios de conformidade:
+    ├─► Listagem de empregados com pensão ativa
+    ├─► Total descontado e repassado no mês
+    ├─► Comprovantes de repasse arquivados
+    ├─► Ofícios enviados ao juízo
+    ├─► Alertas de pendências (repasse não efetuado, ofício não enviado)
+    └─► Histórico completo por empregado e por beneficiário
+    │
+    └─► Disponibilizar dashboard para auditoria e fiscalização</code></pre>
+
+    <h2>15. Glossário Técnico</h2>
+    <dl>
+        <dt><strong>Alimentante</strong></dt>
+        <dd>Pessoa obrigada a prestar alimentos (devedor da pensão). No contexto trabalhista, é o empregado.</dd>
+        
+        <dt><strong>Alimentando</strong></dt>
+        <dd>Pessoa que recebe os alimentos (credor da pensão). Pode ser cônjuge, filho, ascendente ou outro dependente judicial.</dd>
+        
+        <dt><strong>Terceiro Retentor</strong></dt>
+        <dd>Empregador que, por força de decisão judicial, retém parte do salário do empregado e repassa ao beneficiário.</dd>
+        
+        <dt><strong>Base de Cálculo</strong></dt>
+        <dd>Parcela sobre a qual incide o percentual da pensão (salário mínimo, salário-base, salário bruto ou salário líquido).</dd>
+        
+        <dt><strong>Verbas Incidentes</strong></dt>
+        <dd>Parcelas trabalhistas sobre as quais o juiz determinou a incidência da pensão (ex: 13º, férias, rescisão).</dd>
+        
+        <dt><strong>Ofício ao Juízo</strong></dt>
+        <dd>Comunicação formal do empregador ao juiz informando alterações no vínculo empregatício (demissão, mudança de salário).</dd>
+        
+        <dt><strong>Crime do Art. 22, Lei 5.478/68</strong></dt>
+        <dd>Crime contra a administração da Justiça cometido pelo empregador que deixa de efetuar desconto de pensão alimentícia ou deixa de prestar informações ao juízo.</dd>
+        
+        <dt><strong>Repetição de Indébito</strong></dt>
+        <dd>Ação judicial para recuperar valores descontados indevidamente a título de pensão alimentícia.</dd>
+    </dl>
+
+    <h2>16. Conclusão</h2>
+    <p>O desconto de pensão alimentícia é uma obrigação jurídica de altíssima sensibilidade, cuja gestão exige rigor técnico, parametrização precisa no ERP e integração com rotinas de folha, rescisão e eSocial. O descumprimento das obrigações legais expõe o empregador a consequências penais (detenção de 6 meses a 1 ano), cíveis (responsabilidade solidária pelo valor não repassado) e trabalhistas (ações de repetição de indébito).</p>
+    
+    <blockquote>
+        <p><strong>Recomendação final:</strong> Para escritórios que atendem empresas do Simples Nacional, a parametrização dessas rotinas no ERP SaaS transforma uma obrigação legal crítica em diferencial competitivo: mitiga riscos criminais, evita autuações, assegura conformidade jurídica e demonstra maturidade em governança trabalhista. A automação inteligente de cálculos de pensão, repasses automáticos, geração de ofícios ao juízo e trilha de auditoria completa é um dos recursos de maior valor agregado para o contador moderno.</p>
+    </blockquote>
+
+
+
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,3434 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+			<h1>
+				INSS Patronal: Composi&ccedil;&atilde;o, CPP, RAT/FAP, Regimes Tribut&aacute;rios&nbsp;</h1>
+			<p>
+				&nbsp;A Contribui&ccedil;&atilde;o Previdenci&aacute;ria Patronal (CPP) representa o maior custo &quot;invis&iacute;vel&quot; da folha de pagamento para empresas fora do Simples Nacional. O desafio n&atilde;o &eacute; apenas multiplicar a folha por 20%, mas gerenciar dinamicamente o <strong>RAT (Risco Ambiental do Trabalho)</strong> e, principalmente, o <strong>FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</strong>, que varia anualmente por CNAE e pode reduzir ou dobrar o custo do RAT.&nbsp;</p>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Caracter&iacute;stica</th>
+						<th>
+							INSS do Empregado</th>
+						<th>
+							INSS Patronal (CPP)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Quem paga?</strong></td>
+						<td>
+							Trabalhador (retido na fonte)</td>
+						<td>
+							Empregador (custo do neg&oacute;cio)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Base de C&aacute;lculo</strong></td>
+						<td>
+							Sal&aacute;rio de Contribui&ccedil;&atilde;o (Limitado ao Teto RGPS)</td>
+						<td>
+							Folha de Pagamento Total (Sem limite de teto)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Al&iacute;quota Padr&atilde;o</strong></td>
+						<td>
+							7,5% a 14% (Progressiva)</td>
+						<td>
+							20% (Regra Geral)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Natureza Cont&aacute;bil</strong></td>
+						<td>
+							Passivo Circulante (Obriga&ccedil;&atilde;o a Repassar)</td>
+						<td>
+							Despesa Operacional (Custo com Pessoal)</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				Composi&ccedil;&atilde;o da Carga Patronal (O &quot;Custo Brasil&quot;)</h3>
+			<p>
+				Para empresas do Lucro Real, Presumido ou Simples Anexo IV, a CPP n&atilde;o &eacute; composta apenas pelos 20%. O custo real &eacute; a soma de tr&ecirc;s tributos distintos:</p>
+			<pre>
+<code>Carga_Patronal_Total = CPP (20%) + RAT (1% a 3% &times; FAP) + Terceiros (5,8%)</code></pre>
+			<div>
+				Detalhamento dos Componentes</div>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Componente</th>
+						<th>
+							Al&iacute;quota</th>
+						<th>
+							Base de C&aacute;lculo</th>
+						<th>
+							Finalidade</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>CPP (Contribui&ccedil;&atilde;o Patronal)</strong></td>
+						<td>
+							20%</td>
+						<td>
+							Total da Folha de Pagamento</td>
+						<td>
+							Financiamento da Previd&ecirc;ncia Social (RGPS)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>RAT (Risco Ambiental do Trabalho)</strong></td>
+						<td>
+							1%, 2% ou 3%</td>
+						<td>
+							Total da Folha de Pagamento</td>
+						<td>
+							Financiamento da Aposentadoria Especial e Benef&iacute;cios por Incapacidade</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</strong></td>
+						<td>
+							0,5000 a 2,0000</td>
+						<td>
+							Multiplicador do RAT</td>
+						<td>
+							B&ocirc;nus/Malus baseado no hist&oacute;rico de acidentes da empresa (CNAE)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Contribui&ccedil;&otilde;es a Terceiros</strong></td>
+						<td>
+							At&eacute; 5,8%</td>
+						<td>
+							Total da Folha de Pagamento</td>
+						<td>
+							SESI, SENAI, SEBRAE, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, etc.</td>
+					</tr>
+				</tbody>
+			</table>
+			<p>
+				A al&iacute;quota e a forma de recolhimento da CPP variam drasticamente conforme o enquadramento jur&iacute;dico da empresa.</p>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Regime / Tipo</th>
+						<th>
+							CPP (Sobre a Folha)</th>
+						<th>
+							RAT &times; FAP</th>
+						<th>
+							Terceiros</th>
+						<th>
+							Carga Total Aproximada</th>
+						<th>
+							Forma de Recolhimento</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Lucro Real / Presumido (Regra Geral)</strong></td>
+						<td>
+							20%</td>
+						<td>
+							1%, 2% ou 3% &times; FAP</td>
+						<td>
+							5,8%</td>
+						<td>
+							26,8% a 28,8%</td>
+						<td>
+							DARF (DCTFWeb) - Dia 20</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Simples Nacional (Anexos I, II, III, V)</strong></td>
+						<td>
+							<strong>0%</strong> (Inclusa no DAS)</td>
+						<td>
+							<strong>0%</strong> (Incluso no DAS)</td>
+						<td>
+							<strong>0%</strong> (Incluso no DAS)</td>
+						<td>
+							Unificada no DAS</td>
+						<td>
+							DAS - Dia 20</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Simples Nacional (Anexo IV)</strong></td>
+						<td>
+							20%</td>
+						<td>
+							1%, 2% ou 3% &times; FAP</td>
+						<td>
+							5,8%</td>
+						<td>
+							26,8% a 28,8%</td>
+						<td>
+							DARF (DCTFWeb) - Dia 20</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>MEI (com 1 empregado)</strong></td>
+						<td>
+							<strong>3%</strong></td>
+						<td>
+							N&atilde;o Incide</td>
+						<td>
+							N&atilde;o Incide</td>
+						<td>
+							3%</td>
+						<td>
+							DAE (eSocial) - Dia 7</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Empregador Dom&eacute;stico</strong></td>
+						<td>
+							<strong>8%</strong></td>
+						<td>
+							<strong>0,8%</strong> (Fixo)</td>
+						<td>
+							N&atilde;o Incide</td>
+						<td>
+							8,8% (+ FGTS)</td>
+						<td>
+							DAE (eSocial) - Dia 7</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Empresa Desonerada (CPRB)</strong></td>
+						<td>
+							0% (ou % h&iacute;brida na transi&ccedil;&atilde;o)</td>
+						<td>
+							Incide sobre a folha</td>
+						<td>
+							Incide sobre a folha</td>
+						<td>
+							Vari&aacute;vel (Receita + Folha)</td>
+						<td>
+							DARF (DCTFWeb) - Dia 20</td>
+					</tr>
+				</tbody>
+			</table>
+			<h2>
+				1 Contribui&ccedil;&atilde;o Previdenci&aacute;ria Patronal (CPP)</h2>
+			<p>
+				A <strong>Contribui&ccedil;&atilde;o Previdenci&aacute;ria Patronal (CPP)</strong>, popularmente conhecida como INSS Patronal, &eacute; o tributo de responsabilidade exclusiva do empregador (pessoa jur&iacute;dica ou f&iacute;sica), destinado a financiar a Seguridade Social (Previd&ecirc;ncia, Sa&uacute;de e Assist&ecirc;ncia Social). Diferente do INSS do empregado, <strong>a CPP n&atilde;o pode ser descontada do sal&aacute;rio do trabalhador</strong>; &eacute; um custo adicional ao contrato de trabalho.</p>
+			<h2>
+				2 Al&iacute;quota RAT (Risco Ambiental do Trabalho): Graus de Risco, CNAE Preponderante</h2>
+			<p>
+				O RAT (Risco Ambiental do Trabalho) &eacute; a base sobre a qual incide o <strong>FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</strong>. Enquanto o RAT &eacute; fixo (1%, 2% ou 3%) e definido pelo CNAE, o FAP &eacute; vari&aacute;vel (0,5 a 2,0) e definido pelo hist&oacute;rico de acidentes. O <strong>RAT (Risco Ambiental do Trabalho)</strong>, antigamente chamado de SAT (Seguro de Acidentes do Trabalho), &eacute; uma contribui&ccedil;&atilde;o previdenci&aacute;ria patronal obrigat&oacute;ria destinada a financiar os benef&iacute;cios concedidos pelo INSS aos trabalhadores v&iacute;timas de acidentes de trabalho, doen&ccedil;as ocupacionais ou que fazem jus &agrave; <strong>Aposentadoria Especial</strong>. O RAT &eacute; um dos tributos mais t&eacute;cnicos da folha de pagamento.</p>
+			<p>
+				O erro mais comum em escrit&oacute;rios de contabilidade &eacute; aplicar o RAT do CNAE principal do CNPJ sobre toda a folha, ignorando que o CNAE preponderante pode ser outro (o que mais emprega), ou ignorando a possibilidade de segrega&ccedil;&atilde;o de atividades para empresas com m&uacute;ltiplos CNAEs.</p>
+			<p>
+				O FAP &eacute; publicado anualmente pela Receita Federal (geralmente em setembro/outubro, com vig&ecirc;ncia em 1&ordm; de janeiro do ano seguinte). O sistema <strong>deve</strong> possuir uma tabela de par&acirc;metros onde o contador possa importar ou atualizar o FAP de cada CNAE do cliente. Um FAP de 0,5 reduz o RAT pela metade; um FAP de 2.0 dobra o RAT.</p>
+			<p>
+				Para o ERP SaaS, recomenda-se:</p>
+			<ul>
+				<li>
+					(i) Construir um m&oacute;dulo de &quot;Gest&atilde;o de CNAEs&quot; que permita vincular departamentos/centros de custo a CNAEs espec&iacute;ficos;</li>
+				<li>
+					(ii) Implementar o motor de c&aacute;lculo do RAT &times; FAP com travas de valida&ccedil;&atilde;o do multiplicador (0,5 a 2,0);</li>
+				<li>
+					(iii) Criar um relat&oacute;rio gerencial de &quot;Oportunidade de Redu&ccedil;&atilde;o de RAT&quot; que mostre ao cliente qual seria a economia se ele melhorasse seu FAP atrav&eacute;s de investimentos em Seguran&ccedil;a do Trabalho;</li>
+				<li>
+					(iv) Alertar automaticamente em setembro/outubro de cada ano sobre a publica&ccedil;&atilde;o do novo FAP para o ano seguinte.</li>
+			</ul>
+			<p>
+				O desafio t&eacute;cnico &eacute;:</p>
+			<ul>
+				<li>
+					(i) Mapear corretamente o CNAE para o Grau de Risco (GR);</li>
+				<li>
+					(ii) Identificar o CNAE <strong>preponderante</strong> (que mais emprega); e</li>
+				<li>
+					(iii) Aplicar o FAP corretamente. Um erro aqui gera desde recolhimento a menor (multa pesada da RFB) at&eacute; recolhimento a maior (preju&iacute;zo financeiro real para o cliente).</li>
+			</ul>
+			<h3>
+				2.1. Diferen&ccedil;a entre RAT e FAP</h3>
+			<table border="0" cellpadding="0" cellspacing="0" style="width: 793px;" width="794">
+				<colgroup>
+					<col />
+					<col />
+					<col />
+				</colgroup>
+				<tbody>
+					<tr height="19">
+						<td height="19" style="height: 19px; width: 109px;">
+							Caracter&iacute;stica</td>
+						<td style="width: 315px;">
+							RAT (Risco Ambiental do Trabalho)</td>
+						<td style="width: 369px;">
+							FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							O que &eacute;?</td>
+						<td>
+							Al&iacute;quota fixa baseada no risco da atividade (CNAE)</td>
+						<td>
+							Multiplicador vari&aacute;vel baseado no hist&oacute;rico de acidentes</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Natureza</td>
+						<td>
+							Al&iacute;quota fixa por setor (CNAE)</td>
+						<td>
+							Multiplicador vari&aacute;vel por empresa (CNPJ)</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Quem define?</td>
+						<td>
+							Legisla&ccedil;&atilde;o (IN RFB 2.110/2022)</td>
+						<td>
+							Receita Federal do Brasil (anualmente)</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Varia&ccedil;&atilde;o</td>
+						<td>
+							1%, 2% ou 3%</td>
+						<td>
+							0,5000 a 2,0000</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Periodicidade</td>
+						<td>
+							Permanente (salvo mudan&ccedil;a de CNAE)</td>
+						<td>
+							Anual (vig&ecirc;ncia em 1&ordm; de janeiro)</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							F&oacute;rmula</td>
+						<td>
+							Fixa</td>
+						<td>
+							RAT_Efetivo = RAT &times; FAP</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Base de c&aacute;lculo</td>
+						<td>
+							Risco da atividade econ&ocirc;mica</td>
+						<td>
+							Desempenho acident&aacute;rio real da empresa</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Periodicidade</td>
+						<td>
+							Permanente (salvo altera&ccedil;&atilde;o de CNAE)</td>
+						<td>
+							Anual (vig&ecirc;ncia em 1&ordm; de janeiro)</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Personaliza&ccedil;&atilde;o</td>
+						<td>
+							Igual para todas empresas do mesmo CNAE</td>
+						<td>
+							Individual para cada CNPJ</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				2.2. Objetivo e Finalidade do RAT</h3>
+			<p>
+				O RAT possui dupla finalidade no custeio da Seguridade Social:</p>
+			<ol>
+				<li>
+					<strong>Custeio da Aposentadoria Especial:</strong> Financia a aposentadoria de trabalhadores expostos a agentes nocivos (qu&iacute;micos, f&iacute;sicos, biol&oacute;gicos) por 15, 20 ou 25 anos.</li>
+				<li>
+					<strong>Custeio de Benef&iacute;cios por Incapacidade:</strong> Financia aux&iacute;lio-doen&ccedil;a acident&aacute;rio (B91), aposentadoria por invalidez acident&aacute;ria e pens&atilde;o por morte decorrente de acidentes de trabalho.</li>
+			</ol>
+			<h3>
+				2.3. A Tabela de Graus de Risco e Al&iacute;quotas</h3>
+			<p>
+				A al&iacute;quota do RAT &eacute; definida pelo <strong>Grau de Risco (GR)</strong> da atividade preponderante da empresa. O GR varia de 1 a 4, mas para fins de RAT, s&atilde;o agrupados em tr&ecirc;s faixas:</p>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Grau de Risco (GR)</th>
+						<th>
+							Classifica&ccedil;&atilde;o do Risco</th>
+						<th>
+							Al&iacute;quota do RAT</th>
+						<th>
+							Exemplo de Atividade (CNAE)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>1</strong></td>
+						<td>
+							Risco Leve</td>
+						<td>
+							<strong>1%</strong></td>
+						<td>
+							Com&eacute;rcio varejista, servi&ccedil;os de escrit&oacute;rio, desenvolvimento de software</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>2</strong></td>
+						<td>
+							Risco Leve</td>
+						<td>
+							<strong>1%</strong></td>
+						<td>
+							Ind&uacute;stria de alimentos, transporte rodovi&aacute;rio, constru&ccedil;&atilde;o leve</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>3</strong></td>
+						<td>
+							Risco M&eacute;dio</td>
+						<td>
+							<strong>2%</strong></td>
+						<td>
+							Ind&uacute;stria metal&uacute;rgica, ind&uacute;stria qu&iacute;mica, transporte a&eacute;reo</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>4</strong></td>
+						<td>
+							Risco Grave</td>
+						<td>
+							<strong>3%</strong></td>
+						<td>
+							Minera&ccedil;&atilde;o, constru&ccedil;&atilde;o pesada, abate de animais (frigor&iacute;ficos)</td>
+					</tr>
+				</tbody>
+			</table>
+			<p>
+				<strong>Aten&ccedil;&atilde;o para o ERP:</strong> O sistema n&atilde;o deve perguntar &quot;Qual o RAT da empresa?&quot;. O sistema deve perguntar &quot;Qual o CNAE preponderante?&quot; e, atrav&eacute;s de uma tabela interna (baseada no Anexo I da IN RFB 2.110/2022), retornar automaticamente o Grau de Risco e a al&iacute;quota do RAT.</p>
+			<h3>
+				2.4. O CNAE Preponderante e Atividades Secund&aacute;rias</h3>
+			<h4>
+				2.4.1. Conceito de Preponder&acirc;ncia</h4>
+			<p>
+				O RAT n&atilde;o &eacute; definido pelo CNAE principal do cart&atilde;o CNPJ, mas sim pelo <strong>CNAE Preponderante</strong>, que &eacute; aquele que ocupa o <strong>maior n&uacute;mero de trabalhadores</strong> na empresa (Art. 22, &sect;2&ordm;, Lei 8.212/91).</p>
+			<h4>
+				2.4.2. Segrega&ccedil;&atilde;o de Atividades (O &quot;Pulo do Gato&quot; Fiscal)</h4>
+			<p>
+				Se uma empresa possui m&uacute;ltiplos CNAEs com graus de risco diferentes (ex: uma ind&uacute;stria que tem venda no atacado - GR 1 - e fabrica&ccedil;&atilde;o - GR 3), ela pode <strong>segregar as folhas de pagamento</strong> contabilmente e aplicar o RAT espec&iacute;fico de cada CNAE sobre a respectiva folha.</p>
+			<ul>
+				<li>
+					<strong>Regra Geral:</strong> Aplica-se o RAT do CNAE preponderante sobre <strong>toda</strong> a folha.</li>
+				<li>
+					<strong>Exce&ccedil;&atilde;o (Segrega&ccedil;&atilde;o):</strong> Comprova-se contabilmente a folha de cada atividade e aplica-se o RAT de cada CNAE sobre sua respectiva folha.</li>
+			</ul>
+			<p>
+				<strong>Alerta para o ERP:</strong> O sistema deve permitir o cadastro de m&uacute;ltiplos CNAEs por filial e permitir que o contador vincule funcion&aacute;rios ou centros de custo a CNAEs espec&iacute;ficos. Isso habilita a segrega&ccedil;&atilde;o autom&aacute;tica do RAT na hora de gerar a DCTFWeb.</p>
+			<h3>
+				2.5. Exce&ccedil;&otilde;es e Imunidades ao RAT</h3>
+			<p>
+				O RAT <strong>N&Atilde;O</strong> incide (ou &eacute; recolhido de forma diferente) nas seguintes situa&ccedil;&otilde;es:</p>
+			<ul>
+				<li>
+					<strong>Simples Nacional (Anexos I, II, III, V):</strong> O RAT est&aacute; embutido no DAS. Al&iacute;quota zero na folha.</li>
+				<li>
+					<strong>Empregador Dom&eacute;stico:</strong> Possui al&iacute;quota pr&oacute;pria e fixa de 0,8% (n&atilde;o usa a tabela de GR).</li>
+				<li>
+					<strong>MEI:</strong> N&atilde;o recolhe RAT.</li>
+				<li>
+					<strong>Entidades Beneficentes (CEBAS):</strong> S&atilde;o imunes &agrave; contribui&ccedil;&atilde;o patronal (incluindo RAT), desde que cumpram os requisitos legais.</li>
+				<li>
+					<strong>Cooperativas de Trabalho M&eacute;dico:</strong> Possuem regras espec&iacute;ficas de substitui&ccedil;&atilde;o tribut&aacute;ria.</li>
+			</ul>
+			<h2>
+				3 FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o): Metodologia, C&aacute;lculo, Contesta&ccedil;&atilde;o&nbsp;</h2>
+			<p>
+				O <strong>FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</strong> &eacute; um multiplicador individualizado, atribu&iacute;do anualmente pela Receita Federal do Brasil a cada estabelecimento (CNPJ), que incide diretamente sobre a al&iacute;quota do RAT (Risco Ambiental do Trabalho). Ele funciona como um mecanismo de <strong>b&ocirc;nus e malus</strong> (pr&ecirc;mio e puni&ccedil;&atilde;o) baseado no hist&oacute;rico de acidentes de trabalho e doen&ccedil;as ocupacionais da empresa.</p>
+			<p>
+				O FAP &eacute;, sem d&uacute;vida, a vari&aacute;vel mais din&acirc;mica e impactante do custo patronal da folha de pagamento. Enquanto o RAT &eacute; fixo (definido pelo CNAE), o FAP &eacute; <strong>vari&aacute;vel e individualizado</strong> para cada CNPJ, podendo <strong>reduzir pela metade ou dobrar</strong> o custo do RAT. Para um ERP SaaS, dominar o FAP significa entregar ao cliente n&atilde;o apenas uma folha correta, mas uma <strong>ferramenta estrat&eacute;gica de redu&ccedil;&atilde;o de custos</strong>. Um FAP mal aplicado gera passivo fiscal milion&aacute;rio; um FAP bem gerenciado pode economizar centenas de milhares de reais por ano para o cliente.</p>
+			<h3>
+				3.3. Diferen&ccedil;a entre RAT e FAP</h3>
+			<table border="0" cellpadding="0" cellspacing="0" style="width: 793px;" width="794">
+				<colgroup>
+					<col />
+					<col />
+					<col />
+				</colgroup>
+				<tbody>
+					<tr height="19">
+						<td height="19" style="height: 19px; width: 109px;">
+							Caracter&iacute;stica</td>
+						<td style="width: 315px;">
+							RAT (Risco Ambiental do Trabalho)</td>
+						<td style="width: 369px;">
+							FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							O que &eacute;?</td>
+						<td>
+							Al&iacute;quota fixa baseada no risco da atividade (CNAE)</td>
+						<td>
+							Multiplicador vari&aacute;vel baseado no hist&oacute;rico de acidentes</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Natureza</td>
+						<td>
+							Al&iacute;quota fixa por setor (CNAE)</td>
+						<td>
+							Multiplicador vari&aacute;vel por empresa (CNPJ)</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Quem define?</td>
+						<td>
+							Legisla&ccedil;&atilde;o (IN RFB 2.110/2022)</td>
+						<td>
+							Receita Federal do Brasil (anualmente)</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Varia&ccedil;&atilde;o</td>
+						<td>
+							1%, 2% ou 3%</td>
+						<td>
+							<span style="color:#ff0000;">0,5000</span> a 2,0000</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Periodicidade</td>
+						<td>
+							Permanente (salvo mudan&ccedil;a de CNAE)</td>
+						<td>
+							Anual (vig&ecirc;ncia em 1&ordm; de janeiro)</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							F&oacute;rmula</td>
+						<td>
+							Fixa</td>
+						<td>
+							RAT_Efetivo = RAT &times; FAP</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Base de c&aacute;lculo</td>
+						<td>
+							Risco da atividade econ&ocirc;mica</td>
+						<td>
+							Desempenho acident&aacute;rio real da empresa</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Periodicidade</td>
+						<td>
+							Permanente (salvo altera&ccedil;&atilde;o de CNAE)</td>
+						<td>
+							Anual (vig&ecirc;ncia em 1&ordm; de janeiro)</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Personaliza&ccedil;&atilde;o</td>
+						<td>
+							Igual para todas empresas do mesmo CNAE</td>
+						<td>
+							Individual para cada CNPJ</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				3.4. Objetivo e Finalidade do FAP</h3>
+			<h4>
+				3.4.1. Finalidade Extrafiscal</h4>
+			<p>
+				O FAP possui uma clara <strong>fun&ccedil;&atilde;o extrafiscal</strong> (indutora de comportamento): incentivar as empresas a investirem em Seguran&ccedil;a e Medicina do Trabalho. A l&oacute;gica &eacute; simples:</p>
+			<ul>
+				<li>
+					<strong>Empresas seguras (poucos acidentes):</strong> FAP &lt; 1,0 &rarr; Pagam <strong>menos</strong> RAT (b&ocirc;nus)</li>
+				<li>
+					<strong>Empresas na m&eacute;dia do setor:</strong> FAP &asymp; 1,0 &rarr; Pagam RAT &quot;seco&quot;</li>
+				<li>
+					<strong>Empresas acidentog&ecirc;nicas (muitos acidentes):</strong> FAP &gt; 1,0 &rarr; Pagam <strong>mais</strong> RAT (puni&ccedil;&atilde;o)</li>
+			</ul>
+			<h2>
+				3.5. Metodologia de C&aacute;lculo do FAP pela Dataprev</h2>
+			<h3>
+				3.5.1 Os Tr&ecirc;s Pilares do C&aacute;lculo</h3>
+			<p>
+				A Receita Federal, por meio da Dataprev, calcula o FAP com base em tr&ecirc;s indicadores do <strong>bienio anterior</strong> (dois anos antes da divulga&ccedil;&atilde;o):</p>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Fator</th>
+						<th>
+							O que mede?</th>
+						<th>
+							F&oacute;rmula Simplificada</th>
+						<th>
+							Peso no C&aacute;lculo</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Frequ&ecirc;ncia (F)</strong></td>
+						<td>
+							N&uacute;mero de acidentes em rela&ccedil;&atilde;o ao total de trabalhadores</td>
+						<td>
+							N&ordm; de Acidentes &divide; N&ordm; de Trabalhadores</td>
+						<td>
+							Significativo</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Gravidade (G)</strong></td>
+						<td>
+							Dias perdidos e dias debitados por acidentes</td>
+						<td>
+							(Dias Perdidos + Dias Debitados) &divide; N&ordm; de Trabalhadores</td>
+						<td>
+							Alto</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Custo (C)</strong></td>
+						<td>
+							Valor dos benef&iacute;cios previdenci&aacute;rios acident&aacute;rios pagos</td>
+						<td>
+							Valor Benef&iacute;cios &divide; Receita Bruta da empresa</td>
+						<td>
+							Muito Alto</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				3.5.2. O Ranking por CNAE</h3>
+			<p>
+				Ap&oacute;s calcular F, G e C para cada empresa, a Dataprev <strong>ordena todas as empresas do mesmo CNAE</strong> (Classe) do melhor desempenho para o pior. O FAP &eacute; atribu&iacute;do conforme a posi&ccedil;&atilde;o da empresa nesse ranking:</p>
+			<ul>
+				<li>
+					<strong>Top 25% (melhores):</strong> FAP entre 0,5000 e 0,9999 (b&ocirc;nus)</li>
+				<li>
+					<strong>25% a 75% (m&eacute;dia):</strong> FAP = 1,0000 (neutro)</li>
+				<li>
+					<strong>Bottom 25% (piores):</strong> FAP entre 1,0001 e 2,0000 (malus)</li>
+			</ul>
+			<p>
+				<strong>Aten&ccedil;&atilde;o:</strong> Apenas empresas com <strong>m&iacute;nimo de 3 v&iacute;nculos ativos</strong> e com <strong>acidentes registrados no CNIS</strong> (Comunica&ccedil;&atilde;o de Acidente de Trabalho - CAT) entram no c&aacute;lculo. Empresas sem acidentes ou muito pequenas recebem FAP = 1,0000 (m&eacute;dia).</p>
+			<h2>
+				3.6 Varia&ccedil;&atilde;o do FAP e Impactos Pr&aacute;ticos</h2>
+			<h3>
+				3.6.1. Impacto Econ&ocirc;mico</h3>
+			<p>
+				O FAP transfere para o empregador parte do custo dos acidentes de trabalho. Se a empresa gasta pouco em preven&ccedil;&atilde;o, pagar&aacute; muito em tributos. Se investe em SST, ser&aacute; recompensada com redu&ccedil;&atilde;o tribut&aacute;ria.</p>
+			<h3>
+				3.6.2 Tabela de Impacto do FAP</h3>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							FAP</th>
+						<th>
+							Classifica&ccedil;&atilde;o</th>
+						<th>
+							Impacto no RAT (ex: RAT base 2%)</th>
+						<th>
+							RAT Ajustado</th>
+						<th>
+							Interpreta&ccedil;&atilde;o</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>0,5000</strong></td>
+						<td>
+							B&ocirc;nus M&aacute;ximo</td>
+						<td>
+							2% &times; <span style="color:#ff0000;">0,5</span></td>
+						<td>
+							1,0%</td>
+						<td>
+							Empresa excelente em SST</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>0,7500</strong></td>
+						<td>
+							B&ocirc;nus Moderado</td>
+						<td>
+							2% &times; 0,75</td>
+						<td>
+							1,5%</td>
+						<td>
+							Empresa acima da m&eacute;dia</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>1,0000</strong></td>
+						<td>
+							Neutro (M&eacute;dia)</td>
+						<td>
+							2% &times; 1,0</td>
+						<td>
+							2,0%</td>
+						<td>
+							Empresa na m&eacute;dia do setor</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>1,2500</strong></td>
+						<td>
+							Malus Moderado</td>
+						<td>
+							2% &times; 1,25</td>
+						<td>
+							2,5%</td>
+						<td>
+							Empresa abaixo da m&eacute;dia</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>1,5000</strong></td>
+						<td>
+							Malus Alto</td>
+						<td>
+							2% &times; 1,5</td>
+						<td>
+							3,0%</td>
+						<td>
+							Empresa com muitos acidentes</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>2,0000</strong></td>
+						<td>
+							Malus M&aacute;ximo</td>
+						<td>
+							2% &times; 2,0</td>
+						<td>
+							4,0%</td>
+						<td>
+							Empresa grav&iacute;ssima em SST</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				3.6.3 Exemplo Pr&aacute;tico de Impacto Financeiro</h3>
+			<p>
+				Considere uma empresa com <strong>Folha de Pagamento mensal de R$ 500.000,00</strong> e <strong>RAT base de 3%</strong> (Grau de Risco 4 - atividade de alto risco):</p>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Cen&aacute;rio</th>
+						<th>
+							FAP</th>
+						<th>
+							RAT Ajustado</th>
+						<th>
+							Custo Mensal</th>
+						<th>
+							Custo Anual</th>
+						<th>
+							Varia&ccedil;&atilde;o vs. M&eacute;dia</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Empresa Excelente</strong></td>
+						<td>
+							0,5000</td>
+						<td>
+							1,5%</td>
+						<td>
+							R$ 7.500,00</td>
+						<td>
+							R$ 90.000,00</td>
+						<td>
+							<strong>-R$ 90.000,00/ano</strong></td>
+					</tr>
+					<tr>
+						<td>
+							<strong>M&eacute;dia do Setor</strong></td>
+						<td>
+							1,0000</td>
+						<td>
+							3,0%</td>
+						<td>
+							R$ 15.000,00</td>
+						<td>
+							R$ 180.000,00</td>
+						<td>
+							Refer&ecirc;ncia</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Empresa Cr&iacute;tica</strong></td>
+						<td>
+							2,0000</td>
+						<td>
+							6,0%</td>
+						<td>
+							R$ 30.000,00</td>
+						<td>
+							R$ 360.000,00</td>
+						<td>
+							<strong>+R$ 180.000,00/ano</strong></td>
+					</tr>
+				</tbody>
+			</table>
+			<p>
+				<strong>Impacto real:</strong> A diferen&ccedil;a entre uma empresa com FAP 0,5 e outra com FAP 2,0 &eacute; de <strong>R$ 270.000,00 por ano</strong> apenas no RAT. Esse &eacute; o argumento comercial mais poderoso para o contador vender projetos de SST para o cliente.</p>
+			<h3>
+				3.7. Calend&aacute;rio do FAP</h3>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Per&iacute;odo</th>
+						<th>
+							Evento</th>
+						<th>
+							A&ccedil;&atilde;o do Contador / ERP</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Setembro/Outubro</strong></td>
+						<td>
+							Divulga&ccedil;&atilde;o do FAP para o ano seguinte</td>
+						<td>
+							Consultar novo FAP no site da Dataprev</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Outubro/Novembro</strong></td>
+						<td>
+							Prazo para contesta&ccedil;&atilde;o administrativa</td>
+						<td>
+							Analisar FAP; entrar com recurso se houver erro</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Dezembro</strong></td>
+						<td>
+							Publica&ccedil;&atilde;o das decis&otilde;es dos recursos</td>
+						<td>
+							Atualizar FAP no ERP com o valor definitivo</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>1&ordm; de Janeiro</strong></td>
+						<td>
+							In&iacute;cio da vig&ecirc;ncia do novo FAP</td>
+						<td>
+							Processar folha de janeiro com o novo FAP</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				3.7.1 Bienio de Refer&ecirc;ncia</h3>
+			<p>
+				O FAP divulgado em <strong>outubro de 2025</strong> (vig&ecirc;ncia em 2026) &eacute; calculado com base nos acidentes registrados nos anos de <strong>2023 e 2024</strong>. Ou seja, h&aacute; um &quot;delay&quot; de 2 anos entre o acidente e seu impacto no FAP.</p>
+			<h3>
+				3.8. Acesso e Consulta do FAP</h3>
+			<h4>
+				3.8.1. Portal Oficial</h4>
+			<p>
+				A consulta &eacute; realizada exclusivamente pelo portal da Dataprev:</p>
+			<ul>
+				<li>
+					<strong>URL:</strong> <code>https://fap.dataprev.gov.br/</code></li>
+				<li>
+					<strong>Autentica&ccedil;&atilde;o:</strong> gov.br (CPF do respons&aacute;vel ou Certificado Digital e-CNPJ)</li>
+			</ul>
+			<div>
+				<strong>Passo a Passo da Consulta</strong></div>
+			<ol>
+				<li>
+					Acessar o portal <code>fap.dataprev.gov.br</code></li>
+				<li>
+					Clicar em &quot;Entrar com gov.br&quot;</li>
+				<li>
+					Autenticar com CPF ou Certificado Digital</li>
+				<li>
+					Selecionar &quot;Consulta do FAP&quot;</li>
+				<li>
+					Informar: Vig&ecirc;ncia (ano), CNPJ Raiz e Estabelecimento</li>
+				<li>
+					Visualizar o FAP vigente e o hist&oacute;rico</li>
+				<li>
+					Baixar o PDF com o <strong>Mem&oacute;ria de C&aacute;lculo</strong> (detalhamento de F, G e C)</li>
+				<li>
+					(Opcional) Iniciar processo de contesta&ccedil;&atilde;o eletr&ocirc;nica</li>
+			</ol>
+			<div>
+				<strong>Informa&ccedil;&otilde;es do PDF de Consulta</strong></div>
+			<p>
+				O PDF emitido pela Dataprev cont&eacute;m informa&ccedil;&otilde;es preciosas para o contador:</p>
+			<ul>
+				<li>
+					<strong>FAP Vigente:</strong> Valor atual (ex: 1,2345)</li>
+				<li>
+					<strong>FAP Anterior:</strong> Valor do ano anterior</li>
+				<li>
+					<strong>Indicador de Frequ&ecirc;ncia (F):</strong> Valor e posi&ccedil;&atilde;o no ranking</li>
+				<li>
+					<strong>Indicador de Gravidade (G):</strong> Valor e posi&ccedil;&atilde;o no ranking</li>
+				<li>
+					<strong>Indicador de Custo (C):</strong> Valor e posi&ccedil;&atilde;o no ranking</li>
+				<li>
+					<strong>Lista de CATs consideradas:</strong> N&uacute;mero do benef&iacute;cio, data, CID</li>
+			</ul>
+			<h2>
+				3.9 Integra&ccedil;&atilde;o com o eSocial</h2>
+			<h3>
+				3.9.1 Onde o FAP &eacute; Informado</h3>
+			<p>
+				O FAP deve ser informado no eSocial no evento <strong>S-1005 (Tabela de Estabelecimentos, Obras ou Unidades de &Oacute;rg&atilde;os P&uacute;blicos)</strong>. Cada estabelecimento (CNPJ completo) possui seu pr&oacute;prio FAP.</p>
+			<h3>
+				3.9.2 Campos do Evento S-1005</h3>
+			<p>
+				<strong>Indicativo de suspens&atilde;o de exig&ecirc;ncia do RAT (processo administrativo/judicial)</strong></p>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Campo eSocial</th>
+						<th>
+							Descri&ccedil;&atilde;o</th>
+						<th>
+							Exemplo</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>aliqRat</strong></td>
+						<td>
+							Al&iacute;quota do RAT (1, 2 ou 3)</td>
+						<td>
+							2 (para GR 3)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>fap</strong></td>
+						<td>
+							Fator Acident&aacute;rio de Preven&ccedil;&atilde;o</td>
+						<td>
+							0,8765</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>aliqRatAjust</strong></td>
+						<td>
+							RAT ajustado (calculado)</td>
+						<td>
+							1,7530 (2 &times; 0,8765)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>procAdmJudRat</strong></td>
+						<td>
+							1 (suspenso por processo administrativo)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>procAdmJudFap</strong></td>
+						<td>
+							Indicativo de suspens&atilde;o de exig&ecirc;ncia do FAP</td>
+						<td>
+							2 (suspenso por processo judicial)</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				<strong>3.9.3 Fluxo de Transmiss&atilde;o</strong></h3>
+			<ol>
+				<li>
+					Contador consulta o FAP no portal da Dataprev</li>
+				<li>
+					Cadastra/atualiza o FAP no ERP para o estabelecimento</li>
+				<li>
+					ERP gera o evento S-1005 com o FAP vigente</li>
+				<li>
+					Transmite ao eSocial (valida&ccedil;&atilde;o de consist&ecirc;ncia)</li>
+				<li>
+					No fechamento da folha (S-1200/S-1299), o eSocial cruza o FAP do S-1005 com a folha</li>
+				<li>
+					A DCTFWeb &eacute; gerada com o RAT j&aacute; ajustado pelo FAP</li>
+			</ol>
+			<h2>
+				<strong>3.10. Contesta&ccedil;&atilde;o Administrativa do FAP</strong></h2>
+			<h4>
+				<strong>3.10.2 Quando Contestar?</strong></h4>
+			<p>
+				A empresa pode contestar o FAP quando identificar erros materiais no c&aacute;lculo da Dataprev:</p>
+			<ul>
+				<li>
+					CATs indevidas: Acidentes que n&atilde;o pertencem &agrave;quele CNPJ (ex: erro de digita&ccedil;&atilde;o do INSS)</li>
+				<li>
+					Benef&iacute;cios n&atilde;o acident&aacute;rios: Aux&iacute;lios-doen&ccedil;a comuns (B31) computados como acident&aacute;rios (B91)</li>
+				<li>
+					CNAE incorreto: Empresa ranqueada em CNAE errado</li>
+				<li>
+					Duplicidade: Mesmo acidente computado duas vezes</li>
+				<li>
+					Falta de v&iacute;nculo: Trabalhador acidentado sem v&iacute;nculo ativo no CNIS</li>
+			</ul>
+			<h4>
+				<strong>3.10.2</strong><strong>&nbsp;Prazo e Procedimento</strong></h4>
+			<ul>
+				<li>
+					Prazo: At&eacute; 30 dias ap&oacute;s a divulga&ccedil;&atilde;o do FAP (geralmente at&eacute; meados de novembro)</li>
+				<li>
+					Meio: Eletr&ocirc;nico, via portal da Dataprev (e-Contencioso)</li>
+				<li>
+					Documenta&ccedil;&atilde;o: Formul&aacute;rio pr&oacute;prio + provas (PPRA, PCMSO, CATs originais, recibos)</li>
+				<li>
+					Decis&atilde;o: Publicada at&eacute; dezembro; se favor&aacute;vel, o FAP &eacute; retificado</li>
+			</ul>
+			<h4>
+				<strong>3.10.3</strong><strong>&nbsp;Efeitos da Contesta&ccedil;&atilde;o</strong></h4>
+			<ul>
+				<li>
+					Se deferida: Novo FAP &eacute; aplicado retroativamente a janeiro do ano-calend&aacute;rio</li>
+				<li>
+					Se indeferida: Mant&eacute;m-se o FAP original; empresa pode recorrer ao Conselho de Recursos da Previd&ecirc;ncia (CRPS) ou ao Judici&aacute;rio</li>
+				<li>
+					Com efeito suspensivo: Se a empresa obtiver liminar judicial, pode recolher com FAP = 1,0 at&eacute; decis&atilde;o final</li>
+			</ul>
+			<h3>
+				<strong>3.11. Exce&ccedil;&otilde;es ao FAP:&nbsp;</strong><strong>Quem N&Atilde;O est&aacute; sujeito ao FAP?</strong></h3>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Tipo de Empregador</th>
+						<th>
+							Sujeito ao FAP?</th>
+						<th>
+							Motivo</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							Simples Nacional (Anexos I, II, III, V)</td>
+						<td>
+							N&Atilde;O</td>
+						<td>
+							CPP e RAT est&atilde;o inclusos no DAS</td>
+					</tr>
+					<tr>
+						<td>
+							MEI (com empregado)</td>
+						<td>
+							N&Atilde;O</td>
+						<td>
+							Al&iacute;quota patronal fixa de 3%</td>
+					</tr>
+					<tr>
+						<td>
+							Empregador Dom&eacute;stico</td>
+						<td>
+							N&Atilde;O</td>
+						<td>
+							RAT fixo de 0,8% (n&atilde;o usa tabela de GR)</td>
+					</tr>
+					<tr>
+						<td>
+							Entidades Beneficentes (CEBAS)</td>
+						<td>
+							N&Atilde;O</td>
+						<td>
+							Imunes &agrave; contribui&ccedil;&atilde;o patronal</td>
+					</tr>
+					<tr>
+						<td>
+							Empresas Desoneradas (CPRB)</td>
+						<td>
+							SIM</td>
+						<td>
+							RAT &times; FAP incide sobre a folha mesmo na desonera&ccedil;&atilde;o</td>
+					</tr>
+					<tr>
+						<td>
+							Simples Nacional (Anexo IV)</td>
+						<td>
+							SIM</td>
+						<td>
+							Recolhe CPP + RAT + Terceiros fora do DAS</td>
+					</tr>
+					<tr>
+						<td>
+							Lucro Real / Presumido</td>
+						<td>
+							SIM</td>
+						<td>
+							Regra geral da CPP</td>
+					</tr>
+				</tbody>
+			</table>
+			<h2>
+				&nbsp;</h2>
+			<h2>
+				4 Contribui&ccedil;&otilde;es para Terceiros: Sistema FPAS, Entidades, Conv&ecirc;nios e Automa&ccedil;&atilde;o no ERP SaaS</h2>
+			 
+				<p>
+					As &quot;Contribui&ccedil;&otilde;es para Terceiros&quot; representam, em regra, um custo adicional de <strong>5,8% sobre a folha de pagamento</strong> para empresas do Lucro Real e Presumido. O maior desafio t&eacute;cnico n&atilde;o &eacute; apenas multiplicar a folha por 5,8%, mas sim:</p>
+				<ul>
+					<li>
+						(i) Mapear corretamente o CNAE da empresa para o c&oacute;digo <strong>FPAS</strong> (Fundos e Servi&ccedil;os de Terceiros);</li>
+					<li>
+						(ii) Identificar se a empresa possui <strong>conv&ecirc;nio com o Sistema S</strong> (o que reduz a al&iacute;quota em at&eacute; 50%);&nbsp;</li>
+					<li>
+						(iii) Segregar as al&iacute;quotas para a DCTFWeb. Um erro no FPAS gera recolhimento indevido (para a entidade errada) ou sonega&ccedil;&atilde;o (para a entidade correta), ambas com multas pesadas.</li>
+				</ul>
+			 
+			<h3>
+				4.1 Conceito e Natureza Jur&iacute;dica: O que s&atilde;o as Contribui&ccedil;&otilde;es para Terceiros?</h3>
+			<p>
+				S&atilde;o contribui&ccedil;&otilde;es parafiscais obrigat&oacute;rias, arrecadadas pela Receita Federal do Brasil (RFB), destinadas a financiar entidades privadas que prestam servi&ccedil;os de interesse p&uacute;blico e social (o chamado &quot;<strong>Sistema S</strong>&quot;), al&eacute;m de fundos governamentais espec&iacute;ficos (como o Sal&aacute;rio-Educa&ccedil;&atilde;o e o INCRA).</p>
+			<h3>
+				4.2. O Trip&eacute; da Seguridade Social</h3>
+			<p>
+				Essas contribui&ccedil;&otilde;es materializam o princ&iacute;pio da solidariedade social, financiando:</p>
+			<ul>
+				<li>
+					<strong>Sa&uacute;de:</strong> Repasses indiretos ao SUS.</li>
+				<li>
+					<strong>Previd&ecirc;ncia:</strong> Custeio do RGPS.</li>
+				<li>
+					<strong>Assist&ecirc;ncia Social e Educa&ccedil;&atilde;o:</strong> Financiamento do SESI, SESC, SENAI, SENAC, SEBRAE, Sal&aacute;rio-Educa&ccedil;&atilde;o, etc.</li>
+			</ul>
+			<h3>
+				4.3. O Sistema FPAS (Fundos e Servi&ccedil;os de Terceiros)</h3>
+			<p>
+				O <strong>FPAS (</strong>Fundo da Previd&ecirc;ncia e Assist&ecirc;ncia Social) &eacute; um <strong>c&oacute;digo num&eacute;rico de 3 d&iacute;gitos</strong> que agrupa as atividades econ&ocirc;micas com base no <strong>CNAE</strong> (Classifica&ccedil;&atilde;o Nacional de Atividades Econ&ocirc;micas) preponderante da empresa. &Eacute; o FPAS que dita <strong>quais</strong> entidades a empresa deve financiar.</p>
+			<p>
+				O principal objetivo do FPAS &eacute; permitir que a Receita Federal do Brasil identifique quais empresas s&atilde;o obrigadas ou n&atilde;o a contribuir para determinadas entidades sociais. A Receita Federal do Brasil &eacute; respons&aacute;vel pelo recolhimento, cobran&ccedil;a, arrecada&ccedil;&atilde;o e fiscaliza&ccedil;&atilde;o da contribui&ccedil;&atilde;o social.</p>
+			<p>
+				4.3.1</p>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Grupo FPAS</th>
+						<th>
+							Segmento Econ&ocirc;mico</th>
+						<th>
+							Entidades Financiadas</th>
+						<th>
+							Al&iacute;quota Total</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>507</strong></td>
+						<td>
+							Ind&uacute;stria, Constru&ccedil;&atilde;o Civil e Transporte (Terrestre)</td>
+						<td>
+							SESI, SENAI, SEBRAE, Sal&aacute;rio-Educa&ccedil;&atilde;o, INCRA</td>
+						<td>
+							5,8%</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>515</strong></td>
+						<td>
+							Com&eacute;rcio, Servi&ccedil;os, Profissional Liberal e Sa&uacute;de</td>
+						<td>
+							SESC, SENAC, SEBRAE, Sal&aacute;rio-Educa&ccedil;&atilde;o, INCRA</td>
+						<td>
+							5,8%</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>566</strong></td>
+						<td>
+							Transporte Aquavi&aacute;rio e A&eacute;reo</td>
+						<td>
+							SEST, SENAT, DPC / Fundo Aerovi&aacute;rio</td>
+						<td>
+							5,8% (composi&ccedil;&atilde;o pr&oacute;pria)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>574</strong></td>
+						<td>
+							Cooperativas</td>
+						<td>
+							SESCOOP</td>
+						<td>
+							2,5% (apenas SESCOOP)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>582</strong></td>
+						<td>
+							Transporte Rodovi&aacute;rio</td>
+						<td>
+							SEST, SENAT, SEBRAE, Sal&aacute;rio-Educa&ccedil;&atilde;o, INCRA</td>
+						<td>
+							5,8% (composi&ccedil;&atilde;o pr&oacute;pria)</td>
+					</tr>
+				</tbody>
+			</table>
+			 
+				<p>
+					<strong>Aten&ccedil;&atilde;o para o ERP:</strong> O sistema n&atilde;o deve perguntar &quot;Qual o FPAS da empresa?&quot;. O ERP deve possuir uma tabela de depara (<code>CNAE &rarr; FPAS</code>) baseada no Anexo III da IN RFB 2.110/2022. Ao cadastrar o CNAE preponderante, o sistema retorna o FPAS automaticamente.</p>
+			 
+			<h3>
+				4.3.2 Entidades/Fundos/Terceiros</h3>
+			<p>
+				O C&oacute;digo FPAS define quais empresas devem contribuir para a Seguridade Social e outras entidades, fundos e terceiros, tais como:</p>
+			<p>
+				● Sal&aacute;rio-Educa&ccedil;&atilde;o ● INCRA ● SENAI ● SESI ● SENAC ● SESC ● SEBRAE ● DPC ● Fundo Aerovi&aacute;rio ● SENAR ● SEST ● SENAT ● SESCOOP</p>
+			<div>
+				&nbsp;Para identificar o c&oacute;digo FPAS de uma empresa, &eacute; necess&aacute;rio consultar a<strong> Instru&ccedil;&atilde;o Normativa RFB n&ordm; 2.110, de 17 de outubro de 2022</strong>. O Anexo II desta instru&ccedil;&atilde;o normativa cont&eacute;m os c&oacute;digos FPAS por grupos de atividades.</div>
+			<div>
+				&nbsp;</div>
+			<div>
+				<strong>4.3.4.1 Grupos de Atividades e C&oacute;digos FPAS (Exemplos)</strong></div>
+			<ul>
+				<li>
+					Grupo 1: Confedera&ccedil;&atilde;o Nacional da Ind&uacute;stria - C&oacute;digo 507</li>
+				<li>
+					Grupo 2: Confedera&ccedil;&atilde;o Nacional do Com&eacute;rcio - C&oacute;digo 515</li>
+				<li>
+					Grupo 3: Confedera&ccedil;&atilde;o Nacional dos Transportes Mar&iacute;timos Fluviais (e outras atividades, como empresas aerovi&aacute;rias com c&oacute;digo 558)</li>
+				<li>
+					Grupo 4: Transportes Terrestres (com v&aacute;rios c&oacute;digos, como 507 e 612)</li>
+				<li>
+					Comunica&ccedil;&otilde;es e Publicidades (com dois c&oacute;digos)</li>
+				<li>
+					Confedera&ccedil;&atilde;o Nacional de Educa&ccedil;&atilde;o e Cultura (c&oacute;digos por grupos de atividades)</li>
+			</ul>
+			<h3>
+				4.4. Detalhamento das Al&iacute;quotas (Regra Geral de 5,8%)</h3>
+			<table border="0" cellpadding="0" cellspacing="0" style="width: 807px;" width="807">
+				<colgroup>
+					<col />
+					<col />
+					<col />
+				</colgroup>
+				<tbody>
+					<tr height="19">
+						<td height="19" style="height: 19px; width: 373px;">
+							Entidade</td>
+						<td style="width: 64px;">
+							Al&iacute;quota</td>
+						<td style="width: 369px;">
+							Finalidade</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							Sal&aacute;rio-Educa&ccedil;&atilde;o</td>
+						<td align="right">
+							2,50%</td>
+						<td>
+							Financiamento do ensino fundamental p&uacute;blico (FNDE)</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							SESI (Servi&ccedil;o Social da Ind&uacute;stria)</td>
+						<td align="right">
+							1,50%</td>
+						<td>
+							Bem-estar, sa&uacute;de e lazer do trabalhador industrial</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							SENAI (Servi&ccedil;o Nacional de Aprendizagem Industrial)</td>
+						<td align="right">
+							1,00%</td>
+						<td>
+							Educa&ccedil;&atilde;o profissional e tecnol&oacute;gica para a ind&uacute;stria</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							SEBRAE (Servi&ccedil;o de Apoio &agrave;s Micro e Pequenas Empresas)</td>
+						<td align="right">
+							0,60%</td>
+						<td>
+							Fomento ao empreendedorismo e pequenos neg&oacute;cios</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							INCRA (Instituto Nacional de Coloniza&ccedil;&atilde;o e Reforma Agr&aacute;ria)</td>
+						<td align="right">
+							0,20%</td>
+						<td>
+							Programas de reforma agr&aacute;ria e desenvolvimento rural</td>
+					</tr>
+					<tr height="19">
+						<td height="19" style="height: 19px;">
+							TOTAL</td>
+						<td align="right">
+							5,80%</td>
+						<td>
+							-</td>
+					</tr>
+				</tbody>
+			</table>
+			<p>
+				<strong>Composi&ccedil;&atilde;o do Grupo 515 (Com&eacute;rcio / Servi&ccedil;os)</strong></p>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Entidade</th>
+						<th>
+							Al&iacute;quota</th>
+						<th>
+							Finalidade</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Sal&aacute;rio-Educa&ccedil;&atilde;o</strong></td>
+						<td>
+							2,5%</td>
+						<td>
+							Financiamento do ensino fundamental p&uacute;blico (FNDE)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>SESC</strong> (Servi&ccedil;o Social do Com&eacute;rcio)</td>
+						<td>
+							1,5%</td>
+						<td>
+							Bem-estar, cultura e lazer do trabalhador do com&eacute;rcio</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>SENAC</strong> (Servi&ccedil;o Nacional de Aprendizagem Comercial)</td>
+						<td>
+							1,0%</td>
+						<td>
+							Educa&ccedil;&atilde;o profissional para o com&eacute;rcio e servi&ccedil;os</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>SEBRAE</strong></td>
+						<td>
+							0,6%</td>
+						<td>
+							Fomento ao empreendedorismo</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>INCRA</strong></td>
+						<td>
+							0,2%</td>
+						<td>
+							Reforma agr&aacute;ria</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>TOTAL</strong></td>
+						<td>
+							<strong>5,8%</strong></td>
+						<td>
+							-</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				4.5. Exce&ccedil;&otilde;es, Imunidades e Redu&ccedil;&otilde;es de Al&iacute;quota</h3>
+			<div>
+				<strong>Quem N&Atilde;O recolhe os 5,8%?</strong></div>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Tipo de Empresa</th>
+						<th>
+							Regra dos Terceiros</th>
+						<th>
+							Motivo Legal</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Simples Nacional (Anexos I, II, III, V)</strong></td>
+						<td>
+							<strong>N&atilde;o recolhe</strong> (Al&iacute;quota 0%)</td>
+						<td>
+							As contribui&ccedil;&otilde;es j&aacute; est&atilde;o embutidas na guia &uacute;nica do DAS (LC 123/2006)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>MEI (Microempreendedor Individual)</strong></td>
+						<td>
+							<strong>N&atilde;o recolhe</strong></td>
+						<td>
+							Isen&ccedil;&atilde;o total de contribui&ccedil;&otilde;es patronais e terceiros</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Empregador Dom&eacute;stico</strong></td>
+						<td>
+							<strong>N&atilde;o recolhe</strong></td>
+						<td>
+							LC 150/2015 n&atilde;o prev&ecirc; contribui&ccedil;&atilde;o a terceiros para dom&eacute;sticos</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Entidades Beneficentes (CEBAS)</strong></td>
+						<td>
+							<strong>Imunes</strong> (Al&iacute;quota 0%)</td>
+						<td>
+							Imunidade tribut&aacute;ria constitucional (Art. 150, VI, &#39;c&#39;, CF/88)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Simples Nacional (Anexo IV)</strong></td>
+						<td>
+							<strong>Recolhe integralmente (5,8%)</strong></td>
+						<td>
+							A CPP e os Terceiros n&atilde;o est&atilde;o no DAS; recolhe via DARF/DCTFWeb</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				4.5.1 O &quot;Pulo do Gato&quot;: Conv&ecirc;nio com o Sistema S (Redu&ccedil;&atilde;o de 50%)</h3>
+			<p>
+				Empresas que mant&ecirc;m <strong>escolas pr&oacute;prias de aprendizagem</strong> (ou que financiam cursos profissionalizantes para seus empregados e filhos, reconhecidos pelo MEC/MTE) podem firmar conv&ecirc;nio com o SENAI ou SENAC.</p>
+			<ul>
+				<li>
+					<strong>Regra Geral:</strong> A empresa recolhe 1,0% para SENAI/SENAC.</li>
+				<li>
+					<strong>Com Conv&ecirc;nio:</strong> A empresa deixa de recolher 0,5% para o SENAI/SENAC e direciona esse valor para a manuten&ccedil;&atilde;o de sua pr&oacute;pria escola. O recolhimento ao Sistema S cai pela metade.</li>
+				<li>
+					<strong>Impacto:</strong> Em vez de 5,8%, a empresa passa a recolher <strong>5,3%</strong> (0,5% para SENAI/SENAC + 5,3% para as demais entidades).</li>
+			</ul>
+			 
+				<p>
+					<strong>Alerta para o ERP:</strong> O sistema deve ter um campo booleano (<code>possui_convenio_sistema_s</code>) no cadastro da empresa. Se <code>True</code>, o motor de c&aacute;lculo deve reduzir automaticamente a al&iacute;quota do SENAI (de 1,0% para 0,5%) ou do SENAC (de 1,0% para 0,5%).</p>
+			 
+			<h3>
+				4.5.2 Integra&ccedil;&atilde;o com eSocial e DCTFWeb</h3>
+			<div>
+				<strong>Eventos do eSocial</strong></div>
+			<ul>
+				<li>
+					<strong>S-1000 (Informa&ccedil;&otilde;es do Empregador):</strong> Deve informar o c&oacute;digo FPAS da empresa.</li>
+				<li>
+					<strong>S-1005 (Tabela de Estabelecimentos):</strong> Cada filial deve ter seu FPAS e indica&ccedil;&otilde;es de suspens&atilde;o de exig&ecirc;ncia (se houver processo judicial).</li>
+				<li>
+					<strong>S-1280 (Informa&ccedil;&otilde;es sobre Contribui&ccedil;&atilde;o Previdenci&aacute;ria Substitu&iacute;da / Terceiros):</strong> Detalha as bases de c&aacute;lculo e os valores apurados para cada entidade.</li>
+			</ul>
+			<div>
+				<strong>Apura&ccedil;&atilde;o na DCTFWeb</strong></div>
+			<p>
+				Ap&oacute;s o fechamento da folha no eSocial, os valores dos Terceiros s&atilde;o consolidados na DCTFWeb. O sistema da RFB j&aacute; separa automaticamente os cr&eacute;ditos por entidade (ex: quanto vai para o SESI, quanto vai para o SENAI), gerando um &uacute;nico DARF com m&uacute;ltiplas receitas ou DARFs segregados, dependendo da configura&ccedil;&atilde;o.</p>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Ponto de Verifica&ccedil;&atilde;o</th>
+						<th>
+							A&ccedil;&atilde;o Preventiva no Sistema</th>
+						<th>
+							Risco de N&atilde;o Conformidade</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>FPAS incorreto para o CNAE</strong></td>
+						<td>
+							Implementar tabela de depara <code>CNAE &rarr; FPAS</code> baseada na IN RFB 2.110/2022. Bloquear cadastro manual sem valida&ccedil;&atilde;o.</td>
+						<td>
+							Recolher para a entidade errada (ex: SENAI no lugar do SENAC); autua&ccedil;&atilde;o por sonega&ccedil;&atilde;o da entidade correta.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Simples Nacional Anexo IV recolhendo 0%</strong></td>
+						<td>
+							Trava: Se Simples + Anexo IV, o motor de terceiros deve calcular os 5,8% normalmente.</td>
+						<td>
+							Omiss&atilde;o de receita; autua&ccedil;&atilde;o pesada da RFB.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Conv&ecirc;nio Sistema S n&atilde;o aplicado</strong></td>
+						<td>
+							Campo <code>possui_convenio_sistema_s</code> no cadastro. Se True, reduzir al&iacute;quota do SENAI/SENAC em 50%.</td>
+						<td>
+							Preju&iacute;zo financeiro ao cliente (pagar 5,8% quando poderia pagar 5,3%).</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Entidade Imune (CEBAS) pagando Terceiros</strong></td>
+						<td>
+							Flag <code>eh_entidade_beneficente</code> no cadastro. Zerar al&iacute;quotas de terceiros.</td>
+						<td>
+							Recolhimento indebito (dif&iacute;cil de recuperar via compensa&ccedil;&atilde;o).</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Sal&aacute;rio-Educa&ccedil;&atilde;o cobrado de empresa sem empregados</strong></td>
+						<td>
+							Validar: Se a empresa n&atilde;o possui empregados (apenas s&oacute;cios pr&oacute;-labore), o Sal&aacute;rio-Educa&ccedil;&atilde;o n&atilde;o incide sobre o pr&oacute;-labore.</td>
+						<td>
+							Recolhimento indevido.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Base de c&aacute;lculo dos Terceiros errada</strong></td>
+						<td>
+							Os terceiros incidem sobre a <strong>mesma base da CPP</strong> (folha bruta, sem limite de teto). Validar base na DCTFWeb.</td>
+						<td>
+							Recolhimento a menor; multa de 75% a 150%.</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				4.6 S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h3>
+			 
+				<p>
+					As Contribui&ccedil;&otilde;es para Terceiros representam um custo invis&iacute;vel, mas massivo, para empresas fora do Simples Nacional. Um erro de FPAS &eacute; um dos erros mais caros que um escrit&oacute;rio pode cometer, pois a RFB cruza o CNAE da empresa com as guias recolhidas e autua imediatamente.</p>
+				<p>
+					Para o ERP SaaS, recomenda-se:</p>
+				<ul>
+					<li>
+						(i) Construir uma tabela robusta de <code>CNAE &rarr; FPAS</code> no banco de dados, impedindo o cadastro manual;</li>
+					<li>
+						(ii) Implementar o motor de c&aacute;lculo com a l&oacute;gica do <strong>Conv&ecirc;nio do Sistema S</strong> (redu&ccedil;&atilde;o de 50% no SENAI/SENAC), pois isso gera uma economia real e imediata para o cliente;</li>
+					<li>
+						(iii) Criar alertas para empresas do Simples Anexo IV, lembrando o contador de que elas <strong>devem</strong> recolher os 5,8% via DARF;</li>
+					<li>
+						(iv) Segregar contabilmente os valores por entidade (ex: conta de despesa &quot;SESI&quot;, conta &quot;SENAI&quot;), facilitando a concilia&ccedil;&atilde;o com a DCTFWeb e a presta&ccedil;&atilde;o de contas ao cliente.s</li>
+				</ul>
+			 
+			<h2>
+				5. Motor de C&aacute;lculo Unificado da Carga Patronal (Python/Django)</h2>
+			<p>
+				Abaixo, a implementa&ccedil;&atilde;o de uma classe robusta que orquestra CPP, RAT&times;FAP e Terceiros, considerando regimes, CNAEs, FAP e Conv&ecirc;nios.</p>
+			<pre>
+<code># Motor Unificado de Carga Patronal para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+
+class MotorCargaPatronal:
+    def __init__(self):
+        # Mapeamento CNAE (Raiz) -&gt; (FPAS, Grau de Risco)
+        # Baseado na IN RFB 2.110/2022
+        self.depara_cnae = {
+            &quot;10&quot;: (&quot;507&quot;, 4),
+            &quot;25&quot;: (&quot;507&quot;, 3),
+            &quot;41&quot;: (&quot;507&quot;, 3), # Ind&uacute;stria/Constru&ccedil;&atilde;o
+            &quot;47&quot;: (&quot;515&quot;, 1),
+            &quot;56&quot;: (&quot;515&quot;, 2), 
+            &quot;62&quot;: (&quot;515&quot;, 2), 
+            &quot;69&quot;: (&quot;515&quot;, 1), # Com&eacute;rcio/Servi&ccedil;os
+            &quot;49&quot;: (&quot;582&quot;, 3), 
+            &quot;51&quot;: (&quot;566&quot;, 3) # Transportes
+        }
+        
+        # Al&iacute;quotas do RAT por Grau de Risco
+        self.aliquotas_rat = {
+            1: Decimal(&#39;0.01&#39;), 
+            2: Decimal(&#39;0.01&#39;), 
+            3: Decimal(&#39;0.02&#39;), 
+            4: Decimal(&#39;0.03&#39;)}
+        
+        # Estrutura de Terceiros por FPAS
+        self.terceiros_fpas = {
+            &quot;507&quot;: {
+                &quot;SESI&quot;: Decimal(&#39;0.015&#39;), 
+                &quot;SENAI&quot;: Decimal(&#39;0.010&#39;), 
+                &quot;SEBRAE&quot;: Decimal(&#39;0.006&#39;), 
+                &quot;Salario_Educacao&quot;: Decimal(&#39;0.025&#39;), 
+                &quot;INCRA&quot;: Decimal(&#39;0.002&#39;)
+            },
+            &quot;515&quot;: {
+                &quot;SESC&quot;: Decimal(&#39;0.015&#39;), 
+                &quot;SENAC&quot;: Decimal(&#39;0.010&#39;), 
+                &quot;SEBRAE&quot;: Decimal(&#39;0.006&#39;), 
+                &quot;Salario_Educacao&quot;: Decimal(&#39;0.025&#39;), 
+                &quot;INCRA&quot;: Decimal(&#39;0.002&#39;)
+            },
+            &quot;574&quot;: {
+                &quot;SESCOOP&quot;: Decimal(&#39;0.025&#39;)
+            }
+        }
+
+    def calcular(self, folha_pagamento, cnae_preponderante, fap, regime_tributario, possui_convenio_sistema_s=False, is_cebas=False):
+        &quot;&quot;&quot;
+        Calcula a Carga Patronal Total (CPP + RATxFAP + Terceiros).
+        &quot;&quot;&quot;
+        folha = Decimal(str(folha_pagamento))
+        
+        # 1. VERIFICAR ISEN&Ccedil;&Otilde;ES TOTAIS
+        if regime_tributario in [&quot;simples_anexo_1_2_3_5&quot;, &quot;mei&quot;, &quot;domestico&quot;] or is_cebas:
+            aliquota_patronal = Decimal(&#39;0.03&#39;) if regime_tributario == &quot;mei&quot; else Decimal(&#39;0&#39;)
+            cpp = folha * aliquota_patronal
+            return {
+                &quot;regime&quot;: regime_tributario, &quot;cpp&quot;: float(cpp), &quot;rat&quot;: 0.0, &quot;terceiros&quot;: 0.0, 
+                &quot;total&quot;: float(cpp), &quot;detalhamento&quot;: &quot;Isento/Imune ou Regime Especial&quot;
+            }
+        
+        # 2. IDENTIFICAR FPAS E GRAU DE RISCO
+        cnae_raiz = cnae_preponderante[:2]
+        if cnae_raiz not in self.depara_cnae:
+            return {&quot;erro&quot;: f&quot;CNAE {cnae_preponderante} n&atilde;o mapeado. Verificar IN RFB 2.110/2022.&quot;}
+        
+        fpas, grau_risco = self.depara_cnae[cnae_raiz]
+        
+        # 3. CALCULAR CPP (20%)
+        cpp = folha * Decimal(&#39;0.20&#39;)
+        
+        # 4. CALCULAR RAT x FAP
+        rat_base = self.aliquotas_rat[grau_risco]
+        fap_valido = max(Decimal(&#39;0.5&#39;), min(Decimal(&#39;2.0&#39;), Decimal(str(fap)))) # Trava de valida&ccedil;&atilde;o
+        rat_ajustado = rat_base * fap_valido
+        valor_rat = folha * rat_ajustado
+        
+        # 5. CALCULAR TERCEIRO (COM L&Oacute;GICA DE CONV&Ecirc;NIO)
+        entidades_terceiros = self.terceiros_fpas.get(fpas, {})
+        valor_terceiros = Decimal(&#39;0&#39;)
+        detalhamento_terceiros = {}
+        
+        for entidade, aliquota in entidades_terceiros.items():
+            # Regra do Conv&ecirc;nio: Reduz SENAI/SENAC em 50%
+            if possui_convenio_sistema_s and entidade in [&quot;SENAI&quot;, &quot;SENAC&quot;]:
+                aliquota_efetiva = aliquota / Decimal(&#39;2&#39;)
+            else:
+                aliquota_efetiva = aliquota
+                
+            valor_entidade = folha * aliquota_efetiva
+            valor_terceiros += valor_entidade
+            detalhamento_terceiros[entidade] = {
+                &quot;aliquota&quot;: float(aliquota_efetiva * 100),
+                &quot;valor&quot;: float(valor_entidade)
+            }
+        
+        total_patronal = cpp + valor_rat + valor_terceiros
+        
+        return {
+            &quot;cnae&quot;: cnae_preponderante,
+            &quot;fpas&quot;: fpas,
+            &quot;grau_risco&quot;: grau_risco,
+            &quot;fap_aplicado&quot;: float(fap_valido),
+            &quot;folha&quot;: float(folha),
+            &quot;cpp&quot;: float(cpp),
+            &quot;rat_ajustado&quot;: float(rat_ajustado * 100),
+            &quot;valor_rat&quot;: float(valor_rat),
+            &quot;terceiros&quot;: float(valor_terceiros),
+            &quot;total_patronal&quot;: float(total_patronal),
+            &quot;percentual_total&quot;: float((total_patronal / folha) * 100),
+            &quot;detalhamento_terceiros&quot;: detalhamento_terceiros,
+            &quot;convenio_aplicado&quot;: possui_convenio_sistema_s
+        }
+
+# --- TESTE DO MOTOR UNIFICADO ---
+motor = MotorCargaPatronal()
+valor_folha=input()
+print(&quot;=&quot; * 70)
+print(&quot;CEN&Aacute;RIO: IND&Uacute;STRIA METAL&Uacute;RGICA (GR 3) COM CONV&Ecirc;NIO SENAI&quot;)
+print(&quot;=&quot; * 70)
+resultado = motor.calcular(
+    folha_pagamento=folha_pagamento,
+    cnae_preponderante=&quot;2599300&quot;, # Fabrica&ccedil;&atilde;o de produtos de metal
+    fap=0.8500,                   # FAP Bom (B&ocirc;nus)
+    regime_tributario=&quot;lucro_presumido&quot;,
+    possui_convenio_sistema_s=True
+)
+
+print(f&quot;CPP (20%): R$ {resultado[&#39;cpp&#39;]:,.2f}&quot;)
+print(f&quot;RAT Ajustado (GR {resultado[&#39;grau_risco&#39;]} x FAP {resultado[&#39;fap_aplicado&#39;]}): {resultado[&#39;rat_ajustado&#39;]}% -&gt; R$ {resultado[&#39;valor_rat&#39;]:,.2f}&quot;)
+print(f&quot;Terceiros (FPAS {resultado[&#39;fpas&#39;]} com Conv&ecirc;nio): R$ {resultado[&#39;terceiros&#39;]:,.2f}&quot;)
+print(f&quot;  -&gt; Detalhamento: {resultado[&#39;detalhamento_terceiros&#39;]}&quot;)
+print(f&quot;CARGA PATRONAL TOTAL: R$ {resultado[&#39;total_patronal&#39;]:,.2f} ({resultado[&#39;percentual_total&#39;]:.2f}% da folha)&quot;)</code></pre>
+			<h2>
+				6. Integra&ccedil;&atilde;o com eSocial e DCTFWeb</h2>
+			<h3>
+				6.1. Eventos do eSocial Envolvidos</h3>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Evento</th>
+						<th>
+							Informa&ccedil;&atilde;o Chave</th>
+						<th>
+							Impacto na Carga Patronal</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>S-1000</strong></td>
+						<td>
+							Informa&ccedil;&otilde;es do Empregador (Regime, Ind. Desonera&ccedil;&atilde;o)</td>
+						<td>
+							Define se a empresa &eacute; desonerada (CPRB) ou regra geral.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>S-1005</strong></td>
+						<td>
+							Tabela de Estabelecimentos (CNAE, <code>aliqRat</code>, <code>fap</code>, <code>aliqRatAjust</code>)</td>
+						<td>
+							Cadastra o FAP e o RAT ajustado por filial (CNPJ completo).</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>S-1200 / S-1202</strong></td>
+						<td>
+							Remunera&ccedil;&atilde;o de Empregados e Trabalhadores Avulsos</td>
+						<td>
+							Fornece a base de c&aacute;lculo (Folha) para CPP, RAT e Terceiros.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>S-1280</strong></td>
+						<td>
+							Informa&ccedil;&otilde;es sobre Contribui&ccedil;&atilde;o Previdenci&aacute;ria Substitu&iacute;da / Terceiros</td>
+						<td>
+							Detalha a base e al&iacute;quotas dos Terceiros e eventuais segrega&ccedil;&otilde;es de CNAE.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>S-1299</strong></td>
+						<td>
+							Fechamento dos Eventos Peri&oacute;dicos</td>
+						<td>
+							Consolida as bases e envia para a DCTFWeb.</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				6.2. O Fluxo na DCTFWeb</h3>
+			<ol>
+				<li>
+					O eSocial processa os eventos e calcula as bases.</li>
+				<li>
+					A DCTFWeb importa os dados e aplica as al&iacute;quotas (CPP, RAT&times;FAP, Terceiros).</li>
+				<li>
+					O sistema da RFB segrega os cr&eacute;ditos por entidade (ex: quanto vai para o SENAI, quanto para o INCRA).</li>
+				<li>
+					S&atilde;o gerados DARFs numerados para pagamento at&eacute; o dia 20 do m&ecirc;s subsequente.</li>
+			</ol>
+			<h2>
+				7. Checklist de Conformidade para ERP/Compliance</h2>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Ponto de Verifica&ccedil;&atilde;o</th>
+						<th>
+							A&ccedil;&atilde;o Preventiva no Sistema</th>
+						<th>
+							Risco de N&atilde;o Conformidade</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>FAP desatualizado ou fora do range [0,5 - 2,0]</strong></td>
+						<td>
+							Trava de valida&ccedil;&atilde;o no S-1005. Bloquear processamento da folha de janeiro se o FAP n&atilde;o for atualizado.</td>
+						<td>
+							Recolhimento a maior (preju&iacute;zo) ou a menor (multa de 75% a 150%).</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>FPAS incorreto para o CNAE</strong></td>
+						<td>
+							Tabela de depara <code>CNAE &rarr; FPAS</code> no banco de dados. Bloquear cadastro manual.</td>
+						<td>
+							Recolher para a entidade errada; autua&ccedil;&atilde;o por sonega&ccedil;&atilde;o da entidade correta.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Conv&ecirc;nio Sistema S n&atilde;o aplicado</strong></td>
+						<td>
+							Campo booleano <code>possui_convenio_sistema_s</code>. Reduzir SENAI/SENAC em 50% automaticamente.</td>
+						<td>
+							Preju&iacute;zo financeiro real ao cliente (pagar 5,8% em vez de 5,3%).</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Segrega&ccedil;&atilde;o de CNAEs sem lastro cont&aacute;bil</strong></td>
+						<td>
+							Exigir vincula&ccedil;&atilde;o de Centros de Custo/Funcion&aacute;rios a CNAEs espec&iacute;ficos no cadastro.</td>
+						<td>
+							Glosa fiscal na DCTFWeb; autua&ccedil;&atilde;o por RAT indevido.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Simples Anexo IV recolhendo 0% de Patronal</strong></td>
+						<td>
+							Trava: Se Simples + Anexo IV, motor deve calcular CPP + RAT + Terceiros normalmente.</td>
+						<td>
+							Omiss&atilde;o de receita; autua&ccedil;&atilde;o pesada da RFB.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Sal&aacute;rio-Educa&ccedil;&atilde;o sobre Pr&oacute;-Labore de s&oacute;cio sem empregados</strong></td>
+						<td>
+							Validar: Se n&atilde;o h&aacute; empregados, o Sal&aacute;rio-Educa&ccedil;&atilde;o n&atilde;o incide sobre pr&oacute;-labore.</td>
+						<td>
+							Recolhimento indevido (dif&iacute;cil compensa&ccedil;&atilde;o).</td>
+					</tr>
+				</tbody>
+			</table>
+			<h2>
+				8. Fluxograma Decis&oacute;rio: Apura&ccedil;&atilde;o da Carga Patronal no ERP</h2>
+			<pre>
+<code>IN&Iacute;CIO: Fechamento da Folha de Pagamento
+│
+├─► Consultar Regime Tribut&aacute;rio e Tipo de Empregador:
+│   │
+│   ├─► Simples (I, II, III, V) / MEI / Dom&eacute;stico / CEBAS?
+│   │   └─► SIM &rarr; Carga Patronal = 0% (ou 3% MEI, 8,8% Dom&eacute;stico). FIM.
+│   │
+│   └─► Lucro Real, Presumido, Simples Anexo IV ou Desonerada?
+│       └─► Prosseguir para C&aacute;lculo Completo.
+│
+├─► Calcular CPP (20%):
+│   │
+│   ├─► &Eacute; Desonerada (CPRB)?
+│   │   ├─► SIM (Pura) &rarr; CPP = 0%.
+│   │   ├─► SIM (Transi&ccedil;&atilde;o 2025-2028) &rarr; CPP H&iacute;brida (5% a 15%).
+│   │   └─► N&Atilde;O &rarr; CPP = 20% sobre a folha total.
+│
+├─► Calcular RAT &times; FAP:
+│   │
+│   ├─► Identificar CNAE Preponderante (ou CNAEs segregados)
+│   ├─► Consultar Grau de Risco (GR 1 a 4) &rarr; RAT Base (1%, 2% ou 3%)
+│   ├─► Consultar FAP Vigente (0,5 a 2,0) no S-1005
+│   └─► RAT_Efetivo = RAT_Base &times; FAP &rarr; Aplicar sobre a folha
+│
+├─► Calcular Terceiros (Sistema FPAS):
+│   │
+│   ├─► Mapear CNAE &rarr; C&oacute;digo FPAS (507, 515, etc.)
+│   ├─► Identificar Entidades (SESI/SESC, SENAI/SENAC, etc.)
+│   ├─► Verificar Conv&ecirc;nio Sistema S?
+│   │   ├─► SIM &rarr; Reduzir al&iacute;quota do SENAI/SENAC em 50%
+│   │   └─► N&Atilde;O &rarr; Manter al&iacute;quota cheia (1,0%)
+│   └─► Aplicar al&iacute;quotas (Total m&aacute;x. 5,8%) sobre a folha
+│
+├─► Consolidar e Transmitir:
+│   │
+│   ├─► Somar: CPP + RAT_Ajustado + Terceiros
+│   ├─► Gerar eventos S-1280 (Terceiros) e S-1299 (Fechamento)
+│   ├─► Transmitir ao eSocial
+│   └─► Apurar na DCTFWeb &rarr; Emitir DARFs
+│
+└─► FIM: Registrar Despesas Cont&aacute;beis (DRE) por Componente (CPP, RAT, Terceiros)</code></pre>
+			<h2>
+				9. S&iacute;ntese Operacional e Estrat&eacute;gica para Escrit&oacute;rios de Contabilidade</h2>
+			 
+				<p>
+					A Carga Patronal &eacute; o componente mais complexo e custoso da folha de pagamento brasileira. Um ERP SaaS que apenas &quot;multiplica por 28,8%&quot; est&aacute; obsoleto e exp&otilde;e o cliente a riscos fiscais e financeiros severos.</p>
+				<p>
+					Para se posicionar como um escrit&oacute;rio de <strong>alta performance</strong>, o sistema deve:</p>
+				<ol>
+					<li>
+						<strong>Automatizar o Mapeamento:</strong> CNAE &rarr; GR &rarr; RAT e CNAE &rarr; FPAS &rarr; Terceiros, eliminando o erro humano.</li>
+					<li>
+						<strong>Gerenciar a Anualidade do FAP:</strong> Criar rotinas de importa&ccedil;&atilde;o do FAP da Dataprev e alertas de contesta&ccedil;&atilde;o em outubro/novembro.</li>
+					<li>
+						<strong>Habilitar a Segrega&ccedil;&atilde;o:</strong> Permitir que empresas com m&uacute;ltiplos CNAEs paguem o RAT correto para cada departamento.</li>
+					<li>
+						<strong>Identificar Oportunidades:</strong> Alertar sobre o Conv&ecirc;nio do Sistema S (economia de 0,5% da folha) e calcular o ROI de investimentos em Seguran&ccedil;a do Trabalho para redu&ccedil;&atilde;o do FAP.</li>
+				</ol>
+				<p>
+					Dominar a Carga Patronal no ERP transforma a obriga&ccedil;&atilde;o acess&oacute;ria em <strong>consultoria tribut&aacute;ria e trabalhista de alto valor agregado</strong>.</p>
+			 
+			<h2>
+				10. Base Legal Consolidada</h2>
+			<ul>
+				<li>
+					<strong>Lei n&ordm; 8.212/1991:</strong> Custeio da Seguridade Social (CPP, RAT, Terceiros).</li>
+				<li>
+					<strong>Lei n&ordm; 10.666/2003:</strong> Institui o FAP e regula a aplica&ccedil;&atilde;o do RAT.</li>
+				<li>
+					<strong>Decreto n&ordm; 3.048/1999:</strong> Regulamento da Previd&ecirc;ncia Social.</li>
+				<li>
+					<strong>IN RFB n&ordm; 2.110/2022:</strong> Consolida normas de tributa&ccedil;&atilde;o previdenci&aacute;ria (Anexo I: RAT/CNAE; Anexo III: FPAS/Terceiros).</li>
+				<li>
+					<strong>Lei Complementar n&ordm; 123/2006:</strong> Regras do Simples Nacional e MEI.</li>
+				<li>
+					<strong>Portaria Interministerial MTP/ME n&ordm; 21/2022:</strong> Metodologia de c&aacute;lculo do FAP.</li>
+			</ul>
+			<h2>
+				11. Gloss&aacute;rio T&eacute;cnico Unificado</h2>
+			<dl>
+				<dt>
+					<strong>CPP</strong></dt>
+				<dd>
+					Contribui&ccedil;&atilde;o Previdenci&aacute;ria Patronal. Al&iacute;quota de 20% sobre a folha total.</dd>
+				<dt>
+					<strong>RAT (ou SAT)</strong></dt>
+				<dd>
+					Risco Ambiental do Trabalho. Al&iacute;quota de 1%, 2% ou 3% baseada no Grau de Risco do CNAE.</dd>
+				<dt>
+					<strong>FAP</strong></dt>
+				<dd>
+					Fator Acident&aacute;rio de Preven&ccedil;&atilde;o. Multiplicador (0,5 a 2,0) aplicado sobre o RAT, baseado no hist&oacute;rico de acidentes do CNPJ.</dd>
+				<dt>
+					<strong>CNAE Preponderante</strong></dt>
+				<dd>
+					Atividade econ&ocirc;mica que concentra o maior n&uacute;mero de trabalhadores da empresa, definindo o RAT e o FPAS padr&atilde;o.</dd>
+				<dt>
+					<strong>FPAS</strong></dt>
+				<dd>
+					Fundos e Servi&ccedil;os de Terceiros. C&oacute;digo que define quais entidades (Sistema S, Sal&aacute;rio-Educa&ccedil;&atilde;o, INCRA) a empresa deve financiar.</dd>
+				<dt>
+					<strong>Segrega&ccedil;&atilde;o de Atividades</strong></dt>
+				<dd>
+					T&eacute;cnica cont&aacute;bil que permite aplicar RATs diferentes para CNAEs distintos dentro da mesma empresa, mediante comprova&ccedil;&atilde;o de folhas separadas.</dd>
+				<dt>
+					<strong>Conv&ecirc;nio Sistema S</strong></dt>
+				<dd>
+					Acordo que permite &agrave; empresa manter escola pr&oacute;pria, reduzindo em 50% a al&iacute;quota devida ao SENAI ou SENAC.</dd>
+				<dt>
+					<strong>DCTFWeb</strong></dt>
+				<dd>
+					Declara&ccedil;&atilde;o que substituiu a GFIP para apura&ccedil;&atilde;o de tributos previdenci&aacute;rios, gerando os DARFs da Carga Patronal.</dd>
+			</dl>
+<div>
+<pre>
+<code>
+"""
+================================================================================
+MOTOR UNIFICADO DE CARGA PATRONAL - ERP SaaS Contábil
+================================================================================
+Versão: 2.0 Enterprise
+Autor: Equipe de Engenharia Tributária
+Descrição: Motor completo para cálculo de CPP, RAT×FAP, Terceiros e CPRB,
+           com suporte a múltiplos regimes tributários, segregação de CNAEs,
+           gestão de FAP histórico, consultoria de SST e integração eSocial.
+
+Base Legal:
+- Lei 8.212/1991 (Custeio da Seguridade Social)
+- Lei 10.666/2003 (FAP)
+- Lei 12.546/2011 e 14.871/2024 (CPRB e Reoneração Gradual)
+- IN RFB 2.110/2022 (Tabelas de CNAE, RAT, FPAS)
+- Portaria Interministerial MTP/ME 21/2022 (Metodologia FAP)
+
+Padrões de Projeto Utilizados:
+- Strategy (para regimes tributários)
+- Factory (para criação de estratégias)
+- Dataclasses (para estruturas de dados)
+- Repository (para tabelas de parâmetros)
+================================================================================
+"""
+
+from dataclasses import dataclass, field
+from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
+from enum import Enum
+from typing import Dict, List, Optional, Tuple, Any, Union
+from datetime import datetime, date
+import json
+
+
+# ============================================================================
+# SEÇÃO 1: ENUMS E CONSTANTES
+# ============================================================================
+
+class RegimeTributario(Enum):
+    """Enumeração dos regimes tributários suportados."""
+    LUCRO_REAL = "lucro_real"
+    LUCRO_PRESUMIDO = "lucro_presumido"
+    LUCRO_ARBITRADO = "lucro_arbitrado"
+    SIMPLES_ANEXO_1_2_3_5 = "simples_anexo_1_2_3_5"
+    SIMPLES_ANEXO_4 = "simples_anexo_4"
+    MEI = "mei"
+    DOMESTICO = "domestico"
+    CEBAS = "cebas"  # Entidade Beneficente
+    COOPERATIVA = "cooperativa"
+
+
+class TipoEmpregador(Enum):
+    """Tipo de empregador para regras específicas."""
+    EMPRESA_GERAL = "empresa_geral"
+    MEI = "mei"
+    DOMESTICO = "domestico"
+    ENTIDADE_BENEFICENTE = "entidade_beneficente"
+    ORGAO_PUBLICO = "orgao_publico"
+    COOPERATIVA = "cooperativa"
+
+
+class StatusDesoneracao(Enum):
+    """Status de desoneração da folha (CPRB)."""
+    NAO_DESONERADA = "nao_desonerada"
+    CPRB_PURAA = "cprb_pura"  # Antes de 2025
+    REONERACAO_2025 = "reoneração_2025"
+    REONERACAO_2026 = "reoneração_2026"
+    REONERACAO_2027 = "reoneração_2027"
+    REONERACAO_2028 = "reoneração_2028"  # Fim da desoneração
+
+
+# Constantes do sistema (valores 2026)
+class ConstantesSistema:
+    """Constantes globais do sistema, atualizáveis anualmente."""
+    TETO_RGPS_2026 = Decimal('8475.55')
+    SALARIO_MINIMO_2026 = Decimal('1621.00')
+    ALIQUOTA_CPP_PADRAO = Decimal('0.20')  # 20%
+    ALIQUOTA_MEI_PATRONAL = Decimal('0.03')  # 3%
+    ALIQUOTA_DOMESTICO_CPP = Decimal('0.08')  # 8%
+    ALIQUOTA_DOMESTICO_RAT = Decimal('0.008')  # 0,8% fixo
+    ALIQUOTA_TERCEIROS_PADRAO = Decimal('0.058')  # 5,8%
+    FAP_MINIMO = Decimal('0.5000')
+    FAP_MAXIMO = Decimal('2.0000')
+    FAP_NEUTRO = Decimal('1.0000')
+    
+    # Cronograma de Reoneração Gradual (Lei 14.871/2024)
+    # Formato: Ano -> (%_CPP_Folha, %_CPRB_Receita)
+    CRONOGRAMA_REONERACAO = {
+        2024: (Decimal('0.00'), Decimal('1.00')),  # 0% CPP, 100% CPRB
+        2025: (Decimal('0.25'), Decimal('0.80')),  # 25% CPP (5%), 80% CPRB
+        2026: (Decimal('0.50'), Decimal('0.60')),  # 50% CPP (10%), 60% CPRB
+        2027: (Decimal('0.75'), Decimal('0.40')),  # 75% CPP (15%), 40% CPRB
+        2028: (Decimal('1.00'), Decimal('0.00')),  # 100% CPP (20%), 0% CPRB
+    }
+
+
+# ============================================================================
+# SEÇÃO 2: DATACLASSES (ESTRUTURAS DE DADOS)
+# ============================================================================
+
+@dataclass
+class CNAEInfo:
+    """Informações de um CNAE específico."""
+    codigo: str
+    descricao: str
+    fpas: str
+    grau_risco: int
+    aliquota_rat: Decimal
+    aliquota_terceiros_total: Decimal
+
+
+@dataclass
+class FAPRegistro:
+    """Registro histórico do FAP de um CNPJ."""
+    cnpj: str
+    ano_calendario: int
+    fap: Decimal
+    indicador_frequencia: Optional[Decimal] = None
+    indicador_gravidade: Optional[Decimal] = None
+    indicador_custo: Optional[Decimal] = None
+    data_publicacao: Optional[date] = None
+    data_vigencia_inicio: Optional[date] = None
+    data_vigencia_fim: Optional[date] = None
+
+
+@dataclass
+class FolhaPorCNAE:
+    """Folha de pagamento segregada por CNAE."""
+    cnae: str
+    valor_folha: Decimal
+    quantidade_vinculos: int
+    centro_custo: Optional[str] = None
+
+
+@dataclass
+class ParametrosEmpresa:
+    """Parâmetros completos da empresa para cálculo."""
+    cnpj: str
+    razao_social: str
+    regime_tributario: RegimeTributario
+    cnae_preponderante: str
+    cnaes_secundarios: List[str] = field(default_factory=list)
+    folhas_por_cnae: List[FolhaPorCNAE] = field(default_factory=list)
+    fap_vigente: Optional[FAPRegistro] = None
+    fap_historico: List[FAPRegistro] = field(default_factory=list)
+    possui_convenio_sistema_s: bool = False
+    entidade_convenio: Optional[str] = None  # "SENAI" ou "SENAC"
+    is_cebas: bool = False
+    status_desoneracao: StatusDesoneracao = StatusDesoneracao.NAO_DESONERADA
+    aliquota_cprb_original: Optional[Decimal] = None  # 1% a 4,5%
+    ano_calendario: int = 2026
+    receita_bruta_periodo: Optional[Decimal] = None  # Para CPRB
+
+
+@dataclass
+class ResultadoComponente:
+    """Resultado detalhado de um componente da carga patronal."""
+    nome: str
+    aliquota_aplicada: Decimal
+    base_calculo: Decimal
+    valor_devido: Decimal
+    fundamento_legal: str
+    observacoes: List[str] = field(default_factory=list)
+
+
+@dataclass
+class ResultadoTerceiros:
+    """Resultado detalhado das contribuições para terceiros."""
+    fpas: str
+    entidades: Dict[str, ResultadoComponente]
+    total_terceiros: Decimal
+    aliquota_total: Decimal
+    convenio_aplicado: bool = False
+
+
+@dataclass
+class ResultadoCargaPatronal:
+    """Resultado completo do cálculo da Carga Patronal."""
+    # Identificação
+    cnpj: str
+    razao_social: str
+    ano_calendario: int
+    regime_tributario: RegimeTributario
+    
+    # Dados de entrada
+    folha_total: Decimal
+    cnae_preponderante: str
+    fap_aplicado: Optional[Decimal] = None
+    
+    # Componentes
+    cpp: Optional[ResultadoComponente] = None
+    rat: Optional[ResultadoComponente] = None
+    terceiros: Optional[ResultadoTerceiros] = None
+    cprb: Optional[ResultadoComponente] = None
+    
+    # Totais
+    total_patronal: Decimal = Decimal('0')
+    percentual_total: Decimal = Decimal('0')
+    
+    # Informações adicionais
+    is_isento: bool = False
+    motivo_isencao: Optional[str] = None
+    convenio_aplicado: bool = False
+    segregacao_aplicada: bool = False
+    
+    # Metadados
+    data_calculo: datetime = field(default_factory=datetime.now)
+    observacoes_gerais: List[str] = field(default_factory=list)
+    alertas: List[str] = field(default_factory=list)
+    
+    def to_dict(self) -> Dict[str, Any]:
+        """Converte o resultado para dicionário (JSON serializable)."""
+        return {
+            "cnpj": self.cnpj,
+            "razao_social": self.razao_social,
+            "ano_calendario": self.ano_calendario,
+            "regime_tributario": self.regime_tributario.value,
+            "folha_total": float(self.folha_total),
+            "cnae_preponderante": self.cnae_preponderante,
+            "fap_aplicado": float(self.fap_aplicado) if self.fap_aplicado else None,
+            "cpp": {
+                "aliquota": float(self.cpp.aliquota_aplicada * 100) if self.cpp else 0,
+                "base": float(self.cpp.base_calculo) if self.cpp else 0,
+                "valor": float(self.cpp.valor_devido) if self.cpp else 0,
+            } if self.cpp else None,
+            "rat": {
+                "aliquota": float(self.rat.aliquota_aplicada * 100) if self.rat else 0,
+                "base": float(self.rat.base_calculo) if self.rat else 0,
+                "valor": float(self.rat.valor_devido) if self.rat else 0,
+            } if self.rat else None,
+            "terceiros": {
+                "fpas": self.terceiros.fpas if self.terceiros else None,
+                "total": float(self.terceiros.total_terceiros) if self.terceiros else 0,
+                "aliquota_total": float(self.terceiros.aliquota_total * 100) if self.terceiros else 0,
+                "entidades": {
+                    nome: {
+                        "aliquota": float(comp.aliquota_aplicada * 100),
+                        "valor": float(comp.valor_devido)
+                    }
+                    for nome, comp in self.terceiros.entidades.items()
+                } if self.terceiros else {}
+            } if self.terceiros else None,
+            "cprb": {
+                "aliquota": float(self.cprb.aliquota_aplicada * 100) if self.cprb else 0,
+                "base": float(self.cprb.base_calculo) if self.cprb else 0,
+                "valor": float(self.cprb.valor_devido) if self.cprb else 0,
+            } if self.cprb else None,
+            "total_patronal": float(self.total_patronal),
+            "percentual_total": float(self.percentual_total),
+            "is_isento": self.is_isento,
+            "data_calculo": self.data_calculo.isoformat()
+        }
+
+
+@dataclass
+class SimulacaoROI:
+    """Resultado de simulação de ROI em Segurança do Trabalho."""
+    fap_atual: Decimal
+    fap_esperado: Decimal
+    folha_anual: Decimal
+    grau_risco: int
+    investimento_sst_anual: Decimal
+    
+    custo_rat_atual: Decimal
+    custo_rat_esperado: Decimal
+    economia_tributaria_anual: Decimal
+    lucro_liquido_anual: Decimal
+    roi_percentual: Decimal
+    payback_meses: Decimal
+    viavel: bool
+    recomendacao: str
+
+
+# ============================================================================
+# SEÇÃO 3: REPOSITÓRIOS DE PARÂMETROS (TABELAS)
+# ============================================================================
+
+class RepositorioCNAE:
+    """Repositório de parâmetros de CNAE (baseado na IN RFB 2.110/2022)."""
+    
+    # Tabela simplificada - em produção, viria do banco de dados
+    TABELA_CNAE_FPAS_GR = {
+        # Indústria (FPAS 507)
+        "10": {"fpas": "507", "gr": 3, "desc": "Abate de reses"},
+        "11": {"fpas": "507", "gr": 3, "desc": "Indústria de alimentos"},
+        "13": {"fpas": "507", "gr": 3, "desc": "Indústria têxtil"},
+        "25": {"fpas": "507", "gr": 3, "desc": "Produtos de metal"},
+        "29": {"fpas": "507", "gr": 3, "desc": "Fabricação de veículos"},
+        "41": {"fpas": "507", "gr": 3, "desc": "Construção de edifícios"},
+        "42": {"fpas": "507", "gr": 4, "desc": "Obras de infraestrutura"},
+        "43": {"fpas": "507", "gr": 3, "desc": "Serviços de construção"},
+        
+        # Comércio e Serviços (FPAS 515)
+        "46": {"fpas": "515", "gr": 1, "desc": "Comércio por atacado"},
+        "47": {"fpas": "515", "gr": 1, "desc": "Comércio varejista"},
+        "52": {"fpas": "515", "gr": 2, "desc": "Armazenamento e correio"},
+        "55": {"fpas": "515", "gr": 2, "desc": "Alojamento e alimentação"},
+        "56": {"fpas": "515", "gr": 2, "desc": "Restaurantes"},
+        "62": {"fpas": "515", "gr": 2, "desc": "Desenvolvimento de software"},
+        "63": {"fpas": "515", "gr": 2, "desc": "Serviços de informação"},
+        "64": {"fpas": "515", "gr": 2, "desc": "Serviços financeiros"},
+        "65": {"fpas": "515", "gr": 2, "desc": "Seguros e previdência"},
+        "68": {"fpas": "515", "gr": 1, "desc": "Atividades imobiliárias"},
+        "69": {"fpas": "515", "gr": 1, "desc": "Atividades jurídicas/contábeis"},
+        "70": {"fpas": "515", "gr": 1, "desc": "Consultoria em gestão"},
+        "71": {"fpas": "515", "gr": 2, "desc": "Serviços de arquitetura"},
+        "73": {"fpas": "515", "gr": 1, "desc": "Publicidade"},
+        "74": {"fpas": "515", "gr": 2, "desc": "Atividades profissionais"},
+        "78": {"fpas": "515", "gr": 2, "desc": "Seleção e agenciamento de mão de obra"},
+        "80": {"fpas": "515", "gr": 3, "desc": "Atividades de vigilância"},
+        "82": {"fpas": "515", "gr": 1, "desc": "Serviços de escritório"},
+        "85": {"fpas": "515", "gr": 2, "desc": "Educação"},
+        "86": {"fpas": "515", "gr": 3, "desc": "Atividades de saúde humana"},
+        
+        # Transportes
+        "49": {"fpas": "582", "gr": 3, "desc": "Transporte terrestre"},
+        "50": {"fpas": "566", "gr": 3, "desc": "Transporte aquaviário"},
+        "51": {"fpas": "566", "gr": 3, "desc": "Transporte aéreo"},
+        
+        # Cooperativas
+        "94": {"fpas": "574", "gr": 2, "desc": "Organizações associativas"},
+    }
+    
+    # Alíquotas do RAT por Grau de Risco
+    ALIQUOTAS_RAT = {
+        1: Decimal('0.01'),  # 1%
+        2: Decimal('0.01'),  # 1%
+        3: Decimal('0.02'),  # 2%
+        4: Decimal('0.03'),  # 3%
+    }
+    
+    @classmethod
+    def consultar_cnae(cls, cnae: str) -> Optional[CNAEInfo]:
+        """Consulta informações de um CNAE."""
+        cnae_raiz = cnae[:2]
+        if cnae_raiz not in cls.TABELA_CNAE_FPAS_GR:
+            return None
+        
+        dados = cls.TABELA_CNAE_FPAS_GR[cnae_raiz]
+        gr = dados["gr"]
+        
+        return CNAEInfo(
+            codigo=cnae,
+            descricao=dados["desc"],
+            fpas=dados["fpas"],
+            grau_risco=gr,
+            aliquota_rat=cls.ALIQUOTAS_RAT[gr],
+            aliquota_terceiros_total=Decimal('0.058') if dados["fpas"] in ["507", "515", "582"] else Decimal('0.025')
+        )
+    
+    @classmethod
+    def identificar_cnae_preponderante(cls, folhas: List[FolhaPorCNAE]) -> Optional[str]:
+        """Identifica o CNAE preponderante (maior folha)."""
+        if not folhas:
+            return None
+        
+        consolidado = {}
+        for folha in folhas:
+            consolidado[folha.cnae] = consolidado.get(folha.cnae, Decimal('0')) + folha.valor_folha
+        
+        return max(consolidado, key=consolidado.get)
+
+
+class RepositorioFPAS:
+    """Repositório de parâmetros do Sistema FPAS."""
+    
+    # Estrutura de Terceiros por FPAS
+    TERCEIROS_FPAS = {
+        "507": {  # Indústria/Construção
+            "Salario_Educacao": Decimal('0.025'),
+            "SESI": Decimal('0.015'),
+            "SENAI": Decimal('0.010'),
+            "SEBRAE": Decimal('0.006'),
+            "INCRA": Decimal('0.002'),
+        },
+        "515": {  # Comércio/Serviços
+            "Salario_Educacao": Decimal('0.025'),
+            "SESC": Decimal('0.015'),
+            "SENAC": Decimal('0.010'),
+            "SEBRAE": Decimal('0.006'),
+            "INCRA": Decimal('0.002'),
+        },
+        "574": {  # Cooperativas
+            "SESCOOP": Decimal('0.025'),
+        },
+        "566": {  # Transporte Aquaviário/Aéreo
+            "SEST": Decimal('0.015'),
+            "SENAT": Decimal('0.010'),
+            "DPC_Fundo_Aeroviario": Decimal('0.008'),
+            "SEBRAE": Decimal('0.006'),
+            "Salario_Educacao": Decimal('0.025'),
+            "INCRA": Decimal('0.002'),
+        },
+        "582": {  # Transporte Rodoviário
+            "SEST": Decimal('0.015'),
+            "SENAT": Decimal('0.010'),
+            "SEBRAE": Decimal('0.006'),
+            "Salario_Educacao": Decimal('0.025'),
+            "INCRA": Decimal('0.002'),
+        },
+    }
+    
+    @classmethod
+    def obter_entidades(cls, fpas: str) -> Dict[str, Decimal]:
+        """Obtém as entidades e alíquotas para um FPAS."""
+        return cls.TERCEIROS_FPAS.get(fpas, {})
+
+
+class RepositorioFAP:
+    """Repositório de FAP (em produção, viria do banco de dados)."""
+    
+    def __init__(self):
+        # Cache em memória (em produção, usar Redis ou DB)
+        self._cache: Dict[Tuple[str, int], FAPRegistro] = {}
+    
+    def registrar(self, fap_registro: FAPRegistro) -> None:
+        """Registra um FAP no repositório."""
+        chave = (fap_registro.cnpj, fap_registro.ano_calendario)
+        self._cache[chave] = fap_registro
+    
+    def consultar(self, cnpj: str, ano: int) -> Optional[FAPRegistro]:
+        """Consulta o FAP de um CNPJ em um ano específico."""
+        chave = (cnpj, ano)
+        return self._cache.get(chave)
+    
+    def consultar_historico(self, cnpj: str) -> List[FAPRegistro]:
+        """Consulta o histórico de FAP de um CNPJ."""
+        return [reg for (c, _), reg in self._cache.items() if c == cnpj]
+
+
+# ============================================================================
+# SEÇÃO 4: ESTRATÉGIAS DE CÁLCULO (PADRÃO STRATEGY)
+# ============================================================================
+
+class EstrategiaRegime:
+    """Interface base para estratégias de cálculo por regime."""
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -> ResultadoCargaPatronal:
+        raise NotImplementedError
+
+
+class EstrategiaLucroRealPresumido(EstrategiaRegime):
+    """Estratégia para Lucro Real e Presumido (regra geral)."""
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -> ResultadoCargaPatronal:
+        motor = MotorCalculoBase()
+        
+        # 1. CPP (20%)
+        cpp = motor.calcular_cpp(folha_total, ConstantesSistema.ALIQUOTA_CPP_PADRAO)
+        
+        # 2. RAT × FAP
+        cnae_info = RepositorioCNAE.consultar_cnae(parametros.cnae_preponderante)
+        if not cnae_info:
+            raise ValueError(f"CNAE {parametros.cnae_preponderante} não encontrado.")
+        
+        fap = parametros.fap_vigente.fap if parametros.fap_vigente else ConstantesSistema.FAP_NEUTRO
+        rat = motor.calcular_rat(folha_total, cnae_info.grau_risco, fap)
+        
+        # 3. Terceiros
+        terceiros = motor.calcular_terceiros(
+            folha_total, 
+            cnae_info.fpas, 
+            parametros.possui_convenio_sistema_s,
+            parametros.entidade_convenio
+        )
+        
+        total = cpp.valor_devido + rat.valor_devido + terceiros.total_terceiros
+        percentual = (total / folha_total * 100) if folha_total > 0 else Decimal('0')
+        
+        return ResultadoCargaPatronal(
+            cnpj=parametros.cnpj,
+            razao_social=parametros.razao_social,
+            ano_calendario=parametros.ano_calendario,
+            regime_tributario=parametros.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros.cnae_preponderante,
+            fap_aplicado=fap,
+            cpp=cpp,
+            rat=rat,
+            terceiros=terceiros,
+            total_patronal=total,
+            percentual_total=percentual,
+            convenio_aplicado=parametros.possui_convenio_sistema_s,
+        )
+
+
+class EstrategiaSimplesAnexo4(EstrategiaRegime):
+    """Estratégia para Simples Nacional Anexo IV (recolhe fora do DAS)."""
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -> ResultadoCargaPatronal:
+        # Anexo IV tem as mesmas regras de Lucro Real/Presumido
+        estrategia = EstrategiaLucroRealPresumido()
+        resultado = estrategia.calcular(parametros, folha_total)
+        resultado.observacoes_gerais.append("Simples Nacional Anexo IV - CPP, RAT e Terceiros recolhidos via DARF/DCTFWeb (fora do DAS)")
+        return resultado
+
+
+class EstrategiaSimplesAnexo1235(EstrategiaRegime):
+    """Estratégia para Simples Nacional Anexos I, II, III, V (isenção)."""
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -> ResultadoCargaPatronal:
+        return ResultadoCargaPatronal(
+            cnpj=parametros.cnpj,
+            razao_social=parametros.razao_social,
+            ano_calendario=parametros.ano_calendario,
+            regime_tributario=parametros.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros.cnae_preponderante,
+            total_patronal=Decimal('0'),
+            percentual_total=Decimal('0'),
+            is_isento=True,
+            motivo_isencao="Simples Nacional (Anexos I, II, III, V) - CPP, RAT e Terceiros inclusos no DAS",
+        )
+
+
+class EstrategiaMEI(EstrategiaRegime):
+    """Estratégia para MEI com empregado."""
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -> ResultadoCargaPatronal:
+        motor = MotorCalculoBase()
+        cpp = motor.calcular_cpp(folha_total, ConstantesSistema.ALIQUOTA_MEI_PATRONAL)
+        
+        return ResultadoCargaPatronal(
+            cnpj=parametros.cnpj,
+            razao_social=parametros.razao_social,
+            ano_calendario=parametros.ano_calendario,
+            regime_tributario=parametros.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros.cnae_preponderante,
+            cpp=cpp,
+            total_patronal=cpp.valor_devido,
+            percentual_total=Decimal('3.00'),
+            observacoes_gerais=["MEI - Apenas 3% de CPP patronal, sem RAT nem Terceiros"],
+        )
+
+
+class EstrategiaDomestico(EstrategiaRegime):
+    """Estratégia para Empregador Doméstico."""
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -> ResultadoCargaPatronal:
+        motor = MotorCalculoBase()
+        cpp = motor.calcular_cpp(folha_total, ConstantesSistema.ALIQUOTA_DOMESTICO_CPP)
+        rat = motor.calcular_cpp(folha_total, ConstantesSistema.ALIQUOTA_DOMESTICO_RAT)  # RAT fixo
+        rat.nome = "RAT Doméstico (Fixo 0,8%)"
+        
+        total = cpp.valor_devido + rat.valor_devido
+        percentual = (total / folha_total * 100) if folha_total > 0 else Decimal('0')
+        
+        return ResultadoCargaPatronal(
+            cnpj=parametros.cnpj,
+            razao_social=parametros.razao_social,
+            ano_calendario=parametros.ano_calendario,
+            regime_tributario=parametros.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros.cnae_preponderante,
+            cpp=cpp,
+            rat=rat,
+            total_patronal=total,
+            percentual_total=percentual,
+            observacoes_gerais=["Empregador Doméstico - CPP 8% + RAT fixo 0,8%, sem Terceiros"],
+        )
+
+
+class EstrategiaCEBAS(EstrategiaRegime):
+    """Estratégia para Entidades Beneficentes (imunidade)."""
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -> ResultadoCargaPatronal:
+        return ResultadoCargaPatronal(
+            cnpj=parametros.cnpj,
+            razao_social=parametros.razao_social,
+            ano_calendario=parametros.ano_calendario,
+            regime_tributario=parametros.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros.cnae_preponderante,
+            total_patronal=Decimal('0'),
+            percentual_total=Decimal('0'),
+            is_isento=True,
+            motivo_isencao="Entidade Beneficente (CEBAS) - Imunidade tributária constitucional (Art. 150, VI, 'c', CF/88)",
+        )
+
+
+class EstrategiaDesonerada(EstrategiaRegime):
+    """Estratégia para empresas desoneradas (CPRB) com reoneração gradual."""
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -> ResultadoCargaPatronal:
+        if not parametros.aliquota_cprb_original or not parametros.receita_bruta_periodo:
+            raise ValueError("Empresa desonerada requer aliquota_cprb_original e receita_bruta_periodo")
+        
+        motor = MotorCalculoBase()
+        ano = parametros.ano_calendario
+        
+        if ano not in ConstantesSistema.CRONOGRAMA_REONERACAO:
+            raise ValueError(f"Ano {ano} fora do cronograma de reoneração (2024-2028)")
+        
+        pct_cpp, pct_cprb = ConstantesSistema.CRONOGRAMA_REONERACAO[ano]
+        
+        # 1. CPP reduzida
+        aliquota_cpp_efetiva = ConstantesSistema.ALIQUOTA_CPP_PADRAO * pct_cpp
+        cpp = motor.calcular_cpp(folha_total, aliquota_cpp_efetiva)
+        cpp.nome = f"CPP (Reoneração {ano} - {pct_cpp*100:.0f}% de 20%)"
+        
+        # 2. RAT × FAP (incide integralmente sobre a folha, mesmo desonerada)
+        cnae_info = RepositorioCNAE.consultar_cnae(parametros.cnae_preponderante)
+        if not cnae_info:
+            raise ValueError(f"CNAE {parametros.cnae_preponderante} não encontrado.")
+        
+        fap = parametros.fap_vigente.fap if parametros.fap_vigente else ConstantesSistema.FAP_NEUTRO
+        rat = motor.calcular_rat(folha_total, cnae_info.grau_risco, fap)
+        
+        # 3. Terceiros (incidem sobre a folha)
+        terceiros = motor.calcular_terceiros(
+            folha_total,
+            cnae_info.fpas,
+            parametros.possui_convenio_sistema_s,
+            parametros.entidade_convenio
+        )
+        
+        # 4. CPRB (sobre a receita bruta, reduzida)
+        aliquota_cprb_efetiva = parametros.aliquota_cprb_original * pct_cprb
+        cprb = motor.calcular_cprb(parametros.receita_bruta_periodo, aliquota_cprb_efetiva)
+        cprb.nome = f"CPRB (Reoneração {ano} - {pct_cprb*100:.0f}% da alíquota original)"
+        
+        total = cpp.valor_devido + rat.valor_devido + terceiros.total_terceiros + cprb.valor_devido
+        percentual_folha = (total / folha_total * 100) if folha_total > 0 else Decimal('0')
+        
+        return ResultadoCargaPatronal(
+            cnpj=parametros.cnpj,
+            razao_social=parametros.razao_social,
+            ano_calendario=parametros.ano_calendario,
+            regime_tributario=parametros.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros.cnae_preponderante,
+            fap_aplicado=fap,
+            cpp=cpp,
+            rat=rat,
+            terceiros=terceiros,
+            cprb=cprb,
+            total_patronal=total,
+            percentual_total=percentual_folha,
+            convenio_aplicado=parametros.possui_convenio_sistema_s,
+            observacoes_gerais=[
+                f"Empresa Desonerada - Reoneração Gradual {ano}",
+                f"CPP: {pct_cpp*100:.0f}% de 20% | CPRB: {pct_cprb*100:.0f}% da alíquota original",
+            ],
+        )
+
+
+# ============================================================================
+# SEÇÃO 5: MOTOR DE CÁLCULO BASE
+# ============================================================================
+
+class MotorCalculoBase:
+    """Motor de cálculo base para componentes individuais."""
+    
+    @staticmethod
+    def _arredondar(valor: Decimal) -> Decimal:
+        """Arredonda para 2 casas decimais (regra bancária)."""
+        return valor.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    
+    def calcular_cpp(self, base: Decimal, aliquota: Decimal) -> ResultadoComponente:
+        """Calcula a CPP."""
+        valor = self._arredondar(base * aliquota)
+        return ResultadoComponente(
+            nome="CPP (Contribuição Patronal)",
+            aliquota_aplicada=aliquota,
+            base_calculo=base,
+            valor_devido=valor,
+            fundamento_legal="Art. 22, I, Lei 8.212/1991",
+        )
+    
+    def calcular_rat(self, base: Decimal, grau_risco: int, fap: Decimal) -> ResultadoComponente:
+        """Calcula o RAT ajustado pelo FAP."""
+        if grau_risco not in RepositorioCNAE.ALIQUOTAS_RAT:
+            raise ValueError(f"Grau de Risco inválido: {grau_risco}")
+        
+        rat_base = RepositorioCNAE.ALIQUOTAS_RAT[grau_risco]
+        fap_valido = max(ConstantesSistema.FAP_MINIMO, min(ConstantesSistema.FAP_MAXIMO, fap))
+        aliquota_efetiva = rat_base * fap_valido
+        valor = self._arredondar(base * aliquota_efetiva)
+        
+        observacoes = []
+        if fap_valido < ConstantesSistema.FAP_NEUTRO:
+            observacoes.append(f"FAP {fap_valido} indica bônus por bom desempenho em SST")
+        elif fap_valido > ConstantesSistema.FAP_NEUTRO:
+            observacoes.append(f"FAP {fap_valido} indica malus por desempenho ruim em SST")
+        
+        return ResultadoComponente(
+            nome=f"RAT × FAP (GR {grau_risco})",
+            aliquota_aplicada=aliquota_efetiva,
+            base_calculo=base,
+            valor_devido=valor,
+            fundamento_legal="Art. 22, II, Lei 8.212/1991 + Lei 10.666/2003",
+            observacoes=observacoes,
+        )
+    
+    def calcular_terceiros(
+        self, 
+        base: Decimal, 
+        fpas: str, 
+        possui_convenio: bool = False,
+        entidade_convenio: Optional[str] = None
+    ) -> ResultadoTerceiros:
+        """Calcula as contribuições para terceiros."""
+        entidades_config = RepositorioFPAS.obter_entidades(fpas)
+        if not entidades_config:
+            raise ValueError(f"FPAS {fpas} não encontrado.")
+        
+        entidades_resultado = {}
+        total = Decimal('0')
+        
+        for entidade, aliquota in entidades_config.items():
+            aliquota_efetiva = aliquota
+            
+            # Regra do Convênio: reduz SENAI/SENAC em 50%
+            if possui_convenio and entidade_convenio and entidade == entidade_convenio:
+                aliquota_efetiva = aliquota / Decimal('2')
+            
+            valor = self._arredondar(base * aliquota_efetiva)
+            total += valor
+            
+            observacoes = []
+            if possui_convenio and entidade == entidade_convenio:
+                observacoes.append(f"Convênio Sistema S aplicado - alíquota reduzida de {aliquota*100}% para {aliquota_efetiva*100}%")
+            
+            entidades_resultado[entidade] = ResultadoComponente(
+                nome=entidade,
+                aliquota_aplicada=aliquota_efetiva,
+                base_calculo=base,
+                valor_devido=valor,
+                fundamento_legal="Art. 22, outras entidades, Lei 8.212/1991",
+                observacoes=observacoes,
+            )
+        
+        aliquota_total = total / base if base > 0 else Decimal('0')
+        
+        return ResultadoTerceiros(
+            fpas=fpas,
+            entidades=entidades_resultado,
+            total_terceiros=total,
+            aliquota_total=aliquota_total,
+            convenio_aplicado=possui_convenio and entidade_convenio is not None,
+        )
+    
+    def calcular_cprb(self, receita_bruta: Decimal, aliquota: Decimal) -> ResultadoComponente:
+        """Calcula a CPRB (Contribuição Previdenciária sobre a Receita Bruta)."""
+        valor = self._arredondar(receita_bruta * aliquota)
+        return ResultadoComponente(
+            nome="CPRB (Contribuição sobre Receita Bruta)",
+            aliquota_aplicada=aliquota,
+            base_calculo=receita_bruta,
+            valor_devido=valor,
+            fundamento_legal="Lei 12.546/2011 + Lei 14.871/2024",
+        )
+
+
+# ============================================================================
+# SEÇÃO 6: FÁBRICA DE ESTRATÉGIAS
+# ============================================================================
+
+class FabricaEstrategias:
+    """Factory para criar a estratégia correta baseada no regime."""
+    
+    _estrategias = {
+        RegimeTributario.LUCRO_REAL: EstrategiaLucroRealPresumido,
+        RegimeTributario.LUCRO_PRESUMIDO: EstrategiaLucroRealPresumido,
+        RegimeTributario.LUCRO_ARBITRADO: EstrategiaLucroRealPresumido,
+        RegimeTributario.SIMPLES_ANEXO_4: EstrategiaSimplesAnexo4,
+        RegimeTributario.SIMPLES_ANEXO_1_2_3_5: EstrategiaSimplesAnexo1235,
+        RegimeTributario.MEI: EstrategiaMEI,
+        RegimeTributario.DOMESTICO: EstrategiaDomestico,
+        RegimeTributario.CEBAS: EstrategiaCEBAS,
+    }
+    
+    @classmethod
+    def criar(cls, parametros: ParametrosEmpresa) -> EstrategiaRegime:
+        """Cria a estratégia apropriada para o regime."""
+        # Verifica desoneração primeiro
+        if parametros.status_desoneracao != StatusDesoneracao.NAO_DESONERADA:
+            return EstrategiaDesonerada()
+        
+        # Verifica CEBAS (sobrescreve outros regimes)
+        if parametros.is_cebas:
+            return EstrategiaCEBAS()
+        
+        estrategia_cls = cls._estrategias.get(parametros.regime_tributario)
+        if not estrategia_cls:
+            raise ValueError(f"Regime tributário não suportado: {parametros.regime_tributario}")
+        
+        return estrategia_cls()
+
+
+# ============================================================================
+# SEÇÃO 7: MOTOR PRINCIPAL (ORQUESTRADOR)
+# ============================================================================
+
+class MotorCargaPatronal:
+    """
+    Motor principal de cálculo da Carga Patronal.
+    Orquestra todos os componentes e retorna o resultado consolidado.
+    """
+    
+    def __init__(self):
+        self.repositorio_fap = RepositorioFAP()
+        self.motor_base = MotorCalculoBase()
+    
+    def calcular(
+        self,
+        parametros: ParametrosEmpresa,
+        folha_pagamento: Optional[Decimal] = None,
+    ) -> ResultadoCargaPatronal:
+        """
+        Calcula a Carga Patronal completa.
+        
+        Args:
+            parametros: Parâmetros completos da empresa.
+            folha_pagamento: Valor da folha (se não informado em folhas_por_cnae).
+        
+        Returns:
+            ResultadoCargaPatronal com todos os detalhes.
+        """
+        # 1. Validar parâmetros
+        self._validar_parametros(parametros)
+        
+        # 2. Determinar folha total
+        if folha_pagamento is not None:
+            folha_total = Decimal(str(folha_pagamento))
+        elif parametros.folhas_por_cnae:
+            folha_total = sum(f.valor_folha for f in parametros.folhas_por_cnae)
+        else:
+            raise ValueError("Folha de pagamento não informada.")
+        
+        # 3. Identificar CNAE preponderante (se houver segregação)
+        if parametros.folhas_por_cnae and len(parametros.folhas_por_cnae) > 1:
+            cnae_preponderante = RepositorioCNAE.identificar_cnae_preponderante(parametros.folhas_por_cnae)
+            if cnae_preponderante:
+                parametros.cnae_preponderante = cnae_preponderante
+        
+        # 4. Obter estratégia correta
+        estrategia = FabricaEstrategias.criar(parametros)
+        
+        # 5. Executar cálculo
+        try:
+            resultado = estrategia.calcular(parametros, folha_total)
+            
+            # 6. Adicionar alertas e metadados
+            self._adicionar_alertas(resultado, parametros)
+            
+            return resultado
+            
+        except Exception as e:
+            # Log de erro (em produção, usar logging)
+            raise RuntimeError(f"Erro no cálculo da Carga Patronal: {str(e)}")
+    
+    def _validar_parametros(self, parametros: ParametrosEmpresa) -> None:
+        """Valida os parâmetros de entrada."""
+        if not parametros.cnpj:
+            raise ValueError("CNPJ é obrigatório.")
+        if not parametros.cnae_preponderante:
+            raise ValueError("CNAE preponderante é obrigatório.")
+        if not isinstance(parametros.regime_tributario, RegimeTributario):
+            raise ValueError("Regime tributário inválido.")
+        
+        # Valida FAP se informado
+        if parametros.fap_vigente:
+            fap = parametros.fap_vigente.fap
+            if not (ConstantesSistema.FAP_MINIMO <= fap <= ConstantesSistema.FAP_MAXIMO):
+                raise ValueError(f"FAP {fap} fora do intervalo válido [{ConstantesSistema.FAP_MINIMO} - {ConstantesSistema.FAP_MAXIMO}]")
+    
+    def _adicionar_alertas(self, resultado: ResultadoCargaPatronal, parametros: ParametrosEmpresa) -> None:
+        """Adiciona alertas e recomendações ao resultado."""
+        # Alerta sobre FAP alto
+        if resultado.fap_aplicado and resultado.fap_aplicado > Decimal('1.5'):
+            resultado.alertas.append(
+                f"⚠️ FAP ALTO ({resultado.fap_aplicado}): Recomenda-se investir em SST para reduzir o FAP e economizar no RAT."
+            )
+        
+        # Alerta sobre convênio não aplicado
+        if not parametros.possui_convenio_sistema_s and resultado.terceiros:
+            if any(e in resultado.terceiros.entidades for e in ["SENAI", "SENAC"]):
+                resultado.alertas.append(
+                    "💡 OPORTUNIDADE: Verifique se a empresa possui escola própria de aprendizagem. "
+                    "Se sim, pode firmar convênio com SENAI/SENAC e reduzir 0,5% da folha."
+                )
+        
+        # Alerta sobre reoneração
+        if parametros.status_desoneracao != StatusDesoneracao.NAO_DESONERADA:
+            ano = parametros.ano_calendario
+            if ano in ConstantesSistema.CRONOGRAMA_REONERACAO:
+                pct_cpp, _ = ConstantesSistema.CRONOGRAMA_REONERACAO[ano]
+                resultado.alertas.append(
+                    f"📅 REONERAÇÃO GRADUAL {ano}: CPP sendo recolhida a {pct_cpp*100:.0f}% de 20%. "
+                    f"Em 2028, retornará a 100%."
+                )
+    
+    def calcular_com_segregacao(self, parametros: ParametrosEmpresa) -> ResultadoCargaPatronal:
+        """
+        Calcula a Carga Patronal com segregação de CNAEs.
+        Aplica RAT/FAP específicos para cada CNAE.
+        """
+        if not parametros.folhas_por_cnae:
+            raise ValueError("Folhas por CNAE não informadas para segregação.")
+        
+        # Calcula cada CNAE separadamente
+        resultados_individuais = []
+        for folha_cnae in parametros.folhas_por_cnae:
+            # Cria parâmetros temporários para este CNAE
+            params_temp = ParametrosEmpresa(
+                cnpj=parametros.cnpj,
+                razao_social=parametros.razao_social,
+                regime_tributario=parametros.regime_tributario,
+                cnae_preponderante=folha_cnae.cnae,
+                fap_vigente=parametros.fap_vigente,
+                possui_convenio_sistema_s=parametros.possui_convenio_sistema_s,
+                entidade_convenio=parametros.entidade_convenio,
+                is_cebas=parametros.is_cebas,
+                status_desoneracao=parametros.status_desoneracao,
+                aliquota_cprb_original=parametros.aliquota_cprb_original,
+                ano_calendario=parametros.ano_calendario,
+                receita_bruta_periodo=parametros.receita_bruta_periodo,
+            )
+            
+            resultado = self.calcular(params_temp, folha_cnae.valor_folha)
+            resultados_individuais.append(resultado)
+        
+        # Consolida os resultados
+        return self._consolidar_segregacao(resultados_individuais, parametros)
+    
+    def _consolidar_segregacao(
+        self, 
+        resultados: List[ResultadoCargaPatronal], 
+        parametros_originais: ParametrosEmpresa
+    ) -> ResultadoCargaPatronal:
+        """Consolida resultados de múltiplos CNAEs."""
+        folha_total = sum(r.folha_total for r in resultados)
+        total_patronal = sum(r.total_patronal for r in resultados)
+        
+        # Soma componentes
+        cpp_total = sum(r.cpp.valor_devido for r in resultados if r.cpp)
+        rat_total = sum(r.rat.valor_devido for r in resultados if r.rat)
+        terceiros_total = sum(r.terceiros.total_terceiros for r in resultados if r.terceiros)
+        
+        percentual = (total_patronal / folha_total * 100) if folha_total > 0 else Decimal('0')
+        
+        return ResultadoCargaPatronal(
+            cnpj=parametros_originais.cnpj,
+            razao_social=parametros_originais.razao_social,
+            ano_calendario=parametros_originais.ano_calendario,
+            regime_tributario=parametros_originais.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros_originais.cnae_preponderante,
+            cpp=ResultadoComponente(
+                nome="CPP Total (Segregada)",
+                aliquota_aplicada=ConstantesSistema.ALIQUOTA_CPP_PADRAO,
+                base_calculo=folha_total,
+                valor_devido=cpp_total,
+                fundamento_legal="Art. 22, I, Lei 8.212/1991",
+            ) if cpp_total > 0 else None,
+            rat=ResultadoComponente(
+                nome="RAT Total (Segregado por CNAE)",
+                aliquota_aplicada=rat_total / folha_total if folha_total > 0 else Decimal('0'),
+                base_calculo=folha_total,
+                valor_devido=rat_total,
+                fundamento_legal="Art. 22, II, Lei 8.212/1991",
+                observacoes=["RAT calculado com segregação por CNAE - cada atividade com seu GR específico"],
+            ) if rat_total > 0 else None,
+            total_patronal=total_patronal,
+            percentual_total=percentual,
+            segregacao_aplicada=True,
+            observacoes_gerais=[
+                f"Cálculo realizado com segregação de {len(resultados)} CNAEs",
+                "Cada CNAE foi tributado com seu Grau de Risco específico",
+            ],
+        )
+
+
+# ============================================================================
+# SEÇÃO 8: MÓDULO DE CONSULTORIA (ROI EM SST)
+# ============================================================================
+
+class ConsultorSST:
+    """Módulo de consultoria para cálculo de ROI em Segurança do Trabalho."""
+    
+    def __init__(self, motor: MotorCargaPatronal):
+        self.motor = motor
+    
+    def simular_roi(
+        self,
+        parametros: ParametrosEmpresa,
+        folha_anual: Decimal,
+        fap_esperado: Decimal,
+        investimento_sst_anual: Decimal,
+    ) -> SimulacaoROI:
+        """
+        Simula o ROI de um investimento em SST.
+        
+        Args:
+            parametros: Parâmetros da empresa (com FAP atual).
+            folha_anual: Folha de pagamento anual.
+            fap_esperado: FAP esperado após investimento em SST.
+            investimento_sst_anual: Valor investido anualmente em SST.
+        
+        Returns:
+            SimulacaoROI com todos os cálculos.
+        """
+        if not parametros.fap_vigente:
+            raise ValueError("FAP atual não informado nos parâmetros.")
+        
+        fap_atual = parametros.fap_vigente.fap
+        folha_mensal = folha_anual / Decimal('12')
+        
+        # Calcula RAT atual
+        cnae_info = RepositorioCNAE.consultar_cnae(parametros.cnae_preponderante)
+        if not cnae_info:
+            raise ValueError(f"CNAE {parametros.cnae_preponderante} não encontrado.")
+        
+        rat_base = RepositorioCNAE.ALIQUOTAS_RAT[cnae_info.grau_risco]
+        
+        custo_rat_atual = folha_anual * (rat_base * fap_atual)
+        custo_rat_esperado = folha_anual * (rat_base * fap_esperado)
+        
+        economia_anual = custo_rat_atual - custo_rat_esperado
+        lucro_liquido = economia_anual - investimento_sst_anual
+        
+        roi = (lucro_liquido / investimento_sst_anual * 100) if investimento_sst_anual > 0 else Decimal('0')
+        payback = (investimento_sst_anual / (economia_anual / Decimal('12'))) if economia_anual > 0 else Decimal('999')
+        
+        viavel = lucro_liquido > 0
+        recomendacao = (
+            "✅ INVESTIMENTO VIÁVEL - ROI positivo. Recomenda-se prosseguir com o projeto de SST."
+            if viavel else
+            "❌ INVESTIMENTO INVIÁVEL - ROI negativo. Reavalie o escopo ou o valor do investimento."
+        )
+        
+        return SimulacaoROI(
+            fap_atual=fap_atual,
+            fap_esperado=fap_esperado,
+            folha_anual=folha_anual,
+            grau_risco=cnae_info.grau_risco,
+            investimento_sst_anual=investimento_sst_anual,
+            custo_rat_atual=custo_rat_atual,
+            custo_rat_esperado=custo_rat_esperado,
+            economia_tributaria_anual=economia_anual,
+            lucro_liquido_anual=lucro_liquido,
+            roi_percentual=roi.quantize(Decimal('0.01')),
+            payback_meses=payback.quantize(Decimal('0.01')),
+            viavel=viavel,
+            recomendacao=recomendacao,
+        )
+    
+    def gerar_relatorio_oportunidades(self, parametros: ParametrosEmpresa) -> Dict[str, Any]:
+        """Gera relatório de oportunidades de redução de custos."""
+        oportunidades = []
+        
+        # Oportunidade 1: Convênio Sistema S
+        if not parametros.possui_convenio_sistema_s:
+            cnae_info = RepositorioCNAE.consultar_cnae(parametros.cnae_preponderante)
+            if cnae_info and cnae_info.fpas in ["507", "515"]:
+                entidade_alvo = "SENAI" if cnae_info.fpas == "507" else "SENAC"
+                oportunidades.append({
+                    "tipo": "CONVENIO_SISTEMA_S",
+                    "entidade": entidade_alvo,
+                    "descricao": f"Firmar convênio com {entidade_alvo} (escola própria de aprendizagem)",
+                    "economia_potencial": "0,5% da folha de pagamento",
+                    "requisitos": [
+                        "Manter escola própria de aprendizagem reconhecida pelo MEC/MTE",
+                        "Oferecer cursos profissionalizantes para empregados e filhos",
+                        "Firmar convênio formal com o Sistema S",
+                    ],
+                })
+        
+        # Oportunidade 2: Redução de FAP via SST
+        if parametros.fap_vigente and parametros.fap_vigente.fap > Decimal('1.0'):
+            oportunidades.append({
+                "tipo": "REDUCAO_FAP",
+                "fap_atual": float(parametros.fap_vigente.fap),
+                "descricao": "Investir em Segurança do Trabalho para reduzir o FAP",
+                "economia_potencial": "Até 50% do RAT (se FAP cair de 2,0 para 1,0)",
+                "requisitos": [
+                    "Implementar programa robusto de SST",
+                    "Reduzir frequência e gravidade de acidentes",
+                    "Aguardar 2 anos para ver impacto no FAP (bienio de referência)",
+                ],
+            })
+        
+        # Oportunidade 3: Segregação de CNAEs
+        if len(parametros.cnaes_secundarios) > 0:
+            oportunidades.append({
+                "tipo": "SEGREGACAO_CNAE",
+                "descricao": "Segregar folha por CNAE para aplicar RAT específico",
+                "economia_potencial": "Variável (depende da diferença de GR entre CNAEs)",
+                "requisitos": [
+                    "Comprovar contabilmente a folha de cada atividade",
+                    "Vincular empregados a centros de custo específicos",
+                    "Manter escrituração contábil segregada",
+                ],
+            })
+        
+        return {
+            "cnpj": parametros.cnpj,
+            "razao_social": parametros.razao_social,
+            "oportunidades": oportunidades,
+            "total_oportunidades": len(oportunidades),
+        }
+
+
+# ============================================================================
+# SEÇÃO 9: GERADOR DE PAYLOADS eSocial
+# ============================================================================
+
+class GeradoreSocial:
+    """Gera payloads para eventos do eSocial."""
+    
+    @staticmethod
+    def gerar_s1005(parametros: ParametrosEmpresa) -> Dict[str, Any]:
+        """Gera payload do evento S-1005 (Tabela de Estabelecimentos)."""
+        cnae_info = RepositorioCNAE.consultar_cnae(parametros.cnae_preponderante)
+        if not cnae_info:
+            raise ValueError(f"CNAE {parametros.cnae_preponderante} não encontrado.")
+        
+        fap = parametros.fap_vigente.fap if parametros.fap_vigente else ConstantesSistema.FAP_NEUTRO
+        rat_ajustado = cnae_info.aliquota_rat * fap
+        
+        return {
+            "evento": "S-1005",
+            "ideEmpregador": {"tpInsc": 1, "nrInsc": parametros.cnpj},
+            "tpInsc": 1,
+            "nrInsc": parametros.cnpj,
+            "iniValid": f"{parametros.ano_calendario}-01",
+            "cnaePrep": parametros.cnae_preponderante,
+            "aliqRat": cnae_info.grau_risco,  # 1, 2 ou 3
+            "fap": float(fap.quantize(Decimal('0.0001'))),
+            "aliqRatAjust": float(rat_ajustado.quantize(Decimal('0.0001'))),
+            "procAdmJudRat": 1,  # 1=Sem processo; 2=Com processo suspensivo
+            "procAdmJudFap": 1,
+            "observacoes": f"FAP vigente conforme Dataprev. RAT ajustado: {rat_ajustado*100:.4f}%",
+        }
+    
+    @staticmethod
+    def gerar_s1280(resultado: ResultadoCargaPatronal) -> Dict[str, Any]:
+        """Gera payload do evento S-1280 (Informações de Terceiros)."""
+        if not resultado.terceiros:
+            return {"evento": "S-1280", "infoCPSubs": []}
+        
+        info_cpsubs = []
+        for entidade, comp in resultado.terceiros.entidades.items():
+            info_cpsubs.append({
+                "entidade": entidade,
+                "baseCalc": float(comp.base_calculo),
+                "vrCp": float(comp.valor_devido),
+                "aliq": float(comp.aliquota_aplicada * 100),
+            })
+        
+        return {
+            "evento": "S-1280",
+            "ideEmpregador": {"tpInsc": 1, "nrInsc": resultado.cnpj},
+            "infoCPSubs": info_cpsubs,
+            "totalTerceiros": float(resultado.terceiros.total_terceiros),
+        }
+
+
+# ============================================================================
+# SEÇÃO 10: EXEMPLOS DE USO E TESTES
+# ============================================================================
+
+def exemplo_1_industria_com_convenio():
+    """Exemplo 1: Indústria com convênio SENAI."""
+    print("=" * 80)
+    print("EXEMPLO 1: INDÚSTRIA METALÚRGICA (GR 3) COM CONVÊNIO SENAI")
+    print("=" * 80)
+    
+    # Configura FAP
+    repositorio_fap = RepositorioFAP()
+    fap_registro = FAPRegistro(
+        cnpj="12345678000195",
+        ano_calendario=2026,
+        fap=Decimal('0.8500'),
+        indicador_frequencia=Decimal('0.8'),
+        indicador_gravidade=Decimal('0.9'),
+        indicador_custo=Decimal('0.7'),
+    )
+    repositorio_fap.registrar(fap_registro)
+    
+    # Configura parâmetros
+    parametros = ParametrosEmpresa(
+        cnpj="12345678000195",
+        razao_social="Indústria Metalúrgica Exemplo LTDA",
+        regime_tributario=RegimeTributario.LUCRO_PRESUMIDO,
+        cnae_preponderante="2599300",  # Fabricação de produtos de metal
+        fap_vigente=fap_registro,
+        possui_convenio_sistema_s=True,
+        entidade_convenio="SENAI",
+        ano_calendario=2026,
+    )
+    
+    # Calcula
+    motor = MotorCargaPatronal()
+    resultado = motor.calcular(parametros, folha_pagamento=Decimal('100000'))
+    
+    # Exibe resultado
+    print(f"\n📊 RESULTADO DO CÁLCULO")
+    print(f"Empresa: {resultado.razao_social}")
+    print(f"Regime: {resultado.regime_tributario.value}")
+    print(f"CNAE: {resultado.cnae_preponderante}")
+    print(f"FAP Aplicado: {resultado.fap_aplicado}")
+    print(f"Folha de Pagamento: R$ {resultado.folha_total:,.2f}")
+    print(f"\n💰 COMPONENTES:")
+    print(f"  • CPP (20%): R$ {resultado.cpp.valor_devido:,.2f}")
+    print(f"  • RAT × FAP ({resultado.rat.aliquota_aplicada*100:.4f}%): R$ {resultado.rat.valor_devido:,.2f}")
+    print(f"  • Terceiros (FPAS {resultado.terceiros.fpas}): R$ {resultado.terceiros.total_terceiros:,.2f}")
+    for entidade, comp in resultado.terceiros.entidades.items():
+        print(f"      - {entidade}: {comp.aliquota_aplicada*100:.2f}% = R$ {comp.valor_devido:,.2f}")
+    print(f"\n🎯 TOTAL PATRONAL: R$ {resultado.total_patronal:,.2f} ({resultado.percentual_total:.2f}% da folha)")
+    
+    if resultado.alertas:
+        print(f"\n⚠️  ALERTAS:")
+        for alerta in resultado.alertas:
+            print(f"  {alerta}")
+
+
+def exemplo_2_servicos_sem_convenio():
+    """Exemplo 2: Empresa de serviços sem convênio."""
+    print("\n" + "=" * 80)
+    print("EXEMPLO 2: EMPRESA DE SOFTWARE (GR 2) SEM CONVÊNIO")
+    print("=" * 80)
+    
+    repositorio_fap = RepositorioFAP()
+    fap_registro = FAPRegistro(
+        cnpj="98765432000110",
+        ano_calendario=2026,
+        fap=Decimal('1.2000'),  # FAP ruim
+    )
+    repositorio_fap.registrar(fap_registro)
+    
+    parametros = ParametrosEmpresa(
+        cnpj="98765432000110",
+        razao_social="Tech Software LTDA",
+        regime_tributario=RegimeTributario.LUCRO_REAL,
+        cnae_preponderante="6201500",  # Desenvolvimento de software
+        fap_vigente=fap_registro,
+        possui_convenio_sistema_s=False,
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    resultado = motor.calcular(parametros, folha_pagamento=Decimal('50000'))
+    
+    print(f"\n📊 RESULTADO DO CÁLCULO")
+    print(f"Empresa: {resultado.razao_social}")
+    print(f"FAP Aplicado: {resultado.fap_aplicado} (⚠️ MALUS)")
+    print(f"Folha: R$ {resultado.folha_total:,.2f}")
+    print(f"\n💰 COMPONENTES:")
+    print(f"  • CPP: R$ {resultado.cpp.valor_devido:,.2f}")
+    print(f"  • RAT × FAP ({resultado.rat.aliquota_aplicada*100:.4f}%): R$ {resultado.rat.valor_devido:,.2f}")
+    print(f"  • Terceiros: R$ {resultado.terceiros.total_terceiros:,.2f}")
+    print(f"\n🎯 TOTAL: R$ {resultado.total_patronal:,.2f} ({resultado.percentual_total:.2f}%)")
+    
+    if resultado.alertas:
+        print(f"\n⚠️  ALERTAS:")
+        for alerta in resultado.alertas:
+            print(f"  {alerta}")
+
+
+def exemplo_3_simples_anexo_4():
+    """Exemplo 3: Simples Nacional Anexo IV."""
+    print("\n" + "=" * 80)
+    print("EXEMPLO 3: SIMPLES NACIONAL ANEXO IV (CONSTRUÇÃO)")
+    print("=" * 80)
+    
+    parametros = ParametrosEmpresa(
+        cnpj="11122233000144",
+        razao_social="Construtora Simples LTDA",
+        regime_tributario=RegimeTributario.SIMPLES_ANEXO_4,
+        cnae_preponderante="4120400",  # Construção de edifícios
+        fap_vigente=FAPRegistro(cnpj="11122233000144", ano_calendario=2026, fap=Decimal('1.0000')),
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    resultado = motor.calcular(parametros, folha_pagamento=Decimal('30000'))
+    
+    print(f"\n📊 RESULTADO")
+    print(f"Regime: {resultado.regime_tributario.value}")
+    print(f"Folha: R$ {resultado.folha_total:,.2f}")
+    print(f"CPP: R$ {resultado.cpp.valor_devido:,.2f}")
+    print(f"RAT: R$ {resultado.rat.valor_devido:,.2f}")
+    print(f"Terceiros: R$ {resultado.terceiros.total_terceiros:,.2f}")
+    print(f"TOTAL: R$ {resultado.total_patronal:,.2f} ({resultado.percentual_total:.2f}%)")
+    print(f"\n📝 OBSERVAÇÕES:")
+    for obs in resultado.observacoes_gerais:
+        print(f"  {obs}")
+
+
+def exemplo_4_desonerada_reoneracao_2026():
+    """Exemplo 4: Empresa desonerada em reoneração gradual 2026."""
+    print("\n" + "=" * 80)
+    print("EXEMPLO 4: EMPRESA DESONERADA (REONERAÇÃO 2026 - 50% CPP + 60% CPRB)")
+    print("=" * 80)
+    
+    parametros = ParametrosEmpresa(
+        cnpj="55566677000188",
+        razao_social="Transportadora Desonerada SA",
+        regime_tributario=RegimeTributario.LUCRO_REAL,
+        cnae_preponderante="4930200",  # Transporte rodoviário
+        fap_vigente=FAPRegistro(cnpj="55566677000188", ano_calendario=2026, fap=Decimal('0.9000')),
+        status_desoneracao=StatusDesoneracao.REONERACAO_2026,
+        aliquota_cprb_original=Decimal('0.025'),  # 2,5% (transporte)
+        receita_bruta_periodo=Decimal('500000'),
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    resultado = motor.calcular(parametros, folha_pagamento=Decimal('80000'))
+    
+    print(f"\n📊 RESULTADO")
+    print(f"Status: {resultado.regime_tributario.value} + Desonerada (Reoneração 2026)")
+    print(f"Folha: R$ {resultado.folha_total:,.2f}")
+    print(f"Receita Bruta: R$ {parametros.receita_bruta_periodo:,.2f}")
+    print(f"\n💰 COMPONENTES:")
+    print(f"  • CPP (50% de 20% = 10%): R$ {resultado.cpp.valor_devido:,.2f}")
+    print(f"  • RAT × FAP: R$ {resultado.rat.valor_devido:,.2f}")
+    print(f"  • Terceiros: R$ {resultado.terceiros.total_terceiros:,.2f}")
+    print(f"  • CPRB (60% de 2,5% = 1,5%): R$ {resultado.cprb.valor_devido:,.2f}")
+    print(f"\n🎯 TOTAL: R$ {resultado.total_patronal:,.2f}")
+    
+    if resultado.observacoes_gerais:
+        print(f"\n📝 OBSERVAÇÕES:")
+        for obs in resultado.observacoes_gerais:
+            print(f"  {obs}")
+
+
+def exemplo_5_simulacao_roi_sst():
+    """Exemplo 5: Simulação de ROI em SST."""
+    print("\n" + "=" * 80)
+    print("EXEMPLO 5: SIMULAÇÃO DE ROI EM SEGURANÇA DO TRABALHO")
+    print("=" * 80)
+    
+    parametros = ParametrosEmpresa(
+        cnpj="99988877000166",
+        razao_social="Indústria Acidentogênica LTDA",
+        regime_tributario=RegimeTributario.LUCRO_PRESUMIDO,
+        cnae_preponderante="1011200",  # Abate de reses (FRIGORÍFICO - GR 4)
+        fap_vigente=FAPRegistro(cnpj="99988877000166", ano_calendario=2026, fap=Decimal('1.8000')),
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    consultor = ConsultorSST(motor)
+    
+    # Simula investimento de R$ 200k/ano em SST para reduzir FAP de 1.8 para 0.9
+    simulacao = consultor.simular_roi(
+        parametros=parametros,
+        folha_anual=Decimal('6000000'),  # R$ 500k/mês × 12
+        fap_esperado=Decimal('0.9000'),
+        investimento_sst_anual=Decimal('200000'),
+    )
+    
+    print(f"\n📊 CENÁRIO ATUAL")
+    print(f"  • FAP Atual: {simulacao.fap_atual} (⚠️ MALUS ALTO)")
+    print(f"  • Grau de Risco: {simulacao.grau_risco} (RAT base 3%)")
+    print(f"  • Custo Anual do RAT: R$ {simulacao.custo_rat_atual:,.2f}")
+    
+    print(f"\n🎯 CENÁRIO ESPERADO (após investimento em SST)")
+    print(f"  • FAP Esperado: {simulacao.fap_esperado} (✅ BÔNUS)")
+    print(f"  • Custo Anual do RAT: R$ {simulacao.custo_rat_esperado:,.2f}")
+    
+    print(f"\n💰 ANÁLISE FINANCEIRA")
+    print(f"  • Investimento Anual em SST: R$ {simulacao.investimento_sst_anual:,.2f}")
+    print(f"  • Economia Tributária Anual: R$ {simulacao.economia_tributaria_anual:,.2f}")
+    print(f"  • Lucro Líquido Anual: R$ {simulacao.lucro_liquido_anual:,.2f}")
+    print(f"  • ROI: {simulacao.roi_percentual}%")
+    print(f"  • Payback: {simulacao.payback_meses} meses")
+    
+    print(f"\n{simulacao.recomendacao}")
+
+
+def exemplo_6_segregacao_cnaes():
+    """Exemplo 6: Segregação de CNAEs."""
+    print("\n" + "=" * 80)
+    print("EXEMPLO 6: SEGREGAÇÃO DE CNAEs (INDÚSTRIA + VAREJO)")
+    print("=" * 80)
+    
+    parametros = ParametrosEmpresa(
+        cnpj="44455566000177",
+        razao_social="Indústria e Varejo Integrado LTDA",
+        regime_tributario=RegimeTributario.LUCRO_REAL,
+        cnae_preponderante="2599300",  # Fabricação (GR 3)
+        cnaes_secundarios=["4711300"],  # Comércio varejista (GR 1)
+        fap_vigente=FAPRegistro(cnpj="44455566000177", ano_calendario=2026, fap=Decimal('1.0000')),
+        folhas_por_cnae=[
+            FolhaPorCNAE(cnae="2599300", valor_folha=Decimal('60000'), quantidade_vinculos=15, centro_custo="INDUSTRIA"),
+            FolhaPorCNAE(cnae="4711300", valor_folha=Decimal('40000'), quantidade_vinculos=10, centro_custo="VAREJO"),
+        ],
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    resultado = motor.calcular_com_segregacao(parametros)
+    
+    print(f"\n📊 RESULTADO COM SEGREGAÇÃO")
+    print(f"Folha Total: R$ {resultado.folha_total:,.2f}")
+    print(f"  • Indústria (GR 3 - RAT 2%): R$ 60.000,00")
+    print(f"  • Varejo (GR 1 - RAT 1%): R$ 40.000,00")
+    print(f"\n💰 COMPONENTES:")
+    print(f"  • CPP Total: R$ {resultado.cpp.valor_devido:,.2f}")
+    print(f"  • RAT Total (Segregado): R$ {resultado.rat.valor_devido:,.2f}")
+    print(f"    - Indústria: R$ {Decimal('60000') * Decimal('0.02'):,.2f}")
+    print(f"    - Varejo: R$ {Decimal('40000') * Decimal('0.01'):,.2f}")
+    print(f"  • Terceiros: R$ {resultado.terceiros.total_terceiros:,.2f}")
+    print(f"\n🎯 TOTAL: R$ {resultado.total_patronal:,.2f} ({resultado.percentual_total:.2f}%)")
+    
+    print(f"\n📝 OBSERVAÇÕES:")
+    for obs in resultado.observacoes_gerais:
+        print(f"  {obs}")
+
+
+def exemplo_7_relatorio_oportunidades():
+    """Exemplo 7: Relatório de oportunidades de redução de custos."""
+    print("\n" + "=" * 80)
+    print("EXEMPLO 7: RELATÓRIO DE OPORTUNIDADES DE REDUÇÃO DE CUSTOS")
+    print("=" * 80)
+    
+    parametros = ParametrosEmpresa(
+        cnpj="77788899000155",
+        razao_social="Empresa com Oportunidades LTDA",
+        regime_tributario=RegimeTributario.LUCRO_PRESUMIDO,
+        cnae_preponderante="2599300",  # Indústria (FPAS 507)
+        cnaes_secundarios=["4711300"],
+        fap_vigente=FAPRegistro(cnpj="77788899000155", ano_calendario=2026, fap=Decimal('1.5000')),
+        possui_convenio_sistema_s=False,
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    consultor = ConsultorSST(motor)
+    relatorio = consultor.gerar_relatorio_oportunidades(parametros)
+    
+    print(f"\n📋 RELATÓRIO DE OPORTUNIDADES")
+    print(f"Empresa: {relatorio['razao_social']}")
+    print(f"Total de Oportunidades Identificadas: {relatorio['total_oportunidades']}")
+    
+    for i, op in enumerate(relatorio['oportunidades'], 1):
+        print(f"\n💡 OPORTUNIDADE {i}: {op['tipo']}")
+        print(f"  Descrição: {op['descricao']}")
+        print(f"  Economia Potencial: {op['economia_potencial']}")
+        print(f"  Requisitos:")
+        for req in op['requisitos']:
+            print(f"    • {req}")
+
+
+def exemplo_8_payload_esocial():
+    """Exemplo 8: Geração de payload para eSocial."""
+    print("\n" + "=" * 80)
+    print("EXEMPLO 8: GERAÇÃO DE PAYLOAD eSocial (S-1005 e S-1280)")
+    print("=" * 80)
+    
+    parametros = ParametrosEmpresa(
+        cnpj="12345678000195",
+        razao_social="Empresa Exemplo LTDA",
+        regime_tributario=RegimeTributario.LUCRO_PRESUMIDO,
+        cnae_preponderante="2599300",
+        fap_vigente=FAPRegistro(cnpj="12345678000195", ano_calendario=2026, fap=Decimal('0.8500')),
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    resultado = motor.calcular(parametros, folha_pagamento=Decimal('100000'))
+    
+    # Gera payloads
+    gerador = GeradoreSocial()
+    s1005 = gerador.gerar_s1005(parametros)
+    s1280 = gerador.gerar_s1280(resultado)
+    
+    print(f"\n📤 EVENTO S-1005 (Tabela de Estabelecimentos)")
+    print(json.dumps(s1005, indent=2, ensure_ascii=False))
+    
+    print(f"\n📤 EVENTO S-1280 (Informações de Terceiros)")
+    print(json.dumps(s1280, indent=2, ensure_ascii=False))
+
+
+# ============================================================================
+# MAIN - EXECUÇÃO DOS EXEMPLOS
+# ============================================================================
+
+if __name__ == "__main__":
+    print("\n" + "=" * 80)
+    print("MOTOR UNIFICADO DE CARGA PATRONAL - DEMONSTRAÇÃO COMPLETA")
+    print("=" * 80)
+    
+    try:
+        exemplo_1_industria_com_convenio()
+        exemplo_2_servicos_sem_convenio()
+        exemplo_3_simples_anexo_4()
+        exemplo_4_desonerada_reoneracao_2026()
+        exemplo_5_simulacao_roi_sst()
+        exemplo_6_segregacao_cnaes()
+        exemplo_7_relatorio_oportunidades()
+        exemplo_8_payload_esocial()
+        
+        print("\n" + "=" * 80)
+        print("✅ TODOS OS EXEMPLOS EXECUTADOS COM SUCESSO!")
+        print("=" * 80)
+        
+    except Exception as e:
+        print(f"\n❌ ERRO NA EXECUÇÃO: {str(e)}")
+        import traceback
+        traceback.print_exc()
+</code>
+</pre>
+</div>
+
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,656 @@
+{% extends 'dpessoal/inicio/SegurancaMedicina/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+<h1>
+			Equipamento de Prote&ccedil;&atilde;o Individual (EPI): Guia T&eacute;cnico e Conformidade Legal</h1>
+		<blockquote>
+			<p>
+				<strong>Nota t&eacute;cnica:</strong> Esta apostila fornece um guia completo sobre Equipamentos de Prote&ccedil;&atilde;o Individual (EPIs), abordando defini&ccedil;&atilde;o, import&acirc;ncia, obriga&ccedil;&otilde;es das partes, processo de consulta do Certificado de Aprova&ccedil;&atilde;o (CA) e implica&ccedil;&otilde;es para conformidade trabalhista e previdenci&aacute;ria.</p>
+		</blockquote>
+		<h2>
+			1. Conceito Legal de EPI (NR-6)</h2>
+		<p>
+			<strong>Equipamento de Prote&ccedil;&atilde;o Individual (EPI)</strong> &eacute; todo dispositivo ou produto de uso individual utilizado pelo trabalhador, destinado &agrave; prote&ccedil;&atilde;o de riscos suscet&iacute;veis de amea&ccedil;ar a seguran&ccedil;a e a sa&uacute;de no trabalho.</p>
+		<h3>
+			1.1. Caracter&iacute;sticas Essenciais</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Elemento</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Uso individual</strong></td>
+					<td>
+						Destinado a um &uacute;nico trabalhador, com ajuste personalizado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Finalidade preventiva</strong></td>
+					<td>
+						Proteger contra riscos f&iacute;sicos, qu&iacute;micos, biol&oacute;gicos, ergon&ocirc;micos ou de acidentes</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Certifica&ccedil;&atilde;o obrigat&oacute;ria</strong></td>
+					<td>
+						Deve possuir Certificado de Aprova&ccedil;&atilde;o (CA) v&aacute;lido emitido pelo &oacute;rg&atilde;o competente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Complementaridade</strong></td>
+					<td>
+						Substitui ou complementa medidas de prote&ccedil;&atilde;o coletiva quando estas forem invi&aacute;veis</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Obrigatoriedade do Uso de EPI</h2>
+		<h3>
+			2.1. Hip&oacute;teses de Exig&ecirc;ncia Legal</h3>
+		<p>
+			O uso de EPI &eacute; obrigat&oacute;rio quando:</p>
+		<ul>
+			<li>
+				As medidas de prote&ccedil;&atilde;o coletiva forem tecnicamente invi&aacute;veis ou insuficientes</li>
+			<li>
+				Estiverem em fase de estudo, planejamento ou implanta&ccedil;&atilde;o de medidas coletivas</li>
+			<li>
+				For necess&aacute;ria prote&ccedil;&atilde;o complementar ou emergencial durante interven&ccedil;&otilde;es</li>
+			<li>
+				Exigido por Norma Regulamentadora espec&iacute;fica (ex: NR-18 para constru&ccedil;&atilde;o civil)</li>
+		</ul>
+		<h3>
+			2.2. Setores com Exig&ecirc;ncia Refor&ccedil;ada</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Setor</th>
+					<th>
+						EPIs T&iacute;picos</th>
+					<th>
+						NR Aplic&aacute;vel</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Constru&ccedil;&atilde;o Civil</strong></td>
+					<td>
+						Capacete, cinto de seguran&ccedil;a, botina, &oacute;culos, protetor auricular</td>
+					<td>
+						NR-18, NR-6</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Ind&uacute;stria Qu&iacute;mica</strong></td>
+					<td>
+						M&aacute;scara respirat&oacute;ria, luvas nitr&iacute;licas, avental imperme&aacute;vel</td>
+					<td>
+						NR-15, NR-6</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Sa&uacute;de/Hospitalar</strong></td>
+					<td>
+						Luvas de procedimento, m&aacute;scara N95, &oacute;culos de prote&ccedil;&atilde;o, avental</td>
+					<td>
+						NR-32, NR-6</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Agropecu&aacute;ria</strong></td>
+					<td>
+						Botas de borracha, luvas, protetor solar, repelente</td>
+					<td>
+						NR-31, NR-6</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Escrit&oacute;rio/Administrativo</strong></td>
+					<td>
+						&Oacute;culos para telas, apoio para punho (ergonomia)</td>
+					<td>
+						NR-17, NR-6 (quando aplic&aacute;vel)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. Certificado de Aprova&ccedil;&atilde;o (CA)</h2>
+		<h3>
+			3.1. Conceito e Finalidade</h3>
+		<p>
+			O <strong>Certificado de Aprova&ccedil;&atilde;o (CA)</strong> &eacute; documento emitido pelo Minist&eacute;rio do Trabalho e Emprego que atesta que o EPI foi submetido a ensaios t&eacute;cnicos e aprovado para comercializa&ccedil;&atilde;o e uso no Brasil.</p>
+		<h3>
+			3.2. Requisitos de Validade</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Requisito</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Emiss&atilde;o pelo &oacute;rg&atilde;o competente</strong></td>
+					<td>
+						CA deve ser emitido pelo MTE ou entidade credenciada</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Validade temporal</strong></td>
+					<td>
+						CA possui prazo de vig&ecirc;ncia; uso de EPI com CA vencido &eacute; irregular</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Especifica&ccedil;&atilde;o do risco protegido</strong></td>
+					<td>
+						CA deve indicar claramente contra quais riscos o EPI oferece prote&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Identifica&ccedil;&atilde;o do fabricante/importador</strong></td>
+					<td>
+						Raz&atilde;o social, CNPJ e endere&ccedil;o devem constar no certificado</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			3.3. Consulta de CA: Passo a Passo</h3>
+		<ol>
+			<li>
+				Acesse o sistema CAEPI: <code>http://caepi.mte.gov.br/internet/consultacainternet.aspx</code></li>
+			<li>
+				Insira o n&uacute;mero do CA do EPI que deseja consultar</li>
+			<li>
+				Clique em &quot;Consultar&quot;</li>
+			<li>
+				Clique no &iacute;cone para visualizar o CA</li>
+			<li>
+				Uma nova janela ser&aacute; aberta com o Certificado de Aprova&ccedil;&atilde;o</li>
+			<li>
+				Clique no &iacute;cone para fazer o download do certificado em formato PDF</li>
+			<li>
+				Imprima o certificado e mantenha-o na empresa para apresenta&ccedil;&atilde;o em caso de fiscaliza&ccedil;&atilde;o</li>
+		</ol>
+		<blockquote>
+			<p>
+				<strong>Aten&ccedil;&atilde;o:</strong> A consulta e valida&ccedil;&atilde;o do CA devem ser registradas no sistema de gest&atilde;o da empresa, com data, usu&aacute;rio respons&aacute;vel e link para o certificado digitalizado.</p>
+		</blockquote>
+		<h2>
+			4. Obriga&ccedil;&otilde;es do Empregador (Art. 166, CLT + NR-6)</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Obriga&ccedil;&atilde;o</th>
+					<th>
+						Descri&ccedil;&atilde;o T&eacute;cnica</th>
+					<th>
+						Consequ&ecirc;ncia do Descumprimento</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Aquisi&ccedil;&atilde;o do EPI adequado</strong></td>
+					<td>
+						Selecionar equipamento compat&iacute;vel com o risco identificado no PGR/LTCAT</td>
+					<td>
+						Responsabilidade civil e criminal em caso de acidente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Fornecimento gratuito</strong></td>
+					<td>
+						Entregar EPI sem &ocirc;nus ao trabalhador, em perfeito estado</td>
+					<td>
+						Multa administrativa + a&ccedil;&atilde;o trabalhista por danos materiais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Exigir o uso</strong></td>
+					<td>
+						Fiscalizar e aplicar medidas disciplinares em caso de recusa injustificada</td>
+					<td>
+						Corresponsabilidade em acidente por omiss&atilde;o de fiscaliza&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Orientar e treinar</strong></td>
+					<td>
+						Capacitar sobre uso correto, guarda, conserva&ccedil;&atilde;o e limita&ccedil;&otilde;es do EPI</td>
+					<td>
+						Nulidade de justa causa por recusa de uso sem treinamento pr&eacute;vio</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Substituir quando danificado</strong></td>
+					<td>
+						Trocar imediatamente EPI extraviado, avariado ou com CA vencido</td>
+					<td>
+						Autua&ccedil;&atilde;o do MTE + passivo por exposi&ccedil;&atilde;o a risco n&atilde;o protegido</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Higieniza&ccedil;&atilde;o e manuten&ccedil;&atilde;o</strong></td>
+					<td>
+						Estabelecer rotina de limpeza, desinfec&ccedil;&atilde;o e inspe&ccedil;&atilde;o peri&oacute;dica</td>
+					<td>
+						Risco de contamina&ccedil;&atilde;o cruzada + responsabilidade por doen&ccedil;a ocupacional</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Comunicar irregularidades</strong></td>
+					<td>
+						Informar ao MTE defeitos de fabrica&ccedil;&atilde;o ou n&atilde;o conformidade do EPI</td>
+					<td>
+						Multa por omiss&atilde;o de comunica&ccedil;&atilde;o obrigat&oacute;ria</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Registrar a entrega</strong></td>
+					<td>
+						Manter ficha ou sistema digital com assinatura do empregado e data</td>
+					<td>
+						&Ocirc;nus da prova invertido em a&ccedil;&atilde;o trabalhista (S&uacute;mula 338, TST)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Descarte ambientalmente correto</strong></td>
+					<td>
+						Seguir normas de res&iacute;duos s&oacute;lidos para EPIs contaminados ou inserv&iacute;veis</td>
+					<td>
+						Multa ambiental + responsabilidade por dano ecol&oacute;gico</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. Obriga&ccedil;&otilde;es do Empregado (Art. 167, CLT + NR-6)</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Obriga&ccedil;&atilde;o</th>
+					<th>
+						Descri&ccedil;&atilde;o T&eacute;cnica</th>
+					<th>
+						Consequ&ecirc;ncia do Descumprimento</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Usar o EPI fornecido</strong></td>
+					<td>
+						Utilizar o equipamento durante toda a exposi&ccedil;&atilde;o ao risco</td>
+					<td>
+						Advert&ecirc;ncia, suspens&atilde;o ou justa causa por recusa reiterada</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Uso conforme finalidade</strong></td>
+					<td>
+						N&atilde;o adaptar ou modificar o EPI para uso diverso do previsto</td>
+					<td>
+						Responsabiliza&ccedil;&atilde;o por dano pr&oacute;prio ou de terceiros</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Guarda e conserva&ccedil;&atilde;o</strong></td>
+					<td>
+						Armazenar em local adequado, limpar e inspecionar regularmente</td>
+					<td>
+						Desconto em folha por dano culposo ao equipamento (Art. 462, CLT)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Comunicar altera&ccedil;&otilde;es</strong></td>
+					<td>
+						Informar imediatamente qualquer defeito, desgaste ou perda do EPI</td>
+					<td>
+						Corresponsabilidade se omitir informa&ccedil;&atilde;o que agrave risco</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. Registro de Entrega de EPI: Requisitos para Validade Probat&oacute;ria</h2>
+		<p>
+			Para fins de defesa em fiscaliza&ccedil;&atilde;o ou a&ccedil;&atilde;o trabalhista, o registro de entrega do EPI deve conter:</p>
+		<ul>
+			<li>
+				Nome completo e CPF do empregado</li>
+			<li>
+				Descri&ccedil;&atilde;o detalhada do EPI (marca, modelo, CA, quantidade)</li>
+			<li>
+				Data da entrega e previs&atilde;o de troca</li>
+			<li>
+				Assinatura do empregado (f&iacute;sica ou digital com certificado ICP-Brasil)</li>
+			<li>
+				Nome e assinatura do respons&aacute;vel pela entrega</li>
+			<li>
+				Vinculo com o treinamento realizado (data, conte&uacute;do, instrutor)</li>
+		</ul>
+		<blockquote>
+			<p>
+				<strong>Jurisprud&ecirc;ncia (S&uacute;mula 338, TST):</strong> Em caso de aus&ecirc;ncia de registro de entrega de EPI, presume-se que o empregador n&atilde;o cumpriu a obriga&ccedil;&atilde;o, invertendo-se o &ocirc;nus da prova em favor do empregado.</p>
+		</blockquote>
+		<h2>
+			7. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>EPI com CA vencido ou inexistente</strong></td>
+					<td>
+						Validar CA no cadastro do produto via integra&ccedil;&atilde;o com API do CAEPI; bloquear uso se inv&aacute;lido</td>
+					<td>
+						Autua&ccedil;&atilde;o do MTE + nulidade de prote&ccedil;&atilde;o + responsabilidade em acidente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Entrega de EPI sem registro assinado</strong></td>
+					<td>
+						Exigir assinatura digital ou upload de ficha f&iacute;sica antes de considerar entrega conclu&iacute;da</td>
+					<td>
+						Presun&ccedil;&atilde;o de n&atilde;o entrega + condena&ccedil;&atilde;o em danos materiais e morais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Treinamento n&atilde;o vinculado ao EPI</strong></td>
+					<td>
+						Parametrizar obrigatoriedade de conclus&atilde;o de treinamento antes de liberar registro de entrega</td>
+					<td>
+						Nulidade de justa causa por recusa de uso + multa por descumprimento da NR-6</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Prazo de troca n&atilde;o monitorado</strong></td>
+					<td>
+						Alerta sist&ecirc;mico 15 dias antes do vencimento do prazo de substitui&ccedil;&atilde;o do EPI</td>
+					<td>
+						Uso de EPI degradado + exposi&ccedil;&atilde;o a risco n&atilde;o protegido + passivo trabalhista</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Recusa de uso n&atilde;o documentada</strong></td>
+					<td>
+						M&oacute;dulo de registro de ocorr&ecirc;ncias com notifica&ccedil;&atilde;o formal ao empregado e arquivamento de provas</td>
+					<td>
+						Dificuldade de comprovar justa causa + risco de revers&atilde;o judicial da dispensa</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. Regra de Neg&oacute;cio para Gest&atilde;o de EPI no ERP (Exemplo Conceitual)</h2>
+		<pre>
+<code># Exemplo de l&oacute;gica para valida&ccedil;&atilde;o e controle de EPI no ERP
+class GestaoEPI:
+    
+    def validar_ca_epi(self, numero_ca, data_consulta=None):
+        &quot;&quot;&quot;
+        Valida se o CA do EPI est&aacute; ativo e regular no sistema do MTE.
+        Retorna dicion&aacute;rio com status e detalhes do certificado.
+        &quot;&quot;&quot;
+        if data_consulta is None:
+            data_consulta = date.today()
+        
+        # Integra&ccedil;&atilde;o com API do CAEPI (simulada)
+        resultado = consultar_api_caepi(numero_ca)
+        
+        if not resultado:
+            return {&quot;valido&quot;: False, &quot;motivo&quot;: &quot;CA n&atilde;o encontrado no sistema MTE&quot;}
+        
+        if resultado[&#39;data_validade&#39;] &lt; data_consulta:
+            return {&quot;valido&quot;: False, &quot;motivo&quot;: f&quot;CA vencido em {resultado[&#39;data_validade&#39;]}&quot;}
+        
+        return {
+            &quot;valido&quot;: True,
+            &quot;fabricante&quot;: resultado[&#39;fabricante&#39;],
+            &quot;risco_protegido&quot;: resultado[&#39;riscos&#39;],
+            &quot;data_validade&quot;: resultado[&#39;data_validade&#39;]
+        }
+    
+    def registrar_entrega_epi(self, empregado_id, epi_id, quantidade, responsavel_entrega):
+        &quot;&quot;&quot;
+        Registra a entrega de EPI ao empregado com validade probat&oacute;ria.
+        Exige assinatura digital ou upload de ficha f&iacute;sica.
+        &quot;&quot;&quot;
+        epi = EPI.objects.get(id=epi_id)
+        validacao_ca = self.validar_ca_epi(epi.numero_ca)
+        
+        if not validacao_ca[&#39;valido&#39;]:
+            return {
+                &quot;sucesso&quot;: False,
+                &quot;erro&quot;: f&quot;EPI com CA inv&aacute;lido: {validacao_ca[&#39;motivo&#39;]}&quot;
+            }
+        
+        # Criar registro de entrega
+        entrega = EntregaEPI.objects.create(
+            empregado_id=empregado_id,
+            epi=epi,
+            quantidade=quantidade,
+            data_entrega=date.today(),
+            data_troca_prevista=self.calcular_data_troca(epi),
+            responsavel_entrega=responsavel_entrega,
+            ca_validado=validacao_ca
+        )
+        
+        # Exigir assinatura digital
+        if not entrega.assinatura_digital:
+            return {
+                &quot;sucesso&quot;: False,
+                &quot;erro&quot;: &quot;Assinatura digital obrigat&oacute;ria para validar entrega&quot;
+            }
+        
+        # Vincular ao treinamento correspondente
+        if not empregado.tem_treinamento_concluido(epi.tipo_risco):
+            return {
+                &quot;sucesso&quot;: False,
+                &quot;erro&quot;: &quot;Empregado deve concluir treinamento antes de receber EPI&quot;
+            }
+        
+        return {&quot;sucesso&quot;: True, &quot;entrega_id&quot;: entrega.id}
+    
+    def calcular_data_troca(self, epi):
+        &quot;&quot;&quot;
+        Calcula data prevista para troca do EPI conforme fabricante e uso.
+        &quot;&quot;&quot;
+        from datetime import timedelta
+        # Exemplo: luvas nitr&iacute;licas = 30 dias; capacete = 24 meses
+        prazos_troca = {
+            &quot;luva_nitrilica&quot;: 30,
+            &quot;mascara_pff2&quot;: 7,
+            &quot;capacete&quot;: 730,
+            &quot;botina_seguranca&quot;: 365,
+            &quot;oculos_protecao&quot;: 180
+        }
+        dias = prazos_troca.get(epi.tipo, 90)  # padr&atilde;o 90 dias
+        return date.today() + timedelta(days=dias)
+    
+    def gerar_alertas_troca(self, dias_antecedencia=15):
+        &quot;&quot;&quot;
+        Gera lista de EPIs com troca prevista nos pr&oacute;ximos X dias.
+        &quot;&quot;&quot;
+        from datetime import timedelta
+        data_limite = date.today() + timedelta(days=dias_antecedencia)
+        
+        alertas = EntregaEPI.objects.filter(
+            data_troca_prevista__lte=data_limite,
+            data_troca_realizada__isnull=True,
+            ativo=True
+        ).select_related(&#39;empregado&#39;, &#39;epi&#39;)
+        
+        return [
+            {
+                &quot;empregado&quot;: e.empregado.nome,
+                &quot;epi&quot;: e.epi.descricao,
+                &quot;data_troca&quot;: e.data_troca_prevista,
+                &quot;urgencia&quot;: &quot;ALTA&quot; if e.data_troca_prevista &lt;= date.today() else &quot;MEDIA&quot;
+            }
+            for e in alertas
+        ]</code></pre>
+		<h2>
+			9. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CLT:</strong> Arts. 166 e 167 (obriga&ccedil;&otilde;es relativas a EPI), Art. 157 (deveres do empregador em seguran&ccedil;a)</li>
+			<li>
+				<strong>Lei 6.514/1977:</strong> Altera Cap&iacute;tulo V do T&iacute;tulo II da CLT (seguran&ccedil;a e medicina do trabalho)</li>
+			<li>
+				<strong>Decreto-Lei 5.452/1943:</strong> Consolida&ccedil;&atilde;o das Leis do Trabalho</li>
+			<li>
+				<strong>NR-6:</strong> Equipamento de Prote&ccedil;&atilde;o Individual (Portaria MTE 3.214/1978 e atualiza&ccedil;&otilde;es)</li>
+			<li>
+				<strong>Portaria MTE 25/2023:</strong> Atualiza procedimentos para emiss&atilde;o e consulta de CA</li>
+			<li>
+				<strong>S&uacute;mula 338, TST:</strong> &Ocirc;nus da prova quanto ao fornecimento de EPI</li>
+			<li>
+				<strong>OJ 394, SDI-1, TST:</strong> Validade do registro de entrega de EPI para fins de justa causa</li>
+		</ul>
+		<h2>
+			10. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Finalidade</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CAEPI (Consulta de CA)</strong></td>
+					<td>
+						Validar Certificado de Aprova&ccedil;&atilde;o de EPI</td>
+					<td>
+						http://caepi.mte.gov.br/internet/consultacainternet.aspx</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>NR-6 Atualizada</strong></td>
+					<td>
+						Acessar texto integral da Norma Regulamentadora</td>
+					<td>
+						https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-6-nr-6</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei 6.514/1977</strong></td>
+					<td>
+						Base legal das normas de seguran&ccedil;a do trabalho</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/LEIS/L6514.htm</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT Consolidada</strong></td>
+					<td>
+						Consultar Arts. 166-167 e dispositivos correlatos</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			11. S&iacute;ntese Operacional para Departamentos Pessoal e Cont&aacute;bil</h2>
+		<blockquote>
+			<p>
+				A gest&atilde;o de EPI &eacute; um dos pontos de maior exposi&ccedil;&atilde;o a passivos trabalhistas e autua&ccedil;&otilde;es do MTE. Para escrit&oacute;rios de contabilidade e ERPs SaaS, recomenda-se: (i) integrar valida&ccedil;&atilde;o autom&aacute;tica de CA via API do CAEPI no cadastro de produtos; (ii) implementar fluxo de entrega com assinatura digital e v&iacute;nculo obrigat&oacute;rio a treinamento; (iii) parametrizar alertas de troca conforme tipo de EPI e intensidade de uso; (iv) gerar relat&oacute;rios de conformidade para auditoria interna e defesa trabalhista; e (v) manter hist&oacute;rico imut&aacute;vel de entregas, treinamentos e ocorr&ecirc;ncias. A automa&ccedil;&atilde;o dessas rotinas reduz acidentes, mitiga riscos de justa causa question&aacute;vel e agrega valor consultivo ao servi&ccedil;o cont&aacute;bil.</p>
+		</blockquote>
+		<h2>
+			12. Fluxograma Decis&oacute;rio: Entrega e Controle de EPI</h2>
+		<pre>
+<code>IN&Iacute;CIO: Solicita&ccedil;&atilde;o de EPI para empregado
+│
+├─► EPI possui CA v&aacute;lido consultado no sistema MTE?
+│   │
+│   ├─► N&Atilde;O &rarr; Bloquear entrega; exigir regulariza&ccedil;&atilde;o com fornecedor
+│   │
+│   └─► SIM &rarr; Verificar se empregado concluiu treinamento espec&iacute;fico
+│       │
+│       ├─► N&Atilde;O &rarr; Agendar treinamento; suspender entrega at&eacute; conclus&atilde;o
+│       │
+│       └─► SIM &rarr; Gerar termo de entrega com:
+│           ├─► Dados do empregado e EPI (marca, modelo, CA, quantidade)
+│           ├─► Data de entrega e previs&atilde;o de troca
+│           ├─► Instru&ccedil;&otilde;es de uso, guarda e conserva&ccedil;&atilde;o
+│           └─► Campo para assinatura digital ou upload de ficha f&iacute;sica
+│           │
+│           ├─► Assinatura v&aacute;lida registrada?
+│           │   ├─► SIM &rarr; Atualizar estoque; vincular entrega ao perfil do empregado
+│           │   └─► N&Atilde;O &rarr; Manter pend&ecirc;ncia; notificar respons&aacute;vel
+│           │
+│           └─► Programar alertas:
+│               ├─► 15 dias antes da troca prevista
+│               ├─► Imediato se CA do EPI vencer
+│               └─► Ap&oacute;s acidente ou dano reportado
+│
+├─► Empregado recusa uso do EPI?
+│   │
+│   ├─► SIM &rarr; Registrar ocorr&ecirc;ncia formal:
+│   │   ├─► Notifica&ccedil;&atilde;o por escrito com ci&ecirc;ncia do empregado
+│   │   ├─► Aplica&ccedil;&atilde;o gradativa de medidas disciplinares
+│   │   └─► Arquivar provas para eventual justa causa
+│   │
+│   └─► N&Atilde;O &rarr; Monitorar conformidade via:
+│       ├─► Inspe&ccedil;&otilde;es peri&oacute;dicas do SESMT/CIPA
+│       ├─► Relatos de supervisores
+│       └─► Autoavalia&ccedil;&atilde;o do empregado (opcional)
+│
+└─► Gerar relat&oacute;rio mensal de conformidade:
+    ├─► EPIs entregues x em estoque
+    ├─► Treinamentos conclu&iacute;dos x pendentes
+    ├─► Alertas de troca vencidos x resolvidos
+    └─► Ocorr&ecirc;ncias de recusa ou dano
+    │
+    └─► Integrar ao eSocial (eventos S-2210, S-2220) e ao PGR/PCMSO</code></pre>
+		<h2>
+			13. Conclus&atilde;o</h2>
+		<p>
+			O EPI &eacute; fundamental para a prote&ccedil;&atilde;o da sa&uacute;de e seguran&ccedil;a do trabalhador. Empregadores e empregados t&ecirc;m responsabilidades distintas e complementares para garantir:</p>
+		<ul>
+			<li>
+				O uso correto e a conserva&ccedil;&atilde;o adequada dos EPIs</li>
+			<li>
+				A verifica&ccedil;&atilde;o sistem&aacute;tica da validade do Certificado de Aprova&ccedil;&atilde;o</li>
+			<li>
+				O registro probat&oacute;rio de todas as etapas do ciclo de vida do EPI</li>
+			<li>
+				A integra&ccedil;&atilde;o entre gest&atilde;o de SST, Departamento Pessoal e conformidade legal</li>
+		</ul>
+		<blockquote>
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas do Simples Nacional, a parametriza&ccedil;&atilde;o dessas rotinas no ERP SaaS transforma uma obriga&ccedil;&atilde;o legal em diferencial competitivo: reduz passivos, evita autua&ccedil;&otilde;es e demonstra maturidade em governan&ccedil;a trabalhista.</p>
+		</blockquote>
+</div>
+
+{% endblock titudos %}

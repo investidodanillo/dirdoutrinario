@@ -1,0 +1,1103 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+
+    <h1>Salário-Família: Elegibilidade, Cálculo, Compensação Previdenciária e Conformidade no ERP</h1>
+
+    <blockquote>
+        <p><strong>Nota técnica:</strong> O Salário-Família é benefício previdenciário de natureza assistencial, garantido pela Constituição Federal (Art. 7º, XII) e regulamentado pela Lei 8.213/1991 (Arts. 65 a 68). Embora seja um direito do trabalhador, sua gestão é responsabilidade direta do empregador, que deve: (i) validar a elegibilidade conforme limite de renda; (ii) exigir documentação comprobatória; (iii) monitorar prazos de renovação; (iv) compensar integralmente os valores pagos nos recolhimentos previdenciários via DCTFWeb/eSocial. Erros na concessão geram glosa fiscal pelo INSS com devolução em dobro dos valores indevidos.</p>
+    </blockquote>
+
+    <h2>1. Conceito e Natureza Jurídica</h2>
+    
+    <h3>1.1. Definição</h3>
+    <p>O <strong>Salário-Família</strong> é benefício previdenciário pago ao segurado empregado (exceto doméstico, conforme entendimento atual) e ao trabalhador avulso, proporcionalmente ao número de filhos ou equiparados de até 14 anos de idade ou inválidos de qualquer idade, desde que a remuneração mensal esteja dentro do limite legal.</p>
+
+    <h3>1.2. Natureza da Verba</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspecto</th>
+                <th>Classificação</th>
+                <th>Impacto</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Natureza jurídica</strong></td>
+                <td>Verba previdenciária / indenizatória</td>
+                <td>Não integra salário para qualquer efeito trabalhista</td>
+            </tr>
+            <tr>
+                <td><strong>Incidência de INSS</strong></td>
+                <td>Não incide contribuição</td>
+                <td>Excluído da base de cálculo previdenciária</td>
+            </tr>
+            <tr>
+                <td><strong>Incidência de FGTS</strong></td>
+                <td>Não incide</td>
+                <td>Excluído da base de cálculo do FGTS</td>
+            </tr>
+            <tr>
+                <td><strong>Incidência de IRRF</strong></td>
+                <td>Não incide</td>
+                <td>Isento de imposto de renda</td>
+            </tr>
+            <tr>
+                <td><strong>Reflexos em outras verbas</strong></td>
+                <td>Nenhum</td>
+                <td>Não impacta férias, 13º, aviso prévio, horas extras</td>
+            </tr>
+            <tr>
+                <td><strong>Fonte de custeio</strong></td>
+                <td>INSS (via compensação do empregador)</td>
+                <td>Empregador antecipa e compensa nas contribuições devidas</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <blockquote>
+        <p><strong>Atenção:</strong> Embora a Constituição Federal inclua o empregado doméstico entre os beneficiários (Art. 7º, XII), a Lei 8.213/1991 ainda não regulamentou o pagamento do salário-família ao doméstico. Na prática, o benefício é pago pelo INSS diretamente ao doméstico, não sendo descontado/compensado pelo empregador.</p>
+    </blockquote>
+
+    <h2>2. Base Legal Consolidada</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Norma</th>
+                <th>Dispositivo</th>
+                <th>Conteúdo Principal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>CF/88</strong></td>
+                <td>Art. 7º, XII</td>
+                <td>Direito fundamental ao salário-família</td>
+            </tr>
+            <tr>
+                <td><strong>Lei 8.213/1991</strong></td>
+                <td>Arts. 65 a 68</td>
+                <td>Regulamentação do benefício, requisitos e valores</td>
+            </tr>
+            <tr>
+                <td><strong>Decreto 3.048/1999 (RPS)</strong></td>
+                <td>Arts. 147 a 153</td>
+                <td>Procedimentos de concessão e manutenção</td>
+            </tr>
+            <tr>
+                <td><strong>Portaria Interministerial MPS/MF nº 13/2026</strong></td>
+                <td>Texto integral</td>
+                <td>Valores vigentes para 2026</td>
+            </tr>
+            <tr>
+                <td><strong>IN INSS 128/2022</strong></td>
+                <td>Arts. 270 a 283</td>
+                <td>Procedimentos administrativos do benefício</td>
+            </tr>
+            <tr>
+                <td><strong>Lei 8.212/1991</strong></td>
+                <td>Art. 22, §7º</td>
+                <td>Compensação do salário-família nas contribuições</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Requisitos de Elegibilidade (Cumulativos)</h2>
+    
+    <h3>3.1. Condições Objetivas</h3>
+    <p>Para ter direito ao salário-família, o trabalhador deve atender <strong>simultaneamente</strong> aos seguintes requisitos:</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Requisito</th>
+                <th>Descrição</th>
+                <th>Validação no ERP</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Vínculo empregatício ativo</strong></td>
+                <td>Estar na condição de empregado CLT ou trabalhador avulso em atividade</td>
+                <td>Validar status do contrato (ativo/afastado com direito)</td>
+            </tr>
+            <tr>
+                <td><strong>Dependentes elegíveis</strong></td>
+                <td>Filhos ou equiparados de qualquer condição com menos de 14 anos, ou inválidos de qualquer idade</td>
+                <td>Cadastro de dependentes com data de nascimento e tipo</td>
+            </tr>
+            <tr>
+                <td><strong>Limite de remuneração</strong></td>
+                <td>Remuneração mensal igual ou inferior ao teto definido anualmente (R$ 1.980,38 em 2026)</td>
+                <td>Cálculo automático da remuneração total do mês anterior</td>
+            </tr>
+            <tr>
+                <td><strong>Documentação válida</strong></td>
+                <td>Certidão de nascimento, caderneta de vacinação (até 6 anos), frequência escolar (7 a 14 anos)</td>
+                <td>Upload e controle de validade dos documentos</td>
+            </tr>
+            <tr>
+                <td><strong>Renovação periódica</strong></td>
+                <td>Apresentação anual de vacinação e semestral de frequência escolar</td>
+                <td>Alertas automáticos nos prazos legais</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>3.2. Categorias de Segurados com Direito</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Categoria</th>
+                <th>Tem Direito?</th>
+                <th>Quem Paga</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Empregado CLT (setor privado)</strong></td>
+                <td>Sim</td>
+                <td>Empregador (com compensação no INSS)</td>
+                <td>Regra geral do benefício</td>
+            </tr>
+            <tr>
+                <td><strong>Empregado doméstico</strong></td>
+                <td>Sim (em tese, pela CF)</td>
+                <td>INSS diretamente</td>
+                <td>Empregador doméstico não compensa; segurado requer ao INSS</td>
+            </tr>
+            <tr>
+                <td><strong>Trabalhador avulso</strong></td>
+                <td>Sim</td>
+                <td>Sindicato ou OGMO (com compensação)</td>
+                <td>Intermediação obrigatória do órgão de classe</td>
+            </tr>
+            <tr>
+                <td><strong>Aposentado (INSS)</strong></td>
+                <td>Sim</td>
+                <td>INSS diretamente</td>
+                <td>Requerimento direto ao INSS</td>
+            </tr>
+            <tr>
+                <td><strong>Empregado afastado (auxílio-doença/acidente)</strong></td>
+                <td>Sim</td>
+                <td>INSS diretamente</td>
+                <td>Benefício é pago pelo INSS durante o afastamento</td>
+            </tr>
+            <tr>
+                <td><strong>Segurada no salário-maternidade</strong></td>
+                <td>Sim</td>
+                <td>Empregador (com compensação)</td>
+                <td>Sobre a remuneração do período de licença</td>
+            </tr>
+            <tr>
+                <td><strong>Contribuinte individual (autônomo)</strong></td>
+                <td>Não</td>
+                <td>-</td>
+                <td>Benefício restrito a empregados e avulsos</td>
+            </tr>
+            <tr>
+                <td><strong>Segurado facultativo</strong></td>
+                <td>Não</td>
+                <td>-</td>
+                <td>Benefício restrito a empregados e avulsos</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Valores Vigentes (Referência 2026)</h2>
+    
+    <h3>4.1. Tabela de Valores (Portaria Interministerial MPS/MF nº 13/2026)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Faixa de Remuneração</th>
+                <th>Valor da Cota por Dependente</th>
+                <th>Aplicação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Até R$ 1.980,38</strong></td>
+                <td>R$ 67,54</td>
+                <td>Única faixa vigente em 2026</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.2. Exemplos de Recebimento</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Nº de Dependentes</th>
+                <th>Cálculo</th>
+                <th>Valor Mensal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1 filho</td>
+                <td>1 × R$ 67,54</td>
+                <td>R$ 67,54</td>
+            </tr>
+            <tr>
+                <td>2 filhos</td>
+                <td>2 × R$ 67,54</td>
+                <td>R$ 135,08</td>
+            </tr>
+            <tr>
+                <td>3 filhos</td>
+                <td>3 × R$ 67,54</td>
+                <td>R$ 202,62</td>
+            </tr>
+            <tr>
+                <td>4 filhos</td>
+                <td>4 × R$ 67,54</td>
+                <td>R$ 270,16</td>
+            </tr>
+            <tr>
+                <td>5 filhos</td>
+                <td>5 × R$ 67,54</td>
+                <td>R$ 337,70</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <blockquote>
+        <p><strong>Observação:</strong> Não há limite máximo de dependentes para fins de recebimento do salário-família. O benefício é devido por cada filho/equiparado que atenda aos requisitos legais.</p>
+    </blockquote>
+
+    <h2>5. Base de Cálculo da Remuneração para Fins de Elegibilidade</h2>
+    
+    <h3>5.1. O Que Entra no Cálculo (Art. 65, §2º, Lei 8.213/91)</h3>
+    <p>Para verificação do limite de renda, considera-se a <strong>remuneração total</strong> do trabalhador no mês anterior, composta por:</p>
+    <ul>
+        <li>Salário-base ou salário contratual</li>
+        <li>Horas extras habituais</li>
+        <li>Comissões e percentagens</li>
+        <li>Adicional noturno</li>
+        <li>Adicional de insalubridade ou periculosidade</li>
+        <li>Gratificações habituais</li>
+        <li>Adicional de transferência</li>
+        <li>Função gratificada (quando integrada ao salário)</li>
+        <li>Quaisquer outras parcelas de natureza salarial</li>
+    </ul>
+
+    <h3>5.2. O Que NÃO Entra no Cálculo</h3>
+    <ul>
+        <li>13º salário (não integra remuneração mensal)</li>
+        <li>Férias + 1/3 constitucional</li>
+        <li>Aviso prévio indenizado</li>
+        <li>Verbas rescisórias</li>
+        <li>Participação nos Lucros ou Resultados (PLR)</li>
+        <li>Ajuda de custo</li>
+        <li>Diárias de viagem (até 50% do salário)</li>
+        <li>Abono de férias</li>
+        <li>Parcelas indenizatórias em geral</li>
+    </ul>
+
+    <h3>5.3. Regra de Negócio para Cálculo da Remuneração</h3>
+    <pre><code># Exemplo de lógica para cálculo da remuneração elegível ao salário-família
+def calcular_remuneracao_elegivel_salario_familia(folha_pagamento):
+    """
+    Calcula a remuneração total do mês para fins de verificação do limite
+    de renda do salário-família (Art. 65, §2º, Lei 8.213/91).
+    """
+    # Parcelas que ENTRAM no cálculo (natureza salarial)
+    parcelas_salariais = {
+        "salario_base": folha_pagamento.salario_base,
+        "horas_extras": folha_pagamento.valor_horas_extras,
+        "comissoes": folha_pagamento.comissoes,
+        "adicional_noturno": folha_pagamento.adicional_noturno,
+        "adicional_insalubridade": folha_pagamento.adicional_insalubridade,
+        "adicional_periculosidade": folha_pagamento.adicional_periculosidade,
+        "gratificacoes_habituais": folha_pagamento.gratificacoes,
+        "adicional_transferencia": folha_pagamento.adicional_transferencia,
+        "funcao_gratificada": folha_pagamento.funcao_gratificada
+    }
+    
+    # Parcelas que NÃO ENTRAM (natureza indenizatória ou eventual)
+    # 13º, férias, PLR, ajuda de custo, diárias, verbas rescisórias
+    
+    remuneracao_total = sum(parcelas_salariais.values())
+    
+    # Limite vigente (2026)
+    limite_renda_2026 = 1980.38
+    
+    elegivel = remuneracao_total <= limite_renda_2026
+    
+    return {
+        "remuneracao_total": remuneracao_total,
+        "limite_vigente": limite_renda_2026,
+        "elegivel": elegivel,
+        "detalhamento": parcelas_salariais,
+        "mensagem": "Elegível ao salário-família" if elegivel else "Remuneração excede o limite legal"
+    }</code></pre>
+
+    <h2>6. Documentação Obrigatória</h2>
+    
+    <h3>6.1. Documentos para Concessão Inicial</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Documento</th>
+                <th>Finalidade</th>
+                <th>Validade / Periodicidade</th>
+                <th>Armazenamento no ERP</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Documento de identificação com foto e CPF</strong></td>
+                <td>Identificação do trabalhador</td>
+                <td>Válido enquanto vigente</td>
+                <td>Cadastro do empregado (S-2200)</td>
+            </tr>
+            <tr>
+                <td><strong>Certidão de nascimento do dependente</strong></td>
+                <td>Comprovar filiação e data de nascimento</td>
+                <td>Definitiva (até completar 14 anos)</td>
+                <td>Upload no cadastro de dependentes</td>
+            </tr>
+            <tr>
+                <td><strong>Certidão de casamento / declaração de união estável</strong></td>
+                <td>Comprovar dependência do cônjuge inválido</td>
+                <td>Definitiva</td>
+                <td>Upload no cadastro de dependentes</td>
+            </tr>
+            <tr>
+                <td><strong>Termo de responsabilidade</strong></td>
+                <td>Declaração do trabalhador sobre a veracidade das informações</td>
+                <td>Anual (renovação)</td>
+                <td>Assinatura digital ou física</td>
+            </tr>
+            <tr>
+                <td><strong>Requerimento de salário-família</strong></td>
+                <td>Formulário padrão de solicitação</td>
+                <td>Único (com atualizações)</td>
+                <td>Formulário digital com assinatura</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>6.2. Documentos para Manutenção Periódica</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Documento</th>
+                <th>Faixa Etária do Dependente</th>
+                <th>Periodicidade</th>
+                <th>Prazo de Apresentação</th>
+                <th>Consequência da Não Apresentação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Caderneta de vacinação</strong></td>
+                <td>Até 6 anos de idade</td>
+                <td>Anual</td>
+                <td>Até novembro de cada ano</td>
+                <td>Suspensão do benefício a partir de dezembro</td>
+            </tr>
+            <tr>
+                <td><strong>Comprovante de frequência escolar</strong></td>
+                <td>7 a 14 anos de idade</td>
+                <td>Semestral</td>
+                <td>Até maio e novembro de cada ano</td>
+                <td>Suspensão do benefício no mês seguinte</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <blockquote>
+        <p><strong>Atenção crítica:</strong> A não apresentação dos documentos nos prazos legais resulta na <strong>suspensão automática</strong> do benefício. O empregador deve cessar o pagamento imediatamente para evitar glosa fiscal pelo INSS com devolução em dobro dos valores pagos indevidamente.</p>
+    </blockquote>
+
+    <h2>7. Regras Especiais e Situações Particulares</h2>
+    
+    <h3>7.1. Ambos os Pais Trabalhadores</h3>
+    <p>Quando <strong>pai e mãe são empregados</strong> e ambos atendem ao limite de renda:</p>
+    <ul>
+        <li>Ambos têm direito ao salário-família pelo mesmo filho</li>
+        <li>Cada um recebe uma cota integral (R$ 67,54 em 2026)</li>
+        <li>Não há rateio ou divisão do valor</li>
+        <li>Aplicável mesmo que trabalhem na mesma empresa</li>
+    </ul>
+
+    <h3>7.2. Pais Separados / Guarda dos Filhos</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Situação</th>
+                <th>Quem Tem Direito</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Guarda unilateral</strong></td>
+                <td>Apenas o genitor detentor da guarda</td>
+                <td>Exigir cópia da decisão judicial ou termo de guarda</td>
+            </tr>
+            <tr>
+                <td><strong>Guarda compartilhada</strong></td>
+                <td>Ambos os genitores</td>
+                <td>Cada um recebe cota integral, desde que atendam ao limite de renda</td>
+            </tr>
+            <tr>
+                <td><strong>Pensão alimentícia paga</strong></td>
+                <td>Quem detém a guarda</td>
+                <td>O pagador da pensão não tem direito ao salário-família pelo filho</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>7.3. Admissão e Demissão no Mês</h3>
+    <ul>
+        <li><strong>Admissão:</strong> O salário-família é devido proporcionalmente aos dias trabalhados no mês de admissão</li>
+        <li><strong>Demissão:</strong> O salário-família é devido proporcionalmente aos dias trabalhados no mês de rescisão</li>
+        <li><strong>Cálculo proporcional:</strong> (valor da cota × dependentes) ÷ dias do mês × dias trabalhados</li>
+    </ul>
+
+    <h3>7.4. Enteados e Equiparados</h3>
+    <p>Para fins de salário-família, equiparam-se aos filhos:</p>
+    <ul>
+        <li><strong>Enteados:</strong> Desde que comprovada a dependência econômica e que não estejam sob guarda de outro segurado</li>
+        <li><strong>Menores sob guarda ou tutela:</strong> Mediante apresentação de termo judicial</li>
+        <li><strong>Irmãos não emancipados:</strong> Até 21 anos, órfãos de pai e mãe, ou quando o segurado for responsável legal</li>
+    </ul>
+
+    <h2>8. Causas de Cessação do Benefício</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Causa de Cessação</th>
+                <th>Momento da Cessação</th>
+                <th>Ação no ERP</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Morte do dependente</strong></td>
+                <td>Mês seguinte ao óbito</td>
+                <td>Bloquear pagamento a partir do mês seguinte; exigir certidão de óbito</td>
+            </tr>
+            <tr>
+                <td><strong>Dependente completa 14 anos</strong></td>
+                <td>Mês em que completar 14 anos (cessa no mês seguinte)</td>
+                <td>Alerta automático 30 dias antes do aniversário de 14 anos</td>
+            </tr>
+            <tr>
+                <td><strong>Recuperação da capacidade do inválido</strong></td>
+                <td>Mês seguinte à perícia médica que atestar a recuperação</td>
+                <td>Exigir laudo médico; cessar benefício imediatamente</td>
+            </tr>
+            <tr>
+                <td><strong>Desligamento do empregado</strong></td>
+                <td>Data da rescisão contratual</td>
+                <td>Pagar proporcionalmente no TRCT; cessar a partir do mês seguinte</td>
+            </tr>
+            <tr>
+                <td><strong>Remuneração excede o limite legal</strong></td>
+                <td>Mês em que a remuneração ultrapassar o teto</td>
+                <td>Reavaliação mensal automática; cessar se exceder</td>
+            </tr>
+            <tr>
+                <td><strong>Não apresentação de documentação</strong></td>
+                <td>Mês seguinte ao prazo legal vencido</td>
+                <td>Bloqueio automático por falta de vacinação ou frequência escolar</td>
+            </tr>
+            <tr>
+                <td><strong>Perda da guarda do menor</strong></td>
+                <td>Mês seguinte à decisão judicial</td>
+                <td>Exigir cópia da decisão; cessar benefício imediatamente</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>9. Compensação Previdenciária (DCTFWeb / eSocial)</h2>
+    
+    <h3>9.1. Mecanismo de Compensação</h3>
+    <p>O empregador que paga salário-família aos seus empregados tem direito de <strong>compensar integralmente</strong> os valores desembolsados nas contribuições previdenciárias devidas ao INSS, conforme Art. 22, §7º, da Lei 8.212/1991.</p>
+
+    <h3>9.2. Fluxo de Compensação</h3>
+    <ol>
+        <li><strong>Pagamento ao empregado:</strong> O salário-família é pago junto com o salário mensal</li>
+        <li><strong>Registro no eSocial:</strong> O valor é informado no evento S-1200 (Remuneração) como "infoSalarioFamilia"</li>
+        <li><strong>Apuração na DCTFWeb:</strong> O valor total pago é deduzido das contribuições previdenciárias devidas</li>
+        <li><strong>Compensação:</strong>
+            <ul>
+                <li>Se o valor do salário-família for <strong>menor</strong> que as contribuições devidas: compensação integral</li>
+                <li>Se o valor for <strong>maior</strong> que as contribuições: o excedente pode ser compensado em meses subsequentes ou solicitado em restituição/restituição via PER/DCOMP</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h3>9.3. Eventos do eSocial Relacionados</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Evento</th>
+                <th>Informação Transmitida</th>
+                <th>Campo Específico</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>S-2200 (Cadastramento Inicial)</strong></td>
+                <td>Dados dos dependentes do trabalhador</td>
+                <td>infoDependentes (nome, CPF, data nascimento, parentesco)</td>
+            </tr>
+            <tr>
+                <td><strong>S-2205 (Alteração Cadastral)</strong></td>
+                <td>Inclusão/exclusão de dependentes</td>
+                <td>Atualização do cadastro de dependentes</td>
+            </tr>
+            <tr>
+                <td><strong>S-1200 (Remuneração)</strong></td>
+                <td>Valor do salário-família pago no mês</td>
+                <td>infoSalarioFamilia (qtdDependentes, valorTotal)</td>
+            </tr>
+            <tr>
+                <td><strong>S-1210 (Pagamentos)</strong></td>
+                <td>Detalhamento do pagamento ao empregado</td>
+                <td>Rubrica específica do salário-família</td>
+            </tr>
+            <tr>
+                <td><strong>S-2299 (Afastamento/Rescisão)</strong></td>
+                <td>Salário-família nas verbas rescisórias</td>
+                <td>Proporcional aos dias trabalhados no mês</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>9.4. Exemplo de Compensação na DCTFWeb</h3>
+    <pre><code># Exemplo de apuração da compensação do salário-família na DCTFWeb
+def apurar_compensacao_salario_familia(empresa, competencia):
+    """
+    Apura o valor do salário-família pago e o utiliza para compensar
+    as contribuições previdenciárias devidas.
+    """
+    # Total de salário-família pago aos empregados no mês
+    total_salario_familia_pago = empresa.calcular_salario_familia_competencia(competencia)
+    # Ex: 10 empregados × R$ 67,54 = R$ 675,40
+    
+    # Contribuições previdenciárias devidas pela empresa
+    contribuicoes_devidas = {
+        "cota_patronal_inss": empresa.calcular_inss_patronal(competencia),  # 20% da folha
+        "rat_sat": empresa.calcular_rat_sat(competencia),  # 1% a 3% conforme atividade
+        "terceiros": empresa.calcular_terceiros(competencia),  # 5,8% (Sistema S, etc.)
+    }
+    
+    total_contribuicoes = sum(contribuicoes_devidas.values())
+    # Ex: R$ 15.000,00 (patronal) + R$ 1.500,00 (RAT) + R$ 4.350,00 (terceiros) = R$ 20.850,00
+    
+    # Valor a compensar (limitado ao total das contribuições)
+    valor_compensar = min(total_salario_familia_pago, total_contribuicoes)
+    # Ex: R$ 675,40 (pois é menor que R$ 20.850,00)
+    
+    # Valor a recolher após compensação
+    valor_recolher = total_contribuicoes - valor_compensar
+    # Ex: R$ 20.850,00 - R$ 675,40 = R$ 20.174,60
+    
+    # Se o salário-família for maior que as contribuições, excedente pode ser compensado em meses futuros
+    excedente_compensar_futuro = max(0, total_salario_familia_pago - total_contribuicoes)
+    
+    return {
+        "competencia": competencia,
+        "total_salario_familia_pago": total_salario_familia_pago,
+        "total_contribuicoes_devidas": total_contribuicoes,
+        "valor_compensado": valor_compensar,
+        "valor_a_recolher": valor_recolher,
+        "excedente_para_futuro": excedente_compensar_futuro,
+        "fundamento": "Art. 22, §7º, Lei 8.212/1991"
+    }</code></pre>
+
+    <h2>10. Checklist de Conformidade para ERP/Compliance</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Concessão sem validação do limite de renda</strong></td>
+                <td>Calcular automaticamente a remuneração total do mês anterior; bloquear concessão se exceder R$ 1.980,38 (2026)</td>
+                <td>Glosa fiscal pelo INSS + devolução em dobro + multa</td>
+            </tr>
+            <tr>
+                <td><strong>Dependente com mais de 14 anos recebendo benefício</strong></td>
+                <td>Alerta automático 30 dias antes do aniversário de 14 anos; bloquear pagamento no mês seguinte</td>
+                <td>Pagamento indevido + glosa fiscal + juros e correção</td>
+            </tr>
+            <tr>
+                <td><strong>Falta de caderneta de vacinação (até 6 anos)</strong></td>
+                <td>Alerta em outubro; bloquear pagamento a partir de dezembro se não apresentada</td>
+                <td>Suspensão indevida ou glosa fiscal por falta de comprovação</td>
+            </tr>
+            <tr>
+                <td><strong>Falta de frequência escolar (7 a 14 anos)</strong></td>
+                <td>Alertas em abril e outubro; bloquear pagamento nos meses seguintes se não apresentada</td>
+                <td>Suspensão indevida ou glosa fiscal</td>
+            </tr>
+            <tr>
+                <td><strong>Cálculo incorreto da remuneração elegível</strong></td>
+                <td>Parametrizar rubricas salariais vs indenizatórias; validar base de cálculo conforme Art. 65, §2º, Lei 8.213/91</td>
+                <td>Concessão indevida + passivo previdenciário</td>
+            </tr>
+            <tr>
+                <td><strong>Não compensação do salário-família na DCTFWeb</strong></td>
+                <td>Integrar evento S-1200 com apuração automática na DCTFWeb; validar valores antes do envio</td>
+                <td>Perda do direito à compensação + desembolso financeiro indevido</td>
+            </tr>
+            <tr>
+                <td><strong>Dependente inválido sem reavaliação periódica</strong></td>
+                <td>Exigir laudo médico periódico (a cada 2 anos) para dependentes inválidos maiores de 14 anos</td>
+                <td>Manutenção indevida do benefício + glosa fiscal</td>
+            </tr>
+            <tr>
+                <td><strong>Desligamento sem cessação imediata</strong></td>
+                <td>Workflow automático: ao processar rescisão, cessar salário-família e pagar proporcional no TRCT</td>
+                <td>Pagamento indevido após desligamento + glosa fiscal</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>11. Regras de Negócio para Validação Automatizada (Exemplo Conceitual)</h2>
+    <pre><code># Exemplo de lógica para gestão do salário-família no ERP
+class GestaoSalarioFamilia:
+    
+    def __init__(self):
+        # Valores vigentes (2026)
+        self.valor_cota_2026 = 67.54
+        self.limite_renda_2026 = 1980.38
+    
+    def validar_elegibilidade(self, empregado, dependentes, remuneracao_mes_anterior):
+        """
+        Valida se o empregado atende aos requisitos para receber salário-família.
+        """
+        erros = []
+        
+        # 1. Validar limite de remuneração
+        if remuneracao_mes_anterior > self.limite_renda_2026:
+            erros.append(f"Remuneração (R$ {remuneracao_mes_anterior:.2f}) excede o limite de R$ {self.limite_renda_2026:.2f}")
+        
+        # 2. Validar dependentes
+        dependentes_elegiveis = []
+        for dep in dependentes:
+            idade = self._calcular_idade(dep.data_nascimento)
+            
+            # Verificar idade (menor de 14 anos ou inválido)
+            if idade < 14:
+                dependentes_elegiveis.append(dep)
+            elif dep.eh_invalido and dep.laudo_invalidade_valido:
+                dependentes_elegiveis.append(dep)
+            else:
+                erros.append(f"Dependente {dep.nome} não atende aos requisitos de idade/invalidade")
+        
+        # 3. Validar documentação
+        for dep in dependentes_elegiveis:
+            if not dep.certidao_nascimento:
+                erros.append(f"Certidão de nascimento ausente para {dep.nome}")
+            
+            idade = self._calcular_idade(dep.data_nascimento)
+            if idade <= 6 and not dep.caderneta_vacinacao_valida:
+                erros.append(f"Caderneta de vacinação vencida para {dep.nome}")
+            
+            if 7 <= idade <= 14 and not dep.frequencia_escolar_valida:
+                erros.append(f"Frequência escolar não comprovada para {dep.nome}")
+        
+        if erros:
+            return {
+                "elegivel": False,
+                "erros": erros,
+                "valor_devido": 0
+            }
+        
+        # Calcular valor devido
+        valor_total = len(dependentes_elegiveis) * self.valor_cota_2026
+        
+        return {
+            "elegivel": True,
+            "dependentes_elegiveis": len(dependentes_elegiveis),
+            "valor_cota": self.valor_cota_2026,
+            "valor_total": valor_total,
+            "mensagem": f"Elegível a {len(dependentes_elegiveis)} cota(s) = R$ {valor_total:.2f}"
+        }
+    
+    def calcular_valor_proporcional_mes(self, valor_cota, num_dependentes, dias_trabalhados, dias_mes):
+        """
+        Calcula o valor proporcional do salário-família para admissão/demissão no mês.
+        """
+        valor_total_mes = valor_cota * num_dependentes
+        valor_dia = valor_total_mes / dias_mes
+        valor_proporcional = valor_dia * dias_trabalhados
+        
+        return {
+            "valor_integral": valor_total_mes,
+            "dias_trabalhados": dias_trabalhados,
+            "dias_mes": dias_mes,
+            "valor_proporcional": round(valor_proporcional, 2)
+        }
+    
+    def verificar_renovacao_documentacao(self, dependente, data_referencia=None):
+        """
+        Verifica se a documentação do dependente está válida conforme prazos legais.
+        """
+        if data_referencia is None:
+            data_referencia = date.today()
+        
+        idade = self._calcular_idade(dependente.data_nascimento)
+        alertas = []
+        
+        # Caderneta de vacinação (até 6 anos - renovação anual em novembro)
+        if idade <= 6:
+            if not dependente.caderneta_vacinacao_data:
+                alertas.append({
+                    "tipo": "VACINACAO_AUSENTE",
+                    "urgencia": "ALTA",
+                    "prazo_limite": date(data_referencia.year, 11, 30),
+                    "acao": "Solicitar caderneta de vacinação atualizada"
+                })
+            else:
+                dias_desde_atualizacao = (data_referencia - dependente.caderneta_vacinacao_data).days
+                if dias_desde_atualizacao > 365:
+                    alertas.append({
+                        "tipo": "VACINACAO_VENCIDA",
+                        "urgencia": "ALTA",
+                        "prazo_limite": date(data_referencia.year, 11, 30),
+                        "acao": "Solicitar atualização da caderneta de vacinação"
+                    })
+        
+        # Frequência escolar (7 a 14 anos - renovação semestral em maio e novembro)
+        if 7 <= idade <= 14:
+            if not dependente.frequencia_escolar_data:
+                alertas.append({
+                    "tipo": "FREQUENCIA_AUSENTE",
+                    "urgencia": "ALTA",
+                    "proximos_prazos": [
+                        date(data_referencia.year, 5, 31),
+                        date(data_referencia.year, 11, 30)
+                    ],
+                    "acao": "Solicitar comprovante de frequência escolar"
+                })
+            else:
+                dias_desde_atualizacao = (data_referencia - dependente.frequencia_escolar_data).days
+                if dias_desde_atualizacao > 180:
+                    alertas.append({
+                        "tipo": "FREQUENCIA_VENCIDA",
+                        "urgencia": "MEDIA",
+                        "acao": "Solicitar novo comprovante de frequência escolar"
+                    })
+        
+        return {
+            "documentacao_valida": len(alertas) == 0,
+            "alertas": alertas,
+            "idade_dependente": idade
+        }
+    
+    def _calcular_idade(self, data_nascimento):
+        """Calcula idade em anos completos."""
+        hoje = date.today()
+        idade = hoje.year - data_nascimento.year
+        if (hoje.month, hoje.day) < (data_nascimento.month, data_nascimento.day):
+            idade -= 1
+        return idade
+    
+    def gerar_evento_s1200(self, empregado, competencia, valor_salario_familia):
+        """
+        Gera estrutura do evento S-1200 do eSocial com informação do salário-família.
+        """
+        return {
+            "ideEmpregador": {
+                "tpInsc": "1",  # CNPJ
+                "nrInsc": empregado.empresa.cnpj
+            },
+            "cpfTrabalhador": empregado.cpf,
+            "competencia": competencia.strftime('%Y-%m'),
+            "infoSalarioFamilia": {
+                "qtdDependentesSF": empregado.num_dependentes_salario_familia,
+                "vlrSalarioFamilia": round(valor_salario_familia, 2)
+            },
+            "rubricas": [
+                {
+                    "codRubrica": "SFAMILIA",
+                    "ideTabRubrica": "TAB_EMPRESA",
+                    "descrRubrica": "Salário-Família",
+                    "natureza": "indenizatoria",  # Não incide INSS/FGTS
+                    "valor": round(valor_salario_familia, 2)
+                }
+            ]
+        }
+    
+    def apurar_compensacao_dctfweb(self, empresa, competencia):
+        """
+        Apura a compensação do salário-família na DCTFWeb.
+        """
+        total_sf_pago = empresa.calcular_total_salario_familia(competencia)
+        total_contribuicoes = empresa.calcular_contribuicoes_devidas(competencia)
+        
+        valor_compensar = min(total_sf_pago, total_contribuicoes)
+        valor_recolher = total_contribuicoes - valor_compensar
+        excedente_futuro = max(0, total_sf_pago - total_contribuicoes)
+        
+        return {
+            "competencia": competencia.strftime('%Y-%m'),
+            "total_salario_familia_pago": round(total_sf_pago, 2),
+            "total_contribuicoes_devidas": round(total_contribuicoes, 2),
+            "valor_compensado": round(valor_compensar, 2),
+            "valor_a_recolher": round(valor_recolher, 2),
+            "excedente_para_compensar_futuro": round(excedente_futuro, 2),
+            "fundamento": "Art. 22, §7º, Lei 8.212/1991"
+        }</code></pre>
+
+    <h2>12. Penalidades e Fiscalização</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo de Irregularidade</th>
+                <th>Consequência</th>
+                <th>Base Legal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Concessão indevida (empregado não elegível)</strong></td>
+                <td>Glosa fiscal pelo INSS + devolução em dobro do valor + multa de 20% a 150%</td>
+                <td>Art. 33, §11, Lei 8.212/91</td>
+            </tr>
+            <tr>
+                <td><strong>Manutenção após cessação obrigatória</strong></td>
+                <td>Glosa fiscal + devolução simples + juros SELIC</td>
+                <td>Art. 89 do Decreto 3.048/99</td>
+            </tr>
+            <tr>
+                <td><strong>Falta de comprovação documental</strong></td>
+                <td>Glosa fiscal integral dos valores pagos sem comprovação</td>
+                <td>Art. 149 do RPS (Decreto 3.048/99)</td>
+            </tr>
+            <tr>
+                <td><strong>Não compensação na DCTFWeb</strong></td>
+                <td>Perda do direito à compensação + desembolso indevido</td>
+                <td>Art. 22, §7º, Lei 8.212/91</td>
+            </tr>
+            <tr>
+                <td><strong>Informações incorretas no eSocial</strong></td>
+                <td>Multa por declaração inexata + inconsistência fiscal</td>
+                <td>Art. 32, §8º, Lei 8.212/91</td>
+            </tr>
+            <tr>
+                <td><strong>Não pagamento ao empregado elegível</strong></td>
+                <td>Pagamento retroativo + juros + multa administrativa</td>
+                <td>Art. 65 da Lei 8.213/91</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>13. Referências Normativas Consolidadas</h2>
+    <ul>
+        <li><strong>CF/88:</strong> Art. 7º, XII (direito fundamental ao salário-família)</li>
+        <li><strong>Lei 8.213/1991:</strong> Arts. 65 a 68 (regulamentação do benefício)</li>
+        <li><strong>Lei 8.212/1991:</strong> Art. 22, §7º (compensação previdenciária)</li>
+        <li><strong>Decreto 3.048/1999 (RPS):</strong> Arts. 147 a 153 (procedimentos administrativos)</li>
+        <li><strong>IN INSS 128/2022:</strong> Arts. 270 a 283 (procedimentos operacionais)</li>
+        <li><strong>Portaria Interministerial MPS/MF nº 13/2026:</strong> Valores vigentes para 2026</li>
+        <li><strong>Manual do eSocial:</strong> Eventos S-1200, S-2200, S-2205, S-2299</li>
+        <li><strong>Manual da DCTFWeb:</strong> Compensação do salário-família</li>
+    </ul>
+
+    <h2>14. Links Oficiais para Consulta</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Finalidade</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Lei 8.213/1991</strong></td>
+                <td>Texto integral (Arts. 65-68)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/LEIS/L8213compilado.htm</td>
+            </tr>
+            <tr>
+                <td><strong>Decreto 3.048/1999 (RPS)</strong></td>
+                <td>Regulamento da Previdência Social</td>
+                <td>http://www.planalto.gov.br/ccivil_03/DECRETO/D3048compilado.htm</td>
+            </tr>
+            <tr>
+                <td><strong>IN INSS 128/2022</strong></td>
+                <td>Procedimentos administrativos do benefício</td>
+                <td>https://www.inss.gov.br/legislacao/instrucao-normativa-inss-n-128-de-2022/</td>
+            </tr>
+            <tr>
+                <td><strong>eSocial - Manual Técnico</strong></td>
+                <td>Eventos de remuneração e dependentes</td>
+                <td>https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+            </tr>
+            <tr>
+                <td><strong>DCTFWeb - Portal e-CAC</strong></td>
+                <td>Apuração e compensação previdenciária</td>
+                <td>https://cav.receita.fazenda.gov.br/</td>
+            </tr>
+            <tr>
+                <td><strong>Portal GOV.BR - Salário-Família</strong></td>
+                <td>Informações oficiais e valores atualizados</td>
+                <td>https://www.gov.br/previdencia/pt-br/servicos-ao-cidadao/todos-os-beneficios/salario-familia</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>15. Síntese Operacional para Escritórios de Contabilidade</h2>
+    <blockquote>
+        <p>A gestão do salário-família é rotina de alta sensibilidade fiscal, pois envolve compensação previdenciária com glosa em dobro em caso de erro. Para escritórios que atendem empresas do Simples Nacional, recomenda-se: (i) parametrizar no ERP módulo específico com validação automática do limite de renda (R$ 1.980,38 em 2026); (ii) cadastrar dependentes com controle de idade e tipo (válido/inválido); (iii) implementar alertas automáticos para renovação de vacinação (novembro) e frequência escolar (maio/novembro); (iv) calcular automaticamente a remuneração elegível considerando todas as parcelas salariais; (v) integrar evento S-1200 com apuração automática na DCTFWeb; (vi) bloquear pagamento em caso de desligamento ou perda de elegibilidade; e (vii) manter histórico imutável de documentação por 10 anos (prazo decadencial previdenciário). A automação dessas rotinas mitiga riscos de glosa fiscal, evita passivos com o INSS e agrega valor consultivo ao serviço contábil.</p>
+    </blockquote>
+
+    <h2>16. Fluxograma Decisório: Gestão do Salário-Família no ERP</h2>
+    <pre><code>INÍCIO: Solicitação de salário-família pelo empregado
+│
+├─► Receber documentação inicial:
+│   ├─► Certidão de nascimento do(s) dependente(s)
+│   ├─► Termo de responsabilidade assinado
+│   ├─► Requerimento preenchido
+│   ├─► Caderneta de vacinação (se dependente ≤6 anos)
+│   └─► Comprovante de frequência escolar (se dependente 7-14 anos)
+│
+├─► Validar requisitos de elegibilidade:
+│   │
+│   ├─► Calcular remuneração total do mês anterior:
+│   │   ├─► Incluir: salário-base + HE + comissões + adicionais + gratificações
+│   │   ├─► Excluir: 13º, férias, PLR, verbas indenizatórias
+│   │   └─► Remuneração ≤ R$ 1.980,38 (2026)?
+│   │       ├─► SIM → Prosseguir
+│   │       └─► NÃO → Indeferir benefício; comunicar empregado
+│   │
+│   ├─► Validar dependentes:
+│   │   ├─► Filhos menores de 14 anos? → Elegíveis
+│   │   ├─► Filhos inválidos de qualquer idade? → Elegíveis (com laudo)
+│   │   ├─► Enteados com dependência comprovada? → Elegíveis
+│   │   └─► Menores sob guarda/tutela? → Elegíveis (com termo judicial)
+│   │
+│   └─► Validar documentação:
+│       ├─► Todos os documentos obrigatórios presentes?
+│       │   ├─► SIM → Prosseguir
+│       │   └─► NÃO → Solicitar complementação; suspender análise
+│       │
+│       └─► Documentos dentro da validade?
+│           ├─► SIM → Prosseguir
+│           └─► NÃO → Solicitar atualização
+│
+├─► Cadastrar benefício no ERP:
+│   ├─► Registrar dependentes elegíveis
+│   ├─► Parametrizar valor da cota (R$ 67,54 em 2026)
+│   ├─► Calcular valor mensal total
+│   ├─► Programar alertas de renovação documental
+│   └─► Ativar rubrica "SALARIO_FAMILIA" na folha (natureza indenizatória)
+│
+├─► Processamento mensal da folha:
+│   │
+│   ├─► Revalidar limite de renda (remuneração do mês atual)
+│   │   ├─► Ainda elegível? → Pagar salário-família
+│   │   └─► Excedeu limite? → Cessar benefício; comunicar empregado
+│   │
+│   ├─► Verificar documentação pendente
+│   │   ├─► Vacinação vencida (até 6 anos)? → Suspender a partir de dezembro
+│   │   └─► Frequência escolar ausente (7-14 anos)? → Suspender no mês seguinte
+│   │
+│   ├─► Gerar rubrica no holerite (sem incidência de INSS/FGTS/IRRF)
+│   │
+│   └─► Registrar no evento S-1200 do eSocial:
+│       ├─► qtdDependentesSF
+│       └─► vlrSalarioFamilia
+│
+├─► Apuração mensal na DCTFWeb:
+│   │
+│   ├─► Consolidar total de salário-família pago a todos os empregados
+│   ├─► Calcular contribuições previdenciárias devidas (patronal + RAT + terceiros)
+│   ├─► Compensar: valor_compensar = min(total_sf, total_contribuicoes)
+│   ├─► Recolher: valor_recolher = total_contribuicoes - valor_compensar
+│   └─► Se excedente: programar compensação em meses futuros ou pedir restituição
+│
+├─► Monitoramento contínuo:
+│   │
+│   ├─► Alertas automáticos:
+│   │   ├─► 30 dias antes do aniversário de 14 anos do dependente
+│   │   ├─► Outubro: solicitar caderneta de vacinação (até 6 anos)
+│   │   ├─► Abril e Outubro: solicitar frequência escolar (7-14 anos)
+│   │   └─► Mensal: revalidar limite de renda
+│   │
+│   ├─► Situações especiais:
+│   │   ├─► Admissão no mês → Pagar proporcional aos dias trabalhados
+│   │   ├─► Demissão no mês → Pagar proporcional no TRCT; cessar no mês seguinte
+│   │   ├─► Morte do dependente → Cessar a partir do mês seguinte ao óbito
+│   │   ├─► Perda de guarda → Cessar imediatamente; exigir decisão judicial
+│   │   └─► Ambos os pais empregados → Cada um recebe cota integral (se elegíveis)
+│   │
+│   └─► Manter histórico imutável:
+│       ├─► Documentação digitalizada por 10 anos
+│       ├─► Comprovantes de pagamento
+│       ├─► Alertas enviados e respostas
+│       └─► Eventos do eSocial transmitidos
+│
+└─► Gerar relatórios de conformidade:
+    ├─► Empregados recebendo salário-família
+    ├─► Total pago e compensado no mês/ano
+    ├─► Dependentes com documentação pendente
+    ├─► Alertas de cessação (idade, documentação, renda)
+    ├─► Excedentes de compensação para meses futuros
+    └─► Integração com eSocial e DCTFWeb
+    │
+    └─► Disponibilizar dashboard para auditoria e fiscalização</code></pre>
+
+    <h2>17. Glossário Técnico</h2>
+    <dl>
+        <dt><strong>Salário-Família</strong></dt>
+        <dd>Benefício previdenciário pago ao empregado de baixa renda, proporcional ao número de filhos ou equiparados de até 14 anos ou inválidos (Art. 65, Lei 8.213/91).</dd>
+        
+        <dt><strong>Dependente Equiparado</strong></dt>
+        <dd>Enteado, menor sob guarda/tutela ou irmão órfão que, preenchidos os requisitos legais, equipara-se ao filho para fins de recebimento do benefício.</dd>
+        
+        <dt><strong>Compensação Previdenciária</strong></dt>
+        <dd>Mecanismo pelo qual o empregador deduz o valor do salário-família pago das contribuições previdenciárias devidas ao INSS (Art. 22, §7º, Lei 8.212/91).</dd>
+        
+        <dt><strong>Glosa Fiscal</strong></dt>
+        <dd>Recusa do INSS em reconhecer a compensação do salário-família, com exigência de devolução dos valores indevidamente compensados, acrescidos de multa e juros.</dd>
+        
+        <dt><strong>DCTFWeb</strong></dt>
+        <dd>Declaração de Débitos e Créditos Tributários Federais Previdenciários, escrita e mensal, que substituiu a GFIP/SEFIP para apuração de contribuições e compensações.</dd>
+        
+        <dt><strong>Renovação Semestral</strong></dt>
+        <dd>Exigência de apresentação de comprovante de frequência escolar em maio e novembro para dependentes de 7 a 14 anos, sob pena de suspensão do benefício.</dd>
+        
+        <dt><strong>Renovação Anual</strong></dt>
+        <dd>Exigência de apresentação de caderneta de vacinação em novembro para dependentes de até 6 anos, sob pena de suspensão do benefício a partir de dezembro.</dd>
+        
+        <dt><strong>Limite de Renda</strong></dt>
+        <dd>Teto de remuneração mensal para elegibilidade ao benefício, atualizado anualmente por portaria interministerial (R$ 1.980,38 em 2026).</dd>
+    </dl>
+
+    <h2>18. Conclusão</h2>
+    <p>O Salário-Família é instrumento fundamental de justiça social, garantindo que trabalhadores de baixa renda com encargos familiares recebam suporte complementar para despesas de saúde e educação dos filhos. Para as empresas, o processo é administrativo: pagam o valor ao empregado e compensam integralmente nas contribuições previdenciárias via DCTFWeb, com informações transmitidas ao eSocial.</p>
+    
+    <p>A atenção rigorosa aos requisitos de elegibilidade, prazos de renovação documental e limites de renda é o que garante a continuidade desse direito sem interrupções indesejadas e, principalmente, sem exposição a glosas fiscais pelo INSS com devolução em dobro dos valores.</p>
+    
+    <blockquote>
+        <p><strong>Recomendação final:</strong> Para escritórios que atendem empresas do Simples Nacional, a parametrização dessas rotinas no ERP SaaS transforma uma obrigação legal sensível em diferencial competitivo: mitiga riscos de glosa fiscal, evita passivos com o INSS, assegura conformidade com eSocial e DCTFWeb, e demonstra maturidade em governança previdenciária. A automação inteligente de validações de elegibilidade, controle de documentação, alertas de renovação e compensação automática é um dos recursos de maior valor agregado para o contador moderno.</p>
+    </blockquote>
+
+</div>
+
+{% endblock titudos %}

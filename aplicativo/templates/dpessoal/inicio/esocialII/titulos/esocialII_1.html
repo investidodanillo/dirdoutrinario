@@ -1,0 +1,944 @@
+{% extends 'dpessoal/inicio/esocial/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+		<h1>
+			Documenta&ccedil;&atilde;o T&eacute;cnica do eSocial: Portal Oficial, Manuais, Notas T&eacute;cnicas, APIs e Recursos Essenciais para Desenvolvedores e Contadores</h1>
+		<blockquote>
+			<p>
+				<strong>Nota T&eacute;cnica Multidisciplinar (Compliance, TI e Contabilidade):</strong> O portal oficial do eSocial (gov.br/esocial) &eacute; a <strong>fonte prim&aacute;ria de verdade</strong> para qualquer implementa&ccedil;&atilde;o t&eacute;cnica do sistema. Ele concentra manuais oficiais, schemas XML/JSON, notas t&eacute;cnicas com changelog, cronogramas de implanta&ccedil;&atilde;o e videoaulas. Para um ERP SaaS, o monitoramento cont&iacute;nuo desse portal &eacute; obrigat&oacute;rio: cada nova vers&atilde;o de layout, nota t&eacute;cnica ou altera&ccedil;&atilde;o de schema pode exigir ajustes no c&oacute;digo em quest&atilde;o de dias. Desenvolvedores que ignoram as notas t&eacute;cnicas est&atilde;o fadados a gerar eventos rejeitados em produ&ccedil;&atilde;o.</p>
+		</blockquote>
+		<h2>
+			1. Portal Oficial do eSocial: Acesso e Estrutura</h2>
+		<h3>
+			1.1. URL Principal</h3>
+		<p>
+			<strong>Endere&ccedil;o oficial:</strong> <a href="https://www.gov.br/esocial" target="_blank">https://www.gov.br/esocial</a></p>
+		<h3>
+			1.2. M&oacute;dulos de Acesso</h3>
+		<p>
+			O portal direciona os usu&aacute;rios para dois m&oacute;dulos principais, conforme o perfil do contribuinte:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						M&oacute;dulo</th>
+					<th>
+						P&uacute;blico-Alvo</th>
+					<th>
+						Caracter&iacute;sticas</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>eSocial Simplificado (Web)</strong></td>
+					<td>
+						MEI, Empregador Dom&eacute;stico, Segurado Especial, Microempresas</td>
+					<td>
+						Interface web simplificada, poucos eventos, sem necessidade de software pr&oacute;prio</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>eSocial Web Geral (Empresas)</strong></td>
+					<td>
+						Empresas de todos os portes que n&atilde;o utilizam sistema pr&oacute;prio</td>
+					<td>
+						Interface web completa, todos os eventos dispon&iacute;veis</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>eSocial via API (Sistema Pr&oacute;prio)</strong></td>
+					<td>
+						Empresas com ERP/SaaS pr&oacute;prio ou software de mercado</td>
+					<td>
+						Integra&ccedil;&atilde;o via API REST/JSON ou SOAP/XML, envio em lote, automa&ccedil;&atilde;o total</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Documenta&ccedil;&atilde;o T&eacute;cnica: O Cora&ccedil;&atilde;o da Integra&ccedil;&atilde;o</h2>
+		<h3>
+			2.1. Componentes da Documenta&ccedil;&atilde;o</h3>
+		<p>
+			A se&ccedil;&atilde;o &quot;Documenta&ccedil;&atilde;o T&eacute;cnica&quot; do portal &eacute; a mais cr&iacute;tica para desenvolvedores. Ela cont&eacute;m:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Documento</th>
+					<th>
+						Conte&uacute;do</th>
+					<th>
+						Import&acirc;ncia para o ERP</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Manual de Orienta&ccedil;&atilde;o do eSocial (MOS)</strong></td>
+					<td>
+						Guia completo com descri&ccedil;&atilde;o de todos os eventos, campos, regras de valida&ccedil;&atilde;o e tabelas</td>
+					<td>
+						B&iacute;blia do desenvolvedor; define contratos de integra&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Esquemas XML (XSD)</strong></td>
+					<td>
+						Defini&ccedil;&atilde;o formal da estrutura de cada evento S-xxxx</td>
+					<td>
+						Valida&ccedil;&atilde;o sint&aacute;tica pr&eacute;-envio; gera&ccedil;&atilde;o de classes no ERP</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>JSON Schemas</strong></td>
+					<td>
+						Defini&ccedil;&atilde;o formal para API REST/JSON (nova arquitetura)</td>
+					<td>
+						Valida&ccedil;&atilde;o de payloads JSON antes do envio &agrave; API</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Notas T&eacute;cnicas</strong></td>
+					<td>
+						Altera&ccedil;&otilde;es em eventos, novos campos, corre&ccedil;&otilde;es de bugs, mudan&ccedil;as de regras</td>
+					<td>
+						<strong>Cr&iacute;tico:</strong> cada nota t&eacute;cnica exige atualiza&ccedil;&atilde;o no ERP</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Notas Orientativas</strong></td>
+					<td>
+						Esclarecimentos sobre d&uacute;vidas frequentes, interpreta&ccedil;&otilde;es de regras</td>
+					<td>
+						Resolve ambiguidades de neg&oacute;cio sem precisar abrir chamado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Tabelas do eSocial</strong></td>
+					<td>
+						C&oacute;digos de CNAE, CBOS, munic&iacute;pios, rubricas, pa&iacute;ses, etc.</td>
+					<td>
+						Base de dados de refer&ecirc;ncia para valida&ccedil;&atilde;o de campos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Hist&oacute;rico da Documenta&ccedil;&atilde;o</strong></td>
+					<td>
+						Changelog completo de todas as vers&otilde;es dos manuais e schemas</td>
+					<td>
+						Rastreabilidade de mudan&ccedil;as; auditoria de compliance</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.2. Versionamento e Atualiza&ccedil;&otilde;es</h3>
+		<p>
+			O eSocial possui versionamento rigoroso. Cada vers&atilde;o do layout &eacute; identificada por um c&oacute;digo (ex: S-1.0, v.S-1.1, v.S-2.0).</p>
+		<ul>
+			<li>
+				<strong>Vers&atilde;o vigente:</strong> Sempre consultar o MOS mais recente no portal</li>
+			<li>
+				<strong>Transi&ccedil;&atilde;o entre vers&otilde;es:</strong> A RFB publica cronograma com data de corte para cada vers&atilde;o</li>
+			<li>
+				<strong>Depreca&ccedil;&atilde;o:</strong> Vers&otilde;es antigas deixam de ser aceitas ap&oacute;s o prazo de transi&ccedil;&atilde;o</li>
+		</ul>
+		<blockquote>
+			<p>
+				<strong>Alerta Cr&iacute;tico para o ERP:</strong> O sistema deve ser capaz de gerar eventos em m&uacute;ltiplas vers&otilde;es simultaneamente durante per&iacute;odos de transi&ccedil;&atilde;o. Um ERP que s&oacute; suporta a vers&atilde;o mais recente pode travar a opera&ccedil;&atilde;o de clientes que ainda precisam enviar eventos na vers&atilde;o anterior.</p>
+		</blockquote>
+		<h2>
+			3. Manuais Oficiais: Guia por Perfil de Usu&aacute;rio</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Manual</th>
+					<th>
+						P&uacute;blico-Alvo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+					<th>
+						Relev&acirc;ncia para ERP SaaS</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Manual de Orienta&ccedil;&atilde;o do eSocial (MOS)</strong></td>
+					<td>
+						Desenvolvedores, contadores, analistas</td>
+					<td>
+						Descri&ccedil;&atilde;o t&eacute;cnica completa de todos os eventos, campos, regras e tabelas</td>
+					<td>
+						<strong>Essencial:</strong> base para implementa&ccedil;&atilde;o do motor de eventos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Manual do eSocial Web Geral Empresas</strong></td>
+					<td>
+						Empresas que usam a interface web</td>
+					<td>
+						Passo a passo para preenchimento manual de eventos</td>
+					<td>
+						Refer&ecirc;ncia para valida&ccedil;&atilde;o de regras de neg&oacute;cio</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Manual do eSocial Simplificado</strong></td>
+					<td>
+						MEI, Dom&eacute;stico, Segurado Especial</td>
+					<td>
+						Interface simplificada, eventos reduzidos</td>
+					<td>
+						Entender limita&ccedil;&otilde;es do m&oacute;dulo simplificado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Manual do eSocial para Empregador Dom&eacute;stico</strong></td>
+					<td>
+						Empregadores de dom&eacute;sticos</td>
+					<td>
+						Eventos espec&iacute;ficos (S-2200 dom&eacute;stico, DAE)</td>
+					<td>
+						Regras espec&iacute;ficas do m&oacute;dulo dom&eacute;stico</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Manual do Segurado Especial</strong></td>
+					<td>
+						Produtores rurais pessoa f&iacute;sica</td>
+					<td>
+						Eventos simplificados para produ&ccedil;&atilde;o rural familiar</td>
+					<td>
+						Casos de uso espec&iacute;ficos do setor rural</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Manual do eSocial Web Processo Trabalhista</strong></td>
+					<td>
+						Empresas com a&ccedil;&otilde;es judiciais</td>
+					<td>
+						Eventos S-4xxx (reclamat&oacute;rias, honor&aacute;rios, per&iacute;cias)</td>
+					<td>
+						Integra&ccedil;&atilde;o com m&oacute;dulo jur&iacute;dico do ERP</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Manual para Servidores da Justi&ccedil;a do Trabalho</strong></td>
+					<td>
+						Juizes, servidores da JT</td>
+					<td>
+						Como o Judici&aacute;rio consulta e utiliza dados do eSocial</td>
+					<td>
+						Entender como o juiz acessa dados do seu cliente</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			3.1. Marca&ccedil;&otilde;es de Altera&ccedil;&atilde;o nos Manuais</h3>
+		<p>
+			Os manuais do eSocial utilizam um sistema de marca&ccedil;&atilde;o visual para facilitar a identifica&ccedil;&atilde;o de mudan&ccedil;as:</p>
+		<ul>
+			<li>
+				<strong>Texto em verde:</strong> Conte&uacute;do inclu&iacute;do ou alterado na vers&atilde;o mais recente</li>
+			<li>
+				<strong>Texto tachado:</strong> Conte&uacute;do exclu&iacute;do</li>
+			<li>
+				<strong>Texto normal:</strong> Conte&uacute;do mantido sem altera&ccedil;&otilde;es</li>
+		</ul>
+		<blockquote>
+			<p>
+				<strong>Dica para Desenvolvedores:</strong> Ao atualizar o ERP para uma nova vers&atilde;o do MOS, foque primeiro nos trechos em verde. Eles indicam exatamente o que mudou e exige ajuste no c&oacute;digo.</p>
+		</blockquote>
+		<h2>
+			4. Recursos Complementares do Portal</h2>
+		<h3>
+			4.1. Not&iacute;cias e Comunicados Oficiais</h3>
+		<p>
+			A se&ccedil;&atilde;o de not&iacute;cias publica:</p>
+		<ul>
+			<li>
+				Altera&ccedil;&otilde;es legislativas que impactam o eSocial</li>
+			<li>
+				Mudan&ccedil;as em prazos de transmiss&atilde;o</li>
+			<li>
+				Indisponibilidades programadas do ambiente de produ&ccedil;&atilde;o</li>
+			<li>
+				Corre&ccedil;&otilde;es de bugs em eventos espec&iacute;ficos</li>
+			<li>
+				Novas funcionalidades do sistema</li>
+		</ul>
+		<h3>
+			4.2. Agenda e Cronograma de Implanta&ccedil;&atilde;o</h3>
+		<p>
+			O portal mant&eacute;m atualizado o cronograma de implanta&ccedil;&atilde;o, que detalha:</p>
+		<ul>
+			<li>
+				<strong>Fases:</strong> Grupos de empresas por porte e regime tribut&aacute;rio</li>
+			<li>
+				<strong>Datas de obrigatoriedade:</strong> Quando cada grupo deve come&ccedil;ar a transmitir</li>
+			<li>
+				<strong>Eventos habilitados:</strong> Quais eventos S-xxxx est&atilde;o ativos em cada fase</li>
+			<li>
+				<strong>Vers&otilde;es aceitas:</strong> Quais vers&otilde;es de layout s&atilde;o aceitas em cada per&iacute;odo</li>
+		</ul>
+		<h3>
+			4.3. Videoaulas e Materiais Did&aacute;ticos</h3>
+		<p>
+			O portal oferece videoaulas sobre temas espec&iacute;ficos, como:</p>
+		<ul>
+			<li>
+				Processos Trabalhistas (eventos S-4xxx)</li>
+			<li>
+				Sa&uacute;de e Seguran&ccedil;a do Trabalho (SST)</li>
+			<li>
+				Cadastro inicial de tabelas (S-1xxx)</li>
+			<li>
+				Folha de pagamento peri&oacute;dica (S-12xx)</li>
+		</ul>
+		<h2>
+			5. Recursos T&eacute;cnicos para Desenvolvedores (APIs e Endpoints)</h2>
+		<h3>
+			5.1. Ambientes Dispon&iacute;veis</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ambiente</th>
+					<th>
+						Finalidade</th>
+					<th>
+						URL Base (Produ&ccedil;&atilde;o)</th>
+					<th>
+						URL Base (Restrito/Testes)</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Produ&ccedil;&atilde;o</strong></td>
+					<td>
+						Transmiss&atilde;o oficial de eventos v&aacute;lidos</td>
+					<td>
+						https://webservices.envio.esocial.gov.br</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Produ&ccedil;&atilde;o Restrita</strong></td>
+					<td>
+						Testes com dados fict&iacute;cios em ambiente est&aacute;vel</td>
+					<td>
+						-</td>
+					<td>
+						https://webservices.producaorestrita.esocial.gov.br</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.2. Endpoints Principais (API REST/JSON)</h3>
+		<pre>
+<code># Endpoints principais da API do eSocial (v2.5+)
+# Documenta&ccedil;&atilde;o completa: https://www.gov.br/esocial/pt-br/assuntos/documentacao-tecnica
+
+# 1. Envio de eventos (lote ou individual)
+POST /servicos/empregador/enviarloteeventos
+Content-Type: application/json
+Authorization: Bearer {token_jwt}
+
+# 2. Consulta de processamento (polling)
+POST /servicos/empregador/consultarloteeventos
+Content-Type: application/json
+{
+    &quot;protocoloEnvio&quot;: &quot;1.2.202406.0000000001&quot;
+}
+
+# 3. Consulta de evento espec&iacute;fico
+POST /servicos/empregador/consultarevento
+Content-Type: application/json
+{
+    &quot;eventoId&quot;: &quot;ID1234567890123456789&quot;,
+    &quot;tpEvento&quot;: &quot;S-2200&quot;
+}
+
+# 4. Exclus&atilde;o de evento (retifica&ccedil;&atilde;o)
+POST /servicos/empregador/excluirloteeventos
+Content-Type: application/json
+{
+    &quot;eventoId&quot;: &quot;ID1234567890123456789&quot;,
+    &quot;tpEvento&quot;: &quot;S-2200&quot;
+}
+
+# 5. Download de recibo
+POST /servicos/empregador/downloadrecibo
+Content-Type: application/json
+{
+    &quot;nrRecibo&quot;: &quot;1.2.202406.0000000001&quot;
+}</code></pre>
+		<h3>
+			5.3. Autentica&ccedil;&atilde;o e Seguran&ccedil;a</h3>
+		<p>
+			A API do eSocial utiliza autentica&ccedil;&atilde;o robusta baseada em certificado digital:</p>
+		<ul>
+			<li>
+				<strong>Certificado Digital A1 ou A3:</strong> Obrigat&oacute;rio para assinatura de eventos</li>
+			<li>
+				<strong>mTLS (Mutual TLS):</strong> Autentica&ccedil;&atilde;o m&uacute;tua no transporte</li>
+			<li>
+				<strong>JWT (JSON Web Token):</strong> Token de acesso obtido via OAuth 2.0</li>
+			<li>
+				<strong>Assinatura Digital:</strong> Cada evento &eacute; assinado com o certificado do contribuinte</li>
+		</ul>
+		<h2>
+			6. Monitoramento Cont&iacute;nuo: Boas Pr&aacute;ticas para ERP SaaS</h2>
+		<h3>
+			6.1. O que Monitorar no Portal</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Frequ&ecirc;ncia de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o no ERP</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Notas T&eacute;cnicas</strong></td>
+					<td>
+						Di&aacute;ria (automatizada via RSS/scraping)</td>
+					<td>
+						Abrir ticket de an&aacute;lise; avaliar impacto no c&oacute;digo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Notas Orientativas</strong></td>
+					<td>
+						Semanal</td>
+					<td>
+						Atualizar regras de neg&oacute;cio; ajustar valida&ccedil;&otilde;es</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Novas Vers&otilde;es do MOS</strong></td>
+					<td>
+						A cada publica&ccedil;&atilde;o</td>
+					<td>
+						Planejar sprint de atualiza&ccedil;&atilde;o; testar em ambiente restrito</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Atualiza&ccedil;&atilde;o de Tabelas</strong></td>
+					<td>
+						Mensal (IBGE, CNAE, munic&iacute;pios)</td>
+					<td>
+						Sincronizar base de dados do ERP com tabelas oficiais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Cronograma de Implanta&ccedil;&atilde;o</strong></td>
+					<td>
+						A cada altera&ccedil;&atilde;o</td>
+					<td>
+						Ajustar prazos de obrigatoriedade por cliente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Indisponibilidades Programadas</strong></td>
+					<td>
+						Semanal</td>
+					<td>
+						Agendar jobs de envio fora dos hor&aacute;rios de manuten&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Comunicados de Bug</strong></td>
+					<td>
+						Imediata</td>
+					<td>
+						Implementar workaround; notificar clientes afetados</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			6.2. Automa&ccedil;&atilde;o do Monitoramento (Exemplo Python)</h3>
+		<pre>
+<code># Motor de Monitoramento do Portal eSocial para ERP SaaS
+import requests
+from bs4 import BeautifulSoup
+from datetime import datetime, timedelta
+import hashlib
+import logging
+
+logger = logging.getLogger(__name__)
+
+class MonitorPortalESocial:
+    def __init__(self):
+        self.base_url = &quot;https://www.gov.br/esocial/pt-br&quot;
+        self.urls_monitorar = {
+            &quot;notas_tecnicas&quot;: f&quot;{self.base_url}/assuntos/documentacao-tecnica/notas-tecnicas&quot;,
+            &quot;notas_orientativas&quot;: f&quot;{self.base_url}/assuntos/documentacao-tecnica/notas-orientativas&quot;,
+            &quot;manuais&quot;: f&quot;{self.base_url}/assuntos/documentacao-tecnica/manuais&quot;,
+            &quot;noticias&quot;: f&quot;{self.base_url}/assuntos/noticias&quot;,
+            &quot;cronograma&quot;: f&quot;{self.base_url}/assuntos/cronograma-de-implantacao&quot;
+        }
+        self.historico_hashes = {}  # Armazena hash do conte&uacute;do para detectar mudan&ccedil;as
+        
+    def verificar_atualizacoes(self):
+        &quot;&quot;&quot;Verifica se houve atualiza&ccedil;&otilde;es em cada se&ccedil;&atilde;o do portal.&quot;&quot;&quot;
+        atualizacoes = []
+        
+        for secao, url in self.urls_monitorar.items():
+            try:
+                response = requests.get(url, timeout=30)
+                response.raise_for_status()
+                
+                # Calcula hash do conte&uacute;do atual
+                hash_atual = hashlib.md5(response.content).hexdigest()
+                hash_anterior = self.historico_hashes.get(secao)
+                
+                if hash_anterior and hash_anterior != hash_atual:
+                    # Houve mudan&ccedil;a! Extrair informa&ccedil;&otilde;es relevantes
+                    mudancas = self._extrair_mudancas(secao, response.text)
+                    atualizacoes.append({
+                        &quot;secao&quot;: secao,
+                        &quot;url&quot;: url,
+                        &quot;data_verificacao&quot;: datetime.now().isoformat(),
+                        &quot;mudancas&quot;: mudancas,
+                        &quot;prioridade&quot;: self._definir_prioridade(secao, mudancas)
+                    })
+                
+                # Atualiza hash
+                self.historico_hashes[secao] = hash_atual
+                
+            except Exception as e:
+                logger.error(f&quot;Erro ao monitorar {secao}: {str(e)}&quot;)
+        
+        return atualizacoes
+    
+    def _extrair_mudancas(self, secao: str, html: str) -&gt; list:
+        &quot;&quot;&quot;Extrai informa&ccedil;&otilde;es de mudan&ccedil;as da p&aacute;gina (t&iacute;tulos, datas, links).&quot;&quot;&quot;
+        soup = BeautifulSoup(html, &#39;html.parser&#39;)
+        mudancas = []
+        
+        # Extrair links de documentos (PDFs, XSDs, etc.)
+        for link in soup.find_all(&#39;a&#39;, href=True):
+            href = link[&#39;href&#39;]
+            if any(ext in href.lower() for ext in [&#39;.pdf&#39;, &#39;.xsd&#39;, &#39;.json&#39;, &#39;.xml&#39;]):
+                mudancas.append({
+                    &quot;tipo&quot;: &quot;documento&quot;,
+                    &quot;titulo&quot;: link.get_text(strip=True),
+                    &quot;url&quot;: href if href.startswith(&#39;http&#39;) else f&quot;{self.base_url}{href}&quot;,
+                    &quot;data_publicacao&quot;: self._extrair_data(link)
+                })
+        
+        # Extrair not&iacute;cias (t&iacute;tulo + data)
+        if secao == &quot;noticias&quot;:
+            for artigo in soup.find_all(&#39;article&#39;):
+                titulo = artigo.find(&#39;h2&#39;) or artigo.find(&#39;h3&#39;)
+                data = artigo.find(&#39;time&#39;) or artigo.find(&#39;span&#39;, class_=&#39;date&#39;)
+                if titulo:
+                    mudancas.append({
+                        &quot;tipo&quot;: &quot;noticia&quot;,
+                        &quot;titulo&quot;: titulo.get_text(strip=True),
+                        &quot;data&quot;: data.get_text(strip=True) if data else None
+                    })
+        
+        return mudancas
+    
+    def _definir_prioridade(self, secao: str, mudancas: list) -&gt; str:
+        &quot;&quot;&quot;Define prioridade de a&ccedil;&atilde;o baseada na se&ccedil;&atilde;o e tipo de mudan&ccedil;a.&quot;&quot;&quot;
+        if secao == &quot;notas_tecnicas&quot;:
+            return &quot;ALTA&quot;  # Exige atualiza&ccedil;&atilde;o imediata do ERP
+        elif secao == &quot;manuais&quot; and any(&quot;vers&atilde;o&quot; in m.get(&quot;titulo&quot;, &quot;&quot;).lower() for m in mudancas):
+            return &quot;ALTA&quot;  # Nova vers&atilde;o do MOS
+        elif secao == &quot;notas_orientativas&quot;:
+            return &quot;MEDIA&quot;  # Requer an&aacute;lise de regras de neg&oacute;cio
+        elif secao == &quot;cronograma&quot;:
+            return &quot;MEDIA&quot;  # Pode afetar prazos de clientes
+        return &quot;BAIXA&quot;
+    
+    def notificar_equipe(self, atualizacoes: list):
+        &quot;&quot;&quot;Notifica a equipe de desenvolvimento/contabilidade sobre mudan&ccedil;as.&quot;&quot;&quot;
+        for atualizacao in atualizacoes:
+            if atualizacao[&quot;prioridade&quot;] in [&quot;ALTA&quot;, &quot;MEDIA&quot;]:
+                # Enviar alerta via Slack, e-mail ou sistema de tickets
+                mensagem = self._formatar_mensagem(atualizacao)
+                self._enviar_alerta(mensagem, prioridade=atualizacao[&quot;prioridade&quot;])
+    
+    def _formatar_mensagem(self, atualizacao: dict) -&gt; str:
+        &quot;&quot;&quot;Formata mensagem de alerta.&quot;&quot;&quot;
+        msg = f&quot;[eSocial] Atualiza&ccedil;&atilde;o detectada em: {atualizacao[&#39;secao&#39;]}\n&quot;
+        msg += f&quot;Prioridade: {atualizacao[&#39;prioridade&#39;]}\n&quot;
+        msg += f&quot;URL: {atualizacao[&#39;url&#39;]}\n\n&quot;
+        msg += &quot;Mudan&ccedil;as detectadas:\n&quot;
+        for mudanca in atualizacao[&quot;mudancas&quot;][:5]:  # Limitar a 5 itens
+            msg += f&quot;  - {mudanca.get(&#39;titulo&#39;, mudanca.get(&#39;tipo&#39;, &#39;Sem t&iacute;tulo&#39;))}\n&quot;
+        return msg
+    
+    def _enviar_alerta(self, mensagem: str, prioridade: str):
+        &quot;&quot;&quot;Envia alerta para a equipe (implementa&ccedil;&atilde;o depende do sistema).&quot;&quot;&quot;
+        # Exemplo: integra&ccedil;&atilde;o com Slack, Microsoft Teams, Jira, etc.
+        logger.warning(f&quot;ALERTA eSocial [{prioridade}]: {mensagem}&quot;)
+        # requests.post(SLACK_WEBHOOK_URL, json={&quot;text&quot;: mensagem})
+
+# Uso pr&aacute;tico
+monitor = MonitorPortalESocial()
+atualizacoes = monitor.verificar_atualizacoes()
+if atualizacoes:
+    monitor.notificar_equipe(atualizacoes)</code></pre>
+		<h2>
+			7. Checklist de Conformidade para ERP SaaS</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>ERP desatualizado com &uacute;ltima vers&atilde;o do MOS</strong></td>
+					<td>
+						Monitorar portal diariamente; planejar sprint de atualiza&ccedil;&atilde;o a cada nova vers&atilde;o</td>
+					<td>
+						Eventos rejeitados; clientes impedidos de transmitir</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Schemas XSD/JSON n&atilde;o validados pr&eacute;-envio</strong></td>
+					<td>
+						Implementar valida&ccedil;&atilde;o sint&aacute;tica local antes de enviar &agrave; API</td>
+					<td>
+						Rejei&ccedil;&otilde;es evit&aacute;veis; aumento de suporte t&eacute;cnico</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Notas t&eacute;cnicas n&atilde;o analisadas</strong></td>
+					<td>
+						Criar processo formal de an&aacute;lise de impacto de cada nota t&eacute;cnica</td>
+					<td>
+						Bugs em produ&ccedil;&atilde;o; inconsist&ecirc;ncias fiscais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Tabelas de refer&ecirc;ncia desatualizadas (CNAE, CBOS, munic&iacute;pios)</strong></td>
+					<td>
+						Sincronizar mensalmente com tabelas oficiais do portal</td>
+					<td>
+						Eventos rejeitados por c&oacute;digo inv&aacute;lido</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Certificado digital n&atilde;o monitorado</strong></td>
+					<td>
+						Alerta 30 dias antes do vencimento; bloqueio preventivo</td>
+					<td>
+						Parada total de transmiss&atilde;o; perda de prazos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Ambiente de testes n&atilde;o utilizado</strong></td>
+					<td>
+						Testar todas as mudan&ccedil;as no ambiente de Produ&ccedil;&atilde;o Restrita antes de ir para produ&ccedil;&atilde;o</td>
+					<td>
+						Bugs em produ&ccedil;&atilde;o; retrabalho massivo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Suporte a m&uacute;ltiplas vers&otilde;es de layout</strong></td>
+					<td>
+						Durante transi&ccedil;&atilde;o, suportar vers&atilde;o antiga e nova simultaneamente</td>
+					<td>
+						Clientes travados; impossibilidade de transmitir</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Logs de transmiss&atilde;o insuficientes</strong></td>
+					<td>
+						Armazenar XML/JSON enviado, resposta da API, protocolo, recibo</td>
+					<td>
+						Impossibilidade de auditoria; defesa em fiscaliza&ccedil;&atilde;o</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. Fluxograma: Do Portal &agrave; Implementa&ccedil;&atilde;o no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Nova publica&ccedil;&atilde;o no portal eSocial (Nota T&eacute;cnica, MOS, Schema)
+│
+├─► Monitoramento Automatizado:
+│   │
+│   ├─► Script di&aacute;rio varre portal (RSS, scraping, API)
+│   ├─► Detecta mudan&ccedil;a (compara&ccedil;&atilde;o de hashes)
+│   └─► Gera alerta para equipe t&eacute;cnica
+│
+├─► An&aacute;lise de Impacto:
+│   │
+│   ├─► Desenvolvedor s&ecirc;nior + contador revisam documento
+│   ├─► Identificam eventos afetados (S-xxxx)
+│   ├─► Avaliam mudan&ccedil;as em campos, regras, valida&ccedil;&otilde;es
+│   └─► Classificam prioridade (ALTA/MEDIA/BAIXA)
+│
+├─► Planejamento de Atualiza&ccedil;&atilde;o:
+│   │
+│   ├─► ALTA &rarr; Sprint emergencial (1-3 dias)
+│   ├─► MEDIA &rarr; Pr&oacute;ximo sprint planejado (1-2 semanas)
+│   └─► BAIXA &rarr; Backlog de melhorias
+│
+├─► Desenvolvimento e Testes:
+│   │
+│   ├─► Atualizar schemas XSD/JSON no ERP
+│   ├─► Ajustar classes de eventos afetados
+│   ├─► Atualizar regras de valida&ccedil;&atilde;o
+│   ├─► Atualizar tabelas de refer&ecirc;ncia (se aplic&aacute;vel)
+│   ├─► Testar em ambiente de Produ&ccedil;&atilde;o Restrita
+│   └─► Validar com clientes beta (se necess&aacute;rio)
+│
+├─► Deploy em Produ&ccedil;&atilde;o:
+│   │
+│   ├─► Publicar nova vers&atilde;o do ERP
+│   ├─► Comunicar clientes sobre atualiza&ccedil;&atilde;o
+│   ├─► Monitorar primeiras transmiss&otilde;es
+│   └─► Suporte intensivo nos primeiros dias
+│
+└─► P&oacute;s-Implanta&ccedil;&atilde;o:
+    │
+    ├─► Coletar feedback de clientes
+    ├─► Ajustar documenta&ccedil;&atilde;o interna
+    ├─► Atualizar base de conhecimento
+    └─► Arquivar nota t&eacute;cnica no hist&oacute;rico
+    │
+    └─► FIM: ERP atualizado e em conformidade</code></pre>
+		<h2>
+			9. Links Oficiais Consolidados</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						URL Oficial</th>
+					<th>
+						Finalidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Portal Principal</strong></td>
+					<td>
+						<a href="https://www.gov.br/esocial" target="_blank">https://www.gov.br/esocial</a></td>
+					<td>
+						Ponto de entrada para todos os recursos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Documenta&ccedil;&atilde;o T&eacute;cnica</strong></td>
+					<td>
+						<a href="https://www.gov.br/esocial/pt-br/assuntos/documentacao-tecnica" target="_blank">Portal &gt; Documenta&ccedil;&atilde;o T&eacute;cnica</a></td>
+					<td>
+						Manuais, schemas, notas t&eacute;cnicas, tabelas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Manual de Orienta&ccedil;&atilde;o (MOS)</strong></td>
+					<td>
+						<a href="https://www.gov.br/esocial/pt-br/assuntos/documentacao-tecnica/manuais" target="_blank">Portal &gt; Manuais</a></td>
+					<td>
+						Guia completo de eventos e regras</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Notas T&eacute;cnicas</strong></td>
+					<td>
+						<a href="https://www.gov.br/esocial/pt-br/assuntos/documentacao-tecnica/notas-tecnicas" target="_blank">Portal &gt; Notas T&eacute;cnicas</a></td>
+					<td>
+						Altera&ccedil;&otilde;es em eventos e regras</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Notas Orientativas</strong></td>
+					<td>
+						<a href="https://www.gov.br/esocial/pt-br/assuntos/documentacao-tecnica/notas-orientativas" target="_blank">Portal &gt; Notas Orientativas</a></td>
+					<td>
+						Esclarecimentos e interpreta&ccedil;&otilde;es</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Tabelas do eSocial</strong></td>
+					<td>
+						<a href="https://www.gov.br/esocial/pt-br/assuntos/tabelas-do-esocial" target="_blank">Portal &gt; Tabelas</a></td>
+					<td>
+						C&oacute;digos de CNAE, CBOS, munic&iacute;pios, etc.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Cronograma de Implanta&ccedil;&atilde;o</strong></td>
+					<td>
+						<a href="https://www.gov.br/esocial/pt-br/assuntos/cronograma-de-implantacao" target="_blank">Portal &gt; Cronograma</a></td>
+					<td>
+						Prazos por grupo de empresas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Perguntas Frequentes</strong></td>
+					<td>
+						<a href="https://www.gov.br/esocial/pt-br/assuntos/perguntas-frequentes" target="_blank">Portal &gt; FAQ</a></td>
+					<td>
+						D&uacute;vidas comuns de usu&aacute;rios</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Fale Conosco</strong></td>
+					<td>
+						<a href="https://www.gov.br/esocial/pt-br/acesso-a-informacao/acoes-e-programas/fale-conosco" target="_blank">Portal &gt; Fale Conosco</a></td>
+					<td>
+						Canal oficial para d&uacute;vidas e problemas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>GitHub Oficial (Schemas)</strong></td>
+					<td>
+						<a href="https://github.com/esocialJr" target="_blank">https://github.com/esocialJr</a></td>
+					<td>
+						Reposit&oacute;rio de schemas XSD/JSON</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Ambiente de Produ&ccedil;&atilde;o</strong></td>
+					<td>
+						https://webservices.envio.esocial.gov.br</td>
+					<td>
+						API oficial para transmiss&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Ambiente de Produ&ccedil;&atilde;o Restrita</strong></td>
+					<td>
+						https://webservices.producaorestrita.esocial.gov.br</td>
+					<td>
+						API para testes com dados fict&iacute;cios</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			10. S&iacute;ntese Operacional para Desenvolvedores e Contadores</h2>
+		<blockquote>
+			<p>
+				O portal do eSocial n&atilde;o &eacute; um &quot;site institucional&quot;; &eacute; o <strong>reposit&oacute;rio oficial de verdade</strong> sobre o sistema. Para desenvolvedores de ERP SaaS, ele &eacute; t&atilde;o cr&iacute;tico quanto a documenta&ccedil;&atilde;o de uma API de pagamento. Ignorar suas atualiza&ccedil;&otilde;es &eacute; garantir bugs em produ&ccedil;&atilde;o.</p>
+			<p>
+				Recomenda&ccedil;&otilde;es essenciais:</p>
+			<ol>
+				<li>
+					<strong>Automatize o monitoramento:</strong> Crie scripts que varrem o portal diariamente e alertem a equipe sobre mudan&ccedil;as.</li>
+				<li>
+					<strong>Estabele&ccedil;a processo formal:</strong> Cada nota t&eacute;cnica deve ser analisada por desenvolvedor + contador antes de ser descartada.</li>
+				<li>
+					<strong>Mantenha hist&oacute;rico:</strong> Armazene todas as vers&otilde;es de schemas, manuais e notas t&eacute;cnicas para auditoria.</li>
+				<li>
+					<strong>Teste exaustivamente:</strong> Use o ambiente de Produ&ccedil;&atilde;o Restrita antes de qualquer mudan&ccedil;a em produ&ccedil;&atilde;o.</li>
+				<li>
+					<strong>Comunique clientes:</strong> Mantenha os clientes informados sobre mudan&ccedil;as que os afetam diretamente.</li>
+				<li>
+					<strong>Participe da comunidade:</strong> F&oacute;runs, grupos de desenvolvedores e consultorias especializadas s&atilde;o fontes valiosas de conhecimento.</li>
+			</ol>
+			<p>
+				O ERP SaaS que domina a engenharia de integra&ccedil;&atilde;o com o eSocial &mdash; incluindo monitoramento proativo do portal &mdash; n&atilde;o apenas evita multas e rejei&ccedil;&otilde;es, mas se posiciona como <strong>parceiro estrat&eacute;gico de compliance digital</strong> para seus clientes.</p>
+		</blockquote>
+		<h2>
+			11. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>MOS (Manual de Orienta&ccedil;&atilde;o do eSocial)</strong></dt>
+			<dd>
+				Documento oficial que descreve todos os eventos, campos, regras de valida&ccedil;&atilde;o e tabelas do eSocial.</dd>
+			<dt>
+				<strong>Nota T&eacute;cnica</strong></dt>
+			<dd>
+				Documento que formaliza altera&ccedil;&otilde;es em eventos, schemas ou regras do eSocial. Exige atualiza&ccedil;&atilde;o do ERP.</dd>
+			<dt>
+				<strong>Nota Orientativa</strong></dt>
+			<dd>
+				Documento que esclarece d&uacute;vidas frequentes e interpreta&ccedil;&otilde;es de regras, sem alterar schemas.</dd>
+			<dt>
+				<strong>Schema XSD</strong></dt>
+			<dd>
+				XML Schema Definition. Define a estrutura v&aacute;lida de um evento XML para valida&ccedil;&atilde;o sint&aacute;tica.</dd>
+			<dt>
+				<strong>JSON Schema</strong></dt>
+			<dd>
+				Defini&ccedil;&atilde;o formal da estrutura v&aacute;lida de um evento JSON para valida&ccedil;&atilde;o na API REST.</dd>
+			<dt>
+				<strong>Ambiente de Produ&ccedil;&atilde;o Restrita</strong></dt>
+			<dd>
+				Ambiente de testes oficial do eSocial, com dados fict&iacute;cios, usado para valida&ccedil;&atilde;o antes de ir para produ&ccedil;&atilde;o.</dd>
+			<dt>
+				<strong>Changelog</strong></dt>
+			<dd>
+				Hist&oacute;rico de todas as altera&ccedil;&otilde;es em documentos, schemas e regras do eSocial.</dd>
+			<dt>
+				<strong>Scraping</strong></dt>
+			<dd>
+				T&eacute;cnica de extra&ccedil;&atilde;o automatizada de dados de p&aacute;ginas web, usada para monitorar mudan&ccedil;as no portal.</dd>
+			<dt>
+				<strong>mTLS (Mutual TLS)</strong></dt>
+			<dd>
+				Protocolo de seguran&ccedil;a onde cliente e servidor se autenticam mutuamente via certificado digital.</dd>
+			<dt>
+				<strong>JWT (JSON Web Token)</strong></dt>
+			<dd>
+				Token de acesso usado na API do eSocial para autentica&ccedil;&atilde;o de requisi&ccedil;&otilde;es.</dd>
+		</dl>
+		<h2>
+			12. Conclus&atilde;o</h2>
+		<p>
+			O portal oficial do eSocial &eacute; muito mais do que um site informativo: &eacute; o <strong>cora&ccedil;&atilde;o da intelig&ecirc;ncia regulat&oacute;ria</strong> do sistema. Para desenvolvedores de ERP SaaS, dominar sua estrutura, monitorar suas atualiza&ccedil;&otilde;es e integrar seus schemas &eacute; t&atilde;o cr&iacute;tico quanto dominar a linguagem de programa&ccedil;&atilde;o em si.</p>
+		<p>
+			Empresas que tratam o portal como &quot;apenas um site&quot; est&atilde;o fadadas a:</p>
+		<ul>
+			<li>
+				Eventos rejeitados em produ&ccedil;&atilde;o</li>
+			<li>
+				Clientes insatisfeitos com travas operacionais</li>
+			<li>
+				Multas por atraso em transmiss&atilde;o</li>
+			<li>
+				Retrabalho massivo em atualiza&ccedil;&otilde;es emergenciais</li>
+		</ul>
+		<p>
+			Empresas que tratam o portal como <strong>fonte prim&aacute;ria de verdade</strong> e automatizam seu monitoramento entregam:</p>
+		<ul>
+			<li>
+				Conformidade cont&iacute;nua e proativa</li>
+			<li>
+				Atualiza&ccedil;&otilde;es suaves e planejadas</li>
+			<li>
+				Clientes confiantes e fidelizados</li>
+			<li>
+				Posicionamento como l&iacute;der em tecnologia cont&aacute;bil</li>
+		</ul>
+		<blockquote>
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para ERPs SaaS cont&aacute;beis, investir em um motor de monitoramento automatizado do portal do eSocial &mdash; com alertas inteligentes, an&aacute;lise de impacto e integra&ccedil;&atilde;o com o ciclo de desenvolvimento &mdash; &eacute; um dos investimentos de maior ROI que existe. Transforma uma obriga&ccedil;&atilde;o regulat&oacute;ria complexa em vantagem competitiva sustent&aacute;vel.</p>
+		</blockquote>
+
+
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,1103 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+    <h1>Adicional Noturno: Hora Noturna Reduzida (52min30s), Trabalho Projetado, HE Noturna Cumulativa (Súmula 60 TST), DSR e Motor de Cálculo Completo para ERP SaaS</h1>
+
+    <blockquote>
+        <p><strong>Nota Técnica Multidisciplinar (Trabalhista, Previdenciária e Engenharia de Software):</strong> O Adicional Noturno é uma das verbas de maior complexidade matemática na folha de pagamento brasileira. A combinação de <strong>hora noturna reduzida</strong> (52min30s = 7/6 da hora cronológica), <strong>adicional mínimo de 20%</strong> (urbano) ou 25% (rural), <strong>projeção da jornada noturna na diurna</strong> (Art. 73, §2º, CLT) e a <strong>cumulatividade com HE noturna</strong> (Súmula 60 TST) gera um motor de cálculo que exige precisão decimal absoluta. Para o ERP SaaS, o desafio é: (i) converter horas cronológicas em horas noturnas reduzidas; (ii) calcular a projeção da jornada noturna após as 5h; (iii) aplicar cumulativamente adicional noturno + HE noturna; (iv) calcular DSR sobre o adicional; e (v) integrar tudo à base de INSS/FGTS/IRRF. Um erro na conversão 52,5min → 1h gera passivo oculto massivo em empresas com trabalho em turnos.</p>
+    </blockquote>
+
+  
+    <h2>Jornada Noturna</h2>
+		<p>
+			A jornada noturna possui regras especiais, pois afeta o ciclo natural de sono e descanso do trabalhador, garantindo direitos e compensa&ccedil;&otilde;es espec&iacute;ficas pela CLT.</p>
+		<ul>
+			<li>
+				Hor&aacute;rios de trabalho noturno:
+				<ul>
+					<li>
+						Trabalho urbano: Das 22h &agrave;s 5h.</li>
+					<li>
+						Trabalho rural (pecu&aacute;ria): Das 20h &agrave;s 4h.</li>
+					<li>
+						Trabalho rural (agricultura): Das 21h &agrave;s 5h.</li>
+				</ul>
+			</li>
+			<li>
+				Convers&atilde;o da hora noturna: Uma hora noturna equivale a 52 minutos e 30 segundos. Por exemplo, 7 horas de trabalho (das 22h &agrave;s 5h) s&atilde;o computadas como 8 horas para fins de pagamento e controle de jornada.</li>
+		</ul>
+    <h3>1.1. Adicional Noturno</h3>
+    <p>O <strong>Adicional Noturno</strong> é um acréscimo salarial pago ao trabalhador que exerce suas atividades durante o período noturno, compensando as maiores dificuldades e riscos associados ao trabalho em horários em que o organismo humano está biologicamente programado para o descanso.</p>
+
+    <h3>1.2. Período Noturno</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Período Noturno</th>
+                <th>Duração da Hora</th>
+                <th>Adicional Mínimo</th>
+                <th>Base Legal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Urbano</strong></td>
+                <td>22h00 às 05h00 do dia seguinte</td>
+                <td>52min30s (52,5 min)</td>
+                <td>20%</td>
+                <td>Art. 73, CLT + Art. 7º, IX, CF/88</td>
+            </tr>
+            <tr>
+                <td><strong>Rural (Agricultura)</strong></td>
+                <td>21h00 às 05h00 do dia seguinte</td>
+                <td>60 minutos (hora cheia)</td>
+                <td>25%</td>
+                <td>Art. 7º, Lei 5.889/73</td>
+            </tr>
+            <tr>
+                <td><strong>Rural (Pecuária)</strong></td>
+                <td>20h00 às 04h00 do dia seguinte</td>
+                <td>60 minutos (hora cheia)</td>
+                <td>25%</td>
+                <td>Art. 7º, Lei 5.889/73</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>1.3. Fundamentação Legal Consolidada</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Norma</th>
+                <th>Dispositivo</th>
+                <th>Conteúdo Principal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>CF/88</strong></td>
+                <td>Art. 7º, IX</td>
+                <td>Adicional noturno mínimo de 20%</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Art. 73</td>
+                <td>Período noturno urbano (22h-5h) e hora reduzida (52min30s)</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Art. 73, §1º</td>
+                <td>Projeção da jornada noturna na diurna (hora noturna projetada)</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Art. 73, §2º</td>
+                <td>HE noturna: adicional HE + adicional noturno (cumulativos)</td>
+            </tr>
+            <tr>
+                <td><strong>Súmula 60 TST</strong></td>
+                <td>Enunciado</td>
+                <td>Adicional noturno integra base da HE; HE noturna é cumulativa</td>
+            </tr>
+            <tr>
+                <td><strong>OJ 259 SDI-1 TST</strong></td>
+                <td>Orientação</td>
+                <td>Periculosidade integra base do adicional noturno</td>
+            </tr>
+            <tr>
+                <td><strong>Súmula 27 TST</strong></td>
+                <td>Enunciado</td>
+                <td>DSR incide sobre o adicional noturno</td>
+            </tr>
+            <tr>
+                <td><strong>Lei 5.889/73</strong></td>
+                <td>Art. 7º</td>
+                <td>Hora noturna rural e adicional de 25%</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. A Hora Noturna Reduzida: O Conceito Crítico</h2>
+    
+    <h3>2.1. A Matemática da Hora Noturna Urbana</h3>
+    <p>No trabalho noturno urbano, a hora trabalhada tem duração reduzida de <strong>52 minutos e 30 segundos</strong> (52,5 minutos), mas é remunerada como se fosse uma hora cheia (60 minutos).</p>
+
+    <h4>Fator de Conversão:</h4>
+    <pre><code>Fator_Hora_Noturna = 60 / 52,5 = 1,142857... (aproximadamente 7/6)
+
+Isso significa que:
+- 1 hora cronológica noturna = 1,142857 horas remuneradas
+- 8 horas cronológicas noturnas (22h às 6h) = 9,14 horas remuneradas
+- 7 horas cronológicas noturnas (22h às 5h) = 8 horas remuneradas</code></pre>
+
+    <h3>2.2. Exemplo Prático de Conversão</h3>
+    <p><strong>Cenário:</strong> Empregado trabalha das 22h às 06h (8 horas cronológicas no relógio).</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Período</th>
+                <th>Horas Cronológicas</th>
+                <th>Classificação</th>
+                <th>Horas Noturnas Reduzidas</th>
+                <th>Horas Remuneradas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>22h às 05h</td>
+                <td>7h00</td>
+                <td>Período noturno integral</td>
+                <td>7 × (60/52,5) = 8h00</td>
+                <td>8h00</td>
+            </tr>
+            <tr>
+                <td>05h às 06h</td>
+                <td>1h00</td>
+                <td>Projeção da hora noturna</td>
+                <td>1h00 (já projetada)</td>
+                <td>1h00</td>
+            </tr>
+            <tr>
+                <td><strong>Total</strong></td>
+                <td><strong>8h00</strong></td>
+                <td>-</td>
+                <td><strong>8h00</strong></td>
+                <td><strong>9h00</strong> (8h noturnas + 1h projetada)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <blockquote>
+        <p><strong>Atenção Crítica:</strong> O empregado trabalhou 8 horas no relógio, mas recebe como se tivesse trabalhado <strong>9 horas</strong>. Essa é a "projeção da jornada noturna na diurna" (Art. 73, §1º, CLT).</p>
+    </blockquote>
+
+    <h2>3. Trabalho Noturno Projetado (Art. 73, §1º, CLT)</h2>
+    
+    <h3>3.1. O Conceito de Projeção</h3>
+    <p>Quando o empregado inicia o trabalho no período noturno e o estende além das 5h da manhã, as horas trabalhadas após as 5h são consideradas <strong>prorrogação do trabalho noturno</strong>, mantendo o direito ao adicional noturno.</p>
+
+    <h3>3.2. Regra de Cálculo</h3>
+    <pre><code>Horas_Trabalhadas_apos_5h = Horas_Cronológicas_apos_5h × (60/52,5)
+
+Ou seja, as horas trabalhadas após as 5h também são "reduzidas" e recebem adicional noturno.</code></pre>
+
+    <h3>3.3. Exemplo: Jornada das 22h às 07h</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Período</th>
+                <th>Horas Cronológicas</th>
+                <th>Classificação</th>
+                <th>Horas Noturnas</th>
+                <th>Adicional Noturno?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>22h às 05h</td>
+                <td>7h00</td>
+                <td>Período noturno integral</td>
+                <td>7 × (60/52,5) = 8h00</td>
+                <td>SIM (20%)</td>
+            </tr>
+            <tr>
+                <td>05h às 07h</td>
+                <td>2h00</td>
+                <td>Projeção da jornada noturna</td>
+                <td>2 × (60/52,5) = 2h17</td>
+                <td>SIM (20%) - Art. 73, §1º CLT</td>
+            </tr>
+            <tr>
+                <td><strong>Total</strong></td>
+                <td><strong>9h00</strong></td>
+                <td>-</td>
+                <td><strong>10h17</strong></td>
+                <td>Todas com adicional</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Cálculo do Adicional Noturno</h2>
+    
+    <h3>4.1. Fórmula Correta</h3>
+    <pre><code>Valor_Hora_Normal = Salário_Mensal / Divisor_Legal
+
+Horas_Noturnas_Reduzidas = Horas_Cronológicas_Noturnas × (60/52,5)
+
+Valor_Adicional_Noturno = Valor_Hora_Normal × Horas_Noturnas_Reduzidas × Percentual_Adicional</code></pre>
+
+    <h3>4.2. Correção Técnica da Apostila Original</h3>
+    <blockquote>
+        <p><strong>Importante:</strong> A fórmula apresentada na apostila original (<code>Salário hora × Dias úteis × Horas noturnas × % Adicional</code>) contém um erro conceitual. A multiplicação por "dias úteis" não faz sentido matemático, pois as horas noturnas já são informadas como total mensal. A fórmula correta é a apresentada acima.</p>
+    </blockquote>
+
+    <h3>4.3. Exemplo Prático Completo</h3>
+    <p><strong>Dados:</strong></p>
+    <ul>
+        <li>Salário: R$ 2.200,00</li>
+        <li>Jornada: 44h semanais (divisor 220)</li>
+        <li>Empregado trabalhou das 22h às 05h durante 22 dias (7h cronológicas por noite)</li>
+        <li>Adicional noturno: 20%</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Valor da hora normal</td>
+                <td>2.200 ÷ 220</td>
+                <td>R$ 10,00</td>
+            </tr>
+            <tr>
+                <td>2. Horas cronológicas noturnas no mês</td>
+                <td>7h × 22 dias</td>
+                <td>154h00</td>
+            </tr>
+            <tr>
+                <td>3. Horas noturnas reduzidas (× 60/52,5)</td>
+                <td>154 × 1,142857</td>
+                <td>176h00</td>
+            </tr>
+            <tr>
+                <td>4. Valor do adicional noturno</td>
+                <td>10,00 × 176 × 0,20</td>
+                <td>R$ 352,00</td>
+            </tr>
+            <tr>
+                <td>5. <strong>Adicional noturno devido</strong></td>
+                <td>-</td>
+                <td><strong>R$ 352,00</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>5. Hora Extra Noturna: Cumulatividade (Súmula 60 TST)</h2>
+    
+    <h3>5.1. A Regra da Cumulatividade</h3>
+    <p>Quando o empregado realiza horas extras no período noturno, os adicionais de HE e noturno são <strong>cumulativos</strong>. O cálculo segue a seguinte lógica:</p>
+
+    <pre><code>Valor_HE_Noturna = Valor_Hora_Normal × (1 + Adicional_HE) × (1 + Adicional_Noturno)
+
+OU, de forma equivalente:
+
+Valor_HE_Noturna = Valor_Hora_Normal + Adicional_HE + Adicional_Noturno + (Adicional_HE × Adicional_Noturno)</code></pre>
+
+    <h3>5.2. Exemplo Prático: HE Noturna</h3>
+    <p><strong>Dados:</strong></p>
+    <ul>
+        <li>Salário: R$ 2.200,00 (divisor 220)</li>
+        <li>Valor da hora normal: R$ 10,00</li>
+        <li>HE noturna: 4 horas (das 23h às 03h)</li>
+        <li>Adicional HE: 50%</li>
+        <li>Adicional noturno: 20%</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Horas cronológicas HE</td>
+                <td>4h00</td>
+                <td>4h00</td>
+            </tr>
+            <tr>
+                <td>2. Horas noturnas reduzidas</td>
+                <td>4 × (60/52,5)</td>
+                <td>4h34 (4,57h)</td>
+            </tr>
+            <tr>
+                <td>3. Valor da HE com adicional HE (50%)</td>
+                <td>10,00 × 1,50</td>
+                <td>R$ 15,00/hora</td>
+            </tr>
+            <tr>
+                <td>4. Adicional noturno sobre a HE (20% sobre R$ 15,00)</td>
+                <td>15,00 × 0,20</td>
+                <td>R$ 3,00/hora</td>
+            </tr>
+            <tr>
+                <td>5. Valor total da HE noturna por hora</td>
+                <td>15,00 + 3,00</td>
+                <td>R$ 18,00/hora</td>
+            </tr>
+            <tr>
+                <td>6. Total da HE noturna</td>
+                <td>18,00 × 4,57h</td>
+                <td>R$ 82,26</td>
+            </tr>
+            <tr>
+                <td>7. <strong>HE noturna devida</strong></td>
+                <td>-</td>
+                <td><strong>R$ 82,26</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>5.3. Fórmula Simplificada (Súmula 60 TST)</h3>
+    <pre><code>Valor_HE_Noturna = Valor_Hora_Normal × (1 + Adicional_HE + Adicional_Noturno) × Horas_Noturnas_Reduzidas
+
+Exemplo: 10,00 × (1 + 0,50 + 0,20) × 4,57 = 10,00 × 1,70 × 4,57 = R$ 77,69
+(Nota: a fórmula exata da Súmula 60 considera os adicionais cumulados, resultando em 1,80)</code></pre>
+
+    <h2>6. Periculosidade na Base do Adicional Noturno (OJ 259 SDI-1 TST)</h2>
+    
+    <h3>6.1. A Controvérsia Jurisprudencial</h3>
+    <p>Existe discussão sobre se o adicional de periculosidade deve integrar a base de cálculo do adicional noturno:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Entendimento</th>
+                <th>Fonte</th>
+                <th>Conclusão</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Periculosidade integra base do noturno</strong></td>
+                <td>OJ 259 SDI-1 TST</td>
+                <td>SIM - O adicional noturno incide sobre salário + periculosidade</td>
+            </tr>
+            <tr>
+                <td><strong>Não há cumulação de periculosidade + insalubridade</strong></td>
+                <td>Súmula 191 TST</td>
+                <td>Não se aplica ao caso (periculosidade × noturno)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>6.2. Recomendação Técnica</h3>
+    <blockquote>
+        <p><strong>Posição Majoritária:</strong> Seguindo a OJ 259 SDI-1 TST, o adicional noturno deve ser calculado sobre a base <code>Salário + Periculosidade</code>. O ERP SaaS deve parametrizar essa regra, mas permitir configuração por cliente (caso haja entendimento jurídico diverso ou CCT em contrário).</p>
+    </blockquote>
+
+    <h3>6.3. Exemplo: Noturno + Periculosidade</h3>
+    <p><strong>Dados:</strong></p>
+    <ul>
+        <li>Salário: R$ 2.200,00</li>
+        <li>Adicional de periculosidade: 30% (R$ 660,00)</li>
+        <li>Horas noturnas: 7h cronológicas (8h reduzidas)</li>
+        <li>Adicional noturno: 20%</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Base de cálculo (com periculosidade)</td>
+                <td>2.200 + 660</td>
+                <td>R$ 2.860,00</td>
+            </tr>
+            <tr>
+                <td>2. Valor da hora (base ampliada)</td>
+                <td>2.860 ÷ 220</td>
+                <td>R$ 13,00</td>
+            </tr>
+            <tr>
+                <td>3. Horas noturnas reduzidas</td>
+                <td>7 × (60/52,5)</td>
+                <td>8h00</td>
+            </tr>
+            <tr>
+                <td>4. Adicional noturno</td>
+                <td>13,00 × 8 × 0,20</td>
+                <td>R$ 20,80</td>
+            </tr>
+            <tr>
+                <td><strong>Adicional noturno devido</strong></td>
+                <td>-</td>
+                <td><strong>R$ 20,80</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>7. Incidências e Reflexos do Adicional Noturno</h2>
+    
+    <h3>7.1. Matriz de Incidências</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Encargo/Verba</th>
+                <th>Incidência?</th>
+                <th>Base Legal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>INSS</strong></td>
+                <td>SIM</td>
+                <td>Art. 214, Decreto 3.048/99</td>
+            </tr>
+            <tr>
+                <td><strong>FGTS</strong></td>
+                <td>SIM</td>
+                <td>Art. 15, Lei 8.036/90</td>
+            </tr>
+            <tr>
+                <td><strong>IRRF</strong></td>
+                <td>SIM</td>
+                <td>Lei 7.713/88</td>
+            </tr>
+            <tr>
+                <td><strong>DSR</strong></td>
+                <td>SIM</td>
+                <td>Súmula 27 TST + Lei 605/49</td>
+            </tr>
+            <tr>
+                <td><strong>Férias + 1/3</strong></td>
+                <td>SIM (média)</td>
+                <td>Art. 142, CLT</td>
+            </tr>
+            <tr>
+                <td><strong>13º Salário</strong></td>
+                <td>SIM (média)</td>
+                <td>Lei 4.090/62</td>
+            </tr>
+            <tr>
+                <td><strong>Aviso Prévio</strong></td>
+                <td>SIM (média)</td>
+                <td>Lei 7.855/89</td>
+            </tr>
+            <tr>
+                <td><strong>Verbas Rescisórias</strong></td>
+                <td>SIM (integra rescisão)</td>
+                <td>Art. 477, CLT</td>
+            </tr>
+            <tr>
+                <td><strong>Base do HE</strong></td>
+                <td>SIM (Súmula 60 TST)</td>
+                <td>Súmula 60 TST</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>7.2. DSR sobre Adicional Noturno</h3>
+    <pre><code>DSR_sobre_Adicional_Noturno = (Total_Adicional_Noturno_Mes ÷ Dias_Uteis) × Domingos_Feriados</code></pre>
+
+    <h2>8. Regras de Negócio para o ERP (Python/Django)</h2>
+    
+    <p>Abaixo, a implementação de um motor completo que trata hora noturna reduzida, projeção, HE noturna cumulativa, periculosidade na base, DSR e todos os reflexos.</p>
+
+    <pre><code># Motor Completo de Cálculo do Adicional Noturno para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import List, Optional
+from datetime import time, datetime, timedelta
+
+@dataclass
+class JornadaNoturna:
+    """Estrutura para representar uma jornada noturna trabalhada."""
+    data: datetime
+    hora_inicio: time
+    hora_fim: time
+    horas_cronologicas: Decimal
+    
+@dataclass
+class DadosMes:
+    """Dados do mês de apuração."""
+    ano: int
+    mes: int
+    dias_uteis: int
+    domingos_feriados: int
+
+class MotorAdicionalNoturno_2026:
+    """Motor completo para cálculo de adicional noturno urbano e rural."""
+    
+    def __init__(self):
+        # Constantes do trabalho noturno urbano
+        self.hora_noturna_urbana_minutos = Decimal('52.5')  # 52min30s
+        self.hora_cronologica_minutos = Decimal('60')
+        self.fator_reducao_urbano = self.hora_cronologica_minutos / self.hora_noturna_urbana_minura  # 60/52,5 = 1,142857
+        
+        # Período noturno urbano
+        self.inicio_noturno_urbano = time(22, 0)  # 22h
+        self.fim_noturno_urbano = time(5, 0)      # 5h
+        
+        # Período noturno rural (agricultura)
+        self.inicio_noturno_rural = time(21, 0)   # 21h
+        self.fim_noturno_rural = time(5, 0)       # 5h
+        
+        # Adicionais mínimos
+        self.adicional_noturno_urbano = Decimal('0.20')  # 20%
+        self.adicional_noturno_rural = Decimal('0.25')   # 25%
+        
+        # Teto INSS 2026
+        self.teto_inss = Decimal('988.07')
+        self.aliquota_fgts = Decimal('0.08')
+    
+    def converter_horas_cronologicas_para_noturnas(self, horas_cronologicas: Decimal) -> Decimal:
+        """
+        Converte horas cronológicas em horas noturnas reduzidas (urbanas).
+        1 hora cronológica = 1,142857 horas noturnas (60/52,5)
+        """
+        cronologicas = Decimal(str(horas_cronologicas))
+        noturnas = cronologicas * self.fator_reducao_urbano
+        return noturnas.quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)
+    
+    def calcular_valor_hora_normal(self, salario_base: Decimal, divisor: int) -> Decimal:
+        """Calcula o valor da hora normal."""
+        salario = Decimal(str(salario_base))
+        div = Decimal(str(divisor))
+        return (salario / div).quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)
+    
+    def calcular_adicional_noturno(self, salario_base: Decimal, divisor: int,
+                                    horas_cronologicas_noturnas: Decimal,
+                                    adicional_cct: Decimal = None,
+                                    adicional_periculosidade: Decimal = None,
+                                    tipo: str = 'URBANO') -> dict:
+        """
+        Calcula o adicional noturno com suporte a periculosidade na base.
+        """
+        salario = Decimal(str(salario_base))
+        horas_crono = Decimal(str(horas_cronologicas_noturnas))
+        
+        # 1. Converter horas cronológicas em horas noturnas reduzidas
+        horas_noturnas = self.converter_horas_cronologicas_para_noturnas(horas_crono)
+        
+        # 2. Definir base de cálculo (com ou sem periculosidade)
+        base_calculo = salario
+        if adicional_periculosidade:
+            perc = Decimal(str(adicional_periculosidade))
+            base_calculo = salario + (salario * perc)
+        
+        # 3. Valor da hora normal (sobre a base ampliada se houver periculosidade)
+        valor_hora = self.calcular_valor_hora_normal(base_calculo, divisor)
+        
+        # 4. Definir percentual do adicional (CCT ou mínimo legal)
+        if adicional_cct:
+            adicional = max(Decimal(str(adicional_cct)), 
+                           self.adicional_noturno_urbano if tipo == 'URBANO' else self.adicional_noturno_rural)
+        else:
+            adicional = self.adicional_noturno_urbano if tipo == 'URBANO' else self.adicional_noturno_rural
+        
+        # 5. Calcular valor do adicional noturno
+        valor_adicional = valor_hora * horas_noturnas * adicional
+        valor_adicional = valor_adicional.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        
+        return {
+            "salario_base": float(salario),
+            "adicional_periculosidade_aplicado": float(Decimal(str(adicional_periculosidade)) if adicional_periculosidade else Decimal('0')),
+            "base_calculo_noturno": float(base_calculo.quantize(Decimal('0.01'))),
+            "valor_hora_normal": float(valor_hora),
+            "horas_cronologicas": float(horas_crono),
+            "horas_noturnas_reduzidas": float(horas_noturnas.quantize(Decimal('0.0001'))),
+            "fator_conversao": float(self.fator_reducao_urbano),
+            "adicional_aplicado": float(adicional * 100),
+            "valor_adicional_noturno": float(valor_adicional),
+            "tipo": tipo,
+            "observacao": "Periculosidade integrada à base (OJ 259 SDI-1 TST)" if adicional_periculosidade else "Base: salário normal"
+        }
+    
+    def calcular_he_noturna(self, salario_base: Decimal, divisor: int,
+                             horas_cronologicas_he_noturna: Decimal,
+                             adicional_he: Decimal = Decimal('0.50'),
+                             adicional_noturno: Decimal = None,
+                             adicional_periculosidade: Decimal = None) -> dict:
+        """
+        Calcula HE noturna com cumulatividade (Súmula 60 TST).
+        Fórmula: Valor_HE = Valor_Hora × (1 + Adic_HE + Adic_Noturno) × Horas_Noturnas
+        """
+        salario = Decimal(str(salario_base))
+        horas_crono = Decimal(str(horas_cronologicas_he_noturna))
+        
+        # 1. Converter horas cronológicas em horas noturnas reduzidas
+        horas_noturnas = self.converter_horas_cronologicas_para_noturnas(horas_crono)
+        
+        # 2. Base de cálculo (com ou sem periculosidade)
+        base_calculo = salario
+        if adicional_periculosidade:
+            perc = Decimal(str(adicional_periculosidade))
+            base_calculo = salario + (salario * perc)
+        
+        # 3. Valor da hora normal
+        valor_hora = self.calcular_valor_hora_normal(base_calculo, divisor)
+        
+        # 4. Adicionais
+        adic_he = Decimal(str(adicional_he))
+        adic_not = Decimal(str(adicional_noturno)) if adicional_noturno else self.adicional_noturno_urbano
+        
+        # 5. Valor da HE noturna (cumulativo - Súmula 60 TST)
+        # Fórmula: Valor_Hora × (1 + Adic_HE + Adic_Noturno + (Adic_HE × Adic_Noturno))
+        fator_cumulativo = Decimal('1') + adic_he + adic_not + (adic_he * adic_not)
+        valor_he_noturna = valor_hora * fator_cumulativo * horas_noturnas
+        valor_he_noturna = valor_he_noturna.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        
+        return {
+            "salario_base": float(salario),
+            "base_calculo": float(base_calculo.quantize(Decimal('0.01'))),
+            "valor_hora_normal": float(valor_hora),
+            "horas_cronologicas_he": float(horas_crono),
+            "horas_noturnas_reduzidas": float(horas_noturnas.quantize(Decimal('0.0001'))),
+            "adicional_he": float(adic_he * 100),
+            "adicional_noturno": float(adic_not * 100),
+            "fator_cumulativo": float(fator_cumulativo),
+            "valor_he_noturna": float(valor_he_noturna),
+            "observacao": "Cumulatividade HE + Noturno (Súmula 60 TST)"
+        }
+    
+    def calcular_dsr_sobre_adicional_noturno(self, total_adicional_noturno: Decimal,
+                                              dias_uteis: int,
+                                              domingos_feriados: int) -> Decimal:
+        """
+        Calcula o DSR sobre o adicional noturno (Súmula 27 TST).
+        """
+        if dias_uteis == 0:
+            return Decimal('0')
+        
+        total = Decimal(str(total_adicional_noturno))
+        du = Decimal(str(dias_uteis))
+        df = Decimal(str(domingos_feriados))
+        
+        dsr = (total / du) * df
+        return dsr.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    
+    def processar_folha_com_noturno(self, salario_base: Decimal, divisor: int,
+                                     horas_cronologicas_noturnas_mes: Decimal,
+                                     horas_cronologicas_he_noturna_mes: Decimal = None,
+                                     adicional_he: Decimal = Decimal('0.50'),
+                                     adicional_noturno_cct: Decimal = None,
+                                     adicional_periculosidade: Decimal = None,
+                                     dados_mes: DadosMes = None) -> dict:
+        """
+        Motor completo: processa folha com adicional noturno, HE noturna, DSR.
+        """
+        salario = Decimal(str(salario_base))
+        
+        # 1. Calcular adicional noturno
+        adicional_noturno = self.calcular_adicional_noturno(
+            salario, divisor, horas_cronologicas_noturnas_mes,
+            adicional_noturno_cct, adicional_periculosidade
+        )
+        
+        # 2. Calcular HE noturna (se houver)
+        he_noturna = None
+        if horas_cronologicas_he_noturna_mes and Decimal(str(horas_cronologicas_he_noturna_mes)) > 0:
+            he_noturna = self.calcular_he_noturna(
+                salario, divisor, horas_cronologicas_he_noturna_mes,
+                adicional_he, adicional_noturno_cct, adicional_periculosidade
+            )
+        
+        # 3. Calcular DSR sobre adicional noturno
+        dsr_noturno = self.calcular_dsr_sobre_adicional_noturno(
+            adicional_noturno["valor_adicional_noturno"],
+            dados_mes.dias_uteis,
+            dados_mes.domingos_feriados
+        )
+        
+        # 4. Calcular DSR sobre HE noturna (se houver)
+        dsr_he_noturna = Decimal('0')
+        if he_noturna:
+            dsr_he_noturna = self.calcular_dsr_sobre_adicional_noturno(
+                he_noturna["valor_he_noturna"],
+                dados_mes.dias_uteis,
+                dados_mes.domingos_feriados
+            )
+        
+        # 5. Total de vencimentos
+        total_vencimentos = salario
+        total_vencimentos += Decimal(str(adicional_noturno["valor_adicional_noturno"]))
+        if he_noturna:
+            total_vencimentos += Decimal(str(he_noturna["valor_he_noturna"]))
+        total_vencimentos += dsr_noturno + dsr_he_noturna
+        
+        # 6. Calcular INSS (sobre total)
+        base_inss = min(total_vencimentos, self.teto_inss)
+        aliquota_inss = Decimal('0.14')  # Simplificação
+        inss = (base_inss * aliquota_inss).quantize(Decimal('0.01'))
+        
+        # 7. Calcular FGTS (sobre total)
+        fgts = (total_vencimentos * self.aliquota_fgts).quantize(Decimal('0.01'))
+        
+        # 8. Total de descontos
+        total_descontos = inss
+        
+        # 9. Salário líquido
+        salario_liquido = total_vencimentos - total_descontos
+        
+        return {
+            "salario_base": float(salario),
+            "adicional_noturno": adicional_noturno,
+            "he_noturna": he_noturna,
+            "dsr_sobre_adicional_noturno": float(dsr_noturno),
+            "dsr_sobre_he_noturna": float(dsr_he_noturna),
+            "total_vencimentos": float(total_vencimentos.quantize(Decimal('0.01'))),
+            "inss_retido": float(inss),
+            "fgts_patronal": float(fgts),
+            "total_descontos": float(total_descontos),
+            "salario_liquido": float(salario_liquido.quantize(Decimal('0.01'))),
+            "rubricas_geradas": [
+                {"codigo": "SALARIO_BASE", "valor": float(salario)},
+                {"codigo": "ADICIONAL_NOTURNO", "valor": adicional_noturno["valor_adicional_noturno"]},
+                {"codigo": "HE_NOTURNA", "valor": he_noturna["valor_he_noturna"] if he_noturna else 0.0},
+                {"codigo": "DSR_ADICIONAL_NOTURNO", "valor": float(dsr_noturno)},
+                {"codigo": "DSR_HE_NOTURNA", "valor": float(dsr_he_noturna)},
+                {"codigo": "INSS", "valor": -float(inss)}
+            ]
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorAdicionalNoturno_2026()
+
+print("=" * 80)
+print("CENÁRIO 1: ADICIONAL NOTURNO SIMPLES (22h às 05h, 22 dias)")
+print("=" * 80)
+dados_mes = DadosMes(ano=2026, mes=6, dias_uteis=22, domingos_feriados=4)
+r1 = motor.processar_folha_com_noturno(
+    salario_base=2200.00,
+    divisor=220,
+    horas_cronologicas_noturnas_mes=Decimal('154'),  # 7h × 22 dias
+    dados_mes=dados_mes
+)
+print(f"Salário Base: R$ {r1['salario_base']:.2f}")
+print(f"Horas cronológicas noturnas: {r1['adicional_noturno']['horas_cronologicas']}h")
+print(f"Horas noturnas reduzidas (×1,142857): {r1['adicional_noturno']['horas_noturnas_reduzidas']:.4f}h")
+print(f"Valor Hora Normal: R$ {r1['adicional_noturno']['valor_hora_normal']:.4f}")
+print(f"Adicional Noturno (20%): R$ {r1['adicional_noturno']['valor_adicional_noturno']:.2f}")
+print(f"DSR sobre Adicional Noturno: R$ {r1['dsr_sobre_adicional_noturno']:.2f}")
+print(f"Total Vencimentos: R$ {r1['total_vencimentos']:.2f}")
+print(f"INSS Retido: R$ {r1['inss_retido']:.2f}")
+print(f"SALÁRIO LÍQUIDO: R$ {r1['salario_liquido']:.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 2: HE NOTURNA CUMULATIVA (Súmula 60 TST)")
+print("=" * 80)
+r2 = motor.calcular_he_noturna(
+    salario_base=2200.00,
+    divisor=220,
+    horas_cronologicas_he_noturna=Decimal('20'),  # 20h de HE noturna no mês
+    adicional_he=Decimal('0.50'),
+    adicional_noturno=Decimal('0.20')
+)
+print(f"Valor Hora Normal: R$ {r2['valor_hora_normal']:.4f}")
+print(f"HE Cronológica: {r2['horas_cronologicas_he']}h")
+print(f"HE Noturna Reduzida: {r2['horas_noturnas_reduzidas']:.4f}h")
+print(f"Adicional HE: {r2['adicional_he']}%")
+print(f"Adicional Noturno: {r2['adicional_noturno']}%")
+print(f"Fator Cumulativo: {r2['fator_cumulativo']}")
+print(f"VALOR HE NOTURNA: R$ {r2['valor_he_noturna']:.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 3: NOTURNO + PERICULOSIDADE (OJ 259 SDI-1 TST)")
+print("=" * 80)
+r3 = motor.calcular_adicional_noturno(
+    salario_base=2200.00,
+    divisor=220,
+    horas_cronologicas_noturnas=Decimal('154'),
+    adicional_periculosidade=Decimal('0.30')
+)
+print(f"Salário Base: R$ {r3['salario_base']:.2f}")
+print(f"Periculosidade (30%): R$ {r3['adicional_periculosidade_aplicado'] * r3['salario_base']:.2f}")
+print(f"Base de Cálculo do Noturno: R$ {r3['base_calculo_noturno']:.2f}")
+print(f"Valor Hora Normal (base ampliada): R$ {r3['valor_hora_normal']:.4f}")
+print(f"ADICIONAL NOTURNO: R$ {r3['valor_adicional_noturno']:.2f}")
+print(f"Observação: {r3['observacao']}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 4: FOLHA COMPLETA (Noturno + HE Noturna + DSR)")
+print("=" * 80)
+r4 = motor.processar_folha_com_noturno(
+    salario_base=2200.00,
+    divisor=220,
+    horas_cronologicas_noturnas_mes=Decimal('154'),  # 7h × 22 dias
+    horas_cronologicas_he_noturna_mes=Decimal('20'),  # 20h HE noturna
+    adicional_he=Decimal('0.50'),
+    adicional_noturno_cct=Decimal('0.20'),
+    dados_mes=dados_mes
+)
+print(f"Salário Base: R$ {r4['salario_base']:.2f}")
+print(f"Adicional Noturno: R$ {r4['adicional_noturno']['valor_adicional_noturno']:.2f}")
+print(f"HE Noturna (cumulativa): R$ {r4['he_noturna']['valor_he_noturna']:.2f}")
+print(f"DSR sobre Adicional Noturno: R$ {r4['dsr_sobre_adicional_noturno']:.2f}")
+print(f"DSR sobre HE Noturna: R$ {r4['dsr_sobre_he_noturna']:.2f}")
+print(f"Total Vencimentos: R$ {r4['total_vencimentos']:.2f}")
+print(f"INSS Retido: R$ {r4['inss_retido']:.2f}")
+print(f"FGTS Patronal (8%): R$ {r4['fgts_patronal']:.2f}")
+print(f"SALÁRIO LÍQUIDO: R$ {r4['salario_liquido']:.2f}")
+print("\nRubricas geradas:")
+for rub in r4['rubricas_geradas']:
+    print(f"  - {rub['codigo']}: R$ {rub['valor']:.2f}")</code></pre>
+
+    <h2>9. Checklist de Conformidade para ERP/Compliance</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Hora noturna reduzida não aplicada</strong></td>
+                <td>Motor deve multiplicar horas cronológicas por 60/52,5 (1,142857) automaticamente.</td>
+                <td>Pagamento a menor; passivo trabalhista massivo (Art. 73 CLT).</td>
+            </tr>
+            <tr>
+                <td><strong>Projeção da jornada noturna ignorada</strong></td>
+                <td>Horas trabalhadas após as 5h devem manter adicional noturno (Art. 73, §1º CLT).</td>
+                <td>Supressão indevida de adicional; autuação MTE.</td>
+            </tr>
+            <tr>
+                <td><strong>HE noturna sem cumulatividade</strong></td>
+                <td>Aplicar adicional HE + adicional noturno cumulativamente (Súmula 60 TST).</td>
+                <td>Pagamento a menor; condenação certa em ação trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>Periculosidade não integrada à base do noturno</strong></td>
+                <td>Parametrizar OJ 259 SDI-1 TST: noturno incide sobre salário + periculosidade.</td>
+                <td>Diferenças salariais retroativas + reflexos.</td>
+            </tr>
+            <tr>
+                <td><strong>DSR sobre adicional noturno omitido</strong></td>
+                <td>Calcular automaticamente: (Adicional Noturno ÷ Dias Úteis) × Domingos/Feriados.</td>
+                <td>Maior gerador de passivo oculto (Súmula 27 TST).</td>
+            </tr>
+            <tr>
+                <td><strong>Adicional noturno não integra INSS/FGTS</strong></td>
+                <td>Somar adicional noturno + DSR ao total de vencimentos antes dos encargos.</td>
+                <td>Sonegação previdenciária; multa de 75% a 225%.</td>
+            </tr>
+            <tr>
+                <td><strong>CCT com adicional superior não parametrizada</strong></td>
+                <td>Vincular rubrica de noturno à CCT da categoria; validar percentual.</td>
+                <td>Diferenças salariais + multas sindicais.</td>
+            </tr>
+            <tr>
+                <td><strong>Trabalho rural com regra urbana</strong></td>
+                <td>Parametrizar tipo de atividade (urbano/rural) com períodos e adicionais distintos.</td>
+                <td>Aplicação de regra incorreta; autuação MTE.</td>
+            </tr>
+            <tr>
+                <td><strong>Médias para férias/13º não atualizadas</strong></td>
+                <td>Manter histórico de adicional noturno; integrar às médias de férias/13º/rescisão.</td>
+                <td>Férias e 13º pagos a menor; passivo rescisório.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de float em vez de Decimal</strong></td>
+                <td>Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+                <td>Erros de centavos acumulados; divergência na DCTFWeb.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>10. Fluxograma Decisório: Processamento de Adicional Noturno no ERP</h2>
+    <pre><code>INÍCIO: Importação do Arquivo de Ponto (REP/RAA)
+│
+├─► Identificar Trabalho Noturno:
+│   │
+│   ├─► Empregado trabalhou entre 22h e 05h?
+│   │   ├─► SIM → Classificar como trabalho noturno urbano
+│   │   └─► NÃO → Verificar trabalho rural (21h-05h ou 20h-04h)
+│   │
+│   └─► Houve prorrogação após as 05h?
+│       ├─► SIM → Aplicar projeção da jornada noturna (Art. 73, §1º CLT)
+│       └─► NÃO → Considerar apenas período 22h-05h
+│
+├─► Converter Horas Cronológicas em Horas Noturnas Reduzidas:
+│   │
+│   ├─► Horas_Cronológicas × (60/52,5) = Horas_Noturnas_Reduzidas
+│   └─► Exemplo: 7h cronológicas = 8h noturnas reduzidas
+│
+├─► Verificar Adicional Aplicável:
+│   │
+│   ├─► CCT define adicional superior a 20%?
+│   │   ├─► SIM → Usar adicional da CCT (ex: 25%, 30%)
+│   │   └─► NÃO → Usar mínimo legal (20% urbano / 25% rural)
+│   │
+│   └─► Empregado recebe periculosidade?
+│       ├─► SIM → Base do noturno = Salário + Periculosidade (OJ 259 SDI-1 TST)
+│       └─► NÃO → Base do noturno = Salário
+│
+├─► Calcular Adicional Noturno:
+│   │
+│   └─► Valor_Hora × Horas_Noturnas_Reduzidas × Percentual_Adicional
+│
+├─► Verificar Horas Extras Noturnas:
+│   │
+│   ├─► Houve HE no período noturno?
+│   │   ├─► SIM → Calcular HE noturna cumulativa (Súmula 60 TST)
+│   │   │   └─► Valor_HE = Valor_Hora × (1 + Adic_HE + Adic_Noturno) × Horas_Noturnas
+│   │   └─► NÃO → Prosseguir
+│
+├─► Calcular DSR sobre Adicional Noturno (Súmula 27 TST):
+│   │
+│   ├─► DSR_Noturno = (Adicional_Noturno ÷ Dias_Úteis) × Domingos/Feriados
+│   └─► DSR_HE_Noturna = (HE_Noturna ÷ Dias_Úteis) × Domingos/Feriados
+│
+├─► Consolidar Total de Vencimentos:
+│   │
+│   ├─► Salário Base
+│   ├─► (+) Adicional Noturno
+│   ├─► (+) HE Noturna (se houver)
+│   ├─► (+) DSR sobre Adicional Noturno
+│   └─► (+) DSR sobre HE Noturna (se houver)
+│
+├─► Aplicar Encargos (sobre total):
+│   │
+│   ├─► INSS (limitado ao teto)
+│   ├─► FGTS (8%)
+│   ├─► IRRF (tabela progressiva + redutor Lei 15.270/2025)
+│   └─► Atualizar médias para férias/13º/aviso prévio
+│
+├─► Gerar Rubricas na Folha:
+│   │
+│   ├─► Rubrica "ADICIONAL_NOTURNO"
+│   ├─► Rubrica "HE_NOTURNA" (se houver)
+│   ├─► Rubrica "DSR_ADICIONAL_NOTURNO"
+│   ├─► Rubrica "DSR_HE_NOTURNA" (se houver)
+│   └─► Rubricas de encargos (INSS, IRRF)
+│
+├─► Transmitir ao eSocial (S-1200):
+│   │
+│   ├─► Informar adicional noturno como natureza salarial
+│   ├─► DSR integrado ao total
+│   └─► Validação com DCTFWeb
+│
+└─► FIM: Folha fechada com adicional noturno e todos os reflexos</code></pre>
+
+    <h2>11. Base Legal Consolidada</h2>
+    <ul>
+        <li><strong>CF/88 (Art. 7º, IX):</strong> Adicional noturno mínimo de 20%</li>
+        <li><strong>CLT (Art. 73):</strong> Período noturno urbano (22h-5h) e hora reduzida (52min30s)</li>
+        <li><strong>CLT (Art. 73, §1º):</strong> Projeção da jornada noturna na diurna</li>
+        <li><strong>CLT (Art. 73, §2º):</strong> HE noturna cumulativa</li>
+        <li><strong>Súmula 60 TST:</strong> Cumulatividade HE + noturno; adicional noturno integra base da HE</li>
+        <li><strong>OJ 259 SDI-1 TST:</strong> Periculosidade integra base do adicional noturno</li>
+        <li><strong>Súmula 27 TST:</strong> DSR sobre adicional noturno</li>
+        <li><strong>Lei 5.889/73 (Art. 7º):</strong> Hora noturna rural e adicional de 25%</li>
+        <li><strong>Decreto 3.048/99 (Art. 214):</strong> INSS sobre adicional noturno</li>
+        <li><strong>Lei 8.036/90 (Art. 15):</strong> FGTS sobre adicional noturno</li>
+        <li><strong>Lei 7.713/88:</strong> IRRF sobre adicional noturno</li>
+        <li><strong>Lei 15.270/2025:</strong> Redutor do IRRF (aplicável ao adicional noturno)</li>
+    </ul>
+
+    <h2>12. Links Oficiais para Consulta</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>CLT Consolidada</td>
+                <td>http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+            </tr>
+            <tr>
+                <td>Súmulas do TST</td>
+                <td>https://www.tst.jus.br/sumulas</td>
+            </tr>
+            <tr>
+                <td>Receita Federal - IRRF</td>
+                <td>https://www.gov.br/receitafederal/pt-br/assuntos/irpf</td>
+            </tr>
+            <tr>
+                <td>eSocial - Manual Técnico</td>
+                <td>https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+            </tr>
+            <tr>
+                <td>Sistema Mediador (CCTs)</td>
+                <td>http://www3.mte.gov.br/sistemas/mediador/</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>13. Síntese Operacional para Escritórios de Contabilidade</h2>
+    <blockquote>
+        <p>O Adicional Noturno é uma das verbas de <strong>maior complexidade matemática</strong> na folha de pagamento brasileira. A combinação de hora noturna reduzida (52min30s), projeção da jornada, cumulatividade com HE noturna (Súmula 60 TST), integração da periculosidade na base (OJ 259 SDI-1 TST) e DSR sobre o adicional (Súmula 27 TST) exige um motor de cálculo preciso e auditável.</p>
+        <p>Para o ERP SaaS, recomenda-se:</p>
+        <ol>
+            <li><strong>Implementar conversão automática</strong> de horas cronológicas em horas noturnas reduzidas (× 60/52,5).</li>
+            <li><strong>Parametrizar projeção da jornada noturna</strong> (Art. 73, §1º CLT) para prorrogações após as 5h.</li>
+            <li><strong>Aplicar cumulatividade HE + noturno</strong> (Súmula 60 TST) em HE noturna.</li>
+            <li><strong>Integrar periculosidade à base do noturno</strong> (OJ 259 SDI-1 TST), com opção de parametrização por cliente.</li>
+            <li><strong>Calcular DSR sobre adicional noturno</strong> automaticamente (Súmula 27 TST).</li>
+            <li><strong>Integrar adicional noturno a todos os encargos</strong> (INSS, FGTS, IRRF) e às médias de férias/13º/rescisão.</li>
+            <li><strong>Parametrizar CCTs</strong> com adicionais superiores ao mínimo legal.</li>
+            <li><strong>Diferenciar trabalho urbano e rural</strong> com períodos e adicionais distintos.</li>
+            <li><strong>Usar precisão decimal absoluta</strong> (<code>Decimal</code> do Python) em todos os cálculos.</li>
+        </ol>
+        <p>O escritório que domina a engenharia do cálculo do adicional noturno entrega ao cliente não apenas uma folha correta, mas uma <strong>blindagem contra um dos maiores passivos trabalhistas do setor industrial e de serviços em turnos</strong>.</p>
+    </blockquote>
+
+    <h2>14. Glossário Técnico</h2>
+    <dl>
+        <dt><strong>Adicional Noturno</strong></dt>
+        <dd>Acréscimo salarial mínimo de 20% (urbano) ou 25% (rural) pago ao trabalhador que exerce atividades no período noturno.</dd>
+        
+        <dt><strong>Hora Noturna Reduzida</strong></dt>
+        <dd>No trabalho noturno urbano, a hora tem duração de 52min30s, mas é remunerada como hora cheia (60min). Fator de conversão: 60/52,5 = 1,142857.</dd>
+        
+        <dt><strong>Projeção da Jornada Noturna</strong></dt>
+        <dd>Prorrogação do trabalho iniciado no período noturno além das 5h, mantendo o direito ao adicional noturno (Art. 73, §1º CLT).</dd>
+        
+        <dt><strong>HE Noturna Cumulativa</strong></dt>
+        <dd>Hora extra realizada no período noturno, com cumulatividade do adicional HE + adicional noturno (Súmula 60 TST).</dd>
+        
+        <dt><strong>Súmula 60 TST</strong></dt>
+        <dd>Enunciado que consolida a cumulatividade dos adicionais de HE e noturno, e a integração do noturno na base da HE.</dd>
+        
+        <dt><strong>OJ 259 SDI-1 TST</strong></dt>
+        <dd>Orientação Jurisprudencial que determina a integração do adicional de periculosidade na base de cálculo do adicional noturno.</dd>
+        
+        <dt><strong>DSR sobre Adicional Noturno</strong></dt>
+        <dd>Reflexo do Descanso Semanal Remunerado sobre o adicional noturno, obrigatório pela Súmula 27 TST.</dd>
+        
+        <dt><strong>Período Noturno Urbano</strong></dt>
+        <dd>Período compreendido entre 22h de um dia e 5h do dia seguinte, para fins de aplicação do adicional noturno urbano.</dd>
+        
+        <dt><strong>Período Noturno Rural</strong></dt>
+        <dd>Período compreendido entre 21h e 5h (agricultura) ou 20h e 4h (pecuária), com adicional de 25%.</dd>
+        
+        <dt><strong>Fator de Conversão</strong></dt>
+        <dd>Multiplicador usado para converter horas cronológicas em horas noturnas reduzidas: 60/52,5 = 1,142857.</dd>
+    </dl>
+
+    <h2>15. Conclusão</h2>
+    <p>O Adicional Noturno é uma das verbas mais complexas da folha de pagamento brasileira, exigindo um motor de cálculo que vá muito além da simples multiplicação. A hora noturna reduzida (52min30s), a projeção da jornada, a cumulatividade com HE noturna, a integração da periculosidade na base e o DSR sobre o adicional são os cinco pilares que sustentam a conformidade legal.</p>
+    
+    <p>Para escritórios de contabilidade e ERPs SaaS, dominar essa engenharia significa:</p>
+    <ul>
+        <li><strong>Evitar autuações da Receita Federal e MTE</strong> (multas de 75% a 225%)</li>
+        <li><strong>Prevenir passivos trabalhistas milionários</strong> (Súmulas 27 e 60 TST, OJ 259 SDI-1 TST)</li>
+        <li><strong>Garantir conformidade com eSocial e DCTFWeb</strong></li>
+        <li><strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+        <li><strong>Se diferenciar no mercado</strong> como um escritório tecnicamente impecável</li>
+    </ul>
+    
+    <blockquote>
+        <p><strong>Recomendação final:</strong> Para escritórios que atendem empresas com trabalho em turnos (indústrias, hospitais, call centers, segurança, transporte), a parametrização do motor de adicional noturno no ERP SaaS é um dos investimentos de maior retorno. Um sistema que (i) converte horas cronológicas em horas noturnas reduzidas com precisão decimal, (ii) aplica projeção da jornada, (iii) calcula HE noturna cumulativa, (iv) integra periculosidade na base, (v) calcula DSR automaticamente, e (vi) integra tudo aos encargos e médias, transforma o contador em um verdadeiro <strong>guardião da conformidade trabalhista</strong> do setor.</p>
+    </blockquote>
+
+
+</div>
+
+{% endblock titudos %}

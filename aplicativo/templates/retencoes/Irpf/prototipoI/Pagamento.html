@@ -1,0 +1,222 @@
+{% extends 'retencoes/Irpf/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+
+
+    <div class="container">
+        <div class="header">
+            <h1>PAGAMENTO</h1>
+        </div>
+
+        <div class="section">
+            <div class="section-title">DADOS DO PAGAMENTO</div>
+            <form id="pagamentoForm">
+                <!-- Valor Bruto -->
+                <div class="input-group">
+                    <label for="valorBruto" class="input-label">Valor Bruto</label>
+                    <input type="text" class="input-field" id="valorBruto" placeholder="0,00">
+                </div>
+
+                <!-- Tributo -->
+                <div class="input-group">
+                    <label for="tributo" class="input-label">Tributo</label>
+                    <select class="input-field" id="tributo" style="background-color: white;">
+                        <option value="IR">IR</option>
+                        <option value="IRRF">IRRF</option>
+                        <option value="COSIRF">COSIRF</option>
+                    </select>
+                </div>
+
+                <!-- Natureza do Rendimento -->
+                <div class="input-group">
+                    <label for="naturezaRendimento" class="input-label">Natureza do Rendimento</label>
+                    <select class="input-field" id="naturezaRendimento" style="background-color: white;">
+                        <option value="10001">10001 - Rendimento decorrente do trabalho com vínculo empregatício
+                        </option>
+                        <option value="10002">10002 - Rendimento decorrente do trabalho sem vínculo empregatício
+                        </option>
+                        <option value="10003">10003 - Rendimento decorrente do trabalho pago a trabalhador avulso
+                        </option>
+                        <option value="10004">10004 - Participação nos lucros ou resultados (PLR)</option>
+                        <option value="10005">10005 - Benefício de Regime Próprio de Previdência Social</option>
+                        <option value="10006">10006 - Benefício do Regime Geral de Previdência Social</option>
+                        <option value="10007">10007 - Rendimentos relativos a prestação de serviços de Transporte
+                            Rodoviário Internacional de Carga, Auferidos por Transportador Autônomo Pessoa Física,
+                            Residente na República do Paraguai, considerado como Sociedade Unipessoal nesse País
+                        </option>
+                        <option value="10008">10008 - Honorários advocatícios de sucumbência recebidos pelos advogados e
+                            procuradores públicos de que trata o art. 27 da Lei nº 13.327</option>
+                        <option value="10009">10009 - Auxílio moradia</option>
+                        <option value="10010">10010 - Bolsa ao médico residente</option>
+                    </select>
+                </div>
+
+                <!-- Alíquota -->
+                <div class="input-group">
+                    <label for="aliquota" class="input-label">Alíquota (%)</label>
+                    <input type="text" class="input-field" id="aliquota" placeholder="0,00">
+                </div>
+
+                <!-- Base de Cálculo -->
+                <div class="input-group">
+                    <label for="baseCalculo" class="input-label">Base de Calculo</label>
+                    <input type="text" class="input-field" id="baseCalculo" placeholder="0,00">
+                </div>
+
+                <!-- Retenção -->
+                <div class="input-group">
+                    <label for="retencao" class="input-label">Retenção</label>
+                    <input type="text" class="input-field" id="retencao" readonly placeholder="0,00"
+                        style="background-color: #f9f9f9;">
+                </div>
+
+                <!-- Favorecido -->
+                <div class="input-group">
+                    <label for="favorecido" class="input-label">Favorecido</label>
+                    <input type="text" class="input-field" id="favorecido">
+                </div>
+
+                <!-- Favorecido Retenção -->
+                <div class="input-group">
+                    <label for="favorecidoRetencao" class="input-label">Favorecido Retenção</label>
+                    <input type="text" class="input-field" id="favorecidoRetencao" readonly
+                        style="background-color: #f9f9f9;">
+                </div>
+
+                <!-- Histórico -->
+                <div class="input-group">
+                    <label for="historico" class="input-label">Histórico:</label>
+                    <textarea class="input-field" id="historico" rows="3"></textarea>
+                </div>
+
+                <!-- Botão Modal -->
+                <div style="margin-top: 20px; text-align: center;">
+                    <button type="button" class="btn-calculate" data-bs-toggle="modal"
+                        data-bs-target="#modalCalculadora">
+                        <i class="bi bi-calculator"></i> Abrir Calculadora IRRF
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Calculadora -->
+    <div class="modal fade" id="modalCalculadora" tabindex="-1" aria-labelledby="modalCalculadoraLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCalculadoraLabel">Calculadora IRRF</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="padding: 0;">
+                    <iframe id="iframeCalculadora" src="{% url 'retencoes:calculadora_irrf' %}"
+                        style="width: 100%; height: 80vh; border: none;"></iframe>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Mask Plugin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Máscaras de moeda
+            $('#valorBruto, #baseCalculo, #retencao').mask('#.##0,00', { reverse: true });
+            $('#aliquota').mask('##0,00', { reverse: true });
+
+            // Função para converter string brl para float
+            function parseMoney(value) {
+                if (!value) return 0;
+                return parseFloat(value.replace(/\./g, '').replace(',', '.')) || 0;
+            }
+
+            // Função para formatar float para BRL
+            function formatMoney(value) {
+                return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            // Atualizar Base de Cálculo quando Valor Bruto mudar
+            $('#valorBruto').on('input', function () {
+                let valor = $(this).val();
+                // Apenas copia o valor se o campo base não tiver sido alterado manualmente (opcional, aqui vou forçar a cópia para simplificar conforme pedido "valor= Valor Bruto")
+                $('#baseCalculo').val(valor).trigger('input'); // Trigger input to recalc retention
+            });
+
+            // Calcular Retenção
+            function calcularRetencao() {
+                let baseCalculo = parseMoney($('#baseCalculo').val());
+                let aliquota = parseMoney($('#aliquota').val());
+
+                let retencao = (baseCalculo * aliquota) / 100;
+
+                $('#retencao').val(formatMoney(retencao));
+            }
+
+            // Ouvintes para cálculo
+            $('#baseCalculo, #aliquota').on('input', function () {
+                calcularRetencao();
+            });
+
+            // Sincronizar Favorecido
+            $('#favorecido').on('input', function () {
+                $('#favorecidoRetencao').val($(this).val());
+            });
+
+            // Transferir Valor Bruto para a Calculadora no Modal
+            const modalCalculadora = document.getElementById('modalCalculadora');
+            modalCalculadora.addEventListener('shown.bs.modal', function () {
+                const valorBrutoStr = $('#valorBruto').val();
+                const valorBruto = parseMoney(valorBrutoStr); // Retorna float
+
+                const iframe = document.getElementById('iframeCalculadora');
+                // Tenta acessar o documento do iframe
+                try {
+                    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                    // O campo na calculadora é type="number", então precisamos do formato padrão (ponto como decimal)
+                    // parseMoney já lida com a remoção de pontos de milhar e troca vírgula por ponto
+
+                    // Seleciona o campo dentro do iframe e define o valor
+                    const inputRendimento = iframeDoc.getElementById('rendimentoValor');
+
+                    // Tenta limpar a calculadora se a função existir
+                    if (iframe.contentWindow.resetCalculadora) {
+                        iframe.contentWindow.resetCalculadora();
+                    }
+
+                    if (inputRendimento) {
+                        inputRendimento.value = valorBruto > 0 ? valorBruto.toFixed(2) : '';
+                    }
+                } catch (e) {
+                    console.error("Não foi possível acessar o conteúdo do iframe (possível bloqueio de segurança/CORS local): ", e);
+                }
+            });
+        });
+
+        // Função global para receber o valor da Calculadora (chamada pelo iframe)
+        window.receberValorRetencao = function (valor) {
+            // O valor vem formatado (ex: "1.234,56") ou float? Vamos assumir que vem formatado ou string simples.
+            // Se vier string formatada, ótimo.
+            $('#retencao').val(valor);
+
+            // Fechar modal
+            const modalEl = document.getElementById('modalCalculadora');
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) {
+                modal.hide();
+            }
+        };
+    </script>
+{% endblock %}
+

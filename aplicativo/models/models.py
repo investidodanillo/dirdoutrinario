@@ -19,12 +19,7 @@ class Tabela1(models.Model):
 
 
 class Tabela2(models.Model):
-    campo1 = models.CharField(
-        max_length=100,
-        db_index=True,
-        verbose_name="Nome completo",
-        help_text="Informe um e-mail válido"
-    )
+    campo1 = models.CharField(max_length=100, db_index=True, verbose_name="Nome completo", help_text="Informe um e-mail válido")
     campo2 = models.SlugField(
         max_length=100,
         db_index=True,
@@ -98,3 +93,52 @@ class Tabela4(models.Model):
         return f'{self.campo1} - {self.campo2} - {self.campo3} - {self.campo4}'
 
 
+#
+
+
+class Pai(models.Model):
+    nome = models.CharField(max_length=100)
+    def __str__(self):
+        return self.nome
+
+
+class Filho(models.Model):
+    pai = models.ForeignKey(Pai, on_delete=models.CASCADE)
+    nome = models.CharField(max_length=100)
+    def __str__(self):
+        return self.nome
+
+#Usar Caso 1: Criar conjunto de formulários para um formulário normal
+#fonte:https://medium.com/all-about-django/adding-forms-dynamically-to-a-django-formset-375f1090c2b0
+#==================================================================
+class Book(models.Model):
+    title = models.CharField('Título', max_length=200)
+    author = models.CharField('Autor', max_length=100)
+    published_year = models.IntegerField('Ano de Publicação')
+    isbn = models.CharField('ISBN', max_length=13, unique=True)
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        verbose_name = 'Livro'
+        verbose_name_plural = 'Livros'
+        ordering = ['title']
+
+class Author(models.Model):
+    book = models.ForeignKey(
+        Book,
+        on_delete=models.CASCADE,
+        related_name='authors',
+        verbose_name='Livro'
+    )
+    name = models.CharField('Nome', max_length=100)
+    email = models.EmailField('E-mail')
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        verbose_name = 'Autor'
+        verbose_name_plural = 'Autores'
+        ordering = ['name']

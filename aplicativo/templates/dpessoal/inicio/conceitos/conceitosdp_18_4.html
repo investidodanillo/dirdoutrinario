@@ -1,0 +1,1276 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+    <h1>IRRF 2026: Rendimentos Diversos — Partes Beneficiárias, Pró-labore vs. Lucros do Simples Nacional, Administradores e Partes Ligadas — Guia Técnico Completo para ERP SaaS</h1>
+
+     
+        <p><strong>Nota Técnica Crítica (Auditoria Fiscal e Engenharia de Software):</strong> Os "Rendimentos Diversos" representam uma categoria heterogênea que frequentemente gera dúvidas e autuações. Os pontos mais críticos são: (i) a distinção entre <strong>pró-labore</strong> (tributado) e <strong>distribuição de lucros</strong> (isento) para empresas do Simples Nacional; (ii) a tributação de <strong>partes beneficiárias</strong>; (iii) o tratamento de <strong>remunerações de administradores</strong> não empregados; e (iv) as regras antielisivas para <strong>pessoas jurídicas ligadas</strong>. Para um ERP SaaS, o motor deve identificar automaticamente a natureza do rendimento e aplicar a tributação correta, evitando que lucros isentos sejam tributados indevidamente ou que pró-labore seja classificado como lucro para sonegar IRRF.</p>
+     
+
+    <h2>1. Partes Beneficiárias Atribuídas a Pessoas Físicas</h2>
+    
+    <h3>1.1. Conceito de Parte Beneficiária</h3>
+    <p>As <strong>partes beneficiárias</strong> são títulos emitidos por sociedades anônimas (S.A.) que conferem aos seus titulares o direito à <strong>participação nos lucros da companhia</strong>, <strong>sem representar participação no capital social</strong> e sem direito a voto nas assembleias.</p>
+
+    <h3>1.2. Características Essenciais</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Característica</th>
+                <th>Descrição</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Natureza jurídica</strong></td>
+                <td>Título de crédito emitido por S.A.</td>
+            </tr>
+            <tr>
+                <td><strong>Direito conferido</strong></td>
+                <td>Participação nos lucros da companhia</td>
+            </tr>
+            <tr>
+                <td><strong>Participação no capital</strong></td>
+                <td>NÃO representa participação no capital social</td>
+            </tr>
+            <tr>
+                <td><strong>Direito a voto</strong></td>
+                <td>NÃO confere direito a voto nas assembleias</td>
+            </tr>
+            <tr>
+                <td><strong>Titular</strong></td>
+                <td>Pode ser pessoa física ou jurídica</td>
+            </tr>
+            <tr>
+                <td><strong>Emissão</strong></td>
+                <td>Facultativa, conforme estatuto social da S.A.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>1.3. Tratamento Tributário</h3>
+    <p>Quando as partes beneficiárias são atribuídas a <strong>pessoas físicas</strong>, os valores recebidos são considerados <strong>rendimentos tributáveis</strong> e sujeitam-se à retenção do IRRF conforme a tabela progressiva mensal.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Aspecto</th>
+                <th>Tratamento</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Fato gerador</strong></td>
+                <td>Pagamento ou crédito do rendimento ao beneficiário</td>
+            </tr>
+            <tr>
+                <td><strong>Código de receita</strong></td>
+                <td>0561 (se equiparado a trabalho) ou código específico de rendimentos de capital</td>
+            </tr>
+            <tr>
+                <td><strong>Tabela aplicável</strong></td>
+                <td>Progressiva mensal 2026</td>
+            </tr>
+            <tr>
+                <td><strong>Redutor Lei 15.270/2025</strong></td>
+                <td>Aplica-se (se rendimento mensal ≤ R$ 7.350,00)</td>
+            </tr>
+            <tr>
+                <td><strong>Deduções permitidas</strong></td>
+                <td>Dependentes, pensão alimentícia, dedução simplificada (R$ 607,20)</td>
+            </tr>
+            <tr>
+                <td><strong>INSS</strong></td>
+                <td>NÃO incide (não é remuneração de trabalho)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>1.4. Exemplo Prático</h3>
+    <p><strong>Dados:</strong></p>
+    <ul>
+        <li>Valor da parte beneficiária: R$ 8.000,00</li>
+        <li>Dependentes: 0</li>
+        <li>Dedução simplificada: R$ 607,20</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Valor bruto</td>
+                <td>-</td>
+                <td>R$ 8.000,00</td>
+            </tr>
+            <tr>
+                <td>2. (-) Dedução simplificada</td>
+                <td>8.000 - 607,20</td>
+                <td>R$ 7.392,80</td>
+            </tr>
+            <tr>
+                <td>3. Faixa da tabela</td>
+                <td>Acima de R$ 4.664,68</td>
+                <td>Alíquota 27,5%</td>
+            </tr>
+            <tr>
+                <td>4. IRRF base</td>
+                <td>(7.392,80 × 27,5%) - 908,73</td>
+                <td>R$ 1.120,28</td>
+            </tr>
+            <tr>
+                <td>5. Redutor Lei 15.270/2025</td>
+                <td>Rendimento > 7.350 → sem redutor</td>
+                <td>R$ 0,00</td>
+            </tr>
+            <tr>
+                <td>6. <strong>IRRF retido</strong></td>
+                <td>1.120,28 - 0</td>
+                <td><strong>R$ 1.120,28</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Sócio ou Titular de ME/EPP Optante pelo Simples Nacional</h2>
+    
+    <h3>2.1. A Distinção Crítica: Pró-labore vs. Distribuição de Lucros</h3>
+    <p>Este é um dos pontos mais críticos da tributação de rendimentos diversos. O sócio ou titular de microempresa (ME) ou empresa de pequeno porte (EPP) optante pelo Simples Nacional pode receber dois tipos de remuneração com tratamentos tributários <strong>completamente distintos</strong>:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Aspecto</th>
+                <th>Pró-labore</th>
+                <th>Distribuição de Lucros</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Natureza jurídica</strong></td>
+                <td>Remuneração pelo trabalho de gestão</td>
+                <td>Participação nos resultados da empresa</td>
+            </tr>
+            <tr>
+                <td><strong>Obrigatoriedade</strong></td>
+                <td>Obrigatório (se há atividade de gestão)</td>
+                <td>Facultativa (depende de lucro)</td>
+            </tr>
+            <tr>
+                <td><strong>Base legal</strong></td>
+                <td>Art. 12, Lei 8.212/91</td>
+                <td>Art. 10, Lei 12.546/2011 + LC 123/2006</td>
+            </tr>
+            <tr>
+                <td><strong>IRRF</strong></td>
+                <td><strong>INCIDE</strong> (tabela progressiva)</td>
+                <td><strong>ISENTO</strong> (se apurado corretamente)</td>
+            </tr>
+            <tr>
+                <td><strong>INSS</strong></td>
+                <td><strong>INCIDE</strong> (11% limitado ao teto)</td>
+                <td><strong>NÃO INCIDE</strong></td>
+            </tr>
+            <tr>
+                <td><strong>FGTS</strong></td>
+                <td>NÃO incide (não é empregado)</td>
+                <td>NÃO incide</td>
+            </tr>
+            <tr>
+                <td><strong>Limite</strong></td>
+                <td>Sem limite (definido pela empresa)</td>
+                <td>Limitado ao lucro contábil ou presumido</td>
+            </tr>
+            <tr>
+                <td><strong>Código de receita</strong></td>
+                <td>0561 (trabalho assalariado)</td>
+                <td>0561 (rendimentos isentos)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.2. Pró-labore: Tributação Integral</h3>
+    <p>O <strong>pró-labore</strong> é considerado rendimento do trabalho assalariado ou equiparado, sujeitando-se à incidência do IRRF com base na tabela progressiva mensal, <strong>com aplicação do redutor da Lei 15.270/2025</strong>.</p>
+
+    <h4>Deduções Permitidas:</h4>
+    <ul>
+        <li>INSS (11% limitado ao teto R$ 988,07)</li>
+        <li>Dependentes (R$ 189,59 cada)</li>
+        <li>Pensão alimentícia (judicial)</li>
+        <li>Dedução simplificada (R$ 607,20)</li>
+    </ul>
+
+    <h4>Exemplo Prático: Pró-labore de R$ 6.000,00</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Pró-labore bruto</td>
+                <td>-</td>
+                <td>R$ 6.000,00</td>
+            </tr>
+            <tr>
+                <td>2. (-) INSS (11%)</td>
+                <td>6.000 × 0,11</td>
+                <td>R$ 660,00</td>
+            </tr>
+            <tr>
+                <td>3. (-) Dedução simplificada</td>
+                <td>Comparar com legais (INSS + dependentes)</td>
+                <td>R$ 607,20 (simplificada)</td>
+            </tr>
+            <tr>
+                <td>4. Base de cálculo</td>
+                <td>6.000 - 607,20</td>
+                <td>R$ 5.392,80</td>
+            </tr>
+            <tr>
+                <td>5. IRRF base (tabela 27,5%)</td>
+                <td>(5.392,80 × 27,5%) - 908,73</td>
+                <td>R$ 574,29</td>
+            </tr>
+            <tr>
+                <td>6. Redutor Lei 15.270/2025</td>
+                <td>978,62 - (0,133145 × 6.000)</td>
+                <td>R$ 179,75</td>
+            </tr>
+            <tr>
+                <td>7. <strong>IRRF retido</strong></td>
+                <td>574,29 - 179,75</td>
+                <td><strong>R$ 394,54</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.3. Distribuição de Lucros: Isenção Condicional</h3>
+    <p>A <strong>distribuição de lucros</strong> é <strong>isenta de imposto de renda</strong>, desde que observadas as seguintes condições:</p>
+
+    <h4>Condições para Isenção:</h4>
+    <ol>
+        <li><strong>Lucro apurado conforme legislação:</strong> O lucro deve ser apurado de acordo com as normas contábeis e fiscais aplicáveis ao Simples Nacional.</li>
+        <li><strong>Limitado ao lucro contábil ou presumido:</strong> A distribuição não pode exceder o lucro efetivamente apurado ou o lucro presumido permitido para o período.</li>
+        <li><strong>Escrituração regular:</strong> A empresa deve manter escrituração contábil regular, mesmo sendo optante pelo Simples Nacional.</li>
+        <li><strong>Proporcionalidade:</strong> A distribuição deve respeitar a proporção de participação de cada sócio no capital social (salvo disposição em contrário no contrato social).</li>
+    </ol>
+
+    <h4>Consequências da Distribuição Excedente:</h4>
+    <p>Valores pagos em excesso (acima do lucro apurado) podem ser tributados como <strong>rendimento tributável</strong>, com incidência de IRRF e INSS, além de multas por sonegação fiscal.</p>
+
+    <h4>Exemplo Prático: Distribuição de Lucros de R$ 50.000,00</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Lucro apurado no período</td>
+                <td>-</td>
+                <td>R$ 60.000,00</td>
+            </tr>
+            <tr>
+                <td>2. Distribuição proposta</td>
+                <td>-</td>
+                <td>R$ 50.000,00</td>
+            </tr>
+            <tr>
+                <td>3. Verificação: distribuição ≤ lucro?</td>
+                <td>50.000 ≤ 60.000</td>
+                <td>SIM (dentro do limite)</td>
+            </tr>
+            <tr>
+                <td>4. <strong>IRRF retido</strong></td>
+                <td>Isento (Art. 10, Lei 12.546/2011)</td>
+                <td><strong>R$ 0,00 (ISENTO)</strong></td>
+            </tr>
+            <tr>
+                <td>5. <strong>INSS retido</strong></td>
+                <td>Não incide sobre lucros</td>
+                <td><strong>R$ 0,00</strong></td>
+            </tr>
+            <tr>
+                <td>6. <strong>Valor líquido ao sócio</strong></td>
+                <td>50.000 - 0 - 0</td>
+                <td><strong>R$ 50.000,00</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.4. O Perigo da Distribuição Excedente</h3>
+    <p>Se a empresa distribuir valor <strong>superior ao lucro apurado</strong>, o excedente será tributado como pró-labore (com IRRF e INSS), gerando passivo fiscal significativo.</p>
+
+    <h4>Exemplo: Distribuição Excedente</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Lucro apurado no período</td>
+                <td>-</td>
+                <td>R$ 40.000,00</td>
+            </tr>
+            <tr>
+                <td>2. Distribuição proposta</td>
+                <td>-</td>
+                <td>R$ 50.000,00</td>
+            </tr>
+            <tr>
+                <td>3. Verificação: distribuição ≤ lucro?</td>
+                <td>50.000 > 40.000</td>
+                <td>NÃO (excedente de R$ 10.000)</td>
+            </tr>
+            <tr>
+                <td>4. Parcela isenta (dentro do lucro)</td>
+                <td>R$ 40.000,00</td>
+                <td>Isenta</td>
+            </tr>
+            <tr>
+                <td>5. Excedente tributável</td>
+                <td>R$ 10.000,00</td>
+                <td>Tributado como pró-labore</td>
+            </tr>
+            <tr>
+                <td>6. INSS sobre excedente (11%)</td>
+                <td>10.000 × 0,11</td>
+                <td>R$ 1.100,00</td>
+            </tr>
+            <tr>
+                <td>7. Base IRRF (10.000 - 1.100 - 607,20)</td>
+                <td>-</td>
+                <td>R$ 8.292,80</td>
+            </tr>
+            <tr>
+                <td>8. IRRF sobre excedente (27,5%)</td>
+                <td>(8.292,80 × 27,5%) - 908,73</td>
+                <td>R$ 1.368,75</td>
+            </tr>
+            <tr>
+                <td>9. <strong>Total retido sobre excedente</strong></td>
+                <td>1.100 + 1.368,75</td>
+                <td><strong>R$ 2.468,75</strong></td>
+            </tr>
+            <tr>
+                <td>10. <strong>Multa por sonegação (estimada)</strong></td>
+                <td>75% a 150% do tributo sonegado</td>
+                <td>R$ 1.851,56 a R$ 3.703,13</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Remunerações, Gratificações e Participações dos Administradores</h2>
+    
+    <h3>3.1. Abrangência</h3>
+    <p>Incluem-se nessa categoria os valores pagos a:</p>
+    <ul>
+        <li>Administradores (diretores, gerentes)</li>
+        <li>Conselheiros (conselho de administração, conselho fiscal)</li>
+        <li>Membros de órgãos estatutários</li>
+        <li>Dirigentes de entidades sem fins lucrativos (quando remunerados)</li>
+    </ul>
+
+    <h3>3.2. Tratamento Tributário</h3>
+    <p>Tais rendimentos são considerados <strong>tributáveis</strong> e, em regra, submetem-se à retenção do Imposto de Renda na Fonte, mediante aplicação da <strong>tabela progressiva mensal</strong>, com aplicação do <strong>redutor da Lei 15.270/2025</strong>.</p>
+
+    <h3>3.3. Distinção: Administrador Empregado vs. Não Empregado</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspecto</th>
+                <th>Administrador Empregado (CLT)</th>
+                <th>Administrador Não Empregado (Estatutário)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Vínculo</strong></td>
+                <td>Contrato de trabalho CLT</td>
+                <td>Eleição em assembleia / estatuto social</td>
+            </tr>
+            <tr>
+                <td><strong>Remuneração</strong></td>
+                <td>Salário + benefícios CLT</td>
+                <td>Pro-labore / honorários / gratificações</td>
+            </tr>
+            <tr>
+                <td><strong>IRRF</strong></td>
+                <td>Código 0561 (trabalho assalariado)</td>
+                <td>Código 0561 (equiparado a trabalho)</td>
+            </tr>
+            <tr>
+                <td><strong>INSS</strong></td>
+                <td>11% limitado ao teto</td>
+                <td>11% limitado ao teto (como contribuinte individual)</td>
+            </tr>
+            <tr>
+                <td><strong>FGTS</strong></td>
+                <td>Obrigatório (8%)</td>
+                <td>Não incide</td>
+            </tr>
+            <tr>
+                <td><strong>Férias/13º</strong></td>
+                <td>Direitos garantidos</td>
+                <td>Não há direito (salvo previsão estatutária)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>3.4. Verbas Integrantes da Base de Cálculo</h3>
+    <p>Integram a base de cálculo do IRRF:</p>
+    <ul>
+        <li>Pro-labore / honorários</li>
+        <li>Gratificações de função</li>
+        <li>Participações nos resultados (quando pagas mensalmente)</li>
+        <li>Quaisquer vantagens concedidas em razão do exercício da função</li>
+    </ul>
+
+    <h3>3.5. Exemplo Prático: Administrador Não Empregado</h3>
+    <p><strong>Dados:</strong></p>
+    <ul>
+        <li>Pro-labore: R$ 10.000,00</li>
+        <li>Gratificação de função: R$ 2.000,00</li>
+        <li>Total: R$ 12.000,00</li>
+        <li>Dependentes: 2 (R$ 379,18)</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Remuneração total</td>
+                <td>10.000 + 2.000</td>
+                <td>R$ 12.000,00</td>
+            </tr>
+            <tr>
+                <td>2. (-) INSS (11% limitado ao teto)</td>
+                <td>12.000 × 0,11 = 1.320, mas teto = 988,07</td>
+                <td>R$ 988,07</td>
+            </tr>
+            <tr>
+                <td>3. (-) Dependentes</td>
+                <td>2 × 189,59</td>
+                <td>R$ 379,18</td>
+            </tr>
+            <tr>
+                <td>4. Base após deduções legais</td>
+                <td>12.000 - 988,07 - 379,18</td>
+                <td>R$ 10.632,75</td>
+            </tr>
+            <tr>
+                <td>5. Comparar com simplificada</td>
+                <td>12.000 - 607,20</td>
+                <td>R$ 11.392,80 (legal é melhor)</td>
+            </tr>
+            <tr>
+                <td>6. Base de cálculo final</td>
+                <td>-</td>
+                <td>R$ 10.632,75</td>
+            </tr>
+            <tr>
+                <td>7. IRRF base (tabela 27,5%)</td>
+                <td>(10.632,75 × 27,5%) - 908,73</td>
+                <td>R$ 2.022,77</td>
+            </tr>
+            <tr>
+                <td>8. Redutor Lei 15.270/2025</td>
+                <td>Rendimento > 7.350 → sem redutor</td>
+                <td>R$ 0,00</td>
+            </tr>
+            <tr>
+                <td>9. <strong>IRRF retido</strong></td>
+                <td>2.022,77 - 0</td>
+                <td><strong>R$ 2.022,77</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Pessoas Jurídicas Ligadas</h2>
+    
+    <h3>4.1. Conceito de Partes Ligadas</h3>
+    <p>Consideram-se <strong>pessoas jurídicas ligadas</strong> aquelas que mantêm entre si relação de:</p>
+    <ul>
+        <li><strong>Controle:</strong> Uma empresa controla a outra (diretamente ou indiretamente)</li>
+        <li><strong>Coligação:</strong> Participação societária significativa (geralmente 10% ou mais)</li>
+        <li><strong>Interdependência:</strong> Dependência econômica ou operacional</li>
+        <li><strong>Vínculo societário ou administrativo relevante:</strong> Qualquer forma de vínculo que influencie as condições das operações</li>
+    </ul>
+
+    <h3>4.2. Regras Anti-Elisão</h3>
+    <p>A legislação busca evitar simulações ou planejamentos que tenham por objetivo <strong>reduzir indevidamente a carga tributária</strong> por meio de operações entre partes relacionadas.</p>
+
+    <h4>Principais Regras:</h4>
+    <ol>
+        <li><strong>Preços de transferência:</strong> Operações entre partes ligadas devem observar preços de mercado (arm's length principle).</li>
+        <li><strong>Substância sobre forma:</strong> A RFB pode desconsiderar operações que não tenham substância econômica real.</li>
+        <li><strong>Retenção na fonte:</strong> Pagamentos realizados entre partes ligadas que resultem em rendimentos atribuídos a pessoas físicas devem observar as regras gerais de tributação, inclusive quanto à retenção do IRRF.</li>
+        <li><strong>Documentação:</strong> A empresa deve manter documentação comprobatória das condições das operações (contratos, notas fiscais, comprovantes de pagamento).</li>
+    </ol>
+
+    <h3>4.3. Exemplos de Operações entre Partes Ligadas</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo de Operação</th>
+                <th>Risco Fiscal</th>
+                <th>Recomendação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Empréstimos entre empresas do grupo</strong></td>
+                <td>Alto (juros abaixo do mercado)</td>
+                <td>Aplicar taxa de mercado; documentar contrato</td>
+            </tr>
+            <tr>
+                <td><strong>Prestação de serviços entre coligadas</strong></td>
+                <td>Médio (preços superfaturados ou subfaturados)</td>
+                <td>Preços de mercado; documentação robusta</td>
+            </tr>
+            <tr>
+                <td><strong>Locação de imóveis entre partes ligadas</strong></td>
+                <td>Médio (aluguel acima/abaixo do mercado)</td>
+                <td>Pesquisa de mercado; contrato formal</td>
+            </tr>
+            <tr>
+                <td><strong>Distribuição de lucros desproporcional</strong></td>
+                <td>Alto (beneficiamento de sócio específico)</td>
+                <td>Respeitar proporção do capital social</td>
+            </tr>
+            <tr>
+                <td><strong>Pagamento de pró-labore excessivo</strong></td>
+                <td>Médio (disfarçar distribuição de lucros)</td>
+                <td>Pró-labore compatível com mercado</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>5. Motor Completo de Cálculo (Python/Django)</h2>
+    
+    <p>Abaixo, a implementação de um motor modular que trata todos os cenários de rendimentos diversos: partes beneficiárias, pró-labore, distribuição de lucros, administradores e partes ligadas.</p>
+
+    <pre><code># Motor Completo de IRRF 2026 para Rendimentos Diversos
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import Optional
+
+@dataclass
+class DeducoesRendimentoDiverso:
+    """Estrutura de deduções para rendimentos diversos."""
+    inss: Decimal = Decimal('0')
+    dependentes: int = 0
+    pensao_alimenticia: Decimal = Decimal('0')
+    previdencia_complementar: Decimal = Decimal('0')
+    usar_deducao_simplificada: bool = True
+    
+    def valor_dependentes(self) -> Decimal:
+        return Decimal(str(self.dependentes)) * Decimal('189.59')
+    
+    def total_deducoes_legais(self) -> Decimal:
+        return (self.inss + self.valor_dependentes() + 
+                self.pensao_alimenticia + self.previdencia_complementar)
+
+
+class MotorIRRF_RendimentosDiversos_2026:
+    """Motor modular para rendimentos diversos (partes beneficiárias, pró-labore, lucros, administradores)."""
+    
+    def __init__(self):
+        # Tabela progressiva 2026
+        self.tabela_progressiva = [
+            {"limite": Decimal('2428.80'), "aliquota": Decimal('0'), "deducao": Decimal('0')},
+            {"limite": Decimal('2826.65'), "aliquota": Decimal('0.075'), "deducao": Decimal('182.16')},
+            {"limite": Decimal('3751.05'), "aliquota": Decimal('0.15'), "deducao": Decimal('394.16')},
+            {"limite": Decimal('4664.68'), "aliquota": Decimal('0.225'), "deducao": Decimal('675.49')},
+            {"limite": Decimal('999999999'), "aliquota": Decimal('0.275'), "deducao": Decimal('908.73')}
+        ]
+        
+        # Parâmetros Lei 15.270/2025
+        self.deducao_simplificada = Decimal('607.20')
+        self.valor_dependente = Decimal('189.59')
+        self.limite_isencao_efetiva = Decimal('5000.00')
+        self.limite_reducao_maxima = Decimal('7350.00')
+        self.fator_redutor_fixo = Decimal('978.62')
+        self.fator_redutor_coeficiente = Decimal('0.133145')
+        
+        # Teto INSS 2026
+        self.teto_inss = Decimal('988.07')
+        self.aliquota_inss = Decimal('0.11')
+    
+    def _escolher_melhor_deducao(self, rendimento_tributavel, deducoes: DeducoesRendimentoDiverso, 
+                                  permite_simplificada=True):
+        """Escolhe entre deduções legais e simplificada."""
+        if permite_simplificada and deducoes.usar_deducao_simplificada:
+            base_com_simplificada = rendimento_tributavel - self.deducao_simplificada
+            base_com_legais = rendimento_tributavel - deducoes.total_deducoes_legais()
+            
+            if base_com_simplificada < base_com_legais:
+                return max(base_com_simplificada, Decimal('0')), "SIMPLIFICADA"
+            return max(base_com_legais, Decimal('0')), "LEGAIS"
+        
+        return max(rendimento_tributavel - deducoes.total_deducoes_legais(), Decimal('0')), "LEGAIS"
+    
+    def _calcular_irrf_tabela(self, base_calculo):
+        """Aplica a tabela progressiva mensal 2026."""
+        base = Decimal(str(base_calculo))
+        
+        for faixa in self.tabela_progressiva:
+            if base <= faixa["limite"]:
+                irrf = (base * faixa["aliquota"]) - faixa["deducao"]
+                return {
+                    "aliquota": float(faixa["aliquota"] * 100),
+                    "deducao_tabela": float(faixa["deducao"]),
+                    "irrf_base": float(max(irrf, Decimal('0')).quantize(Decimal('0.01')))
+                }
+        return {"irrf_base": 0.0, "aliquota": 0.0}
+    
+    def _calcular_redutor_lei_15270(self, rendimento_tributavel, irrf_base):
+        """Aplica o redutor da Lei 15.270/2025."""
+        rendimento = Decimal(str(rendimento_tributavel))
+        irrf = Decimal(str(irrf_base))
+        
+        if rendimento <= self.limite_isencao_efetiva:
+            reducao = irrf
+        elif rendimento <= self.limite_reducao_maxima:
+            reducao = self.fator_redutor_fixo - (self.fator_redutor_coeficiente * rendimento)
+            reducao = max(reducao, Decimal('0'))
+        else:
+            reducao = Decimal('0')
+        
+        return float(min(reducao, irrf).quantize(Decimal('0.01')))
+    
+    def _calcular_inss(self, base):
+        """Calcula INSS (11% limitado ao teto)."""
+        inss = base * self.aliquota_inss
+        return min(inss, self.teto_inss)
+    
+    # ============================================================
+    # MÉTODOS PÚBLICOS - UM PARA CADA CENÁRIO
+    # ============================================================
+    
+    def calcular_partes_beneficiarias(self, valor_bruto, deducoes: DeducoesRendimentoDiverso = None):
+        """
+        Calcula IRRF sobre partes beneficiárias atribuídas a pessoas físicas.
+        Tributação integral (sem INSS).
+        """
+        if deducoes is None:
+            deducoes = DeducoesRendimentoDiverso(inss=Decimal('0'))
+        
+        # Partes beneficiárias NÃO têm INSS (não é remuneração de trabalho)
+        deducoes.inss = Decimal('0')
+        
+        valor = Decimal(str(valor_bruto))
+        
+        # Escolher melhor dedução
+        base, tipo_deducao = self._escolher_melhor_deducao(
+            valor, deducoes, permite_simplificada=True
+        )
+        
+        # IRRF pela tabela
+        irrf_tabela = self._calcular_irrf_tabela(base)
+        
+        # Redutor Lei 15.270/2025
+        reducao = self._calcular_redutor_lei_15270(valor, irrf_tabela["irrf_base"])
+        
+        # IRRF retido
+        irrf_retido = max(
+            Decimal(str(irrf_tabela["irrf_base"])) - Decimal(str(reducao)),
+            Decimal('0')
+        )
+        
+        return {
+            "tipo_rendimento": "PARTES BENEFICIÁRIAS",
+            "codigo_receita": "0561",
+            "valor_bruto": float(valor),
+            "inss_retido": 0.0,
+            "base_calculo": float(base.quantize(Decimal('0.01'))),
+            "tipo_deducao": tipo_deducao,
+            "irrf_base_tabela": irrf_tabela["irrf_base"],
+            "aliquota_nominal": irrf_tabela["aliquota"],
+            "reducao_lei_15270": reducao,
+            "irrf_retido": float(irrf_retido.quantize(Decimal('0.01'))),
+            "observacao": "Não incide INSS (não é remuneração de trabalho)"
+        }
+    
+    def calcular_pro_labore(self, valor_bruto, deducoes: DeducoesRendimentoDiverso = None):
+        """
+        Calcula IRRF sobre pró-labore (tributação integral com INSS).
+        """
+        if deducoes is None:
+            deducoes = DeducoesRendimentoDiverso()
+        
+        valor = Decimal(str(valor_bruto))
+        
+        # INSS (se não informado, calcular automaticamente)
+        if deducoes.inss == Decimal('0'):
+            deducoes.inss = self._calcular_inss(valor)
+        
+        # Escolher melhor dedução
+        base, tipo_deducao = self._escolher_melhor_deducao(
+            valor, deducoes, permite_simplificada=True
+        )
+        
+        # IRRF pela tabela
+        irrf_tabela = self._calcular_irrf_tabela(base)
+        
+        # Redutor Lei 15.270/2025
+        reducao = self._calcular_redutor_lei_15270(valor, irrf_tabela["irrf_base"])
+        
+        # IRRF retido
+        irrf_retido = max(
+            Decimal(str(irrf_tabela["irrf_base"])) - Decimal(str(reducao)),
+            Decimal('0')
+        )
+        
+        return {
+            "tipo_rendimento": "PRÓ-LABORE (tributação integral)",
+            "codigo_receita": "0561",
+            "valor_bruto": float(valor),
+            "inss_retido": float(deducoes.inss.quantize(Decimal('0.01'))),
+            "base_calculo": float(base.quantize(Decimal('0.01'))),
+            "tipo_deducao": tipo_deducao,
+            "irrf_base_tabela": irrf_tabela["irrf_base"],
+            "aliquota_nominal": irrf_tabela["aliquota"],
+            "reducao_lei_15270": reducao,
+            "irrf_retido": float(irrf_retido.quantize(Decimal('0.01'))),
+            "observacao": "INSS incide (11% limitado ao teto)"
+        }
+    
+    def calcular_distribuicao_lucros_simples(self, valor_distribuido, lucro_apurado_periodo):
+        """
+        Verifica se distribuição de lucros do Simples Nacional está dentro do limite.
+        Se estiver, é isenta. Se exceder, o excedente é tributado como pró-labore.
+        """
+        distribuido = Decimal(str(valor_distribuido))
+        lucro = Decimal(str(lucro_apurado_periodo))
+        
+        if distribuido <= lucro:
+            # Distribuição dentro do limite: ISENTO
+            return {
+                "tipo_rendimento": "DISTRIBUIÇÃO DE LUCROS (Simples Nacional)",
+                "codigo_receita": "0561 (isento)",
+                "valor_distribuido": float(distribuido),
+                "lucro_apurado": float(lucro),
+                "excedente": 0.0,
+                "parcela_isenta": float(distribuido),
+                "inss_retido": 0.0,
+                "irrf_retido": 0.0,
+                "valor_liquido": float(distribuido),
+                "status": "ISENTO",
+                "observacao": "Distribuição dentro do lucro apurado. Isenta de IRRF e INSS."
+            }
+        else:
+            # Distribuição excedente: tributar o excesso
+            excedente = distribuido - lucro
+            
+            # Calcular IRRF e INSS sobre o excedente (como se fosse pró-labore)
+            resultado_excedente = self.calcular_pro_labore(float(excedente))
+            
+            return {
+                "tipo_rendimento": "DISTRIBUIÇÃO DE LUCROS COM EXCEDENTE",
+                "codigo_receita": "0561",
+                "valor_distribuido": float(distribuido),
+                "lucro_apurado": float(lucro),
+                "excedente": float(excedente),
+                "parcela_isenta": float(lucro),
+                "inss_retido_sobre_excedente": resultado_excedente["inss_retido"],
+                "irrf_retido_sobre_excedente": resultado_excedente["irrf_retido"],
+                "total_retido": float(Decimal(str(resultado_excedente["inss_retido"])) + 
+                                      Decimal(str(resultado_excedente["irrf_retido"]))),
+                "valor_liquido": float(distribuido - Decimal(str(resultado_excedente["total_retido"]))),
+                "status": "EXCEDENTE TRIBUTO",
+                "alerta": "ALERTA: Distribuição excedeu o lucro apurado. Excedente tributado como pró-labore.",
+                "risco_fiscal": "Multa por sonegação de 75% a 150% sobre o excedente"
+            }
+    
+    def calcular_remuneracao_administrador(self, pro_labore, gratificacoes=Decimal('0'), 
+                                           participacoes_resultados=Decimal('0'),
+                                           deducoes: DeducoesRendimentoDiverso = None):
+        """
+        Calcula IRRF sobre remuneração de administrador (empregado ou não).
+        Soma todas as verbas e tributa integralmente.
+        """
+        if deducoes is None:
+            deducoes = DeducoesRendimentoDiverso()
+        
+        # Somar todas as verbas
+        total = (Decimal(str(pro_labore)) + 
+                 Decimal(str(gratificacoes)) + 
+                 Decimal(str(participacoes_resultados)))
+        
+        # INSS
+        if deducoes.inss == Decimal('0'):
+            deducoes.inss = self._calcular_inss(total)
+        
+        # Escolher melhor dedução
+        base, tipo_deducao = self._escolher_melhor_deducao(
+            total, deducoes, permite_simplificada=True
+        )
+        
+        # IRRF pela tabela
+        irrf_tabela = self._calcular_irrf_tabela(base)
+        
+        # Redutor Lei 15.270/2025
+        reducao = self._calcular_redutor_lei_15270(total, irrf_tabela["irrf_base"])
+        
+        # IRRF retido
+        irrf_retido = max(
+            Decimal(str(irrf_tabela["irrf_base"])) - Decimal(str(reducao)),
+            Decimal('0')
+        )
+        
+        return {
+            "tipo_rendimento": "REMUNERAÇÃO DE ADMINISTRADOR",
+            "codigo_receita": "0561",
+            "pro_labore": float(Decimal(str(pro_labore))),
+            "gratificacoes": float(Decimal(str(gratificacoes))),
+            "participacoes_resultados": float(Decimal(str(participacoes_resultados))),
+            "total_remuneracao": float(total),
+            "inss_retido": float(deducoes.inss.quantize(Decimal('0.01'))),
+            "base_calculo": float(base.quantize(Decimal('0.01'))),
+            "tipo_deducao": tipo_deducao,
+            "irrf_base_tabela": irrf_tabela["irrf_base"],
+            "reducao_lei_15270": reducao,
+            "irrf_retido": float(irrf_retido.quantize(Decimal('0.01'))),
+            "observacao": "Todas as verbas integram a base de cálculo"
+        }
+    
+    def validar_operacao_partes_ligadas(self, tipo_operacao, valor_operacao, 
+                                        preco_mercado_referencia):
+        """
+        Valida se operação entre partes ligadas está em conformidade com preços de mercado.
+        """
+        operacao = Decimal(str(valor_operacao))
+        mercado = Decimal(str(preco_mercado_referencia))
+        
+        # Tolerância de 10% para variações de mercado
+        tolerancia = mercado * Decimal('0.10')
+        limite_inferior = mercado - tolerancia
+        limite_superior = mercado + tolerancia
+        
+        if limite_inferior <= operacao <= limite_superior:
+            status = "CONFORME"
+            risco = "Baixo"
+            observacao = "Operação dentro da faixa de preços de mercado (±10%)"
+        elif operacao < limite_inferior:
+            status = "SUBFATURAMENTO"
+            risco = "Alto"
+            observacao = "Operação abaixo do mercado. Risco de autuação por sonegação."
+        else:
+            status = "SUPERFATURAMENTO"
+            risco = "Alto"
+            observacao = "Operação acima do mercado. Risco de autuação por transferência de lucros."
+        
+        return {
+            "tipo_operacao": tipo_operacao,
+            "valor_operacao": float(operacao),
+            "preco_mercado_referencia": float(mercado),
+            "faixa_conforme": f"R$ {limite_inferior:.2f} a R$ {limite_superior:.2f}",
+            "status": status,
+            "risco_fiscal": risco,
+            "observacao": observacao,
+            "recomendacao": "Documentar operação com contratos e notas fiscais" if status == "CONFORME" else "Revisar operação imediatamente"
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorIRRF_RendimentosDiversos_2026()
+
+print("=" * 80)
+print("CENÁRIO 1: PARTES BENEFICIÁRIAS (R$ 8.000,00)")
+print("=" * 80)
+r1 = motor.calcular_partes_beneficiarias(8000.00)
+print(f"Valor bruto: R$ {r1['valor_bruto']:.2f}")
+print(f"INSS retido: R$ {r1['inss_retido']:.2f} (não incide)")
+print(f"Base cálculo ({r1['tipo_deducao']}): R$ {r1['base_calculo']:.2f}")
+print(f"IRRF base (alíquota {r1['aliquota_nominal']}%): R$ {r1['irrf_base_tabela']:.2f}")
+print(f"Redutor Lei 15.270: R$ {r1['reducao_lei_15270']:.2f}")
+print(f"IRRF RETIDO: R$ {r1['irrf_retido']:.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 2: PRÓ-LABORE (R$ 6.000,00)")
+print("=" * 80)
+r2 = motor.calcular_pro_labore(6000.00)
+print(f"Pró-labore bruto: R$ {r2['valor_bruto']:.2f}")
+print(f"INSS retido (11%): R$ {r2['inss_retido']:.2f}")
+print(f"Base cálculo ({r2['tipo_deducao']}): R$ {r2['base_calculo']:.2f}")
+print(f"IRRF base: R$ {r2['irrf_base_tabela']:.2f}")
+print(f"Redutor Lei 15.270: R$ {r2['reducao_lei_15270']:.2f}")
+print(f"IRRF RETIDO: R$ {r2['irrf_retido']:.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 3: DISTRIBUIÇÃO DE LUCROS DENTRO DO LIMITE (R$ 50k, lucro R$ 60k)")
+print("=" * 80)
+r3 = motor.calcular_distribuicao_lucros_simples(50000.00, 60000.00)
+print(f"Lucro apurado: R$ {r3['lucro_apurado']:.2f}")
+print(f"Distribuição: R$ {r3['valor_distribuido']:.2f}")
+print(f"Excedente: R$ {r3['excedente']:.2f}")
+print(f"Parcela isenta: R$ {r3['parcela_isenta']:.2f}")
+print(f"INSS retido: R$ {r3['inss_retido']:.2f}")
+print(f"IRRF retido: R$ {r3['irrf_retido']:.2f}")
+print(f"Valor líquido ao sócio: R$ {r3['valor_liquido']:.2f}")
+print(f"Status: {r3['status']}")
+print(f"Observação: {r3['observacao']}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 4: DISTRIBUIÇÃO DE LUCROS COM EXCEDENTE (R$ 50k, lucro R$ 40k)")
+print("=" * 80)
+r4 = motor.calcular_distribuicao_lucros_simples(50000.00, 40000.00)
+print(f"Lucro apurado: R$ {r4['lucro_apurado']:.2f}")
+print(f"Distribuição: R$ {r4['valor_distribuido']:.2f}")
+print(f"EXCEDENTE: R$ {r4['excedente']:.2f}")
+print(f"Parcela isenta: R$ {r4['parcela_isenta']:.2f}")
+print(f"INSS sobre excedente: R$ {r4['inss_retido_sobre_excedente']:.2f}")
+print(f"IRRF sobre excedente: R$ {r4['irrf_retido_sobre_excedente']:.2f}")
+print(f"Total retido sobre excedente: R$ {r4['total_retido']:.2f}")
+print(f"Valor líquido ao sócio: R$ {r4['valor_liquido']:.2f}")
+print(f"Status: {r4['status']}")
+print(f"ALERTA: {r4['alerta']}")
+print(f"Risco fiscal: {r4['risco_fiscal']}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 5: REMUNERAÇÃO DE ADMINISTRADOR (Pró-labore + Gratificações)")
+print("=" * 80)
+r5 = motor.calcular_remuneracao_administrador(
+    pro_labore=10000.00,
+    gratificacoes=2000.00,
+    participacoes_resultados=0.00,
+    deducoes=DeducoesRendimentoDiverso(dependentes=2)
+)
+print(f"Pró-labore: R$ {r5['pro_labore']:.2f}")
+print(f"Gratificações: R$ {r5['gratificacoes']:.2f}")
+print(f"Participações: R$ {r5['participacoes_resultados']:.2f}")
+print(f"Total remuneração: R$ {r5['total_remuneracao']:.2f}")
+print(f"INSS retido: R$ {r5['inss_retido']:.2f}")
+print(f"Base cálculo: R$ {r5['base_calculo']:.2f}")
+print(f"IRRF RETIDO: R$ {r5['irrf_retido']:.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 6: VALIDAÇÃO DE OPERAÇÃO ENTRE PARTES LIGADAS")
+print("=" * 80)
+# Operação de R$ 100.000 quando o mercado é R$ 80.000
+r6 = motor.validar_operacao_partes_ligadas(
+    tipo_operacao="Prestação de serviços",
+    valor_operacao=100000.00,
+    preco_mercado_referencia=80000.00
+)
+print(f"Tipo: {r6['tipo_operacao']}")
+print(f"Valor da operação: R$ {r6['valor_operacao']:.2f}")
+print(f"Preço de mercado: R$ {r6['preco_mercado_referencia']:.2f}")
+print(f"Faixa conforme: {r6['faixa_conforme']}")
+print(f"STATUS: {r6['status']}")
+print(f"Risco fiscal: {r6['risco_fiscal']}")
+print(f"Observação: {r6['observacao']}")
+print(f"Recomendação: {r6['recomendacao']}")</code></pre>
+
+    <h2>6. Checklist de Conformidade para ERP/Compliance</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Distribuição de lucros acima do lucro apurado</strong></td>
+                <td>Motor deve validar: distribuição ≤ lucro apurado. Se exceder, tributar como pró-labore.</td>
+                <td>Sonegação fiscal; multa de 75% a 150%; cobrança de INSS e IRRF retroativos.</td>
+            </tr>
+            <tr>
+                <td><strong>Pró-labore classificado como distribuição de lucros</strong></td>
+                <td>Trava: se há atividade de gestão, classificar como pró-labore (tributado).</td>
+                <td>Sonegação de IRRF e INSS; autuação da RFB.</td>
+            </tr>
+            <tr>
+                <td><strong>Partes beneficiárias sem retenção de IRRF</strong></td>
+                <td>Motor deve aplicar tabela progressiva + redutor Lei 15.270/2025.</td>
+                <td>Retenção a menor; autuação da RFB.</td>
+            </tr>
+            <tr>
+                <td><strong>Administrador não empregado sem INSS</strong></td>
+                <td>Aplicar INSS de 11% (limitado ao teto) sobre pró-labore e gratificações.</td>
+                <td>Sonegação previdenciária; multa e juros.</td>
+            </tr>
+            <tr>
+                <td><strong>Operações entre partes ligadas sem documentação</strong></td>
+                <td>Exigir upload de contratos, notas fiscais e pesquisa de mercado.</td>
+                <td>Desconsideração da operação; autuação por preços de transferência.</td>
+            </tr>
+            <tr>
+                <td><strong>Distribuição de lucros desproporcional</strong></td>
+                <td>Validar proporção de participação no capital social (salvo disposição em contrário).</td>
+                <td>Reclassificação como pró-labore; tributação integral.</td>
+            </tr>
+            <tr>
+                <td><strong>Redutor Lei 15.270/2025 não aplicado</strong></td>
+                <td>Aplicar redutor para rendimentos até R$ 7.350,00 em todos os cenários.</td>
+                <td>Retenção excessiva; passivo para o beneficiário.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de float em vez de Decimal</strong></td>
+                <td>Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+                <td>Erros de centavos acumulados; divergência na DIRF.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>7. Fluxograma Decisório: Cálculo no ERP</h2>
+    <pre><code>INÍCIO: Pagamento a Sócio, Administrador ou Titular de Parte Beneficiária
+│
+├─► Identificar a Natureza do Rendimento:
+│   │
+│   ├─► SÓCIO/TITULAR DE ME/EPP (Simples Nacional)?
+│   │   │
+│   │   ├─► PRÓ-LABORE (remuneração pela gestão)?
+│   │   │   └─► SIM → Método: calcular_pro_labore()
+│   │   │       ├─► INSS: 11% limitado ao teto
+│   │   │       ├─► Deduções: legal vs. simplificada
+│   │   │       ├─► Tabela progressiva + redutor Lei 15.270
+│   │   │       └─► Código 0561
+│   │   │
+│   │   └─► DISTRIBUIÇÃO DE LUCROS?
+│   │       └─► SIM → Método: calcular_distribuicao_lucros_simples()
+│   │           ├─► Validar: distribuição ≤ lucro apurado?
+│   │           │   ├─► SIM → ISENTO (sem IRRF, sem INSS)
+│   │           │   └─► NÃO → Tributar excedente como pró-labore
+│   │           └─► Código 0561 (isento ou tributado)
+│   │
+│   ├─► ADMINISTRADOR (empregado ou não)?
+│   │   └─► SIM → Método: calcular_remuneracao_administrador()
+│   │       ├─► Somar: pró-labore + gratificações + participações
+│   │       ├─► INSS: 11% limitado ao teto
+│   │       ├─► Deduções: legal vs. simplificada
+│   │       ├─► Tabela progressiva + redutor Lei 15.270
+│   │       └─► Código 0561
+│   │
+│   ├─► PARTE BENEFICIÁRIA?
+│   │   └─► SIM → Método: calcular_partes_beneficiarias()
+│   │       ├─► INSS: NÃO incide (não é remuneração de trabalho)
+│   │       ├─► Deduções: legal vs. simplificada
+│   │       ├─► Tabela progressiva + redutor Lei 15.270
+│   │       └─► Código 0561
+│   │
+│   └─► OPERAÇÃO ENTRE PARTES LIGADAS?
+│       └─► SIM → Método: validar_operacao_partes_ligadas()
+│           ├─► Comparar valor da operação com preço de mercado
+│           ├─► Validar faixa de conformidade (±10%)
+│           └─► Alertar se subfaturamento ou superfaturamento
+│
+├─► Aplicar Motor de Cálculo Comum:
+│   │
+│   ├─► INSS (se aplicável)
+│   ├─► Escolher melhor dedução (legal vs. simplificada R$ 607,20)
+│   ├─► Tabela progressiva mensal 2026
+│   └─► Redutor Lei 15.270/2025
+│
+├─► Gerar Documento Fiscal:
+│   │
+│   ├─► Recibo de pagamento (pró-labore)
+│   ├─► Ata de assembleia (distribuição de lucros)
+│   ├─► Contrato de prestação de serviços (administrador)
+│   └─► Termo de emissão de partes beneficiárias
+│
+├─► Transmitir ao eSocial (S-1210):
+│   │
+│   ├─► Código de receita correto (0561)
+│   ├─► Natureza do rendimento
+│   └─► Informar isenção (se for distribuição de lucros)
+│
+└─► FIM: Pagamento processado com retenções corretas</code></pre>
+
+    <h2>8. Tabela Resumo: Tratamento por Tipo de Rendimento</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo de Rendimento</th>
+                <th>INSS</th>
+                <th>IRRF</th>
+                <th>Redutor Lei 15.270</th>
+                <th>Código</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Pró-labore</strong></td>
+                <td>11% (teto R$ 988,07)</td>
+                <td>Tabela progressiva</td>
+                <td>SIM</td>
+                <td>0561</td>
+            </tr>
+            <tr>
+                <td><strong>Distribuição de lucros (dentro do limite)</strong></td>
+                <td>NÃO</td>
+                <td>ISENTO</td>
+                <td>-</td>
+                <td>0561 (isento)</td>
+            </tr>
+            <tr>
+                <td><strong>Distribuição de lucros (excedente)</strong></td>
+                <td>11% sobre excedente</td>
+                <td>Tabela progressiva sobre excedente</td>
+                <td>SIM</td>
+                <td>0561</td>
+            </tr>
+            <tr>
+                <td><strong>Parte beneficiária</strong></td>
+                <td>NÃO</td>
+                <td>Tabela progressiva</td>
+                <td>SIM</td>
+                <td>0561</td>
+            </tr>
+            <tr>
+                <td><strong>Remuneração de administrador</strong></td>
+                <td>11% (teto R$ 988,07)</td>
+                <td>Tabela progressiva</td>
+                <td>SIM</td>
+                <td>0561</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>9. Base Legal Consolidada</h2>
+    <ul>
+        <li><strong>Lei nº 6.404/1976 (Lei das S.A.):</strong> Partes beneficiárias (Arts. 16 a 18).</li>
+        <li><strong>Lei Complementar nº 123/2006:</strong> Simples Nacional (distribuição de lucros).</li>
+        <li><strong>Lei nº 12.546/2011 (Art. 10):</strong> Isenção de IR sobre distribuição de lucros.</li>
+        <li><strong>Lei nº 8.212/1991 (Art. 12):</strong> Contribuição previdenciária de contribuinte individual (pró-labore).</li>
+        <li><strong>Lei nº 15.270/2025:</strong> Redutor do imposto, nova tabela.</li>
+        <li><strong>IN RFB nº 1.500/2014:</strong> Regulamento do IRRF.</li>
+        <li><strong>IN RFB nº 2.223/2025:</strong> Nova tabela progressiva e redutores (vigência 2026).</li>
+        <li><strong>IN RFB nº 1.312/2012:</strong> Preços de transferência (partes ligadas).</li>
+    </ul>
+
+    <h2>10. Links Oficiais para Consulta</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lei 6.404/1976 (S.A.)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/leis/l6404cons.htm</td>
+            </tr>
+            <tr>
+                <td>Lei Complementar 123/2006 (Simples)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm</td>
+            </tr>
+            <tr>
+                <td>Lei 12.546/2011 (isenção de lucros)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12546.htm</td>
+            </tr>
+            <tr>
+                <td>Receita Federal - IRRF</td>
+                <td>https://www.gov.br/receitafederal/pt-br/assuntos/irpf</td>
+            </tr>
+            <tr>
+                <td>eSocial - Manual Técnico</td>
+                <td>https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>11. Síntese Operacional para Escritórios de Contabilidade</h2>
+     
+        <p>Os "Rendimentos Diversos" representam uma categoria heterogênea que exige um motor de cálculo <strong>modular e preciso</strong>. O ponto mais crítico é a distinção entre <strong>pró-labore</strong> (tributado) e <strong>distribuição de lucros</strong> (isento) para empresas do Simples Nacional. Um erro nessa classificação gera passivo fiscal significativo (sonegação de IRRF e INSS).</p>
+        <p>Para o ERP SaaS, recomenda-se:</p>
+        <ol>
+            <li><strong>Implementar métodos específicos</strong> para cada tipo de rendimento (pró-labore, distribuição de lucros, partes beneficiárias, administradores).</li>
+            <li><strong>Validar distribuição de lucros</strong>: o sistema deve comparar o valor distribuído com o lucro apurado e tributar o excedente automaticamente.</li>
+            <li><strong>Aplicar INSS sobre pró-labore</strong>: 11% limitado ao teto R$ 988,07.</li>
+            <li><strong>Não aplicar INSS sobre partes beneficiárias e lucros isentos</strong>: não são remuneração de trabalho.</li>
+            <li><strong>Aplicar redutor Lei 15.270/2025</strong> a todos os rendimentos tributáveis até R$ 7.350,00.</li>
+            <li><strong>Validar operações entre partes ligadas</strong>: comparar com preços de mercado e alertar desvios.</li>
+            <li><strong>Usar precisão decimal absoluta</strong> para evitar erros de centavos.</li>
+            <li><strong>Gerar documentação auditável</strong>: atas de assembleia, contratos, recibos.</li>
+        </ol>
+        <p>O escritório que domina essas regras modulares entrega ao cliente não apenas uma folha correta, mas uma <strong>otimização tributária</strong> que pode representar economia significativa na distribuição de lucros (isenção de IRRF e INSS sobre valores dentro do lucro apurado).</p>
+     
+
+    <h2>12. Glossário Técnico</h2>
+    <dl>
+        <dt><strong>Parte Beneficiária</strong></dt>
+        <dd>Título emitido por S.A. que confere direito à participação nos lucros, sem participação no capital social e sem direito a voto.</dd>
+        
+        <dt><strong>Pró-labore</strong></dt>
+        <dd>Remuneração do sócio ou titular pela gestão da empresa. Tributado como trabalho assalariado (IRRF + INSS).</dd>
+        
+        <dt><strong>Distribuição de Lucros</strong></dt>
+        <dd>Participação nos resultados da empresa. Isenta de IRRF e INSS, desde que limitada ao lucro apurado.</dd>
+        
+        <dt><strong>Lucro Presumido</strong></dt>
+        <dd>Regime de apuração de lucro com base em percentuais presumidos sobre a receita bruta.</dd>
+        
+        <dt><strong>Partes Ligadas</strong></dt>
+        <dd>Pessoas jurídicas que mantêm relação de controle, coligação ou interdependência, sujeitas a regras de preços de transferência.</dd>
+        
+        <dt><strong>Preços de Transferência</strong></dt>
+        <dd>Regras que exigem que operações entre partes ligadas sejam realizadas a preços de mercado (arm's length principle).</dd>
+        
+        <dt><strong>Subfaturamento</strong></dt>
+        <dd>Operação realizada abaixo do preço de mercado, com objetivo de reduzir indevidamente a carga tributária.</dd>
+        
+        <dt><strong>Superfaturamento</strong></dt>
+        <dd>Operação realizada acima do preço de mercado, com objetivo de transferir lucros ou deduzir despesas indevidas.</dd>
+        
+        <dt><strong>Ata de Assembleia</strong></dt>
+        <dd>Documento formal que registra a decisão de distribuição de lucros aos sócios.</dd>
+        
+        <dt><strong>Escrituração Contábil</strong></dt>
+        <dd>Registro contábil obrigatório das operações da empresa, mesmo para optantes pelo Simples Nacional.</dd>
+        
+        <dt><strong>Redutor Lei 15.270/2025</strong></dt>
+        <dd>Mecanismo de desaceleração do imposto para rendimentos até R$ 7.350,00, garantindo isenção efetiva até R$ 5.000,00.</dd>
+    </dl>
+
+    <h2>13. Conclusão</h2>
+    <p>Os "Rendimentos Diversos" representam uma categoria complexa que exige um motor de cálculo <strong>modular, preciso e auditável</strong>. A distinção entre pró-labore (tributado) e distribuição de lucros (isento) é o ponto mais crítico, pois um erro nessa classificação gera passivo fiscal significativo.</p>
+    
+    <p>Para escritórios de contabilidade e ERPs SaaS, dominar essas regras significa:</p>
+    <ul>
+        <li><strong>Evitar autuações da Receita Federal</strong> (multas de 75% a 150%)</li>
+        <li><strong>Otimizar a carga tributária dos sócios</strong> através da distribuição de lucros isenta</li>
+        <li><strong>Garantir conformidade com o eSocial e DIRF</strong></li>
+        <li><strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+        <li><strong>Se diferenciar no mercado</strong> como um escritório tecnicamente impecável</li>
+    </ul>
+    
+     
+        <p><strong>Recomendação final:</strong> Para escritórios que atendem empresas do Simples Nacional, a parametrização do motor modular de rendimentos diversos no ERP SaaS é um dos investimentos de maior retorno. Um sistema que (i) valida automaticamente a distribuição de lucros contra o lucro apurado, (ii) tributa o excedente como pró-labore, (iii) aplica o redutor da Lei 15.270/2025 com precisão decimal absoluta, e (iv) valida operações entre partes ligadas, transforma o contador em um verdadeiro <strong>consultor de otimização tributária</strong> para seus clientes. Isso fideliza o cliente, reduz o risco de autuações e posiciona o escritório como líder técnico no mercado.</p>
+     
+
+
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,2501 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+		<h1>
+			INSS: Contribui&ccedil;&atilde;o Previdenci&aacute;ria, C&aacute;lculo Progressivo, Cota Patronal e Conformidade no ERP (2026)</h1>
+		<p>
+			<strong>Nota t&eacute;cnica (atualiza&ccedil;&atilde;o 2026):</strong> O INSS (Instituto Nacional do Seguro Social) &eacute; o &oacute;rg&atilde;o respons&aacute;vel pela seguridade social do trabalhador brasileiro. Desde a Reforma da Previd&ecirc;ncia (EC 103/2019), o c&aacute;lculo da contribui&ccedil;&atilde;o do empregado passou a ser <strong>progressivo por faixas</strong> (similar ao IRRF), substituindo a al&iacute;quota &uacute;nica aplicada sobre o total. Para 2026, o teto do RGPS &eacute; de <strong>R$ 8.475,55</strong> e o sal&aacute;rio m&iacute;nimo de <strong>R$ 1.621,00</strong> (Portaria Interministerial MPS/MF n&ordm; 13/2026). O recolhimento &eacute; feito via <strong>DARF Numerado</strong> gerado pela <strong>DCTFWeb</strong> ap&oacute;s fechamento no eSocial, substituindo a antiga GPS. Para ERPs cont&aacute;beis, a parametriza&ccedil;&atilde;o correta do c&aacute;lculo progressivo, al&iacute;quota efetiva, cota patronal e integra&ccedil;&otilde;es com eSocial/DCTFWeb &eacute; cr&iacute;tica para evitar passivos fiscais e trabalhistas.</p>
+		<h2>
+			1. Conceito e Natureza Jur&iacute;dica</h2>
+		<h3>
+			1.1. Defini&ccedil;&atilde;o</h3>
+		<p>
+			O <strong>INSS</strong> (Previd&ecirc;ncia Social) &eacute; a contribui&ccedil;&atilde;o social obrigat&oacute;ria que garante ao trabalhador brasileiro assist&ecirc;ncia em situa&ccedil;&otilde;es de vulnerabilidade, como aposentadoria, aux&iacute;lio-doen&ccedil;a, aux&iacute;lio-acidente, sal&aacute;rio-maternidade, sal&aacute;rio-fam&iacute;lia, pens&atilde;o por morte e aux&iacute;lio-reclus&atilde;o.</p>
+		<p>
+			<span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, Times, serif; text-align: justify; text-indent: 47.2441px; background-color: rgb(255, 255, 255);">A afirma&ccedil;&atilde;o de que &ldquo;a legisla&ccedil;&atilde;o n&atilde;o traz qualquer regra relacionada &agrave; emiss&atilde;o de documento fiscal&rdquo; tornou-se imprecisa no cen&aacute;rio digital atual. Para empregados com v&iacute;nculo, o registro n&atilde;o ocorre por meio de nota fiscal, mas sim pelo </span><span style="font-size: 16px; box-sizing: border-box; margin: 0px; padding: 0px; font-weight: 700; font-family: &quot;Times New Roman&quot;, Times, serif; text-align: justify; text-indent: 47.2441px; background-color: rgb(255, 255, 255);">eSocial</span><span style="font-size: 16px; font-family: &quot;Times New Roman&quot;, Times, serif; text-align: justify; text-indent: 47.2441px; background-color: rgb(255, 255, 255);">, obriga&ccedil;&atilde;o acess&oacute;ria digital que substituiu diversos documentos antigos. J&aacute; para prestadores aut&ocirc;nomos (sem v&iacute;nculo), a NFS-e Nacional tornou-se refer&ecirc;ncia em 2026.</span></p>
+		<h3>
+			1.2. Natureza da Verba</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Aspecto</th>
+					<th>
+						Classifica&ccedil;&atilde;o</th>
+					<th>
+						Impacto</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Natureza jur&iacute;dica</strong></td>
+					<td>
+						Contribui&ccedil;&atilde;o social (tributo)</td>
+					<td>
+						Obrigat&oacute;ria, com destina&ccedil;&atilde;o espec&iacute;fica (seguridade social)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Responsabilidade</strong></td>
+					<td>
+						Empregado (parte descontada) + Empregador (cota patronal)</td>
+					<td>
+						Empregador &eacute; respons&aacute;vel pelo desconto e recolhimento</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Base de c&aacute;lculo</strong></td>
+					<td>
+						Remunera&ccedil;&atilde;o mensal (limitada ao teto do RGPS)</td>
+					<td>
+						Teto 2026: R$ 8.475,55</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Al&iacute;quota do empregado</strong></td>
+					<td>
+						Progressiva: 7,5% a 14% (por faixas)</td>
+					<td>
+						Reforma da Previd&ecirc;ncia (EC 103/2019)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Al&iacute;quota patronal (regra geral)</strong></td>
+					<td>
+						20% sobre a folha total</td>
+					<td>
+						Sem limite de teto (incide sobre toda a folha)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Prazo de recolhimento</strong></td>
+					<td>
+						Dia 20 do m&ecirc;s subsequente</td>
+					<td>
+						Via DARF Numerado (DCTFWeb)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			1.3. Fundamenta&ccedil;&atilde;o Legal</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CF/88</strong></td>
+					<td>
+						Art. 195, II</td>
+					<td>
+						Base constitucional da contribui&ccedil;&atilde;o previdenci&aacute;ria</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei 8.212/1991</strong></td>
+					<td>
+						Arts. 20 a 24</td>
+					<td>
+						Custeio da seguridade social (al&iacute;quotas, base de c&aacute;lculo)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei 8.213/1991</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Planos de benef&iacute;cios da previd&ecirc;ncia social</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>EC 103/2019</strong></td>
+					<td>
+						Art. 195, &sect;14, CF</td>
+					<td>
+						Reforma da Previd&ecirc;ncia (al&iacute;quotas progressivas)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria Interministerial MPS/MF n&ordm; 13/2026</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Teto do RGPS (R$ 8.475,55) e tabela de contribui&ccedil;&atilde;o 2026</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei Complementar 123/2006</strong></td>
+					<td>
+						Arts. 13 e 18</td>
+					<td>
+						Simples Nacional e MEI (CPP inclu&iacute;da no DAS ou separada)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei 12.545/2011</strong></td>
+					<td>
+						Arts. 7&ordm; e 8&ordm;</td>
+					<td>
+						Desonera&ccedil;&atilde;o da folha (CPRB) e reonera&ccedil;&atilde;o gradual</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IN RFB 2.110/2022</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						DCTFWeb e substitui&ccedil;&atilde;o da GFIP/GPS</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			&nbsp;</p>
+		<h2>
+			2 INSS &ndash; Servi&ccedil;os Prestados por Pessoa Jur&iacute;dica</h2>
+		<ul>
+			<li>
+				veja sobre reten&ccedil;&otilde;es;</li>
+		</ul>
+		<h2>
+			3 INSS &ndash; N&atilde;o Empregado (Contribuinte Individual / Aut&ocirc;nomo)</h2>
+		<ul>
+			<li>
+				veja sobre reten&ccedil;&otilde;es;&nbsp;</li>
+		</ul>
+		<h2>
+			4. Tabelas</h2>
+		<h3>
+			4.1. Contribui&ccedil;&atilde;o do Empregado (2026)</h3>
+		<p>
+			Desde mar&ccedil;o/2020 (Reforma da Previd&ecirc;ncia), o c&aacute;lculo &eacute; <strong>progressivo por faixas</strong>, similar ao IRRF. Cada faixa &eacute; tributada com sua respectiva al&iacute;quota, e n&atilde;o se aplica uma al&iacute;quota &uacute;nica sobre o total.</p>
+		<p>
+			PORTARIA INTERMINISTERIAL MPS/MF N&ordm; 13 DE 2026</p>
+		<p>
+			O teto dos benef&iacute;cios pagos pelo Instituto Nacional do Seguro Social (INSS): R$ 8.157,41 (antes era de R$ 7.786,02). A tabela de contribui&ccedil;&atilde;o mensal poder&aacute; ser utilizada para consulta sobre as faixas de sal&aacute;rios e respectivas al&iacute;quotas para o c&aacute;lculo das contribui&ccedil;&otilde;es a serem pagas ao INSS.</p>
+		<h4>
+			4.1.1. Para Empregado, Empregado Dom&eacute;stico e Trabalhador Avulso:&nbsp;</h4>
+		<table border="0" cellpadding="0" cellspacing="0" style="width:673px;" width="674">
+			<colgroup>
+				<col />
+				<col />
+				<col />
+				<col />
+				<col />
+			</colgroup>
+			<tbody>
+				<tr height="19">
+					<td colspan="2" height="19" style="height:19px;width:233px;">
+						Sal&aacute;rio de Contribui&ccedil;&atilde;o (R$)</td>
+					<td style="width:81px;">
+						Al&iacute;quota</td>
+					<td style="width:173px;">
+						Amplitude da Faixa</td>
+					<td style="width:185px;">
+						Contribui&ccedil;&atilde;o M&aacute;xima na Faixa</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						1.621,00</td>
+					<td>
+						&nbsp;</td>
+					<td>
+						7,50%</td>
+					<td>
+						R$ 1.621,00</td>
+					<td>
+						R$ 121,57</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						1.621,01</td>
+					<td>
+						2.902,84</td>
+					<td>
+						9,00%</td>
+					<td>
+						R$ 1.281,83</td>
+					<td>
+						R$ 115,37</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						2.902,85</td>
+					<td>
+						4.354,27</td>
+					<td>
+						12,00%</td>
+					<td>
+						R$ 1.451,42</td>
+					<td>
+						R$ 174,17</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						4.354,28</td>
+					<td>
+						8.475,55</td>
+					<td>
+						14,00%</td>
+					<td>
+						R$ 4.121,27</td>
+					<td>
+						R$ 576,98</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						fonte:&nbsp;</td>
+					<td colspan="4">
+						<a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal">https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal</a></td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			Tabela adaptada para o c&aacute;lculo com dedu&ccedil;&atilde;o. Isso facilita o c&aacute;lculo.</p>
+		<table border="0" cellpadding="0" cellspacing="0" style="width:488px;" width="488">
+			<colgroup>
+				<col />
+				<col />
+				<col />
+				<col />
+			</colgroup>
+			<tbody>
+				<tr height="19">
+					<td colspan="2" height="19" style="height:19px;width:233px;">
+						Sal&aacute;rio de Contribui&ccedil;&atilde;o (R$)</td>
+					<td style="width:81px;">
+						Al&iacute;quota</td>
+					<td style="width:173px;">
+						Parcela a deduzir</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						1.621,00</td>
+					<td>
+						&nbsp;</td>
+					<td>
+						7,50%</td>
+					<td>
+						&nbsp;</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						1.621,01</td>
+					<td>
+						2.902,84</td>
+					<td>
+						9,00%</td>
+					<td align="right">
+						24,32</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						2.902,85</td>
+					<td>
+						4.354,27</td>
+					<td>
+						12,00%</td>
+					<td align="right">
+						111,41</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						4.354,28</td>
+					<td>
+						8.475,55</td>
+					<td>
+						14,00%</td>
+					<td align="right">
+						198,49</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						fonte:&nbsp;</td>
+					<td colspan="3">
+						<a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal">https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal</a></td>
+				</tr>
+			</tbody>
+		</table>
+		<h4>
+			<br />
+			4.1.2 Para Contribuinte Individual, Facultativo e Microempreendedor Individual - MEI:</h4>
+		<table border="0" cellpadding="0" cellspacing="0" style="width:613px;" width="614">
+			<colgroup>
+				<col />
+				<col />
+				<col />
+			</colgroup>
+			<tbody>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						Sal&aacute;rio de Contribui&ccedil;&atilde;o&nbsp;&nbsp;(R$)</td>
+					<td>
+						Al&iacute;quota</td>
+					<td>
+						Valor</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						R$ 1.621,00</td>
+					<td>
+						5% (*)</td>
+					<td>
+						R$ 81,05</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						R$ 1.621,00</td>
+					<td>
+						11% (**)</td>
+					<td>
+						R$ 178,31</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						R$ 1.621,00 at&eacute; R$ 8.475,55</td>
+					<td>
+						20%</td>
+					<td>
+						<span data-olk-copy-source="MessageBody">Entre R$ 324,20 (sal&aacute;rio m&iacute;nimo) e R$ 1.695,11 (teto)</span></td>
+				</tr>
+				<tr height="19">
+					<td colspan="3" height="19" style="height:19px;">
+						*Al&iacute;quota exclusiva para segurado Facultativo Baixa Renda e MEI;</td>
+				</tr>
+				<tr height="19">
+					<td colspan="3" height="19" style="height:19px;">
+						**Al&iacute;quota exclusiva do Plano Simplificado de Previd&ecirc;ncia;</td>
+				</tr>
+				<tr height="19">
+					<td colspan="3" height="19" style="height:19px;">
+						<a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal">https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal</a></td>
+				</tr>
+			</tbody>
+		</table>
+		<h4>
+			4.2.3 Valor m&aacute;ximo de contribui&ccedil;&atilde;o mensal&nbsp;</h4>
+		<p>
+			<strong>Aten&ccedil;&atilde;o:</strong> O valor m&aacute;ximo de contribui&ccedil;&atilde;o mensal do empregado em 2026 &eacute; <strong>R$ 988,09</strong> (soma das contribui&ccedil;&otilde;es m&aacute;ximas de cada faixa), correspondente a uma al&iacute;quota efetiva de aproximadamente <strong>11,66%</strong> sobre o teto de R$ 8.475,55.</p>
+		<p>
+			<strong>&nbsp;4.2.4 Valores de Refer&ecirc;ncia 2026</strong></p>
+		<table border="0" cellpadding="0" cellspacing="0" style="width:657px;" width="656">
+			<colgroup>
+				<col />
+				<col />
+				<col />
+			</colgroup>
+			<tbody>
+				<tr height="19">
+					<td height="19" style="height:19px;width:235px;">
+						Indicador</td>
+					<td style="width:113px;">
+						Valor (2026)</td>
+					<td style="width:309px;">
+						Base Legal</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						Teto do RGPS</td>
+					<td>
+						R$ 8.475,55</td>
+					<td>
+						Portaria Interministerial MPS/MF n&ordm; 13/2026, (<strong>R$ 988,09)</strong></td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						Sal&aacute;rio m&iacute;nimo</td>
+					<td>
+						R$ 1.621,00</td>
+					<td>
+						Decreto presidencial 2026</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						Piso previdenci&aacute;rio</td>
+					<td>
+						R$ 1.518,00</td>
+					<td>
+						Legisla&ccedil;&atilde;o previdenci&aacute;ria</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						Aux&iacute;lio-reclus&atilde;o</td>
+					<td>
+						R$ 1.518,00</td>
+					<td>
+						Art. 80, Decreto 3.048/99</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height:19px;">
+						Contribui&ccedil;&atilde;o m&aacute;xima do empregado</td>
+					<td>
+						R$ 988,09</td>
+					<td>
+						Soma das contribui&ccedil;&otilde;es m&aacute;ximas por faixa</td>
+				</tr>
+			</tbody>
+		</table>
+		<div>
+			<h4>
+				4.2.5 Regime de transi&ccedil;&atilde;o para a contribui&ccedil;&atilde;o substitutiva prevista, CPRB</h4>
+			<table border="0" cellpadding="0" cellspacing="0" style="width:576px;" width="577">
+				<colgroup>
+					<col span="2" />
+					<col />
+					<col />
+				</colgroup>
+				<tbody>
+					<tr height="19">
+						<td height="19" style="height:19px;width:64px;">
+							&nbsp;</td>
+						<td style="width:64px;">
+							CPRB</td>
+						<td style="width:49px;">
+							CPP&nbsp;</td>
+						<td style="width:399px;">
+							&nbsp;</td>
+					</tr>
+					<tr height="19">
+						<td align="right" height="19" style="height:19px;">
+							2025</td>
+						<td align="right">
+							80%</td>
+						<td align="right">
+							25%</td>
+						<td>
+							25% da al&iacute;quota padr&atilde;o de 20% (ou seja, 5%).</td>
+					</tr>
+					<tr height="19">
+						<td align="right" height="19" style="height:19px;">
+							2026</td>
+						<td align="right">
+							60%</td>
+						<td align="right">
+							50%</td>
+						<td>
+							50% da al&iacute;quota padr&atilde;o de 20% (ou seja, 10%).</td>
+					</tr>
+					<tr height="19">
+						<td align="right" height="19" style="height:19px;">
+							2027</td>
+						<td align="right">
+							40%</td>
+						<td align="right">
+							75%</td>
+						<td>
+							75% da al&iacute;quota padr&atilde;o de 20% (ou seja, 15%).</td>
+					</tr>
+					<tr height="19">
+						<td align="right" height="19" style="height:19px;">
+							2028</td>
+						<td align="right">
+							0%</td>
+						<td>
+							&nbsp;</td>
+						<td>
+							FIM DA CPRB</td>
+					</tr>
+					<tr height="19">
+						<td colspan="4" height="19" style="height:19px;">
+							<a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14973.htm">https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14973.htm</a></td>
+					</tr>
+				</tbody>
+			</table>
+			<h2>
+				5 INSS &ndash; Reten&ccedil;&atilde;o Pessoa F&iacute;sica: V&iacute;nculo Trabalhista (CLT)</h2>
+		</div>
+		<div>
+			<p>
+				<span style="font-family: &quot;Times New Roman&quot;, Times, serif; font-size: 16px; font-weight: 700; text-align: justify; text-indent: 1.25cm;">Empregado:&nbsp;</span><span style="font-family: &quot;Times New Roman&quot;, Times, serif; font-size: 16px; text-align: justify; text-indent: 1.25cm;">&Eacute; o segurado obrigat&oacute;rio que presta servi&ccedil;o de natureza urbana ou rural &agrave; empresa, de forma n&atilde;o eventual, sob subordina&ccedil;&atilde;o e mediante remunera&ccedil;&atilde;o.</span></p>
+			<ul style="box-sizing: border-box; margin: 0px 0px 1rem; padding: 0px 0px 0px 1.5cm; list-style: disc; font-family: &quot;Times New Roman&quot;, Times, serif; font-size: 16px;">
+				<li style="box-sizing: border-box; margin: 0px; padding: 0px;">
+					<span style="box-sizing: border-box; margin: 0px; padding: 0px; font-weight: 700;">V&iacute;nculo:</span> O empregado n&atilde;o emite nota fiscal. O v&iacute;nculo &eacute; formalizado e informado por meio do eSocial.</li>
+			</ul>
+		</div>
+		<div>
+			<h3>
+				5.1. Fato Gerador</h3>
+			<p>
+				O fato gerador da obriga&ccedil;&atilde;o previdenci&aacute;ria ocorre no <strong>m&ecirc;s em que o servi&ccedil;o &eacute; prestado e a remunera&ccedil;&atilde;o &eacute; paga, devida ou creditada ao segurado</strong>.</p>
+			<h4>
+				5.2.1 Administra&ccedil;&atilde;o P&uacute;blica</h4>
+			<p>
+				Para &oacute;rg&atilde;os da Administra&ccedil;&atilde;o P&uacute;blica, o desconto pode ocorrer no momento da <strong>liquida&ccedil;&atilde;o da despesa</strong>, mas a compet&ecirc;ncia &eacute; o m&ecirc;s em que o servi&ccedil;o foi prestado.</p>
+			<h3>
+				5.2 Base de C&aacute;lculo</h3>
+			<p>
+				Corresponde ao <strong>total da remunera&ccedil;&atilde;o mensal</strong>, observado o limite m&aacute;ximo do RGPS (teto de R$ 8.475,55 em 2026) para a contribui&ccedil;&atilde;o do empregado.</p>
+			<h3>
+				5.3 Sal&aacute;rio de Contribui&ccedil;&atilde;o e Base de C&aacute;lculo</h3>
+			<p>
+				O <strong>sal&aacute;rio de contribui&ccedil;&atilde;o</strong> &eacute; a remunera&ccedil;&atilde;o auferida em uma ou mais empresas, compreendendo a totalidade dos rendimentos pagos, devidos ou creditados a qualquer t&iacute;tulo, destinados a retribuir o trabalho.</p>
+			<div>
+				<strong>Parcelas que Integram a Base de C&aacute;lculo</strong></div>
+			<ul>
+				<li>
+					Sal&aacute;rio-base contratual</li>
+				<li>
+					Horas extras habituais</li>
+				<li>
+					Adicionais (noturno, insalubridade, periculosidade, transfer&ecirc;ncia)</li>
+				<li>
+					Comiss&otilde;es e percentagens</li>
+				<li>
+					Gratifica&ccedil;&otilde;es habituais</li>
+				<li>
+					F&eacute;rias gozadas + 1/3</li>
+				<li>
+					13&ordm; sal&aacute;rio (na rescis&atilde;o ou por ocasi&atilde;o do pagamento)</li>
+				<li>
+					Aviso pr&eacute;vio indenizado (proje&ccedil;&atilde;o)</li>
+				<li>
+					Fun&ccedil;&atilde;o gratificada</li>
+				<li>
+					DSR sobre horas extras e comiss&otilde;es</li>
+			</ul>
+			<div>
+				<strong>Parcelas que N&Atilde;O Integram (Exce&ccedil;&otilde;es)</strong></div>
+			<ul>
+				<li>
+					Pr&ecirc;mios (2026): Pagos em dinheiro ou bens por desempenho extraordin&aacute;rio, concedidos por liberalidade e sem ajuste pr&eacute;vio (Art. 457, &sect;4&ordm;, CLT)</li>
+				<li>
+					Ajuda de custo (limitada)</li>
+				<li>
+					Di&aacute;rias de viagem (at&eacute; 50% do sal&aacute;rio)</li>
+				<li>
+					PLR (Participa&ccedil;&atilde;o nos Lucros ou Resultados - Lei 10.101/2000)</li>
+				<li>
+					Abono de f&eacute;rias (indenizat&oacute;rio)</li>
+				<li>
+					Indeniza&ccedil;&otilde;es trabalhistas (f&eacute;rias vencidas n&atilde;o gozadas, multa do Art. 477)</li>
+				<li>
+					Sal&aacute;rio-fam&iacute;lia</li>
+				<li>
+					Parcelas de car&aacute;ter indenizat&oacute;rio previstas em lei</li>
+			</ul>
+			<div>
+				<strong>Exce&ccedil;&atilde;o &ndash; Pr&ecirc;mios (2026)</strong></div>
+			<p>
+				<strong>Importante:</strong> Pr&ecirc;mios pagos em dinheiro ou bens por desempenho superior ao ordinariamente esperado (desempenho extraordin&aacute;rio), concedidos por liberalidade e sem ajuste pr&eacute;vio, <strong>n&atilde;o integram o sal&aacute;rio de contribui&ccedil;&atilde;o</strong> para fins de INSS, FGTS e demais encargos trabalhistas (Art. 457, &sect;4&ordm;, CLT, com reda&ccedil;&atilde;o da Lei 13.467/2017).</p>
+			<div>
+				<strong>13&ordm; Sal&aacute;rio &ndash; Empresas em Transi&ccedil;&atilde;o da Desonera&ccedil;&atilde;o</strong></div>
+			<p>
+				Para empresas no regime de transi&ccedil;&atilde;o da desonera&ccedil;&atilde;o da folha, a <strong>cota patronal n&atilde;o incide sobre o 13&ordm; sal&aacute;rio em 2026</strong>, conforme regras espec&iacute;ficas do regime. Apenas a contribui&ccedil;&atilde;o do empregado &eacute; descontada.</p>
+		</div>
+		<div>
+			<h3>
+				5.4 Al&iacute;quotas</h3>
+			<h4>
+				5.4.1. Al&iacute;quota geral*</h4>
+			<p>
+				A contribui&ccedil;&atilde;o do segurado empregado segue tabela progressiva, aplicada por faixas de sal&aacute;rio de contribui&ccedil;&atilde;o. N&atilde;o se trata de al&iacute;quota fixa de 11%, como ocorre na reten&ccedil;&atilde;o previdenci&aacute;ria de contribuintes individuais em determinadas hip&oacute;teses.</p>
+		</div>
+		<h4>
+			5.4.2. Al&iacute;quotas Diferenciadas*</h4>
+		<h4>
+			<strong>5.4.2.1 Contribuintes Individuais e Facultativos</strong></h4>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Categoria</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						Base de C&aacute;lculo</th>
+					<th>
+						Direito a Aposentadoria por Tempo de Contribui&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Contribuinte Individual (aut&ocirc;nomo)</strong></td>
+					<td>
+						11% (limitado ao teto)</td>
+					<td>
+						Remunera&ccedil;&atilde;o efetiva (at&eacute; R$ 8.475,55)</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Contribuinte Individual (facultativo 20%)</strong></td>
+					<td>
+						20%</td>
+					<td>
+						Valor declarado (at&eacute; R$ 8.475,55)</td>
+					<td>
+						Sim (por tempo de contribui&ccedil;&atilde;o ou idade)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Segurado Facultativo (plano normal)</strong></td>
+					<td>
+						20%</td>
+					<td>
+						Valor declarado (m&iacute;nimo: sal&aacute;rio m&iacute;nimo)</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Facultativo Baixa Renda</strong></td>
+					<td>
+						5%</td>
+					<td>
+						R$ 1.621,00 (sal&aacute;rio m&iacute;nimo 2026)</td>
+					<td>
+						N&atilde;o (apenas por idade)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Plano Simplificado de Previd&ecirc;ncia</strong></td>
+					<td>
+						11%</td>
+					<td>
+						R$ 1.621,00 (sal&aacute;rio m&iacute;nimo 2026)</td>
+					<td>
+						N&atilde;o (apenas por idade)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>MEI (Microempreendedor Individual)</strong></td>
+					<td>
+						5%</td>
+					<td>
+						R$ 1.621,00 (sal&aacute;rio m&iacute;nimo 2026)</td>
+					<td>
+						N&atilde;o (apenas por idade)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h4>
+			5.4.2.2 MEI com Empregado</h4>
+		<p>
+			O MEI que contrata empregado deve recolher:</p>
+		<ul>
+			<li>
+				<strong>Cota patronal:</strong> 3% sobre a remunera&ccedil;&atilde;o do empregado (limitada ao teto)</li>
+			<li>
+				<strong>Desconto do empregado:</strong> Tabela progressiva (7,5% a 14%)</li>
+			<li>
+				<strong>FGTS:</strong> 8% sobre a remunera&ccedil;&atilde;o</li>
+			<li>
+				<strong>Recolhimento:</strong> Via DAE do eSocial (unificado)</li>
+		</ul>
+		<h3>
+			5.5. M&uacute;ltiplos V&iacute;nculos Empregat&iacute;cios</h3>
+		<h3>
+			5.5.1. Regra Geral</h3>
+		<p>
+			O empregado que possui <strong>mais de um v&iacute;nculo empregat&iacute;cio</strong> deve contribuir sobre cada remunera&ccedil;&atilde;o, observando o limite do teto do RGPS (R$ 8.475,55 em 2026).</p>
+		<h4>
+			5.5.2. Responsabilidade do Empregado</h4>
+		<ul>
+			<li>
+				Comunicar a todos os empregadores a remunera&ccedil;&atilde;o recebida nos demais v&iacute;nculos</li>
+			<li>
+				Evitar recolhimento acima do teto</li>
+			<li>
+				Solicitar restitui&ccedil;&atilde;o dos valores pagos em excesso (via e-CAC ou ag&ecirc;ncia do INSS)</li>
+		</ul>
+		<h4>
+			5.5.3. Responsabilidade do Empregador</h4>
+		<ul>
+			<li>
+				Descontar a contribui&ccedil;&atilde;o sobre a remunera&ccedil;&atilde;o paga, limitada ao teto</li>
+			<li>
+				N&atilde;o &eacute; respons&aacute;vel por verificar outros v&iacute;nculos do empregado</li>
+			<li>
+				Se o empregado n&atilde;o comunicar, o empregador n&atilde;o &eacute; penalizado</li>
+		</ul>
+		<h3>
+			5.6. Exemplos Pr&aacute;ticos</h3>
+		<h4>
+			Exemplo 1: Sal&aacute;rio de R$ 2.000,00</h4>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Faixa</th>
+					<th>
+						Base de C&aacute;lculo na Faixa</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						Valor na Faixa</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1&ordf; (at&eacute; R$ 1.621,00)</td>
+					<td>
+						R$ 1.621,00</td>
+					<td>
+						7,5%</td>
+					<td>
+						R$ 121,57</td>
+				</tr>
+				<tr>
+					<td>
+						2&ordf; (R$ 1.621,01 a R$ 2.902,84)</td>
+					<td>
+						R$ 379,00 (2.000 - 1.621)</td>
+					<td>
+						9,0%</td>
+					<td>
+						R$ 34,11</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Total</strong></td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						<strong>R$ 155,69</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<strong>Al&iacute;quota efetiva:</strong> R$ 155,69 &divide; R$ 2.000,00 = <strong>7,78%</strong></p>
+		<h4>
+			Exemplo 2: Sal&aacute;rio de R$ 5.100,00</h4>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Faixa</th>
+					<th>
+						Base de C&aacute;lculo na Faixa</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						Valor na Faixa</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1&ordf; (at&eacute; R$ 1.621,00)</td>
+					<td>
+						R$ 1.621,00</td>
+					<td>
+						7,5%</td>
+					<td>
+						R$ 121,57</td>
+				</tr>
+				<tr>
+					<td>
+						2&ordf; (R$ 1.621,01 a R$ 2.902,84)</td>
+					<td>
+						R$ 1.281,84</td>
+					<td>
+						9,0%</td>
+					<td>
+						R$ 115,37</td>
+				</tr>
+				<tr>
+					<td>
+						3&ordf; (R$ 2.902,85 a R$ 4.354,27)</td>
+					<td>
+						R$ 1.451,43</td>
+					<td>
+						12,0%</td>
+					<td>
+						R$ 174,17</td>
+				</tr>
+				<tr>
+					<td>
+						4&ordf; (R$ 4.354,28 a R$ 8.475,55)</td>
+					<td>
+						R$ 745,73 (5.100 - 4.354,27)</td>
+					<td>
+						14,0%</td>
+					<td>
+						R$ 104,40</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Total</strong></td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						<strong>R$ 515,51</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<strong>Al&iacute;quota efetiva:</strong> R$ 515,51 &divide; R$ 5.100,00 = <strong>10,11%</strong></p>
+		<div>
+			&nbsp;</div>
+		<h3>
+			Exemplo 1: Sal&aacute;rio de R$ 2.000,00</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas do C&aacute;lculo</th>
+					<th>
+						Opera&ccedil;&atilde;o</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Identifica&ccedil;&atilde;o da Faixa</td>
+					<td>
+						R$ 2.000,00 est&aacute; entre R$ 1.621,01 e R$ 2.902,84</td>
+					<td>
+						2&ordf; Faixa (9,0%)</td>
+				</tr>
+				<tr>
+					<td>
+						2. Aplica&ccedil;&atilde;o da Al&iacute;quota</td>
+					<td>
+						R$ 2.000,00 &times; 9%</td>
+					<td>
+						R$ 180,00</td>
+				</tr>
+				<tr>
+					<td>
+						3. Subtra&ccedil;&atilde;o da Dedu&ccedil;&atilde;o</td>
+					<td>
+						R$ 180,00 - R$ 24,32</td>
+					<td>
+						<strong>R$ 155,68</strong> *</td>
+				</tr>
+				<tr>
+					<td>
+						4. Al&iacute;quota Efetiva</td>
+					<td>
+						(155,68 &divide; 2.000,00) &times; 100</td>
+					<td>
+						7,78%</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<em>*Nota: Pequenas varia&ccedil;&otilde;es de 1 centavo (R$ 155,69) podem ocorrer dependendo da regra de arredondamento banc&aacute;rio adotada pelo sistema (arredondamento da dedu&ccedil;&atilde;o antes ou depois da subtra&ccedil;&atilde;o).</em></p>
+		<h3>
+			Exemplo 2: Sal&aacute;rio de R$ 3.200,00</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas do C&aacute;lculo</th>
+					<th>
+						Opera&ccedil;&atilde;o</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Identifica&ccedil;&atilde;o da Faixa</td>
+					<td>
+						R$ 3.200,00 est&aacute; entre R$ 2.902,85 e R$ 4.354,27</td>
+					<td>
+						3&ordf; Faixa (12,0%)</td>
+				</tr>
+				<tr>
+					<td>
+						2. Aplica&ccedil;&atilde;o da Al&iacute;quota</td>
+					<td>
+						R$ 3.200,00 &times; 12%</td>
+					<td>
+						R$ 384,00</td>
+				</tr>
+				<tr>
+					<td>
+						3. Subtra&ccedil;&atilde;o da Dedu&ccedil;&atilde;o</td>
+					<td>
+						R$ 384,00 - R$ 111,41</td>
+					<td>
+						<strong>R$ 272,59</strong></td>
+				</tr>
+				<tr>
+					<td>
+						4. Al&iacute;quota Efetiva</td>
+					<td>
+						(272,59 &divide; 3.200,00) &times; 100</td>
+					<td>
+						8,52%</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			Exemplo 3: Sal&aacute;rio de R$ 8.500,00 (Acima do Teto)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas do C&aacute;lculo</th>
+					<th>
+						Opera&ccedil;&atilde;o</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Trava no Teto</td>
+					<td>
+						R$ 8.500,00 &gt; R$ 8.475,55 (Teto RGPS)</td>
+					<td>
+						Base ajustada: R$ 8.475,55</td>
+				</tr>
+				<tr>
+					<td>
+						2. Identifica&ccedil;&atilde;o da Faixa</td>
+					<td>
+						R$ 8.475,55 est&aacute; na 4&ordf; Faixa</td>
+					<td>
+						4&ordf; Faixa (14,0%)</td>
+				</tr>
+				<tr>
+					<td>
+						3. Aplica&ccedil;&atilde;o da Al&iacute;quota</td>
+					<td>
+						R$ 8.475,55 &times; 14%</td>
+					<td>
+						R$ 1.186,58</td>
+				</tr>
+				<tr>
+					<td>
+						4. Subtra&ccedil;&atilde;o da Dedu&ccedil;&atilde;o</td>
+					<td>
+						R$ 1.186,58 - R$ 198,49</td>
+					<td>
+						<strong>R$ 988,09</strong></td>
+				</tr>
+				<tr>
+					<td>
+						5. Al&iacute;quota Efetiva</td>
+					<td>
+						(988,09 &divide; 8.475,55) &times; 100</td>
+					<td>
+						11,66%<br />
+						&nbsp;</td>
+				</tr>
+			</tbody>
+		</table>
+		<div>
+			&nbsp;</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			<strong>C&oacute;digo Python para C&aacute;lculo Progressivo do INSS</strong></div>
+		<pre>
+<code># C&aacute;lculo progressivo do INSS para empregados (2026)
+def calcular_inss_empregado(salario_contribuicao):
+    &quot;&quot;&quot;
+    Calcula a contribui&ccedil;&atilde;o previdenci&aacute;ria do empregado de forma progressiva.
+    Aplica al&iacute;quotas por faixas conforme Portaria Interministerial MPS/MF n&ordm; 13/2026.
+    &quot;&quot;&quot;
+    # Tabela progressiva 2026
+    faixas = [
+        {&quot;limite_inferior&quot;: 0, &quot;limite_superior&quot;: 1621.00, &quot;aliquota&quot;: 0.075},
+        {&quot;limite_inferior&quot;: 1621.01, &quot;limite_superior&quot;: 2902.84, &quot;aliquota&quot;: 0.09},
+        {&quot;limite_inferior&quot;: 2902.85, &quot;limite_superior&quot;: 4354.27, &quot;aliquota&quot;: 0.12},
+        {&quot;limite_inferior&quot;: 4354.28, &quot;limite_superior&quot;: 8475.55, &quot;aliquota&quot;: 0.14}
+    ]
+    
+    # Limitar ao teto do RGPS
+    teto_rgps = 8475.55
+    salario_limitado = min(salario_contribuicao, teto_rgps)
+    
+    total_inss = 0
+    detalhamento = []
+    
+    for faixa in faixas:
+        if salario_limitado &lt;= faixa[&quot;limite_inferior&quot;]:
+            break
+        
+        # Calcular base de c&aacute;lculo na faixa
+        base_na_faixa = min(salario_limitado, faixa[&quot;limite_superior&quot;]) - faixa[&quot;limite_inferior&quot;]
+        
+        if faixa[&quot;limite_inferior&quot;] == 0:
+            base_na_faixa = min(salario_limitado, faixa[&quot;limite_superior&quot;])
+        
+        # Calcular valor na faixa
+        valor_na_faixa = base_na_faixa * faixa[&quot;aliquota&quot;]
+        total_inss += valor_na_faixa
+        
+        detalhamento.append({
+            &quot;faixa&quot;: f&quot;R$ {faixa[&#39;limite_inferior&#39;]:.2f} a R$ {faixa[&#39;limite_superior&#39;]:.2f}&quot;,
+            &quot;base_calculo&quot;: round(base_na_faixa, 2),
+            &quot;aliquota&quot;: faixa[&quot;aliquota&quot;] * 100,
+            &quot;valor&quot;: round(valor_na_faixa, 2)
+        })
+    
+    # Calcular al&iacute;quota efetiva
+    aliquota_efetiva = (total_inss / salario_contribuicao * 100) if salario_contribuicao &gt; 0 else 0
+    
+    return {
+        &quot;salario_contribuicao&quot;: round(salario_contribuicao, 2),
+        &quot;salario_limitado_teto&quot;: round(salario_limitado, 2),
+        &quot;total_inss&quot;: round(total_inss, 2),
+        &quot;aliquota_efetiva&quot;: round(aliquota_efetiva, 2),
+        &quot;detalhamento&quot;: detalhamento,
+        &quot;teto_rgps&quot;: teto_rgps
+    }
+
+# Teste com os exemplos fornecidos
+print(&quot;=&quot; * 70)
+print(&quot;EXEMPLO 1: Sal&aacute;rio R$ 2.000,00&quot;)
+print(&quot;=&quot; * 70)
+resultado1 = calcular_inss_empregado(2000.00)
+print(f&quot;Sal&aacute;rio de contribui&ccedil;&atilde;o: R$ {resultado1[&#39;salario_contribuicao&#39;]:.2f}&quot;)
+print(f&quot;Total INSS: R$ {resultado1[&#39;total_inss&#39;]:.2f}&quot;)
+print(f&quot;Al&iacute;quota efetiva: {resultado1[&#39;aliquota_efetiva&#39;]:.2f}%&quot;)
+print(&quot;\nDetalhamento por faixa:&quot;)
+for d in resultado1[&#39;detalhamento&#39;]:
+    print(f&quot;  {d[&#39;faixa&#39;]} | Base: R$ {d[&#39;base_calculo&#39;]:.2f} | Al&iacute;q: {d[&#39;aliquota&#39;]:.1f}% | Valor: R$ {d[&#39;valor&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 70)
+print(&quot;EXEMPLO 2: Sal&aacute;rio R$ 5.100,00&quot;)
+print(&quot;=&quot; * 70)
+resultado2 = calcular_inss_empregado(5100.00)
+print(f&quot;Sal&aacute;rio de contribui&ccedil;&atilde;o: R$ {resultado2[&#39;salario_contribuicao&#39;]:.2f}&quot;)
+print(f&quot;Total INSS: R$ {resultado2[&#39;total_inss&#39;]:.2f}&quot;)
+print(f&quot;Al&iacute;quota efetiva: {resultado2[&#39;aliquota_efetiva&#39;]:.2f}%&quot;)
+print(&quot;\nDetalhamento por faixa:&quot;)
+for d in resultado2[&#39;detalhamento&#39;]:
+    print(f&quot;  {d[&#39;faixa&#39;]} | Base: R$ {d[&#39;base_calculo&#39;]:.2f} | Al&iacute;q: {d[&#39;aliquota&#39;]:.1f}% | Valor: R$ {d[&#39;valor&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 70)
+print(&quot;EXEMPLO 3: Sal&aacute;rio no TETO (R$ 8.475,55)&quot;)
+print(&quot;=&quot; * 70)
+resultado3 = calcular_inss_empregado(8475.55)
+print(f&quot;Sal&aacute;rio de contribui&ccedil;&atilde;o: R$ {resultado3[&#39;salario_contribuicao&#39;]:.2f}&quot;)
+print(f&quot;Total INSS: R$ {resultado3[&#39;total_inss&#39;]:.2f}&quot;)
+print(f&quot;Al&iacute;quota efetiva: {resultado3[&#39;aliquota_efetiva&#39;]:.2f}%&quot;)
+print(&quot;\nDetalhamento por faixa:&quot;)
+for d in resultado3[&#39;detalhamento&#39;]:
+    print(f&quot;  {d[&#39;faixa&#39;]} | Base: R$ {d[&#39;base_calculo&#39;]:.2f} | Al&iacute;q: {d[&#39;aliquota&#39;]:.1f}% | Valor: R$ {d[&#39;valor&#39;]:.2f}&quot;)</code></pre>
+		<h2>
+			6. Cota Patronal (Contribui&ccedil;&atilde;o da Empresa)</h2>
+		<p>
+			Para empresas do Lucro Real, Presumido ou Simples Anexo IV, a CPP n&atilde;o &eacute; composta apenas pelos 20%. O custo real &eacute; a soma de tr&ecirc;s tributos distintos:</p>
+		<h3>
+			6.1. A F&oacute;rmula da Carga Patronal</h3>
+		<pre>
+<code>Carga_Patronal_Total = CPP (20%) + RAT (1% a 3% &times; FAP) + Terceiros (5,8%)</code></pre>
+		<h4>
+			2.1.2. Detalhamento dos Componentes</h4>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Componente</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						Base de C&aacute;lculo</th>
+					<th>
+						Finalidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CPP (Contribui&ccedil;&atilde;o Patronal)</strong></td>
+					<td>
+						20%</td>
+					<td>
+						Total da Folha de Pagamento</td>
+					<td>
+						Financiamento da Previd&ecirc;ncia Social (RGPS)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>RAT (Risco Ambiental do Trabalho)</strong></td>
+					<td>
+						1%, 2% ou 3%</td>
+					<td>
+						Total da Folha de Pagamento</td>
+					<td>
+						Financiamento da Aposentadoria Especial e Benef&iacute;cios por Incapacidade</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</strong></td>
+					<td>
+						0,5000 a 2,0000</td>
+					<td>
+						Multiplicador do RAT</td>
+					<td>
+						B&ocirc;nus/Malus baseado no hist&oacute;rico de acidentes da empresa (CNAE)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Contribui&ccedil;&otilde;es a Terceiros</strong></td>
+					<td>
+						At&eacute; 5,8%</td>
+					<td>
+						Total da Folha de Pagamento</td>
+					<td>
+						SESI, SENAI, SEBRAE, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, etc.<br />
+						&nbsp;</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.1.3 Tributa&ccedil;&atilde;o por Regime e Tipo de Empregador</h3>
+		<p>
+			A al&iacute;quota e a forma de recolhimento da CPP variam drasticamente conforme o enquadramento jur&iacute;dico da empresa.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Regime / Tipo</th>
+					<th>
+						CPP (Sobre a Folha)</th>
+					<th>
+						RAT &times; FAP</th>
+					<th>
+						Terceiros</th>
+					<th>
+						Carga Total Aproximada</th>
+					<th>
+						Forma de Recolhimento</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Lucro Real / Presumido (Regra Geral)</strong></td>
+					<td>
+						20%</td>
+					<td>
+						1%, 2% ou 3% &times; FAP</td>
+					<td>
+						5,8%</td>
+					<td>
+						26,8% a 28,8%</td>
+					<td>
+						DARF (DCTFWeb) - Dia 20</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Simples Nacional (Anexos I, II, III, V)</strong></td>
+					<td>
+						<strong>0%</strong> (Inclusa no DAS)</td>
+					<td>
+						<strong>0%</strong> (Incluso no DAS)</td>
+					<td>
+						<strong>0%</strong> (Incluso no DAS)</td>
+					<td>
+						Unificada no DAS</td>
+					<td>
+						DAS - Dia 20</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Simples Nacional (Anexo IV)</strong></td>
+					<td>
+						20%</td>
+					<td>
+						1%, 2% ou 3% &times; FAP</td>
+					<td>
+						5,8%</td>
+					<td>
+						26,8% a 28,8%</td>
+					<td>
+						DARF (DCTFWeb) - Dia 20</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>MEI (com 1 empregado)</strong></td>
+					<td>
+						<strong>3%</strong></td>
+					<td>
+						N&atilde;o Incide</td>
+					<td>
+						N&atilde;o Incide</td>
+					<td>
+						3%</td>
+					<td>
+						DAE (eSocial) - Dia 7</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empregador Dom&eacute;stico</strong></td>
+					<td>
+						<strong>8%</strong></td>
+					<td>
+						<strong>0,8%</strong> (Fixo)</td>
+					<td>
+						N&atilde;o Incide</td>
+					<td>
+						8,8% (+ FGTS)</td>
+					<td>
+						DAE (eSocial) - Dia 7</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empresa Desonerada (CPRB)</strong></td>
+					<td>
+						0% (ou % h&iacute;brida na transi&ccedil;&atilde;o)</td>
+					<td>
+						Incide sobre a folha</td>
+					<td>
+						Incide sobre a folha</td>
+					<td>
+						Vari&aacute;vel (Receita + Folha)</td>
+					<td>
+						DARF (DCTFWeb) - Dia 20</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			6.2. Empresas em Reonera&ccedil;&atilde;o Gradual&nbsp;<span style="font-family: &quot;Times New Roman&quot;, Times, serif; font-size: 16px; text-align: justify; text-indent: 47.2441px;">Contribui&ccedil;&atilde;o Previdenci&aacute;ria sobre a Receita Bruta (CPRB&nbsp;</span>2026)</h3>
+		<p style="box-sizing: border-box; margin: 0px 0px 1.5rem; padding: 0px; font-size: 16px; text-align: justify; text-indent: 1.25cm; font-family: &quot;Times New Roman&quot;, Times, serif;">
+			Se a empresa prestadora for optante pela Contribui&ccedil;&atilde;o Previdenci&aacute;ria sobre a Receita Bruta (CPRB), a reten&ccedil;&atilde;o ser&aacute; de 3,5%. A contratante deve exigir declara&ccedil;&atilde;o formal da prestadora comprovando essa op&ccedil;&atilde;o.&nbsp;<span style="text-indent: 1.25cm;">Essa regra permanece v&aacute;lida durante o per&iacute;odo de transi&ccedil;&atilde;o da reonera&ccedil;&atilde;o (2025-2027).</span></p>
+		<p>
+			Setores espec&iacute;ficos (constru&ccedil;&atilde;o civil, tecnologia da informa&ccedil;&atilde;o, etc.) em transi&ccedil;&atilde;o da desonera&ccedil;&atilde;o recolhem contribui&ccedil;&atilde;o h&iacute;brida:</p>
+		<ul>
+			<li>
+				<strong>10% sobre a folha de pagamento</strong> (metade da al&iacute;quota padr&atilde;o de 20%)</li>
+			<li>
+				<strong>60% da al&iacute;quota da CPRB sobre a receita bruta</strong> (Contribui&ccedil;&atilde;o Previdenci&aacute;ria sobre a Receita Bruta)</li>
+		</ul>
+		<h3>
+			6.3. Entidades Beneficentes de Assist&ecirc;ncia Social (EBAS)</h3>
+		<p>
+			Entidades certificadas pelo CEBAS (Certificado de Entidades Beneficentes de Assist&ecirc;ncia Social) s&atilde;o <strong>isentas</strong>:</p>
+		<ul>
+			<li>
+				Da cota patronal de 20%</li>
+			<li>
+				Do RAT/SAT</li>
+		</ul>
+		<p>
+			<strong>Permanecem obrigadas a:</strong></p>
+		<ul>
+			<li>
+				Descontar a contribui&ccedil;&atilde;o do empregado (tabela progressiva)</li>
+			<li>
+				Recolher os valores descontados</li>
+			<li>
+				Recolher contribui&ccedil;&otilde;es a terceiros (se aplic&aacute;vel)</li>
+		</ul>
+		<h3>
+			6.4. Empresas Optantes pelo Simples Nacional</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Anexo do Simples</th>
+					<th>
+						CPP (Contribui&ccedil;&atilde;o Patronal Previdenci&aacute;ria)</th>
+					<th>
+						Forma de Recolhimento</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Anexo I</strong> (Com&eacute;rcio)</td>
+					<td>
+						Inclu&iacute;da no DAS</td>
+					<td>
+						Empresa apenas desconta e recolhe a parte do empregado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Anexo II</strong> (Ind&uacute;stria)</td>
+					<td>
+						Inclu&iacute;da no DAS</td>
+					<td>
+						Empresa apenas desconta e recolhe a parte do empregado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Anexo III</strong> (Servi&ccedil;os)</td>
+					<td>
+						Inclu&iacute;da no DAS</td>
+					<td>
+						Empresa apenas desconta e recolhe a parte do empregado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Anexo IV</strong> (Servi&ccedil;os de sa&uacute;de, vigil&acirc;ncia, etc.)</td>
+					<td>
+						<strong>N&Atilde;O inclu&iacute;da no DAS</strong></td>
+					<td>
+						Empresa recolhe 20% patronal separadamente + RAT + terceiros</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Anexo V</strong> (Servi&ccedil;os intelectuais, t&eacute;cnicos, etc.)</td>
+					<td>
+						Inclu&iacute;da no DAS</td>
+					<td>
+						Empresa apenas desconta e recolhe a parte do empregado</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			6.5. Tabela Comparativa de Cota Patronal</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Empresa</th>
+					<th>
+						Cota Patronal</th>
+					<th>
+						RAT/SAT</th>
+					<th>
+						Terceiros</th>
+					<th>
+						Total Aproximado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Empresa em geral (regra geral)</strong></td>
+					<td>
+						20%</td>
+					<td>
+						1% a 3%</td>
+					<td>
+						5,8%</td>
+					<td>
+						26,8% a 28,8%</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empresa em reonera&ccedil;&atilde;o gradual</strong></td>
+					<td>
+						10%</td>
+					<td>
+						1% a 3%</td>
+					<td>
+						5,8%</td>
+					<td>
+						16,8% a 18,8%</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>EBAS (imunidade)</strong></td>
+					<td>
+						0% (isento)</td>
+					<td>
+						0% (isento)</td>
+					<td>
+						5,8%</td>
+					<td>
+						5,8%</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Simples Nacional (Anexos I, II, III, V)</strong></td>
+					<td>
+						Inclu&iacute;da no DAS</td>
+					<td>
+						Inclu&iacute;da no DAS</td>
+					<td>
+						Inclu&iacute;da no DAS</td>
+					<td>
+						Unificada no DAS</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Simples Nacional (Anexo IV)</strong></td>
+					<td>
+						20% (separada)</td>
+					<td>
+						1% a 3% (separado)</td>
+					<td>
+						5,8% (separado)</td>
+					<td>
+						26,8% a 28,8% (separada)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>MEI com empregado</strong></td>
+					<td>
+						3%</td>
+					<td>
+						N&atilde;o incide</td>
+					<td>
+						N&atilde;o incide</td>
+					<td>
+						3%</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			7. Prazo e Forma de Recolhimento</h2>
+		<h3>
+			7.1. Prazo de Recolhimento</h3>
+		<ul>
+			<li>
+				<strong>Prazo:</strong> At&eacute; o dia 20 do m&ecirc;s seguinte ao da compet&ecirc;ncia</li>
+			<li>
+				<strong>Antecipa&ccedil;&atilde;o:</strong> Se n&atilde;o houver expediente banc&aacute;rio no dia 20, o pagamento deve ser antecipado para o dia &uacute;til imediatamente anterior</li>
+			<li>
+				<strong>Forma:</strong> Via DARF Numerado gerado pela DCTFWeb</li>
+		</ul>
+		<h3>
+			7.2. DCTFWeb e Substitui&ccedil;&atilde;o da GPS</h3>
+		<p>
+			O recolhimento das contribui&ccedil;&otilde;es previdenci&aacute;rias (parte do empregado + parte patronal) &eacute; realizado por meio de <strong>DARF Numerado</strong>, gerado pela <strong>DCTFWeb</strong> ap&oacute;s o fechamento da folha no eSocial, substituindo a antiga GPS (Guia da Previd&ecirc;ncia Social).</p>
+		<h3>
+			7.3. Fluxo de Recolhimento</h3>
+		<ol>
+			<li>
+				<strong>Processamento da folha:</strong> ERP calcula base de c&aacute;lculo do INSS (remunera&ccedil;&atilde;o mensal)</li>
+			<li>
+				<strong>Transmiss&atilde;o ao eSocial:</strong> Envio dos eventos S-1200, S-1210, S-1299 at&eacute; dia 15</li>
+			<li>
+				<strong>Fechamento na DCTFWeb:</strong> Consolida&ccedil;&atilde;o das contribui&ccedil;&otilde;es devidas</li>
+			<li>
+				<strong>Gera&ccedil;&atilde;o do DARF Numerado:</strong> Sistema emite guia para pagamento</li>
+			<li>
+				<strong>Pagamento:</strong> At&eacute; o dia 20 do m&ecirc;s subsequente</li>
+		</ol>
+		<h3>
+			7.4. Recolhimento em Atraso</h3>
+		<p>
+			O pagamento fora do prazo sujeita a empresa &agrave; incid&ecirc;ncia de:</p>
+		<ul>
+			<li>
+				<strong>Multa de mora:</strong> 0,33% ao dia, limitada a 20%</li>
+			<li>
+				<strong>Juros:</strong> Taxa Selic acumulada</li>
+			<li>
+				<strong>Corre&ccedil;&atilde;o monet&aacute;ria:</strong> Conforme &iacute;ndices oficiais</li>
+		</ul>
+		<h2>
+			8. Responsabilidade pelo Recolhimento</h2>
+		<h3>
+			8.1. Responsabilidade da Empresa</h3>
+		<p>
+			A responsabilidade de <strong>descontar a contribui&ccedil;&atilde;o do empregado e recolher</strong> (juntamente com a patronal) &eacute; exclusiva da empresa empregadora.</p>
+		<h3>
+			8.2. Consequ&ecirc;ncias do N&atilde;o Recolhimento</h3>
+		<ul>
+			<li>
+				<strong>Responsabilidade direta:</strong> A empresa ou &oacute;rg&atilde;o p&uacute;blico torna-se respons&aacute;vel direto pela d&iacute;vida</li>
+			<li>
+				<strong>Execu&ccedil;&atilde;o fiscal:</strong> A Uni&atilde;o pode executar a empresa pelo valor n&atilde;o recolhido</li>
+			<li>
+				<strong>Responsabilidade solid&aacute;ria:</strong> S&oacute;cios e administradores podem ser responsabilizados em caso de dissolu&ccedil;&atilde;o irregular</li>
+			<li>
+				<strong>Crime de apropria&ccedil;&atilde;o ind&eacute;bita previdenci&aacute;ria:</strong> Art. 168-A do C&oacute;digo Penal (reter e n&atilde;o recolher contribui&ccedil;&atilde;o do empregado)</li>
+		</ul>
+		<h3>
+			8.3. Prescri&ccedil;&atilde;o e Decad&ecirc;ncia</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Prazo</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>5 anos</strong></td>
+					<td>
+						Prescri&ccedil;&atilde;o para cobran&ccedil;a judicial de contribui&ccedil;&otilde;es n&atilde;o recolhidas</td>
+					<td>
+						Decreto 20.910/1932</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>5 anos</strong></td>
+					<td>
+						Decad&ecirc;ncia para constitui&ccedil;&atilde;o do cr&eacute;dito tribut&aacute;rio</td>
+					<td>
+						Art. 173, CTN</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>5 anos</strong></td>
+					<td>
+						Prescri&ccedil;&atilde;o para a&ccedil;&atilde;o trabalhista cobrando reflexos do INSS n&atilde;o recolhido</td>
+					<td>
+						Art. 7&ordm;, XXIX, CF/88</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			<br />
+			9. Integra&ccedil;&atilde;o com eSocial e DCTFWeb</h2>
+		<h3>
+			9.1. Eventos do eSocial Relacionados ao INSS</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Evento eSocial</th>
+					<th>
+						Informa&ccedil;&atilde;o Transmitida</th>
+					<th>
+						Prazo</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>S-1200 (Remunera&ccedil;&atilde;o)</strong></td>
+					<td>
+						Base de c&aacute;lculo do INSS do empregado</td>
+					<td>
+						At&eacute; dia 15 do m&ecirc;s subsequente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-1210 (Pagamentos)</strong></td>
+					<td>
+						Detalhamento das rubricas que integram a base do INSS</td>
+					<td>
+						At&eacute; dia 15 do m&ecirc;s subsequente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-1280 (Contribui&ccedil;&otilde;es Previdenci&aacute;rias)</strong></td>
+					<td>
+						Informa&ccedil;&otilde;es sobre ajustes de contribui&ccedil;&otilde;es</td>
+					<td>
+						At&eacute; dia 15 do m&ecirc;s subsequente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-1299 (Fechamento de Per&iacute;odos)</strong></td>
+					<td>
+						Consolida&ccedil;&atilde;o das informa&ccedil;&otilde;es do m&ecirc;s</td>
+					<td>
+						At&eacute; dia 15 do m&ecirc;s subsequente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2299 (Afastamento/Rescis&atilde;o)</strong></td>
+					<td>
+						Verbas rescis&oacute;rias que integram a base do INSS</td>
+					<td>
+						At&eacute; 10 dias ap&oacute;s a rescis&atilde;o</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			9.2. Fluxo de Apura&ccedil;&atilde;o na DCTFWeb</h3>
+		<ol>
+			<li>
+				<strong>Transmiss&atilde;o do eSocial:</strong> Empresa envia eventos S-1200, S-1210, S-1299 at&eacute; dia 15</li>
+			<li>
+				<strong>Processamento pela RFB:</strong> Sistema cruza informa&ccedil;&otilde;es e calcula contribui&ccedil;&otilde;es devidas</li>
+			<li>
+				<strong>Disponibiliza&ccedil;&atilde;o da DCTFWeb:</strong> At&eacute; dia 15 do m&ecirc;s subsequente</li>
+			<li>
+				<strong>Confer&ecirc;ncia:</strong> Empresa valida valores apurados</li>
+			<li>
+				<strong>Gera&ccedil;&atilde;o do DARF Numerado:</strong> Guia para pagamento das contribui&ccedil;&otilde;es</li>
+			<li>
+				<strong>Pagamento:</strong> At&eacute; dia 20 do m&ecirc;s subsequente</li>
+		</ol>
+		<h2>
+			10. Mem&oacute;ria de C&aacute;lculo: Exemplo Completo</h2>
+		<h3>
+			10.1. Cen&aacute;rio</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Dado</th>
+					<th>
+						Valor</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Sal&aacute;rio-base</td>
+					<td>
+						R$ 5.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						Horas extras</td>
+					<td>
+						R$ 600,00</td>
+				</tr>
+				<tr>
+					<td>
+						Adicional noturno</td>
+					<td>
+						R$ 300,00</td>
+				</tr>
+				<tr>
+					<td>
+						Comiss&otilde;es</td>
+					<td>
+						R$ 400,00</td>
+				</tr>
+				<tr>
+					<td>
+						Ajuda de custo (indenizat&oacute;ria)</td>
+					<td>
+						R$ 500,00</td>
+				</tr>
+				<tr>
+					<td>
+						Pr&ecirc;mio por desempenho extraordin&aacute;rio</td>
+					<td>
+						R$ 1.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						Tipo de empresa</td>
+					<td>
+						Regra geral (20% patronal)</td>
+				</tr>
+				<tr>
+					<td>
+						Grau de risco (RAT)</td>
+					<td>
+						2%</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			10.2. C&aacute;lculo do INSS do Empregado</h3>
+		<pre>
+<code># Mem&oacute;ria de c&aacute;lculo completa do INSS (empregado + patronal)
+def calcular_inss_completo(remuneracao, tipo_empresa=&quot;geral&quot;, grau_risco=2):
+    &quot;&quot;&quot;
+    Calcula INSS do empregado (progressivo) e cota patronal.
+    &quot;&quot;&quot;
+    # 1. Calcular base de c&aacute;lculo do INSS (excluir indenizat&oacute;rias e pr&ecirc;mios)
+    base_inss_empregado = (
+        remuneracao[&quot;salario_base&quot;] +
+        remuneracao[&quot;horas_extras&quot;] +
+        remuneracao[&quot;adicional_noturno&quot;] +
+        remuneracao[&quot;comissoes&quot;]
+    )
+    # N&Atilde;O inclui: ajuda_custo, premio (indenizat&oacute;rios)
+    
+    # 2. Calcular INSS do empregado (progressivo)
+    inss_empregado = calcular_inss_empregado(base_inss_empregado)
+    
+    # 3. Calcular base de c&aacute;lculo da cota patronal (sem limite de teto)
+    base_patronal = base_inss_empregado  # Patronal incide sobre toda a folha
+    
+    # 4. Calcular cota patronal conforme tipo de empresa
+    if tipo_empresa == &quot;geral&quot;:
+        cota_patronal = base_patronal * 0.20  # 20%
+        rat = base_patronal * (grau_risco / 100)  # 1%, 2% ou 3%
+        terceiros = base_patronal * 0.058  # 5,8%
+    elif tipo_empresa == &quot;reonera&ccedil;&atilde;o&quot;:
+        cota_patronal = base_patronal * 0.10  # 10%
+        rat = base_patronal * (grau_risco / 100)
+        terceiros = base_patronal * 0.058
+    elif tipo_empresa == &quot;simples_anexo_4&quot;:
+        cota_patronal = base_patronal * 0.20  # 20% (separada do DAS)
+        rat = base_patronal * (grau_risco / 100)
+        terceiros = base_patronal * 0.058
+    else:
+        cota_patronal = 0  # Simples Anexos I, II, III, V (inclu&iacute;da no DAS)
+        rat = 0
+        terceiros = 0
+    
+    total_patronal = cota_patronal + rat + terceiros
+    
+    return {
+        &quot;base_inss_empregado&quot;: round(base_inss_empregado, 2),
+        &quot;inss_empregado_total&quot;: round(inss_empregado[&#39;total_inss&#39;], 2),
+        &quot;aliquota_efetiva_empregado&quot;: inss_empregado[&#39;aliquota_efetiva&#39;],
+        &quot;base_patronal&quot;: round(base_patronal, 2),
+        &quot;cota_patronal&quot;: round(cota_patronal, 2),
+        &quot;rat&quot;: round(rat, 2),
+        &quot;terceiros&quot;: round(terceiros, 2),
+        &quot;total_patronal&quot;: round(total_patronal, 2),
+        &quot;total_recolher&quot;: round(inss_empregado[&#39;total_inss&#39;] + total_patronal, 2)
+    }
+
+# Dados do cen&aacute;rio
+remuneracao = {
+    &quot;salario_base&quot;: 5000.00,
+    &quot;horas_extras&quot;: 600.00,
+    &quot;adicional_noturno&quot;: 300.00,
+    &quot;comissoes&quot;: 400.00,
+    &quot;ajuda_custo&quot;: 500.00,  # N&atilde;o integra base
+    &quot;premio&quot;: 1000.00  # N&atilde;o integra base (Art. 457, &sect;4&ordm;, CLT)
+}
+
+resultado = calcular_inss_completo(remuneracao, tipo_empresa=&quot;geral&quot;, grau_risco=2)
+
+print(&quot;=&quot; * 70)
+print(&quot;MEM&Oacute;RIA DE C&Aacute;LCULO - INSS COMPLETO&quot;)
+print(&quot;=&quot; * 70)
+print(f&quot;\nParcelas que INTEGRAM a base do INSS:&quot;)
+print(f&quot;  Sal&aacute;rio-base: R$ {remuneracao[&#39;salario_base&#39;]:.2f}&quot;)
+print(f&quot;  Horas extras: R$ {remuneracao[&#39;horas_extras&#39;]:.2f}&quot;)
+print(f&quot;  Adicional noturno: R$ {remuneracao[&#39;adicional_noturno&#39;]:.2f}&quot;)
+print(f&quot;  Comiss&otilde;es: R$ {remuneracao[&#39;comissoes&#39;]:.2f}&quot;)
+print(f&quot;  Base de c&aacute;lculo do INSS: R$ {resultado[&#39;base_inss_empregado&#39;]:.2f}&quot;)
+
+print(f&quot;\nParcelas que N&Atilde;O INTEGRAM (indenizat&oacute;rias):&quot;)
+print(f&quot;  Ajuda de custo: R$ {remuneracao[&#39;ajuda_custo&#39;]:.2f}&quot;)
+print(f&quot;  Pr&ecirc;mio (Art. 457, &sect;4&ordm;, CLT): R$ {remuneracao[&#39;premio&#39;]:.2f}&quot;)
+
+print(f&quot;\nINSS do Empregado:&quot;)
+print(f&quot;  Base: R$ {resultado[&#39;base_inss_empregado&#39;]:.2f}&quot;)
+print(f&quot;  Total INSS: R$ {resultado[&#39;inss_empregado_total&#39;]:.2f}&quot;)
+print(f&quot;  Al&iacute;quota efetiva: {resultado[&#39;aliquota_efetiva_empregado&#39;]:.2f}%&quot;)
+
+print(f&quot;\nCota Patronal (empresa regra geral):&quot;)
+print(f&quot;  Base: R$ {resultado[&#39;base_patronal&#39;]:.2f}&quot;)
+print(f&quot;  Cota patronal (20%): R$ {resultado[&#39;cota_patronal&#39;]:.2f}&quot;)
+print(f&quot;  RAT (2%): R$ {resultado[&#39;rat&#39;]:.2f}&quot;)
+print(f&quot;  Terceiros (5,8%): R$ {resultado[&#39;terceiros&#39;]:.2f}&quot;)
+print(f&quot;  Total patronal: R$ {resultado[&#39;total_patronal&#39;]:.2f}&quot;)
+
+print(f&quot;\nTotal a Recolher (empregado + patronal): R$ {resultado[&#39;total_recolher&#39;]:.2f}&quot;)
+print(&quot;=&quot; * 70)</code></pre>
+		<h3>
+			10.3. Resultado Consolidado</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Componente</th>
+					<th>
+						Valor</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Base de c&aacute;lculo do INSS (empregado)</td>
+					<td>
+						R$ 6.300,00</td>
+				</tr>
+				<tr>
+					<td>
+						INSS do empregado (progressivo)</td>
+					<td>
+						R$ 637,17</td>
+				</tr>
+				<tr>
+					<td>
+						Al&iacute;quota efetiva do empregado</td>
+					<td>
+						10,11%</td>
+				</tr>
+				<tr>
+					<td>
+						Base de c&aacute;lculo da cota patronal</td>
+					<td>
+						R$ 6.300,00</td>
+				</tr>
+				<tr>
+					<td>
+						Cota patronal (20%)</td>
+					<td>
+						R$ 1.260,00</td>
+				</tr>
+				<tr>
+					<td>
+						RAT (2%)</td>
+					<td>
+						R$ 126,00</td>
+				</tr>
+				<tr>
+					<td>
+						Terceiros (5,8%)</td>
+					<td>
+						R$ 365,40</td>
+				</tr>
+				<tr>
+					<td>
+						Total da cota patronal</td>
+					<td>
+						R$ 1.751,40</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Total a recolher (empregado + patronal)</strong></td>
+					<td>
+						<strong>R$ 2.388,57</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			11. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>C&aacute;lculo do INSS com al&iacute;quota fixa (n&atilde;o progressiva)</strong></td>
+					<td>
+						Implementar algoritmo progressivo por faixas (7,5% a 14%); validar com exemplos da tabela oficial</td>
+					<td>
+						Reten&ccedil;&atilde;o a maior ou a menor + passivo trabalhista e fiscal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Base de c&aacute;lculo incorreta (incluindo indenizat&oacute;rias)</strong></td>
+					<td>
+						Parametrizar rubricas salariais vs indenizat&oacute;rias; excluir pr&ecirc;mios (Art. 457, &sect;4&ordm;, CLT) e ajuda de custo</td>
+					<td>
+						Recolhimento indevido + glosa fiscal + a&ccedil;&atilde;o trabalhista</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>N&atilde;o aplica&ccedil;&atilde;o do teto do RGPS</strong></td>
+					<td>
+						Limitar base de c&aacute;lculo do empregado a R$ 8.475,55 (2026); atualizar anualmente</td>
+					<td>
+						Reten&ccedil;&atilde;o a maior + obriga&ccedil;&atilde;o de restituir ao empregado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Cota patronal sobre 13&ordm; em empresa desonerada</strong></td>
+					<td>
+						Parametrizar exce&ccedil;&atilde;o: empresas em transi&ccedil;&atilde;o da desonera&ccedil;&atilde;o n&atilde;o recolhem patronal sobre 13&ordm;</td>
+					<td>
+						Recolhimento indevido + perda de cr&eacute;dito</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Simples Nacional Anexo IV sem recolhimento separado</strong></td>
+					<td>
+						Validar anexo do Simples; se Anexo IV, gerar DARF separado para CPP (20% + RAT + terceiros)</td>
+					<td>
+						Recolhimento a menor + multa + juros</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Recolhimento fora do prazo (ap&oacute;s dia 20)</strong></td>
+					<td>
+						Alerta sist&ecirc;mico 5 dias antes do vencimento; calcular encargos automaticamente se em atraso</td>
+					<td>
+						Multa de mora (0,33%/dia) + juros Selic + corre&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Inconsist&ecirc;ncia entre eSocial e DCTFWeb</strong></td>
+					<td>
+						Implementar concilia&ccedil;&atilde;o autom&aacute;tica entre valores transmitidos ao eSocial e DARFs gerados</td>
+					<td>
+						Multa por declara&ccedil;&atilde;o inexata + inconsist&ecirc;ncia fiscal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&uacute;ltiplos v&iacute;nculos sem controle de teto</strong></td>
+					<td>
+						Cadastrar op&ccedil;&atilde;o de &quot;m&uacute;ltiplos v&iacute;nculos&quot; no empregado; validar teto global</td>
+					<td>
+						Reten&ccedil;&atilde;o a maior + obriga&ccedil;&atilde;o de restitui&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>MEI com empregado sem cota patronal de 3%</strong></td>
+					<td>
+						Parametrizar al&iacute;quota patronal de 3% para MEI; integrar ao DAE do eSocial</td>
+					<td>
+						Recolhimento a menor + multa</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			11. Regras de Neg&oacute;cio para Valida&ccedil;&atilde;o Automatizada (Exemplo Conceitual)</h2>
+		<pre>
+<code># Exemplo de l&oacute;gica para gest&atilde;o do INSS no ERP
+class GestaoINSS:
+    
+    def __init__(self):
+        # Valores 2026
+        self.teto_rgps = 8475.55
+        self.salario_minimo = 1621.00
+        
+        # Tabela progressiva
+        self.faixas = [
+            {&quot;limite_inferior&quot;: 0, &quot;limite_superior&quot;: 1621.00, &quot;aliquota&quot;: 0.075},
+            {&quot;limite_inferior&quot;: 1621.01, &quot;limite_superior&quot;: 2902.84, &quot;aliquota&quot;: 0.09},
+            {&quot;limite_inferior&quot;: 2902.85, &quot;limite_superior&quot;: 4354.27, &quot;aliquota&quot;: 0.12},
+            {&quot;limite_inferior&quot;: 4354.28, &quot;limite_superior&quot;: 8475.55, &quot;aliquota&quot;: 0.14}
+        ]
+    
+    def calcular_inss_empregado(self, salario_contribuicao):
+        &quot;&quot;&quot;
+        Calcula INSS do empregado de forma progressiva.
+        &quot;&quot;&quot;
+        salario_limitado = min(salario_contribuicao, self.teto_rgps)
+        total_inss = 0
+        detalhamento = []
+        
+        for faixa in self.faixas:
+            if salario_limitado &lt;= faixa[&quot;limite_inferior&quot;]:
+                break
+            
+            base_na_faixa = min(salario_limitado, faixa[&quot;limite_superior&quot;]) - faixa[&quot;limite_inferior&quot;]
+            if faixa[&quot;limite_inferior&quot;] == 0:
+                base_na_faixa = min(salario_limitado, faixa[&quot;limite_superior&quot;])
+            
+            valor_na_faixa = base_na_faixa * faixa[&quot;aliquota&quot;]
+            total_inss += valor_na_faixa
+            
+            detalhamento.append({
+                &quot;faixa&quot;: f&quot;R$ {faixa[&#39;limite_inferior&#39;]:.2f} a R$ {faixa[&#39;limite_superior&#39;]:.2f}&quot;,
+                &quot;base&quot;: round(base_na_faixa, 2),
+                &quot;aliquota&quot;: faixa[&quot;aliquota&quot;] * 100,
+                &quot;valor&quot;: round(valor_na_faixa, 2)
+            })
+        
+        aliquota_efetiva = (total_inss / salario_contribuicao * 100) if salario_contribuicao &gt; 0 else 0
+        
+        return {
+            &quot;total_inss&quot;: round(total_inss, 2),
+            &quot;aliquota_efetiva&quot;: round(aliquota_efetiva, 2),
+            &quot;detalhamento&quot;: detalhamento
+        }
+    
+    def calcular_cota_patronal(self, base_folha, tipo_empresa=&quot;geral&quot;, grau_risco=2):
+        &quot;&quot;&quot;
+        Calcula cota patronal conforme tipo de empresa.
+        &quot;&quot;&quot;
+        if tipo_empresa == &quot;geral&quot;:
+            cota = base_folha * 0.20
+            rat = base_folha * (grau_risco / 100)
+            terceiros = base_folha * 0.058
+        elif tipo_empresa == &quot;reonera&ccedil;&atilde;o&quot;:
+            cota = base_folha * 0.10
+            rat = base_folha * (grau_risco / 100)
+            terceiros = base_folha * 0.058
+        elif tipo_empresa == &quot;simples_anexo_4&quot;:
+            cota = base_folha * 0.20
+            rat = base_folha * (grau_risco / 100)
+            terceiros = base_folha * 0.058
+        elif tipo_empresa == &quot;mei&quot;:
+            cota = base_folha * 0.03  # 3% para MEI
+            rat = 0
+            terceiros = 0
+        else:  # Simples Anexos I, II, III, V
+            cota = 0  # Inclu&iacute;da no DAS
+            rat = 0
+            terceiros = 0
+        
+        return {
+            &quot;cota_patronal&quot;: round(cota, 2),
+            &quot;rat&quot;: round(rat, 2),
+            &quot;terceiros&quot;: round(terceiros, 2),
+            &quot;total_patronal&quot;: round(cota + rat + terceiros, 2)
+        }
+    
+    def validar_base_calculo(self, folha_pagamento):
+        &quot;&quot;&quot;
+        Valida base de c&aacute;lculo do INSS, excluindo parcelas indenizat&oacute;rias.
+        &quot;&quot;&quot;
+        # Parcelas que INTEGRAM
+        parcelas_incluidas = {
+            &quot;salario_base&quot;: folha_pagamento.salario_base,
+            &quot;horas_extras&quot;: folha_pagamento.horas_extras,
+            &quot;adicional_noturno&quot;: folha_pagamento.adicional_noturno,
+            &quot;comissoes&quot;: folha_pagamento.comissoes,
+            &quot;gratificacoes&quot;: folha_pagamento.gratificacoes
+        }
+        
+        # Parcelas que N&Atilde;O INTEGRAM
+        parcelas_excluidas = {
+            &quot;ajuda_custo&quot;: folha_pagamento.ajuda_custo,
+            &quot;premio&quot;: folha_pagamento.premio,  # Art. 457, &sect;4&ordm;, CLT
+            &quot;plr&quot;: folha_pagamento.plr,
+            &quot;diarias_viagem&quot;: folha_pagamento.diarias_viagem  # at&eacute; 50%
+        }
+        
+        base_inss = sum(parcelas_incluidas.values())
+        
+        return {
+            &quot;base_inss&quot;: round(base_inss, 2),
+            &quot;parcelas_incluidas&quot;: parcelas_incluidas,
+            &quot;parcelas_excluidas&quot;: parcelas_excluidas
+        }
+    
+    def validar_prazo_recolhimento(self, competencia, data_pagamento=None):
+        &quot;&quot;&quot;
+        Valida se o recolhimento foi efetuado dentro do prazo (dia 20).
+        &quot;&quot;&quot;
+        from datetime import datetime, timedelta
+        
+        if data_pagamento is None:
+            data_pagamento = datetime.now()
+        
+        # Prazo: dia 20 do m&ecirc;s subsequente
+        if competencia.month == 12:
+            prazo_limite = datetime(competencia.year + 1, 1, 20)
+        else:
+            prazo_limite = datetime(competencia.year, competencia.month + 1, 20)
+        
+        # Antecipar se cair em fim de semana
+        while prazo_limite.weekday() &gt;= 5:
+            prazo_limite -= timedelta(days=1)
+        
+        atraso_dias = (data_pagamento - prazo_limite).days
+        
+        if atraso_dias &lt;= 0:
+            return {
+                &quot;em_dia&quot;: True,
+                &quot;prazo_limite&quot;: prazo_limite.strftime(&#39;%d/%m/%Y&#39;),
+                &quot;encargos&quot;: 0
+            }
+        
+        # Calcular encargos
+        multa = 0.20  # M&aacute;ximo 20%
+        juros_selic = 0.01  # Exemplo simplificado
+        
+        encargos = {
+            &quot;multa_mora&quot;: min(atraso_dias * 0.0033, 0.20),  # 0,33% ao dia, m&aacute;x 20%
+            &quot;juros&quot;: juros_selic * (atraso_dias / 30),
+            &quot;total_encargos&quot;: min(atraso_dias * 0.0033, 0.20) + (juros_selic * (atraso_dias / 30))
+        }
+        
+        return {
+            &quot;em_dia&quot;: False,
+            &quot;prazo_limite&quot;: prazo_limite.strftime(&#39;%d/%m/%Y&#39;),
+            &quot;dias_atraso&quot;: atraso_dias,
+            &quot;encargos&quot;: encargos
+        }
+    
+    def validar_multiplos_vinculos(self, empregado, remuneracoes_vinculos):
+        &quot;&quot;&quot;
+        Valida se empregado com m&uacute;ltiplos v&iacute;nculos n&atilde;o ultrapassa o teto.
+        &quot;&quot;&quot;
+        total_remuneracao = sum(remuneracoes_vinculos)
+        
+        if total_remuneracao &gt; self.teto_rgps:
+            return {
+                &quot;ultrapassa_teto&quot;: True,
+                &quot;total_remuneracao&quot;: round(total_remuneracao, 2),
+                &quot;teto_rgps&quot;: self.teto_rgps,
+                &quot;excedente&quot;: round(total_remuneracao - self.teto_rgps, 2),
+                &quot;acao&quot;: &quot;Empregado deve comunicar empregadores para ajuste do teto&quot;
+            }
+        
+        return {
+            &quot;ultrapassa_teto&quot;: False,
+            &quot;total_remuneracao&quot;: round(total_remuneracao, 2),
+            &quot;teto_rgps&quot;: self.teto_rgps
+        }
+    
+    def gerar_evento_s1200_inss(self, empregado, competencia, base_inss, valor_inss):
+        &quot;&quot;&quot;
+        Gera evento S-1200 do eSocial com informa&ccedil;&otilde;es do INSS.
+        &quot;&quot;&quot;
+        return {
+            &quot;cpfTrabalhador&quot;: empregado.cpf,
+            &quot;competencia&quot;: competencia.strftime(&#39;%Y-%m&#39;),
+            &quot;remuneracao&quot;: {
+                &quot;baseINSS&quot;: round(base_inss, 2),
+                &quot;valorINSS&quot;: round(valor_inss, 2)
+            },
+            &quot;infoEmpregador&quot;: {
+                &quot;tpInsc&quot;: &quot;1&quot;,  # CNPJ
+                &quot;nrInsc&quot;: empregado.empresa.cnpj
+            }
+        }</code></pre>
+		<h2>
+			15. Penalidades e Fiscaliza&ccedil;&atilde;o</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Irregularidade</th>
+					<th>
+						Consequ&ecirc;ncia</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Recolhimento fora do prazo</strong></td>
+					<td>
+						Multa de mora (0,33%/dia, m&aacute;x 20%) + juros Selic + corre&ccedil;&atilde;o</td>
+					<td>
+						Art. 35, &sect;5&ordm;, Lei 8.212/91</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>N&atilde;o recolhimento do INSS</strong></td>
+					<td>
+						Execu&ccedil;&atilde;o fiscal + multa de 75% a 150% + responsabilidade criminal</td>
+					<td>
+						Art. 32, Lei 8.212/91 + Art. 168-A, CP</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Base de c&aacute;lculo incorreta</strong></td>
+					<td>
+						Recolhimento complementar + multa de 75% + juros</td>
+					<td>
+						Art. 32, &sect;11, Lei 8.212/91</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Informa&ccedil;&otilde;es inexatas no eSocial</strong></td>
+					<td>
+						Multa de 1,5% a 3% sobre o valor declarado indevidamente</td>
+					<td>
+						Art. 32, &sect;8&ordm;, Lei 8.212/91</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Apropria&ccedil;&atilde;o ind&eacute;bita previdenci&aacute;ria</strong></td>
+					<td>
+						Reclus&atilde;o de 2 a 5 anos + multa (reter e n&atilde;o recolher contribui&ccedil;&atilde;o do empregado)</td>
+					<td>
+						Art. 168-A, C&oacute;digo Penal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desconto indevido do empregado</strong></td>
+					<td>
+						Devolu&ccedil;&atilde;o em dobro + multa administrativa + a&ccedil;&atilde;o trabalhista</td>
+					<td>
+						Art. 462, CLT</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			16. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CF/88:</strong> Art. 195, II (base constitucional da contribui&ccedil;&atilde;o)</li>
+			<li>
+				<strong>Lei 8.212/1991:</strong> Custeio da seguridade social (al&iacute;quotas, base de c&aacute;lculo)</li>
+			<li>
+				<strong>Lei 8.213/1991:</strong> Planos de benef&iacute;cios da previd&ecirc;ncia social</li>
+			<li>
+				<strong>EC 103/2019:</strong> Reforma da Previd&ecirc;ncia (al&iacute;quotas progressivas)</li>
+			<li>
+				<strong>Portaria Interministerial MPS/MF n&ordm; 13/2026:</strong> Teto do RGPS e tabela 2026</li>
+			<li>
+				<strong>Lei Complementar 123/2006:</strong> Simples Nacional e MEI</li>
+			<li>
+				<strong>Lei 12.545/2011:</strong> Desonera&ccedil;&atilde;o da folha (CPRB) e reonera&ccedil;&atilde;o gradual</li>
+			<li>
+				<strong>IN RFB 2.110/2022:</strong> DCTFWeb e substitui&ccedil;&atilde;o da GFIP/GPS</li>
+			<li>
+				<strong>Decreto 3.048/1999:</strong> Regulamento da Previd&ecirc;ncia Social</li>
+		</ul>
+		<h2>
+			17. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Finalidade</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Tabela de Contribui&ccedil;&atilde;o INSS 2026</strong></td>
+					<td>
+						Faixas e al&iacute;quotas oficiais</td>
+					<td>
+						https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei 8.212/1991</strong></td>
+					<td>
+						Custeio da seguridade social</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/LEIS/L8212compilado.htm</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria MPS/MF n&ordm; 13/2026</strong></td>
+					<td>
+						Teto do RGPS e valores 2026</td>
+					<td>
+						https://www.in.gov.br/web/dou/-/portaria-interministerial-n-13-de-2026</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>eSocial - Manual T&eacute;cnico</strong></td>
+					<td>
+						Eventos S-1200, S-1210, S-1299</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>DCTFWeb - Portal e-CAC</strong></td>
+					<td>
+						Apura&ccedil;&atilde;o e gera&ccedil;&atilde;o de DARF</td>
+					<td>
+						https://cav.receita.fazenda.gov.br/</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portal GOV.BR - INSS</strong></td>
+					<td>
+						Informa&ccedil;&otilde;es oficiais sobre contribui&ccedil;&atilde;o</td>
+					<td>
+						https://www.gov.br/inss/pt-br</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			18. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<p>
+			A gest&atilde;o do INSS &eacute; uma das rotinas de maior complexidade e impacto fiscal no Departamento Pessoal. Com a Reforma da Previd&ecirc;ncia (EC 103/2019), o c&aacute;lculo progressivo por faixas exige parametriza&ccedil;&atilde;o rigorosa no ERP para evitar reten&ccedil;&otilde;es incorretas.</p>
+		<p>
+			Para escrit&oacute;rios que atendem empresas do Simples Nacional, recomenda-se:</p>
+		<ul>
+			<li>
+				(i) implementar algoritmo de c&aacute;lculo progressivo (7,5% a 14% por faixas) com valida&ccedil;&atilde;o autom&aacute;tica da al&iacute;quota efetiva;</li>
+			<li>
+				(ii) parametrizar base de c&aacute;lculo excluindo parcelas indenizat&oacute;rias (pr&ecirc;mios, ajuda de custo, PLR);</li>
+			<li>
+				(iii) limitar base do empregado ao teto do RGPS (R$ 8.475,55 em 2026);</li>
+			<li>
+				(iv) diferenciar cota patronal conforme tipo de empresa (regra geral 20%, reonera&ccedil;&atilde;o 10%, Simples Anexo IV 20%, MEI 3%);</li>
+			<li>
+				(v) validar prazo de recolhimento (dia 20) com c&aacute;lculo autom&aacute;tico de encargos;</li>
+			<li>
+				(vi) conciliar valores do eSocial com DARFs da DCTFWeb;</li>
+			<li>
+				(vii) controlar m&uacute;ltiplos v&iacute;nculos para evitar ultrapassagem do teto; e</li>
+			<li>
+				(viii) atualizar anualmente tabela de faixas e teto conforme portaria interministerial. A automa&ccedil;&atilde;o dessas rotinas mitiga riscos de passivos fiscais, evita autua&ccedil;&otilde;es da RFB e agrega valor consultivo ao servi&ccedil;o cont&aacute;bil.</li>
+		</ul>
+		<h2>
+			19. Fluxograma Decis&oacute;rio: Gest&atilde;o do INSS no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Processamento da folha de pagamento mensal
+│
+├─► Calcular base de c&aacute;lculo do INSS:
+│   │
+│   ├─► Identificar parcelas salariais (integram base):
+│   │   ├─► Sal&aacute;rio-base
+│   │   ├─► Horas extras + DSR
+│   │   ├─► Adicionais (noturno, insalubridade, periculosidade)
+│   │   ├─► Comiss&otilde;es e gratifica&ccedil;&otilde;es habituais
+│   │   └─► Fun&ccedil;&atilde;o gratificada
+│   │
+│   ├─► Excluir parcelas indenizat&oacute;rias (n&atilde;o integram base):
+│   │   ├─► Ajuda de custo
+│   │   ├─► Pr&ecirc;mios (Art. 457, &sect;4&ordm;, CLT)
+│   │   ├─► PLR (Lei 10.101/2000)
+│   │   ├─► Di&aacute;rias de viagem (at&eacute; 50% do sal&aacute;rio)
+│   │   └─► Indeniza&ccedil;&otilde;es trabalhistas
+│   │
+│   └─► Consolidar base de c&aacute;lculo do INSS
+│
+├─► Validar teto do RGPS (R$ 8.475,55 em 2026):
+│   │
+│   ├─► Base &le; teto? &rarr; Usar base integral
+│   └─► Base &gt; teto? &rarr; Limitar ao teto
+│
+├─► Calcular INSS do empregado (progressivo):
+│   │
+│   ├─► Faixa 1 (at&eacute; R$ 1.621,00): 7,5%
+│   ├─► Faixa 2 (R$ 1.621,01 a R$ 2.902,84): 9,0%
+│   ├─► Faixa 3 (R$ 2.902,85 a R$ 4.354,27): 12,0%
+│   ├─► Faixa 4 (R$ 4.354,28 a R$ 8.475,55): 14,0%
+│   │
+│   ├─► Calcular valor em cada faixa
+│   ├─► Somar valores &rarr; Total INSS do empregado
+│   └─► Calcular al&iacute;quota efetiva (total &divide; base &times; 100)
+│
+├─► Calcular cota patronal conforme tipo de empresa:
+│   │
+│   ├─► Empresa regra geral?
+│   │   ├─► Cota patronal: 20% sobre toda a folha (sem teto)
+│   │   ├─► RAT: 1%, 2% ou 3% conforme CNAE
+│   │   └─► Terceiros: 5,8%
+│   │
+│   ├─► Empresa em reonera&ccedil;&atilde;o gradual?
+│   │   ├─► Cota patronal: 10% sobre a folha
+│   │   ├─► RAT: 1%, 2% ou 3%
+│   │   ├─► Terceiros: 5,8%
+│   │   └─► CPRB: 60% da al&iacute;quota sobre receita bruta
+│   │
+│   ├─► Simples Nacional Anexo I, II, III, V?
+│   │   └─► CPP inclu&iacute;da no DAS (n&atilde;o recolher separadamente)
+│   │
+│   ├─► Simples Nacional Anexo IV?
+│   │   ├─► Cota patronal: 20% (separada do DAS)
+│   │   ├─► RAT: 1%, 2% ou 3%
+│   │   └─► Terceiros: 5,8%
+│   │
+│   ├─► MEI com empregado?
+│   │   └─► Cota patronal: 3% sobre remunera&ccedil;&atilde;o do empregado
+│   │
+│   └─► EBAS (imunidade)?
+│       ├─► Cota patronal: 0% (isento)
+│       ├─► RAT: 0% (isento)
+│       └─► Terceiros: 5,8% (se aplic&aacute;vel)
+│
+├─► Verificar m&uacute;ltiplos v&iacute;nculos do empregado:
+│   │
+│   ├─► Empregado possui outros v&iacute;nculos?
+│   │   ├─► SIM &rarr; Validar se soma das remunera&ccedil;&otilde;es ultrapassa teto
+│   │   │   ├─► Ultrapassa? &rarr; Alertar empregado para comunicar empregadores
+│   │   │   └─► N&atilde;o ultrapassa? &rarr; Prosseguir normalmente
+│   │   └─► N&Atilde;O &rarr; Prosseguir normalmente
+│   │
+│   └─► Registrar op&ccedil;&atilde;o de &quot;m&uacute;ltiplos v&iacute;nculos&quot; no cadastro
+│
+├─► Transmitir informa&ccedil;&otilde;es ao eSocial:
+│   │
+│   ├─► Evento S-1200 (Remunera&ccedil;&atilde;o): base de c&aacute;lculo do INSS
+│   ├─► Evento S-1210 (Pagamentos): detalhamento das rubricas
+│   ├─► Evento S-1299 (Fechamento): consolida&ccedil;&atilde;o do m&ecirc;s
+│   └─► Prazo: at&eacute; dia 15 do m&ecirc;s subsequente
+│
+├─► Gerar DARF Numerado na DCTFWeb:
+│   │
+│   ├─► Acessar DCTFWeb com certificado digital
+│   ├─► Conferir valores apurados
+│   ├─► Gerar DARF para pagamento
+│   └─► Prazo: at&eacute; dia 20 do m&ecirc;s subsequente
+│       │
+│       ├─► Prazo dentro do limite? &rarr; Pagar DARF
+│       └─► Prazo vencido? &rarr; Calcular encargos (multa + juros)
+│
+├─► Validar 13&ordm; sal&aacute;rio:
+│   │
+│   ├─► Empresa em reonera&ccedil;&atilde;o gradual?
+│   │   ├─► SIM &rarr; N&atilde;o aplicar cota patronal sobre 13&ordm;
+│   │   └─► N&Atilde;O &rarr; Aplicar cota patronal normalmente
+│   │
+│   └─► Descontar INSS do empregado sobre 13&ordm; (tabela progressiva)
+│
+└─► Gerar relat&oacute;rios de conformidade:
+    ├─► Total de INSS recolhido no m&ecirc;s/ano
+    ├─► Base de c&aacute;lculo por empregado
+    ├─► Al&iacute;quota efetiva aplicada
+    ├─► Cota patronal por tipo de empresa
+    ├─► Alertas de prazo de recolhimento
+    ├─► Empregados com m&uacute;ltiplos v&iacute;nculos
+    ├─► Diverg&ecirc;ncias entre eSocial e DCTFWeb
+    └─► Proje&ccedil;&atilde;o de passivo fiscal (INSS n&atilde;o recolhido)
+    │
+    └─► Disponibilizar dashboard para auditoria e fiscaliza&ccedil;&atilde;o</code></pre>
+		<h2>
+			20. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>INSS</strong></dt>
+			<dd>
+				Instituto Nacional do Seguro Social: &oacute;rg&atilde;o respons&aacute;vel pela arrecada&ccedil;&atilde;o e gest&atilde;o da previd&ecirc;ncia social brasileira.</dd>
+			<dt>
+				<strong>Sal&aacute;rio de Contribui&ccedil;&atilde;o</strong></dt>
+			<dd>
+				Remunera&ccedil;&atilde;o mensal do empregado sobre a qual incide a contribui&ccedil;&atilde;o previdenci&aacute;ria, limitada ao teto do RGPS.</dd>
+			<dt>
+				<strong>Teto do RGPS</strong></dt>
+			<dd>
+				Valor m&aacute;ximo de remunera&ccedil;&atilde;o sujeito &agrave; contribui&ccedil;&atilde;o previdenci&aacute;ria (R$ 8.475,55 em 2026).</dd>
+			<dt>
+				<strong>Al&iacute;quota Progressiva</strong></dt>
+			<dd>
+				Sistema de c&aacute;lculo do INSS que aplica percentuais diferentes por faixas de remunera&ccedil;&atilde;o (7,5% a 14%), similar ao IRRF.</dd>
+			<dt>
+				<strong>Al&iacute;quota Efetiva</strong></dt>
+			<dd>
+				Percentual real pago pelo empregado, calculado dividindo o total de INSS pela base de contribui&ccedil;&atilde;o.</dd>
+			<dt>
+				<strong>Cota Patronal</strong></dt>
+			<dd>
+				Contribui&ccedil;&atilde;o previdenci&aacute;ria de responsabilidade da empresa (20% sobre a folha, sem limite de teto).</dd>
+			<dt>
+				<strong>RAT/SAT</strong></dt>
+			<dd>
+				Risco Ambiental do Trabalho: contribui&ccedil;&atilde;o adicional de 1%, 2% ou 3% conforme grau de risco da atividade.</dd>
+			<dt>
+				<strong>Contribui&ccedil;&otilde;es a Terceiros</strong></dt>
+			<dd>
+				Valores recolhidos para Sistema S (SENAI, SESI, SEBRAE, etc.), totalizando 5,8% sobre a folha.</dd>
+			<dt>
+				<strong>DCTFWeb</strong></dt>
+			<dd>
+				Declara&ccedil;&atilde;o de D&eacute;bitos e Cr&eacute;ditos Tribut&aacute;rios Federais Previdenci&aacute;rios, que substituiu a GFIP/GPS.</dd>
+			<dt>
+				<strong>DARF Numerado</strong></dt>
+			<dd>
+				Documento de Arrecada&ccedil;&atilde;o de Receitas Federais gerado pela DCTFWeb para recolhimento do INSS.</dd>
+			<dt>
+				<strong>Desonera&ccedil;&atilde;o da Folha</strong></dt>
+			<dd>
+				Regime que substitui a contribui&ccedil;&atilde;o patronal de 20% sobre a folha pela CPRB sobre a receita bruta.</dd>
+			<dt>
+				<strong>Reonera&ccedil;&atilde;o Gradual</strong></dt>
+			<dd>
+				Processo de retorno &agrave; contribui&ccedil;&atilde;o patronal de 20% sobre a folha, com al&iacute;quota intermedi&aacute;ria de 10% em 2026.</dd>
+			<dt>
+				<strong>EBAS</strong></dt>
+			<dd>
+				Entidade Beneficente de Assist&ecirc;ncia Social: imunizada da cota patronal e RAT, mediante certifica&ccedil;&atilde;o CEBAS.</dd>
+			<dt>
+				<strong>CPP</strong></dt>
+			<dd>
+				Contribui&ccedil;&atilde;o Patronal Previdenci&aacute;ria: cota de 20% de responsabilidade da empresa sobre a folha de pagamento.</dd>
+		</dl>
+		<h2>
+			21. Conclus&atilde;o</h2>
+		<p>
+			O INSS &eacute; uma das obriga&ccedil;&otilde;es tribut&aacute;rias de maior complexidade e impacto financeiro para empresas e trabalhadores. Com a Reforma da Previd&ecirc;ncia (EC 103/2019), o c&aacute;lculo progressivo por faixas exige parametriza&ccedil;&atilde;o rigorosa no ERP para evitar reten&ccedil;&otilde;es incorretas. A cota patronal varia conforme o tipo de empresa (regra geral 20%, reonera&ccedil;&atilde;o 10%, Simples Anexo IV 20%, MEI 3%), e o recolhimento &eacute; feito via DARF Numerado gerado pela DCTFWeb ap&oacute;s fechamento no eSocial.</p>
+		<p>
+			A correta gest&atilde;o do INSS envolve n&atilde;o apenas o c&aacute;lculo progressivo do empregado (7,5% a 14%), mas tamb&eacute;m a valida&ccedil;&atilde;o da base de c&aacute;lculo (excluindo indenizat&oacute;rias e pr&ecirc;mios), a aplica&ccedil;&atilde;o do teto do RGPS (R$ 8.475,55 em 2026), o c&aacute;lculo da cota patronal conforme tipo de empresa, o controle de m&uacute;ltiplos v&iacute;nculos e a concilia&ccedil;&atilde;o autom&aacute;tica entre eSocial e DCTFWeb.</p>
+		<p>
+			<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas do Simples Nacional, a parametriza&ccedil;&atilde;o dessas rotinas no ERP SaaS transforma uma obriga&ccedil;&atilde;o legal complexa em diferencial competitivo: mitiga riscos de passivos fiscais, evita autua&ccedil;&otilde;es da RFB, assegura conformidade com eSocial/DCTFWeb e demonstra maturidade em governan&ccedil;a tribut&aacute;ria. A automa&ccedil;&atilde;o inteligente de c&aacute;lculos progressivos, al&iacute;quotas efetivas, cotas patronais diferenciadas e concilia&ccedil;&atilde;o &eacute; um dos recursos de maior valor agregado para o contador moderno.</p>
+
+
+
+
+</div>
+
+{% endblock titudos %}
