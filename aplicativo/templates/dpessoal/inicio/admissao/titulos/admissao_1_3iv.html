@@ -1,0 +1,369 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			Trabalho Intermitente</h1>
+		<h4>
+			Lei 13.467/2017 (Art. 452-A CLT), Convoca&ccedil;&atilde;o, Multa de 50%, Provis&otilde;es por Chamada, eSocial (S-1202) e Motor de Gest&atilde;o Completo para ERP SaaS</h4>
+
+		<h2>
+			7. Regras de Neg&oacute;cio para o ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor completo que gerencia o ciclo de vida do contrato intermitente: convoca&ccedil;&atilde;o, resposta, presta&ccedil;&atilde;o, pagamento, multa e f&eacute;rias.</p>
+		<pre>
+<code># Motor de Gest&atilde;o de Trabalho Intermitente para ERP SaaS
+from datetime import date, timedelta
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass, field
+from typing import List, Optional
+from enum import Enum
+
+class StatusConvocacao(Enum):
+    PENDENTE = &quot;PENDENTE&quot;
+    ACEITA = &quot;ACEITA&quot;
+    RECUSADA = &quot;RECUSADA&quot;
+    CANCELADA_EMPREGADOR = &quot;CANCELADA_EMPREGADOR&quot;
+    NAO_COMPARECIMENTO = &quot;NAO_COMPARECIMENTO&quot;
+    CONCLUIDA = &quot;CONCLUIDA&quot;
+
+@dataclass
+class Convocacao:
+    id: int
+    empregado_id: int
+    data_convocacao: date
+    data_prestacao: date
+    horas_convocadas: Decimal
+    valor_hora: Decimal
+    canal: str  # &#39;WHATSAPP&#39;, &#39;EMAIL&#39;, &#39;TELEGRAMA_AR&#39;, &#39;APP&#39;
+    status: StatusConvocacao = StatusConvocacao.PENDENTE
+    data_resposta: date = None
+    horas_trabalhadas: Decimal = Decimal(&#39;0&#39;)
+    multa_aplicada: Decimal = Decimal(&#39;0&#39;)
+
+class GestorTrabalhoIntermitente:
+    def __init__(self):
+        self.antecedencia_minima_dias = 3
+        self.prazo_resposta_dias_uteis = 1
+        self.aliquota_multa_descumprimento = Decimal(&#39;0.50&#39;)
+        self.divisor_dsr_uteis = 22  # Padr&atilde;o para m&ecirc;s com 4 domingos
+        self.multiplicador_dsr = 4
+        
+    def validar_convocacao(self, convocacao: Convocacao, data_atual: date) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se a convoca&ccedil;&atilde;o respeita o prazo m&iacute;nimo de 3 dias corridos.
+        &quot;&quot;&quot;
+        dias_antecedencia = (convocacao.data_prestacao - data_atual).days
+        
+        if dias_antecedencia &lt; self.antecedencia_minima_dias:
+            return {
+                &quot;valida&quot;: False,
+                &quot;erro&quot;: f&quot;Convoca&ccedil;&atilde;o deve ser feita com anteced&ecirc;ncia m&iacute;nima de {self.antecedencia_minima_dias} dias corridos.&quot;,
+                &quot;dias_antecedencia&quot;: dias_antecedencia,
+                &quot;acao&quot;: &quot;Reagendar convoca&ccedil;&atilde;o para data v&aacute;lida&quot;
+            }
+        
+        return {
+            &quot;valida&quot;: True,
+            &quot;dias_antecedencia&quot;: dias_antecedencia,
+            &quot;prazo_resposta&quot;: data_atual + timedelta(days=self.prazo_resposta_dias_uteis),
+            &quot;observacao&quot;: &quot;Convoca&ccedil;&atilde;o v&aacute;lida. Aguardar resposta em 1 dia &uacute;til.&quot;
+        }
+    
+    def processar_resposta(self, convocacao: Convocacao, resposta: str, data_resposta: date) -&gt; dict:
+        &quot;&quot;&quot;
+        Processa a resposta do empregado &agrave; convoca&ccedil;&atilde;o.
+        resposta: &#39;ACEITE&#39;, &#39;RECUSA&#39; ou None (sil&ecirc;ncio)
+        &quot;&quot;&quot;
+        if resposta is None:
+            # Sil&ecirc;ncio ap&oacute;s 1 dia &uacute;til = recusa presumida
+            convocacao.status = StatusConvocacao.RECUSADA
+            convocacao.data_resposta = data_resposta
+            return {
+                &quot;status&quot;: &quot;RECUSA_PRESUMIDA&quot;,
+                &quot;motivo&quot;: &quot;Sil&ecirc;ncio do empregado ap&oacute;s 1 dia &uacute;til&quot;,
+                &quot;multa&quot;: 0.0,
+                &quot;observacao&quot;: &quot;Recusa n&atilde;o descaracteriza subordina&ccedil;&atilde;o (Art. 452-A, &sect;3&ordm;, CLT)&quot;
+            }
+        
+        if resposta.upper() == &#39;ACEITE&#39;:
+            convocacao.status = StatusConvocacao.ACEITA
+            convocacao.data_resposta = data_resposta
+            return {
+                &quot;status&quot;: &quot;ACEITA&quot;,
+                &quot;multa&quot;: 0.0,
+                &quot;observacao&quot;: &quot;Convoca&ccedil;&atilde;o aceita. Aguardar presta&ccedil;&atilde;o do servi&ccedil;o.&quot;
+            }
+        
+        if resposta.upper() == &#39;RECUSA&#39;:
+            convocacao.status = StatusConvocacao.RECUSADA
+            convocacao.data_resposta = data_resposta
+            return {
+                &quot;status&quot;: &quot;RECUSA_EXpressa&quot;,
+                &quot;multa&quot;: 0.0,
+                &quot;observacao&quot;: &quot;Recusa expressa. Sem multa.&quot;
+            }
+        
+        return {&quot;erro&quot;: &quot;Resposta inv&aacute;lida. Use &#39;ACEITE&#39; ou &#39;RECUSA&#39;.&quot;}
+    
+    def calcular_multa_descumprimento(self, convocacao: Convocacao, quem_descumpriu: str) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula a multa de 50% em caso de descumprimento (Art. 452-A, &sect;3&ordm;, CLT).
+        &quot;&quot;&quot;
+        if convocacao.status not in [StatusConvocacao.NAO_COMPARECIMENTO, StatusConvocacao.CANCELADA_EMPREGADOR]:
+            return {&quot;multa&quot;: 0.0, &quot;observacao&quot;: &quot;Sem descumprimento registrado.&quot;}
+        
+        # Remunera&ccedil;&atilde;o que caberia
+        remuneracao_devida = convocacao.valor_hora * convocacao.horas_convocadas
+        
+        # Multa = 50% da remunera&ccedil;&atilde;o
+        multa = (remuneracao_devida * self.aliquota_multa_descumprimento).quantize(
+            Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP
+        )
+        
+        return {
+            &quot;remuneracao_devida&quot;: float(remuneracao_devida),
+            &quot;multa_50_porc&quot;: float(multa),
+            &quot;quem_paga&quot;: quem_descumpriu,
+            &quot;prazo_pagamento&quot;: &quot;30 dias&quot;,
+            &quot;compensacao_permitida&quot;: True,
+            &quot;base_legal&quot;: &quot;Art. 452-A, &sect;3&ordm;, CLT&quot;
+        }
+    
+    def calcular_verbas_chamada(self, convocacao: Convocacao, dias_uteis_mes: int, domingos_feriados: int) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula todas as verbas devidas ao final de cada per&iacute;odo de presta&ccedil;&atilde;o.
+        Inclui: remunera&ccedil;&atilde;o, f&eacute;rias proporcional + 1/3, 13&ordm; proporcional, DSR.
+        &quot;&quot;&quot;
+        if convocacao.status != StatusConvocacao.CONCLUIDA:
+            return {&quot;erro&quot;: &quot;Presta&ccedil;&atilde;o ainda n&atilde;o conclu&iacute;da.&quot;}
+        
+        horas = convocacao.horas_trabalhadas
+        valor_hora = convocacao.valor_hora
+        
+        # 1. Remunera&ccedil;&atilde;o
+        remuneracao = (horas * valor_hora).quantize(Decimal(&#39;0.01&#39;))
+        
+        # 2. F&eacute;rias proporcionais (1/12) + 1/3
+        ferias_proporcional = (remuneracao / Decimal(&#39;12&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        terco_ferias = (ferias_proporcional / Decimal(&#39;3&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        # 3. 13&ordm; proporcional (1/12)
+        decimo_terceiro = (remuneracao / Decimal(&#39;12&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        # 4. DSR sobre remunera&ccedil;&atilde;o
+        if dias_uteis_mes &gt; 0:
+            dsr = ((remuneracao / Decimal(str(dias_uteis_mes))) * Decimal(str(domingos_feriados))).quantize(Decimal(&#39;0.01&#39;))
+        else:
+            dsr = Decimal(&#39;0&#39;)
+        
+        # 5. Total bruto
+        total_bruto = (remuneracao + ferias_proporcional + terco_ferias + decimo_terceiro + dsr).quantize(Decimal(&#39;0.01&#39;))
+        
+        return {
+            &quot;horas_trabalhadas&quot;: float(horas),
+            &quot;valor_hora&quot;: float(valor_hora),
+            &quot;remuneracao&quot;: float(remuneracao),
+            &quot;ferias_proporcional&quot;: float(ferias_proporcional),
+            &quot;terco_ferias&quot;: float(terco_ferias),
+            &quot;decimo_terceiro&quot;: float(decimo_terceiro),
+            &quot;dsr&quot;: float(dsr),
+            &quot;total_bruto_chamada&quot;: float(total_bruto),
+            &quot;rubricas_geradas&quot;: [
+                {&quot;codigo&quot;: &quot;REMUNERACAO_INTERMITENTE&quot;, &quot;valor&quot;: float(remuneracao)},
+                {&quot;codigo&quot;: &quot;FERIAS_PROPORCIONAL&quot;, &quot;valor&quot;: float(ferias_proporcional)},
+                {&quot;codigo&quot;: &quot;TERCO_FERIAS&quot;, &quot;valor&quot;: float(terco_ferias)},
+                {&quot;codigo&quot;: &quot;DECIMO_TERCEIRO_PROPORCIONAL&quot;, &quot;valor&quot;: float(decimo_terceiro)},
+                {&quot;codigo&quot;: &quot;DSR_INTERMITENTE&quot;, &quot;valor&quot;: float(dsr)}
+            ]
+        }
+    
+    def verificar_prioridade_intermitente(self, empregados: List[dict], vagas_intermitentes: int) -&gt; dict:
+        &quot;&quot;&quot;
+        Verifica prioridade para PCDs e pais de filhos &le;4 anos (Lei 14.442/2022).
+        &quot;&quot;&quot;
+        prioritarios = []
+        demais = []
+        
+        for emp in empregados:
+            eh_pcd = emp.get(&#39;deficiencia&#39;, None) is not None
+            filhos = emp.get(&#39;filhos&#39;, [])
+            tem_filho_pequeno = any(
+                (date.today() - date.fromisoformat(f[&#39;data_nascimento&#39;])).days / 365 &lt;= 4
+                for f in filhos
+            )
+            
+            if eh_pcd or tem_filho_pequeno:
+                prioritarios.append({
+                    &quot;empregado_id&quot;: emp[&#39;id&#39;],
+                    &quot;nome&quot;: emp[&#39;nome&#39;],
+                    &quot;motivo&quot;: &quot;PCD&quot; if eh_pcd else &quot;Filho(s) &le;4 anos&quot;,
+                    &quot;prioridade&quot;: &quot;ALTA&quot;
+                })
+            else:
+                demais.append(emp)
+        
+        return {
+            &quot;vagas_disponiveis&quot;: vagas_intermitentes,
+            &quot;total_prioritarios&quot;: len(prioritarios),
+            &quot;prioritarios&quot;: prioritarios[:vagas_intermitentes],
+            &quot;demais_empregados&quot;: demais,
+            &quot;alerta_compliance&quot;: &quot;Respeitar prioridade legal (Art. 75-C, &sect;3&ordm; e &sect;4&ordm;, CLT)&quot; if prioritarios else None
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR DE TRABALHO INTERMITENTE
+# ============================================================
+gestor = GestorTrabalhoIntermitente()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: VALIDA&Ccedil;&Atilde;O DE CONVOCA&Ccedil;&Atilde;O&quot;)
+print(&quot;=&quot; * 80)
+convocacao1 = Convocacao(
+    id=1,
+    empregado_id=1001,
+    data_convocacao=date(2026, 7, 1),
+    data_prestacao=date(2026, 7, 5),  # 4 dias de anteced&ecirc;ncia
+    horas_convocadas=Decimal(&#39;16&#39;),
+    valor_hora=Decimal(&#39;20.00&#39;),
+    canal=&#39;WHATSAPP&#39;
+)
+r1 = gestor.validar_convocacao(convocacao1, date(2026, 7, 1))
+print(f&quot;V&aacute;lida: {r1[&#39;valida&#39;]}&quot;)
+print(f&quot;Dias de anteced&ecirc;ncia: {r1[&#39;dias_antecedencia&#39;]}&quot;)
+print(f&quot;Prazo de resposta: {r1.get(&#39;prazo_resposta&#39;)}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: CONVOCA&Ccedil;&Atilde;O INV&Aacute;LIDA (anteced&ecirc;ncia insuficiente)&quot;)
+print(&quot;=&quot; * 80)
+convocacao2 = Convocacao(
+    id=2,
+    empregado_id=1002,
+    data_convocacao=date(2026, 7, 1),
+    data_prestacao=date(2026, 7, 2),  # Apenas 1 dia de anteced&ecirc;ncia
+    horas_convocadas=Decimal(&#39;8&#39;),
+    valor_hora=Decimal(&#39;20.00&#39;),
+    canal=&#39;EMAIL&#39;
+)
+r2 = gestor.validar_convocacao(convocacao2, date(2026, 7, 1))
+print(f&quot;V&aacute;lida: {r2[&#39;valida&#39;]}&quot;)
+print(f&quot;Erro: {r2[&#39;erro&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: MULTA POR N&Atilde;O COMPARECIMENTO&quot;)
+print(&quot;=&quot; * 80)
+convocacao3 = Convocacao(
+    id=3,
+    empregado_id=1003,
+    data_convocacao=date(2026, 7, 1),
+    data_prestacao=date(2026, 7, 5),
+    horas_convocadas=Decimal(&#39;16&#39;),
+    valor_hora=Decimal(&#39;20.00&#39;),
+    canal=&#39;TELEGRAMA_AR&#39;,
+    status=StatusConvocacao.NAO_COMPARECIMENTO
+)
+r3 = gestor.calcular_multa_descumprimento(convocacao3, &quot;EMPREGADO&quot;)
+print(f&quot;Remunera&ccedil;&atilde;o devida: R$ {r3[&#39;remuneracao_devida&#39;]:.2f}&quot;)
+print(f&quot;MULTA (50%): R$ {r3[&#39;multa_50_porc&#39;]:.2f}&quot;)
+print(f&quot;Quem paga: {r3[&#39;quem_paga&#39;]}&quot;)
+print(f&quot;Base legal: {r3[&#39;base_legal&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 4: VERBAS DE UMA CHAMADA DE 8 HORAS&quot;)
+print(&quot;=&quot; * 80)
+convocacao4 = Convocacao(
+    id=4,
+    empregado_id=1004,
+    data_convocacao=date(2026, 7, 1),
+    data_prestacao=date(2026, 7, 5),
+    horas_convocadas=Decimal(&#39;8&#39;),
+    valor_hora=Decimal(&#39;20.00&#39;),
+    canal=&#39;APP&#39;,
+    status=StatusConvocacao.CONCLUIDA,
+    horas_trabalhadas=Decimal(&#39;8&#39;)
+)
+r4 = gestor.calcular_verbas_chamada(convocacao4, dias_uteis_mes=22, domingos_feriados=4)
+print(f&quot;Horas trabalhadas: {r4[&#39;horas_trabalhadas&#39;]}h&quot;)
+print(f&quot;Remunera&ccedil;&atilde;o: R$ {r4[&#39;remuneracao&#39;]:.2f}&quot;)
+print(f&quot;F&eacute;rias proporcional: R$ {r4[&#39;ferias_proporcional&#39;]:.2f}&quot;)
+print(f&quot;1/3 f&eacute;rias: R$ {r4[&#39;terco_ferias&#39;]:.2f}&quot;)
+print(f&quot;13&ordm; proporcional: R$ {r4[&#39;decimo_terceiro&#39;]:.2f}&quot;)
+print(f&quot;DSR: R$ {r4[&#39;dsr&#39;]:.2f}&quot;)
+print(f&quot;TOTAL BRUTO DA CHAMADA: R$ {r4[&#39;total_bruto_chamada&#39;]:.2f}&quot;)
+print(&quot;\nRubricas geradas:&quot;)
+for rub in r4[&#39;rubricas_geradas&#39;]:
+    print(f&quot;  - {rub[&#39;codigo&#39;]}: R$ {rub[&#39;valor&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 5: PRIORIZA&Ccedil;&Atilde;O DE VAGAS INTERMITENTES&quot;)
+print(&quot;=&quot; * 80)
+empregados = [
+    {&quot;id&quot;: 1, &quot;nome&quot;: &quot;Carlos Souza&quot;, &quot;deficiencia&quot;: &quot;F&iacute;sica&quot;, &quot;filhos&quot;: []},
+    {&quot;id&quot;: 2, &quot;nome&quot;: &quot;Juliana Lima&quot;, &quot;deficiencia&quot;: None, &quot;filhos&quot;: [{&quot;data_nascimento&quot;: &quot;2023-03-15&quot;}]},
+    {&quot;id&quot;: 3, &quot;nome&quot;: &quot;Roberto Alves&quot;, &quot;deficiencia&quot;: None, &quot;filhos&quot;: []}
+]
+r5 = gestor.verificar_prioridade_intermitente(empregados, vagas_intermitentes=2)
+print(f&quot;Vagas dispon&iacute;veis: {r5[&#39;vagas_disponiveis&#39;]}&quot;)
+print(f&quot;Total priorit&aacute;rios: {r5[&#39;total_prioritarios&#39;]}&quot;)
+print(&quot;\nEmpregados com prioridade:&quot;)
+for p in r5[&#39;prioritarios&#39;]:
+    print(f&quot;  - {p[&#39;nome&#39;]} ({p[&#39;motivo&#39;]})&quot;)</code></pre>
+		<h2>
+			14. Conclus&atilde;o</h2>
+		<p>
+			O contrato de trabalho intermitente, introduzido pela Reforma Trabalhista de 2017, consolidou-se como uma modalidade estrutural do mercado de trabalho brasileiro, especialmente em setores com demanda flutuante (varejo, eventos, gastronomia, turismo). A Lei 14.442/2022 ampliou seu alcance ao estabelecer prioridade para PCDs e pais de filhos at&eacute; 4 anos.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar essa engenharia significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar autua&ccedil;&otilde;es do MTE e Receita Federal</strong> (multas de 75% a 225%)</li>
+			<li>
+				<strong>Prevenir passivos trabalhistas milion&aacute;rios</strong> (provisionamentos omitidos, multas de 50%)</li>
+			<li>
+				<strong>Garantir conformidade com eSocial e SST</strong></li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ul>
+		
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas com demanda flutuante (varejo, eventos, gastronomia, turismo), a parametriza&ccedil;&atilde;o do motor de trabalho intermitente no ERP SaaS &eacute; um dos investimentos de maior retorno.</p>
+			<p>
+				O sistema deve:</p>
+			<ul>
+				<li>
+					(i) automatiza o fluxo de convoca&ccedil;&atilde;o/resposta,</li>
+				<li>
+					(ii) calcula multa de 50% automaticamente,</li>
+				<li>
+					(iii) provisiona f&eacute;rias/13&ordm;/DSR a cada chamada,</li>
+				<li>
+					(iv) bloqueia convoca&ccedil;&otilde;es durante f&eacute;rias,</li>
+				<li>
+					(v) prioriza PCDs e pais de filhos &le;4 anos, e</li>
+				<li>
+					(vi) transmite S-1202 ao eSocial, transforma o contador em um verdadeiro <strong>guardi&atilde;o da conformidade trabalhista do intermitente</strong>.</li>
+			</ul>
+			<p>
+				Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</p>
+		
+
+
+</div>
+
+{% endblock titudos %}

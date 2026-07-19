@@ -1,0 +1,1322 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+		<h1>
+			CBO (Classifica&ccedil;&atilde;o Brasileira de Ocupa&ccedil;&otilde;es):</h1>
+		<h4>
+			Estrutura Hier&aacute;rquica, Tabela 25 do eSocial, Cruzamento com RAT/FAP, Aposentadoria Especial e Motor de Valida&ccedil;&atilde;o para ERP SaaS</h4>
+		
+			<p>
+				A CBO n&atilde;o &eacute; apenas um &quot;c&oacute;digo de cargo&quot;. &Eacute; a <strong>chave mestra</strong> que conecta a fun&ccedil;&atilde;o do trabalhador a uma cadeia de obriga&ccedil;&otilde;es fiscais, previdenci&aacute;rias e trabalhistas. Um CBO incorreto ou incompat&iacute;vel com a fun&ccedil;&atilde;o real pode gerar:</p>
+			<ul>
+				<li>
+					(i) autua&ccedil;&atilde;o do MTE por desvio de fun&ccedil;&atilde;o;</li>
+				<li>
+					(ii) recolhimento indevido de RAT/FAP (se o CBO indicar risco quando n&atilde;o h&aacute;, ou vice-versa);</li>
+				<li>
+					(iii) perda de direito &agrave; aposentadoria especial (se o CBO n&atilde;o refletir a exposi&ccedil;&atilde;o a agentes nocivos);</li>
+				<li>
+					(iv) rejei&ccedil;&atilde;o do eSocial (Tabela 25);&nbsp;</li>
+				<li>
+					(v) passivo trabalhista em a&ccedil;&otilde;es por equipara&ccedil;&atilde;o salarial.</li>
+			</ul>
+			<p>
+				Para um ERP SaaS, o motor de CBO deve validar a estrutura de 6 d&iacute;gitos, cruzar com a Tabela 25 do eSocial, alertar sobre incompatibilidades com o CNAE da empresa e sugerir c&oacute;digos alternativos.</p>
+		
+		<h2>
+			1. Conceito e Base Legal</h2>
+		<h3>
+			1.1. O que &eacute; a CBO?</h3>
+		<p>
+			A <strong>Classifica&ccedil;&atilde;o Brasileira de Ocupa&ccedil;&otilde;es (CBO)</strong> &eacute; o sistema oficial de reconhecimento, classifica&ccedil;&atilde;o e codifica&ccedil;&atilde;o da estrutura das ocupa&ccedil;&otilde;es do mercado de trabalho brasileiro. Ela atribui um <strong>c&oacute;digo num&eacute;rico de 6 d&iacute;gitos</strong> a cada atividade profissional, permitindo a padroniza&ccedil;&atilde;o da identifica&ccedil;&atilde;o das fun&ccedil;&otilde;es em todos os registros administrativos do pa&iacute;s.</p>
+		<h3>
+			1.2. Fundamenta&ccedil;&atilde;o Legal Consolidada</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Portaria MTE n&ordm; 397/2002</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Institui a CBO e aprova sua estrutura b&aacute;sica.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria MTE n&ordm; 1.193/2023</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Atualiza a CBO com novas ocupa&ccedil;&otilde;es (ex: desenvolvedor de IA, analista de ciberseguran&ccedil;a).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Decreto n&ordm; 3.048/1999</strong></td>
+					<td>
+						Art. 58 e anexos</td>
+					<td>
+						Vincula a CBO &agrave; concess&atilde;o de aposentadoria especial (agentes nocivos).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IN RFB n&ordm; 971/2009 (substitu&iacute;da pela 2.110/2022)</strong></td>
+					<td>
+						Art. 18</td>
+					<td>
+						Uso da CBO para c&aacute;lculo do RAT/FAP e contribui&ccedil;&atilde;o previdenci&aacute;ria.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Manual do eSocial (MOS)</strong></td>
+					<td>
+						Tabela 25</td>
+					<td>
+						Lista oficial de CBOs v&aacute;lidas para transmiss&atilde;o ao eSocial.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 13.467/2017 (Reforma Trabalhista)</strong></td>
+					<td>
+						Art. 456, par&aacute;grafo &uacute;nico</td>
+					<td>
+						Define que o contrato de trabalho pode prever fun&ccedil;&atilde;o compat&iacute;vel com a CBO.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Estrutura Hier&aacute;rquica da CBO</h2>
+		<h3>
+			2.1. Os 6 D&iacute;gitos e seus Significados</h3>
+		<p>
+			A CBO possui uma estrutura hier&aacute;rquica de 3 n&iacute;veis, que permite classificar as ocupa&ccedil;&otilde;es do mais amplo ao mais espec&iacute;fico:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						N&iacute;vel</th>
+					<th>
+						D&iacute;gitos</th>
+					<th>
+						Nome T&eacute;cnico</th>
+					<th>
+						Exemplo</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>1&ordm;</strong></td>
+					<td>
+						1&ordm; d&iacute;gito</td>
+					<td>
+						Grupo Principal</td>
+					<td>
+						<strong>2</strong>-XXXX</td>
+					<td>
+						Membros superiores das for&ccedil;as armadas, policiais e bombeiros militares</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>2&ordm;</strong></td>
+					<td>
+						2&ordm; e 3&ordm; d&iacute;gitos</td>
+					<td>
+						Subgrupo</td>
+					<td>
+						25-XX</td>
+					<td>
+						Profissionais das ci&ecirc;ncias e das artes</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>3&ordm;</strong></td>
+					<td>
+						4&ordm;, 5&ordm; e 6&ordm; d&iacute;gitos</td>
+					<td>
+						Fam&iacute;lia Ocupacional</td>
+					<td>
+						2522-XX</td>
+					<td>
+						Auditores, contadores e afins</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>4&ordm;</strong></td>
+					<td>
+						Todos os 6 d&iacute;gitos</td>
+					<td>
+						Ocupa&ccedil;&atilde;o Espec&iacute;fica</td>
+					<td>
+						2522-05</td>
+					<td>
+						Auditor (contador)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.2. Exemplo Pr&aacute;tico: Analista de Desenvolvimento de Sistemas</h3>
+		<pre>
+<code>CBO: 2124-10 - Analista de Desenvolvimento de Sistemas
+
+Estrutura:
+├─ 2 - Profissionais das ci&ecirc;ncias e das artes (Grupo Principal)
+├─ 21 - Profissionais das ci&ecirc;ncias e das artes (Subgrupo)
+├─ 2124 - Profissionais de inform&aacute;tica (Fam&iacute;lia)
+└─ 2124-10 - Analista de desenvolvimento de sistemas (Ocupa&ccedil;&atilde;o)</code></pre>
+		<h3>
+			2.3. Os 10 Grandes Grupos Principais</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						C&oacute;digo</th>
+					<th>
+						Grupo Principal</th>
+					<th>
+						Exemplo de Ocupa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>0</strong></td>
+					<td>
+						Membros superiores do poder p&uacute;blico, dirigentes de organiza&ccedil;&otilde;es e gerentes</td>
+					<td>
+						Diretor administrativo (0111-05)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>1</strong></td>
+					<td>
+						Cientistas e profissionais intelectuais</td>
+					<td>
+						Pesquisador em biologia (2112-05)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>2</strong></td>
+					<td>
+						Profissionais das ci&ecirc;ncias e das artes</td>
+					<td>
+						Contador (2522-10)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>3</strong></td>
+					<td>
+						T&eacute;cnicos de n&iacute;vel m&eacute;dio</td>
+					<td>
+						T&eacute;cnico em contabilidade (3541-20)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>4</strong></td>
+					<td>
+						Trabalhadores de servi&ccedil;os administrativos</td>
+					<td>
+						Auxiliar de escrit&oacute;rio (4110-05)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>5</strong></td>
+					<td>
+						Trabalhadores dos servi&ccedil;os, vendedores do com&eacute;rcio em lojas e mercados</td>
+					<td>
+						Vendedor no com&eacute;rcio varejista (5211-15)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>6</strong></td>
+					<td>
+						Trabalhadores agropecu&aacute;rios, florestais e da aq&uuml;icultura</td>
+					<td>
+						Tratorista agr&iacute;cola (6220-05)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>7</strong></td>
+					<td>
+						Trabalhadores da produ&ccedil;&atilde;o de bens e servi&ccedil;os industriais</td>
+					<td>
+						Torneiro mec&acirc;nico (7201-05)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>8</strong></td>
+					<td>
+						Trabalhadores da produ&ccedil;&atilde;o de bens e servi&ccedil;os industriais (outras)</td>
+					<td>
+						Operador de m&aacute;quinas fixas (8621-05)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>9</strong></td>
+					<td>
+						Trabalhadores em servi&ccedil;os de repara&ccedil;&atilde;o e manuten&ccedil;&atilde;o</td>
+					<td>
+						Mec&acirc;nico de manuten&ccedil;&atilde;o (9111-05)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. Diferen&ccedil;a Cr&iacute;tica: CBO vs. CNAE vs. Cargo</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Aspecto</th>
+					<th>
+						CBO</th>
+					<th>
+						CNAE</th>
+					<th>
+						Cargo</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>O que classifica?</strong></td>
+					<td>
+						A <strong>ocupa&ccedil;&atilde;o</strong> do trabalhador</td>
+					<td>
+						A <strong>atividade econ&ocirc;mica</strong> da empresa</td>
+					<td>
+						O <strong>nome interno</strong> dado pela empresa</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Quem define?</strong></td>
+					<td>
+						Minist&eacute;rio do Trabalho</td>
+					<td>
+						IBGE / Receita Federal</td>
+					<td>
+						Empresa (livre, mas deve ser compat&iacute;vel com CBO)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Estrutura</strong></td>
+					<td>
+						6 d&iacute;gitos (ex: 2522-10)</td>
+					<td>
+						7 d&iacute;gitos (ex: 6201-5/01)</td>
+					<td>
+						Livre (ex: &quot;Analista S&ecirc;nior&quot;)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Impacto em</strong></td>
+					<td>
+						eSocial, CTPS, aposentadoria especial</td>
+					<td>
+						RAT/FAP, Simples Nacional, ISS</td>
+					<td>
+						Sal&aacute;rio, plano de carreira</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Exemplo</strong></td>
+					<td>
+						Contador (2522-10)</td>
+					<td>
+						Atividades de contabilidade (6920-6/01)</td>
+					<td>
+						&quot;Controller&quot;</td>
+				</tr>
+			</tbody>
+		</table>
+		
+			<p>
+				<strong>Alerta Cr&iacute;tico para o ERP:</strong> O CNAE da empresa <strong>n&atilde;o determina</strong> a CBO do empregado. Uma empresa de software (CNAE 6201-5) pode ter empregados com CBO de contador (2522-10), vendedor (5211-15) ou desenvolvedor (2124-10). O ERP deve permitir m&uacute;ltiplas CBOs por CNAE, mas validar a <strong>compatibilidade funcional</strong>.</p>
+		
+		<h2>
+			4. A CBO e seus Impactos Fiscais, Previdenci&aacute;rios e Trabalhistas</h2>
+		<h3>
+			4.1. Impacto no RAT/FAP (Risco Ambiental do Trabalho)</h3>
+		<p>
+			O grau de risco da atividade (GR) que define a al&iacute;quota do RAT (1%, 2% ou 3%) &eacute; vinculado ao <strong>CNAE preponderante</strong>, n&atilde;o &agrave; CBO. Contudo, a CBO &eacute; usada pela Previd&ecirc;ncia para verificar se o trabalhador exerce fun&ccedil;&atilde;o compat&iacute;vel com o risco declarado.</p>
+		<h3>
+			4.2. Impacto na Aposentadoria Especial</h3>
+		<p>
+			Para concess&atilde;o de aposentadoria especial (15, 20 ou 25 anos de contribui&ccedil;&atilde;o), o INSS exige que o trabalhador comprove exposi&ccedil;&atilde;o a agentes nocivos. A CBO &eacute; <strong>um dos crit&eacute;rios</strong> utilizados para validar essa exposi&ccedil;&atilde;o, em conjunto com:</p>
+		<ul>
+			<li>
+				<strong>LTCAT (Laudo T&eacute;cnico das Condi&ccedil;&otilde;es Ambientais do Trabalho)</strong></li>
+			<li>
+				<strong>PPP (Perfil Profissiogr&aacute;fico Previdenci&aacute;rio)</strong></li>
+			<li>
+				<strong>S-2240 do eSocial (Condi&ccedil;&otilde;es Ambientais)</strong></li>
+		</ul>
+		<h3>
+			4.3. Impacto no eSocial (Tabela 25)</h3>
+		<p>
+			O evento <strong>S-2200 (Cadastramento Inicial do V&iacute;nculo)</strong> exige o preenchimento do campo <code>codCBO</code>, que deve conter um c&oacute;digo v&aacute;lido da <strong>Tabela 25 do eSocial</strong>. Se a CBO informada n&atilde;o estiver na Tabela 25, o evento ser&aacute; rejeitado.</p>
+		<h3>
+			4.4. Impacto no FGTS e Rescis&atilde;o</h3>
+		<p>
+			A CBO &eacute; utilizada pelo agente operador do FGTS (CEF) para verificar a regularidade dos dep&oacute;sitos. Em caso de inconsist&ecirc;ncia entre a CBO declarada e a fun&ccedil;&atilde;o real exercida, pode haver autua&ccedil;&atilde;o por recolhimento indevido.</p>
+		<h3>
+			4.5. Impacto Trabalhista: Equipara&ccedil;&atilde;o Salarial e Desvio de Fun&ccedil;&atilde;o</h3>
+		<p>
+			Para fins de equipara&ccedil;&atilde;o salarial (Art. 461, CLT), a <strong>identidade de fun&ccedil;&atilde;o</strong> &eacute; comprovada pela CBO. Dois empregados com a mesma CBO, no mesmo estabelecimento, com igual produtividade e tempo de servi&ccedil;o, t&ecirc;m direito a sal&aacute;rio igual.</p>
+		<h2>
+			5. Como Pesquisar e Validar a CBO</h2>
+		<h3>
+			5.1. Canais Oficiais de Consulta</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Canal</th>
+					<th>
+						Link</th>
+					<th>
+						Finalidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Portal CBO (MTE)</strong></td>
+					<td>
+						https://cbo.mte.gov.br/</td>
+					<td>
+						Pesquisa oficial por palavra-chave ou c&oacute;digo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>eSocial - Tabela 25</strong></td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/tabelas</td>
+					<td>
+						Lista oficial de CBOs aceitas no eSocial</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portal Gov.br (Trabalho)</strong></td>
+					<td>
+						https://www.gov.br/trabalho-e-emprego/</td>
+					<td>
+						Documenta&ccedil;&atilde;o oficial e atualiza&ccedil;&otilde;es</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>API do eSocial</strong></td>
+					<td>
+						Documenta&ccedil;&atilde;o t&eacute;cnica do MOS</td>
+					<td>
+						Integra&ccedil;&atilde;o automatizada com o ERP</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.2. Passo a Passo para Selecionar a CBO Correta</h3>
+		<ol>
+			<li>
+				<strong>Identificar a fun&ccedil;&atilde;o real:</strong> Descrever as atividades principais do trabalhador, n&atilde;o o nome interno do cargo.</li>
+			<li>
+				<strong>Pesquisar por palavras-chave:</strong> Usar sin&ocirc;nimos e termos t&eacute;cnicos (ex: &quot;dev&quot;, &quot;programador&quot;, &quot;analista de sistemas&quot;).</li>
+			<li>
+				<strong>Analisar a descri&ccedil;&atilde;o oficial:</strong> Ler a descri&ccedil;&atilde;o completa da CBO no portal MTE para confirmar compatibilidade.</li>
+			<li>
+				<strong>Verificar a Tabela 25 do eSocial:</strong> Confirmar que a CBO est&aacute; na lista oficial.</li>
+			<li>
+				<strong>Validar com o PGR/SST:</strong> Se a fun&ccedil;&atilde;o envolve riscos ocupacionais, confirmar que a CBO reflete essa exposi&ccedil;&atilde;o.</li>
+			<li>
+				<strong>Documentar a escolha:</strong> Registrar no sistema o motivo da escolha da CBO para fins de auditoria.</li>
+		</ol>
+		<h2>
+			6. Riscos Comuns no Uso da CBO</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Risco</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Consequ&ecirc;ncia</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CBO gen&eacute;rica demais</strong></td>
+					<td>
+						Usar &quot;Auxiliar Administrativo&quot; (4110-05) para fun&ccedil;&otilde;es t&eacute;cnicas espec&iacute;ficas</td>
+					<td>
+						Perda de direitos espec&iacute;ficos da categoria (piso, adicionais)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CBO incompat&iacute;vel com a fun&ccedil;&atilde;o real</strong></td>
+					<td>
+						Registrar &quot;Vendedor&quot; (5211-15) para quem exerce fun&ccedil;&atilde;o de &quot;Gerente de Vendas&quot; (1423-05)</td>
+					<td>
+						Desvio de fun&ccedil;&atilde;o; diferen&ccedil;as salariais; multa do MTE</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CBO n&atilde;o existente na Tabela 25</strong></td>
+					<td>
+						Usar c&oacute;digo inventado ou desatualizado</td>
+					<td>
+						Rejei&ccedil;&atilde;o do evento S-2200 no eSocial</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CBO que n&atilde;o reflete exposi&ccedil;&atilde;o a riscos</strong></td>
+					<td>
+						Registrar &quot;Auxiliar de Produ&ccedil;&atilde;o&quot; (7842-05) para quem opera m&aacute;quinas perigosas</td>
+					<td>
+						Perda de direito &agrave; aposentadoria especial; a&ccedil;&atilde;o regressiva do INSS</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CBO duplicada ou conflitante</strong></td>
+					<td>
+						Mesmo empregado com duas CBOs diferentes no eSocial</td>
+					<td>
+						Inconsist&ecirc;ncia fiscal; autua&ccedil;&atilde;o da RFB</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CBO desatualizada</strong></td>
+					<td>
+						Usar c&oacute;digo revogado (ex: ocupa&ccedil;&otilde;es extintas)</td>
+					<td>
+						Rejei&ccedil;&atilde;o no eSocial; nulidade do registro</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			7. Motor de Valida&ccedil;&atilde;o e Gest&atilde;o de CBO para ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que valida c&oacute;digos CBO, cruza com a Tabela 25 do eSocial, identifica riscos e sugere c&oacute;digos alternativos.</p>
+		<pre>
+<code># Motor de Valida&ccedil;&atilde;o e Gest&atilde;o de CBO para ERP SaaS
+from dataclasses import dataclass
+from typing import List, Optional, Dict
+from enum import Enum
+import re
+
+class NivelCBO(Enum):
+    GRUPO_PRINCIPAL = 1  # 1 d&iacute;gito
+    SUBGRUPO = 2          # 2 d&iacute;gitos
+    FAMILIA = 3           # 4 d&iacute;gitos (com h&iacute;fen)
+    OCUPACAO = 4          # 6 d&iacute;gitos (com h&iacute;fen)
+
+@dataclass
+class CBO:
+    &quot;&quot;&quot;Estrutura de dados da CBO.&quot;&quot;&quot;
+    codigo: str  # Formato: &quot;XXXX-XX&quot; ou &quot;XXXXXX&quot;
+    descricao: str
+    grupo_principal: str
+    subgrupo: str
+    familia: str
+    palavras_chave: List[str]
+    riscos_ocupacionais: List[str] = None  # Agentes nocivos associados
+    eh_tabela_25_esocial: bool = True  # Se est&aacute; na Tabela 25 oficial
+    observacoes: str = &quot;&quot;
+
+
+class MotorCBO_2026:
+    &quot;&quot;&quot;Motor completo de valida&ccedil;&atilde;o e gest&atilde;o de CBO.&quot;&quot;&quot;
+    
+    def __init__(self):
+        # Base simplificada de CBOs (em produ&ccedil;&atilde;o, carregar da Tabela 25 do eSocial)
+        self.tabela_cbo = {
+            &quot;2522-10&quot;: CBO(
+                codigo=&quot;2522-10&quot;,
+                descricao=&quot;Contador&quot;,
+                grupo_principal=&quot;2&quot;,
+                subgrupo=&quot;25&quot;,
+                familia=&quot;2522&quot;,
+                palavras_chave=[&quot;contador&quot;, &quot;contabilidade&quot;, &quot;cont&aacute;bil&quot;, &quot;auditor fiscal&quot;],
+                riscos_ocupacionais=[],
+                eh_tabela_25_esocial=True,
+                observacoes=&quot;Profiss&atilde;o regulamentada pelo CRC&quot;
+            ),
+            &quot;2124-10&quot;: CBO(
+                codigo=&quot;2124-10&quot;,
+                descricao=&quot;Analista de Desenvolvimento de Sistemas&quot;,
+                grupo_principal=&quot;2&quot;,
+                subgrupo=&quot;21&quot;,
+                familia=&quot;2124&quot;,
+                palavras_chave=[&quot;programador&quot;, &quot;desenvolvedor&quot;, &quot;dev&quot;, &quot;analista de sistemas&quot;, &quot;software&quot;],
+                riscos_ocupacionais=[&quot;ergonomico&quot;],
+                eh_tabela_25_esocial=True,
+                observacoes=&quot;Inclui desenvolvedores web, mobile, backend, frontend&quot;
+            ),
+            &quot;2124-05&quot;: CBO(
+                codigo=&quot;2124-05&quot;,
+                descricao=&quot;Analista de Sistemas&quot;,
+                grupo_principal=&quot;2&quot;,
+                subgrupo=&quot;21&quot;,
+                familia=&quot;2124&quot;,
+                palavras_chave=[&quot;analista de sistemas&quot;, &quot;analista funcional&quot;],
+                riscos_ocupacionais=[&quot;ergonomico&quot;],
+                eh_tabela_25_esocial=True
+            ),
+            &quot;5211-15&quot;: CBO(
+                codigo=&quot;5211-15&quot;,
+                descricao=&quot;Vendedor no Com&eacute;rcio Varejista&quot;,
+                grupo_principal=&quot;5&quot;,
+                subgrupo=&quot;52&quot;,
+                familia=&quot;5211&quot;,
+                palavras_chave=[&quot;vendedor&quot;, &quot;vendedora&quot;, &quot;atendente&quot;, &quot;com&eacute;rcio varejista&quot;],
+                riscos_ocupacionais=[&quot;ergonomico&quot;],
+                eh_tabela_25_esocial=True
+            ),
+            &quot;1423-05&quot;: CBO(
+                codigo=&quot;1423-05&quot;,
+                descricao=&quot;Gerente de Vendas&quot;,
+                grupo_principal=&quot;1&quot;,
+                subgrupo=&quot;14&quot;,
+                familia=&quot;1423&quot;,
+                palavras_chave=[&quot;gerente comercial&quot;, &quot;gerente de vendas&quot;, &quot;coordenador de vendas&quot;],
+                riscos_ocupacionais=[&quot;ergonomico&quot;],
+                eh_tabela_25_esocial=True,
+                observacoes=&quot;Cargo de gest&atilde;o - n&atilde;o confundir com vendedor&quot;
+            ),
+            &quot;4110-05&quot;: CBO(
+                codigo=&quot;4110-05&quot;,
+                descricao=&quot;Auxiliar de Escrit&oacute;rio&quot;,
+                grupo_principal=&quot;4&quot;,
+                subgrupo=&quot;41&quot;,
+                familia=&quot;4110&quot;,
+                palavras_chave=[&quot;auxiliar administrativo&quot;, &quot;assistente administrativo&quot;, &quot;auxiliar de escrit&oacute;rio&quot;],
+                riscos_ocupacionais=[&quot;ergonomico&quot;],
+                eh_tabela_25_esocial=True,
+                observacoes=&quot;CBO gen&eacute;rica - evitar para fun&ccedil;&otilde;es t&eacute;cnicas espec&iacute;ficas&quot;
+            ),
+            &quot;7201-05&quot;: CBO(
+                codigo=&quot;7201-05&quot;,
+                descricao=&quot;Torneiro Mec&acirc;nico&quot;,
+                grupo_principal=&quot;7&quot;,
+                subgrupo=&quot;72&quot;,
+                familia=&quot;7201&quot;,
+                palavras_chave=[&quot;torneiro&quot;, &quot;mec&acirc;nico&quot;, &quot;usinagem&quot;, &quot;torno mec&acirc;nico&quot;],
+                riscos_ocupacionais=[&quot;ruido&quot;, &quot;agentes_quimicos&quot;, &quot;acidente&quot;],
+                eh_tabela_25_esocial=True,
+                observacoes=&quot;Sujeito a aposentadoria especial se exposto a agentes nocivos&quot;
+            ),
+            &quot;7842-05&quot;: CBO(
+                codigo=&quot;7842-05&quot;,
+                descricao=&quot;Auxiliar de Produ&ccedil;&atilde;o&quot;,
+                grupo_principal=&quot;7&quot;,
+                subgrupo=&quot;78&quot;,
+                familia=&quot;7842&quot;,
+                palavras_chave=[&quot;auxiliar de produ&ccedil;&atilde;o&quot;, &quot;oper&aacute;rio&quot;, &quot;ajudante&quot;],
+                riscos_ocupacionais=[&quot;ruido&quot;, &quot;ergonomico&quot;],
+                eh_tabela_25_esocial=True,
+                observacoes=&quot;CBO gen&eacute;rica - verificar se a fun&ccedil;&atilde;o real &eacute; mais espec&iacute;fica&quot;
+            )
+        }
+        
+        # CBOs gen&eacute;ricas que devem ser evitadas (sinalizar para o usu&aacute;rio)
+        self.cbo_genericas_alerta = [&quot;4110-05&quot;, &quot;7842-05&quot;, &quot;5199-05&quot;, &quot;9999-99&quot;]
+    
+    # ============================================================
+    # 1. VALIDA&Ccedil;&Atilde;O DE FORMATO DO C&Oacute;DIGO CBO
+    # ============================================================
+    
+    def validar_formato(self, codigo: str) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se o c&oacute;digo CBO est&aacute; no formato correto (6 d&iacute;gitos, com ou sem h&iacute;fen).
+        &quot;&quot;&quot;
+        # Remover h&iacute;fen para valida&ccedil;&atilde;o
+        codigo_limpo = codigo.replace(&quot;-&quot;, &quot;&quot;).strip()
+        
+        # Verificar se tem 6 d&iacute;gitos
+        if len(codigo_limpo) != 6:
+            return {
+                &quot;valido&quot;: False,
+                &quot;erro&quot;: f&quot;C&oacute;digo deve ter 6 d&iacute;gitos. Informado: {len(codigo_limpo)} d&iacute;gitos.&quot;,
+                &quot;codigo_formatado&quot;: None
+            }
+        
+        # Verificar se todos s&atilde;o d&iacute;gitos
+        if not codigo_limpo.isdigit():
+            return {
+                &quot;valido&quot;: False,
+                &quot;erro&quot;: &quot;C&oacute;digo deve conter apenas d&iacute;gitos num&eacute;ricos.&quot;,
+                &quot;codigo_formatado&quot;: None
+            }
+        
+        # Formatar com h&iacute;fen (padr&atilde;o oficial: XXXX-XX)
+        codigo_formatado = f&quot;{codigo_limpo[:4]}-{codigo_limpo[4:]}&quot;
+        
+        # Identificar n&iacute;vel hier&aacute;rquico
+        nivel = self._identificar_nivel(codigo_limpo)
+        
+        return {
+            &quot;valido&quot;: True,
+            &quot;codigo_original&quot;: codigo,
+            &quot;codigo_formatado&quot;: codigo_formatado,
+            &quot;nivel&quot;: nivel.name,
+            &quot;descricao_nivel&quot;: {
+                &quot;GRUPO_PRINCIPAL&quot;: &quot;Grupo Principal (1 d&iacute;gito)&quot;,
+                &quot;SUBGRUPO&quot;: &quot;Subgrupo (2 d&iacute;gitos)&quot;,
+                &quot;FAMILIA&quot;: &quot;Fam&iacute;lia Ocupacional (4 d&iacute;gitos)&quot;,
+                &quot;OCUPACAO&quot;: &quot;Ocupa&ccedil;&atilde;o Espec&iacute;fica (6 d&iacute;gitos)&quot;
+            }.get(nivel.name, &quot;Desconhecido&quot;)
+        }
+    
+    def _identificar_nivel(self, codigo: str) -&gt; NivelCBO:
+        &quot;&quot;&quot;Identifica o n&iacute;vel hier&aacute;rquico do c&oacute;digo CBO.&quot;&quot;&quot;
+        codigo_limpo = codigo.replace(&quot;-&quot;, &quot;&quot;)
+        
+        if len(codigo_limpo) == 1:
+            return NivelCBO.GRUPO_PRINCIPAL
+        elif len(codigo_limpo) == 2:
+            return NivelCBO.SUBGRUPO
+        elif len(codigo_limpo) == 4:
+            return NivelCBO.FAMILIA
+        else:
+            return NivelCBO.OCUPACAO
+    
+    # ============================================================
+    # 2. BUSCA POR PALAVRA-CHAVE
+    # ============================================================
+    
+    def pesquisar_por_palavra_chave(self, termo: str) -&gt; dict:
+        &quot;&quot;&quot;
+        Pesquisa CBOs por palavra-chave (sin&ocirc;nimos, descri&ccedil;&otilde;es).
+        &quot;&quot;&quot;
+        termo_lower = termo.lower().strip()
+        resultados = []
+        
+        for codigo, cbo in self.tabela_cbo.items():
+            # Buscar em palavras-chave
+            for palavra in cbo.palavras_chave:
+                if termo_lower in palavra.lower():
+                    resultados.append({
+                        &quot;codigo&quot;: cbo.codigo,
+                        &quot;descricao&quot;: cbo.descricao,
+                        &quot;familia&quot;: cbo.familia,
+                        &quot;relevancia&quot;: &quot;ALTA&quot; if termo_lower == palavra.lower() else &quot;M&Eacute;DIA&quot;
+                    })
+                    break
+            
+            # Buscar na descri&ccedil;&atilde;o
+            if termo_lower in cbo.descricao.lower():
+                if not any(r[&quot;codigo&quot;] == cbo.codigo for r in resultados):
+                    resultados.append({
+                        &quot;codigo&quot;: cbo.codigo,
+                        &quot;descricao&quot;: cbo.descricao,
+                        &quot;familia&quot;: cbo.familia,
+                        &quot;relevancia&quot;: &quot;M&Eacute;DIA&quot;
+                    })
+        
+        # Ordenar por relev&acirc;ncia
+        resultados.sort(key=lambda x: (x[&quot;relevancia&quot;] != &quot;ALTA&quot;, x[&quot;codigo&quot;]))
+        
+        return {
+            &quot;termo_pesquisado&quot;: termo,
+            &quot;total_resultados&quot;: len(resultados),
+            &quot;resultados&quot;: resultados,
+            &quot;observacao&quot;: &quot;Verifique a descri&ccedil;&atilde;o oficial no portal MTE antes de selecionar.&quot;
+        }
+    
+    # ============================================================
+    # 3. VALIDA&Ccedil;&Atilde;O COMPLETA DA CBO
+    # ============================================================
+    
+    def validar_cbo_completa(self, codigo: str) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida&ccedil;&atilde;o completa: formato, exist&ecirc;ncia na Tabela 25, riscos, alertas.
+        &quot;&quot;&quot;
+        # 1. Validar formato
+        validacao_formato = self.validar_formato(codigo)
+        if not validacao_formato[&quot;valido&quot;]:
+            return {
+                &quot;status&quot;: &quot;INV&Aacute;LIDO&quot;,
+                &quot;erros&quot;: [validacao_formato[&quot;erro&quot;]],
+                &quot;alertas&quot;: [],
+                &quot;cbo&quot;: None
+            }
+        
+        codigo_formatado = validacao_formato[&quot;codigo_formatado&quot;]
+        
+        # 2. Verificar exist&ecirc;ncia na base
+        if codigo_formatado not in self.tabela_cbo:
+            return {
+                &quot;status&quot;: &quot;N&Atilde;O_ENCONTRADA&quot;,
+                &quot;erros&quot;: [f&quot;CBO {codigo_formatado} n&atilde;o encontrada na base local. Verificar na Tabela 25 do eSocial.&quot;],
+                &quot;alertas&quot;: [],
+                &quot;cbo&quot;: None
+            }
+        
+        cbo = self.tabela_cbo[codigo_formatado]
+        erros = []
+        alertas = []
+        
+        # 3. Verificar se est&aacute; na Tabela 25 do eSocial
+        if not cbo.eh_tabela_25_esocial:
+            erros.append(f&quot;CBO {codigo_formatado} N&Atilde;O est&aacute; na Tabela 25 do eSocial. Evento S-2200 ser&aacute; rejeitado.&quot;)
+        
+        # 4. Alerta de CBO gen&eacute;rica
+        if codigo_formatado in self.cbo_genericas_alerta:
+            alertas.append(f&quot;CBO {codigo_formatado} &eacute; considerada GEN&Eacute;RICA. Verificar se existe CBO mais espec&iacute;fica para a fun&ccedil;&atilde;o real.&quot;)
+        
+        # 5. Alerta de riscos ocupacionais
+        if cbo.riscos_ocupacionais:
+            alertas.append(f&quot;CBO {codigo_formatado} est&aacute; associada aos seguintes riscos: {&#39;, &#39;.join(cbo.riscos_ocupacionais)}. Verificar compatibilidade com PGR/S-2240.&quot;)
+        
+        # 6. Observa&ccedil;&otilde;es adicionais
+        if cbo.observacoes:
+            alertas.append(f&quot;Observa&ccedil;&atilde;o: {cbo.observacoes}&quot;)
+        
+        status = &quot;V&Aacute;LIDA&quot; if not erros else &quot;INV&Aacute;LIDA&quot;
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;codigo&quot;: cbo.codigo,
+            &quot;descricao&quot;: cbo.descricao,
+            &quot;grupo_principal&quot;: cbo.grupo_principal,
+            &quot;subgrupo&quot;: cbo.subgrupo,
+            &quot;familia&quot;: cbo.familia,
+            &quot;palavras_chave&quot;: cbo.palavras_chave,
+            &quot;riscos_ocupacionais&quot;: cbo.riscos_ocupacionais,
+            &quot;eh_tabela_25_esocial&quot;: cbo.eh_tabela_25_esocial,
+            &quot;erros&quot;: erros,
+            &quot;alertas&quot;: alertas,
+            &quot;fundamento&quot;: &quot;Portaria MTE 397/2002 + Tabela 25 eSocial&quot;
+        }
+    
+    # ============================================================
+    # 4. VALIDA&Ccedil;&Atilde;O DE COMPATIBILIDADE CBO &times; CNAE
+    # ============================================================
+    
+    def validar_compatibilidade_cbo_cnae(self, codigo_cbo: str, codigo_cnae: str) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se a CBO &eacute; compat&iacute;vel com o CNAE da empresa.
+        (Em produ&ccedil;&atilde;o, usar tabela oficial de compatibilidade MTE)
+        &quot;&quot;&quot;
+        validacao_cbo = self.validar_cbo_completa(codigo_cbo)
+        
+        if validacao_cbo[&quot;status&quot;] == &quot;INV&Aacute;LIDA&quot;:
+            return validacao_cbo
+        
+        cbo = self.tabela_cbo[codigo_cbo]
+        
+        # Regras simplificadas de compatibilidade (exemplos)
+        incompatibilidades = []
+        
+        # Exemplo: CBO de contador (2522-10) &eacute; compat&iacute;vel com CNAE de contabilidade (6920-6)
+        # mas tamb&eacute;m pode ser usada em outros CNAEs (contador interno de empresa industrial)
+        
+        # Exemplo: CBO de vendedor varejista (5211-15) &eacute; incompat&iacute;vel com CNAE de ind&uacute;stria (10-33)
+        if cbo.codigo == &quot;5211-15&quot; and codigo_cnae[:2] in [&quot;10&quot;, &quot;11&quot;, &quot;12&quot;, &quot;13&quot;, &quot;14&quot;, &quot;15&quot;, &quot;16&quot;, &quot;17&quot;, &quot;18&quot;, &quot;19&quot;, &quot;20&quot;, &quot;21&quot;, &quot;22&quot;, &quot;23&quot;, &quot;24&quot;, &quot;25&quot;, &quot;26&quot;, &quot;27&quot;, &quot;28&quot;, &quot;29&quot;, &quot;30&quot;, &quot;31&quot;, &quot;32&quot;, &quot;33&quot;]:
+            incompatibilidades.append(f&quot;CBO de vendedor varejista ({cbo.codigo}) pode ser incompat&iacute;vel com CNAE industrial ({codigo_cnae}). Verificar se a fun&ccedil;&atilde;o &eacute; realmente de vendas internas.&quot;)
+        
+        # Exemplo: CBO de tratorista agr&iacute;cola (6220-05) &eacute; incompat&iacute;vel com CNAE de servi&ccedil;os (46-99)
+        if cbo.grupo_principal == &quot;6&quot; and codigo_cnae[:2] in [&quot;46&quot;, &quot;47&quot;, &quot;48&quot;, &quot;49&quot;, &quot;50&quot;, &quot;51&quot;, &quot;52&quot;, &quot;53&quot;, &quot;54&quot;, &quot;55&quot;, &quot;56&quot;, &quot;57&quot;, &quot;58&quot;, &quot;59&quot;, &quot;60&quot;, &quot;61&quot;, &quot;62&quot;, &quot;63&quot;, &quot;64&quot;, &quot;65&quot;, &quot;66&quot;, &quot;67&quot;, &quot;68&quot;, &quot;69&quot;, &quot;70&quot;, &quot;71&quot;, &quot;72&quot;, &quot;73&quot;, &quot;74&quot;, &quot;75&quot;, &quot;76&quot;, &quot;77&quot;, &quot;78&quot;, &quot;79&quot;, &quot;80&quot;, &quot;81&quot;, &quot;82&quot;, &quot;83&quot;, &quot;84&quot;, &quot;85&quot;, &quot;86&quot;, &quot;87&quot;, &quot;88&quot;, &quot;89&quot;, &quot;90&quot;, &quot;91&quot;, &quot;92&quot;, &quot;93&quot;, &quot;94&quot;, &quot;95&quot;, &quot;96&quot;, &quot;97&quot;, &quot;98&quot;, &quot;99&quot;]:
+            incompatibilidades.append(f&quot;CBO do grupo agropecu&aacute;rio ({cbo.codigo}) pode ser incompat&iacute;vel com CNAE de servi&ccedil;os ({codigo_cnae}).&quot;)
+        
+        status = &quot;COMPAT&Iacute;VEL&quot; if not incompatibilidades else &quot;INCOMPATIBILIDADE_POTENCIAL&quot;
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;cbo&quot;: cbo.codigo,
+            &quot;descricao_cbo&quot;: cbo.descricao,
+            &quot;cnae&quot;: codigo_cnae,
+            &quot;incompatibilidades&quot;: incompatibilidades,
+            &quot;observacao&quot;: &quot;A compatibilidade CBO &times; CNAE n&atilde;o &eacute; absoluta. Uma empresa industrial pode ter contadores, vendedores, etc. A valida&ccedil;&atilde;o &eacute; apenas um alerta.&quot;
+        }
+    
+    # ============================================================
+    # 5. SUGEST&Atilde;O DE CBOs ALTERNATIVAS
+    # ============================================================
+    
+    def sugerir_cbo_alternativa(self, codigo_cbo_atual: str, descricao_funcao_real: str) -&gt; dict:
+        &quot;&quot;&quot;
+        Sugere CBOs alternativas com base na descri&ccedil;&atilde;o da fun&ccedil;&atilde;o real.
+        &quot;&quot;&quot;
+        # Validar CBO atual
+        validacao_atual = self.validar_cbo_completa(codigo_cbo_atual)
+        
+        if validacao_atual[&quot;status&quot;] == &quot;INV&Aacute;LIDA&quot;:
+            return {
+                &quot;status&quot;: &quot;CBO_ATUAL_INVALIDA&quot;,
+                &quot;sugestoes&quot;: []
+            }
+        
+        # Pesquisar por palavras-chave da descri&ccedil;&atilde;o
+        palavras = descricao_funcao_real.lower().split()
+        sugestoes = []
+        
+        for palavra in palavras:
+            if len(palavra) &gt; 3:  # Ignorar palavras muito curtas
+                resultado = self.pesquisar_por_palavra_chave(palavra)
+                for r in resultado[&quot;resultados&quot;]:
+                    if r[&quot;codigo&quot;] != codigo_cbo_atual:
+                        sugestoes.append(r)
+        
+        # Remover duplicatas
+        sugestoes_unicas = []
+        codigos_vistos = set()
+        for s in sugestoes:
+            if s[&quot;codigo&quot;] not in codigos_vistos:
+                sugestoes_unicas.append(s)
+                codigos_vistos.add(s[&quot;codigo&quot;])
+        
+        return {
+            &quot;cbo_atual&quot;: codigo_cbo_atual,
+            &quot;descricao_atual&quot;: validacao_atual[&quot;descricao&quot;],
+            &quot;descricao_funcao_real&quot;: descricao_funcao_real,
+            &quot;total_sugestoes&quot;: len(sugestoes_unicas),
+            &quot;sugestoes&quot;: sugestoes_unicas[:10],  # Limitar a 10 sugest&otilde;es
+            &quot;observacao&quot;: &quot;Verifique a descri&ccedil;&atilde;o oficial de cada CBO sugerida no portal MTE antes de alterar.&quot;
+        }
+    
+    # ============================================================
+    # 6. INTEGRA&Ccedil;&Atilde;O COM eSOCIAL (S-2200)
+    # ============================================================
+    
+    def gerar_campo_esocial_s2200(self, codigo_cbo: str) -&gt; dict:
+        &quot;&quot;&quot;
+        Gera o campo codCBO para o evento S-2200 do eSocial.
+        &quot;&quot;&quot;
+        validacao = self.validar_cbo_completa(codigo_cbo)
+        
+        if validacao[&quot;status&quot;] == &quot;INV&Aacute;LIDA&quot;:
+            return {
+                &quot;status&quot;: &quot;ERRO&quot;,
+                &quot;mensagem&quot;: &quot;CBO inv&aacute;lida. Corrigir antes de transmitir ao eSocial.&quot;,
+                &quot;campo_codCBO&quot;: None
+            }
+        
+        return {
+            &quot;status&quot;: &quot;OK&quot;,
+            &quot;evento&quot;: &quot;S-2200&quot;,
+            &quot;campo&quot;: &quot;codCBO&quot;,
+            &quot;valor&quot;: validacao[&quot;codigo&quot;],
+            &quot;descricao&quot;: validacao[&quot;descricao&quot;],
+            &quot;tabela_referencia&quot;: &quot;Tabela 25 do eSocial&quot;,
+            &quot;prazo_transmissao&quot;: &quot;At&eacute; o dia 15 do m&ecirc;s subsequente &agrave; admiss&atilde;o&quot;,
+            &quot;fundamento&quot;: &quot;Manual do eSocial - Evento S-2200, campo codCBO&quot;
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorCBO_2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;TESTE 1: VALIDA&Ccedil;&Atilde;O DE FORMATO&quot;)
+print(&quot;=&quot; * 80)
+
+# C&oacute;digo v&aacute;lido
+val1 = motor.validar_formato(&quot;2522-10&quot;)
+print(f&quot;C&oacute;digo: {val1[&#39;codigo_original&#39;]}&quot;)
+print(f&quot;V&aacute;lido: {val1[&#39;valido&#39;]}&quot;)
+print(f&quot;Formatado: {val1[&#39;codigo_formatado&#39;]}&quot;)
+print(f&quot;N&iacute;vel: {val1[&#39;descricao_nivel&#39;]}&quot;)
+
+# C&oacute;digo inv&aacute;lido (5 d&iacute;gitos)
+val2 = motor.validar_formato(&quot;25221&quot;)
+print(f&quot;\nC&oacute;digo: {val2[&#39;codigo_original&#39;]}&quot;)
+print(f&quot;V&aacute;lido: {val2[&#39;valido&#39;]}&quot;)
+print(f&quot;Erro: {val2[&#39;erro&#39;]}&quot;)
+
+# C&oacute;digo inv&aacute;lido (com letras)
+val3 = motor.validar_formato(&quot;2522-A0&quot;)
+print(f&quot;\nC&oacute;digo: {val3[&#39;codigo_original&#39;]}&quot;)
+print(f&quot;V&aacute;lido: {val3[&#39;valido&#39;]}&quot;)
+print(f&quot;Erro: {val3[&#39;erro&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 2: PESQUISA POR PALAVRA-CHAVE&quot;)
+print(&quot;=&quot; * 80)
+
+pesquisa = motor.pesquisar_por_palavra_chave(&quot;desenvolvedor&quot;)
+print(f&quot;Termo: {pesquisa[&#39;termo_pesquisado&#39;]}&quot;)
+print(f&quot;Total de resultados: {pesquisa[&#39;total_resultados&#39;]}&quot;)
+for r in pesquisa[&#39;resultados&#39;]:
+    print(f&quot;  &rarr; {r[&#39;codigo&#39;]} - {r[&#39;descricao&#39;]} (Relev&acirc;ncia: {r[&#39;relevancia&#39;]})&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 3: VALIDA&Ccedil;&Atilde;O COMPLETA (CBO V&Aacute;LIDA COM RISCOS)&quot;)
+print(&quot;=&quot; * 80)
+
+val_completa = motor.validar_cbo_completa(&quot;7201-05&quot;)
+print(f&quot;Status: {val_completa[&#39;status&#39;]}&quot;)
+print(f&quot;C&oacute;digo: {val_completa[&#39;codigo&#39;]}&quot;)
+print(f&quot;Descri&ccedil;&atilde;o: {val_completa[&#39;descricao&#39;]}&quot;)
+print(f&quot;Fam&iacute;lia: {val_completa[&#39;familia&#39;]}&quot;)
+print(f&quot;Riscos ocupacionais: {val_completa[&#39;riscos_ocupacionais&#39;]}&quot;)
+print(f&quot;Est&aacute; na Tabela 25: {val_completa[&#39;eh_tabela_25_esocial&#39;]}&quot;)
+if val_completa[&#39;alertas&#39;]:
+    for alerta in val_completa[&#39;alertas&#39;]:
+        print(f&quot;  ⚠️ {alerta}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 4: VALIDA&Ccedil;&Atilde;O COMPLETA (CBO N&Atilde;O EXISTE)&quot;)
+print(&quot;=&quot; * 80)
+
+val_inexistente = motor.validar_cbo_completa(&quot;9999-99&quot;)
+print(f&quot;Status: {val_inexistente[&#39;status&#39;]}&quot;)
+for erro in val_inexistente[&#39;erros&#39;]:
+    print(f&quot;  ⚠️ {erro}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 5: VALIDA&Ccedil;&Atilde;O DE COMPATIBILIDADE CBO &times; CNAE&quot;)
+print(&quot;=&quot; * 80)
+
+compat = motor.validar_compatibilidade_cbo_cnae(&quot;5211-15&quot;, &quot;2599-3/00&quot;)
+print(f&quot;Status: {compat[&#39;status&#39;]}&quot;)
+print(f&quot;CBO: {compat[&#39;cbo&#39;]} - {compat[&#39;descricao_cbo&#39;]}&quot;)
+print(f&quot;CNAE: {compat[&#39;cnae&#39;]}&quot;)
+if compat[&#39;incompatibilidades&#39;]:
+    for inc in compat[&#39;incompatibilidades&#39;]:
+        print(f&quot;  ⚠️ {inc}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 6: SUGEST&Atilde;O DE CBO ALTERNATIVA&quot;)
+print(&quot;=&quot; * 80)
+
+sugestao = motor.sugerir_cbo_alternativa(&quot;4110-05&quot;, &quot;Desenvolvedor de software backend&quot;)
+print(f&quot;CBO atual: {sugestao[&#39;cbo_atual&#39;]} - {sugestao[&#39;descricao_atual&#39;]}&quot;)
+print(f&quot;Fun&ccedil;&atilde;o real: {sugestao[&#39;descricao_funcao_real&#39;]}&quot;)
+print(f&quot;Total de sugest&otilde;es: {sugestao[&#39;total_sugestoes&#39;]}&quot;)
+for s in sugestao[&#39;sugestoes&#39;][:5]:
+    print(f&quot;  &rarr; {s[&#39;codigo&#39;]} - {s[&#39;descricao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 7: INTEGRA&Ccedil;&Atilde;O COM eSOCIAL (S-2200)&quot;)
+print(&quot;=&quot; * 80)
+
+esocial = motor.gerar_campo_esocial_s2200(&quot;2124-10&quot;)
+print(f&quot;Status: {esocial[&#39;status&#39;]}&quot;)
+print(f&quot;Evento: {esocial[&#39;evento&#39;]}&quot;)
+print(f&quot;Campo: {esocial[&#39;campo&#39;]}&quot;)
+print(f&quot;Valor: {esocial[&#39;valor&#39;]}&quot;)
+print(f&quot;Descri&ccedil;&atilde;o: {esocial[&#39;descricao&#39;]}&quot;)
+print(f&quot;Tabela: {esocial[&#39;tabela_referencia&#39;]}&quot;)</code></pre>
+		<h2>
+			8. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>C&oacute;digo CBO inv&aacute;lido ou inexistente</strong></td>
+					<td>
+						Validar formato (6 d&iacute;gitos) e exist&ecirc;ncia na Tabela 25 do eSocial antes de salvar.</td>
+					<td>
+						Rejei&ccedil;&atilde;o do evento S-2200; autua&ccedil;&atilde;o do MTE.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CBO incompat&iacute;vel com a fun&ccedil;&atilde;o real</strong></td>
+					<td>
+						Permitir que o RH descreva a fun&ccedil;&atilde;o e o sistema sugira CBOs compat&iacute;veis.</td>
+					<td>
+						Desvio de fun&ccedil;&atilde;o; diferen&ccedil;as salariais; equipara&ccedil;&atilde;o salarial.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CBO gen&eacute;rica para fun&ccedil;&atilde;o t&eacute;cnica</strong></td>
+					<td>
+						Alertar quando o usu&aacute;rio selecionar CBOs gen&eacute;ricas (4110-05, 7842-05, etc.).</td>
+					<td>
+						Perda de direitos espec&iacute;ficos da categoria (piso, adicionais).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CBO n&atilde;o reflete riscos ocupacionais</strong></td>
+					<td>
+						Cruzar CBO com PGR/S-2240. Se h&aacute; riscos, validar se a CBO os contempla.</td>
+					<td>
+						Perda de direito &agrave; aposentadoria especial; a&ccedil;&atilde;o regressiva do INSS.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CBO incompat&iacute;vel com CNAE (alerta)</strong></td>
+					<td>
+						Validar compatibilidade CBO &times; CNAE e alertar sobre potenciais inconsist&ecirc;ncias.</td>
+					<td>
+						Autua&ccedil;&atilde;o por recolhimento indevido de RAT/FAP.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CBO desatualizada</strong></td>
+					<td>
+						Manter base local sincronizada com Tabela 25 do eSocial (atualiza&ccedil;&otilde;es peri&oacute;dicas).</td>
+					<td>
+						Rejei&ccedil;&atilde;o no eSocial; nulidade do registro.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CBO duplicada para o mesmo empregado</strong></td>
+					<td>
+						Bloquear cadastro de m&uacute;ltiplas CBOs ativas para o mesmo empregado no mesmo v&iacute;nculo.</td>
+					<td>
+						Inconsist&ecirc;ncia fiscal; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CBO n&atilde;o documentada no contrato</strong></td>
+					<td>
+						Exigir que a CBO conste no contrato de trabalho e na CTPS Digital.</td>
+					<td>
+						Dificuldade de defesa em a&ccedil;&atilde;o trabalhista; presun&ccedil;&atilde;o contra o empregador.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			9. Fluxograma Decis&oacute;rio: Cadastro de CBO no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Cadastro de Novo Empregado ou Altera&ccedil;&atilde;o de Fun&ccedil;&atilde;o
+│
+├─► 1. Identificar a Fun&ccedil;&atilde;o Real:
+│   └─► RH descreve as atividades principais do trabalhador (n&atilde;o apenas o nome do cargo).
+│
+├─► 2. Pesquisar CBOs Compat&iacute;veis:
+│   │
+│   ├─► Usar palavras-chave da descri&ccedil;&atilde;o
+│   ├─► Consultar portal MTE e Tabela 25 do eSocial
+│   └─► Listar 3-5 CBOs candidatas
+│
+├─► 3. Validar Cada CBO Candidata:
+│   │
+│   ├─► Formato v&aacute;lido? (6 d&iacute;gitos)
+│   ├─► Existe na Tabela 25 do eSocial?
+│   ├─► Est&aacute; na base local atualizada?
+│   ├─► &Eacute; gen&eacute;rica demais? (alertar se for)
+│   └─► Reflete os riscos ocupacionais? (cruzar com PGR)
+│
+├─► 4. Validar Compatibilidade com CNAE:
+│   │
+│   ├─► A CBO &eacute; compat&iacute;vel com o CNAE da empresa?
+│   │   ├─► SIM &rarr; Prosseguir
+│   │   └─► N&Atilde;O &rarr; Alertar, mas permitir (pode ser fun&ccedil;&atilde;o de suporte)
+│   │
+│   └─► Documentar o motivo da escolha
+│
+├─► 5. Selecionar a CBO Definitiva:
+│   │
+│   ├─► Escolher a CBO mais espec&iacute;fica e compat&iacute;vel
+│   ├─► Registrar no sistema:
+│   │   ├─► C&oacute;digo CBO
+│   │   ├─► Descri&ccedil;&atilde;o oficial
+│   │   ├─► Data da sele&ccedil;&atilde;o
+│   │   ├─► Respons&aacute;vel pela escolha
+│   │   └─► Motivo da escolha
+│   └─► Anexar descri&ccedil;&atilde;o da fun&ccedil;&atilde;o real
+│
+├─► 6. Transmitir ao eSocial (S-2200):
+│   │
+│   ├─► Preencher campo codCBO com o c&oacute;digo validado
+│   ├─► Transmitir at&eacute; o dia 15 do m&ecirc;s subsequente &agrave; admiss&atilde;o
+│   └─► Armazenar recibo de processamento
+│
+├─► 7. Monitoramento Cont&iacute;nuo:
+│   │
+│   ├─► Alertas de mudan&ccedil;as na fun&ccedil;&atilde;o (promover, transferir)
+│   ├─► Alertas de atualiza&ccedil;&otilde;es da Tabela 25
+│   ├─► Alertas de incompatibilidade com PGR atualizado
+│   └─► Auditoria peri&oacute;dica de CBOs gen&eacute;ricas
+│
+└─► FIM: CBO cadastrada e transmitida corretamente</code></pre>
+		<h2>
+			10. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>Portaria MTE n&ordm; 397/2002:</strong> Institui a CBO.</li>
+			<li>
+				<strong>Portaria MTE n&ordm; 1.193/2023:</strong> Atualiza a CBO com novas ocupa&ccedil;&otilde;es.</li>
+			<li>
+				<strong>Decreto n&ordm; 3.048/1999:</strong> Vincula CBO &agrave; aposentadoria especial.</li>
+			<li>
+				<strong>IN RFB n&ordm; 2.110/2022:</strong> Uso da CBO para RAT/FAP.</li>
+			<li>
+				<strong>Manual do eSocial (MOS):</strong> Tabela 25 (CBOs v&aacute;lidas).</li>
+			<li>
+				<strong>Lei n&ordm; 13.467/2017 (Reforma Trabalhista):</strong> Art. 456, par&aacute;grafo &uacute;nico.</li>
+			<li>
+				<strong>CLT (Art. 461):</strong> Equipara&ccedil;&atilde;o salarial (identidade de fun&ccedil;&atilde;o via CBO).</li>
+		</ul>
+		<h2>
+			11. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Portal CBO (MTE)</td>
+					<td>
+						https://cbo.mte.gov.br/</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Tabela 25 (CBOs V&aacute;lidas)</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/tabelas</td>
+				</tr>
+				<tr>
+					<td>
+						Portal Gov.br (Trabalho e Emprego)</td>
+					<td>
+						https://www.gov.br/trabalho-e-emprego/</td>
+				</tr>
+				<tr>
+					<td>
+						Portaria MTE 397/2002</td>
+					<td>
+						Consultar no DOU ou portal MTE</td>
+				</tr>
+				<tr>
+					<td>
+						Portaria MTE 1.193/2023</td>
+					<td>
+						Consultar no DOU ou portal MTE</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			12. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		
+			<p>
+				A CBO &eacute; muito mais do que um simples c&oacute;digo num&eacute;rico: &eacute; a <strong>espinha dorsal da identifica&ccedil;&atilde;o ocupacional</strong> no Brasil. Um CBO incorreto ou mal escolhido pode gerar uma cascata de problemas: rejei&ccedil;&atilde;o no eSocial, autua&ccedil;&atilde;o do MTE, perda de direitos previdenci&aacute;rios (aposentadoria especial), passivo trabalhista (equipara&ccedil;&atilde;o salarial) e recolhimento indevido de RAT/FAP.</p>
+			<p>
+				Para o ERP SaaS, recomenda-se:</p>
+			<ol>
+				<li>
+					<strong>Valida&ccedil;&atilde;o autom&aacute;tica:</strong> Bloquear c&oacute;digos CBO inv&aacute;lidos (formato, exist&ecirc;ncia na Tabela 25).</li>
+				<li>
+					<strong>Pesquisa inteligente:</strong> Permitir busca por palavras-chave com sugest&otilde;es autom&aacute;ticas.</li>
+				<li>
+					<strong>Alertas de CBOs gen&eacute;ricas:</strong> Sinalizar quando o usu&aacute;rio selecionar CBOs muito amplas.</li>
+				<li>
+					<strong>Cruzamento com PGR:</strong> Validar se a CBO reflete os riscos ocupacionais declarados.</li>
+				<li>
+					<strong>Compatibilidade CBO &times; CNAE:</strong> Alertar sobre potenciais inconsist&ecirc;ncias.</li>
+				<li>
+					<strong>Sincroniza&ccedil;&atilde;o com Tabela 25:</strong> Manter base local atualizada com as &uacute;ltimas atualiza&ccedil;&otilde;es do eSocial.</li>
+				<li>
+					<strong>Documenta&ccedil;&atilde;o da escolha:</strong> Registrar o motivo da sele&ccedil;&atilde;o da CBO para fins de auditoria.</li>
+				<li>
+					<strong>Integra&ccedil;&atilde;o com eSocial:</strong> Transmitir automaticamente o campo codCBO no S-2200.</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina a gest&atilde;o de CBO entrega ao cliente n&atilde;o apenas conformidade legal, mas tamb&eacute;m <strong>prote&ccedil;&atilde;o contra passivos trabalhistas, previdenci&aacute;rios e fiscais</strong>. Esse &eacute; um dos servi&ccedil;os de maior valor agregado que um ERP SaaS pode oferecer.</p>
+		
+		<h2>
+			13. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>CBO:&nbsp;</strong>Classifica&ccedil;&atilde;o Brasileira de Ocupa&ccedil;&otilde;es. Sistema oficial de codifica&ccedil;&atilde;o das ocupa&ccedil;&otilde;es do mercado de trabalho.</dt>
+			<dt>
+				<strong>CNAE:&nbsp;</strong>Classifica&ccedil;&atilde;o Nacional de Atividades Econ&ocirc;micas. Codifica a atividade econ&ocirc;mica da empresa (n&atilde;o do trabalhador).</dt>
+			<dt>
+				<strong>Tabela 25 do eSocial:&nbsp;</strong>Lista oficial de CBOs v&aacute;lidas para transmiss&atilde;o ao eSocial. Atualizada periodicamente pelo governo.</dt>
+			<dt>
+				<strong>Grupo Principal:&nbsp;</strong>Primeiro n&iacute;vel hier&aacute;rquico da CBO (1 d&iacute;gito). Ex: &quot;2&quot; = Profissionais das ci&ecirc;ncias e das artes.</dt>
+			<dt>
+				<strong>Subgrupo:&nbsp;</strong>Segundo n&iacute;vel hier&aacute;rquico da CBO (2 d&iacute;gitos). Ex: &quot;25&quot; = Profissionais das ci&ecirc;ncias e das artes.</dt>
+			<dt>
+				<strong>Fam&iacute;lia Ocupacional:&nbsp;</strong>Terceiro n&iacute;vel hier&aacute;rquico da CBO (4 d&iacute;gitos). Ex: &quot;2522&quot; = Auditores, contadores e afins.</dt>
+			<dt>
+				<strong>Ocupa&ccedil;&atilde;o Espec&iacute;fica:&nbsp;</strong>Quarto n&iacute;vel hier&aacute;rquico da CBO (6 d&iacute;gitos). Ex: &quot;2522-10&quot; = Contador.</dt>
+			<dt>
+				<strong>Desvio de Fun&ccedil;&atilde;o:&nbsp;</strong>Ocorre quando o trabalhador exerce fun&ccedil;&atilde;o diferente da registrada na CTPS/CBO, com direito a diferen&ccedil;as salariais.</dt>
+			<dt>
+				<strong>Equipara&ccedil;&atilde;o Salarial:&nbsp;</strong>Direito do empregado a sal&aacute;rio igual ao de outro empregado com a mesma CBO, produtividade e tempo de servi&ccedil;o (Art. 461, CLT).</dt>
+			<dt>
+				<strong>Aposentadoria Especial:&nbsp;</strong>Benef&iacute;cio previdenci&aacute;rio para trabalhadores expostos a agentes nocivos por 15, 20 ou 25 anos. A CBO &eacute; um dos crit&eacute;rios de valida&ccedil;&atilde;o.</dt>
+			<dt>
+				<strong>PGR:&nbsp;</strong>Programa de Gerenciamento de Riscos (NR-01). Documento que identifica os riscos ocupacionais da empresa.</dt>
+			<dt>
+				<strong>S-2200 (eSocial):&nbsp;</strong>Evento de cadastramento inicial do v&iacute;nculo. Exige o campo codCBO.</dt>
+			<dt>
+				<strong>S-2240 (eSocial):&nbsp;</strong>Evento de condi&ccedil;&otilde;es ambientais do trabalho. Registra os agentes nocivos aos quais o trabalhador est&aacute; exposto.</dt>
+			<dt>
+				<strong>RAT/FAP:&nbsp;</strong>Risco Ambiental do Trabalho / Fator Acident&aacute;rio de Preven&ccedil;&atilde;o. Al&iacute;quota previdenci&aacute;ria vinculada ao CNAE, mas validada pela CBO.</dt>
+		</dl>
+		<h2>
+			14. Conclus&atilde;o</h2>
+		<p>
+			A CBO &eacute; uma ferramenta essencial para a correta identifica&ccedil;&atilde;o das ocupa&ccedil;&otilde;es no mercado de trabalho brasileiro. Seu uso adequado n&atilde;o &eacute; apenas uma obriga&ccedil;&atilde;o legal, mas uma estrat&eacute;gia de gest&atilde;o de riscos que protege a empresa, o trabalhador e a sociedade.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar a gest&atilde;o de CBO significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar rejei&ccedil;&otilde;es no eSocial</strong> (Tabela 25)</li>
+			<li>
+				<strong>Evitar autua&ccedil;&otilde;es do MTE</strong> por desvio de fun&ccedil;&atilde;o</li>
+			<li>
+				<strong>Garantir direitos previdenci&aacute;rios</strong> (aposentadoria especial)</li>
+			<li>
+				<strong>Evitar passivos trabalhistas</strong> (equipara&ccedil;&atilde;o salarial)</li>
+			<li>
+				<strong>Garantir conformidade fiscal</strong> (RAT/FAP)</li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ul>
+		
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas de qualquer porte, a parametriza&ccedil;&atilde;o do motor de CBO no ERP SaaS &eacute; um dos investimentos de maior retorno.</p>
+			<p>
+				Um sistema que</p>
+			<ul>
+				<li>
+					(i) valida c&oacute;digos CBO automaticamente,</li>
+				<li>
+					(ii) pesquisa por palavras-chave com sugest&otilde;es,</li>
+				<li>
+					(iii) alerta sobre CBOs gen&eacute;ricas,</li>
+				<li>
+					(iv) cruza com PGR e CNAE,</li>
+				<li>
+					(v) sincroniza com a Tabela 25 do eSocial, e</li>
+				<li>
+					(vi) transmite automaticamente o S-2200, transforma o contador em um verdadeiro <strong>guardi&atilde;o da conformidade ocupacional</strong>.</li>
+			</ul>
+			<p>
+				Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</p>
+		
+
+
+</div>
+
+{% endblock titudos %}

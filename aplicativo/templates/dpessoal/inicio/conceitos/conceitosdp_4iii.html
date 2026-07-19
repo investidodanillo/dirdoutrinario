@@ -1,0 +1,113 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h2>
+			7 Piso Salarial, Sal&aacute;rio Normativo e Teto de Contribui&ccedil;&atilde;o</h2>
+		<div>
+			<h2>
+				7. Fluxograma Decis&oacute;rio: Valida&ccedil;&atilde;o de Piso Salarial no ERP</h2>
+			<pre>
+<code>IN&Iacute;CIO: Processamento da Folha / Admiss&atilde;o / Rescis&atilde;o
+│
+├─► 1. Identificar Dados do Empregado:
+│   │
+│   ├─► Categoria profissional
+│   ├─► CNAE da empresa
+│   ├─► UF e munic&iacute;pio
+│   └─► Data de refer&ecirc;ncia (compet&ecirc;ncia)
+│
+├─► 2. Buscar Piso Aplic&aacute;vel (Hierarquia):
+│   │
+│   ├─► Existe CCT/ACT para a categoria + UF + munic&iacute;pio?
+│   │   ├─► SIM &rarr; Usar piso da CCT (se &ge; sal&aacute;rio m&iacute;nimo)
+│   │   └─► N&Atilde;O &rarr; Prosseguir
+│   │
+│   ├─► Existe piso estadual para a UF?
+│   │   ├─► SIM &rarr; Usar piso estadual (se &ge; sal&aacute;rio m&iacute;nimo)
+│   │   └─► N&Atilde;O &rarr; Prosseguir
+│   │
+│   └─► Usar sal&aacute;rio m&iacute;nimo nacional
+│
+├─► 3. Calcular Piso Proporcional (se admiss&atilde;o/rescis&atilde;o):
+│   │
+│   └─► Piso Proporcional = (Piso Mensal / Dias M&ecirc;s) &times; Dias Trabalhados
+│
+├─► 4. Validar Sal&aacute;rio Contratual:
+│   │
+│   ├─► Sal&aacute;rio Contratual &ge; Piso Proporcional?
+│   │   ├─► SIM &rarr; Prosseguir normalmente
+│   │   └─► N&Atilde;O &rarr; Alerta: &quot;Sal&aacute;rio abaixo do piso&quot;
+│   │
+│   └─► Calcular Total de Rendimentos [@45]
+│
+├─► 5. Aplicar C&oacute;digo [338] (Diferen&ccedil;a Garantia M&iacute;nima):
+│   │
+│   ├─► Total Rendimentos [@45] &lt; Garantia M&iacute;nima [@192]?
+│   │   ├─► SIM &rarr; C&oacute;digo [338] = [@192] - [@45]
+│   │   │   └─► Gerar rubrica [338] com a diferen&ccedil;a
+│   │   └─► N&Atilde;O &rarr; C&oacute;digo [338] = 0
+│   │       └─► N&atilde;o gerar rubrica [338]
+│   │
+│   └─► Sal&aacute;rio Final = Total Rendimentos + C&oacute;digo [338]
+│
+├─► 6. Gerar Rubricas na Folha:
+│   │
+│   ├─► Rubrica [1]: Sal&aacute;rio Contratual
+│   ├─► Rubrica [338]: Diferen&ccedil;a Garantia M&iacute;nima (se aplic&aacute;vel)
+│   └─► Demais rubricas conforme folha normal
+│
+├─► 7. Alertas e Notifica&ccedil;&otilde;es:
+│   │
+│   ├─► CCT pr&oacute;xima do vencimento? &rarr; Alertar DP
+│   ├─► Sal&aacute;rio abaixo do piso? &rarr; Alertar DP para corre&ccedil;&atilde;o
+│   └─► C&oacute;digo [338] aplicado? &rarr; Registrar em log de auditoria
+│
+└─► FIM: Piso salarial validado e aplicado corretamente</code></pre>
+		</div>
+		<h2>
+			10. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<blockquote>
+			<p>
+				O piso salarial &eacute; uma das fontes mais comuns de passivo trabalhista em empresas que n&atilde;o acompanham as atualiza&ccedil;&otilde;es das CCTs ap&oacute;s a data-base. A planilha &quot;Rela&ccedil;&atilde;o de Eventos.xlsx&quot; oferece uma solu&ccedil;&atilde;o elegante com o <strong>c&oacute;digo [338] - Diferen&ccedil;a Garantia M&iacute;nima</strong>, que calcula automaticamente a diferen&ccedil;a quando o empregado recebe abaixo do piso.</p>
+			<p>
+				Para o ERP SaaS, recomenda-se:</p>
+			<ol>
+				<li>
+					<strong>Cadastrar base de dados de CCTs</strong> com vig&ecirc;ncia, categoria, UF e munic&iacute;pio.</li>
+				<li>
+					<strong>Implementar hierarquia de pisos</strong>: CCT &gt; Estadual &gt; M&iacute;nimo Nacional.</li>
+				<li>
+					<strong>Implementar c&oacute;digo [338]</strong> automaticamente para garantir piso m&iacute;nimo.</li>
+				<li>
+					<strong>Calcular piso proporcional</strong> em admiss&otilde;es e rescis&otilde;es.</li>
+				<li>
+					<strong>Alertar sobre CCTs desatualizadas</strong> ap&oacute;s data-base.</li>
+				<li>
+					<strong>Validar que piso CCT &ge; sal&aacute;rio m&iacute;nimo</strong> (CF/88 Art. 7&ordm; IV).</li>
+				<li>
+					<strong>Mapear CNAE &rarr; Categoria &rarr; CCT aplic&aacute;vel.</strong></li>
+				<li>
+					<strong>Usar precis&atilde;o decimal absoluta</strong> (<code>Decimal</code> do Python).</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina essa engenharia entrega ao cliente n&atilde;o apenas uma folha correta, mas uma blindagem contra diferen&ccedil;as salariais retroativas que podem chegar a milh&otilde;es de reais em a&ccedil;&otilde;es coletivas.</p>
+		</blockquote>
+
+
+</div>
+
+{% endblock titudos %}

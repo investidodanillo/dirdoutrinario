@@ -1,0 +1,1103 @@
+{% extends 'dpessoal/inicio/mensais/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+    <h1>INSS 2026: Cálculo Progressivo, Parcela a Deduzir, Base de Cálculo por Rubrica, Teto e Motor de Cálculo Completo para ERP SaaS</h1>
+
+    <blockquote>
+        <p><strong>Nota Técnica Multidisciplinar (Previdenciária, Trabalhista e Engenharia de Software):</strong> O cálculo do INSS em 2026 exige domínio de três pilares: (i) <strong>sistema progressivo por faixas</strong> (alíquotas de 7,5% a 14% aplicadas escalonadamente); (ii) <strong>composição da base de cálculo</strong> (identificação precisa de rubricas com e sem incidência, conforme a relação de eventos do ERP); e (iii) <strong>teto de contribuição</strong> (R$ 8.475,55 de base máxima, resultando em desconto máximo de R$ 988,07 para celetistas e R$ 932,31 para pró-labore/autônomos). Para o ERP SaaS, o motor deve implementar tanto o cálculo progressivo puro (faixa a faixa) quanto o cálculo simplificado (alíquota da faixa × base - parcela a deduzir), garantindo precisão decimal absoluta com <code>Decimal</code> do Python. Um erro na identificação de rubricas incidentes ou no teto gera passivo previdenciário com multa de 75% a 225%.</p>
+    </blockquote>
+
+    <h2>1. Conceito e Base Legal</h2>
+    
+    <h3>1.1. O que é o INSS?</h3>
+    <p>O <strong>Instituto Nacional do Seguro Social (INSS)</strong> é a autarquia federal responsável pela gestão do Regime Geral de Previdência Social (RGPS). A contribuição do empregado é retida na fonte pela empresa (responsável tributária) e recolhida mensalmente via DCTFWeb.</p>
+
+    <h3>1.2. Fundamentação Legal</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Norma</th>
+                <th>Dispositivo</th>
+                <th>Conteúdo Principal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>CF/88</strong></td>
+                <td>Art. 195, II</td>
+                <td>Base constitucional da contribuição previdenciária</td>
+            </tr>
+            <tr>
+                <td><strong>Lei 8.212/1991</strong></td>
+                <td>Arts. 20 a 28</td>
+                <td>Custeio da seguridade social (alíquotas, base de cálculo, teto)</td>
+            </tr>
+            <tr>
+                <td><strong>Decreto 3.048/1999</strong></td>
+                <td>Arts. 198 a 230</td>
+                <td>Regulamento da Previdência Social (RPS)</td>
+            </tr>
+            <tr>
+                <td><strong>Portaria Interministerial MPS/MF nº 13/2026</strong></td>
+                <td>Texto integral</td>
+                <td>Tabela de faixas, alíquotas e teto vigente em 2026</td>
+            </tr>
+            <tr>
+                <td><strong>EC 103/2019</strong></td>
+                <td>Art. 195, §14, CF</td>
+                <td>Reforma da Previdência (alíquotas progressivas)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Estrutura de Faixas e Alíquotas (2026)</h2>
+    
+    <h3>2.1. Tabela Progressiva Oficial</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Faixa</th>
+                <th>Base de Contribuição (R$)</th>
+                <th>Alíquota</th>
+                <th>Parcela a Deduzir (R$)</th>
+                <th>Contribuição Máxima na Faixa</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1ª</strong></td>
+                <td>Até R$ 1.621,00</td>
+                <td>7,5%</td>
+                <td>R$ 0,00</td>
+                <td>R$ 121,58</td>
+            </tr>
+            <tr>
+                <td><strong>2ª</strong></td>
+                <td>De R$ 1.621,01 até R$ 2.902,84</td>
+                <td>9,0%</td>
+                <td>R$ 24,32</td>
+                <td>R$ 137,73</td>
+            </tr>
+            <tr>
+                <td><strong>3ª</strong></td>
+                <td>De R$ 2.902,85 até R$ 4.354,27</td>
+                <td>12,0%</td>
+                <td>R$ 111,41</td>
+                <td>R$ 173,97</td>
+            </tr>
+            <tr>
+                <td><strong>4ª</strong></td>
+                <td>De R$ 4.354,28 até R$ 8.475,55</td>
+                <td>14,0%</td>
+                <td>R$ 198,49</td>
+                <td>R$ 576,98</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.2. Tetos de Contribuição (2026)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Categoria</th>
+                <th>Base Máxima</th>
+                <th>Desconto Máximo</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Empregado celetista</strong></td>
+                <td>R$ 8.475,55</td>
+                <td><strong>R$ 988,07</strong></td>
+                <td>Art. 28, §3º, Lei 8.212/91</td>
+            </tr>
+            <tr>
+                <td><strong>Empregado doméstico</strong></td>
+                <td>R$ 8.475,55</td>
+                <td><strong>R$ 988,07</strong></td>
+                <td>Mesma regra do celetista</td>
+            </tr>
+            <tr>
+                <td><strong>Trabalhador avulso</strong></td>
+                <td>R$ 8.475,55</td>
+                <td><strong>R$ 988,07</strong></td>
+                <td>Mesma regra do celetista</td>
+            </tr>
+            <tr>
+                <td><strong>Pró-labore / Autônomo</strong></td>
+                <td>R$ 8.475,55</td>
+                <td><strong>R$ 932,31</strong></td>
+                <td>Alíquota efetiva máxima de 11% (plano simplificado)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <blockquote>
+        <p><strong>⚠️ ATENÇÃO TÉCNICA:</strong> Há uma pequena divergência entre o cálculo matemático (8.475,55 × 14% - 198,49 = R$ 988,09) e o teto oficial publicado (R$ 988,07). Essa diferença de R$ 0,02 ocorre porque o teto oficial é calculado considerando a soma exata das contribuições máximas de cada faixa (121,58 + 137,73 + 173,97 + 554,79 = R$ 988,07), e não pela fórmula simplificada. O ERP deve usar o <strong>teto oficial de R$ 988,07</strong> como limite máximo, não o resultado da fórmula.</p>
+    </blockquote>
+
+    <h2>3. Métodos de Cálculo: Progressivo vs. Simplificado</h2>
+    
+    <h3>3.1. Método 1: Cálculo Progressivo Puro (Faixa a Faixa)</h3>
+    <p>Aplica-se a alíquota de cada faixa apenas sobre a parcela da base que está dentro dela:</p>
+    <pre><code>Exemplo: Base = R$ 3.000,00
+
+Faixa 1: 1.621,00 × 7,5% = R$ 121,58
+Faixa 2: (2.902,84 - 1.621,00) × 9% = 1.281,84 × 9% = R$ 115,37
+Faixa 3: (3.000,00 - 2.902,84) × 12% = 97,16 × 12% = R$ 11,66
+
+Total INSS = 121,58 + 115,37 + 11,66 = R$ 248,61</code></pre>
+
+    <h3>3.2. Método 2: Cálculo Simplificado (Alíquota da Faixa - Parcela a Deduzir)</h3>
+    <p>Aplica-se a alíquota da faixa onde a base se encontra e subtrai-se a parcela a deduzir correspondente:</p>
+    <pre><code>Exemplo: Base = R$ 3.000,00 (está na 3ª faixa)
+
+INSS = (3.000,00 × 12%) - 111,41
+INSS = 360,00 - 111,41
+INSS = R$ 248,59
+
+Alíquota efetiva = 248,59 / 3.000,00 = 8,29%</code></pre>
+
+    <h3>3.3. Comparação dos Métodos</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspecto</th>
+                <th>Progressivo Puro</th>
+                <th>Simplificado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Precisão</strong></td>
+                <td>Máxima (sem arredondamentos intermediários)</td>
+                <td>Alta (pode variar 1 ou 2 centavos)</td>
+            </tr>
+            <tr>
+                <td><strong>Complexidade</strong></td>
+                <td>Maior (requer loops e condicionais)</td>
+                <td>Menor (fórmula direta)</td>
+            </tr>
+            <tr>
+                <td><strong>Uso recomendado</strong></td>
+                <td>Motor de cálculo interno do ERP</td>
+                <td>Conferência manual e holerite</td>
+            </tr>
+            <tr>
+                <td><strong>Resultado para R$ 3.000,00</strong></td>
+                <td>R$ 248,61</td>
+                <td>R$ 248,59</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <blockquote>
+        <p><strong>Recomendação para o ERP:</strong> Implementar o <strong>método progressivo puro</strong> como motor principal (maior precisão), e oferecer o método simplificado como opção de conferência. A diferença de centavos é irrelevante para o empregado, mas em massa (milhares de empregados × 12 meses × 5 anos) pode gerar divergências na DCTFWeb.</p>
+    </blockquote>
+
+    <h2>4. Composição da Base de Cálculo: Rubricas com e sem Incidência</h2>
+    
+    <h3>4.1. Rubricas COM Incidência no INSS (Integram a Base)</h3>
+    <p>Conforme a relação de eventos do ERP (códigos entre colchetes referem-se ao arquivo <code>Relacao de Eventos.xlsx</code>):</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Rubrica</th>
+                <th>Código ERP</th>
+                <th>Incidência</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Salário base</strong></td>
+                <td>[1]</td>
+                <td>SIM</td>
+                <td>Base principal da contribuição</td>
+            </tr>
+            <tr>
+                <td><strong>Pro-labore</strong></td>
+                <td>[3]</td>
+                <td>SIM</td>
+                <td>Remuneração de sócio-administrador</td>
+            </tr>
+            <tr>
+                <td><strong>Hora extra 20% a 200%</strong></td>
+                <td>[4] a [9], [257], [258]</td>
+                <td>SIM</td>
+                <td>Todos os percentuais de HE incidem</td>
+            </tr>
+            <tr>
+                <td><strong>DSR sobre variáveis</strong></td>
+                <td>[10], [297], [337], [341]</td>
+                <td>SIM</td>
+                <td>DSR sobre HE, adicional noturno, comissões</td>
+            </tr>
+            <tr>
+                <td><strong>Adicional noturno 20%</strong></td>
+                <td>[15]</td>
+                <td>SIM</td>
+                <td>Inclui DSR sobre adicional noturno</td>
+            </tr>
+            <tr>
+                <td><strong>Adicional de insalubridade</strong></td>
+                <td>[27]</td>
+                <td>SIM</td>
+                <td>Percentual sobre salário mínimo ou base</td>
+            </tr>
+            <tr>
+                <td><strong>Adicional de periculosidade</strong></td>
+                <td>[28]</td>
+                <td>SIM</td>
+                <td>30% sobre salário base</td>
+            </tr>
+            <tr>
+                <td><strong>Comissões</strong></td>
+                <td>[31]</td>
+                <td>SIM</td>
+                <td>Inclui DSR sobre comissões</td>
+            </tr>
+            <tr>
+                <td><strong>Gratificações</strong></td>
+                <td>[35]</td>
+                <td>SIM</td>
+                <td>Gratificações habituais</td>
+            </tr>
+            <tr>
+                <td><strong>Férias (gozadas)</strong></td>
+                <td>[20]</td>
+                <td>SIM</td>
+                <td>Férias gozadas no mês (INSS separado)</td>
+            </tr>
+            <tr>
+                <td><strong>1/3 de férias</strong></td>
+                <td>[21]</td>
+                <td>SIM</td>
+                <td>Integra base do INSS</td>
+            </tr>
+            <tr>
+                <td><strong>Saldo de salário</strong></td>
+                <td>[42]</td>
+                <td>SIM</td>
+                <td>Dias trabalhados no mês</td>
+            </tr>
+            <tr>
+                <td><strong>Aviso prévio (trabalhado)</strong></td>
+                <td>[25]</td>
+                <td>SIM</td>
+                <td>Aviso prévio trabalhado</td>
+            </tr>
+            <tr>
+                <td><strong>Anuênio, biênio, triênio, quinquênio</strong></td>
+                <td>[199] a [202]</td>
+                <td>SIM</td>
+                <td>Adicionais por tempo de serviço</td>
+            </tr>
+            <tr>
+                <td><strong>Salário maternidade</strong></td>
+                <td>[16]</td>
+                <td>SIM</td>
+                <td>Base do INSS (mas empresa pode compensar)</td>
+            </tr>
+            <tr>
+                <td><strong>13º salário</strong></td>
+                <td>[14], [241]</td>
+                <td>SIM</td>
+                <td>INSS calculado separadamente sobre 13º</td>
+            </tr>
+            <tr>
+                <td><strong>Diferença de acordo/convenção</strong></td>
+                <td>[286]</td>
+                <td>SIM</td>
+                <td>Retroativos de CCT</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.2. Rubricas SEM Incidência no INSS (Não Integram a Base)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Rubrica</th>
+                <th>Código ERP</th>
+                <th>Incidência</th>
+                <th>Base Legal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Salário família</strong></td>
+                <td>[11], [260]</td>
+                <td>NÃO</td>
+                <td>Natureza assistencial</td>
+            </tr>
+            <tr>
+                <td><strong>Ajuda de custo</strong></td>
+                <td>-</td>
+                <td>NÃO</td>
+                <td>Art. 457, §2º, CLT</td>
+            </tr>
+            <tr>
+                <td><strong>Vale-transporte</strong></td>
+                <td>[87]</td>
+                <td>NÃO</td>
+                <td>Lei 7.418/85 (quando dentro da lei)</td>
+            </tr>
+            <tr>
+                <td><strong>Diárias de viagem (até 50% do salário)</strong></td>
+                <td>-</td>
+                <td>NÃO</td>
+                <td>Art. 457, §2º, CLT</td>
+            </tr>
+            <tr>
+                <td><strong>Prêmios (liberalidade/desempenho superior)</strong></td>
+                <td>-</td>
+                <td>NÃO</td>
+                <td>Art. 457, §4º, CLT (pós-Reforma 2017)</td>
+            </tr>
+            <tr>
+                <td><strong>PLR (Participação nos Lucros)</strong></td>
+                <td>[100]</td>
+                <td>NÃO</td>
+                <td>Lei 10.101/2000</td>
+            </tr>
+            <tr>
+                <td><strong>Indenizações trabalhistas</strong></td>
+                <td>[41], [43], [44]</td>
+                <td>NÃO</td>
+                <td>Natureza indenizatória</td>
+            </tr>
+            <tr>
+                <td><strong>Aviso prévio indenizado</strong></td>
+                <td>[37]</td>
+                <td>NÃO</td>
+                <td>Súmula 305 TST (mas gera FGTS)</td>
+            </tr>
+            <tr>
+                <td><strong>Férias indenizadas (não gozadas)</strong></td>
+                <td>[24]</td>
+                <td>NÃO</td>
+                <td>Súmula 386 TST</td>
+            </tr>
+            <tr>
+                <td><strong>13º salário indenizado (rescisão)</strong></td>
+                <td>[32]</td>
+                <td>NÃO</td>
+                <td>Natureza indenizatória</td>
+            </tr>
+            <tr>
+                <td><strong>Abono pecuniário (venda de 1/3 de férias)</strong></td>
+                <td>[22], [23]</td>
+                <td>NÃO</td>
+                <td>Súmula 136 TST</td>
+            </tr>
+            <tr>
+                <td><strong>Plano de saúde</strong></td>
+                <td>[101], [344], [345]</td>
+                <td>NÃO</td>
+                <td>Benefício in natura (quando custeado pelo empregador)</td>
+            </tr>
+            <tr>
+                <td><strong>Auxílio-creche/reembolso creche</strong></td>
+                <td>-</td>
+                <td>NÃO</td>
+                <td>Art. 28, §9º, 'c', Lei 8.212/91 (até limite)</td>
+            </tr>
+            <tr>
+                <td><strong>Bolsa estágio</strong></td>
+                <td>[284], [335]</td>
+                <td>NÃO</td>
+                <td>Lei 11.788/2008</td>
+            </tr>
+            <tr>
+                <td><strong>FGTS</strong></td>
+                <td>[55]</td>
+                <td>NÃO</td>
+                <td>Depósito, não remuneração</td>
+            </tr>
+            <tr>
+                <td><strong>Multa 40% FGTS</strong></td>
+                <td>[40]</td>
+                <td>NÃO</td>
+                <td>Natureza indenizatória</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.3. Rubricas com Regras Especiais</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Rubrica</th>
+                <th>Código ERP</th>
+                <th>Regra Especial</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Adiantamento salarial</strong></td>
+                <td>[17]</td>
+                <td>NÃO incide INSS isoladamente. O INSS é calculado sobre o salário integral no fechamento, e o adiantamento é compensado como "valor já pago".</td>
+            </tr>
+            <tr>
+                <td><strong>Adiantamento do 13º</strong></td>
+                <td>[12], [13]</td>
+                <td>NÃO incide INSS na 1ª parcela. O INSS é calculado apenas na 2ª parcela (fechamento do 13º).</td>
+            </tr>
+            <tr>
+                <td><strong>Férias (gozadas no mês)</strong></td>
+                <td>[20], [21]</td>
+                <td>INSS calculado SEPARADAMENTE sobre férias (não soma com folha do mês). Ver códigos [84], [85], [251].</td>
+            </tr>
+            <tr>
+                <td><strong>13º salário</strong></td>
+                <td>[14], [241]</td>
+                <td>INSS calculado SEPARADAMENTE sobre 13º (competência própria). Ver códigos [76], [106], [261].</td>
+            </tr>
+            <tr>
+                <td><strong>Auxílio-doença (15 primeiros dias)</strong></td>
+                <td>[312]</td>
+                <td>INCIDE INSS (a empresa desconta e recolhe). Após o 15º dia, o INSS é responsabilidade do INSS.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>5. Exemplos Práticos de Cálculo</h2>
+    
+    <h3>5.1. Exemplo 1: Salário Intermediário (R$ 3.000,00)</h3>
+    <p><strong>Dados:</strong></p>
+    <ul>
+        <li>Salário base: R$ 3.000,00</li>
+        <li>Base de cálculo: R$ 3.000,00 (sem outras verbas)</li>
+        <li>Faixa aplicável: 3ª (R$ 2.902,85 a R$ 4.354,27)</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Método</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Progressivo puro</strong></td>
+                <td>
+                    Faixa 1: 1.621,00 × 7,5% = 121,58<br>
+                    Faixa 2: 1.281,84 × 9% = 115,37<br>
+                    Faixa 3: 97,16 × 12% = 11,66
+                </td>
+                <td><strong>R$ 248,61</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Simplificado</strong></td>
+                <td>(3.000,00 × 12%) - 111,41</td>
+                <td><strong>R$ 248,59</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Alíquota efetiva</strong></td>
+                <td>248,61 / 3.000,00</td>
+                <td><strong>8,29%</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>5.2. Exemplo 2: Salário Acima do Teto (R$ 12.000,00)</h3>
+    <p><strong>Dados:</strong></p>
+    <ul>
+        <li>Salário base: R$ 12.000,00</li>
+        <li>Base de cálculo: R$ 8.475,55 (limitada ao teto)</li>
+        <li>Faixa aplicável: 4ª (R$ 4.354,28 a R$ 8.475,55)</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Método</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Progressivo puro</strong></td>
+                <td>
+                    Faixa 1: 1.621,00 × 7,5% = 121,58<br>
+                    Faixa 2: 1.281,84 × 9% = 115,37<br>
+                    Faixa 3: 1.451,43 × 12% = 174,17<br>
+                    Faixa 4: 4.121,28 × 14% = 576,98
+                </td>
+                <td><strong>R$ 988,10</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Simplificado</strong></td>
+                <td>(8.475,55 × 14%) - 198,49</td>
+                <td><strong>R$ 988,09</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Teto oficial</strong></td>
+                <td>Limite máximo publicado</td>
+                <td><strong>R$ 988,07</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <blockquote>
+        <p><strong>⚠️ IMPORTANTE:</strong> O ERP deve aplicar o <strong>teto oficial de R$ 988,07</strong> como limite máximo, independentemente do resultado da fórmula. Isso evita divergências de centavos na DCTFWeb.</p>
+    </blockquote>
+
+    <h3>5.3. Exemplo 3: Base com Múltiplas Rubricas</h3>
+    <p><strong>Dados:</strong></p>
+    <ul>
+        <li>Salário base [1]: R$ 3.000,00</li>
+        <li>Hora extra 50% [5]: R$ 400,00</li>
+        <li>DSR sobre HE [10]: R$ 61,54</li>
+        <li>Adicional noturno 20% [15]: R$ 200,00</li>
+        <li>Comissões [31]: R$ 500,00</li>
+        <li>Salário família [11]: R$ 67,54 (NÃO incide)</li>
+        <li>Vale-transporte [87]: R$ 180,00 (NÃO incide)</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Rubrica</th>
+                <th>Valor</th>
+                <th>Incidência INSS</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Salário base</td>
+                <td>R$ 3.000,00</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>Hora extra 50%</td>
+                <td>R$ 400,00</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>DSR sobre HE</td>
+                <td>R$ 61,54</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>Adicional noturno</td>
+                <td>R$ 200,00</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>Comissões</td>
+                <td>R$ 500,00</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td><strong>Total base INSS</strong></td>
+                <td><strong>R$ 4.161,54</strong></td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Salário família</td>
+                <td>R$ 67,54</td>
+                <td>NÃO</td>
+            </tr>
+            <tr>
+                <td>Vale-transporte</td>
+                <td>R$ 180,00</td>
+                <td>NÃO</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>Cálculo do INSS (base R$ 4.161,54):</strong></p>
+    <pre><code>Faixa 1: 1.621,00 × 7,5% = R$ 121,58
+Faixa 2: 1.281,84 × 9% = R$ 115,37
+Faixa 3: 1.258,70 × 12% = R$ 151,04
+
+Total INSS = R$ 387,99</code></pre>
+
+    <h2>6. Regras de Negócio para o ERP (Python/Django)</h2>
+    
+    <p>Abaixo, a implementação de um motor completo que suporta cálculo progressivo puro, cálculo simplificado, teto oficial e composição de base por rubrica.</p>
+
+    <pre><code># Motor Completo de Cálculo de INSS 2026 para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import List, Dict
+
+@dataclass
+class Rubrica:
+    """Estrutura para representar uma rubrica do holerite."""
+    codigo: int
+    descricao: str
+    valor: Decimal
+    incide_inss: bool
+    incide_fgts: bool
+    incide_irrf: bool
+    competencia: str  # 'FOLHA', 'FERIAS', 'DECIMO_TERCEIRO', 'RESCISAO'
+
+class MotorINSS_2026:
+    """Motor completo para cálculo de INSS 2026."""
+    
+    def __init__(self):
+        # Tabela progressiva 2026
+        self.tabelas = [
+            {"limite": Decimal('1621.00'), "aliquota": Decimal('0.075'), "deducao": Decimal('0')},
+            {"limite": Decimal('2902.84'), "aliquota": Decimal('0.09'), "deducao": Decimal('24.32')},
+            {"limite": Decimal('4354.27'), "aliquota": Decimal('0.12'), "deducao": Decimal('111.41')},
+            {"limite": Decimal('8475.55'), "aliquota": Decimal('0.14'), "deducao": Decimal('198.49')}
+        ]
+        
+        # Tetos oficiais 2026
+        self.teto_base = Decimal('8475.55')
+        self.teto_desconto_celetista = Decimal('988.07')
+        self.teto_desconto_pro_labor = Decimal('932.31')
+    
+    def calcular_progressivo_puro(self, base_calculo: Decimal, categoria: str = 'CELETISTA') -> dict:
+        """
+        Método 1: Cálculo progressivo puro (faixa a faixa).
+        Maior precisão, sem arredondamentos intermediários.
+        """
+        base = min(Decimal(str(base_calculo)), self.teto_base)
+        total_inss = Decimal('0')
+        base_restante = base
+        detalhamento = []
+        
+        limite_anterior = Decimal('0')
+        
+        for faixa in self.tabelas:
+            if base_restante <= 0:
+                break
+            
+            limite_faixa = faixa["limite"]
+            base_na_faixa = min(base_restante, limite_faixa - limite_anterior)
+            
+            if base_na_faixa <= 0:
+                continue
+            
+            valor_na_faixa = (base_na_faixa * faixa["aliquota"]).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+            total_inss += valor_na_faixa
+            
+            detalhamento.append({
+                "faixa": f"Acima de {limite_anterior} até {limite_faixa}",
+                "base_na_faixa": float(base_na_faixa),
+                "aliquota": float(faixa["aliquota"] * 100),
+                "valor": float(valor_na_faixa)
+            })
+            
+            base_restante -= base_na_faixa
+            limite_anterior = limite_faixa
+        
+        # Aplicar teto oficial
+        teto_aplicavel = self.teto_desconto_celetista if categoria == 'CELETISTA' else self.teto_desconto_pro_labor
+        total_inss = min(total_inss, teto_aplicavel)
+        
+        # Calcular alíquota efetiva
+        aliquota_efetiva = (total_inss / base * 100) if base > 0 else Decimal('0')
+        
+        return {
+            "base_calculo_original": float(base_calculo),
+            "base_calculo_limitada": float(base),
+            "teto_base_aplicado": float(self.teto_base),
+            "total_inss": float(total_inss.quantize(Decimal('0.01'))),
+            "teto_desconto_aplicado": float(teto_aplicavel),
+            "aliquota_efetiva": float(aliquota_efetiva.quantize(Decimal('0.01'))),
+            "detalhamento": detalhamento,
+            "metodo": "PROGRESSIVO_PURO"
+        }
+    
+    def calcular_simplificado(self, base_calculo: Decimal, categoria: str = 'CELETISTA') -> dict:
+        """
+        Método 2: Cálculo simplificado (alíquota da faixa - parcela a deduzir).
+        Mais rápido, pode variar 1-2 centavos do progressivo puro.
+        """
+        base = min(Decimal(str(base_calculo)), self.teto_base)
+        
+        # Identificar faixa aplicável
+        faixa_aplicavel = None
+        for faixa in self.tabelas:
+            if base <= faixa["limite"]:
+                faixa_aplicavel = faixa
+                break
+        
+        if not faixa_aplicavel:
+            return {"erro": "Base fora das faixas previstas"}
+        
+        # Calcular INSS
+        inss_bruto = (base * faixa_aplicavel["aliquota"]) - faixa_aplicavel["deducao"]
+        inss_bruto = max(inss_bruto, Decimal('0'))
+        
+        # Aplicar teto oficial
+        teto_aplicavel = self.teto_desconto_celetista if categoria == 'CELETISTA' else self.teto_desconto_pro_labor
+        inss_final = min(inss_bruto, teto_aplicavel)
+        
+        # Calcular alíquota efetiva
+        aliquota_efetiva = (inss_final / base * 100) if base > 0 else Decimal('0')
+        
+        return {
+            "base_calculo_original": float(base_calculo),
+            "base_calculo_limitada": float(base),
+            "faixa_aplicavel": f"Até {faixa_aplicavel['limite']}",
+            "aliquota_nominal": float(faixa_aplicavel["aliquota"] * 100),
+            "parcela_deduzir": float(faixa_aplicavel["deducao"]),
+            "total_inss": float(inss_final.quantize(Decimal('0.01'))),
+            "teto_desconto_aplicado": float(teto_aplicavel),
+            "aliquota_efetiva": float(aliquota_efetiva.quantize(Decimal('0.01'))),
+            "metodo": "SIMPLIFICADO"
+        }
+    
+    def compor_base_inss(self, rubricas: List[Rubrica], competencia: str) -> dict:
+        """
+        Compõe a base de cálculo do INSS a partir das rubricas do holerite.
+        Filtra rubricas com incidência e separa por competência (folha, férias, 13º).
+        """
+        base_inss = Decimal('0')
+        rubricas_incidentes = []
+        rubricas_nao_incidentes = []
+        
+        for rubrica in rubricas:
+            # Filtrar por competência
+            if rubrica.competencia != competencia:
+                continue
+            
+            if rubrica.incide_inss:
+                base_inss += rubrica.valor
+                rubricas_incidentes.append({
+                    "codigo": rubrica.codigo,
+                    "descricao": rubrica.descricao,
+                    "valor": float(rubrica.valor)
+                })
+            else:
+                rubricas_nao_incidentes.append({
+                    "codigo": rubrica.codigo,
+                    "descricao": rubrica.descricao,
+                    "valor": float(rubrica.valor)
+                })
+        
+        return {
+            "competencia": competencia,
+            "base_inss": float(base_inss.quantize(Decimal('0.01'))),
+            "rubricas_incidentes": rubricas_incidentes,
+            "rubricas_nao_incidentes": rubricas_nao_incidentes,
+            "total_rubricas_incidentes": len(rubricas_incidentes),
+            "total_rubricas_nao_incidentes": len(rubricas_nao_incidentes)
+        }
+    
+    def calcular_inss_completo(self, rubricas: List[Rubrica], competencia: str, 
+                                 categoria: str = 'CELETISTA', metodo: str = 'PROGRESSIVO_PURO') -> dict:
+        """
+        Motor completo: compõe base, calcula INSS e retorna resultado consolidado.
+        """
+        # 1. Compor base de cálculo
+        base_info = self.compor_base_inss(rubricas, competencia)
+        base = Decimal(str(base_info["base_inss"]))
+        
+        # 2. Calcular INSS
+        if metodo == 'PROGRESSIVO_PURO':
+            inss_info = self.calcular_progressivo_puro(base, categoria)
+        else:
+            inss_info = self.calcular_simplificado(base, categoria)
+        
+        # 3. Consolidar resultado
+        return {
+            **base_info,
+            **inss_info,
+            "categoria": categoria,
+            "metodo_calculo": metodo
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorINSS_2026()
+
+print("=" * 80)
+print("CENÁRIO 1: SALÁRIO INTERMEDIÁRIO (R$ 3.000,00)")
+print("=" * 80)
+r1_puro = motor.calcular_progressivo_puro(Decimal('3000.00'))
+r1_simp = motor.calcular_simplificado(Decimal('3000.00'))
+print(f"Base de cálculo: R$ 3.000,00")
+print(f"\nMétodo Progressivo Puro: R$ {r1_puro['total_inss']:.2f}")
+print(f"Alíquota efetiva: {r1_puro['aliquota_efetiva']:.2f}%")
+print(f"\nMétodo Simplificado: R$ {r1_simp['total_inss']:.2f}")
+print(f"Alíquota efetiva: {r1_simp['aliquota_efetiva']:.2f}%")
+print(f"\nDiferença: R$ {abs(r1_puro['total_inss'] - r1_simp['total_inss']):.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 2: SALÁRIO ACIMA DO TETO (R$ 12.000,00)")
+print("=" * 80)
+r2 = motor.calcular_progressivo_puro(Decimal('12000.00'))
+print(f"Base de cálculo original: R$ 12.000,00")
+print(f"Base limitada ao teto: R$ {r2['base_calculo_limitada']:.2f}")
+print(f"INSS calculado: R$ {r2['total_inss']:.2f}")
+print(f"Teto oficial aplicado: R$ {r2['teto_desconto_aplicado']:.2f}")
+print(f"Alíquota efetiva: {r2['aliquota_efetiva']:.2f}%")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 3: BASE COM MÚLTIPLAS RUBRICAS")
+print("=" * 80)
+rubricas = [
+    Rubrica(1, "Salário base", Decimal('3000.00'), True, True, True, 'FOLHA'),
+    Rubrica(5, "Hora extra 50%", Decimal('400.00'), True, True, True, 'FOLHA'),
+    Rubrica(10, "DSR sobre HE", Decimal('61.54'), True, True, True, 'FOLHA'),
+    Rubrica(15, "Adicional noturno 20%", Decimal('200.00'), True, True, True, 'FOLHA'),
+    Rubrica(31, "Comissões", Decimal('500.00'), True, True, True, 'FOLHA'),
+    Rubrica(11, "Salário família", Decimal('67.54'), False, False, False, 'FOLHA'),
+    Rubrica(87, "Vale-transporte", Decimal('180.00'), False, False, False, 'FOLHA'),
+]
+r3 = motor.calcular_inss_completo(rubricas, 'FOLHA')
+print(f"Base INSS composta: R$ {r3['base_inss']:.2f}")
+print(f"Rubricas incidentes: {r3['total_rubricas_incidentes']}")
+for rub in r3['rubricas_incidentes']:
+    print(f"  - [{rub['codigo']}] {rub['descricao']}: R$ {rub['valor']:.2f}")
+print(f"\nRubricas NÃO incidentes: {r3['total_rubricas_nao_incidentes']}")
+for rub in r3['rubricas_nao_incidentes']:
+    print(f"  - [{rub['codigo']}] {rub['descricao']}: R$ {rub['valor']:.2f}")
+print(f"\nINSS devido: R$ {r3['total_inss']:.2f}")
+print(f"Alíquota efetiva: {r3['aliquota_efetiva']:.2f}%")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 4: PRÓ-LABORE (TETO DIFERENTE)")
+print("=" * 80)
+r4 = motor.calcular_progressivo_puro(Decimal('10000.00'), categoria='PRO_LABORE')
+print(f"Base de cálculo: R$ 10.000,00")
+print(f"Base limitada ao teto: R$ {r4['base_calculo_limitada']:.2f}")
+print(f"INSS calculado: R$ {r4['total_inss']:.2f}")
+print(f"Teto pró-labore aplicado: R$ {r4['teto_desconto_aplicado']:.2f}")
+print(f"Alíquota efetiva: {r4['aliquota_efetiva']:.2f}%")</code></pre>
+
+    <h2>7. Checklist de Conformidade para ERP/Compliance</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Tabela de faixas desatualizada</strong></td>
+                <td>Parametrizar tabela em banco de dados; atualizar anualmente conforme portaria interministerial.</td>
+                <td>Cálculo incorreto; autuação da RFB; multa de 75% a 225%.</td>
+            </tr>
+            <tr>
+                <td><strong>Teto oficial não aplicado</strong></td>
+                <td>Motor deve limitar o desconto ao teto oficial (R$ 988,07), não ao resultado da fórmula.</td>
+                <td>Desconto a maior; ação trabalhista; devolução em dobro.</td>
+            </tr>
+            <tr>
+                <td><strong>Rubrica incidente marcada como não incidente</strong></td>
+                <td>Revisar parametrização de todas as rubricas conforme relação de eventos do ERP.</td>
+                <td>Base a menor; sonegação previdenciária; multa pesada.</td>
+            </tr>
+            <tr>
+                <td><strong>Rubrica não incidente marcada como incidente</strong></td>
+                <td>Validar natureza jurídica de cada rubrica (salarial vs. indenizatória).</td>
+                <td>Base a maior; desconto indevido; ação trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>INSS sobre férias calculado junto com folha</strong></td>
+                <td>Motor deve calcular INSS de férias SEPARADAMENTE (competência própria).</td>
+                <td>Base distorcida; divergência na DCTFWeb.</td>
+            </tr>
+            <tr>
+                <td><strong>INSS sobre 13º calculado junto com folha</strong></td>
+                <td>Motor deve calcular INSS de 13º SEPARADAMENTE (competência própria).</td>
+                <td>Base distorcida; divergência na DCTFWeb.</td>
+            </tr>
+            <tr>
+                <td><strong>Adiantamento salarial com INSS isolado</strong></td>
+                <td>Motor NÃO deve calcular INSS sobre adiantamento. INSS é calculado no fechamento.</td>
+                <td>Retenção em duplicidade; glosa na compensação.</td>
+            </tr>
+            <tr>
+                <td><strong>1ª parcela do 13º com INSS</strong></td>
+                <td>Motor NÃO deve calcular INSS na 1ª parcela do 13º. INSS é calculado na 2ª parcela.</td>
+                <td>Retenção em duplicidade; glosa na compensação.</td>
+            </tr>
+            <tr>
+                <td><strong>Pró-labore com teto de celetista</strong></td>
+                <td>Motor deve aplicar teto de R$ 932,31 para pró-labore/autônomos, não R$ 988,07.</td>
+                <td>Desconto a maior; ação trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de float em vez de Decimal</strong></td>
+                <td>Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+                <td>Erros de centavos acumulados; divergência na DCTFWeb.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>8. Fluxograma Decisório: Cálculo do INSS no ERP</h2>
+    <pre><code>INÍCIO: Fechamento da Folha de Pagamento
+│
+├─► 1. Identificar Competência do Cálculo:
+│   │
+│   ├─► Folha mensal? → Competência 'FOLHA'
+│   ├─► Férias gozadas? → Competência 'FERIAS'
+│   ├─► 13º salário? → Competência 'DECIMO_TERCEIRO'
+│   └─► Rescisão? → Competência 'RESCISAO'
+│
+├─► 2. Compor Base de Cálculo:
+│   │
+│   ├─► Filtrar rubricas por competência
+│   ├─► Somar rubricas com incide_inss = True
+│   ├─► Excluir rubricas com incide_inss = False
+│   └─► Base = Soma das rubricas incidentes
+│
+├─► 3. Aplicar Teto da Base:
+│   │
+│   └─► Base = min(Base, R$ 8.475,55)
+│
+├─► 4. Calcular INSS (Método Progressivo Puro):
+│   │
+│   ├─► Faixa 1: min(Base, 1.621,00) × 7,5%
+│   ├─► Faixa 2: min(Base - 1.621,00, 1.281,84) × 9%
+│   ├─► Faixa 3: min(Base - 2.902,84, 1.451,43) × 12%
+│   ├─► Faixa 4: min(Base - 4.354,27, 4.121,28) × 14%
+│   └─► Somar contribuições de todas as faixas
+│
+├─► 5. Aplicar Teto do Desconto:
+│   │
+│   ├─► Empregado celetista/doméstico/avulso? → Teto = R$ 988,07
+│   └─► Pró-labore/autônomo? → Teto = R$ 932,31
+│
+├─► 6. INSS Final = min(INSS calculado, Teto do desconto)
+│
+├─► 7. Calcular Alíquota Efetiva:
+│   │
+│   └─► Alíquota efetiva = (INSS Final / Base original) × 100
+│
+├─► 8. Gerar Rubrica no Holerite:
+│   │
+│   └─► Rubrica "INSS" com valor negativo (desconto)
+│
+└─► FIM: INSS calculado com precisão e conformidade</code></pre>
+
+    <h2>9. Base Legal Consolidada</h2>
+    <ul>
+        <li><strong>CF/88 (Art. 195, II):</strong> Base constitucional da contribuição previdenciária</li>
+        <li><strong>Lei 8.212/1991 (Arts. 20 a 28):</strong> Custeio da seguridade social</li>
+        <li><strong>Decreto 3.048/1999 (Arts. 198 a 230):</strong> Regulamento da Previdência Social</li>
+        <li><strong>Portaria Interministerial MPS/MF nº 13/2026:</strong> Tabela de faixas e teto 2026</li>
+        <li><strong>EC 103/2019:</strong> Reforma da Previdência (alíquotas progressivas)</li>
+        <li><strong>CLT (Art. 457):</strong> Composição da remuneração (salarial vs. indenizatória)</li>
+    </ul>
+
+    <h2>10. Links Oficiais para Consulta</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lei 8.212/1991</td>
+                <td>http://www.planalto.gov.br/ccivil_03/LEIS/L8212compilado.htm</td>
+            </tr>
+            <tr>
+                <td>Decreto 3.048/1999 (RPS)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/DECRETO/D3048compilado.htm</td>
+            </tr>
+            <tr>
+                <td>Portaria MPS/MF 13/2026</td>
+                <td>https://www.in.gov.br/web/dou/-/portaria-interministerial-n-13-de-2026</td>
+            </tr>
+            <tr>
+                <td>Receita Federal - Contribuições</td>
+                <td>https://www.gov.br/receitafederal/pt-br/assuntos/tributos</td>
+            </tr>
+            <tr>
+                <td>eSocial - Manual Técnico</td>
+                <td>https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+            </tr>
+            <tr>
+                <td>DCTFWeb</td>
+                <td>https://www.gov.br/receitafederal/pt-br/assuntos/declaracoes-e-demonstracoes/dfctfweb</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>11. Síntese Operacional para Escritórios de Contabilidade</h2>
+    <blockquote>
+        <p>O cálculo do INSS em 2026 exige precisão cirúrgica em três frentes: (i) sistema progressivo por faixas (7,5% a 14%); (ii) composição correta da base (identificação de rubricas incidentes vs. não incidentes); e (iii) aplicação do teto oficial (R$ 988,07 para celetistas, R$ 932,31 para pró-labore). Um erro em qualquer dessas etapas gera passivo previdenciário com multa de 75% a 225%.</p>
+        <p>Para o ERP SaaS, recomenda-se:</p>
+        <ol>
+            <li><strong>Implementar método progressivo puro</strong> como motor principal (maior precisão).</li>
+            <li><strong>Parametrizar tabela de faixas em banco de dados</strong> para atualização anual sem deploy de código.</li>
+            <li><strong>Aplicar teto oficial</strong> (R$ 988,07) como limite máximo, não o resultado da fórmula.</li>
+            <li><strong>Revisar parametrização de rubricas</strong> conforme relação de eventos do ERP.</li>
+            <li><strong>Calcular INSS de férias e 13º separadamente</strong> (competências próprias).</li>
+            <li><strong>Não calcular INSS sobre adiantamento salarial</strong> nem sobre 1ª parcela do 13º.</li>
+            <li><strong>Usar precisão decimal absoluta</strong> (<code>Decimal</code> do Python) em todos os cálculos.</li>
+            <li><strong>Oferecer método simplificado</strong> como opção de conferência manual.</li>
+        </ol>
+        <p>O escritório que domina a engenharia do cálculo de INSS entrega ao cliente não apenas uma folha correta, mas uma blindagem contra autuações da Receita Federal e passivos previdenciários milionários.</p>
+    </blockquote>
+
+    <h2>12. Glossário Técnico</h2>
+    <dl>
+        <dt><strong>INSS</strong></dt>
+        <dd>Instituto Nacional do Seguro Social. Autarquia federal que gestiona o Regime Geral de Previdência Social (RGPS).</dd>
+        
+        <dt><strong>Base de Cálculo</strong></dt>
+        <dd>Soma das rubricas salariais incidentes no INSS, limitada ao teto de R$ 8.475,55 (2026).</dd>
+        
+        <dt><strong>Alíquota Progressiva</strong></dt>
+        <dd>Sistema de cálculo onde cada faixa de remuneração é tributada com uma alíquota diferente (7,5%, 9%, 12%, 14%).</dd>
+        
+        <dt><strong>Parcela a Deduzir</strong></dt>
+        <dd>Valor fixo subtraído do resultado da multiplicação (base × alíquota da faixa) no método simplificado.</dd>
+        
+        <dt><strong>Alíquota Efetiva</strong></dt>
+        <dd>Percentual real pago pelo trabalhador em relação à sua remuneração total (INSS / base × 100).</dd>
+        
+        <dt><strong>Teto da Base</strong></dt>
+        <dd>Valor máximo da base de cálculo do INSS (R$ 8.475,55 em 2026).</dd>
+        
+        <dt><strong>Teto do Desconto</strong></dt>
+        <dd>Valor máximo do desconto de INSS (R$ 988,07 para celetistas, R$ 932,31 para pró-labore em 2026).</dd>
+        
+        <dt><strong>Rubrica Incidente</strong></dt>
+        <dd>Verba que integra a base de cálculo do INSS (ex: salário base, HE, adicionais).</dd>
+        
+        <dt><strong>Rubrica Não Incidente</strong></dt>
+        <dd>Verba que não integra a base de cálculo do INSS (ex: salário família, vale-transporte, PLR).</dd>
+        
+        <dt><strong>DCTFWeb</strong></dt>
+        <dd>Declaração de Débitos e Créditos Tributários Federais Previdenciários. Substituiu a GFIP para apuração de INSS.</dd>
+    </dl>
+
+    <h2>13. Conclusão</h2>
+    <p>O cálculo do INSS em 2026 é uma das operações mais críticas da folha de pagamento brasileira. A combinação de sistema progressivo por faixas, teto de contribuição e composição complexa da base (com dezenas de rubricas incidentes e não incidentes) exige um motor de cálculo robusto, preciso e auditável.</p>
+    
+    <p>Para escritórios de contabilidade e ERPs SaaS, dominar essa engenharia significa:</p>
+    <ul>
+        <li><strong>Evitar autuações da Receita Federal</strong> (multas de 75% a 225%)</li>
+        <li><strong>Prevenir passivos previdenciários milionários</strong></li>
+        <li><strong>Garantir conformidade com a DCTFWeb e eSocial</strong></li>
+        <li><strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+        <li><strong>Se diferenciar no mercado</strong> como um escritório tecnicamente impecável</li>
+    </ul>
+    
+    <blockquote>
+        <p><strong>Recomendação final:</strong> Para escritórios que atendem empresas de todos os portes, a parametrização do motor de INSS no ERP SaaS é um dos investimentos de maior retorno. Um sistema que (i) implementa cálculo progressivo puro com precisão decimal, (ii) aplica teto oficial corretamente, (iii) compõe base por rubrica com parametrização revisada, (iv) calcula INSS de férias e 13º separadamente, e (v) oferece método simplificado para conferência, transforma o contador em um verdadeiro guardião da conformidade previdenciária. Isso fideliza o cliente, reduz o risco de autuações e posiciona o escritório como líder técnico no mercado.</p>
+    </blockquote>
+
+
+</div>
+
+{% endblock titudos %}

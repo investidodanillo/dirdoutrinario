@@ -1,0 +1,239 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %} <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1i' %}">I
+					CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1ii' %}">II
+					C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1iii' %}">III
+					ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1iv' %}">IV
+					SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+	<hr />
+	<h2>Modelos</h2>
+	<ul>
+		<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1doc1' %}">1.3.1. Regra Geral: Prazo Indeterminado.</a></li>
+		<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1doc2' %}">1.3.2 Contrato de Experi&ecirc;ncia(Art. 445, par&aacute;grafo &uacute;nico, CLT)</a></li>
+		<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1doc3' %}">1.3.3. Trabalho Tempor&aacute;rio (Lei n&ordm; 6.019/1974)</a></li>
+		<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1doc4' %}">1.3.4 Contrato por PrazoDeterminado</a></li>
+		<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1doc5' %}">1.3.5&nbsp; Contrato Intermitente</a></li>
+		<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1doc6' %}">1.3.6 Contrato de Aprendizagem (Lei 10.097/2000 - Art. 428 CLT)</a></li>
+		<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_2i' %}">1.4.1 Teletrabalho (Home Office), Lei 14.442/2022 (ex-MP 1.108/2022)</a></li>
+		<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_2doc1' %}">1.4.1.1 - Modelo De Aditivo Contratual: Teletrabalho (Home Office), Lei 14.442/2022 (ex-MP 1.108/2022</a></li>
+		<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_2doc2' %}">1.4.1.2 - Modelo De Comunicação Para Assinatura De Aditivo Contratual: Teletrabalho (Home Office), Lei 14.442/2022 (ex-MP 1.108/2022</a></li>
+		<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_2doc3' %}">1.4.1.3 - Modelo De Termo De Responsabilidade: Teletrabalho (Home Office), Lei 14.442/2022 (ex-MP 1.108/2022</a></li>
+		<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3doc1' %}">1.5.1 Modelo De Contrato De Trabalho Intermitente</a></li>
+		<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3doc1' %}">1.6.1 Modelo De Termo De Compromisso De Est&aacute;gio (Tce)</a></li>
+		<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3doc1' %}">1.7.1 Modelo De Contrata&ccedil;&atilde;o De PCD (Lei N&ordm; 8.213/91, Art. 93 + Lei 13.146/2015 - LBI)</a>
+		</li>
+	</ul>
+	<hr />
+	<h1>
+		1.1</h1>
+	<h3>
+		1.2 O&nbsp;<strong>gatilho prim&aacute;rio</strong></h3>
+	<p>
+		O contrato de trabalho &eacute; o <strong>gatilho prim&aacute;rio</strong> de todo o ecossistema de Departamento
+		Pessoal.</p>
+	<p>
+		No ERP SaaS, o m&oacute;dulo de Onboarding n&atilde;o apenas armazena um PDF; ele define o tipo de
+		v&iacute;nculo no eSocial (S-2190/S-2200), parametriza as regras de c&aacute;lculo do TRCT, determina a
+		incid&ecirc;ncia de multas rescis&oacute;rias e programa gatilhos autom&aacute;ticos de convers&atilde;o (ex:
+		experi&ecirc;ncia &rarr; indeterminado).</p>
+	<p>
+		Um erro na parametriza&ccedil;&atilde;o do prazo de experi&ecirc;ncia ou na regra de convoca&ccedil;&atilde;o do
+		intermitente gera passivos trabalhistas imediatos e rejei&ccedil;&otilde;es em lote na Receita Federal.</p>
+	<h3>
+		1.3 Modelos</h3>
+	<h4>
+		1.3.1. Regra Geral: Prazo Indeterminado</h4>
+	<ul>
+		<li>
+			<strong>Impacto no ERP:</strong> N&atilde;o h&aacute; gatilhos de expira&ccedil;&atilde;o. O foco do sistema
+			&eacute; o controle de jornada, folha mensal e provisionamento de f&eacute;rias/13&ordm;.
+		</li>
+		<li>
+			<div>
+				<strong>eSocial - Motivo de Admiss&atilde;o:&nbsp;</strong>C&oacute;digo 01 - Admiss&atilde;o de
+				empregado (primeiro emprego ou retorno ap&oacute;s rescis&atilde;o)
+			</div>
+		</li>
+	</ul>
+	<h4>
+		1.3.2 Contrato de Experi&ecirc;ncia (Art. 445, par&aacute;grafo &uacute;nico, CLT)</h4>
+	<ul>
+		<li>
+			<strong>Gatilho no ERP:</strong> O sistema deve alertar o DP no dia 85. Se o empregado trabalhar no dia 91
+			sem que o contrato tenha sido rescindido ou prorrogado formalmente no sistema, o ERP deve converter o status
+			para &quot;Indeterminado&quot; automaticamente.
+		</li>
+	</ul>
+	<h4>
+		1.3.3. Trabalho Tempor&aacute;rio (Lei n&ordm; 6.019/1974)</h4>
+	<ul>
+		<li>
+			<strong>Impacto no ERP:</strong> O v&iacute;nculo empregat&iacute;cio &eacute; com a ETT, n&atilde;o com a
+			tomadora. O ERP da tomadora n&atilde;o processa folha nem eSocial para esse trabalhador, mas deve controlar
+			a SST (ASO, PGR) e o limite de prazo da terceiriza&ccedil;&atilde;o.
+		</li>
+	</ul>
+	<h4>
+		1.3.4 Contrato por Prazo Determinado</h4>
+	<h4>
+		1.3.5&nbsp; Contrato Intermitente</h4>
+	<ul>
+		<li>
+			<strong>Provis&atilde;o no ERP:</strong> O sistema deve calcular f&eacute;rias, 13&ordm;, FGTS e INSS
+			proporcionais a cada chamada, pagando-os no ato do pagamento da remunera&ccedil;&atilde;o do per&iacute;odo.
+		</li>
+	</ul>
+	<h4>
+		1.3.6 Contrato de Aprendizagem (Lei 10.097/2000 - Art. 428 CLT)</h4>
+	<h2>
+		2. Checklist de Conformidade (eSocial e Trabalhista)</h2>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Ponto de Verifica&ccedil;&atilde;o</th>
+				<th>
+					A&ccedil;&atilde;o Preventiva no Sistema</th>
+				<th>
+					Risco de N&atilde;o Conformidade</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>Experi&ecirc;ncia ultrapassando 90 dias</strong>
+				</td>
+				<td>
+					Bloquear cadastro de prorroga&ccedil;&atilde;o que resulte em &gt;90 dias. Job noturno converte
+					automaticamente.</td>
+				<td>
+					V&iacute;nculo reconhecido como indeterminado retroativo; autua&ccedil;&atilde;o do MTE.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Multa do Art. 479/480 n&atilde;o calculada no TRCT</strong>
+				</td>
+				<td>
+					Motor de rescis&atilde;o deve verificar se a data de desligamento &eacute; anterior &agrave; data de
+					fim do contrato determinado/experi&ecirc;ncia.</td>
+				<td>
+					Pagamento a menor; a&ccedil;&atilde;o trabalhista com reflexos.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Intermitente sem registro de convoca&ccedil;&atilde;o</strong>
+				</td>
+				<td>
+					M&oacute;dulo de &quot;Avisos de Chamada&quot; com rastreamento de aceite, recusa e multa.</td>
+				<td>
+					Reconhecimento de v&iacute;nculo cont&iacute;nuo; perda do direito &agrave; multa de 50%.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Tempor&aacute;rio excedendo 270 dias</strong>
+				</td>
+				<td>
+					Alerta no dia 260 do contrato tempor&aacute;rio. Bloquear prorroga&ccedil;&atilde;o.</td>
+				<td>
+					V&iacute;nculo direto com a tomadora de servi&ccedil;os; passivo tribut&aacute;rio e trabalhista.
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Cl&aacute;usula Assecurat&oacute;ria (Art. 481) omitida</strong>
+				</td>
+				<td>
+					Template de contrato determinado deve incluir a cl&aacute;usula por padr&atilde;o (toggle opcional).
+				</td>
+				<td>
+					Empregador perde o direito de cobrar a multa do Art. 480 em caso de pedido de demiss&atilde;o.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>eSocial S-2200 com tipo de v&iacute;nculo errado</strong>
+				</td>
+				<td>
+					Mapear automaticamente o Tipo de Contrato para o campo <code>tpRegTrab</code> e
+					<code>tpRegPrev</code> do eSocial.</td>
+				<td>
+					Rejei&ccedil;&atilde;o do evento de admiss&atilde;o; travamento da folha.</td>
+			</tr>
+		</tbody>
+	</table>
+	<h2>
+		4. Fluxograma Decis&oacute;rio: Do Onboarding &agrave; Convers&atilde;o</h2>
+	<pre>
+<code>IN&Iacute;CIO: Cadastro de Novo Empregado (Onboarding)
+│
+├─► 1. Definir Tipo de Contrato:
+│   │
+│   ├─► Indeterminado? &rarr; S-2200 padr&atilde;o. Sem data de fim.
+│   ├─► Experi&ecirc;ncia? &rarr; S-2200. Data de fim (m&aacute;x 90 dias).
+│   ├─► Prazo Determinado? &rarr; S-2200. Data de fim (m&aacute;x 2 anos). Justificativa legal.
+│   ├─► Tempor&aacute;rio? &rarr; S-2200 (V&iacute;nculo com ETT). Data de fim (m&aacute;x 180 dias).
+│   └─► Intermitente? &rarr; S-2200. Remunera&ccedil;&atilde;o por hora.
+│
+├─► 2. Monitoramento Di&aacute;rio (Job Noturno):
+│   │
+│   ├─► Verificar contratos pr&oacute;ximos do fim (T-15 dias, T-5 dias).
+│   ├─► Alertar DP sobre necessidade de rescis&atilde;o ou prorroga&ccedil;&atilde;o.
+│   └─► Verificar contratos TEMPOR&Aacute;RIOS pr&oacute;ximos de 180 dias.
+│
+├─► 3. Gatilho de Convers&atilde;o Autom&aacute;tica:
+│   │
+│   ├─► Data atual &gt; Data de fim do contrato (Experi&ecirc;ncia/Determinado)?
+│   │   ├─► SIM &rarr; O empregado trabalhou sem rescis&atilde;o?
+│   │   │   ├─► SIM &rarr; Converter para INDETERMINADO.
+│   │   │   │   ├─► Gerar evento S-2205 (Altera&ccedil;&atilde;o Contratual) no eSocial.
+│   │   │   │   └─► Remover data de fim do banco de dados.
+│   │   │   └─► N&Atilde;O &rarr; Encerrar contrato no TRCT.
+│   │   └─► N&Atilde;O &rarr; Manter contrato vigente.
+│
+├─► 4. Rescis&atilde;o Antecipada (TRCT):
+│   │
+│   ├─► &Eacute; Indeterminado? &rarr; Calcular Aviso Pr&eacute;vio, Multa 40% FGTS, etc.
+│   ├─► &Eacute; Experi&ecirc;ncia/Determinado (antes do prazo)?
+│   │   ├─► Empregado pediu demiss&atilde;o? &rarr; Aplicar Multa Art. 479 (50% do restante).
+│   │   └─► Empregador dispensou? &rarr; Aplicar Multa Art. 480 (50% do restante).
+│   └─► &Eacute; Intermitente? &rarr; Calcular f&eacute;rias/13&ordm;/FGTS proporcionais &agrave;s horas do m&ecirc;s.
+│
+└─► FIM: Ciclo de vida do contrato encerrado ou convertido.</code></pre>
+	<h2>
+		5. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+	<blockquote>
+		<p>
+			Para um ERP SaaS, o contrato de trabalho n&atilde;o &eacute; um documento est&aacute;tico; &eacute; um
+			<strong>motor de regras</strong> que dita o comportamento de todo o sistema. A automa&ccedil;&atilde;o das
+			convers&otilde;es (ex: experi&ecirc;ncia para indeterminado) e o c&aacute;lculo autom&aacute;tico das multas
+			rescis&oacute;rias (Art. 479/480 e 50% do intermitente) s&atilde;o diferenciais competitivos que eliminam o
+			erro humano e protegem o cliente de passivos milion&aacute;rios.</p>
+		<p>
+			Recomenda-se: (i) Implementar valida&ccedil;&atilde;o r&iacute;gida de prazos no cadastro (bloquear
+			experi&ecirc;ncia &gt;90 dias); (ii) Criar um m&oacute;dulo de &quot;Gest&atilde;o de
+			Convoca&ccedil;&otilde;es&quot; para o intermitente; (iii) Parametrizar o eSocial para refletir
+			automaticamente o tipo de contrato; (iv) Incluir a Cl&aacute;usula Assecurat&oacute;ria (Art. 481) como
+			padr&atilde;o nos contratos por prazo determinado; e (v) Gerar alertas proativos (T-15 dias) para o DP
+			decidir sobre prorroga&ccedil;&otilde;es ou rescis&otilde;es. O escrit&oacute;rio que domina o ciclo de vida
+			do contrato entrega seguran&ccedil;a jur&iacute;dica total desde o primeiro dia de trabalho do empregado.
+		</p>
+	</blockquote>
+
+
+
+
+</div>
+
+{% endblock titudos %}

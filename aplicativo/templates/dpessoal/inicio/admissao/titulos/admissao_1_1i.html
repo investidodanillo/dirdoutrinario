@@ -1,0 +1,2073 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1iv' %}">IV SISTEMA</a></td>
+		
+        </tr>
+	</tbody>
+</table>
+<div class="container">
+
+			<h1>
+				CONTRATO INDIVIDUAL DE TRABALHO</h1>
+			
+				O <strong>contrato individual de trabalho</strong> &eacute; o <strong>acordo, t&aacute;cito ou expresso</strong>, que corresponde &agrave; <strong>rela&ccedil;&atilde;o de emprego</strong>, constituindo o v&iacute;nculo jur&iacute;dico entre empregado e empregador, regulado pela Consolida&ccedil;&atilde;o das Leis do Trabalho (CLT) e pela Constitui&ccedil;&atilde;o Federal. O Contrato Individual de Trabalho constitui o neg&oacute;cio jur&iacute;dico por meio do qual uma pessoa f&iacute;sica compromete-se a prestar servi&ccedil;os de natureza n&atilde;o eventual a outra pessoa, sob depend&ecirc;ncia jur&iacute;dica e mediante remunera&ccedil;&atilde;o. Seu fundamento legal encontra-se principalmente nos <strong>artigos 442 a 510 da Consolida&ccedil;&atilde;o das Leis do Trabalho (CLT)</strong>, complementados pelos princ&iacute;pios constitucionais da prote&ccedil;&atilde;o ao trabalho humano e da dignidade da pessoa humana.
+			
+				<strong>Natureza jur&iacute;dica:</strong> Contrato bilateral, oneroso, comutativo, de trato sucessivo, personal&iacute;ssimo e de ades&atilde;o, com forte interven&ccedil;&atilde;o de normas de ordem p&uacute;blica protetivas.
+			<h2>
+				1 Defini&ccedil;&otilde;es</h2>
+			<h3>
+				1.1 Modelos Contratuais</h3>
+			
+				A tabela abaixo consolida as caracter&iacute;sticas estruturais de cada modelo, servindo como base para a parametriza&ccedil;&atilde;o do banco de dados do ERP.
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Modelo</th>
+						<th>
+							Base Legal</th>
+						<th>
+							Prazo M&aacute;ximo</th>
+						<th>
+							Convers&atilde;o Autom&aacute;tica?</th>
+						<th>
+							Multa Rescis&oacute;ria Antecipada</th>
+						<th>
+							Evento eSocial Principal</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Indeterminado</strong></td>
+						<td>
+							Art. 443, caput, CLT</td>
+						<td>
+							Ilimitado</td>
+						<td>
+							N/A (&Eacute; a regra geral)</td>
+						<td>
+							N&atilde;o h&aacute; (salvo aviso pr&eacute;vio)</td>
+						<td>
+							S-2200</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Experi&ecirc;ncia</strong></td>
+						<td>
+							Art. 445, p.u., CLT</td>
+						<td>
+							90 dias (soma das prorroga&ccedil;&otilde;es)</td>
+						<td>
+							<strong>SIM</strong> (Vira indeterminado no dia seguinte ao fim)</td>
+						<td>
+							Art. 479/480 CLT (Metade da remunera&ccedil;&atilde;o restante)</td>
+						<td>
+							S-2200</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Prazo Determinado</strong></td>
+						<td>
+							Art. 443, &sect;1&ordm;, CLT</td>
+						<td>
+							2 anos</td>
+						<td>
+							<strong>SIM</strong> (Vira indeterminado se ultrapassar 2 anos)</td>
+						<td>
+							Art. 479/480 CLT (Metade da remunera&ccedil;&atilde;o restante)</td>
+						<td>
+							S-2200</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Tempor&aacute;rio</strong></td>
+						<td>
+							Lei 6.019/74</td>
+						<td>
+							180 dias + 90 dias (prorroga&ccedil;&atilde;o)</td>
+						<td>
+							N&Atilde;O (Exige novo contrato)</td>
+						<td>
+							Regras da ETT e Lei 6.019/74</td>
+						<td>
+							S-2200 (V&iacute;nculo com ETT)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Intermitente</strong></td>
+						<td>
+							Art. 443, &sect;3&ordm;, CLT</td>
+						<td>
+							Indeterminado (mas com inatividade)</td>
+						<td>
+							N/A</td>
+						<td>
+							Multa de 50% da remunera&ccedil;&atilde;o que caberia (Art. 452-A, &sect;3&ordm;)</td>
+						<td>
+							S-2200 / S-2231</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				1.2 Requisitos Formais do Contrato Individual de Trabalho</h3>
+			
+				Nos termos do artigo 442 da CLT, o contrato individual de trabalho corresponde ao acordo, t&aacute;cito ou expresso, verbal ou escrito, correspondente &agrave; rela&ccedil;&atilde;o de emprego.
+			
+				A doutrina moderna destaca que o contrato de trabalho possui natureza contratual especial, marcada pela limita&ccedil;&atilde;o da autonomia privada em raz&atilde;o da necessidade de prote&ccedil;&atilde;o do trabalhador.
+			
+				Para validade e seguran&ccedil;a jur&iacute;dica, recomenda-se que o contrato individual de trabalho contenha, no m&iacute;nimo:
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Requisito</th>
+						<th>
+							Finalidade</th>
+						<th>
+							Base Legal / Observa&ccedil;&atilde;o</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Qualifica&ccedil;&atilde;o das partes</strong></td>
+						<td>
+							Identifica&ccedil;&atilde;o completa de empregador e empregado</td>
+						<td>
+							Nome, CPF/CNPJ, endere&ccedil;o, estado civil, profiss&atilde;o</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Modalidade do contrato</strong></td>
+						<td>
+							Definir se prazo determinado ou indeterminado</td>
+						<td>
+							Art. 443, CLT; aus&ecirc;ncia de termo final presume prazo indeterminado</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Data de in&iacute;cio e t&eacute;rmino (se determinado)</strong></td>
+						<td>
+							Delimitar temporalmente a vig&ecirc;ncia contratual</td>
+						<td>
+							Termo final expresso &eacute; requisito de validade do prazo determinado</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Valor da contrapresta&ccedil;&atilde;o salarial</strong></td>
+						<td>
+							Estabelecer a remunera&ccedil;&atilde;o devida pelos servi&ccedil;os</td>
+						<td>
+							Deve respeitar piso salarial da categoria e sal&aacute;rio m&iacute;nimo (Art. 7&ordm;, IV, CF)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Jornada de trabalho</strong></td>
+						<td>
+							Definir dia e hor&aacute;rio de presta&ccedil;&atilde;o dos servi&ccedil;os</td>
+						<td>
+							Limite de 8h di&aacute;rias / 44h semanais; controle de ponto obrigat&oacute;rio quando aplic&aacute;vel</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Per&iacute;odos de descanso</strong></td>
+						<td>
+							Garantir intervalos intrajornada e interjornada</td>
+						<td>
+							Art. 66 (11h interjornada) e Art. 71 (1h intrajornada para jornada &gt;6h), CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Cargo e fun&ccedil;&atilde;o</strong></td>
+						<td>
+							Especificar a posi&ccedil;&atilde;o ocupada e atribui&ccedil;&otilde;es</td>
+						<td>
+							Evitar desvio/fun&ccedil;&atilde;o; base para enquadramento sindical e equipara&ccedil;&atilde;o salarial</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Data e assinaturas</strong></td>
+						<td>
+							Formalizar o acordo e atribuir autenticidade</td>
+						<td>
+							Assinatura das partes e de 2 (duas) testemunhas para efic&aacute;cia probat&oacute;ria</td>
+					</tr>
+				</tbody>
+			</table>
+			<h4>
+				1.1.2 Requisitos do V&iacute;nculo Empregat&iacute;cio (Art. 3&ordm;, CLT)</h4>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Requisito</th>
+						<th>
+							Descri&ccedil;&atilde;o</th>
+						<th>
+							Base Legal</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Pessoalidade</strong></td>
+						<td>
+							O servi&ccedil;o deve ser prestado pessoalmente pelo empregado (intuitu personae)</td>
+						<td>
+							Art. 3&ordm;, I, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Subordina&ccedil;&atilde;o</strong></td>
+						<td>
+							O empregado atua sob as ordens e dire&ccedil;&atilde;o do empregador</td>
+						<td>
+							Art. 3&ordm;, II, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Onerosidade</strong></td>
+						<td>
+							O trabalho &eacute; remunerado (sal&aacute;rio, comiss&otilde;es, gorjetas, etc.)</td>
+						<td>
+							Art. 3&ordm;, caput, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>N&atilde;o eventualidade</strong></td>
+						<td>
+							O servi&ccedil;o &eacute; prestado com habitualidade, n&atilde;o esporadicamente</td>
+						<td>
+							Art. 3&ordm;, caput, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Pessoa f&iacute;sica</strong></td>
+						<td>
+							O empregado deve ser pessoa f&iacute;sica (n&atilde;o PJ)</td>
+						<td>
+							Art. 3&ordm;, caput, CLT<br />
+							&nbsp;</td>
+					</tr>
+				</tbody>
+			</table>
+			<h4>
+			1.1.3 Sujeitos do Contrato Individual de Trabalho</h4>
+		
+			<strong>Empregado :&nbsp;</strong>Conforme o artigo 3&ordm; da CLT, empregado &eacute; toda pessoa f&iacute;sica que presta servi&ccedil;os de natureza n&atilde;o eventual a empregador, sob depend&ecirc;ncia e mediante sal&aacute;rio.
+		
+			<strong>Requisitos da condi&ccedil;&atilde;o de empregado</strong>
+		<ul>
+			<li>
+				Pessoa f&iacute;sica;</li>
+			<li>
+				Pessoalidade;</li>
+			<li>
+				N&atilde;o eventualidade;</li>
+			<li>
+				Subordina&ccedil;&atilde;o jur&iacute;dica;</li>
+			<li>
+				Onerosidade.</li>
+		</ul>
+		
+			<strong>Empregador:&nbsp;</strong>Nos termos do artigo 2&ordm; da CLT, considera-se empregador a empresa, individual ou coletiva, que assume os riscos da atividade econ&ocirc;mica, admite, assalaria e dirige a presta&ccedil;&atilde;o pessoal dos servi&ccedil;os.
+		
+			<h3>
+				1.2. Princ&iacute;pio Protetivo e Preserva&ccedil;&atilde;o do Trabalhador</h3>
+			
+				O legislador e os tribunais trabalhistas orientam-se pelo <strong>princ&iacute;pio da prote&ccedil;&atilde;o</strong>, buscando preservar o empregado dos abusos decorrentes da posi&ccedil;&atilde;o economicamente privilegiada do empregador. Em caso de d&uacute;vida na interpreta&ccedil;&atilde;o de cl&aacute;usulas contratuais, prevalece a condi&ccedil;&atilde;o mais ben&eacute;fica ao trabalhador (<em>in dubio pro operario</em>).
+			<h4>
+				1.2.1. Aplica&ccedil;&atilde;o Pr&aacute;tica do Princ&iacute;pio Protetivo</h4>
+			<ul>
+				<li>
+					<strong>Nulidade de cl&aacute;usulas lesivas:</strong> Disposi&ccedil;&otilde;es contratuais que suprimam direitos indispon&iacute;veis s&atilde;o nulas de pleno direito (Art. 9&ordm;, CLT)</li>
+				<li>
+					<strong>Primazia da realidade:</strong> A subst&acirc;ncia dos fatos prevalece sobre a forma documental; subordina&ccedil;&atilde;o f&aacute;tica caracteriza v&iacute;nculo, independentemente da nomenclatura adotada</li>
+				<li>
+					<strong>Interpreta&ccedil;&atilde;o teleol&oacute;gica:</strong> As normas trabalhistas e as cl&aacute;usulas contratuais devem ser interpretadas conforme sua finalidade social e protetiva, observando os princ&iacute;pios da dignidade da pessoa humana, dos valores sociais do trabalho e da prote&ccedil;&atilde;o ao trabalhador previstos na Constitui&ccedil;&atilde;o Federal</li>
+			</ul>
+			<h3>
+				1.3. Modalidades de Prazo (Art. 443, CLT)</h3>
+			<h4>
+				1.3.1. Regra Geral: Prazo Indeterminado</h4>
+			
+				A contrata&ccedil;&atilde;o por <strong>prazo indeterminado</strong> &eacute; a regra no ordenamento trabalhista brasileiro, privilegiando a estabilidade e a continuidade da rela&ccedil;&atilde;o de emprego.
+			<ul>
+				<li>
+					N&atilde;o possui termo final predeterminado</li>
+				<li>
+					Extin&ccedil;&atilde;o depende de justa causa, pedido de demiss&atilde;o, dispensa sem justa causa ou acordo entre as partes</li>
+				<li>
+					Garante acesso integral &agrave;s verbas rescis&oacute;rias (multa do FGTS, aviso pr&eacute;vio, saque do FGTS)</li>
+				<li>
+					<strong>Rescis&atilde;o:</strong> Exige aviso pr&eacute;vio (trabalhado ou indenizado), multa de 40% do FGTS e verbas padr&atilde;o do TRCT.</li>
+				<li>
+					<strong>Estabilidade:</strong> Regras espec&iacute;ficas (dirigente sindical, gestante, acidentado, membro da CIPA)</li>
+				<li>
+					<div>
+						<strong>eSocial - Motivo de Admiss&atilde;o:&nbsp;</strong>C&oacute;digo 01 - Admiss&atilde;o de empregado (primeiro emprego ou retorno ap&oacute;s rescis&atilde;o)</div>
+				</li>
+			</ul>
+			<div>
+				<strong>Exce&ccedil;&atilde;o: Prazo Determinado</strong></div>
+			<div>
+				A contrata&ccedil;&atilde;o por prazo determinado &eacute; excepcional e s&oacute; &eacute; v&aacute;lida quando expressamente prevista em lei, exigindo termo final expresso no instrumento contratual.</div>
+			<div>
+				Hip&oacute;teses Legais de Validade (Art. 443, &sect;2&ordm;, CLT)</div>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Hip&oacute;tese</th>
+						<th>
+							Descri&ccedil;&atilde;o</th>
+						<th>
+							Exemplo Pr&aacute;tico</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Servi&ccedil;o de natureza transit&oacute;ria</strong></td>
+						<td>
+							Atividade cuja conclus&atilde;o seja previs&iacute;vel, em raz&atilde;o de sua natureza ou circunst&acirc;ncias</td>
+						<td>
+							Obra de constru&ccedil;&atilde;o civil com prazo definido; safra agr&iacute;cola</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Atividade empresarial de car&aacute;ter transit&oacute;rio</strong></td>
+						<td>
+							Empreendimento espec&iacute;fico e tempor&aacute;rio da empresa</td>
+						<td>
+							Projeto pontual de expans&atilde;o; evento corporativo com dura&ccedil;&atilde;o limitada</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Contrato de experi&ecirc;ncia</strong></td>
+						<td>
+							Per&iacute;odo probat&oacute;rio para avalia&ccedil;&atilde;o rec&iacute;proca das partes</td>
+						<td>
+							Contrato inicial de at&eacute; 90 dias, prorrog&aacute;vel uma vez dentro do limite legal</td>
+					</tr>
+				</tbody>
+			</table>
+			<h4>
+				1.3.2 Contrato de Experi&ecirc;ncia (Art. 445, par&aacute;grafo &uacute;nico, CLT)</h4>
+			
+				&Eacute; uma subesp&eacute;cie do contrato por prazo determinado. Serve para avaliar a adapta&ccedil;&atilde;o do empregado.
+			
+				<strong>Finalidade:</strong> Verificar adapta&ccedil;&atilde;o do empregado &agrave; fun&ccedil;&atilde;o e ao ambiente de trabalho
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Aspecto</th>
+						<th>
+							Regra</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Prazo m&aacute;ximo</strong></td>
+						<td>
+							90 (noventa) dias. A CLT permite a prorroga&ccedil;&atilde;o uma &uacute;nica vez, desde que a soma dos per&iacute;odos n&atilde;o exceda 90 dias (ex: 45+45, 30+60). <strong>Se ultrapassar 90 dias, converte-se automaticamente em indeterminado.</strong>
+							<ul>
+								<li>
+									<strong>Combina&ccedil;&otilde;es poss&iacute;veis:</strong>
+									<ul>
+										<li>
+											90 dias (per&iacute;odo &uacute;nico)</li>
+										<li>
+											45 dias + 45 dias</li>
+										<li>
+											30 dias + 60 dias</li>
+										<li>
+											60 dias + 30 dias</li>
+									</ul>
+								</li>
+							</ul>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Prorroga&ccedil;&atilde;o</strong></td>
+						<td>
+							Permitida uma vez, desde que a soma n&atilde;o ultrapasse 90 dias</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Extin&ccedil;&atilde;o antecipada pelo empregador</strong></td>
+						<td>
+							Indeniza&ccedil;&atilde;o de 50% da remunera&ccedil;&atilde;o que seria devida at&eacute; o termo final.&nbsp;Se rompido antes do fim, aplica-se a multa de metade da remunera&ccedil;&atilde;o que caberia at&eacute; o t&eacute;rmino (Art. 479 se o empregado pedir demiss&atilde;o; Art. 480 se o empregador dispensar).</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Extin&ccedil;&atilde;o ao termo final</strong></td>
+						<td>
+							Sem aviso pr&eacute;vio; empregado tem direito a saldo de sal&aacute;rio e 13&ordm; proporcional</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Transforma&ccedil;&atilde;o em prazo indeterminado</strong></td>
+						<td>
+							Ocorre automaticamente se o empregado permanecer ap&oacute;s o termo final</td>
+					</tr>
+				</tbody>
+			</table>
+			<h4>
+				<strong>Rescis&atilde;o Antecipada do Contrato de Experi&ecirc;ncia</strong></h4>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Situa&ccedil;&atilde;o</th>
+						<th>
+							Verbas Devidas ao Empregado</th>
+						<th>
+							Base Legal</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>T&eacute;rmino normal (90 dias)</strong></td>
+						<td>
+							Saldo de sal&aacute;rio + 13&ordm; proporcional + f&eacute;rias proporcionais + 1/3 + saque FGTS (sem multa 40%)</td>
+						<td>
+							Art. 487, &sect;2&ordm;, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Empregador dispensa antes do prazo (sem justa causa)</strong></td>
+						<td>
+							Saldo de sal&aacute;rio + 13&ordm; proporcional + f&eacute;rias proporcionais + 1/3 + indeniza&ccedil;&atilde;o de 50% dos dias que faltam + saque FGTS + multa 40% FGTS</td>
+						<td>
+							Art. 479, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Empregado pede demiss&atilde;o antes do prazo</strong></td>
+						<td>
+							Saldo de sal&aacute;rio + 13&ordm; proporcional + f&eacute;rias proporcionais + 1/3. Empregador pode descontar indeniza&ccedil;&atilde;o (limitada &agrave; remunera&ccedil;&atilde;o que empregado teria at&eacute; o t&eacute;rmino)</td>
+						<td>
+							Art. 480, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Justa causa do empregado</strong></td>
+						<td>
+							Apenas saldo de sal&aacute;rio</td>
+						<td>
+							Art. 477, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Justa causa do empregador</strong></td>
+						<td>
+							Saldo de sal&aacute;rio + 13&ordm; proporcional + f&eacute;rias proporcionais + 1/3 + saque FGTS + multa 40% FGTS</td>
+						<td>
+							Art. 487, &sect;1&ordm;, CLT</td>
+					</tr>
+				</tbody>
+			</table>
+			<h4>
+				<strong>Exemplo Pr&aacute;tico: Rescis&atilde;o Antecipada pelo Empregador</strong></h4>
+			<div>
+				
+					<strong>Cen&aacute;rio:</strong> Contrato de experi&ecirc;ncia de 60 dias, rescindido no 30&ordm; dia
+				<ul>
+					<li>
+						Sal&aacute;rio: R$ 2.000,00</li>
+					<li>
+						Dias trabalhados: 30</li>
+					<li>
+						Dias que faltam: 30</li>
+				</ul>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Verba</th>
+							<th>
+								C&aacute;lculo</th>
+							<th>
+								Valor</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Saldo de sal&aacute;rio</td>
+							<td>
+								(2.000 / 30) &times; 30</td>
+							<td>
+								R$ 2.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								13&ordm; proporcional (1/12)</td>
+							<td>
+								2.000 / 12</td>
+							<td>
+								R$ 166,67</td>
+						</tr>
+						<tr>
+							<td>
+								F&eacute;rias proporcionais (1/12)</td>
+							<td>
+								2.000 / 12</td>
+							<td>
+								R$ 166,67</td>
+						</tr>
+						<tr>
+							<td>
+								1/3 sobre f&eacute;rias</td>
+							<td>
+								166,67 / 3</td>
+							<td>
+								R$ 55,56</td>
+						</tr>
+						<tr>
+							<td>
+								Indeniza&ccedil;&atilde;o Art. 479 (50% dos dias que faltam)</td>
+							<td>
+								(2.000 / 30) &times; 30 &times; 50%</td>
+							<td>
+								R$ 1.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Total</strong></td>
+							<td>
+								-</td>
+							<td>
+								<strong>R$ 3.388,90</strong></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<h4>
+				1.3.3. Trabalho Tempor&aacute;rio (Lei n&ordm; 6.019/1974)</h4>
+			<div>
+				Modalidade especial de contrata&ccedil;&atilde;o para atendimento de necessidade transit&oacute;ria de substitui&ccedil;&atilde;o de pessoal ou acr&eacute;scimo extraordin&aacute;rio de servi&ccedil;os da empresa tomadora. Envolve necessidades transit&oacute;rias das empresas sem gerar v&iacute;nculo empregat&iacute;cio direto entre o trabalhador e a empresa tomadora dos servi&ccedil;os.</div>
+			<strong>Demanda complementar de servi&ccedil;os, decorrente de:</strong>
+			<ul>
+				<li>
+					aumento sazonal da produ&ccedil;&atilde;o;</li>
+				<li>
+					datas comemorativas (Natal, P&aacute;scoa, Dia das M&atilde;es);</li>
+				<li>
+					lan&ccedil;amentos de produtos;</li>
+				<li>
+					projetos espec&iacute;ficos;</li>
+				<li>
+					crescimento tempor&aacute;rio da demanda.</li>
+			</ul>
+			<strong>Envolve um tri&acirc;ngulo jur&iacute;dico:</strong>
+			<ul>
+				<li>
+					<strong>Empresa de Trabalho Tempor&aacute;rio (ETT)</strong>:&nbsp;&Eacute; a empregadora formal do trabalhador.
+					<ul>
+						<li>
+							Ela &eacute; respons&aacute;vel por: contratar o trabalhador;&nbsp;registrar a CTPS;&nbsp;pagar sal&aacute;rios;&nbsp;recolher FGTS;&nbsp;recolher INSS;&nbsp;pagar f&eacute;rias proporcionais;&nbsp;pagar 13&ordm; sal&aacute;rio proporcional;&nbsp;realizar a rescis&atilde;o contratual.</li>
+					</ul>
+				</li>
+				<li>
+					<strong>Tomadora de Servi&ccedil;os</strong>:&nbsp;&Eacute; quem utiliza a m&atilde;o de obra tempor&aacute;ria.
+					<ul>
+						<li>
+							Ela &eacute; respons&aacute;vel por: dirige a execu&ccedil;&atilde;o do trabalho; controla jornada; fornece condi&ccedil;&otilde;es de seguran&ccedil;a; fiscaliza a presta&ccedil;&atilde;o dos servi&ccedil;os; remunera a empresa de trabalho tempor&aacute;rio.</li>
+					</ul>
+				</li>
+				<li>
+					<strong>Trabalhador</strong>:&nbsp;&Eacute; empregado da empresa de trabalho tempor&aacute;rio, embora execute suas atividades nas depend&ecirc;ncias da empresa tomadora.</li>
+			</ul>
+			<strong>Caracter&iacute;sticas Principais</strong>
+			<ul>
+				<li>
+					<strong>Dura&ccedil;&atilde;o m&aacute;xima:</strong> 3 (tr&ecirc;s, 180 dias) meses, prorrog&aacute;vel por igual per&iacute;odo mediante autoriza&ccedil;&atilde;o do Minist&eacute;rio do Trabalho.</li>
+				<li>
+					<ul>
+						<li>
+							<strong>Prazo inicial:</strong> At&eacute; 180 dias (consecutivos ou n&atilde;o)</li>
+						<li>
+							<strong>Prorroga&ccedil;&atilde;o:</strong> At&eacute; 90 dias adicionais (total m&aacute;ximo: 270 dias)</li>
+						<li>
+							<strong>Car&ecirc;ncia:</strong> Ap&oacute;s o t&eacute;rmino, a empresa tomadora s&oacute; pode recontratar o mesmo trabalhador ap&oacute;s 90 dias (Art. 10, Lei 6.019/74)</li>
+					</ul>
+				</li>
+				<li>
+					<strong>Tripolaridade:</strong> Trabalhador &rarr; Empresa de Trabalho Tempor&aacute;rio (ETT) &rarr; Empresa Tomadora/Serv&iacute;cio. Envolvimento de trabalhador, empresa de trabalho tempor&aacute;rio (locadora) e empresa tomadora.
+					<ul>
+						<li>
+							<strong>ETT:</strong> Deve ser registrada no &oacute;rg&atilde;o espec&iacute;fico do Minist&eacute;rio do Trabalho</li>
+					</ul>
+				</li>
+				<li>
+					<strong>Direitos limitados:</strong> Sal&aacute;rio equivalente ao dos empregados da mesma categoria na tomadora; f&eacute;rias proporcionais com 1/3; 13&ordm; proporcional; FGTS; repouso semanal remunerado; adicionais legais.&nbsp;</li>
+				<li>
+					<strong>Isonomia:</strong> O trabalhador tempor&aacute;rio tem direito &agrave; mesma remunera&ccedil;&atilde;o dos empregados diretos da tomadora que exercem a mesma fun&ccedil;&atilde;o.</li>
+				<li>
+					<strong>V&iacute;nculo:</strong> Com a empresa de trabalho tempor&aacute;rio, n&atilde;o com a tomadora</li>
+				<li>
+					<strong>Finalidade:</strong> Substitui&ccedil;&atilde;o transit&oacute;ria de pessoal permanente ou demanda complementar de servi&ccedil;o</li>
+				<li>
+					<strong>Contrato escrito:</strong> Obrigat&oacute;rio, com qualifica&ccedil;&atilde;o das partes, especifica&ccedil;&atilde;o do servi&ccedil;o, prazo e valor</li>
+			</ul>
+			<h4>
+				&nbsp;Requisitos de Validade (Art. 9&ordm;, Lei 6.019/74)</h4>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Requisito</th>
+						<th>
+							Descri&ccedil;&atilde;o</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Contrato escrito entre locadora e tomadora</strong></td>
+						<td>
+							Instrumento formalizando a presta&ccedil;&atilde;o de servi&ccedil;os de m&atilde;o de obra tempor&aacute;ria</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Declara&ccedil;&atilde;o do motivo da contrata&ccedil;&atilde;o</strong></td>
+						<td>
+							Justificativa baseada em substitui&ccedil;&atilde;o de pessoal ou acr&eacute;scimo extraordin&aacute;rio de servi&ccedil;os</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Termo inicial e final expressos</strong></td>
+						<td>
+							Delimita&ccedil;&atilde;o temporal da presta&ccedil;&atilde;o, respeitando o limite legal de 3 meses</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Especifica&ccedil;&atilde;o da remunera&ccedil;&atilde;o</strong></td>
+						<td>
+							Valor a ser pago ao trabalhador, compat&iacute;vel com a categoria na empresa tomadora</td>
+					</tr>
+				</tbody>
+			</table>
+			<h4>
+				<strong>Responsabilidades:</strong></h4>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Responsabilidade</th>
+						<th>
+							ETT</th>
+						<th>
+							Empresa Tomadora</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Contrato de trabalho</strong></td>
+						<td>
+							Sim (empregador formal)</td>
+						<td>
+							N&atilde;o</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Pagamento de sal&aacute;rios</strong></td>
+						<td>
+							Sim</td>
+						<td>
+							Responsabilidade subsidi&aacute;ria</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Recolhimento de INSS/FGTS</strong></td>
+						<td>
+							Sim</td>
+						<td>
+							Responsabilidade subsidi&aacute;ria</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Seguran&ccedil;a e sa&uacute;de no trabalho</strong></td>
+						<td>
+							N&atilde;o</td>
+						<td>
+							Sim (responsabilidade solid&aacute;ria)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Fornecimento de EPIs</strong></td>
+						<td>
+							N&atilde;o</td>
+						<td>
+							Sim</td>
+					</tr>
+				</tbody>
+			</table>
+			<div>
+				&nbsp;</div>
+			<div>
+				<strong>Rescis&atilde;o</strong></div>
+			<ul>
+				<li>
+					<strong>T&eacute;rmino normal do prazo:</strong> Sem multa de 40% do FGTS, sem aviso pr&eacute;vio</li>
+				<li>
+					<strong>Dispensa sem justa causa antes do prazo:</strong> Indeniza&ccedil;&atilde;o de 1/12 da remunera&ccedil;&atilde;o por m&ecirc;s de trabalho (ou fra&ccedil;&atilde;o superior a 14 dias)</li>
+				<li>
+					<strong>Justa causa:</strong> Verbas rescis&oacute;rias normais</li>
+			</ul>
+			<h4>
+				1.3.4 Contrato por Prazo Determinado</h4>
+			<ul>
+				<li>
+					<strong>Limite Legal:</strong> M&aacute;ximo de 2 anos. Se ultrapassar, converte-se em indeterminado.</li>
+				<li>
+					<strong>Cl&aacute;usula Assecurat&oacute;ria:</strong> &Eacute; altamente recomend&aacute;vel incluir a cl&aacute;usula do Art. 481, CLT, que estende ao contrato determinado as regras de aviso pr&eacute;vio e multa de 40% do FGTS, equiparando-o ao indeterminado na rescis&atilde;o.</li>
+				<li>
+					<div>
+						<strong>Hip&oacute;teses de Cabimento (Art. 443, &sect;1&ordm; e &sect;2&ordm;, CLT)</strong></div>
+					<ul>
+						<li>
+							<strong>Atividades empresariais de car&aacute;ter transit&oacute;rio:</strong> Servi&ccedil;os cuja natureza ou transitoriedade justifique a predetermina&ccedil;&atilde;o do prazo</li>
+						<li>
+							<strong>Eventos empresariais:</strong> Atividades empresariais de car&aacute;ter transit&oacute;rio</li>
+						<li>
+							<strong>Contrato de experi&ecirc;ncia:</strong> Verifica&ccedil;&atilde;o de adapta&ccedil;&atilde;o do empregado</li>
+					</ul>
+				</li>
+			</ul>
+			<div>
+				<strong>Prazo M&aacute;ximo e Prorroga&ccedil;&atilde;o</strong></div>
+			<ul>
+				<li>
+					<strong>Dura&ccedil;&atilde;o m&aacute;xima:</strong> 2 (dois) anos (Art. 445, caput, CLT)</li>
+				<li>
+					<strong>Prorroga&ccedil;&atilde;o:</strong> S&oacute; pode ser prorrogado <strong>uma &uacute;nica vez</strong>, desde que a dura&ccedil;&atilde;o total n&atilde;o ultrapasse 2 anos</li>
+				<li>
+					<strong>Exce&ccedil;&atilde;o:</strong> Contrato de experi&ecirc;ncia (m&aacute;ximo 90 dias)</li>
+			</ul>
+			<div>
+				<strong>Convers&atilde;o em Tempo Indeterminado</strong></div>
+			
+				Se o contrato por tempo determinado for prorrogado mais de uma vez ou ultrapassar o prazo de 2 anos, converte-se automaticamente em contrato por <strong>tempo indeterminado</strong> (Art. 445, par&aacute;grafo &uacute;nico, CLT).
+			<div>
+				<strong>Rescis&atilde;o Antecipada</strong></div>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Iniciativa</th>
+						<th>
+							Verbas Devidas</th>
+						<th>
+							Base Legal</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Empregador (sem justa causa)</strong></td>
+						<td>
+							Saldo de sal&aacute;rio + 13&ordm; proporcional + f&eacute;rias proporcionais + 1/3 + indeniza&ccedil;&atilde;o de 50% dos dias que faltam (empregado sem prazo certo) ou indeniza&ccedil;&atilde;o integral (empregado com prazo certo)</td>
+						<td>
+							Art. 479, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Empregado (pedido de demiss&atilde;o)</strong></td>
+						<td>
+							Saldo de sal&aacute;rio + 13&ordm; proporcional + f&eacute;rias proporcionais + 1/3. Empregador pode descontar indeniza&ccedil;&atilde;o por preju&iacute;zos (limitada &agrave; remunera&ccedil;&atilde;o que o empregado teria at&eacute; o t&eacute;rmino do contrato)</td>
+						<td>
+							Art. 480, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>T&eacute;rmino normal do prazo</strong></td>
+						<td>
+							Saldo de sal&aacute;rio + 13&ordm; proporcional + f&eacute;rias proporcionais + 1/3 + saque do FGTS (sem multa 40%)</td>
+						<td>
+							Art. 487, &sect;2&ordm;, CLT<br />
+							&nbsp;</td>
+					</tr>
+				</tbody>
+			</table>
+			<h4>
+				1.3.5&nbsp; Contrato Intermitente</h4>
+			
+				Introduzido pela Reforma Trabalhista (2017), permite a presta&ccedil;&atilde;o de servi&ccedil;os de forma descont&iacute;nua.
+			<ul>
+				<li>
+					<strong>Remunera&ccedil;&atilde;o:</strong> O valor da hora de trabalho n&atilde;o pode ser inferior ao sal&aacute;rio m&iacute;nimo/hora ou ao piso da categoria.</li>
+				<li>
+					<strong>Convoca&ccedil;&atilde;o:</strong> O empregador deve convocar o empregado com, no m&iacute;nimo, <strong>3 dias corridos</strong> de anteced&ecirc;ncia.</li>
+				<li>
+					<strong>Resposta:</strong> O empregado tem <strong>1 dia &uacute;til</strong> para responder. O sil&ecirc;ncio &eacute; considerado recusa.</li>
+				<li>
+					<strong>Multa (Art. 452-A, &sect;3&ordm;, CLT):</strong> Se o empregado aceitar a convoca&ccedil;&atilde;o e n&atilde;o comparecer sem justa causa, ou se o empregador cancelar sem justa causa, a parte que descumpriu paga multa de <strong>50% da remunera&ccedil;&atilde;o que caberia</strong> ao outro.</li>
+				<li>
+					<strong>Provis&atilde;o no ERP:</strong> O sistema deve calcular f&eacute;rias, 13&ordm;, FGTS e INSS proporcionais a cada chamada, pagando-os no ato do pagamento da remunera&ccedil;&atilde;o do per&iacute;odo.</li>
+			</ul>
+			<div>
+				<strong>Caracter&iacute;sticas</strong></div>
+			<ul>
+				<li>
+					<strong>Contrato por tempo indeterminado:</strong> Sem prazo prefixado</li>
+				<li>
+					<strong>Trabalho descont&iacute;nuo:</strong> Presta&ccedil;&atilde;o de servi&ccedil;o intercalado (n&atilde;o cont&iacute;nuo)</li>
+				<li>
+					<strong>Convoca&ccedil;&atilde;o:</strong> Empregador convoca o empregado com pelo menos 3 dias corridos de anteced&ecirc;ncia</li>
+				<li>
+					<strong>Aceita&ccedil;&atilde;o:</strong> Empregado pode aceitar ou recusar a convoca&ccedil;&atilde;o (presun&ccedil;&atilde;o de recusa se n&atilde;o houver resposta em 1 dia &uacute;til)</li>
+				<li>
+					<strong>Exclusividade:</strong> N&Atilde;O h&aacute; exclusividade - empregado pode trabalhar para outras empresas</li>
+				<li>
+					<strong>Pagamento:</strong> Apenas pelas horas efetivamente trabalhadas</li>
+			</ul>
+			<div>
+				<strong>Remunera&ccedil;&atilde;o</strong></div>
+			<ul>
+				<li>
+					<strong>Valor da hora:</strong> Deve ser pelo menos igual ao sal&aacute;rio m&iacute;nimo/hora ou ao valor devido aos demais empregados da mesma categoria (o que for maior)</li>
+				<li>
+					<strong>Pagamento:</strong> Imediatamente ao final de cada per&iacute;odo de presta&ccedil;&atilde;o de servi&ccedil;o</li>
+				<li>
+					<strong>Recibo:</strong> Empregador deve fornecer recibo discriminando o valor pago</li>
+			</ul>
+			<div>
+				<strong>Direitos do Empregado Intermitente</strong></div>
+			<ul>
+				<li>
+					<strong>F&eacute;rias:</strong> Proporcionais ao tempo trabalhado (1/12 avos por m&ecirc;s trabalhado)</li>
+				<li>
+					<strong>13&ordm; sal&aacute;rio:</strong> Proporcional ao tempo trabalhado</li>
+				<li>
+					<strong>FGTS:</strong> 8% sobre a remunera&ccedil;&atilde;o de cada per&iacute;odo trabalhado</li>
+				<li>
+					<strong>INSS:</strong> Contribui&ccedil;&atilde;o sobre a remunera&ccedil;&atilde;o de cada per&iacute;odo</li>
+				<li>
+					<strong>Aux&iacute;lio-doen&ccedil;a:</strong> Direito mantido (com car&ecirc;ncia)</li>
+				<li>
+					<strong>Aposentadoria:</strong> Tempo de contribui&ccedil;&atilde;o contado normalmente</li>
+			</ul>
+			<div>
+				<strong>Rescis&atilde;o</strong></div>
+			<ul>
+				<li>
+					<strong>Dispensa sem justa causa:</strong> Multa de 50% do FGTS (n&atilde;o 40%)</li>
+				<li>
+					<strong>Pedido de demiss&atilde;o:</strong> Sem multa de 40% do FGTS</li>
+				<li>
+					<strong>Justa causa:</strong> Verbas rescis&oacute;rias normais</li>
+			</ul>
+			<h4>
+				1.3.6 Contrato de Aprendizagem (Lei 10.097/2000 - Art. 428 CLT)</h4>
+			<div>
+				<strong>Caracter&iacute;sticas</strong></div>
+			<ul>
+				<li>
+					<strong>P&uacute;blico-alvo:</strong> Jovens entre <strong>14 e 24 anos</strong></li>
+				<li>
+					<strong>Exce&ccedil;&atilde;o:</strong> Sem limite de idade para aprendizes com defici&ecirc;ncia</li>
+				<li>
+					<strong>Dura&ccedil;&atilde;o m&aacute;xima:</strong> 2 anos</li>
+				<li>
+					<strong>Forma&ccedil;&atilde;o t&eacute;cnico-profissional:</strong> Atividades te&oacute;ricas e pr&aacute;ticas (metodologia ativa)</li>
+				<li>
+					<strong>Entidades qualificadas:</strong> Sistema S (SENAI, SENAC, etc.), escolas t&eacute;cnicas, entidades sem fins lucrativos</li>
+			</ul>
+			<div>
+				<strong>Cota de Aprendizes</strong></div>
+			
+				As empresas s&atilde;o obrigadas a contratar aprendizes em n&uacute;mero equivalente a <strong>m&iacute;nimo 5% e m&aacute;ximo 15%</strong> do total de empregados cujas fun&ccedil;&otilde;es demandem forma&ccedil;&atilde;o profissional (Art. 429, CLT).
+			<div>
+				<strong>Remunera&ccedil;&atilde;o e Direitos</strong></div>
+			<ul>
+				<li>
+					<strong>Sal&aacute;rio:</strong> Sal&aacute;rio m&iacute;nimo hora (n&atilde;o pode ser inferior ao sal&aacute;rio m&iacute;nimo/hora nacional)</li>
+				<li>
+					<strong>FGTS:</strong> Al&iacute;quota de 2% (n&atilde;o 8%)</li>
+				<li>
+					<strong>F&eacute;rias:</strong> Devem coincidir com as f&eacute;rias escolares (preferencialmente)</li>
+				<li>
+					<strong>13&ordm; sal&aacute;rio:</strong> Direito garantido</li>
+				<li>
+					<strong>INSS:</strong> Contribui&ccedil;&atilde;o normal</li>
+				<li>
+					<strong>Carteira de Trabalho:</strong> Anota&ccedil;&atilde;o do contrato de aprendizagem</li>
+			</ul>
+			<div>
+				<strong>Rescis&atilde;o Antecipada (Art. 433, CLT)</strong></div>
+			
+				O contrato de aprendizagem pode ser rescindido antecipadamente nas seguintes hip&oacute;teses:
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Hip&oacute;tese</th>
+						<th>
+							Verbas Devidas</th>
+						<th>
+							Base Legal</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Desempenho insuficiente</strong></td>
+						<td>
+							Saldo de sal&aacute;rio + f&eacute;rias proporcionais + 13&ordm; proporcional + saque FGTS (sem multa 40%)</td>
+						<td>
+							Art. 433, I, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Inadapta&ccedil;&atilde;o do aprendiz</strong></td>
+						<td>
+							Saldo de sal&aacute;rio + f&eacute;rias proporcionais + 13&ordm; proporcional + saque FGTS (sem multa 40%)</td>
+						<td>
+							Art. 433, II, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Falta disciplinar grave</strong></td>
+						<td>
+							Apenas saldo de sal&aacute;rio</td>
+						<td>
+							Art. 433, III, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Aus&ecirc;ncia injustificada &agrave; escola</strong></td>
+						<td>
+							Saldo de sal&aacute;rio + f&eacute;rias proporcionais + 13&ordm; proporcional + saque FGTS (sem multa 40%)</td>
+						<td>
+							Art. 433, IV, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>A pedido do aprendiz</strong></td>
+						<td>
+							Saldo de sal&aacute;rio + f&eacute;rias proporcionais + 13&ordm; proporcional + saque FGTS (sem multa 40%)</td>
+						<td>
+							Art. 433, V, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>T&eacute;rmino normal do prazo</strong></td>
+						<td>
+							Saldo de sal&aacute;rio + f&eacute;rias proporcionais + 13&ordm; proporcional + saque FGTS (sem multa 40%)</td>
+						<td>
+							Art. 433, caput, CLT</td>
+					</tr>
+				</tbody>
+			</table>
+			<blockquote>
+				
+					<strong>⚠️ ATEN&Ccedil;&Atilde;O:</strong> O contrato de aprendizagem <strong>n&atilde;o gera direito &agrave; multa de 40% do FGTS</strong> na rescis&atilde;o, salvo se houver dispensa sem justa causa pelo empregador (nesse caso, aplica-se a regra geral do Art. 477, CLT).
+			</blockquote>
+
+<h3>
+			1.4 xxxx</h3>
+		<h4>
+			1.4.1 Teletrabalho (Home Office), Lei 14.442/2022 (ex-MP 1.108/2022)</h4>
+		<div>
+			Teletrabalho (ou trabalho remoto) &eacute; a presta&ccedil;&atilde;o de servi&ccedil;os realizada fora das depend&ecirc;ncias do empregador, utilizando tecnologias de informa&ccedil;&atilde;o e comunica&ccedil;&atilde;o. N&atilde;o configura trabalho externo (Art. 62, CLT), pois mant&eacute;m a subordina&ccedil;&atilde;o jur&iacute;dica via meios digitais.&nbsp;<strong>Ap&oacute;s a Lei 14.442/2022:</strong> Teletrabalho &eacute; toda presta&ccedil;&atilde;o de servi&ccedil;os fora das depend&ecirc;ncias do empregador, <strong>de maneira preponderante ou n&atilde;o</strong>. Isso permite formalmente o <strong>regime h&iacute;brido</strong> (altern&acirc;ncia entre presencial e remoto) sem descaracterizar o teletrabalho.</div>
+		<div>
+			Principais Regras</div>
+		<div>
+			<ul data-end="1224" data-start="649">
+				<li data-end="716" data-section-id="riy9zj" data-start="649">
+					<strong data-end="670" data-start="651">Regime h&iacute;brido:</strong> permitido sem descaracterizar o teletrabalho.</li>
+				<li data-end="890" data-section-id="1i5yy9q" data-start="717">
+					<strong data-end="743" data-start="719">Controle de jornada:</strong> &eacute; a regra para empregados contratados por hor&aacute;rio. Apenas trabalhadores remunerados por produ&ccedil;&atilde;o ou tarefa est&atilde;o dispensados do controle de ponto.</li>
+				<li data-end="1083" data-section-id="11syha" data-start="891">
+					<strong data-end="918" data-start="893">Ferramentas digitais:</strong> o uso de e-mail, aplicativos ou sistemas corporativos fora da jornada n&atilde;o gera, por si s&oacute;, horas extras, salvo previs&atilde;o contratual ou coletiva em sentido contr&aacute;rio.</li>
+				<li data-end="1224" data-section-id="nk0atl" data-start="1084">
+					<strong data-end="1107" data-start="1086">Normas coletivas:</strong> aplicam-se as conven&ccedil;&otilde;es e acordos da localidade do estabelecimento do empregador, e n&atilde;o da resid&ecirc;ncia do empregado.</li>
+			</ul>
+			<h3 data-end="1265" data-section-id="fw7w78" data-start="1226">
+				Sa&uacute;de e Seguran&ccedil;a do Trabalho (SST)</h3>
+			<p data-end="1334" data-start="1267">
+				O empregador continua respons&aacute;vel pelas obriga&ccedil;&otilde;es de SST, devendo:
+			<ul data-end="1534" data-start="1336">
+				<li data-end="1373" data-section-id="1pwayiy" data-start="1336">
+					realizar exames ocupacionais (ASO);</li>
+				<li data-end="1447" data-section-id="1bc2ukr" data-start="1374">
+					adaptar o Programa de Gerenciamento de Riscos (PGR) ao trabalho remoto;</li>
+				<li data-end="1495" data-section-id="1000w5t" data-start="1448">
+					fornecer orienta&ccedil;&otilde;es ergon&ocirc;micas por escrito;</li>
+				<li data-end="1534" data-section-id="1l2u1tw" data-start="1496">
+					obter termo de ci&ecirc;ncia do empregado.</li>
+			</ul>
+			<h3 data-end="1749" data-section-id="1cqgc83" data-start="1724">
+				Reembolso de Despesas</h3>
+			<p data-end="2067" data-start="1751">
+				Despesas comprovadas com internet, energia el&eacute;trica e infraestrutura possuem natureza <strong data-end="1854" data-start="1837">indenizat&oacute;ria</strong>, n&atilde;o sofrendo incid&ecirc;ncia de INSS, FGTS e IRRF. Em contrapartida, pagamentos mensais fixos sem comprova&ccedil;&atilde;o de despesas tendem a possuir natureza salarial, sujeitando-se aos encargos trabalhistas e previdenci&aacute;rios.
+			<h3 data-end="2089" data-section-id="1lzwou" data-start="2069">
+				Prioridade Legal</h3>
+			<p data-end="2309" data-start="2091">
+				Empregados com defici&ecirc;ncia (PCD) e trabalhadores com filhos de at&eacute; quatro anos possuem prioridade para ocupa&ccedil;&atilde;o de vagas em teletrabalho, devendo as empresas adotar mecanismos que assegurem esse tratamento priorit&aacute;rio.
+			<p data-end="2853" data-is-last-node="" data-is-only-node="" data-start="2653">
+				&nbsp;
+		</div>
+
+
+					<h2>
+				2. Altera&ccedil;&atilde;o Contratual Trabalhista: Princ&iacute;pios, Limites e Aplica&ccedil;&atilde;o Pr&aacute;tica</h2>
+			
+				<strong>Nota t&eacute;cnica:</strong> O contrato de trabalho &eacute; um v&iacute;nculo de trato sucessivo, sujeito a modifica&ccedil;&otilde;es ao longo do tempo. Contudo, a autonomia da vontade &eacute; limitada pelo princ&iacute;pio da prote&ccedil;&atilde;o e pela norma cogente do Art. 468 da CLT, que veda altera&ccedil;&otilde;es lesivas ao empregado, ainda que consentidas.
+			<h3>
+				2.1. Princ&iacute;pio Regente:</h3>
+			<div>
+				Inalterabilidade Contratual Lesiva (Art. 468, CLT)</div>
+			<div>
+				O contrato individual de trabalho &eacute; regido pelo princ&iacute;pio da <strong>modificabilidade condicionada</strong>. Altera&ccedil;&otilde;es s&atilde;o l&iacute;citas apenas quando atendem cumulativamente a dois requisitos:</div>
+			<ul>
+				<li>
+					<strong>M&uacute;tuo consentimento:</strong> Concord&acirc;ncia expressa ou t&aacute;cita de empregado e empregador</li>
+				<li>
+					<strong>Aus&ecirc;ncia de preju&iacute;zo:</strong> A modifica&ccedil;&atilde;o n&atilde;o pode gerar desvantagem, direta ou indireta, ao trabalhador (sal&aacute;rio, fun&ccedil;&otilde;es, condi&ccedil;&otilde;es de trabalho, sa&uacute;de, moral ou econ&ocirc;mica)</li>
+			</ul>
+			<h3>
+				2.2. Forma da Altera&ccedil;&atilde;o Contratual</h3>
+			
+				A CLT n&atilde;o exige forma solene para altera&ccedil;&otilde;es contratuais. A validade pode ser comprovada por:
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Modalidade</th>
+						<th>
+							Caracter&iacute;stica</th>
+						<th>
+							Risco Probat&oacute;rio</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Expressa escrita</strong></td>
+						<td>
+							Termo aditivo formalizado e assinado pelas partes</td>
+						<td>
+							Baixo; documenta&ccedil;&atilde;o robusta para auditorias e fiscaliza&ccedil;&atilde;o</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Expressa verbal</strong></td>
+						<td>
+							Acordo oral registrado em atas, e-mails ou comunicados internos</td>
+						<td>
+							M&eacute;dio; exige corroborantes para evitar controv&eacute;rsias judiciais</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>T&aacute;cita</strong></td>
+						<td>
+							Aceita&ccedil;&atilde;o impl&iacute;cita pelo comportamento reiterado do empregado (ex: exercer nova fun&ccedil;&atilde;o por meses sem impugna&ccedil;&atilde;o)</td>
+						<td>
+							Alto; presun&ccedil;&atilde;o de anu&ecirc;ncia pode ser questionada se houver v&iacute;cio de consentimento</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				<em>Jus Variandi</em> do Empregador: Poder de Modifica&ccedil;&atilde;o Unilateral</h3>
+			
+				O empregador det&eacute;m poder diretivo para adaptar a organiza&ccedil;&atilde;o do trabalho &agrave;s necessidades empresariais. Divide-se em:
+			<h3>
+				<em>Jus Variandi</em> Ordin&aacute;rio</h3>
+			<ul>
+				<li>
+					Altera&ccedil;&otilde;es de menor monta, dentro da normalidade contratual e das expectativas razo&aacute;veis do empregado</li>
+				<li>
+					Exemplos: ajuste de turno dentro da mesma jornada, redistribui&ccedil;&atilde;o de tarefas compat&iacute;veis com a fun&ccedil;&atilde;o, mudan&ccedil;a de setor no mesmo estabelecimento</li>
+				<li>
+					N&atilde;o exige consentimento formal, desde que n&atilde;o haja preju&iacute;zo</li>
+			</ul>
+			<h3>
+				<em>Jus Variandi</em> Extraordin&aacute;rio</h3>
+			<ul>
+				<li>
+					Modifica&ccedil;&otilde;es substanciais que alteram o n&uacute;cleo do contrato ou imp&otilde;em &ocirc;nus significativo</li>
+				<li>
+					Exemplos: redu&ccedil;&atilde;o salarial, mudan&ccedil;a de localidade para outro munic&iacute;pio, altera&ccedil;&atilde;o de cargo com desvio de fun&ccedil;&atilde;o</li>
+				<li>
+					Exige m&uacute;tuo consentimento e observ&acirc;ncia estrita do Art. 468, CLT</li>
+			</ul>
+			
+				<strong>Limite constitucional:</strong> Qualquer altera&ccedil;&atilde;o que viole o n&uacute;cleo duro dos direitos fundamentais (Art. 7&ordm;, CF/88) &eacute; nula de pleno direito, ainda que formalmente consentida (Art. 9&ordm;, CLT).
+			<h3>
+				2.5. Altera&ccedil;&otilde;es Contratuais Comuns e An&aacute;lise de Licitude</h3>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Objeto da Altera&ccedil;&atilde;o</th>
+						<th>
+							Regra Geral</th>
+						<th>
+							Exce&ccedil;&otilde;es / Condi&ccedil;&otilde;es</th>
+						<th>
+							Risco de Ilicitude</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Jornada de trabalho</strong></td>
+						<td>
+							Altera&ccedil;&atilde;o por acordo escrito ou conven&ccedil;&atilde;o coletiva</td>
+						<td>
+							Banco de horas, turno ininterrupto, teletrabalho</td>
+						<td>
+							Supress&atilde;o de intervalos ou ultrapassagem de limites legais</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Remunera&ccedil;&atilde;o</strong></td>
+						<td>
+							Veda&ccedil;&atilde;o &agrave; redu&ccedil;&atilde;o salarial (Art. 7&ordm;, VI, CF/88)</td>
+						<td>
+							Permitida apenas por negocia&ccedil;&atilde;o coletiva ou em crises excepcionais (Acordo de Preserva&ccedil;&atilde;o de Empregos)</td>
+						<td>
+							Nulidade da cl&aacute;usula + pagamento de diferen&ccedil;as com reflexos</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Quantidade/Intensidade do trabalho</strong></td>
+						<td>
+							Deve manter razoabilidade e compatibilidade com a fun&ccedil;&atilde;o</td>
+						<td>
+							Acr&eacute;scimo de atribui&ccedil;&otilde;es exige reclassifica&ccedil;&atilde;o ou gratifica&ccedil;&atilde;o</td>
+						<td>
+							Desvio de fun&ccedil;&atilde;o ou acr&eacute;scimo de produtividade sem contrapartida</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Local de presta&ccedil;&atilde;o</strong></td>
+						<td>
+							Regra: m&uacute;tuo consentimento</td>
+						<td>
+							Exce&ccedil;&otilde;es legais (extin&ccedil;&atilde;o do estabelecimento, necessidade de servi&ccedil;o, cargo de confian&ccedil;a)</td>
+						<td>
+							Transfer&ecirc;ncia arbitr&aacute;ria sem adicional ou sem justificativa legal</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				2.6. Transfer&ecirc;ncia do Empregado (Art. 469, CLT)</h3>
+			
+				A mudan&ccedil;a do local de trabalho para munic&iacute;pio diverso constitui <strong>altera&ccedil;&atilde;o contratual de alto impacto</strong>, sujeita a regime espec&iacute;fico:
+			<h3>
+				2.6.1. Regra Geral</h3>
+			
+				A transfer&ecirc;ncia <strong>exige m&uacute;tuo consentimento</strong>. A recusa do empregado n&atilde;o caracteriza insubordina&ccedil;&atilde;o, salvo nas hip&oacute;teses excepcionais abaixo.
+			<h3>
+				2.6.2. Exce&ccedil;&otilde;es Legais (Transfer&ecirc;ncia Unilateral Permitida)</h3>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Hip&oacute;tese</th>
+						<th>
+							Requisito</th>
+						<th>
+							Adicional Obrigat&oacute;rio</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Extin&ccedil;&atilde;o do estabelecimento</strong></td>
+						<td>
+							Fechamento comprovado da unidade onde o empregado exercia atividades</td>
+						<td>
+							Obrigat&oacute;rio: adicional de transfer&ecirc;ncia de <strong>25%</strong> sobre o sal&aacute;rio contratual</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Necessidade de servi&ccedil;o</strong></td>
+						<td>
+							Justificativa t&eacute;cnica ou operacional documentada</td>
+						<td>
+							Obrigat&oacute;rio: adicional de <strong>25%</strong> enquanto durar a transfer&ecirc;ncia</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Empregado em cargo de confian&ccedil;a</strong></td>
+						<td>
+							Gerente, diretor ou fun&ccedil;&atilde;o com poderes de gest&atilde;o (Art. 62, CLT)</td>
+						<td>
+							Adicional de <strong>25%</strong> j&aacute; pode estar embutido na gratifica&ccedil;&atilde;o de fun&ccedil;&atilde;o</td>
+					</tr>
+				</tbody>
+			</table>
+			
+				<strong>Jurisprud&ecirc;ncia consolidada (S&uacute;mula 437, TST):</strong> O adicional de transfer&ecirc;ncia &eacute; devido quando a mudan&ccedil;a de localidade implica &ocirc;nus ao empregado (mudan&ccedil;a de resid&ecirc;ncia, custeio de deslocamento, desestrutura&ccedil;&atilde;o familiar). Se o empregador arcar integralmente com as despesas, o adicional pode ser afastado por acordo ou conven&ccedil;&atilde;o coletiva.
+			<h2>
+				3. Suspens&atilde;o e Interrup&ccedil;&atilde;o do Contrato de Trabalho</h2>
+			
+				<strong>Nota t&eacute;cnica:</strong> A distin&ccedil;&atilde;o entre suspens&atilde;o e interrup&ccedil;&atilde;o do contrato de trabalho &eacute; fundamental para a correta gest&atilde;o de afastamentos, c&aacute;lculo de verbas trabalhistas e conformidade previdenci&aacute;ria. O crit&eacute;rio discriminante central &eacute; a <strong>obrigatoriedade de pagamento salarial</strong> e a <strong>contagem do tempo de servi&ccedil;o</strong> durante o per&iacute;odo de paralisa&ccedil;&atilde;o.
+			<h3>
+				3.1. Distin&ccedil;&atilde;o Conceitual Fundamental</h3>
+			<table>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Crit&eacute;rio</strong></td>
+						<td>
+							<strong>Suspens&atilde;o do Contrato</strong></td>
+						<td>
+							<strong>Interrup&ccedil;&atilde;o do Contrato</strong></td>
+					</tr>
+					<tr>
+						<td>
+							Defini&ccedil;&atilde;o</td>
+						<td>
+							Paralisa&ccedil;&atilde;o tempor&aacute;ria com cessa&ccedil;&atilde;o dos principais efeitos do contrato</td>
+						<td>
+							Paralisa&ccedil;&atilde;o tempor&aacute;ria com manuten&ccedil;&atilde;o dos principais efeitos do contrato</td>
+					</tr>
+					<tr>
+						<td>
+							Remunera&ccedil;&atilde;o</td>
+						<td>
+							Empregador n&atilde;o paga sal&aacute;rio (salvo exce&ccedil;&otilde;es legais)</td>
+						<td>
+							Empregador mant&eacute;m pagamento salarial ou h&aacute; dever legal de remunera&ccedil;&atilde;o</td>
+					</tr>
+					<tr>
+						<td>
+							Contagem de tempo de servi&ccedil;o</td>
+						<td>
+							Per&iacute;odo n&atilde;o conta para f&eacute;rias, 13&ordm;, FGTS e aviso pr&eacute;vio</td>
+						<td>
+							Per&iacute;odo conta integralmente para todos os efeitos trabalhistas</td>
+					</tr>
+					<tr>
+						<td>
+							Dep&oacute;sito de FGTS</td>
+						<td>
+							Suspenso (salvo acidente de trabalho ou acordo espec&iacute;fico)</td>
+						<td>
+							Obrigat&oacute;rio durante todo o per&iacute;odo</td>
+					</tr>
+					<tr>
+						<td>
+							Base legal principal</td>
+						<td>
+							Arts. 471 a 476, CLT; leis esparsas</td>
+						<td>
+							Arts. 130 a 137, 473, 474, CLT; CF/88</td>
+					</tr>
+					<tr>
+						<td>
+							Verba / Encargo</td>
+						<td>
+							Suspens&atilde;o</td>
+						<td>
+							Interrup&ccedil;&atilde;o</td>
+					</tr>
+					<tr>
+						<td>
+							Sal&aacute;rio</td>
+						<td>
+							N&atilde;o devido pelo empregador (salvo exce&ccedil;&otilde;es)</td>
+						<td>
+							Devido integralmente ou substitu&iacute;do por benef&iacute;cio legal</td>
+					</tr>
+					<tr>
+						<td>
+							13&ordm; Sal&aacute;rio Proporcional</td>
+						<td>
+							N&atilde;o conta o m&ecirc;s se afastamento &gt;15 dias</td>
+						<td>
+							Conta integralmente, mesmo com afastamento</td>
+					</tr>
+					<tr>
+						<td>
+							F&eacute;rias Proporcionais</td>
+						<td>
+							N&atilde;o conta o m&ecirc;s se afastamento &gt;15 dias (Art. 133, CLT)</td>
+						<td>
+							Conta integralmente para aquisi&ccedil;&atilde;o do direito</td>
+					</tr>
+					<tr>
+						<td>
+							FGTS</td>
+						<td>
+							Suspenso (exceto aux&iacute;lio-doen&ccedil;a/acidente)</td>
+						<td>
+							Obrigat&oacute;rio sobre a remunera&ccedil;&atilde;o devida</td>
+					</tr>
+					<tr>
+						<td>
+							INSS Patronal</td>
+						<td>
+							N&atilde;o incide sobre sal&aacute;rio n&atilde;o pago</td>
+						<td>
+							Incide sobre a remunera&ccedil;&atilde;o ou benef&iacute;cio compens&aacute;vel</td>
+					</tr>
+					<tr>
+						<td>
+							Aviso Pr&eacute;vio</td>
+						<td>
+							N&atilde;o conta tempo de suspens&atilde;o</td>
+						<td>
+							Conta tempo de interrup&ccedil;&atilde;o para proje&ccedil;&atilde;o</td>
+					</tr>
+				</tbody>
+			</table>
+			
+				<strong>Hip&oacute;teses de Suspens&atilde;o do Contrato de Trabalho</strong>
+			
+				Na suspens&atilde;o, o v&iacute;nculo empregat&iacute;cio permanece, mas os efeitos patrimoniais principais s&atilde;o temporariamente cessados.
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Hip&oacute;tese</th>
+						<th>
+							Dura&ccedil;&atilde;o</th>
+						<th>
+							Remunera&ccedil;&atilde;o</th>
+						<th>
+							FGTS/INSS</th>
+						<th>
+							Base Legal</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Servi&ccedil;o Militar Obrigat&oacute;rio</strong></td>
+						<td>
+							Dura&ccedil;&atilde;o do servi&ccedil;o militar</td>
+						<td>
+							N&atilde;o h&aacute; pagamento pelo empregador</td>
+						<td>
+							FGTS suspenso; INSS via remunera&ccedil;&atilde;o militar</td>
+						<td>
+							Art. 472, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Aux&iacute;lio-Doen&ccedil;a (ap&oacute;s o 16&ordm; dia)</strong></td>
+						<td>
+							A partir do 16&ordm; dia de afastamento</td>
+						<td>
+							Benef&iacute;cio pago pelo INSS; empregador n&atilde;o remunera</td>
+						<td>
+							FGTS obrigat&oacute;rio durante todo o afastamento (Lei 8.036/90)</td>
+						<td>
+							Art. 476, CLT + Lei 8.213/91</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Greve (Lei 7.783/89)</strong></td>
+						<td>
+							Dura&ccedil;&atilde;o do movimento grevista</td>
+						<td>
+							Suspens&atilde;o salarial, salvo acordo em contr&aacute;rio</td>
+						<td>
+							FGTS suspenso; INSS conforme contribui&ccedil;&atilde;o facultativa</td>
+						<td>
+							Art. 7&ordm;, CLT + Lei 7.783/89</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Representa&ccedil;&atilde;o Sindical (Art. 543, &sect;3&ordm;, CLT)</strong></td>
+						<td>
+							Dura&ccedil;&atilde;o do mandato sindical</td>
+						<td>
+							Sal&aacute;rio pago pelo sindicato, n&atilde;o pelo empregador</td>
+						<td>
+							FGTS mantido pelo sindicato; INSS normal</td>
+						<td>
+							Art. 543, &sect;3&ordm;, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Acordo de Suspens&atilde;o (Art. 476-A, CLT)</strong></td>
+						<td>
+							2 a 5 meses (com qualifica&ccedil;&atilde;o profissional)</td>
+						<td>
+							Bolsa-forma&ccedil;&atilde;o do FAT + eventual complementa&ccedil;&atilde;o empresarial</td>
+						<td>
+							FGTS mantido; INSS sobre a bolsa</td>
+						<td>
+							Art. 476-A, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Afastamento por Pris&atilde;o (Art. 475, CLT)</strong></td>
+						<td>
+							Dura&ccedil;&atilde;o da pris&atilde;o preventiva ou tempor&aacute;ria</td>
+						<td>
+							N&atilde;o h&aacute; remunera&ccedil;&atilde;o</td>
+						<td>
+							FGTS suspenso; INSS facultativo</td>
+						<td>
+							Art. 475, CLT</td>
+					</tr>
+				</tbody>
+			</table>
+			
+				<strong>Aten&ccedil;&atilde;o:</strong> Na suspens&atilde;o por aux&iacute;lio-doen&ccedil;a, embora o empregador n&atilde;o pague sal&aacute;rio ap&oacute;s o 16&ordm; dia, o <strong>dep&oacute;sito de FGTS permanece obrigat&oacute;rio</strong> durante todo o per&iacute;odo de recebimento do benef&iacute;cio previdenci&aacute;rio (S&uacute;mula 378, TST).
+			<h3>
+				<strong>Hip&oacute;teses de Interrup&ccedil;&atilde;o do Contrato de Trabalho</strong></h3>
+			
+				Na interrup&ccedil;&atilde;o, o contrato permanece com seus efeitos patrimoniais ativos: sal&aacute;rio devido, tempo contado, FGTS depositado.
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Hip&oacute;tese</th>
+						<th>
+							Dura&ccedil;&atilde;o</th>
+						<th>
+							Remunera&ccedil;&atilde;o</th>
+						<th>
+							FGTS/INSS</th>
+						<th>
+							Base Legal</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>F&eacute;rias (Art. 130, CLT)</strong></td>
+						<td>
+							12 a 30 dias, conforme tempo de servi&ccedil;o</td>
+						<td>
+							Sal&aacute;rio integral + 1/3 constitucional</td>
+						<td>
+							FGTS e INSS normais sobre a remunera&ccedil;&atilde;o de f&eacute;rias</td>
+						<td>
+							Art. 7&ordm;, XVII, CF/88 + Arts. 130-137, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Repouso Semanal Remunerado</strong></td>
+						<td>
+							24 horas semanais (preferencialmente domingo)</td>
+						<td>
+							Remunera&ccedil;&atilde;o integral mantida</td>
+						<td>
+							FGTS e INSS normais</td>
+						<td>
+							Lei 605/49 + Art. 67, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Licen&ccedil;a-Paternidade</strong></td>
+						<td>
+							5 dias (regra) ou 20 dias (Empresa Cidad&atilde;)</td>
+						<td>
+							Sal&aacute;rio integral pago pelo empregador</td>
+						<td>
+							FGTS e INSS normais; empregador pode compensar no sal&aacute;rio-de-contribui&ccedil;&atilde;o</td>
+						<td>
+							Art. 10, &sect;1&ordm;, ADCT + Lei 13.257/2016</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Acidente de Trabalho</strong></td>
+						<td>
+							At&eacute; estabiliza&ccedil;&atilde;o ou alta m&eacute;dica</td>
+						<td>
+							Primeiros 15 dias: empregador; ap&oacute;s: INSS (aux&iacute;lio-acidente/doen&ccedil;a)</td>
+						<td>
+							FGTS obrigat&oacute;rio durante todo o afastamento</td>
+						<td>
+							Art. 476, CLT + Lei 8.213/91</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Aux&iacute;lio-Doen&ccedil;a (1&ordm; ao 15&ordm; dia)</strong></td>
+						<td>
+							Primeiros 15 dias de afastamento</td>
+						<td>
+							Sal&aacute;rio integral pago pelo empregador</td>
+						<td>
+							FGTS e INSS normais</td>
+						<td>
+							Art. 60, Lei 8.213/91</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Aborto N&atilde;o Criminoso (Art. 395, CLT)</strong></td>
+						<td>
+							2 (duas) semanas de repouso remunerado</td>
+						<td>
+							Sal&aacute;rio integral mantido</td>
+						<td>
+							FGTS e INSS normais</td>
+						<td>
+							Art. 395, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Nojo e Gala (Art. 473, I e II, CLT)</strong></td>
+						<td>
+							2 dias (falecimento de familiar) ou 3 dias (casamento)</td>
+						<td>
+							Sal&aacute;rio integral mantido</td>
+						<td>
+							FGTS e INSS normais</td>
+						<td>
+							Art. 473, I e II, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Doa&ccedil;&atilde;o de Sangue (Art. 473, IV, CLT)</strong></td>
+						<td>
+							1 (um) dia por ano, mediante comprovante</td>
+						<td>
+							Sal&aacute;rio integral mantido</td>
+						<td>
+							FGTS e INSS normais</td>
+						<td>
+							Art. 473, IV, CLT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Faltas Justificadas (Art. 473, CLT)</strong></td>
+						<td>
+							Conforme inciso: 1 a 3 dias, ou tempo necess&aacute;rio</td>
+						<td>
+							Sal&aacute;rio integral mantido</td>
+						<td>
+							FGTS e INSS normais</td>
+						<td>
+							Art. 473, CLT (rol exemplificativo)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Licen&ccedil;a-Gestante</strong></td>
+						<td>
+							120 dias (regra) ou 180 dias (Empresa Cidad&atilde;)</td>
+						<td>
+							Sal&aacute;rio-maternidade pago pelo INSS ou empregador (com compensa&ccedil;&atilde;o)</td>
+						<td>
+							FGTS obrigat&oacute;rio; INSS sobre o benef&iacute;cio</td>
+						<td>
+							Art. 7&ordm;, XVIII, CF/88 + Lei 8.213/91</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				3.4. Licen&ccedil;a-Gestante: Regime H&iacute;brido</h3>
+			
+				Embora tecnicamente configure <strong>interrup&ccedil;&atilde;o</strong> (tempo conta para todos os efeitos), a remunera&ccedil;&atilde;o &eacute; feita via benef&iacute;cio previdenci&aacute;rio (sal&aacute;rio-maternidade), pago diretamente pelo INSS ou pelo empregador com direito a compensa&ccedil;&atilde;o nas contribui&ccedil;&otilde;es sociais. O FGTS permanece obrigat&oacute;rio durante todo o per&iacute;odo.
+			<h3>
+				3.4.4. Efeitos Pr&aacute;ticos: Tabela Comparativa de Encargos</h3>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Verba / Encargo</th>
+						<th>
+							Suspens&atilde;o</th>
+						<th>
+							Interrup&ccedil;&atilde;o</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Sal&aacute;rio</strong></td>
+						<td>
+							N&atilde;o devido pelo empregador (salvo exce&ccedil;&otilde;es)</td>
+						<td>
+							Devido integralmente ou substitu&iacute;do por benef&iacute;cio legal</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>13&ordm; Sal&aacute;rio Proporcional</strong></td>
+						<td>
+							N&atilde;o conta o m&ecirc;s se afastamento &gt;15 dias</td>
+						<td>
+							Conta integralmente, mesmo com afastamento</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>F&eacute;rias Proporcionais</strong></td>
+						<td>
+							N&atilde;o conta o m&ecirc;s se afastamento &gt;15 dias (Art. 133, CLT)</td>
+						<td>
+							Conta integralmente para aquisi&ccedil;&atilde;o do direito</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>FGTS</strong></td>
+						<td>
+							Suspenso (exceto aux&iacute;lio-doen&ccedil;a/acidente)</td>
+						<td>
+							Obrigat&oacute;rio sobre a remunera&ccedil;&atilde;o devida</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>INSS Patronal</strong></td>
+						<td>
+							N&atilde;o incide sobre sal&aacute;rio n&atilde;o pago</td>
+						<td>
+							Incide sobre a remunera&ccedil;&atilde;o ou benef&iacute;cio compens&aacute;vel</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Aviso Pr&eacute;vio</strong></td>
+						<td>
+							N&atilde;o conta tempo de suspens&atilde;o</td>
+						<td>
+							Conta tempo de interrup&ccedil;&atilde;o para proje&ccedil;&atilde;o</td>
+					</tr>
+				</tbody>
+			</table>
+			<h2>
+				4 T&eacute;rmino do Contrato de Trabalho: Modalidades, Verbas Rescis&oacute;rias e Conformidade</h2>
+			<div>
+				O contrato individual de trabalho, por ser de trato sucessivo, extingue-se quando esgotado seu objeto ou quando sobrev&eacute;m causa legal ou f&aacute;tica que torna imposs&iacute;vel sua continuidade. O Direito do Trabalho privilegia a <strong>preserva&ccedil;&atilde;o do v&iacute;nculo</strong>, presumindo, na d&uacute;vida, a contrata&ccedil;&atilde;o por prazo indeterminado.</div>
+			<h3>
+				4.1. Princ&iacute;pios Norteadores da Extin&ccedil;&atilde;o Contratual</h3>
+			<ul>
+				<li>
+					<h3>
+						<strong>Princ&iacute;pio da Continuidade da Rela&ccedil;&atilde;o de Emprego:</strong> O ordenamento protege a estabilidade do v&iacute;nculo. A rescis&atilde;o &eacute; exce&ccedil;&atilde;o, exigindo causa legal ou vontade manifestada conforme a lei.</h3>
+				</li>
+				<li>
+					<strong>Princ&iacute;pio da Presun&ccedil;&atilde;o de Indetermina&ccedil;&atilde;o:</strong> Na aus&ecirc;ncia de termo final expresso ou de causa extintiva comprovada, presume-se que o contrato &eacute; por prazo indeterminado, assegurando ao empregado o acesso integral &agrave;s verbas indenizat&oacute;rias.</li>
+			</ul>
+			<h3>
+				4.2. Extin&ccedil;&atilde;o por Iniciativa do Empregador</h3>
+			<h4>
+				5.2.1. Dispensa por Justa Causa (Art. 482, CLT)</h4>
+			
+				Rompimento unilateral motivado por ato doloso ou culposo grave do empregado. Exige cumulativamente:
+			<ul>
+				<li>
+					<strong>Gravidade:</strong> Conduta capaz de tornar insustent&aacute;vel a manuten&ccedil;&atilde;o do v&iacute;nculo</li>
+				<li>
+					<strong>Imediatidade (Atualidade):</strong> A dispensa deve ocorrer em tempo razo&aacute;vel ap&oacute;s o fato; a coniv&ecirc;ncia ou demora excessiva caracteriza perd&atilde;o t&aacute;cito</li>
+				<li>
+					<strong>Causalidade:</strong> Nexo direto entre a falta e a ruptura contratual</li>
+				<li>
+					<strong>Culpabilidade:</strong> Dolo ou culpa comprovada do empregado</li>
+			</ul>
+			<h4>
+				Hip&oacute;teses Legais (Art. 482, CLT)</h4>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Inciso</th>
+						<th>
+							Conduta T&iacute;pica</th>
+						<th>
+							Exemplo Pr&aacute;tico</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>a) Improbidade</strong></td>
+						<td>
+							Conduta desonesta, lesiva ao patrim&ocirc;nio ou &agrave; confian&ccedil;a</td>
+						<td>
+							Furto, falsifica&ccedil;&atilde;o de documento, desvio de mercadorias</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>b) Incontin&ecirc;ncia de conduta ou mau procedimento</strong></td>
+						<td>
+							Comportamento contr&aacute;rio &agrave; moral, &eacute;tica ou ao senso comum</td>
+						<td>
+							Ass&eacute;dio, conduta vexat&oacute;ria, uso de drogas no ambiente de trabalho</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>c) Negocia&ccedil;&atilde;o habitual por conta pr&oacute;pria</strong></td>
+						<td>
+							Concorr&ecirc;ncia desleal ou atividade paralela sem autoriza&ccedil;&atilde;o</td>
+						<td>
+							Venda de produtos da empresa em canal pr&oacute;prio ou para concorrentes</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>d) Condena&ccedil;&atilde;o criminal</strong></td>
+						<td>
+							Tr&acirc;nsito em julgado de senten&ccedil;a penal</td>
+						<td>
+							Desde que n&atilde;o haja suspens&atilde;o da execu&ccedil;&atilde;o da pena</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>e) Des&iacute;dia</strong></td>
+						<td>
+							Neglig&ecirc;ncia reiterada no desempenho das fun&ccedil;&otilde;es</td>
+						<td>
+							Faltas injustificadas, atrasos sistem&aacute;ticos, baixa produtividade comprovada</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>f) Embriaguez habitual ou em servi&ccedil;o</strong></td>
+						<td>
+							Estado de intoxica&ccedil;&atilde;o que comprometa a seguran&ccedil;a ou produtividade</td>
+						<td>
+							Constatado em exames ou flagrante durante a jornada</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>g) Viola&ccedil;&atilde;o de segredo da empresa</strong></td>
+						<td>
+							Divulga&ccedil;&atilde;o n&atilde;o autorizada de informa&ccedil;&otilde;es confidenciais</td>
+						<td>
+							Vazamento de dados de clientes, estrat&eacute;gias comerciais ou processos internos</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>h) Ato de indisciplina ou insubordina&ccedil;&atilde;o</strong></td>
+						<td>
+							Descumprimento de ordens legais e hier&aacute;rquicas</td>
+						<td>
+							Recusa injustificada a cumprir regulamento interno ou ordens superiores</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>i) Abandono de emprego</strong></td>
+						<td>
+							Aus&ecirc;ncia injustificada por mais de 30 dias consecutivos</td>
+						<td>
+							Presun&ccedil;&atilde;o juris tantum de inten&ccedil;&atilde;o de romper o v&iacute;nculo</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>j) Ato lesivo da honra ou boa fama</strong></td>
+						<td>
+							Ofensa moral contra empregador, superiores ou colegas</td>
+						<td>
+							Cal&uacute;nia, inj&uacute;ria ou difama&ccedil;&atilde;o comprovada no ambiente laboral</td>
+					</tr>
+				</tbody>
+			</table>
+			
+				<strong>Corre&ccedil;&atilde;o t&eacute;cnica importante:</strong> Na justa causa, o empregado <strong>n&atilde;o perde</strong> o direito a f&eacute;rias proporcionais + 1/3, 13&ordm; proporcional e saldo de sal&aacute;rio. Perde apenas: aviso pr&eacute;vio, multa de 40% do FGTS, saque do FGTS e seguro-desemprego.
+			<h4>
+				4.2.2. Dispensa sem Justa Causa</h4>
+			
+				Rompimento unilateral pelo empregador sem motiva&ccedil;&atilde;o disciplinar grave. Garante ao empregado o acesso integral &agrave;s verbas rescis&oacute;rias indenizat&oacute;rias:
+			<ul>
+				<li>
+					Saldo de sal&aacute;rio (dias trabalhados no m&ecirc;s)</li>
+				<li>
+					F&eacute;rias vencidas + 1/3 constitucional</li>
+				<li>
+					F&eacute;rias proporcionais + 1/3 constitucional</li>
+				<li>
+					13&ordm; sal&aacute;rio proporcional</li>
+				<li>
+					Aviso pr&eacute;vio (trabalhado ou indenizado, de 30 a 90 dias)</li>
+				<li>
+					FGTS depositado + multa rescis&oacute;ria de 40%</li>
+				<li>
+					Direito ao saque do FGTS e ao seguro-desemprego</li>
+			</ul>
+			<h3>
+				4.3. Extin&ccedil;&atilde;o por Iniciativa do Empregado</h3>
+			<h4>
+				5.3.1. Pedido de Demiss&atilde;o (Art. 487, CLT)</h4>
+			
+				Rompimento volunt&aacute;rio pelo empregado. Exige comunica&ccedil;&atilde;o pr&eacute;via de 30 dias (aviso pr&eacute;vio). O empregador pode dispensar o cumprimento ou descontar o valor correspondente.
+			<ul>
+				<li>
+					Direitos: saldo de sal&aacute;rio, f&eacute;rias proporcionais + 1/3, 13&ordm; proporcional</li>
+				<li>
+					Perdas: multa de 40% do FGTS (aplica-se multa de 20% se houver saldo), saque do FGTS, seguro-desemprego</li>
+			</ul>
+			<h3>
+				4.3.2. Aposentadoria</h3>
+			
+				<strong>Nota jurisprudencial atualizada:</strong> A simples concess&atilde;o da aposentadoria <strong>n&atilde;o extingue automaticamente</strong> o contrato (S&uacute;mula 367, TST, foi cancelada). A extin&ccedil;&atilde;o depende de manifesta&ccedil;&atilde;o de vontade do empregado em permanecer ou de acordo entre as partes. Se houver continuidade, aplicam-se as regras de rescis&atilde;o conforme a iniciativa.
+			<h3>
+				4.3.3. Dispensa Indireta / Rescis&atilde;o Indireta (Art. 483, CLT)</h3>
+			
+				Empregado rompe o v&iacute;nculo por falta grave do empregador, equiparando-se &agrave; dispensa sem justa causa. Requisitos: gravidade, imediatidade e prova da conduta patronal.
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Hip&oacute;tese (Art. 483, CLT)</th>
+						<th>
+							Descri&ccedil;&atilde;o</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Exig&ecirc;ncia de servi&ccedil;os superiores &agrave;s for&ccedil;as</strong></td>
+						<td>
+							Tarefas incompat&iacute;veis com capacidade f&iacute;sica, idade ou sa&uacute;de</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Tratamento com rigor excessivo</strong></td>
+						<td>
+							Ass&eacute;dio moral, cobran&ccedil;as abusivas, humilha&ccedil;&otilde;es reiteradas</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Perigo manifesto de mal consider&aacute;vel</strong></td>
+						<td>
+							Ambiente inseguro, falta de EPIs, risco &agrave; integridade f&iacute;sica</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>N&atilde;o cumprimento das obriga&ccedil;&otilde;es contratuais</strong></td>
+						<td>
+							Atraso salarial recorrente, n&atilde;o concess&atilde;o de f&eacute;rias, descumprimento de CCT</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Ato lesivo da honra ou boa fama</strong></td>
+						<td>
+							Ofensas, difama&ccedil;&atilde;o ou conduta vexat&oacute;ria praticada pelo empregador ou prepostos</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Ofensa f&iacute;sica</strong></td>
+						<td>
+							Agress&atilde;o comprovada, ainda que leve, salvo leg&iacute;tima defesa</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Exig&ecirc;ncia de atividades proibidas por lei</strong></td>
+						<td>
+							Tarefas ilegais, imorais ou que violem normas de sa&uacute;de e seguran&ccedil;a</td>
+					</tr>
+				</tbody>
+			</table>
+			
+				<strong>Direitos:</strong> Id&ecirc;nticos &agrave; dispensa sem justa causa (saldo, f&eacute;rias, 13&ordm;, aviso pr&eacute;vio, FGTS + 40%, saque e seguro-desemprego).
+			<h3>
+				4.4. Extin&ccedil;&atilde;o por Iniciativa de Ambos / Culpa Rec&iacute;proca</h3>
+			<h3>
+				4.4.1. Acordo M&uacute;tuo (Art. 484-A, CLT)</h3>
+			
+				Modalidade introduzida pela Reforma Trabalhista (Lei 13.467/2017). Permite rescis&atilde;o consensual com regras espec&iacute;ficas:
+			<ul>
+				<li>
+					Multa do FGTS: <strong>20%</strong> sobre o saldo total</li>
+				<li>
+					Aviso pr&eacute;vio: <strong>50%</strong> do valor (indenizado ou trabalhado)</li>
+				<li>
+					Demais verbas: <strong>100%</strong> (f&eacute;rias, 13&ordm;, saldo de sal&aacute;rio)</li>
+				<li>
+					Saque do FGTS: permitido at&eacute; <strong>80%</strong> do saldo</li>
+				<li>
+					Seguro-desemprego: <strong>n&atilde;o concedido</strong></li>
+			</ul>
+			
+				<strong>Atualiza&ccedil;&atilde;o:</strong> A homologa&ccedil;&atilde;o sindical deixou de ser obrigat&oacute;ria. O acordo pode ser formalizado por termo escrito entre as partes, com assinaturas e duas testemunhas.
+			<h3>
+				4.4.2. Culpa Rec&iacute;proca (Art. 484, CLT)</h3>
+			
+				Reconhecimento judicial ou extrajudicial de que ambas as partes deram causa &agrave; rescis&atilde;o. Efeito: <strong>redu&ccedil;&atilde;o pela metade</strong> dos direitos indenizat&oacute;rios (aviso pr&eacute;vio, 13&ordm; proporcional, f&eacute;rias proporcionais). Verbas salariais (saldo, f&eacute;rias vencidas) permanecem integrais.
+			<h3>
+				4.5. Quadro Comparativo de Verbas Rescis&oacute;rias por Modalidade</h3>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Verba / Direito</th>
+						<th>
+							Justa Causa</th>
+						<th>
+							Sem Justa Causa</th>
+						<th>
+							Pedido de Demiss&atilde;o</th>
+						<th>
+							Dispensa Indireta</th>
+						<th>
+							Acordo (Art. 484-A)</th>
+						<th>
+							Culpa Rec&iacute;proca</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							Saldo de Sal&aacute;rio</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+					</tr>
+					<tr>
+						<td>
+							F&eacute;rias Vencidas + 1/3</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+					</tr>
+					<tr>
+						<td>
+							F&eacute;rias Proporcionais + 1/3</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							50%</td>
+					</tr>
+					<tr>
+						<td>
+							13&ordm; Proporcional</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							Sim</td>
+						<td>
+							50%</td>
+					</tr>
+					<tr>
+						<td>
+							Aviso Pr&eacute;vio</td>
+						<td>
+							N&atilde;o</td>
+						<td>
+							Sim</td>
+						<td>
+							Desconto se n&atilde;o cumprido</td>
+						<td>
+							Sim</td>
+						<td>
+							50%</td>
+						<td>
+							50%</td>
+					</tr>
+					<tr>
+						<td>
+							Multa FGTS</td>
+						<td>
+							N&atilde;o</td>
+						<td>
+							40%</td>
+						<td>
+							20% (se houver saldo)</td>
+						<td>
+							40%</td>
+						<td>
+							20%</td>
+						<td>
+							N&atilde;o (ou 50% se judicial)</td>
+					</tr>
+					<tr>
+						<td>
+							Saque FGTS / Seguro-Desemprego</td>
+						<td>
+							N&atilde;o</td>
+						<td>
+							Sim / Sim</td>
+						<td>
+							N&atilde;o / N&atilde;o</td>
+						<td>
+							Sim / Sim</td>
+						<td>
+							80% / N&atilde;o</td>
+						<td>
+							N&atilde;o / Analise caso</td>
+					</tr>
+				</tbody>
+			</table>
+			<h2>
+				16. Gloss&aacute;rio T&eacute;cnico</h2>
+			<dl>
+				<dt>
+					<strong>Contrato por Tempo Indeterminado:&nbsp;</strong>Contrato sem prazo prefixado, vigente pelo tempo em que ambas as partes estiverem de acordo (Art. 443, CLT).</dt>
+				<dt>
+					<strong>Contrato por Tempo Determinado:&nbsp;</strong>Contrato com prazo prefixado, m&aacute;ximo de 2 anos, prorrog&aacute;vel uma &uacute;nica vez (Art. 443, &sect;1&ordm; e &sect;2&ordm;, CLT).</dt>
+				<dt>
+					<strong>Contrato de Experi&ecirc;ncia:&nbsp;</strong>Contrato de experi&ecirc;ncia de at&eacute; 90 dias, prorrog&aacute;vel uma &uacute;nica vez, para verificar adapta&ccedil;&atilde;o do empregado (Art. 445, par&aacute;grafo &uacute;nico, CLT).</dt>
+				<dt>
+					<strong>Contrato Tempor&aacute;rio:&nbsp;</strong>Contrato tripartite (trabalhador &rarr; ETT &rarr; empresa tomadora) para substitui&ccedil;&atilde;o transit&oacute;ria ou demanda complementar, m&aacute;ximo 180+90 dias (Lei 6.019/74).</dt>
+				<dt>
+					<strong>Contrato de Aprendizagem:&nbsp;</strong>Contrato especial para jovens de 14-24 anos, com forma&ccedil;&atilde;o t&eacute;cnico-profissional, m&aacute;ximo 2 anos, al&iacute;quota FGTS de 2% (Art. 428 CLT, Lei 10.097/2000).</dt>
+				<dt>
+					<strong>Contrato Intermitente:&nbsp;</strong>Contrato por tempo indeterminado com trabalho descont&iacute;nuo, convoca&ccedil;&atilde;o sob demanda, pagamento por hora trabalhada (Art. 452-A CLT, Reforma 2017).</dt>
+				<dt>
+					<strong>Indeniza&ccedil;&atilde;o Art. 479 CLT:&nbsp;</strong>Indeniza&ccedil;&atilde;o de 50% dos dias que faltam para o t&eacute;rmino do contrato, devida pelo empregador em rescis&atilde;o antecipada de contrato de tempo determinado.</dt>
+				<dt>
+					<strong>Indeniza&ccedil;&atilde;o Art. 480 CLT:&nbsp;</strong>Indeniza&ccedil;&atilde;o por preju&iacute;zos causados pelo empregado em rescis&atilde;o antecipada de contrato de tempo determinado (limitada &agrave; remunera&ccedil;&atilde;o que teria at&eacute; o t&eacute;rmino).</dt>
+				<dt>
+					<strong>Cota de Aprendizagem:&nbsp;</strong>Obriga&ccedil;&atilde;o de contratar aprendizes em n&uacute;mero equivalente a m&iacute;nimo 5% e m&aacute;ximo 15% do total de empregados cujas fun&ccedil;&otilde;es demandem forma&ccedil;&atilde;o profissional (Art. 429 CLT).</dt>
+				<dt>
+					<strong>eSocial - Motivo de Admiss&atilde;o:&nbsp;</strong>C&oacute;digo que identifica o tipo de contrato na admiss&atilde;o (01=Tempo indeterminado, 03=Tempo determinado, 04=Experi&ecirc;ncia, 06=Intermitente, 07=Aprendizagem).</dt>
+				<dt>
+					<strong>eSocial - Motivo de Desligamento:&nbsp;</strong>C&oacute;digo que identifica o motivo da rescis&atilde;o (01=Dispensa sem justa causa, 02=Pedido de demiss&atilde;o, 03=T&eacute;rmino de contrato a termo, etc.).</dt>
+				<dt>
+					<strong>Cl&aacute;usula Assecurat&oacute;ria (Art. 481 CLT): </strong>Cl&aacute;usula contratual que estende ao contrato por prazo determinado as regras de aviso pr&eacute;vio e multa de 40% do FGTS aplic&aacute;veis aos contratos indeterminados.</dt>
+			</dl>
+			<dl>
+				<dt>
+					<strong>Convers&atilde;o Autom&aacute;tica: </strong>Fen&ocirc;meno jur&iacute;dico e sist&ecirc;mico onde um contrato tempor&aacute;rio ou de experi&ecirc;ncia se transforma em indeterminado por ultrapassar o limite legal sem rescis&atilde;o formal.</dt>
+				<dt>
+					<strong>ETT (Empresa de Trabalho Tempor&aacute;rio): </strong>Pessoa jur&iacute;dica autorizada a fornecer m&atilde;o de obra tempor&aacute;ria para empresas tomadoras. O v&iacute;nculo empregat&iacute;cio &eacute; com a ETT, n&atilde;o com a tomadora.</dt>
+				<dt>
+					<strong>Multa do Art. 479/480: </strong>Indeniza&ccedil;&atilde;o devida quando h&aacute; rompimento antecipado de contrato por prazo determinado ou experi&ecirc;ncia. Corresponde a 50% da remunera&ccedil;&atilde;o que caberia at&eacute; o t&eacute;rmino do contrato.</dt>
+				<dt>
+					<strong>Convoca&ccedil;&atilde;o Intermitente: </strong>Ato formal pelo qual o empregador chama o trabalhador intermitente para prestar servi&ccedil;os. Deve ocorrer com 3 dias de anteced&ecirc;ncia e ter resposta em 1 dia &uacute;til.</dt>
+				<dt>
+					<strong>Trabalho Tempor&aacute;rio: </strong>Contrato regido pela Lei 6.019/74, utilizado para atender a necessidades transit&oacute;rias de substitui&ccedil;&atilde;o de pessoal regular ou a acr&eacute;scimo extraordin&aacute;rio de servi&ccedil;os.</dt>
+			</dl>
+		</div>
+
+
+
+</div>
+
+{% endblock titudos %}

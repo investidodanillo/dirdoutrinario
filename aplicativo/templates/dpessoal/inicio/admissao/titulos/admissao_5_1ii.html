@@ -1,0 +1,38 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_5i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_5ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_5iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_5iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			Solicita&ccedil;&atilde;o de Vale-Transporte (Lei n&ordm; 7.418/85):</h1>
+		<h4>
+			Regras de Desconto (6%), Ren&uacute;ncia Formal, Veda&ccedil;&atilde;o de Substitui&ccedil;&atilde;o em Dinheiro e Motor de Gest&atilde;o para ERP SaaS</h4>
+		<h3>
+			2.3. F&oacute;rmula de C&aacute;lculo do VT</h3>
+		<pre>
+<code>Desconto_Maximo = Salario_Basico &times; 6%
+Custo_Real_Passagens = (Dias_Trabalhados &times; Passagens_Diarias &times; Tarifa)
+
+Se Desconto_Maximo &gt;= Custo_Real_Passagens:
+    Desconto_Efetivo = Custo_Real_Passagens  # Empregado paga s&oacute; o que gasta
+    Empresa_Paga = 0
+    
+Se Desconto_Maximo &lt; Custo_Real_Passagens:
+    Desconto_Efetivo = Desconto_Maximo  # Empregado paga o m&aacute;ximo legal (6%)
+    Empresa_Paga = Custo_Real_Passagens - Desconto_Maximo</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

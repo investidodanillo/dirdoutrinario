@@ -1,0 +1,582 @@
+{% extends 'dpessoal/inicio/mensais/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+		<h1>
+			Adicional por Tempo de Servi&ccedil;o (ATS) / Bonifica&ccedil;&atilde;o por Antiguidade: Natureza Salarial, Reflexos, C&aacute;lculo e Motor de Automa&ccedil;&atilde;o para ERP SaaS</h1>
+		<blockquote>
+			<p>
+				<strong>Nota T&eacute;cnica Multidisciplinar (Trabalhista, Previdenci&aacute;ria e Engenharia de Software):</strong> O Adicional por Tempo de Servi&ccedil;o (ATS), popularmente conhecido como Tri&ecirc;nio ou Quinqu&ecirc;nio, &eacute; uma verba de <strong>natureza estritamente salarial</strong> (Art. 457, &sect;1&ordm;, CLT). Por integrar a remunera&ccedil;&atilde;o, ele n&atilde;o apenas aumenta o sal&aacute;rio base, mas gera um <strong>efeito cascata</strong> sobre todas as demais verbas (DSR, F&eacute;rias + 1/3, 13&ordm; Sal&aacute;rio, Aviso Pr&eacute;vio e Rescis&atilde;o). Para um ERP SaaS, o desafio n&atilde;o &eacute; apenas somar um valor, mas gerenciar gatilhos de tempo (anivers&aacute;rios de 3 ou 5 anos), ler dinamicamente as regras da Conven&ccedil;&atilde;o Coletiva (CCT) e recalcular todas as bases de INSS (respeitando o teto), FGTS e IRRF automaticamente.</p>
+		</blockquote>
+		<h2>
+			1. Conceito e Base Legal</h2>
+		<h3>
+			1.1. O que &eacute; o Adicional por Tempo de Servi&ccedil;o?</h3>
+		<p>
+			&Eacute; um acr&eacute;scimo salarial concedido ao empregado em reconhecimento &agrave; sua antiguidade e lealdade &agrave; empresa. Sua finalidade &eacute; incentivar a perman&ecirc;ncia do colaborador e valorizar a experi&ecirc;ncia acumulada.</p>
+		<h3>
+			1.2. Fundamenta&ccedil;&atilde;o Legal</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Art. 457, &sect;1&ordm;</td>
+					<td>
+						Define o ATS como integrante da remunera&ccedil;&atilde;o para todos os efeitos legais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S&uacute;mula 264 do TST</strong></td>
+					<td>
+						Enunciado</td>
+					<td>
+						Verbas pagas habitualmente incorporam-se ao contrato de trabalho ap&oacute;s 1 ano</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CCT / Acordo Coletivo</strong></td>
+					<td>
+						Cl&aacute;usulas de Remunera&ccedil;&atilde;o</td>
+					<td>
+						Estabelece os prazos (tri&ecirc;nio, quinqu&ecirc;nio) e valores/percentuais espec&iacute;ficos da categoria</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Modalidades de C&aacute;lculo do ATS</h2>
+		<p>
+			A forma de c&aacute;lculo &eacute; definida exclusivamente pela Conven&ccedil;&atilde;o Coletiva de Trabalho (CCT) ou regulamento interno da empresa. As duas modalidades mais comuns s&atilde;o:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Modalidade</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Exemplo Pr&aacute;tico</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Valor Fixo</strong></td>
+					<td>
+						A CCT estipula um valor monet&aacute;rio absoluto a ser adicionado a cada per&iacute;odo completado.</td>
+					<td>
+						Tri&ecirc;nio de R$ 60,10. Empregado com 6 anos (2 tri&ecirc;nios) recebe R$ 120,20 fixos.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Percentual</strong></td>
+					<td>
+						A CCT estipula um percentual a ser aplicado sobre o sal&aacute;rio base (ou sal&aacute;rio + outros adicionais) a cada per&iacute;odo.</td>
+					<td>
+						Quinqu&ecirc;nio de 3,5%. Sal&aacute;rio de R$ 7.000,00. ATS = R$ 7.000,00 &times; 3,5% = R$ 245,00.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. Natureza Salarial e Matriz de Incid&ecirc;ncias</h2>
+		<p>
+			Por ter natureza salarial, o ATS integra a base de c&aacute;lculo de <strong>todos</strong> os encargos e verbas trabalhistas. A tabela abaixo detalha o impacto:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Encargo / Verba</th>
+					<th>
+						Incid&ecirc;ncia do ATS?</th>
+					<th>
+						Observa&ccedil;&atilde;o Cr&iacute;tica para o ERP</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>INSS</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Integra a base, <strong>respeitando o teto previdenci&aacute;rio</strong> (R$ 988,07 em 2026). Se (Sal&aacute;rio + ATS) &gt; Teto, o INSS &eacute; calculado apenas sobre o Teto.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Incide 8% sobre o total (Sal&aacute;rio + ATS). <strong>N&atilde;o h&aacute; teto</strong> para o FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IRRF</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Base de c&aacute;lculo = (Sal&aacute;rio + ATS) - INSS - Dependentes. Aplica-se a tabela progressiva e o redutor da Lei 15.270/2025.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>DSR</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						O ATS &eacute; verba fixa, portanto, j&aacute; est&aacute; embutido no sal&aacute;rio mensal, mas se houver horas extras, o ATS integra a base da HE e, consequentemente, do DSR.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias + 1/3</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						O valor das f&eacute;rias &eacute; calculado sobre (Sal&aacute;rio + ATS).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>13&ordm; Sal&aacute;rio</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						O 13&ordm; &eacute; calculado sobre a m&eacute;dia ou o valor atual de (Sal&aacute;rio + ATS).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aviso Pr&eacute;vio e Rescis&atilde;o</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Integra o c&aacute;lculo do saldo de sal&aacute;rio, f&eacute;rias proporcionais, 13&ordm; proporcional e multa de 40% do FGTS.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			4. Exemplos Pr&aacute;ticos de C&aacute;lculo</h2>
+		<h3>
+			4.1. Exemplo 1: Modalidade Valor Fixo (Tri&ecirc;nio)</h3>
+		<ul>
+			<li>
+				Regra da CCT: Tri&ecirc;nio de R$ 60,10 a cada 3 anos completos.</li>
+			<li>
+				Tempo de empresa do empregado: 6 anos e 2 meses.</li>
+			<li>
+				Per&iacute;odos completados: 2 tri&ecirc;nios (6 anos &divide; 3).</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Valor do ATS</td>
+					<td>
+						R$ 60,10 &times; 2 = <strong>R$ 120,20</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<em>Nota: Este valor de R$ 120,20 ser&aacute; somado ao sal&aacute;rio base do empregado para o c&aacute;lculo de INSS, FGTS e IRRF do m&ecirc;s.</em></p>
+		<h3>
+			4.2. Exemplo 2: Modalidade Percentual (Quinqu&ecirc;nio) com Teto do INSS</h3>
+		<ul>
+			<li>
+				Regra da CCT: Quinqu&ecirc;nio de 3,5% sobre o sal&aacute;rio base a cada 5 anos.</li>
+			<li>
+				Sal&aacute;rio base do empregado: R$ 7.000,00.</li>
+			<li>
+				Tempo de empresa: 5 anos e 1 m&ecirc;s (1 quinqu&ecirc;nio completado).</li>
+			<li>
+				Teto do INSS (2026): R$ 988,07 (valor do desconto m&aacute;ximo).</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Valor do ATS</td>
+					<td>
+						R$ 7.000,00 &times; 3,5%</td>
+					<td>
+						R$ 245,00</td>
+				</tr>
+				<tr>
+					<td>
+						2. Novo Sal&aacute;rio Bruto</td>
+					<td>
+						R$ 7.000,00 + R$ 245,00</td>
+					<td>
+						R$ 7.245,00</td>
+				</tr>
+				<tr>
+					<td>
+						3. Base do INSS</td>
+					<td>
+						R$ 7.245,00 (Ultrapassa o teto? N&atilde;o, o teto &eacute; do <em>desconto</em>, mas a base de c&aacute;lculo &eacute; o sal&aacute;rio. O desconto ser&aacute; o valor m&aacute;ximo da tabela).</td>
+					<td>
+						R$ 7.245,00</td>
+				</tr>
+				<tr>
+					<td>
+						4. Desconto do INSS</td>
+					<td>
+						Aplica&ccedil;&atilde;o da tabela progressiva 2026</td>
+					<td>
+						R$ 988,07 (Teto m&aacute;ximo de desconto)</td>
+				</tr>
+				<tr>
+					<td>
+						5. Base do FGTS</td>
+					<td>
+						Sem teto. Incide sobre o bruto.</td>
+					<td>
+						R$ 7.245,00 &times; 8% = R$ 579,60</td>
+				</tr>
+				<tr>
+					<td>
+						6. Base do IRRF</td>
+					<td>
+						(Sal&aacute;rio Bruto) - (INSS)</td>
+					<td>
+						R$ 7.245,00 - R$ 988,07 = R$ 6.256,93</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. Regras de Neg&oacute;cio para o ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor robusto que calcula o ATS baseado na data de admiss&atilde;o, suporta modalidades fixas e percentuais, e integra os reflexos corretos nas bases de c&aacute;lculo.</p>
+		<pre>
+<code># Motor de C&aacute;lculo de Adicional por Tempo de Servi&ccedil;o (ATS) para ERP SaaS
+from datetime import date
+from dateutil.relativedelta import relativedelta
+from decimal import Decimal, ROUND_HALF_UP
+
+class CalculadoraATS:
+    def __init__(self):
+        self.teto_inss_2026 = Decimal(&#39;988.07&#39;) # Valor do desconto m&aacute;ximo, a base &eacute; ilimitada at&eacute; o teto de contribui&ccedil;&atilde;o
+        self.teto_contribuicao_inss = Decimal(&#39;9880.70&#39;) # Exemplo de teto de base (ajustar conforme 2026)
+        self.aliquota_fgts = Decimal(&#39;0.08&#39;)
+
+    def calcular_periodos_completos(self, data_admissao: date, data_base: date, periodo_anos: int) -&gt; int:
+        &quot;&quot;&quot;Calcula quantos per&iacute;odos (ex: tri&ecirc;nios ou quinqu&ecirc;nios) foram completados.&quot;&quot;&quot;
+        diferenca = relativedelta(data_base, data_admissao)
+        anos_totais = diferenca.years + (diferenca.months / 12)
+        return int(anos_totais // periodo_anos)
+
+    def calcular_valor_ats(self, salario_base: Decimal, data_admissao: date, 
+                           data_base: date, tipo: str, valor_regra: Decimal, periodo_anos: int) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula o valor do ATS e seus reflexos imediatos.
+        tipo: &#39;FIXO&#39; ou &#39;PERCENTUAL&#39;
+        valor_regra: Valor em R$ (se FIXO) ou Percentual em decimal (ex: 0.035 para 3.5%)
+        periodo_anos: 3 para tri&ecirc;nio, 5 para quinqu&ecirc;nio
+        &quot;&quot;&quot;
+        salario = Decimal(str(salario_base))
+        valor_regra_dec = Decimal(str(valor_regra))
+        
+        # 1. Calcular quantos per&iacute;odos foram completados
+        periodos_completos = self.calcular_periodos_completos(data_admissao, data_base, periodo_anos)
+        
+        if periodos_completos == 0:
+            valor_ats = Decimal(&#39;0&#39;)
+        else:
+            # 2. Calcular valor do ATS
+            if tipo.upper() == &#39;FIXO&#39;:
+                valor_ats = valor_regra_dec * periodos_completos
+            elif tipo.upper() == &#39;PERCENTUAL&#39;:
+                valor_ats = salario * valor_regra_dec * periodos_completos
+            else:
+                raise ValueError(&quot;Tipo de ATS deve ser &#39;FIXO&#39; ou &#39;PERCENTUAL&#39;&quot;)
+                
+        valor_ats = valor_ats.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+        
+        # 3. Calcular novo sal&aacute;rio bruto
+        salario_bruto_total = salario + valor_ats
+        
+        # 4. Calcular bases de incid&ecirc;ncia
+        # INSS: Base &eacute; o sal&aacute;rio bruto, mas o desconto tem teto
+        base_inss = min(salario_bruto_total, self.teto_contribuicao_inss)
+        
+        # FGTS: Base &eacute; o sal&aacute;rio bruto total (sem teto)
+        base_fgts = salario_bruto_total
+        valor_fgts = (base_fgts * self.aliquota_fgts).quantize(Decimal(&#39;0.01&#39;))
+        
+        # IRRF: Base = Sal&aacute;rio Bruto - INSS (simplificado, sem dependentes para este exemplo)
+        # Nota: Na pr&aacute;tica, o INSS a ser subtra&iacute;do &eacute; o valor calculado pela tabela progressiva
+        base_irrf = salario_bruto_total - base_inss # Simplifica&ccedil;&atilde;o para demonstra&ccedil;&atilde;o
+        
+        return {
+            &quot;data_admissao&quot;: data_admissao.isoformat(),
+            &quot;data_base&quot;: data_base.isoformat(),
+            &quot;periodos_completos&quot;: periodos_completos,
+            &quot;tipo_regra&quot;: tipo,
+            &quot;valor_ats&quot;: float(valor_ats),
+            &quot;salario_base_original&quot;: float(salario),
+            &quot;salario_bruto_com_ats&quot;: float(salario_bruto_total.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;base_inss&quot;: float(base_inss.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;base_fgts&quot;: float(base_fgts.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;valor_fgts_devido&quot;: float(valor_fgts),
+            &quot;base_irrf_estimada&quot;: float(base_irrf.quantize(Decimal(&#39;0.01&#39;)))
+        }
+
+# ============================================================
+# TESTES DO MOTOR
+# ============================================================
+motor = CalculadoraATS()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: TRI&Ecirc;NIO (VALOR FIXO)&quot;)
+print(&quot;=&quot; * 80)
+r1 = motor.calcular_valor_ats(
+    salario_base=2000.00,
+    data_admissao=date(2018, 5, 10),
+    data_base=date(2024, 6, 15), # 6 anos e 1 m&ecirc;s = 2 tri&ecirc;nios
+    tipo=&#39;FIXO&#39;,
+    valor_regra=60.10,
+    periodo_anos=3
+)
+print(f&quot;Per&iacute;odos completados: {r1[&#39;periodos_completos&#39;]}&quot;)
+print(f&quot;Valor do ATS: R$ {r1[&#39;valor_ats&#39;]:.2f}&quot;)
+print(f&quot;Sal&aacute;rio Bruto com ATS: R$ {r1[&#39;salario_bruto_com_ats&#39;]:.2f}&quot;)
+print(f&quot;Base FGTS: R$ {r1[&#39;base_fgts&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: QUINQU&Ecirc;NIO (PERCENTUAL)&quot;)
+print(&quot;=&quot; * 80)
+r2 = motor.calcular_valor_ats(
+    salario_base=7000.00,
+    data_admissao=date(2019, 1, 15),
+    data_base=date(2024, 2, 20), # 5 anos e 1 m&ecirc;s = 1 quinqu&ecirc;nio
+    tipo=&#39;PERCENTUAL&#39;,
+    valor_regra=0.035, # 3.5%
+    periodo_anos=5
+)
+print(f&quot;Per&iacute;odos completados: {r2[&#39;periodos_completos&#39;]}&quot;)
+print(f&quot;Valor do ATS: R$ {r2[&#39;valor_ats&#39;]:.2f}&quot;)
+print(f&quot;Sal&aacute;rio Bruto com ATS: R$ {r2[&#39;salario_bruto_com_ats&#39;]:.2f}&quot;)
+print(f&quot;Base INSS: R$ {r2[&#39;base_inss&#39;]:.2f}&quot;)
+print(f&quot;Base FGTS: R$ {r2[&#39;base_fgts&#39;]:.2f} | Valor FGTS: R$ {r2[&#39;valor_fgts_devido&#39;]:.2f}&quot;)
+print(f&quot;Base IRRF Estimada: R$ {r2[&#39;base_irrf_estimada&#39;]:.2f}&quot;)
+</code></pre>
+		<h2>
+			6. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>ATS n&atilde;o calculado no anivers&aacute;rio do per&iacute;odo</strong></td>
+					<td>
+						Job noturno que verifica diariamente empregados que completaram tri&ecirc;nio/quinqu&ecirc;nio e dispara atualiza&ccedil;&atilde;o cadastral.</td>
+					<td>
+						Pagamento a menor; passivo trabalhista com reflexos em todas as verbas.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>ATS n&atilde;o integrado ao FGTS</strong></td>
+					<td>
+						Garantir que a base de c&aacute;lculo do FGTS seja (Sal&aacute;rio Base + ATS).</td>
+					<td>
+						Recolhimento a menor; multa de 50% ou 100% do FGTS + juros.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>ATS n&atilde;o integrado ao INSS</strong></td>
+					<td>
+						Somar o ATS ao sal&aacute;rio antes de aplicar a tabela progressiva do INSS.</td>
+					<td>
+						Sonega&ccedil;&atilde;o previdenci&aacute;ria; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desrespeito ao teto do INSS</strong></td>
+					<td>
+						Se (Sal&aacute;rio + ATS) ultrapassar o teto de contribui&ccedil;&atilde;o, o <em>desconto</em> do INSS deve ser limitado ao valor m&aacute;ximo da tabela, mas a base de c&aacute;lculo do IRRF e FGTS continua normal.</td>
+					<td>
+						Desconto indevido do empregado (se cobrar acima do teto) ou sonega&ccedil;&atilde;o (se n&atilde;o somar &agrave; base).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>ATS n&atilde;o refletido na Rescis&atilde;o</strong></td>
+					<td>
+						O motor de TRCT deve buscar o sal&aacute;rio atualizado (com ATS) para calcular saldo, f&eacute;rias, 13&ordm; e aviso pr&eacute;vio.</td>
+					<td>
+						TRCT incorreto; a&ccedil;&atilde;o trabalhista por diferen&ccedil;as rescis&oacute;rias.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Regra da CCT desatualizada no ERP</strong></td>
+					<td>
+						M&oacute;dulo de gest&atilde;o de CCTs que atualiza automaticamente os valores/percentuais de ATS na virada da conven&ccedil;&atilde;o.</td>
+					<td>
+						Diferen&ccedil;as salariais em massa para toda a empresa.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			7. Fluxograma Decis&oacute;rio: Gest&atilde;o do ATS no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Processamento da Folha de Pagamento / Admiss&atilde;o
+│
+├─► 1. Verificar Elegibilidade ao ATS:
+│   │
+│   ├─► A CCT da categoria prev&ecirc; ATS (Tri&ecirc;nio/Quinqu&ecirc;nio)?
+│   │   ├─► SIM &rarr; Prosseguir
+│   │   └─► N&Atilde;O &rarr; Encerrar (sem ATS)
+│   │
+│   └─► Calcular tempo de casa: Data Base - Data de Admiss&atilde;o
+│
+├─► 2. Calcular Per&iacute;odos Completos:
+│   │
+│   ├─► &Eacute; Tri&ecirc;nio? &rarr; Anos de casa &divide; 3 (desconsiderar fra&ccedil;&atilde;o)
+│   └─► &Eacute; Quinqu&ecirc;nio? &rarr; Anos de casa &divide; 5 (desconsiderar fra&ccedil;&atilde;o)
+│
+├─► 3. Calcular Valor do ATS:
+│   │
+│   ├─► Modalidade FIXA na CCT? &rarr; Valor Unit&aacute;rio &times; Per&iacute;odos Completos
+│   └─► Modalidade PERCENTUAL na CCT? &rarr; (Sal&aacute;rio Base &times; Percentual) &times; Per&iacute;odos Completos
+│
+├─► 4. Atualizar Base de C&aacute;lculo do Empregado:
+│   │
+│   └─► Novo Sal&aacute;rio Bruto = Sal&aacute;rio Base + Valor do ATS
+│
+├─► 5. Recalcular Encargos e Reflexos:
+│   │
+│   ├─► INSS: Aplicar tabela progressiva sobre o Novo Sal&aacute;rio Bruto (respeitando o teto de desconto)
+│   ├─► FGTS: 8% sobre o Novo Sal&aacute;rio Bruto (sem teto)
+│   ├─► IRRF: (Novo Sal&aacute;rio Bruto - INSS - Dependentes) &times; Tabela Progressiva - Redutor
+│   └─► Verbas Mensais: Recalcular DSR, HE, etc., sobre a nova base
+│
+├─► 6. Atualizar Proje&ccedil;&otilde;es Futuras:
+│   │
+│   ├─► F&eacute;rias: Valor = Novo Sal&aacute;rio Bruto + 1/3
+│   ├─► 13&ordm; Sal&aacute;rio: Valor = Novo Sal&aacute;rio Bruto
+│   └─► Rescis&atilde;o: Todas as verbas proporcionais usam o Novo Sal&aacute;rio Bruto
+│
+└─► FIM: Folha processada com ATS e todos os reflexos corretos</code></pre>
+		<h2>
+			8. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CLT (Art. 457, &sect;1&ordm;):</strong> Inclui no sal&aacute;rio, para todos os efeitos, as gorjetas e os adicionais legais, como o ATS.</li>
+			<li>
+				<strong>S&uacute;mula 264 do TST:</strong> As parcelas pagas habitualmente incorporam-se ao sal&aacute;rio, n&atilde;o podendo ser suprimidas unilateralmente.</li>
+			<li>
+				<strong>Decreto 3.048/1999 (Art. 214):</strong> O adicional por tempo de servi&ccedil;o integra o sal&aacute;rio de contribui&ccedil;&atilde;o para fins de INSS.</li>
+			<li>
+				<strong>Lei 8.036/1990 (Art. 15):</strong> O ATS integra a base de c&aacute;lculo do FGTS.</li>
+			<li>
+				<strong>Lei 7.713/1988:</strong> O ATS integra a base de c&aacute;lculo do IRRF.</li>
+		</ul>
+		<h2>
+			9. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						CLT Consolidada</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+				<tr>
+					<td>
+						S&uacute;mulas e OJs do TST</td>
+					<td>
+						https://www.tst.jus.br/sumulas</td>
+				</tr>
+				<tr>
+					<td>
+						Sistema Mediador (Consulta de CCTs)</td>
+					<td>
+						http://www3.mte.gov.br/sistemas/mediador/</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			10. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<blockquote>
+			<p>
+				O Adicional por Tempo de Servi&ccedil;o, embora pare&ccedil;a um c&aacute;lculo simples, &eacute; um dos maiores geradores de <strong>passivo oculto</strong> quando mal parametrizado em sistemas de folha. Um erro que ignora o ATS no c&aacute;lculo do FGTS ou do INSS se multiplica por 12 meses, por 5 anos de prescri&ccedil;&atilde;o, e por todos os empregados da empresa.</p>
+			<p>
+				Para o ERP SaaS, recomenda-se: (i) Criar um m&oacute;dulo de &quot;Gest&atilde;o de Antiguidade&quot; que leia a data de admiss&atilde;o e a regra da CCT; (ii) Implementar gatilhos autom&aacute;ticos que atualizam o sal&aacute;rio base no exato dia do anivers&aacute;rio do tri&ecirc;nio/quinqu&ecirc;nio; (iii) Garantir que o motor de INSS aplique o teto de <em>desconto</em> corretamente, sem limitar a base de c&aacute;lculo do FGTS e IRRF; (iv) Integrar o valor do ATS automaticamente &agrave;s proje&ccedil;&otilde;es de F&eacute;rias, 13&ordm; e TRCT. O escrit&oacute;rio que domina essa parametriza&ccedil;&atilde;o entrega seguran&ccedil;a jur&iacute;dica e evita autua&ccedil;&otilde;es trabalhistas e previdenci&aacute;rias.</p>
+		</blockquote>
+		<h2>
+			11. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>ATS (Adicional por Tempo de Servi&ccedil;o)</strong></dt>
+			<dd>
+				Verba salarial paga em raz&atilde;o da antiguidade do empregado na empresa, geralmente a cada 3 (tri&ecirc;nio) ou 5 (quinqu&ecirc;nio) anos.</dd>
+			<dt>
+				<strong>Natureza Salarial</strong></dt>
+			<dd>
+				Caracter&iacute;stica da verba que a torna integrante da remunera&ccedil;&atilde;o, sujeitando-a a todos os encargos (INSS, FGTS, IRRF) e reflexos (F&eacute;rias, 13&ordm;, Rescis&atilde;o).</dd>
+			<dt>
+				<strong>Teto do INSS</strong></dt>
+			<dd>
+				Valor m&aacute;ximo sobre o qual incide o <em>desconto</em> previdenci&aacute;rio. A base de c&aacute;lculo pode ser maior, mas o valor descontado n&atilde;o ultrapassa esse limite.</dd>
+			<dt>
+				<strong>Incorpora&ccedil;&atilde;o Salarial (S&uacute;mula 264 TST)</strong></dt>
+			<dd>
+				Princ&iacute;pio pelo qual uma verba paga habitualmente (como o ATS) passa a fazer parte integrante do contrato de trabalho, n&atilde;o podendo ser suprimida.</dd>
+			<dt>
+				<strong>Base de C&aacute;lculo</strong></dt>
+			<dd>
+				Valor monet&aacute;rio sobre o qual se aplica uma al&iacute;quota para determinar o valor de um imposto ou contribui&ccedil;&atilde;o (ex: Sal&aacute;rio + ATS).</dd>
+		</dl>
+		<h2>
+			12. Conclus&atilde;o</h2>
+		<p>
+			O Adicional por Tempo de Servi&ccedil;o &eacute; um benef&iacute;cio que valoriza o colaborador, mas imp&otilde;e ao empregador a responsabilidade de gerenciar com precis&atilde;o seus reflexos em cascata. A automa&ccedil;&atilde;o desse c&aacute;lculo no ERP, aliada &agrave; leitura inteligente das Conven&ccedil;&otilde;es Coletivas e ao respeito &agrave;s regras de teto do INSS e base do FGTS/IRRF, &eacute; fundamental para a conformidade fiscal e trabalhista da empresa.</p>
+
+
+</div>
+
+{% endblock titudos %}

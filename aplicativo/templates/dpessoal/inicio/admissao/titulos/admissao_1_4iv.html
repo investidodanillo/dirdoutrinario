@@ -1,0 +1,497 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_4i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_4ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_4iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_4iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+
+<div class="container">
+
+		<h1>
+			Lei do Aprendiz (Decreto n&ordm; 5.598/2005 + CLT Arts. 428 a 433)</h1>
+		<p>
+			A Lei do Aprendiz &eacute; um instrumento fundamental de inclus&atilde;o de jovens no mercado de trabalho e de forma&ccedil;&atilde;o profissional. Para empresas e escrit&oacute;rios de contabilidade, o cumprimento rigoroso da legisla&ccedil;&atilde;o n&atilde;o &eacute; apenas uma obriga&ccedil;&atilde;o legal, mas uma oportunidade de <strong>formar m&atilde;o de obra qualificada</strong> e de <strong>evitar autua&ccedil;&otilde;es milion&aacute;rias</strong> do Minist&eacute;rio do Trabalho e do Minist&eacute;rio P&uacute;blico do Trabalho.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar a Lei do Aprendiz significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar multas administrativas</strong> (a partir de R$ 1.361,15 por aprendiz n&atilde;o contratado)</li>
+			<li>
+				<strong>Evitar TACs com o MPT</strong> (que podem ultrapassar R$ 1 milh&atilde;o)</li>
+			<li>
+				<strong>Garantir conformidade com o eSocial</strong> (c&oacute;digo de categoria 701)</li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ul>
+		
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas de m&eacute;dio e grande porte, a parametriza&ccedil;&atilde;o do motor da Lei do Aprendiz no ERP SaaS &eacute; um dos investimentos de maior retorno.</p>
+			<p>
+				O sistema deve:</p>
+			<ul>
+				<li>
+					(i) calcula automaticamente a cota obrigat&oacute;ria,</li>
+				<li>
+					(ii) valida requisitos do aprendiz,</li>
+				<li>
+					(iii) controla o prazo de 2 anos,</li>
+				<li>
+					(iv) aplica o FGTS reduzido de 2%, (v) bloqueia HE e atividades proibidas, e</li>
+				<li>
+					(vi) calcula verbas rescis&oacute;rias espec&iacute;ficas, transforma o contador em um verdadeiro <strong>guardi&atilde;o da conformidade trabalhista</strong>.</li>
+			</ul>
+			<p>
+				Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</p>
+		
+		<h2>
+			Motor de C&aacute;lculo para o ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor completo que calcula a cota obrigat&oacute;ria, valida requisitos do aprendiz, calcula remunera&ccedil;&atilde;o e projeta verbas rescis&oacute;rias.</p>
+		<pre>
+<code># Motor Completo da Lei do Aprendiz para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from datetime import date, timedelta
+from typing import List, Optional
+import math
+
+@dataclass
+class Aprendiz:
+    &quot;&quot;&quot;Estrutura de dados do aprendiz.&quot;&quot;&quot;
+    cpf: str
+    nome: str
+    data_nascimento: date
+    eh_pcd: bool = False
+    data_admissao: date = None
+    salario_hora: Decimal = Decimal(&#39;0&#39;)
+    jornada_diaria: int = 6  # 6 ou 8 horas
+    entidade_aprendizagem: str = &quot;&quot;
+    concluiu_fundamental: bool = False
+    
+    def calcular_idade(self, referencia: date = None) -&gt; int:
+        &quot;&quot;&quot;Calcula a idade do aprendiz.&quot;&quot;&quot;
+        if referencia is None:
+            referencia = date.today()
+        return referencia.year - self.data_nascimento.year - (
+            (referencia.month, referencia.day) &lt; 
+            (self.data_nascimento.month, self.data_nascimento.day)
+        )
+
+
+class MotorLeiAprendiz_2026:
+    &quot;&quot;&quot;Motor completo para gest&atilde;o da Lei do Aprendiz.&quot;&quot;&quot;
+    
+    def __init__(self, salario_minimo_2026: Decimal = Decimal(&#39;1550.00&#39;)):
+        self.salario_minimo = salario_minimo_2026
+        self.divisor_44h = Decimal(&#39;220&#39;)
+        self.percentual_fgts_aprendiz = Decimal(&#39;0.02&#39;)  # 2%
+        self.cota_minima = Decimal(&#39;0.05&#39;)
+        self.cota_maxima = Decimal(&#39;0.15&#39;)
+        self.idade_minima = 14
+        self.idade_maxima = 24
+        self.prazo_maximo_contrato_anos = 2
+    
+    # ============================================================
+    # 1. C&Aacute;LCULO DA COTA OBRIGAT&Oacute;RIA
+    # ============================================================
+    
+    def calcular_cota_obrigatoria(self, total_empregados: int, 
+                                   eh_me_epp: bool = False,
+                                   eh_entidade_educacional: bool = False) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula a cota obrigat&oacute;ria de aprendizes por estabelecimento.
+        &quot;&quot;&quot;
+        if eh_me_epp or eh_entidade_educacional:
+            return {
+                &quot;status&quot;: &quot;ISENTO&quot;,
+                &quot;total_empregados&quot;: total_empregados,
+                &quot;cota_minima&quot;: 0,
+                &quot;cota_maxima&quot;: 0,
+                &quot;observacao&quot;: &quot;ME/EPP ou entidade educacional: contrata&ccedil;&atilde;o facultativa.&quot;
+            }
+        
+        if total_empregados &lt; 7:
+            # Abaixo de 7 empregados, a cota m&iacute;nima &eacute; 1 aprendiz (interpreta&ccedil;&atilde;o MTE)
+            return {
+                &quot;status&quot;: &quot;OBRIGAT&Oacute;RIO&quot;,
+                &quot;total_empregados&quot;: total_empregados,
+                &quot;cota_minima&quot;: 1,
+                &quot;cota_maxima&quot;: max(1, math.floor(total_empregados * 0.15)),
+                &quot;observacao&quot;: &quot;Estabelecimento com menos de 7 empregados deve contratar pelo menos 1 aprendiz.&quot;
+            }
+        
+        cota_minima = math.ceil(total_empregados * float(self.cota_minima))
+        cota_maxima = math.floor(total_empregados * float(self.cota_maxima))
+        
+        return {
+            &quot;status&quot;: &quot;OBRIGAT&Oacute;RIO&quot;,
+            &quot;total_empregados&quot;: total_empregados,
+            &quot;cota_minima&quot;: cota_minima,
+            &quot;cota_maxima&quot;: cota_maxima,
+            &quot;percentual_minimo&quot;: f&quot;{float(self.cota_minima) * 100:.1f}%&quot;,
+            &quot;percentual_maximo&quot;: f&quot;{float(self.cota_maxima) * 100:.1f}%&quot;,
+            &quot;observacao&quot;: f&quot;Contratar entre {cota_minima} e {cota_maxima} aprendizes.&quot;
+        }
+    
+    # ============================================================
+    # 2. VALIDA&Ccedil;&Atilde;O DE REQUISITOS DO APRENDIZ
+    # ============================================================
+    
+    def validar_requisitos_aprendiz(self, aprendiz: Aprendiz, 
+                                     data_contratacao: date = None) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se o candidato atende aos requisitos legais para ser aprendiz.
+        &quot;&quot;&quot;
+        if data_contratacao is None:
+            data_contratacao = date.today()
+        
+        erros = []
+        alertas = []
+        
+        # 1. Idade m&iacute;nima (14 anos)
+        idade = aprendiz.calcular_idade(data_contratacao)
+        
+        if idade &lt; self.idade_minima:
+            erros.append(f&quot;Idade m&iacute;nima n&atilde;o atingida: {idade} anos (m&iacute;nimo: {self.idade_minima}).&quot;)
+        
+        # 2. Idade m&aacute;xima (24 anos) - exceto PCD
+        if not aprendiz.eh_pcd and idade &gt; self.idade_maxima:
+            erros.append(f&quot;Idade m&aacute;xima excedida: {idade} anos (m&aacute;ximo: {self.idade_maxima}).&quot;)
+        
+        # 3. Jornada di&aacute;ria
+        if aprendiz.jornada_diaria not in [6, 8]:
+            erros.append(f&quot;Jornada di&aacute;ria inv&aacute;lida: {aprendiz.jornada_diaria}h (permitido: 6h ou 8h).&quot;)
+        
+        # 4. Jornada 8h s&oacute; se concluiu o fundamental
+        if aprendiz.jornada_diaria == 8 and not aprendiz.concluiu_fundamental:
+            erros.append(&quot;Jornada de 8h s&oacute; &eacute; permitida se o aprendiz concluiu o ensino fundamental.&quot;)
+        
+        # 5. Entidade de aprendizagem
+        if not aprendiz.entidade_aprendizagem:
+            erros.append(&quot;Aprendiz deve estar matriculado em entidade qualificada (Sistema S, escola t&eacute;cnica, etc.).&quot;)
+        
+        # 6. Alerta de PCD
+        if aprendiz.eh_pcd:
+            alertas.append(&quot;Aprendiz PCD: exigir laudo m&eacute;dico com CID e registro no CNAAP.&quot;)
+        
+        # 7. Alerta de idade pr&oacute;xima ao limite
+        if not aprendiz.eh_pcd and idade &gt;= 23:
+            alertas.append(f&quot;Aprendiz com {idade} anos: contrato pode expirar antes dos 2 anos.&quot;)
+        
+        status = &quot;APTO&quot; if not erros else &quot;INAPTO&quot;
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;cpf&quot;: aprendiz.cpf,
+            &quot;nome&quot;: aprendiz.nome,
+            &quot;idade&quot;: idade,
+            &quot;eh_pcd&quot;: aprendiz.eh_pcd,
+            &quot;erros&quot;: erros,
+            &quot;alertas&quot;: alertas,
+            &quot;fundamento&quot;: &quot;Art. 428, CLT + Decreto 5.598/2005&quot;
+        }
+    
+    # ============================================================
+    # 3. C&Aacute;LCULO DE REMUNERA&Ccedil;&Atilde;O
+    # ============================================================
+    
+    def calcular_remuneracao(self, aprendiz: Aprendiz, dias_trabalhados: int) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula a remunera&ccedil;&atilde;o mensal do aprendiz com base no sal&aacute;rio m&iacute;nimo hora.
+        &quot;&quot;&quot;
+        salario_hora = self.salario_minimo / self.divisor_44h
+        jornada_mensal = Decimal(str(aprendiz.jornada_diaria)) * Decimal(str(dias_trabalhados))
+        salario_bruto = salario_hora * jornada_mensal
+        
+        # INSS (tabela progressiva 2026 simplificada)
+        aliquota_inss = Decimal(&#39;0.075&#39;) if salario_bruto &lt;= Decimal(&#39;1550.00&#39;) else Decimal(&#39;0.09&#39;)
+        inss = salario_bruto * aliquota_inss
+        
+        # FGTS reduzido (2%)
+        fgts = salario_bruto * self.percentual_fgts_aprendiz
+        
+        # Vale-transporte (at&eacute; 6%)
+        vt_desconto = salario_bruto * Decimal(&#39;0.06&#39;)
+        
+        salario_liquido = salario_bruto - inss - vt_desconto
+        
+        return {
+            &quot;salario_hora&quot;: float(salario_hora.quantize(Decimal(&#39;0.0001&#39;))),
+            &quot;jornada_diaria&quot;: aprendiz.jornada_diaria,
+            &quot;dias_trabalhados&quot;: dias_trabalhados,
+            &quot;jornada_mensal&quot;: float(jornada_mensal),
+            &quot;salario_bruto&quot;: float(salario_bruto.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;inss_retido&quot;: float(inss.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fgts_recolhido_2_porc&quot;: float(fgts.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;vt_desconto_6_porc&quot;: float(vt_desconto.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;salario_liquido&quot;: float(salario_liquido.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;observacao&quot;: &quot;FGTS reduzido de 2% (Art. 428, &sect;6&ordm;, CLT). Sem HE, sem adicional noturno.&quot;
+        }
+    
+    # ============================================================
+    # 4. C&Aacute;LCULO DE VERBAS RESCIS&Oacute;RIAS
+    # ============================================================
+    
+    def calcular_verbas_rescisorias(self, aprendiz: Aprendiz, 
+                                     data_rescisao: date,
+                                     motivo: str,
+                                     saldo_fgts_acumulado: Decimal = Decimal(&#39;0&#39;)) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula as verbas rescis&oacute;rias conforme o motivo da rescis&atilde;o.
+        &quot;&quot;&quot;
+        # Calcular tempo de contrato
+        dias_contrato = (data_rescisao - aprendiz.data_admissao).days
+        meses_contrato = dias_contrato / 30
+        
+        # Saldo de sal&aacute;rio
+        dias_mes_atual = data_rescisao.day
+        salario_hora = self.salario_minimo / self.divisor_44h
+        saldo_salario = salario_hora * Decimal(str(aprendiz.jornada_diaria)) * Decimal(str(dias_mes_atual))
+        
+        # F&eacute;rias proporcionais (1/12 por m&ecirc;s trabalhado)
+        meses_ferias = int(meses_contrato)
+        terco_ferias = (self.salario_minimo / 12) * Decimal(str(meses_ferias)) / 3
+        ferias_proporcionais = (self.salario_minimo / 12) * Decimal(str(meses_ferias))
+        
+        # 13&ordm; proporcional
+        treze_proporcional = (self.salario_minimo / 12) * Decimal(str(meses_ferias))
+        
+        # FGTS sobre verbas rescis&oacute;rias (2%)
+        fgts_rescisorio = (saldo_salario + ferias_proporcionais + treze_proporcional) * self.percentual_fgts_aprendiz
+        
+        # Multa 40% FGTS (apenas em casos espec&iacute;ficos)
+        multas_40_porc = Decimal(&#39;0&#39;)
+        aplica_multa_40 = False
+        
+        if motivo in [&quot;rescisao_antecipada_empresa&quot;, &quot;fechamento_estabelecimento&quot;]:
+            aplica_multa_40 = True
+            multas_40_porc = saldo_fgts_acumulado * Decimal(&#39;0.40&#39;)
+        
+        # Indeniza&ccedil;&atilde;o Art. 479 CLT (apenas rescis&atilde;o antecipada pela empresa)
+        indenizacao_479 = Decimal(&#39;0&#39;)
+        if motivo == &quot;rescisao_antecipada_empresa&quot;:
+            meses_restantes = (self.prazo_maximo_contrato_anos * 12) - int(meses_contrato)
+            if meses_restantes &gt; 0:
+                indenizacao_479 = self.salario_minimo * Decimal(str(meses_restantes))
+        
+        # Total
+        total_verbas = (saldo_salario + ferias_proporcionais + terco_ferias + 
+                        treze_proporcional + fgts_rescisorio + multas_40_porc + indenizacao_479)
+        
+        return {
+            &quot;motivo_rescisao&quot;: motivo,
+            &quot;dias_contrato&quot;: dias_contrato,
+            &quot;meses_contrato&quot;: int(meses_contrato),
+            &quot;saldo_salario&quot;: float(saldo_salario.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;ferias_proporcionais&quot;: float(ferias_proporcionais.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;terco_constitucional_ferias&quot;: float(terco_ferias.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;decimo_terceiro_proporcional&quot;: float(treze_proporcional.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fgts_rescisorio_2_porc&quot;: float(fgts_rescisorio.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;multa_40_porc_fgts&quot;: float(multas_40_porc.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;indenizacao_art_479_clt&quot;: float(indenizacao_479.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_verbas_rescisorias&quot;: float(total_verbas.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;aplica_multa_40_porc&quot;: aplica_multa_40,
+            &quot;observacao&quot;: &quot;Sem aviso pr&eacute;vio (contrato prazo determinado). Sem seguro-desemprego.&quot;
+        }
+    
+    # ============================================================
+    # 5. VALIDA&Ccedil;&Atilde;O DE PRAZO DO CONTRATO
+    # ============================================================
+    
+    def validar_prazo_contrato(self, aprendiz: Aprendiz, 
+                                data_contratacao: date,
+                                data_termino_previsto: date) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se o prazo do contrato est&aacute; dentro do limite legal (2 anos).
+        &quot;&quot;&quot;
+        duracao_dias = (data_termino_previsto - data_contratacao).days
+        duracao_anos = duracao_dias / 365
+        
+        prazo_maximo_dias = self.prazo_maximo_contrato_anos * 365
+        
+        if duracao_dias &gt; prazo_maximo_dias:
+            return {
+                &quot;status&quot;: &quot;INV&Aacute;LIDO&quot;,
+                &quot;duracao_dias&quot;: duracao_dias,
+                &quot;duracao_anos&quot;: round(duracao_anos, 2),
+                &quot;erro&quot;: f&quot;Contrato excede o prazo m&aacute;ximo de {self.prazo_maximo_contrato_anos} anos.&quot;,
+                &quot;acao&quot;: &quot;Reduzir o prazo do contrato para no m&aacute;ximo 2 anos.&quot;
+            }
+        
+        # Calcular idade do aprendiz ao t&eacute;rmino do contrato
+        idade_termino = aprendiz.calcular_idade(data_termino_previsto)
+        
+        alertas = []
+        if not aprendiz.eh_pcd and idade_termino &gt; self.idade_maxima:
+            alertas.append(f&quot;Aprendiz completar&aacute; {idade_termino} anos ao t&eacute;rmino do contrato (excede 24 anos).&quot;)
+        
+        return {
+            &quot;status&quot;: &quot;V&Aacute;LIDO&quot;,
+            &quot;duracao_dias&quot;: duracao_dias,
+            &quot;duracao_anos&quot;: round(duracao_anos, 2),
+            &quot;idade_termino_contrato&quot;: idade_termino,
+            &quot;alertas&quot;: alertas,
+            &quot;observacao&quot;: &quot;Contrato dentro do prazo legal. N&atilde;o pode haver prorroga&ccedil;&atilde;o al&eacute;m de 2 anos.&quot;
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorLeiAprendiz_2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;TESTE 1: C&Aacute;LCULO DA COTA OBRIGAT&Oacute;RIA&quot;)
+print(&quot;=&quot; * 80)
+
+# Empresa com 100 empregados
+cota1 = motor.calcular_cota_obrigatoria(100)
+print(f&quot;Empresa com 100 empregados:&quot;)
+print(f&quot;  Cota m&iacute;nima: {cota1[&#39;cota_minima&#39;]} aprendizes&quot;)
+print(f&quot;  Cota m&aacute;xima: {cota1[&#39;cota_maxima&#39;]} aprendizes&quot;)
+print(f&quot;  Status: {cota1[&#39;status&#39;]}&quot;)
+
+# ME com 10 empregados
+cota2 = motor.calcular_cota_obrigatoria(10, eh_me_epp=True)
+print(f&quot;\nME com 10 empregados:&quot;)
+print(f&quot;  Status: {cota2[&#39;status&#39;]}&quot;)
+print(f&quot;  Observa&ccedil;&atilde;o: {cota2[&#39;observacao&#39;]}&quot;)
+
+# Empresa com 5 empregados
+cota3 = motor.calcular_cota_obrigatoria(5)
+print(f&quot;\nEmpresa com 5 empregados:&quot;)
+print(f&quot;  Cota m&iacute;nima: {cota3[&#39;cota_minima&#39;]} aprendiz&quot;)
+print(f&quot;  Observa&ccedil;&atilde;o: {cota3[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 2: VALIDA&Ccedil;&Atilde;O DE APRENDIZ&quot;)
+print(&quot;=&quot; * 80)
+
+# Aprendiz regular de 18 anos
+aprendiz1 = Aprendiz(
+    cpf=&quot;12345678900&quot;,
+    nome=&quot;Jo&atilde;o Silva&quot;,
+    data_nascimento=date(2008, 3, 15),
+    eh_pcd=False,
+    jornada_diaria=8,
+    concluiu_fundamental=True,
+    entidade_aprendizagem=&quot;SENAI&quot;
+)
+validacao1 = motor.validar_requisitos_aprendiz(aprendiz1, date(2026, 7, 2))
+print(f&quot;Aprendiz: {validacao1[&#39;nome&#39;]} ({validacao1[&#39;idade&#39;]} anos)&quot;)
+print(f&quot;Status: {validacao1[&#39;status&#39;]}&quot;)
+if validacao1[&#39;alertas&#39;]:
+    for alerta in validacao1[&#39;alertas&#39;]:
+        print(f&quot;  Alerta: {alerta}&quot;)
+
+# Aprendiz PCD de 30 anos (permitido)
+aprendiz2 = Aprendiz(
+    cpf=&quot;98765432100&quot;,
+    nome=&quot;Maria Santos&quot;,
+    data_nascimento=date(1996, 5, 10),
+    eh_pcd=True,
+    jornada_diaria=6,
+    concluiu_fundamental=False,
+    entidade_aprendizagem=&quot;SENAC&quot;
+)
+validacao2 = motor.validar_requisitos_aprendiz(aprendiz2, date(2026, 7, 2))
+print(f&quot;\nAprendiz: {validacao2[&#39;nome&#39;]} ({validacao2[&#39;idade&#39;]} anos, PCD)&quot;)
+print(f&quot;Status: {validacao2[&#39;status&#39;]}&quot;)
+if validacao2[&#39;alertas&#39;]:
+    for alerta in validacao2[&#39;alertas&#39;]:
+        print(f&quot;  Alerta: {alerta}&quot;)
+
+# Candidato inapto (menor de 14 anos)
+aprendiz3 = Aprendiz(
+    cpf=&quot;55555555555&quot;,
+    nome=&quot;Pedro Teste&quot;,
+    data_nascimento=date(2015, 1, 1),
+    eh_pcd=False,
+    jornada_diaria=6,
+    entidade_aprendizagem=&quot;SENAI&quot;
+)
+validacao3 = motor.validar_requisitos_aprendiz(aprendiz3, date(2026, 7, 2))
+print(f&quot;\nCandidato: {validacao3[&#39;nome&#39;]} ({validacao3[&#39;idade&#39;]} anos)&quot;)
+print(f&quot;Status: {validacao3[&#39;status&#39;]}&quot;)
+if validacao3[&#39;erros&#39;]:
+    for erro in validacao3[&#39;erros&#39;]:
+        print(f&quot;  Erro: {erro}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 3: REMUNERA&Ccedil;&Atilde;O MENSAL (JORNADA 8h, 22 dias)&quot;)
+print(&quot;=&quot; * 80)
+remuneracao = motor.calcular_remuneracao(aprendiz1, dias_trabalhados=22)
+print(f&quot;Sal&aacute;rio-hora: R$ {remuneracao[&#39;salario_hora&#39;]:.4f}&quot;)
+print(f&quot;Jornada mensal: {remuneracao[&#39;jornada_mensal&#39;]}h&quot;)
+print(f&quot;Sal&aacute;rio bruto: R$ {remuneracao[&#39;salario_bruto&#39;]:.2f}&quot;)
+print(f&quot;INSS retido: R$ {remuneracao[&#39;inss_retido&#39;]:.2f}&quot;)
+print(f&quot;FGTS recolhido (2%): R$ {remuneracao[&#39;fgts_recolhido_2_porc&#39;]:.2f}&quot;)
+print(f&quot;VT desconto (6%): R$ {remuneracao[&#39;vt_desconto_6_porc&#39;]:.2f}&quot;)
+print(f&quot;Sal&aacute;rio l&iacute;quido: R$ {remuneracao[&#39;salario_liquido&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 4: VERBAS RESCIS&Oacute;RIAS (T&Eacute;RMINO NORMAL)&quot;)
+print(&quot;=&quot; * 80)
+aprendiz1.data_admissao = date(2024, 7, 2)
+rescisao1 = motor.calcular_verbas_rescisorias(
+    aprendiz=aprendiz1,
+    data_rescisao=date(2026, 7, 2),
+    motivo=&quot;termino_normal_prazo&quot;,
+    saldo_fgts_acumulado=Decimal(&#39;750.00&#39;)
+)
+print(f&quot;Motivo: {rescisao1[&#39;motivo_rescisao&#39;]}&quot;)
+print(f&quot;Tempo de contrato: {rescisao1[&#39;meses_contrato&#39;]} meses&quot;)
+print(f&quot;Saldo de sal&aacute;rio: R$ {rescisao1[&#39;saldo_salario&#39;]:.2f}&quot;)
+print(f&quot;F&eacute;rias proporcionais: R$ {rescisao1[&#39;ferias_proporcionais&#39;]:.2f}&quot;)
+print(f&quot;1/3 f&eacute;rias: R$ {rescisao1[&#39;terco_constitucional_ferias&#39;]:.2f}&quot;)
+print(f&quot;13&ordm; proporcional: R$ {rescisao1[&#39;decimo_terceiro_proporcional&#39;]:.2f}&quot;)
+print(f&quot;FGTS rescis&oacute;rio (2%): R$ {rescisao1[&#39;fgts_rescisorio_2_porc&#39;]:.2f}&quot;)
+print(f&quot;Multa 40% FGTS: R$ {rescisao1[&#39;multa_40_porc_fgts&#39;]:.2f}&quot;)
+print(f&quot;Indeniza&ccedil;&atilde;o Art. 479: R$ {rescisao1[&#39;indenizacao_art_479_clt&#39;]:.2f}&quot;)
+print(f&quot;TOTAL: R$ {rescisao1[&#39;total_verbas_rescisorias&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 5: VERBAS RESCIS&Oacute;RIAS (RESCIS&Atilde;O ANTECIPADA PELA EMPRESA)&quot;)
+print(&quot;=&quot; * 80)
+rescisao2 = motor.calcular_verbas_rescisorias(
+    aprendiz=aprendiz1,
+    data_rescisao=date(2025, 7, 2),  # 1 ano de contrato
+    motivo=&quot;rescisao_antecipada_empresa&quot;,
+    saldo_fgts_acumulado=Decimal(&#39;375.00&#39;)
+)
+print(f&quot;Motivo: {rescisao2[&#39;motivo_rescisao&#39;]}&quot;)
+print(f&quot;Tempo de contrato: {rescisao2[&#39;meses_contrato&#39;]} meses&quot;)
+print(f&quot;Multa 40% FGTS: R$ {rescisao2[&#39;multa_40_porc_fgts&#39;]:.2f}&quot;)
+print(f&quot;Indeniza&ccedil;&atilde;o Art. 479 (meses restantes): R$ {rescisao2[&#39;indenizacao_art_479_clt&#39;]:.2f}&quot;)
+print(f&quot;TOTAL: R$ {rescisao2[&#39;total_verbas_rescisorias&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 6: VALIDA&Ccedil;&Atilde;O DE PRAZO DO CONTRATO&quot;)
+print(&quot;=&quot; * 80)
+validacao_prazo = motor.validar_prazo_contrato(
+    aprendiz=aprendiz1,
+    data_contratacao=date(2026, 7, 2),
+    data_termino_previsto=date(2028, 7, 2)  # 2 anos exatos
+)
+print(f&quot;Status: {validacao_prazo[&#39;status&#39;]}&quot;)
+print(f&quot;Dura&ccedil;&atilde;o: {validacao_prazo[&#39;duracao_anos&#39;]} anos&quot;)
+print(f&quot;Idade ao t&eacute;rmino: {validacao_prazo[&#39;idade_termino_contrato&#39;]} anos&quot;)
+if validacao_prazo[&#39;alertas&#39;]:
+    for alerta in validacao_prazo[&#39;alertas&#39;]:
+        print(f&quot;  Alerta: {alerta}&quot;)</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

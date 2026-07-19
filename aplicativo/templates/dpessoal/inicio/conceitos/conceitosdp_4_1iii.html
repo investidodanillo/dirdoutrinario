@@ -1,0 +1,318 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+ <p>Adicional Noturno: Hora Noturna Reduzida (52min30s), Trabalho Projetado, HE Noturna Cumulativa (S&uacute;mula 60 TST)</p>
+
+<h1>ADICIONAL NOTURNO: GUIA T&Eacute;CNICO, C&Aacute;LCULOS E COMPLIANCE</h1>
+
+<p><strong>Entidade T&eacute;cnica Multidisciplinar (Perfil 3)</strong><br />
+Foco: Conformidade Legal, Auditoria Trabalhista, Motor de C&aacute;lculos, eSocial e Controles Internos.</p>
+
+<hr />
+<h2>1. Fundamenta&ccedil;&atilde;o Legal e Defini&ccedil;&otilde;es Cr&iacute;ticas</h2>
+
+<p>O Adicional Noturno &eacute; uma compensa&ccedil;&atilde;o financeira devida ao trabalhador que exerce atividades durante o per&iacute;odo noturno, devido &agrave; maior penosidade e impacto na sa&uacute;de e no conv&iacute;vio social. Sua base legal reside no <strong>Art. 7&ordm;, IX, da Constitui&ccedil;&atilde;o Federal</strong> e nos <strong>Arts. 73 a 79 da CLT</strong>.</p>
+
+<h3>1.1. Delimita&ccedil;&atilde;o do Per&iacute;odo Noturno</h3>
+
+<ul>
+	<li><strong>Trabalho Urbano:</strong> Das <strong>22h00</strong> de um dia &agrave;s <strong>05h00</strong> do dia seguinte.</li>
+	<li><strong>Trabalho Rural (Lavoura):</strong> Das <strong>21h00</strong> &agrave;s <strong>05h00</strong>.</li>
+	<li><strong>Trabalho Rural (Pecu&aacute;ria):</strong> Das <strong>20h00</strong> &agrave;s <strong>04h00</strong>.</li>
+</ul>
+
+<h3>1.2. A Hora Noturna Reduzida (Art. 73, &sect; 1&ordm;, CLT)</h3>
+
+<p>Para o trabalho urbano, a hora noturna n&atilde;o &eacute; de 60 minutos, mas sim de <strong>52 minutos e 30 segundos</strong>. Na pr&aacute;tica, 1 hora noturna equivale a 1,142857 horas diurnas. O sistema de ponto e folha <strong>deve</strong> converter automaticamente o tempo efetivamente trabalhado no per&iacute;odo noturno para horas noturnas reduzidas antes de aplicar o percentual do adicional.</p>
+
+<h3>1.3. Percentuais Legais</h3>
+
+<ul>
+	<li><strong>Urbano:</strong> M&iacute;nimo de <strong>20%</strong> sobre a hora normal diurna.</li>
+	<li><strong>Rural:</strong> M&iacute;nimo de <strong>25%</strong> sobre a hora normal diurna.</li>
+</ul>
+
+<p><em>Aten&ccedil;&atilde;o Auditoria:</em> A Conven&ccedil;&atilde;o Coletiva de Trabalho (CCT) pode estipular percentuais superiores. O sistema de DP deve sempre validar se a CCT da categoria possui previs&atilde;o mais ben&eacute;fica antes de aplicar o padr&atilde;o legal.</p>
+
+<hr />
+<h2>2. Motor de C&aacute;lculos: F&oacute;rmulas e Exemplos Pr&aacute;ticos</h2>
+
+<p>A correta parametriza&ccedil;&atilde;o das verbas no ERP SaaS &eacute; vital para evitar passivos e diverg&ecirc;ncias na DCTFWeb.</p>
+
+<h3>2.1. C&aacute;lculo do Adicional Noturno (Mensalista Urbano)</h3>
+
+<ul>
+	<li><strong>Passo 1:</strong> Descobrir o valor da hora diurna: <code>Sal&aacute;rio Mensal / 220 horas</code></li>
+	<li><strong>Passo 2:</strong> Calcular o valor do adicional por hora diurna: <code>Valor da Hora Diurna * 20%</code></li>
+	<li><strong>Passo 3:</strong> Converter as horas trabalhadas no rel&oacute;gio para horas noturnas reduzidas: <code>Minutos Trabalhados / 52,5</code></li>
+	<li><strong>Passo 4:</strong> Valor total do adicional: <code>Horas Noturnas Reduzidas * Valor do Adicional por Hora Diurna</code></li>
+</ul>
+
+<h3>2.2. Reflexo do Adicional Noturno no DSR (Repouso Semanal Remunerado)</h3>
+
+<p>O adicional noturno possui natureza salarial e integra a remunera&ccedil;&atilde;o para fins de DSR. O c&aacute;lculo deve ser proporcional aos domingos e feriados do m&ecirc;s.</p>
+
+<ul>
+	<li><strong>F&oacute;rmula:</strong> <code>(Valor Total do Adicional Noturno no M&ecirc;s / Dias &Uacute;teis do M&ecirc;s) * (Domingos + Feriados do M&ecirc;s)</code></li>
+</ul>
+
+<h3>2.3. Hora Extra Noturna (A Prorroga&ccedil;&atilde;o da Jornada)</h3>
+
+<p>Conforme a <strong>S&uacute;mula 60 do TST</strong>, caso a jornada noturna seja prorrogada, o adicional noturno (<em>plus</em> noturno) <strong>deve ser integrado &agrave; base de c&aacute;lculo da hora extra</strong>, e o adicional &eacute; devido tamb&eacute;m sobre as horas prorrogadas.</p>
+
+<ul>
+	<li><strong>F&oacute;rmula da HE Noturna:</strong> <code>(Hora Diurna + Adicional Noturno) * (1 + Percentual de HE)</code></li>
+	<li><em>Exemplo (HE 50%):</em> Se a hora diurna vale R$ 10,00 e o adicional noturno &eacute; R$ 2,00 (20%), a base da HE noturna ser&aacute; R$ 12,00. O valor da HE noturna ser&aacute; R$ 18,00 (R$ 12,00 * 1,50).</li>
+</ul>
+
+<hr />
+<h2>3. Integra&ccedil;&atilde;o com o eSocial e DCTFWeb (Layout S-1.3)</h2>
+
+<p>A natureza jur&iacute;dica do Adicional Noturno &eacute; <strong>salarial</strong>. Portanto, ele sofre todas as incid&ecirc;ncias tribut&aacute;rias e trabalhistas. O erro mais comum em sistemas de folha &eacute; trat&aacute;-lo como indenizat&oacute;rio ou esquecer de integr&aacute;-lo ao DSR e &agrave;s m&eacute;dias de F&eacute;rias/13&ordm;.</p>
+
+<h3>3.1. Tabela 03 do eSocial (Natureza das Rubricas)</h3>
+
+<table border="1">
+	<thead>
+		<tr>
+			<th>C&oacute;digo</th>
+			<th>Descri&ccedil;&atilde;o</th>
+			<th>Conceito</th>
+			<th>Incid&ecirc;ncia eSocial</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>1205</strong></td>
+			<td>Adicional noturno</td>
+			<td>Adicional por trabalho em hor&aacute;rio noturno</td>
+			<td>INSS, FGTS, IRRF, DCTFWeb</td>
+		</tr>
+	</tbody>
+</table>
+
+<h3>3.2. Impacto nos Eventos Peri&oacute;dicos</h3>
+
+<ul>
+	<li><strong>S-1200 (Remunera&ccedil;&atilde;o):</strong> O valor deve compor o grupo <code>itensRemun</code>, somando-se &agrave; base de c&aacute;lculo do INSS e do FGTS.</li>
+	<li><strong>S-1210 (Pagamentos):</strong> O valor pago a t&iacute;tulo de adicional noturno deve estar embutido no valor l&iacute;quido ou bruto pago ao trabalhador, refletindo no cruzamento com o S-5001.</li>
+	<li><strong>DCTFWeb:</strong> Como incide INSS, o valor do adicional noturno aumentar&aacute; a base de c&aacute;lculo da Contribui&ccedil;&atilde;o Previdenci&aacute;ria Patronal (CPP). A omiss&atilde;o gerar&aacute; multa autom&aacute;tica por diverg&ecirc;ncia entre a folha (S-1200) e a DCTFWeb.</li>
+</ul>
+
+<h3>3.3. Integra&ccedil;&atilde;o para F&eacute;rias e 13&ordm; Sal&aacute;rio</h3>
+
+<p>O adicional noturno habitual integra o sal&aacute;rio para todos os efeitos legais (Art. 457, CLT). O sistema deve obrigatoriamente:</p>
+
+<ul>
+	<li>Calcular a <strong>m&eacute;dia duodecimal</strong> do adicional noturno para pagamento em F&eacute;rias (gozadas, proporcionais ou rescis&oacute;rias).</li>
+	<li>Calcular a <strong>m&eacute;dia duodecimal</strong> para o 13&ordm; Sal&aacute;rio (parcelas 1, 2 e rescis&oacute;ria).</li>
+	<li>Aplicar o reflexo da m&eacute;dia do adicional noturno sobre as m&eacute;dias de Horas Extras (se houver).</li>
+</ul>
+
+<hr />
+<h2>4. Controles Internos e Trava Sist&ecirc;mica (Auditoria Preventiva)</h2>
+
+<p>Para o seu ERP SaaS atuar como uma barreira contra o passivo trabalhista, as seguintes travas e alertas devem ser implementados no m&oacute;dulo de Ponto e Folha:</p>
+
+<ol>
+	<li><strong>Trava de Convers&atilde;o Autom&aacute;tica:</strong> O sistema n&atilde;o deve permitir que o usu&aacute;rio lance &quot;horas noturnas&quot; manualmente. O sistema deve receber o &quot;tempo de rel&oacute;gio&quot; (ex: 01h45min) e converter automaticamente para horas noturnas reduzidas (02h00min) antes de aplicar os 20%.</li>
+	<li><strong>Alerta de Prorroga&ccedil;&atilde;o (S&uacute;mula 60 TST):</strong> Se o empregado possui jornada contratual das 22h &agrave;s 05h e marca a sa&iacute;da &agrave;s 06h, o sistema deve gerar automaticamente 1 hora extra noturna, j&aacute; calculando o adicional de 20% dentro da base da HE.</li>
+	<li><strong>Valida&ccedil;&atilde;o de CCT:</strong> Se a Conven&ccedil;&atilde;o Coletiva da categoria prev&ecirc; 30% de adicional noturno, o sistema deve bloquear o c&aacute;lculo com 20% e exigir a parametriza&ccedil;&atilde;o da al&iacute;quota correta por estabelecimento/lotacao.</li>
+	<li><strong>Controle de Menores:</strong> <strong>Bloqueio total.</strong> A Constitui&ccedil;&atilde;o veda o trabalho noturno para menores de 18 anos. O sistema deve impedir o lan&ccedil;amento de horas no per&iacute;odo noturno para empregados com <code>codCateg</code> ou data de nascimento que indique menoridade, gerando alerta de risco de nulidade contratual.</li>
+	<li><strong>Reflexo no DSR Autom&aacute;tico:</strong> A verba de &quot;Adicional Noturno&quot; deve estar vinculada no motor de c&aacute;lculos &agrave; rotina de gera&ccedil;&atilde;o autom&aacute;tica de DSR, utilizando a f&oacute;rmula de divis&atilde;o por dias &uacute;teis e multiplica&ccedil;&atilde;o por domingos/feriados.</li>
+</ol>
+
+<hr />
+<h2>5. Riscos de N&atilde;o Conformidade e Passivo Oculto</h2>
+
+<ul>
+	<li><strong>Erro na Hora Reduzida:</strong> Se o sistema calcular 20% sobre a hora cheia (60 min) em vez da hora reduzida (52min30s), a empresa estar&aacute; pagando a menor. Em uma reclamat&oacute;ria, o empregado receber&aacute; as diferen&ccedil;as retroativas (prescri&ccedil;&atilde;o quinquenal) com reflexos em FGTS, INSS, F&eacute;rias e 13&ordm;.</li>
+	<li><strong>Habitualidade e S&uacute;mula 372 TST:</strong> Se o empregado recebe adicional noturno por anos e, de repente, &eacute; transferido para o turno diurno, ele tem direito &agrave; manuten&ccedil;&atilde;o do pagamento do adicional por in&eacute;rcia (incorpora&ccedil;&atilde;o), salvo se a CCT disser o contr&aacute;rio. O sistema de DP deve alertar sobre altera&ccedil;&otilde;es contratuais que suprimam o adicional para evitar o gatilho da S&uacute;mula 372.</li>
+	<li><strong>Diverg&ecirc;ncia DCTFWeb x eSocial:</strong> Se o sistema de folha tratar o adicional noturno como &quot;verba indenizat&oacute;ria&quot; (sem incid&ecirc;ncia de INSS) para reduzir a folha de pagamento da empresa, o cruzamento da Receita Federal detectar&aacute; a sonega&ccedil;&atilde;o previdenci&aacute;ria, gerando multa de of&iacute;cio (75% a 150% do valor devido) e crime contra a ordem tribut&aacute;ria.</li>
+</ul>
+
+<hr />
+<h2>6. Checklist de A&ccedil;&atilde;o Imediata para o ERP SaaS</h2>
+
+<ol>
+	<li><strong>Auditar a Tabela de Rubricas:</strong> Verificar se a rubrica de c&oacute;digo interno para &quot;Adicional Noturno&quot; est&aacute; mapeada para a Tabela 03 do eSocial (C&oacute;digo 1205) e com as flags de incid&ecirc;ncia (INSS, FGTS, IRRF) ativadas.</li>
+	<li><strong>Testar o Motor de C&aacute;lculo:</strong> Rodar uma folha teste com um empregado urbano, sal&aacute;rio R$ 2.200,00, trabalhando das 22h &agrave;s 05h (7 horas de rel&oacute;gio). O sistema deve apurar 8 horas noturnas reduzidas (7 * 1,142857) e aplicar 20% sobre a hora diurna.</li>
+	<li><strong>Revisar o Relat&oacute;rio de Exce&ccedil;&otilde;es de Ponto:</strong> Garantir que o relat&oacute;rio de fechamento de ponto evidencie separadamente as &quot;Horas de Rel&oacute;gio&quot; e as &quot;Horas Noturnas Reduzidas&quot; para facilitar a confer&ecirc;ncia do contador.</li>
+	<li><strong>Parametriza&ccedil;&atilde;o Rural vs. Urbano:</strong> Criar campos no cadastro do estabelecimento/atividade (CNAE/CBO) para que o sistema aplique automaticamente a hora cheia (60 min) e o adicional de 25% para atividades rurais, conforme a legisla&ccedil;&atilde;o espec&iacute;fica.</li>
+</ol>
+
+<hr />
+<p><em>&quot;A conformidade legal deve prevalecer sobre a conveni&ecirc;ncia operacional. O tratamento matem&aacute;tico correto da hora noturna reduzida &eacute; a linha t&ecirc;nue entre a economia tribut&aacute;ria l&iacute;cita e o passivo trabalhista catastr&oacute;fico.&quot;</em></p>
+
+<p>&nbsp;</p>
+
+<h2>9. Checklist de Conformidade para ERP/Compliance</h2>
+
+<table>
+	<thead>
+		<tr>
+			<th>Ponto de Verifica&ccedil;&atilde;o</th>
+			<th>A&ccedil;&atilde;o Preventiva no Sistema</th>
+			<th>Risco de N&atilde;o Conformidade</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>Hora noturna reduzida n&atilde;o aplicada</strong></td>
+			<td>Motor deve multiplicar horas cronol&oacute;gicas por 60/52,5 (1,142857) automaticamente.</td>
+			<td>Pagamento a menor; passivo trabalhista massivo (Art. 73 CLT).</td>
+		</tr>
+		<tr>
+			<td><strong>Proje&ccedil;&atilde;o da jornada noturna ignorada</strong></td>
+			<td>Horas trabalhadas ap&oacute;s as 5h devem manter adicional noturno (Art. 73, &sect;1&ordm; CLT).</td>
+			<td>Supress&atilde;o indevida de adicional; autua&ccedil;&atilde;o MTE.</td>
+		</tr>
+		<tr>
+			<td><strong>HE noturna sem cumulatividade</strong></td>
+			<td>Aplicar adicional HE + adicional noturno cumulativamente (S&uacute;mula 60 TST).</td>
+			<td>Pagamento a menor; condena&ccedil;&atilde;o certa em a&ccedil;&atilde;o trabalhista.</td>
+		</tr>
+		<tr>
+			<td><strong>Periculosidade n&atilde;o integrada &agrave; base do noturno</strong></td>
+			<td>Parametrizar OJ 259 SDI-1 TST: noturno incide sobre sal&aacute;rio + periculosidade.</td>
+			<td>Diferen&ccedil;as salariais retroativas + reflexos.</td>
+		</tr>
+		<tr>
+			<td><strong>DSR sobre adicional noturno omitido</strong></td>
+			<td>Calcular automaticamente: (Adicional Noturno &divide; Dias &Uacute;teis) &times; Domingos/Feriados.</td>
+			<td>Maior gerador de passivo oculto (S&uacute;mula 27 TST).</td>
+		</tr>
+		<tr>
+			<td><strong>Adicional noturno n&atilde;o integra INSS/FGTS</strong></td>
+			<td>Somar adicional noturno + DSR ao total de vencimentos antes dos encargos.</td>
+			<td>Sonega&ccedil;&atilde;o previdenci&aacute;ria; multa de 75% a 225%.</td>
+		</tr>
+		<tr>
+			<td><strong>CCT com adicional superior n&atilde;o parametrizada</strong></td>
+			<td>Vincular rubrica de noturno &agrave; CCT da categoria; validar percentual.</td>
+			<td>Diferen&ccedil;as salariais + multas sindicais.</td>
+		</tr>
+		<tr>
+			<td><strong>Trabalho rural com regra urbana</strong></td>
+			<td>Parametrizar tipo de atividade (urbano/rural) com per&iacute;odos e adicionais distintos.</td>
+			<td>Aplica&ccedil;&atilde;o de regra incorreta; autua&ccedil;&atilde;o MTE.</td>
+		</tr>
+		<tr>
+			<td><strong>M&eacute;dias para f&eacute;rias/13&ordm; n&atilde;o atualizadas</strong></td>
+			<td>Manter hist&oacute;rico de adicional noturno; integrar &agrave;s m&eacute;dias de f&eacute;rias/13&ordm;/rescis&atilde;o.</td>
+			<td>F&eacute;rias e 13&ordm; pagos a menor; passivo rescis&oacute;rio.</td>
+		</tr>
+		<tr>
+			<td><strong>Uso de float em vez de Decimal</strong></td>
+			<td>Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+			<td>Erros de centavos acumulados; diverg&ecirc;ncia na DCTFWeb.</td>
+		</tr>
+	</tbody>
+</table>
+
+<h2>10. Fluxograma Decis&oacute;rio: Processamento de Adicional Noturno no ERP</h2>
+
+<pre>
+<code>IN&Iacute;CIO: Importa&ccedil;&atilde;o do Arquivo de Ponto (REP/RAA)
+│
+├─► Identificar Trabalho Noturno:
+│   │
+│   ├─► Empregado trabalhou entre 22h e 05h?
+│   │   ├─► SIM &rarr; Classificar como trabalho noturno urbano
+│   │   └─► N&Atilde;O &rarr; Verificar trabalho rural (21h-05h ou 20h-04h)
+│   │
+│   └─► Houve prorroga&ccedil;&atilde;o ap&oacute;s as 05h?
+│       ├─► SIM &rarr; Aplicar proje&ccedil;&atilde;o da jornada noturna (Art. 73, &sect;1&ordm; CLT)
+│       └─► N&Atilde;O &rarr; Considerar apenas per&iacute;odo 22h-05h
+│
+├─► Converter Horas Cronol&oacute;gicas em Horas Noturnas Reduzidas:
+│   │
+│   ├─► Horas_Cronol&oacute;gicas &times; (60/52,5) = Horas_Noturnas_Reduzidas
+│   └─► Exemplo: 7h cronol&oacute;gicas = 8h noturnas reduzidas
+│
+├─► Verificar Adicional Aplic&aacute;vel:
+│   │
+│   ├─► CCT define adicional superior a 20%?
+│   │   ├─► SIM &rarr; Usar adicional da CCT (ex: 25%, 30%)
+│   │   └─► N&Atilde;O &rarr; Usar m&iacute;nimo legal (20% urbano / 25% rural)
+│   │
+│   └─► Empregado recebe periculosidade?
+│       ├─► SIM &rarr; Base do noturno = Sal&aacute;rio + Periculosidade (OJ 259 SDI-1 TST)
+│       └─► N&Atilde;O &rarr; Base do noturno = Sal&aacute;rio
+│
+├─► Calcular Adicional Noturno:
+│   │
+│   └─► Valor_Hora &times; Horas_Noturnas_Reduzidas &times; Percentual_Adicional
+│
+├─► Verificar Horas Extras Noturnas:
+│   │
+│   ├─► Houve HE no per&iacute;odo noturno?
+│   │   ├─► SIM &rarr; Calcular HE noturna cumulativa (S&uacute;mula 60 TST)
+│   │   │   └─► Valor_HE = Valor_Hora &times; (1 + Adic_HE + Adic_Noturno) &times; Horas_Noturnas
+│   │   └─► N&Atilde;O &rarr; Prosseguir
+│
+├─► Calcular DSR sobre Adicional Noturno (S&uacute;mula 27 TST):
+│   │
+│   ├─► DSR_Noturno = (Adicional_Noturno &divide; Dias_&Uacute;teis) &times; Domingos/Feriados
+│   └─► DSR_HE_Noturna = (HE_Noturna &divide; Dias_&Uacute;teis) &times; Domingos/Feriados
+│
+├─► Consolidar Total de Vencimentos:
+│   │
+│   ├─► Sal&aacute;rio Base
+│   ├─► (+) Adicional Noturno
+│   ├─► (+) HE Noturna (se houver)
+│   ├─► (+) DSR sobre Adicional Noturno
+│   └─► (+) DSR sobre HE Noturna (se houver)
+│
+├─► Aplicar Encargos (sobre total):
+│   │
+│   ├─► INSS (limitado ao teto)
+│   ├─► FGTS (8%)
+│   ├─► IRRF (tabela progressiva + redutor Lei 15.270/2025)
+│   └─► Atualizar m&eacute;dias para f&eacute;rias/13&ordm;/aviso pr&eacute;vio
+│
+├─► Gerar Rubricas na Folha:
+│   │
+│   ├─► Rubrica &quot;ADICIONAL_NOTURNO&quot;
+│   ├─► Rubrica &quot;HE_NOTURNA&quot; (se houver)
+│   ├─► Rubrica &quot;DSR_ADICIONAL_NOTURNO&quot;
+│   ├─► Rubrica &quot;DSR_HE_NOTURNA&quot; (se houver)
+│   └─► Rubricas de encargos (INSS, IRRF)
+│
+├─► Transmitir ao eSocial (S-1200):
+│   │
+│   ├─► Informar adicional noturno como natureza salarial
+│   ├─► DSR integrado ao total
+│   └─► Valida&ccedil;&atilde;o com DCTFWeb
+│
+└─► FIM: Folha fechada com adicional noturno e todos os reflexos</code></pre>
+
+<h2>13. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+
+<p>O Adicional Noturno &eacute; uma das verbas de <strong>maior complexidade matem&aacute;tica</strong> na folha de pagamento brasileira. A combina&ccedil;&atilde;o de hora noturna reduzida (52min30s), proje&ccedil;&atilde;o da jornada, cumulatividade com HE noturna (S&uacute;mula 60 TST), integra&ccedil;&atilde;o da periculosidade na base (OJ 259 SDI-1 TST) e DSR sobre o adicional (S&uacute;mula 27 TST) exige um motor de c&aacute;lculo preciso e audit&aacute;vel.</p>
+
+<p>Para o ERP SaaS, recomenda-se:</p>
+
+<ol>
+	<li><strong>Implementar convers&atilde;o autom&aacute;tica</strong> de horas cronol&oacute;gicas em horas noturnas reduzidas (&times; 60/52,5).</li>
+	<li><strong>Parametrizar proje&ccedil;&atilde;o da jornada noturna</strong> (Art. 73, &sect;1&ordm; CLT) para prorroga&ccedil;&otilde;es ap&oacute;s as 5h.</li>
+	<li><strong>Aplicar cumulatividade HE + noturno</strong> (S&uacute;mula 60 TST) em HE noturna.</li>
+	<li><strong>Integrar periculosidade &agrave; base do noturno</strong> (OJ 259 SDI-1 TST), com op&ccedil;&atilde;o de parametriza&ccedil;&atilde;o por cliente.</li>
+	<li><strong>Calcular DSR sobre adicional noturno</strong> automaticamente (S&uacute;mula 27 TST).</li>
+	<li><strong>Integrar adicional noturno a todos os encargos</strong> (INSS, FGTS, IRRF) e &agrave;s m&eacute;dias de f&eacute;rias/13&ordm;/rescis&atilde;o.</li>
+	<li><strong>Parametrizar CCTs</strong> com adicionais superiores ao m&iacute;nimo legal.</li>
+	<li><strong>Diferenciar trabalho urbano e rural</strong> com per&iacute;odos e adicionais distintos.</li>
+	<li><strong>Usar precis&atilde;o decimal absoluta</strong> (<code>Decimal</code> do Python) em todos os c&aacute;lculos.</li>
+</ol>
+
+<p>O escrit&oacute;rio que domina a engenharia do c&aacute;lculo do adicional noturno entrega ao cliente n&atilde;o apenas uma folha correta, mas uma <strong>blindagem contra um dos maiores passivos trabalhistas do setor industrial e de servi&ccedil;os em turnos</strong>.</p>
+
+
+
+</div>
+
+{% endblock titudos %}

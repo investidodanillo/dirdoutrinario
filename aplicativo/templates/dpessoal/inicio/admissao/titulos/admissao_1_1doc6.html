@@ -1,0 +1,441 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+<hr />
+        <ul>
+			<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1doc1' %}">1.3.1. Regra Geral: Prazo Indeterminado.</li></a>
+			<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1doc2' %}">1.3.2 Contrato de Experi&ecirc;ncia (Art. 445, par&aacute;grafo &uacute;nico, CLT)</li></a>
+			<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1doc3' %}">1.3.3. Trabalho Tempor&aacute;rio (Lei n&ordm; 6.019/1974)</li></a>
+			<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1doc4' %}">1.3.4 Contrato por Prazo Determinado</li></a>
+			<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1doc5' %}">1.3.5&nbsp; Contrato Intermitente</li></a>
+			<li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1doc6' %}">1.3.6 Contrato de Aprendizagem (Lei 10.097/2000 - Art. 428 CLT)</li></a>
+		</ul>
+        <hr />
+<p><strong>Nota da Entidade Técnica Multidisciplinar (Perfil 3):</strong> Este modelo foi atualizado para atender à Consolidação das Leis do Trabalho (arts. 428 a 433), à Lei nº 10.097/2000, ao Decreto nº 9.579/2018 (regulamentador da aprendizagem), à Lei da Liberdade Econômica (Lei 13.874/2019 - CTPS Digital), à Lei Geral de Proteção de Dados (LGPD - Lei 13.709/2018) e às exigências do <strong>eSocial (Layout S-1.3)</strong>. O evento de admissão será o <strong>S-2200</strong> com código de motivo <strong>07</strong>, categoria do trabalhador <strong>103</strong> e grupo <code>aprend</code> preenchido com <code>indAprend=1</code> (direta) ou <code>indAprend=2</code> (indireta).</p>
+
+<p><strong>ATENÇÃO CRÍTICA:</strong> O contrato de aprendizagem é modalidade <strong>especial e por prazo determinado</strong>. Seu descumprimento gera nulidade e conversão automática em contrato por prazo indeterminado, com todos os reflexos trabalhistas. Regras inegociáveis: (a) idade entre 14 e 24 anos (sem limite para PCD); (b) prazo máximo de 2 anos (exceto PCD); (c) matrícula e frequência em programa de aprendizagem ministrado por entidade qualificadora; (d) FGTS de 2% (e não 8%); (e) jornada máxima de 6 horas diárias (podendo ser 8 horas para aprendizes que já completaram o ensino fundamental); (f) remuneração mínima de 1 salário mínimo/hora.</p>
+<hr>
+<h1>CONTRATO DE APRENDIZAGEM</h1>
+<h2>(Lei nº 10.097/2000 - Art. 428 e seguintes da CLT - Decreto nº 9.579/2018)</h2>
+
+
+
+<p>Pelo presente instrumento particular de contrato de aprendizagem, as partes abaixo qualificadas:</p>
+
+<h2>QUADRO I - EMPRESA APRENDIZANTE (EMPREGADORA)</h2>
+<p><strong>Razão Social:</strong> <strong>_______________________________________________________</strong><br>
+<strong>CNPJ:</strong> <strong>__________________</strong> | <strong>Inscrição Estadual:</strong> __________________<br>
+<strong>Endereço:</strong> <strong>__________________________________________________________________</strong><br>
+<strong>CNAE Principal:</strong> __________ | <strong>Total de Empregados (base de cálculo da cota):</strong> _________<br>
+<strong>Representante Legal:</strong> ________________________________________________ | CPF: __________________</p>
+
+<h2>QUADRO II - APRENDIZ (EMPREGADO)</h2>
+<p><strong>Nome Completo:</strong> <strong>_______________________________________________________</strong><br>
+<strong>Data de Nascimento:</strong> ___/___/______ | <strong>Idade na Admissão:</strong> _______ anos<br>
+<strong>Nacionalidade:</strong> ______________ | <strong>Estado Civil:</strong> ______________<br>
+<strong>CPF:</strong> __________________ | <strong>RG:</strong> __________________ expedido por ______<br>
+<strong>Endereço:</strong> __________________________________________________________________<br>
+<strong>Escolaridade:</strong> ( ) Fundamental Incompleto ( ) Fundamental Completo ( ) Médio ( ) Superior<br>
+<strong>( ) PESSOA COM DEFICIÊNCIA (PCD)</strong> - CID: __________ | Laudo anexo: ( ) Sim ( ) Não</p>
+
+<h2>QUADRO III - REPRESENTANTE LEGAL (Obrigatório se menor de 18 anos)</h2>
+<p><strong>Nome:</strong> ____________________________________________________ | <strong>Parentesco:</strong> ______________<br>
+<strong>CPF:</strong> __________________ | <strong>RG:</strong> __________________</p>
+
+<h2>QUADRO IV - ENTIDADE QUALIFICADORA (Art. 430 da CLT)</h2>
+<p><strong>Nome da Entidade:</strong> _________________________________________________________<br>
+<strong>CNPJ:</strong> __________________ | <strong>Tipo:</strong> ( ) SENAI ( ) SENAC ( ) SENAR ( ) SENAT ( ) SESCOOP<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;( ) Escolas Técnicas de Educação ( ) ONGs sem fins lucrativos ( ) Entidade de Prática Desportiva<br>
+<strong>Nome do Programa de Aprendizagem:</strong> _____________________________________________<br>
+<strong>Carga Horária Teórica Total:</strong> _________ horas<br>
+<strong>Data de Início do Curso:</strong> ___/___/______ | <strong>Data de Término Prevista:</strong> ___/___/______<br>
+<strong>( ) Contratação DIRETA</strong> (empresa cumpre cota diretamente)<br>
+<strong>( ) Contratação INDIRETA</strong> (via entidade qualificadora - Art. 431 CLT)</p>
+
+<h2>QUADRO V - DADOS CONTRATUAIS</h2>
+<p><strong>Função (CBO Aprendizagem):</strong> ______________________________________ | <strong>Código CBO:</strong> __________<br>
+<strong>Data de Admissão:</strong> ___/___/______ | <strong>Data de Término Prevista:</strong> ___/___/______<br>
+<strong>Prazo Total do Contrato:</strong> _________ meses (máximo 24 meses, exceto PCD)<br>
+<strong>Jornada Semanal:</strong> _______ horas (máximo 6h diárias ou 8h para maiores com EF completo)<br>
+<strong>Valor do Salário/Hora:</strong> R$ _____________ (mínimo: salário mínimo/hora)<br>
+<strong>Horário de Trabalho Prático:</strong> Das ____:____ às ____:____ | Intervalo: ____h____min<br>
+<strong>Dias da Semana (Atividade Prática):</strong> _____________________________________________<br>
+<strong>Dias da Semana (Atividade Teórica):</strong> _____________________________________________<br>
+<strong>Local da Atividade Prática:</strong> ___________________________________________________<br>
+<strong>Local da Atividade Teórica:</strong> ___________________________________________________<br>
+<strong>Instrutor Responsável na Empresa:</strong> _________________________________________<br>
+<strong>CNPJ do Estabelecimento onde atuará:</strong> _______________________________________</p>
+
+<hr>
+
+<p>têm, entre si, justo e contratado o presente <strong>CONTRATO DE APRENDIZAGEM</strong>, que se regerá pelas cláusulas seguintes e, nos casos omissos, pela Consolidação das Leis do Trabalho (CLT), Lei nº 10.097/2000, Decreto nº 9.579/2018, Lei Geral de Proteção de Dados e Normas Coletivas da categoria.</p>
+
+<h2>CLÁUSULA PRIMEIRA – DA NATUREZA JURÍDICA DO CONTRATO (Art. 428 da CLT)</h2>
+<p>O presente contrato é de natureza <strong>ESPECIAL</strong> e por <strong>PRAZO DETERMINADO</strong>, tendo por objetivo a <strong>formação técnico-profissional metódica</strong> do APRENDIZ, compatível com o seu desenvolvimento físico, moral e psicológico, mediante a execução de tarefas relacionadas à função para a qual está sendo capacitado.</p>
+<p><strong>Parágrafo Primeiro:</strong> O contrato de aprendizagem é <strong>escrito e por prazo determinado</strong>, nos termos do art. 428 da CLT, e <strong>NÃO</strong> se aplica ao aprendiz a cláusula de experiência, por ser incompatível com a natureza especial do contrato.</p>
+<p><strong>Parágrafo Segundo:</strong> A empresa declara que a função de <strong>____________________________________</strong> (CBO __________) está relacionada às funções que <strong>DEMANDAM FORMAÇÃO PROFISSIONAL</strong>, conforme descrição no CBO do Ministério do Trabalho, sendo apta para fins de cumprimento da cota de aprendizagem.</p>
+
+<h2>CLÁUSULA SEGUNDA – DA IDADE DO APRENDIZ</h2>
+<p>O APRENDIZ declara ter, na data de admissão, <strong>_______ anos de idade</strong>, estando dentro da faixa etária legalmente permitida:</p>
+<p>( ) Entre 14 e 24 anos - regra geral (Art. 428 da CLT);</p>
+<p>( ) Pessoa com Deficiência (PCD) - sem limite máximo de idade (Art. 428, § 5º, da CLT).</p>
+<p><strong>Parágrafo Único:</strong> Fica vedado ao APRENDIZ menor de 18 anos o trabalho noturno (entre 22h e 05h), perigoso, insalubre ou em atividades prejudiciais à moralidade, nos termos do art. 7º, XXXIII, da Constituição Federal e art. 404 da CLT.</p>
+
+<h2>CLÁUSULA TERCEIRA – DO PRAZO E VIGÊNCIA (eSocial: tpContr=2, dtTerm)</h2>
+<p>O presente contrato é celebrado por <strong>PRAZO DETERMINADO</strong>, com vigência de <strong>______ (_______) meses</strong>, iniciando-se em <strong>___/___/______</strong> (Data de Admissão) e encerrando-se impreterivelmente em <strong>___/___/______</strong> (Data do Término).</p>
+<p><strong>Parágrafo Primeiro (Prazo Máximo):</strong> O prazo total do contrato de aprendizagem <strong>NÃO PODERÁ EXCEDER 2 (DOIS) ANOS</strong> (24 meses), nos termos do art. 428 da CLT, salvo no caso de aprendiz com deficiência, para o qual não há limite máximo.</p>
+<p><strong>Parágrafo Segundo (Prorrogação):</strong> O contrato somente poderá ser prorrogado para completar a carga horária do programa de aprendizagem, respeitado o limite máximo de 24 meses (ou sem limite para PCD).</p>
+<p><strong>Parágrafo Terceiro (Conversão em Prazo Indeterminado):</strong> A manutenção do APRENDIZ em serviço após o término do prazo contratual sem nova contratação implicará na <strong>conversão automática</strong> do contrato em prazo indeterminado, com todos os reflexos trabalhistas.</p>
+<p><strong>Parágrafo Quarto (CTPS Digital):</strong> Nos termos da Lei da Liberdade Econômica (Lei 13.874/2019) e do eSocial, as anotações deste contrato na CTPS serão realizadas de forma eletrônica pela EMPRESA.</p>
+
+<h2>CLÁUSULA QUARTA – DA FUNÇÃO E DO PROGRAMA DE APRENDIZAGEM</h2>
+<p>O APRENDIZ é contratado para exercer a função de <strong>____________________________________</strong>, enquadrada na CBO de Aprendizagem sob o código <strong>__________</strong>, em consonância com o <strong>Programa de Aprendizagem</strong> ministrado pela Entidade Qualificadora indicada no Quadro IV.</p>
+<p><strong>Parágrafo Primeiro:</strong> O programa de aprendizagem será desenvolvido em duas vertentes:</p>
+<ul>
+    <li><strong>Atividade Teórica:</strong> Ministrada pela Entidade Qualificadora, com carga horária de _______ horas, nos dias da semana especificados no Quadro V.</li>
+    <li><strong>Atividade Prática:</strong> Desenvolvida na EMPRESA, sob supervisão de instrutor qualificado, nos dias e horários especificados no Quadro V.</li>
+</ul>
+<p><strong>Parágrafo Segundo:</strong> A EMPRESA obriga-se a garantir ao APRENDIZ a execução das atividades práticas de forma metódica e gradual, em conformidade com o conteúdo programático do curso teórico, de modo a assegurar a efetiva formação técnico-profissional.</p>
+<p><strong>Parágrafo Terceiro:</strong> Fica <strong>VEDADO</strong> à EMPRESA desviar o APRENDIZ para atividades não previstas no programa de aprendizagem ou incompatíveis com a sua formação. O desvio de função gera a nulidade do contrato especial e sua conversão em contrato por prazo indeterminado.</p>
+
+<h2>CLÁUSULA QUINTA – DA JORNADA DE TRABALHO (Art. 432 da CLT)</h2>
+<p>A jornada de trabalho do APRENDIZ será de <strong>______ (_______) horas semanais</strong>, compreendendo as atividades teóricas e práticas, computados também o Repouso Semanal Remunerado (DSR) e os feriados, distribuídas da seguinte forma:</p>
+<ul>
+    <li><strong>Atividade Prática:</strong> ____ horas semanais, de segunda a sexta-feira (e sábado, se aplicável);</li>
+    <li><strong>Atividade Teórica:</strong> ____ horas semanais, nos dias especificados no Quadro V.</li>
+</ul>
+<p><strong>Parágrafo Primeiro (Limite Diário):</strong> A jornada diária <strong>NÃO PODERÁ EXCEDER 6 (SEIS) HORAS</strong>, sendo <strong>VEDADA</strong> a prorrogação e a compensação de jornada, nos termos do art. 432 da CLT.</p>
+<p><strong>Parágrafo Segundo (Exceção - 8 horas):</strong> A jornada poderá ser de até <strong>8 (oito) horas diárias</strong> <strong>APENAS</strong> para aprendizes que já tenham <strong>completado o ensino fundamental</strong>, desde que nela sejam computadas as horas destinadas à aprendizagem teórica, conforme art. 432, § 1º, da CLT.</p>
+<p><strong>Parágrafo Terceiro:</strong> Fica <strong>VEDADO</strong> ao APRENDIZ menor de 18 anos a realização de horas extras, banco de horas e trabalho em dias de feriado.</p>
+
+<h2>CLÁUSULA SEXTA – DA REMUNERAÇÃO (eSocial: unidadeSalario=4)</h2>
+<p>Pela prestação dos serviços e participação no programa de aprendizagem, a EMPRESA pagará ao APRENDIZ o salário de <strong>R$ __________ (_______________________________________)</strong> por <strong>HORA TRABALHADA</strong>, considerando-se para efeito de cálculo também as horas dedicadas às atividades teóricas, nos termos do art. 428, § 2º, da CLT.</p>
+<p><strong>Parágrafo Primeiro (Piso Mínimo):</strong> O valor da hora de trabalho <strong>NÃO SERÁ INFERIOR AO SALÁRIO MÍNIMO/HORA</strong> (em 2026: R$ 1.518,00 / 220 horas = R$ 6,90/hora), salvo condição mais favorável prevista em Convenção Coletiva de Trabalho.</p>
+<p><strong>Parágrafo Segundo (Forma de Pagamento):</strong> O salário será pago mensalmente até o 5º (quinto) dia útil do mês subsequente, mediante depósito em conta bancária ou Pix de titularidade do APRENDIZ (ou de seu representante legal, se menor de 16 anos).</p>
+<p><strong>Parágrafo Terceiro:</strong> O APRENDIZ fará jus ao Repouso Semanal Remunerado (DSR), férias proporcionais acrescidas de 1/3 constitucional, 13º salário proporcional e vale-transporte, nos termos da legislação.</p>
+
+<h2>CLÁUSULA SÉTIMA – DO FGTS (Alíquota Reduzida de 2%)</h2>
+<p>A EMPRESA efetuará o depósito mensal do Fundo de Garantia do Tempo de Serviço (FGTS) em favor do APRENDIZ, no valor de <strong>2% (dois por cento)</strong> sobre a remuneração paga ou devida no mês anterior, conforme art. 15, § 7º, da Lei nº 8.036/1990, com redação dada pela Lei nº 10.097/2000.</p>
+<p><strong>Parágrafo Único:</strong> Em caso de rescisão antecipada sem justa causa por iniciativa da EMPRESA, será devida a multa rescisória sobre o FGTS depositado no percentual de 40% (quarenta por cento), nos termos da legislação vigente.</p>
+
+<h2>CLÁUSULA OITAVA – DOS DESCONTOS E BENEFÍCIOS</h2>
+<p>A EMPRESA poderá realizar descontos legais (INSS, IRRF, Vale-Transporte) e os previstos em Convenção Coletiva, desde que autorizados pelo APRENDIZ ou por seu representante legal.</p>
+<p><strong>Parágrafo Primeiro (Vale-Transporte):</strong> O APRENDIZ declara optar pelo recebimento do Vale-Transporte no trajeto <strong>Residência x Trabalho/Curso x Residência</strong>, autorizando o desconto legal de até 6% (seis por cento) sobre seu salário base.</p>
+<p><strong>Parágrafo Segundo (Vale-Refeição/Alimentação):</strong> ( ) SIM ( ) NÃO. Se SIM, a EMPRESA fornecerá o benefício nos termos da CCT.</p>
+
+<h2>CLÁUSULA NONA – DA SAÚDE E SEGURANÇA DO TRABALHO (SST - eSocial S-2220)</h2>
+<p>O APRENDIZ declara ter sido submetido ao <strong>Exame Médico Admissional (ASO)</strong>, tendo sido considerado <strong>APTO</strong> para a função, conforme NR-7 do Ministério do Trabalho. Obriga-se a cumprir rigorosamente as Normas Regulamentadoras (NRs), os procedimentos internos de segurança, e a utilizar corretamente os Equipamentos de Proteção Individual (EPIs) fornecidos, assinando o respectivo Termo de Entrega.</p>
+<p><strong>Parágrafo Único:</strong> A EMPRESA fornecerá ao APRENDIZ todos os treinamentos obrigatórios (NR-35, NR-10, etc.) antes do início das atividades práticas, registrando-os no eSocial (grupo <code>treiCap</code>).</p>
+
+<h2>CLÁUSULA DÉCIMA – DA FREQUÊNCIA ESCOLAR</h2>
+<p>O APRENDIZ menor de 18 anos declara estar <strong>regularmente matriculado e frequentando a educação básica</strong> (caso não tenha concluído o ensino fundamental ou médio), comprometendo-se a apresentar mensalmente à EMPRESA o <strong>comprovante de frequência escolar</strong>.</p>
+<p><strong>Parágrafo Único:</strong> A EMPRESA compromete-se a ajustar o horário de trabalho de forma a não prejudicar a frequência escolar do APRENDIZ, sob pena de nulidade do contrato.</p>
+
+<h2>CLÁUSULA DÉCIMA PRIMEIRA – DAS OBRIGAÇÕES DA EMPRESA</h2>
+<p>São obrigações específicas da EMPRESA:</p>
+<ol>
+    <li>Designar <strong>monitor/instrutor qualificado</strong> para supervisionar o APRENDIZ nas atividades práticas;</li>
+    <li>Manter controle rigoroso de frequência do APRENDIZ, tanto nas atividades práticas quanto nas teóricas;</li>
+    <li>Garantir que as atividades práticas estejam alinhadas ao conteúdo programático do curso teórico;</li>
+    <li>Emitir, ao final do contrato, o <strong>Certificado de Qualificação Profissional</strong> em conjunto com a Entidade Qualificadora;</li>
+    <li>Cumprir a <strong>cota de aprendizes</strong> de 5% a 15% sobre as funções que demandam formação profissional (exceto cargos que exijam habilitação profissional de nível superior);</li>
+    <li>Transmitir todos os eventos ao eSocial (S-2200, S-1200, S-1210, S-2220) informando corretamente <code>codCateg=103</code> e <code>indAprend</code>;</li>
+    <li>Não submeter o APRENDIZ a trabalho noturno, insalubre, perigoso ou penoso (se menor de 18 anos).</li>
+</ol>
+
+<h2>CLÁUSULA DÉCIMA SEGUNDA – DAS OBRIGAÇÕES DO APRENDIZ</h2>
+<p>São obrigações do APRENDIZ:</p>
+<ol>
+    <li>Frequência regular e aproveitamento no curso teórico ministrado pela Entidade Qualificadora;</li>
+    <li>Execução das atividades práticas com zelo e diligência;</li>
+    <li>Observância das normas de segurança e disciplina da EMPRESA;</li>
+    <li>Apresentação mensal do comprovante de frequência escolar (se menor de 18 anos);</li>
+    <li>Cumprimento da jornada estabelecida.</li>
+</ol>
+
+<h2>CLÁUSULA DÉCIMA TERCEIRA – DA PROTEÇÃO DE DADOS PESSOAIS (LGPD - Lei 13.709/2018)</h2>
+<p>As partes declaram estar cientes e de acordo com a Lei Geral de Proteção de Dados Pessoais. O APRENDIZ e seu representante legal autorizam a EMPRESA, o Escritório de Contabilidade e a Entidade Qualificadora a coletar, armazenar, tratar e compartilhar seus dados pessoais e sensíveis (incluindo dados de saúde/ASO, situação de deficiência e frequência escolar) exclusivamente para o cumprimento de obrigações legais, fiscais, trabalhistas, previdenciárias e para a efetiva execução do programa de aprendizagem.</p>
+
+<h2>CLÁUSULA DÉCIMA QUARTA – DA RESCISÃO DO CONTRATO (Art. 433 da CLT)</h2>
+<p>O presente contrato de aprendizagem poderá ser extinto <strong>APENAS</strong> nas seguintes hipóteses taxativas do art. 433 da CLT:</p>
+
+<h3>Parágrafo Primeiro – Término Normal (Sem Multa)</h3>
+<p>Ao atingir o prazo estipulado no Quadro V, o contrato extinguir-se-á de pleno direito, fazendo jus o APRENDIZ apenas às verbas rescisórias normais: saldo de salário, férias proporcionais + 1/3, 13º proporcional e saque do FGTS (sem multa de 40%).</p>
+
+<h3>Parágrafo Segundo – Rescisão Antecipada por Iniciativa da Empresa</h3>
+<p>A EMPRESA poderá rescindir antecipadamente o contrato APENAS nos seguintes casos:</p>
+<ul>
+    <li><strong>(a) Desempenho insuficiente ou inadaptação do APRENDIZ:</strong> Devidamente comprovada pela Entidade Qualificadora, com direito ao saque do FGTS, mas SEM multa de 40%;</li>
+    <li><strong>(b) Falta disciplinar grave:</strong> Nos termos do art. 482 da CLT (justa causa), o APRENDIZ perde o direito ao saque do FGTS e à multa de 40%;</li>
+    <li><strong>(c) Ausência injustificada por mais de 15 dias consecutivos ou 30 intercalados;</strong></li>
+    <li><strong>(d) Perda da condição de aprendiz:</strong> Ex: perda da matrícula escolar (se menor), abandono do curso teórico.</li>
+</ul>
+
+<h3>Parágrafo Terceiro – Rescisão Antecipada por Iniciativa do Aprendiz</h3>
+<p>O APRENDIZ poderá rescindir o contrato por:</p>
+<ul>
+    <li><strong>(a) Pedido de demissão:</strong> Sem multa, com direito apenas ao saldo de salário, férias + 1/3 e 13º proporcionais;</li>
+    <li><strong>(b) Rescisão indireta (Art. 483 da CLT):</strong> Em caso de descumprimento das obrigações pela EMPRESA, com direito a saque do FGTS e multa de 40%.</li>
+</ul>
+
+<h3>Parágrafo Quarto – Demais Hipóteses</h3>
+<ul>
+    <li><strong>Efetivação antes do término:</strong> A EMPRESA poderá efetivar o APRENDIZ em contrato por prazo indeterminado antes do término, encerrando-se o contrato especial;</li>
+    <li><strong>Fechamento do estabelecimento:</strong> Sem justa causa, com pagamento de multa de 40% do FGTS;</li>
+    <li><strong>Morte do empregador individual ou da empresa:</strong> Rescisão com direito a todas as verbas.</li>
+</ul>
+
+<h3>Parágrafo Quinto – Vedações Importantes</h3>
+<p><strong>NÃO SE APLICA</strong> ao contrato de aprendizagem:</p>
+<ul>
+    <li>Dispensa sem justa causa (com multa de 40% do FGTS) antes do término do prazo, exceto nas hipóteses taxativas acima;</li>
+    <li>Seguro-Desemprego em qualquer hipótese;</li>
+    <li>Aviso Prévio indenizado (por ser contrato por prazo determinado).</li>
+</ul>
+
+<h2>CLÁUSULA DÉCIMA QUINTA – DA EFETIVAÇÃO APÓS O TÉRMINO</h2>
+<p>A EMPRESA faculta-se o direito de, ao término do contrato de aprendizagem, oferecer ao APRENDIZ um contrato por <strong>PRAZO INDETERMINADO</strong>, sem a necessidade de novo contrato de experiência.</p>
+<p><strong>Parágrafo Único:</strong> A efetivação do aprendiz NÃO reduz a cota de aprendizagem do estabelecimento, sendo obrigatória a contratação de novo aprendiz para a reposição da vaga.</p>
+
+<h2>CLÁUSULA DÉCIMA SEXTA – DO FORO</h2>
+<p>As partes elegem o Foro da Comarca de <strong>___________________________</strong>, com renúncia expressa a qualquer outro, por mais privilegiado que seja, para dirimir quaisquer dúvidas ou litígios oriundos deste contrato.</p>
+
+<hr>
+
+<p>E, por estarem assim justos e contratados, assinam o presente instrumento em 03 (três) vias de igual teor e forma, na presença das testemunhas abaixo.</p>
+
+<br>
+<p>Local e Data: ___________________________, _____ de _______________________ de 20___.</p>
+
+<br><br>
+<p>_______________________________________________________<br>
+<strong>PELA EMPRESA APRENDIZANTE</strong><br>
+(Nome e Carimbo do CNPJ)</p>
+
+<br>
+<p>_______________________________________________________<br>
+<strong>PELO APRENDIZ</strong><br>
+(Nome e CPF)</p>
+
+<br>
+<p>_______________________________________________________<br>
+<strong>REPRESENTANTE LEGAL DO APRENDIZ</strong><br>
+(Obrigatório se menor de 18 anos - Nome, CPF e Parentesco)</p>
+
+<br>
+<p>_______________________________________________________<br>
+<strong>ENTIDADE QUALIFICADORA</strong><br>
+(Nome e Carimbo do CNPJ)</p>
+
+<br>
+<p><strong>TESTEMUNHAS (Recomendado):</strong></p>
+<br>
+<p>1. _____________________________________________<br>
+Nome: ________________________________________<br>
+CPF: _________________________________________</p>
+
+<br>
+<p>2. _____________________________________________<br>
+Nome: ________________________________________<br>
+CPF: _________________________________________</p>
+
+<hr>
+<h2>ORIENTAÇÕES TÉCNICAS AO ESCRITÓRIO DE CONTABILIDADE E AO RH DA EMPRESA (NÃO IMPRIMIR NO CONTRATO FINAL)</h2>
+
+<h3>1. VALIDAÇÕES PRÉVIAS OBRIGATÓRIAS</h3>
+<ul>
+    <li><strong>Idade do Aprendiz:</strong> Validar na data de admissão: (a) Entre 14 e 24 anos (regra geral); (b) PCD sem limite de idade; (c) <strong>Atenção:</strong> O aprendiz não pode completar 24 anos durante o curso. Se completar, o contrato deve ser rescindido.</li>
+    <li><strong>Cota de Aprendizagem:</strong> Calcular 5% a 15% sobre o total de empregados em funções que demandam formação profissional. <strong>EXCLUIR da base de cálculo:</strong> (a) Funções que exijam habilitação profissional de nível superior (ex: advogado, contador, engenheiro); (b) Cargos de direção/gerência; (c) Funções que não demandam formação profissional.</li>
+    <li><strong>Entidade Qualificadora:</strong> Validar se a entidade está cadastrada no Cadastro Nacional de Aprendizagem Profissional (CNAP) do MTE.</li>
+    <li><strong>CBO de Aprendiz:</strong> Usar obrigatoriamente CBO com sufixo "Aprendiz" ou código específico de aprendizagem. Ex: 4110-05 (Aprendiz de Escriturário), 5141-05 (Aprendiz de Vendedor).</li>
+    <li><strong>Qualificação Cadastral:</strong> Validar CPF, Nome e Data de Nascimento no Portal eSocial antes do envio.</li>
+    <li><strong>ASO Admissional:</strong> Data anterior à admissão, com conclusão "APTO".</li>
+</ul>
+
+<h3>2. ENVIO AO eSOCIAL (Layout S-1.3 - NT 06.2026)</h3>
+<ul>
+    <li><strong>Evento:</strong> S-2200 (Cadastramento Inicial do Vínculo)</li>
+    <li><strong>Código de Motivo de Admissão (tpAdmissao):</strong> <strong>07</strong> - Admissão de empregado por contrato de aprendizagem</li>
+    <li><strong>Categoria do Trabalhador (codCateg):</strong> <strong>103</strong> - Aprendiz</li>
+    <li><strong>Grupo obrigatório {aprend}:</strong>
+        <ul>
+            <li><code>indAprend=1</code> - Contratação direta (empresa cumpre cota diretamente)</li>
+            <li><code>indAprend=2</code> - Contratação indireta (via entidade sem fins lucrativos ou entidade de prática desportiva). Neste caso, preencher <code>tpInsc</code> e <code>nrInsc</code> do estabelecimento cumpridor da cota.</li>
+        </ul>
+    </li>
+    <li><strong>Campo duracao/tpContr:</strong> <strong>2</strong> (Prazo determinado, definido em dias)</li>
+    <li><strong>Campo duracao/dtTerm:</strong> Data do término do contrato (obrigatório)</li>
+    <li><strong>Campo infoContrato/unidadeSalario:</strong> <strong>4</strong> - Por hora</li>
+    <li><strong>Campo infoContrato/salario:</strong> Valor da hora de trabalho (mínimo: salário mínimo/hora)</li>
+    <li><strong>Campo infoContrato/horContratual:</strong> Jornada semanal (máximo 6h diárias ou 8h para maiores com EF completo)</li>
+    <li><strong>Grupo {treiCap}:</strong> Informar os treinamentos obrigatórios da NR conforme Tabela 28</li>
+    <li><strong>Prazo de envio:</strong> Até o dia ANTERIOR ao início das atividades</li>
+</ul>
+
+<h3>3. ROTINA MENSAL DE FOLHA E ENCARGOS</h3>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Encargo</th>
+        <th>Alíquota</th>
+        <th>Base de Cálculo</th>
+        <th>Observação</th>
+    </tr>
+    <tr>
+        <td><strong>FGTS</strong></td>
+        <td><strong>2%</strong></td>
+        <td>Remuneração mensal</td>
+        <td>Alíquota reduzida (Art. 15, § 7º, Lei 8.036/90)</td>
+    </tr>
+    <tr>
+        <td><strong>INSS Patronal</strong></td>
+        <td>20% (ou alíquota do Simples Nacional)</td>
+        <td>Remuneração mensal</td>
+        <td>Padrão</td>
+    </tr>
+    <tr>
+        <td><strong>INSS do Aprendiz</strong></td>
+        <td>7,5% a 14% (progressivo)</td>
+        <td>Remuneração mensal</td>
+        <td>Descontado em folha</td>
+    </tr>
+    <tr>
+        <td><strong>RAT/FAP</strong></td>
+        <td>Conforme atividade (1%, 2% ou 3% x FAP)</td>
+        <td>Remuneração mensal</td>
+        <td>Padrão</td>
+    </tr>
+    <tr>
+        <td><strong>Sistema S (Salário-Educação, INCRA)</strong></td>
+        <td>2,5% + 0,2%</td>
+        <td>Remuneração mensal</td>
+        <td>Padrão</td>
+    </tr>
+    <tr>
+        <td><strong>IRRF</strong></td>
+        <td>Tabela progressiva</td>
+        <td>Remuneração mensal</td>
+        <td>Se devido</td>
+    </tr>
+</table>
+
+<h3>4. CARGA HORÁRIA E JORNADA - CONTROLE CRÍTICO</h3>
+<ul>
+    <li><strong>Menor de 18 anos:</strong> Máximo 6 horas diárias. <strong>PROIBIDA</strong> a prorrogação ou compensação de jornada.</li>
+    <li><strong>Maior de 18 anos com Ensino Fundamental Completo:</strong> Máximo 8 horas diárias (computadas as horas de teoria).</li>
+    <li><strong>Menor de 18 anos:</strong> <strong>PROIBIDO</strong> o trabalho noturno (22h às 5h), insalubre, perigoso ou penoso.</li>
+    <li><strong>Horas Extras:</strong> <strong>VEDADAS</strong> ao aprendiz menor de 18 anos.</li>
+    <li><strong>Atividade Teórica:</strong> Conta como jornada de trabalho e deve ser remunerada.</li>
+</ul>
+
+<h3>5. TRATAMENTO NA RESCISÃO (eSocial - S-2299)</h3>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Motivo da Rescisão</th>
+        <th>Código eSocial (motDeslig)</th>
+        <th>Verbas Devidas</th>
+        <th>Multa 40% FGTS</th>
+    </tr>
+    <tr>
+        <td>Término normal do prazo (Art. 433, §1º)</td>
+        <td><strong>03</strong></td>
+        <td>Saldo de salário, férias + 1/3, 13º proporcional, saque FGTS</td>
+        <td><strong>NÃO</strong></td>
+    </tr>
+    <tr>
+        <td>Desempenho insuficiente/inadaptação (Art. 433, II)</td>
+        <td><strong>03</strong></td>
+        <td>Saldo de salário, férias + 1/3, 13º proporcional, saque FGTS</td>
+        <td><strong>NÃO</strong></td>
+    </tr>
+    <tr>
+        <td>Falta disciplinar grave / Justa Causa (Art. 433, III)</td>
+        <td><strong>05</strong></td>
+        <td>Saldo de salário, férias vencidas (se houver)</td>
+        <td><strong>NÃO</strong></td>
+    </tr>
+    <tr>
+        <td>Rescisão antecipada pela empresa sem justa causa</td>
+        <td><strong>02</strong> ou <strong>01</strong></td>
+        <td>Saldo, férias + 1/3, 13º, saque FGTS, indenização Art. 479 CLT (metade dos dias restantes)</td>
+        <td><strong>SIM (40%)</strong></td>
+    </tr>
+    <tr>
+        <td>Pedido de demissão do aprendiz</td>
+        <td><strong>02</strong></td>
+        <td>Saldo, férias + 1/3, 13º proporcional</td>
+        <td><strong>NÃO</strong> (nem saque FGTS)</td>
+    </tr>
+    <tr>
+        <td>Rescisão indireta (empregador descumpre)</td>
+        <td><strong>06</strong></td>
+        <td>Todas as verbas + multa 40% FGTS</td>
+        <td><strong>SIM</strong></td>
+    </tr>
+</table>
+
+<h3>6. RISCOS DE NÃO CONFORMIDADE (PASSIVOS CRÍTICOS)</h3>
+<ul>
+    <li><strong>Falta de matrícula em entidade qualificadora:</strong> Nulidade do contrato + conversão automática em prazo indeterminado + autuação do MTE + pagamento retroativo da diferença do FGTS (de 2% para 8%).</li>
+    <li><strong>Desvio de função:</strong> Aprendiz realizando atividades não previstas no programa de aprendizagem = nulidade do contrato + vínculo direto por prazo indeterminado.</li>
+    <li><strong>Aprendiz maior de 18 anos sem EF completo com jornada de 8h:</strong> Autuação do MTE + pagamento de horas extras indevidas.</li>
+    <li><strong>Frequência escolar não controlada (menor de 18):</strong> Nulidade do contrato + responsabilidade por evasão escolar.</li>
+    <li><strong>Não cumprimento da cota (5% a 15%):</strong> Autuação do MTE com multa de até R$ 23.000,00 por aprendiz não contratado.</li>
+    <li><strong>Contrato após aprendiz completar 24 anos:</strong> Nulidade do contrato (exceto PCD).</li>
+    <li><strong>Ausência do grupo {aprend} no eSocial:</strong> Rejeição do evento S-2200 (Layout S-1.3 tornou obrigatório para codCateg=103 com dtAdm>=2024-01-22).</li>
+    <li><strong>FGTS depositado com alíquota de 8% ao invés de 2%:</strong> Pagamento indevido + necessidade de restituição via GFIP/FGTS Digital.</li>
+</ul>
+
+<h3>7. FISCALIZAÇÃO DO MTE - DOCUMENTOS A SEREM MANTIDOS EM ARQUIVO</h3>
+<ul>
+    <li>Contrato de Aprendizagem assinado (este modelo);</li>
+    <li>Termo de Compromisso com a Entidade Qualificadora;</li>
+    <li>Comprovante de matrícula do aprendiz no programa de aprendizagem;</li>
+    <li>Boletins de frequência e aproveitamento do curso teórico (mensais);</li>
+    <li>Comprovantes de frequência escolar (se menor de 18 anos);</li>
+    <li>Controle de frequência nas atividades práticas (ponto eletrônico);</li>
+    <li>Cópia do ASO admissional, periódico e demissional;</li>
+    <li>Termo de entrega de EPIs;</li>
+    <li>Laudo médico de deficiência (se PCD);</li>
+    <li>Certificado de Qualificação Profissional (ao término);</li>
+    <li>Cálculo da cota de aprendizagem do estabelecimento.</li>
+</ul>
+
+<h3>8. RECONTRATAÇÃO DO APRENDIZ</h3>
+<p><strong>Atenção:</strong> Não há impedimento legal para nova contratação do mesmo aprendiz após o término do contrato, desde que:</p>
+<ul>
+    <li>Esteja dentro da faixa etária permitida;</li>
+    <li>Seja para função/curso diferente;</li>
+    <li>Respeitado o limite máximo de 2 anos de aprendizagem (salvo PCD);</li>
+    <li>Não haja fraude à legislação (sucessivos contratos para a mesma função).</li>
+</ul>
+
+<h3>9. ENVIO AO ESCRITÓRIO DE CONTABILIDADE</h3>
+<p>Envie este contrato assinado (digitalmente via ICP-Brasil/Gov.br ou físico digitalizado) para o escritório de contabilidade com, no mínimo, <strong>2 dias úteis de antecedência</strong> da data de início, acompanhado de:</p>
+<ul>
+    <li>Todos os documentos do Checklist Admissional;</li>
+    <li>ASO Admissional "APTO" com data anterior ao início;</li>
+    <li>Termo de Compromisso com a Entidade Qualificadora;</li>
+    <li>Comprovante de matrícula do aprendiz no programa;</li>
+    <li>Comprovante de frequência escolar (se menor de 18 anos);</li>
+    <li>Laudo médico de deficiência (se PCD);</li>
+    <li>Cálculo da cota de aprendizagem atualizado.</li>
+</ul>
+
+<hr>
+<p><em>"A conformidade legal deve prevalecer sobre a conveniência operacional. O contrato de aprendizagem é um instrumento poderoso de inclusão social e formação profissional, mas exige rigor absoluto na execução: matrícula em entidade qualificadora, frequência escolar, programa alinhado, jornada controlada e FGTS de 2%. O descumprimento de qualquer dessas etapas gera a conversão automática em contrato por prazo indeterminado, autuações do MTE, pagamento retroativo de FGTS e divergências crônicas na DCTFWeb. O eSocial não aceita 'jeitinhos'; a parametrização correta do grupo aprend é a barreira intransponível que impede o erro humano antes que ele chegue à Receita Federal e ao Ministério do Trabalho."</em></p>
+</div>
+
+{% endblock titudos %}

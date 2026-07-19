@@ -1,0 +1,707 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+<html data-lt-installed="true">
+
+		<h2>
+			13. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Per&iacute;odo concessivo vencido sem f&eacute;rias em dobro</strong></td>
+					<td>
+						Motor deve alertar automaticamente quando o per&iacute;odo concessivo estiver prestes a vencer. Se vencido, calcular f&eacute;rias em dobro automaticamente.</td>
+					<td>
+						Passivo trabalhista massivo (f&eacute;rias em dobro + 1/3 + multa administrativa).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Perda do direito n&atilde;o monitorada</strong></td>
+					<td>
+						Monitorar eventos S-2230 (afastamentos INSS &gt; 6 meses) e faltas injustificadas (&gt;32).</td>
+					<td>
+						Provisionamento indevido; distor&ccedil;&atilde;o cont&aacute;bil (CPC 25).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Abono pecuni&aacute;rio parametrizado como salarial</strong></td>
+					<td>
+						Parametrizar abono pecuni&aacute;rio com natureza indenizat&oacute;ria (c&oacute;digo 1022 eSocial).</td>
+					<td>
+						Autua&ccedil;&atilde;o na DCTFWeb por diverg&ecirc;ncia de bases; recolhimento indevido de INSS/FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&eacute;dias de vari&aacute;veis n&atilde;o atualizadas</strong></td>
+					<td>
+						Motor deve calcular m&eacute;dias duodecimais de HE, comiss&otilde;es e adicionais no per&iacute;odo aquisitivo.</td>
+					<td>
+						F&eacute;rias pagas a menor; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Fracionamento fora da lei (14+5+5)</strong></td>
+					<td>
+						Validar que o 1&ordm; per&iacute;odo tem no m&iacute;nimo 14 dias e os demais no m&iacute;nimo 5 dias.</td>
+					<td>
+						Autua&ccedil;&atilde;o do MTE; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>In&iacute;cio de f&eacute;rias em v&eacute;spera de feriado/RSR</strong></td>
+					<td>
+						Trava: bloquear in&iacute;cio de f&eacute;rias 2 dias antes de feriado ou RSR (Art. 134, &sect;3&ordm;, CLT).</td>
+					<td>
+						Autua&ccedil;&atilde;o fiscal; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias proporcionais em justa causa</strong></td>
+					<td>
+						Motor deve bloquear f&eacute;rias proporcionais em rescis&atilde;o por justa causa (Art. 146, par&aacute;grafo &uacute;nico, CLT).</td>
+					<td>
+						Pagamento indevido; preju&iacute;zo financeiro.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Provisionamento mensal omitido</strong></td>
+					<td>
+						Job autom&aacute;tico que provisiona f&eacute;rias mensalmente (CPC 25).</td>
+					<td>
+						Distor&ccedil;&atilde;o do Balan&ccedil;o Patrimonial; ressalvas em auditorias independentes.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IRRF retido na compet&ecirc;ncia de gozo (n&atilde;o de pagamento)</strong></td>
+					<td>
+						Motor deve reter IRRF no momento do pagamento (regime de caixa), n&atilde;o na compet&ecirc;ncia de gozo.</td>
+					<td>
+						Diverg&ecirc;ncia eSocial S-1200 vs. S-1210; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Uso de float em vez de Decimal</strong></td>
+					<td>
+						Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+					<td>
+						Erros de centavos acumulados; diverg&ecirc;ncia na DCTFWeb.<br />
+						&nbsp;</td>
+				</tr>
+			</tbody>
+		</table>
+		<h1>
+			&nbsp;</h1>
+		<h1>
+			D</h1>
+		<p>
+			D</p>
+		<h3>
+			4.2. Natureza Jur&iacute;dica das Verbas</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Verba</th>
+					<th>
+						Natureza</th>
+					<th>
+						INSS</th>
+					<th>
+						FGTS</th>
+					<th>
+						IRRF</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>F&eacute;rias (dias gozados)</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						SIM</td>
+					<td>
+						SIM</td>
+					<td>
+						SIM (regime de caixa)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Adicional de 1/3</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						SIM</td>
+					<td>
+						SIM</td>
+					<td>
+						SIM</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Abono Pecuni&aacute;rio (venda de 1/3)</strong></td>
+					<td>
+						<strong>Indenizat&oacute;ria</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>1/3 sobre o abono</strong></td>
+					<td>
+						<strong>Indenizat&oacute;ria</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias em dobro</strong></td>
+					<td>
+						Salarial (penalidade)</td>
+					<td>
+						SIM</td>
+					<td>
+						SIM</td>
+					<td>
+						SIM</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias proporcionais (rescis&atilde;o)</strong></td>
+					<td>
+						Indenizat&oacute;ria</td>
+					<td>
+						SIM</td>
+					<td>
+						SIM</td>
+					<td>
+						SIM</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			............................................</p>
+		<p>
+			A planilha &quot;Rela&ccedil;&atilde;o de Eventos.xlsx&quot; possui c&oacute;digos espec&iacute;ficos: <strong>[20] F&eacute;rias</strong>, <strong>[21] 1/3 de f&eacute;rias</strong>, <strong>[22] Abono pecuni&aacute;rio</strong>, <strong>[23] 1/3 sobre abono</strong>, <strong>[24] F&eacute;rias indenizadas</strong>, <strong>[25] 1/3 sobre f&eacute;rias indenizadas</strong>, <strong>[248] Base IRRF f&eacute;rias</strong>, <strong>[251] Base INSS f&eacute;rias</strong>, <strong>[252] Base FGTS f&eacute;rias</strong>.</p>
+		<p>
+			...............................................</p>
+		<p>
+			Para o ERP SaaS, o motor deve:</p>
+		<ul>
+			<li>
+				(i) calcular 1/12 avos por m&ecirc;s;</li>
+			<li>
+				(ii) validar perda do direito por faltas/afastamentos;</li>
+			<li>
+				(iii) aplicar fracionamento (14+5+5); (iv) segregar abono pecuni&aacute;rio (indenizat&oacute;rio);</li>
+			<li>
+				(v) calcular f&eacute;rias em dobro;</li>
+			<li>
+				(vi) provisionar mensalmente (CPC 25); e</li>
+			<li>
+				(vii) mapear naturezas da Tabela 03. Um erro no provisionamento distorce o Balan&ccedil;o Patrimonial (CPC 33) e atrai ressalvas em auditorias.</li>
+		</ul>
+		<h1>
+			12. Motor de C&aacute;lculo Completo de F&eacute;rias (Python/Django)</h1>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que calcula f&eacute;rias (gozadas, proporcionais, em dobro), abono pecuni&aacute;rio, perda do direito, provisionamento cont&aacute;bil e mapeamento para eSocial.</p>
+		<pre>
+<code># Motor Completo de C&aacute;lculo de F&eacute;rias para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass, field
+from typing import List, Dict, Optional
+from datetime import date, timedelta
+
+@dataclass
+class Empregado:
+    &quot;&quot;&quot;Estrutura de dados do empregado.&quot;&quot;&quot;
+    nome: str
+    salario_base: Decimal
+    data_admissao: date
+    media_horas_extras: Decimal = Decimal(&#39;0&#39;)
+    media_comissoes: Decimal = Decimal(&#39;0&#39;)
+    media_adicionais: Decimal = Decimal(&#39;0&#39;)
+    faltas_injustificadas: int = 0
+    afastamentos_inss_dias: int = 0  # Total de dias afastado por INSS no per&iacute;odo aquisitivo
+
+@dataclass
+class PeriodoFerias:
+    &quot;&quot;&quot;Estrutura para representar um per&iacute;odo de f&eacute;rias.&quot;&quot;&quot;
+    inicio: date
+    fim: date
+    dias: int
+    tipo: str  # &#39;GOZADA&#39;, &#39;ABONO&#39;, &#39;PROPORCIONAL&#39;, &#39;DOBRO&#39;
+
+class MotorFerias:
+    &quot;&quot;&quot;
+    Motor completo para c&aacute;lculo de f&eacute;rias.
+    Implementa per&iacute;odo aquisitivo/concessivo, perda do direito, fracionamento,
+    abono pecuni&aacute;rio, f&eacute;rias em dobro, rescis&atilde;o e provisionamento cont&aacute;bil.
+    &quot;&quot;&quot;
+    
+    def __init__(self):
+        self.aliquota_fgts = Decimal(&#39;0.08&#39;)
+        self.adicional_um_terco = Decimal(&#39;1&#39;) / Decimal(&#39;3&#39;)
+    
+    def calcular_periodo_aquisitivo(self, data_admissao: date, periodo_numero: int = 1) -&gt; Dict:
+        &quot;&quot;&quot;
+        Calcula o per&iacute;odo aquisitivo e concessivo.
+        &quot;&quot;&quot;
+        # Per&iacute;odo aquisitivo: 12 meses a partir da admiss&atilde;o (ou do t&eacute;rmino do anterior)
+        if periodo_numero == 1:
+            inicio_aquisitivo = data_admissao
+        else:
+            inicio_aquisitivo = data_admissao + timedelta(days=365 * (periodo_numero - 1))
+        
+        fim_aquisitivo = inicio_aquisitivo + timedelta(days=365) - timedelta(days=1)
+        
+        # Per&iacute;odo concessivo: 12 meses subsequentes
+        inicio_concessivo = fim_aquisitivo + timedelta(days=1)
+        fim_concessivo = inicio_concessivo + timedelta(days=365) - timedelta(days=1)
+        
+        return {
+            &quot;periodo_aquisitivo&quot;: {
+                &quot;inicio&quot;: inicio_aquisitivo.isoformat(),
+                &quot;fim&quot;: fim_aquisitivo.isoformat()
+            },
+            &quot;periodo_concessivo&quot;: {
+                &quot;inicio&quot;: inicio_concessivo.isoformat(),
+                &quot;fim&quot;: fim_concessivo.isoformat()
+            }
+        }
+    
+    def validar_perda_direito(self, empregado: Empregado) -&gt; Dict:
+        &quot;&quot;&quot;
+        Valida se o empregado perdeu o direito &agrave;s f&eacute;rias (Art. 133, CLT).
+        &quot;&quot;&quot;
+        faltas = empregado.faltas_injustificadas
+        afastamentos = empregado.afastamentos_inss_dias
+        
+        # Perda por faltas injustificadas (Art. 130, CLT)
+        if faltas &gt; 32:
+            dias_ferias = 0
+            perda_total = True
+            motivo = &quot;Mais de 32 faltas injustificadas (Art. 130, IV, CLT)&quot;
+        elif faltas &gt;= 24:
+            dias_ferias = 12
+            perda_total = False
+            motivo = &quot;24 a 32 faltas injustificadas (Art. 130, III, CLT)&quot;
+        elif faltas &gt;= 15:
+            dias_ferias = 18
+            perda_total = False
+            motivo = &quot;15 a 23 faltas injustificadas (Art. 130, II, CLT)&quot;
+        elif faltas &gt;= 6:
+            dias_ferias = 24
+            perda_total = False
+            motivo = &quot;6 a 14 faltas injustificadas (Art. 130, I, CLT)&quot;
+        else:
+            dias_ferias = 30
+            perda_total = False
+            motivo = &quot;At&eacute; 5 faltas injustificadas - direito integral&quot;
+        
+        # Perda por afastamento INSS &gt; 6 meses (Art. 133, IV, CLT)
+        if afastamentos &gt; 180:  # 6 meses = 180 dias
+            perda_total = True
+            motivo = f&quot;Afastamento INSS superior a 6 meses ({afastamentos} dias) - Art. 133, IV, CLT&quot;
+            dias_ferias = 0
+        
+        return {
+            &quot;perda_total&quot;: perda_total,
+            &quot;dias_ferias&quot;: dias_ferias,
+            &quot;faltas_injustificadas&quot;: faltas,
+            &quot;afastamentos_inss_dias&quot;: afastamentos,
+            &quot;motivo&quot;: motivo
+        }
+    
+    def calcular_ferias_gozadas(self, empregado: Empregado, dias_ferias: int = 30,
+                                  abono_pecuniario: int = 0) -&gt; Dict:
+        &quot;&quot;&quot;
+        Calcula f&eacute;rias gozadas com 1/3 constitucional e abono pecuni&aacute;rio.
+        &quot;&quot;&quot;
+        salario = Decimal(str(empregado.salario_base))
+        media_he = Decimal(str(empregado.media_horas_extras))
+        media_com = Decimal(str(empregado.media_comissoes))
+        media_adi = Decimal(str(empregado.media_adicionais))
+        
+        # Remunera&ccedil;&atilde;o das f&eacute;rias (sal&aacute;rio + m&eacute;dias de vari&aacute;veis)
+        remuneracao_ferias = salario + media_he + media_com + media_adi
+        
+        # F&eacute;rias gozadas (dias efetivamente gozados)
+        dias_gozados = dias_ferias - abono_pecuniario
+        valor_ferias_gozadas = (remuneracao_ferias / Decimal(&#39;30&#39;)) * Decimal(str(dias_gozados))
+        
+        # 1/3 sobre f&eacute;rias gozadas
+        valor_um_terco_gozadas = (valor_ferias_gozadas * self.adicional_um_terco).quantize(Decimal(&#39;0.01&#39;))
+        
+        # Abono pecuni&aacute;rio (indenizat&oacute;rio)
+        if abono_pecuniario &gt; 0:
+            valor_abono = (remuneracao_ferias / Decimal(&#39;30&#39;)) * Decimal(str(abono_pecuniario))
+            valor_um_terco_abono = (valor_abono * self.adicional_um_terco).quantize(Decimal(&#39;0.01&#39;))
+        else:
+            valor_abono = Decimal(&#39;0&#39;)
+            valor_um_terco_abono = Decimal(&#39;0&#39;)
+        
+        # Total
+        total_ferias = valor_ferias_gozadas + valor_um_terco_gozadas
+        total_abono = valor_abono + valor_um_terco_abono
+        total_geral = total_ferias + total_abono
+        
+        # FGTS (incide apenas sobre f&eacute;rias gozadas, n&atilde;o sobre abono)
+        fgts_ferias = (total_ferias * self.aliquota_fgts).quantize(Decimal(&#39;0.01&#39;))
+        
+        return {
+            &quot;remuneracao_ferias&quot;: float(remuneracao_ferias),
+            &quot;dias_gozados&quot;: dias_gozados,
+            &quot;dias_abono&quot;: abono_pecuniario,
+            &quot;valor_ferias_gozadas&quot;: float(valor_ferias_gozadas.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;valor_um_terco_gozadas&quot;: float(valor_um_terco_gozadas),
+            &quot;valor_abono_pecuniario&quot;: float(valor_abono.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;valor_um_terco_abono&quot;: float(valor_um_terco_abono),
+            &quot;total_ferias_salarial&quot;: float(total_ferias.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_abono_indenizatorio&quot;: float(total_abono.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_geral&quot;: float(total_geral.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fgts_ferias&quot;: float(fgts_ferias),
+            &quot;naturezas_esocial&quot;: {
+                &quot;ferias&quot;: &quot;1016 (Salarial)&quot;,
+                &quot;um_terco_ferias&quot;: &quot;1017 (Salarial)&quot;,
+                &quot;abono&quot;: &quot;1022 (Indenizat&oacute;ria)&quot;,
+                &quot;um_terco_abono&quot;: &quot;1022 (Indenizat&oacute;ria)&quot;
+            }
+        }
+    
+    def calcular_ferias_em_dobro(self, empregado: Empregado) -&gt; Dict:
+        &quot;&quot;&quot;
+        Calcula f&eacute;rias em dobro (Art. 137, CLT) - penalidade por n&atilde;o concess&atilde;o tempestiva.
+        &quot;&quot;&quot;
+        salario = Decimal(str(empregado.salario_base))
+        media_he = Decimal(str(empregado.media_horas_extras))
+        media_com = Decimal(str(empregado.media_comissoes))
+        media_adi = Decimal(str(empregado.media_adicionais))
+        
+        remuneracao_ferias = salario + media_he + media_com + media_adi
+        
+        # F&eacute;rias simples
+        valor_ferias_simples = remuneracao_ferias
+        valor_um_terco_simples = (valor_ferias_simples * self.adicional_um_terco).quantize(Decimal(&#39;0.01&#39;))
+        
+        # F&eacute;rias em dobro (penalidade)
+        valor_ferias_dobro = remuneracao_ferias
+        valor_um_terco_dobro = (valor_ferias_dobro * self.adicional_um_terco).quantize(Decimal(&#39;0.01&#39;))
+        
+        # Total
+        total_simples = valor_ferias_simples + valor_um_terco_simples
+        total_dobro = valor_ferias_dobro + valor_um_terco_dobro
+        total_geral = total_simples + total_dobro
+        
+        # FGTS (incide sobre tudo)
+        fgts = (total_geral * self.aliquota_fgts).quantize(Decimal(&#39;0.01&#39;))
+        
+        return {
+            &quot;remuneracao_ferias&quot;: float(remuneracao_ferias),
+            &quot;valor_ferias_simples&quot;: float(valor_ferias_simples.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;valor_um_terco_simples&quot;: float(valor_um_terco_simples),
+            &quot;total_simples&quot;: float(total_simples.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;valor_ferias_dobro&quot;: float(valor_ferias_dobro.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;valor_um_terco_dobro&quot;: float(valor_um_terco_dobro),
+            &quot;total_dobro&quot;: float(total_dobro.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_geral&quot;: float(total_geral.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fgts&quot;: float(fgts),
+            &quot;alerta&quot;: &quot;F&Eacute;RIAS EM DOBRO - Penalidade por n&atilde;o concess&atilde;o tempestiva (Art. 137, CLT)&quot;
+        }
+    
+    def calcular_ferias_proporcionais_rescisao(self, empregado: Empregado,
+                                                 meses_servico: int,
+                                                 modalidade_rescisao: str) -&gt; Dict:
+        &quot;&quot;&quot;
+        Calcula f&eacute;rias proporcionais na rescis&atilde;o (1/12 avos por m&ecirc;s).
+        &quot;&quot;&quot;
+        salario = Decimal(str(empregado.salario_base))
+        media_he = Decimal(str(empregado.media_horas_extras))
+        media_com = Decimal(str(empregado.media_comissoes))
+        media_adi = Decimal(str(empregado.media_adicionais))
+        
+        remuneracao_ferias = salario + media_he + media_com + media_adi
+        
+        # Verificar se h&aacute; direito a f&eacute;rias proporcionais
+        if modalidade_rescisao.upper() == &#39;JUSTA_CAUSA&#39;:
+            return {
+                &quot;direito&quot;: False,
+                &quot;motivo&quot;: &quot;Justa causa - n&atilde;o h&aacute; direito a f&eacute;rias proporcionais (Art. 146, par&aacute;grafo &uacute;nico, CLT)&quot;,
+                &quot;valor_ferias&quot;: 0.0,
+                &quot;valor_um_terco&quot;: 0.0,
+                &quot;total&quot;: 0.0
+            }
+        
+        # Calcular f&eacute;rias proporcionais (1/12 avos por m&ecirc;s)
+        meses = Decimal(str(meses_servico))
+        valor_ferias = (remuneracao_ferias / Decimal(&#39;12&#39;)) * meses
+        valor_um_terco = (valor_ferias * self.adicional_um_terco).quantize(Decimal(&#39;0.01&#39;))
+        total = valor_ferias + valor_um_terco
+        
+        # FGTS
+        fgts = (total * self.aliquota_fgts).quantize(Decimal(&#39;0.01&#39;))
+        
+        return {
+            &quot;direito&quot;: True,
+            &quot;remuneracao_ferias&quot;: float(remuneracao_ferias),
+            &quot;meses_servico&quot;: meses_servico,
+            &quot;proporcao&quot;: f&quot;{meses_servico}/12 avos&quot;,
+            &quot;valor_ferias_proporcionais&quot;: float(valor_ferias.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;valor_um_terco&quot;: float(valor_um_terco),
+            &quot;total&quot;: float(total.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fgts&quot;: float(fgts),
+            &quot;natureza_esocial&quot;: &quot;1022 (Indenizat&oacute;ria)&quot;,
+            &quot;modalidade_rescisao&quot;: modalidade_rescisao
+        }
+    
+    def calcular_provisao_mensal(self, empregado: Empregado) -&gt; Dict:
+        &quot;&quot;&quot;
+        Calcula a provis&atilde;o mensal de f&eacute;rias (CPC 25).
+        &quot;&quot;&quot;
+        salario = Decimal(str(empregado.salario_base))
+        media_he = Decimal(str(empregado.media_horas_extras))
+        media_com = Decimal(str(empregado.media_comissoes))
+        media_adi = Decimal(str(empregado.media_adicionais))
+        
+        remuneracao_ferias = salario + media_he + media_com + media_adi
+        
+        # Provis&atilde;o mensal (1/12 avos)
+        provisao_ferias = (remuneracao_ferias / Decimal(&#39;12&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        provisao_um_terco = (provisao_ferias * self.adicional_um_terco).quantize(Decimal(&#39;0.01&#39;))
+        provisao_total = provisao_ferias + provisao_um_terco
+        
+        # FGTS sobre a provis&atilde;o
+        provisao_fgts = (provisao_total * self.aliquota_fgts).quantize(Decimal(&#39;0.01&#39;))
+        
+        # Provis&atilde;o total (f&eacute;rias + 1/3 + FGTS)
+        provisao_geral = provisao_total + provisao_fgts
+        
+        return {
+            &quot;remuneracao_ferias&quot;: float(remuneracao_ferias),
+            &quot;provisao_ferias_mensal&quot;: float(provisao_ferias),
+            &quot;provisao_um_terco_mensal&quot;: float(provisao_um_terco),
+            &quot;provisao_total_ferias&quot;: float(provisao_total.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;provisao_fgts_mensal&quot;: float(provisao_fgts),
+            &quot;provisao_geral_mensal&quot;: float(provisao_geral.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;provisao_anual_estimada&quot;: float((provisao_geral * Decimal(&#39;12&#39;)).quantize(Decimal(&#39;0.01&#39;))),
+            &quot;norma_contabil&quot;: &quot;CPC 25 - Provis&otilde;es, Passivos Contingentes e Ativos Contingentes&quot;
+        }
+    
+    def processar_completo(self, empregado: Empregado, data_referencia: date,
+                            dias_ferias: int = 30, abono_pecuniario: int = 0,
+                            ferias_em_dobro: bool = False,
+                            modalidade_rescisao: Optional[str] = None,
+                            meses_servico_rescisao: int = 0) -&gt; Dict:
+        &quot;&quot;&quot;
+        Motor completo: processa f&eacute;rias em todas as modalidades.
+        &quot;&quot;&quot;
+        # 1. Calcular per&iacute;odo aquisitivo/concessivo
+        periodo = self.calcular_periodo_aquisitivo(empregado.data_admissao)
+        
+        # 2. Validar perda do direito
+        perda_direito = self.validar_perda_direito(empregado)
+        
+        # 3. Calcular provis&atilde;o mensal (CPC 25)
+        provisao = self.calcular_provisao_mensal(empregado)
+        
+        resultado = {
+            &quot;empregado&quot;: empregado.nome,
+            &quot;data_referencia&quot;: data_referencia.isoformat(),
+            &quot;periodo&quot;: periodo,
+            &quot;perda_direito&quot;: perda_direito,
+            &quot;provisao_mensal&quot;: provisao
+        }
+        
+        # 4. Se h&aacute; perda total do direito, retornar
+        if perda_direito[&quot;perda_total&quot;]:
+            resultado[&quot;ferias&quot;] = None
+            resultado[&quot;alerta&quot;] = perda_direito[&quot;motivo&quot;]
+            return resultado
+        
+        # 5. Calcular f&eacute;rias conforme modalidade
+        if ferias_em_dobro:
+            resultado[&quot;ferias&quot;] = self.calcular_ferias_em_dobro(empregado)
+        elif modalidade_rescisao:
+            resultado[&quot;ferias&quot;] = self.calcular_ferias_proporcionais_rescisao(
+                empregado, meses_servico_rescisao, modalidade_rescisao
+            )
+        else:
+            resultado[&quot;ferias&quot;] = self.calcular_ferias_gozadas(
+                empregado, dias_ferias, abono_pecuniario
+            )
+        
+        return resultado
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorFerias()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: F&Eacute;RIAS GOZADAS COM ABONO PECUNI&Aacute;RIO&quot;)
+print(&quot;=&quot; * 80)
+emp1 = Empregado(
+    nome=&quot;Jo&atilde;o Silva&quot;,
+    salario_base=Decimal(&#39;3000.00&#39;),
+    data_admissao=date(2024, 3, 15),
+    media_horas_extras=Decimal(&#39;300.00&#39;),
+    media_comissoes=Decimal(&#39;500.00&#39;),
+    faltas_injustificadas=2
+)
+r1 = motor.processar_completo(
+    empregado=emp1,
+    data_referencia=date(2025, 6, 15),
+    dias_ferias=30,
+    abono_pecuniario=10
+)
+print(f&quot;Empregado: {r1[&#39;empregado&#39;]}&quot;)
+print(f&quot;\nPer&iacute;odo Aquisitivo: {r1[&#39;periodo&#39;][&#39;periodo_aquisitivo&#39;][&#39;inicio&#39;]} a {r1[&#39;periodo&#39;][&#39;periodo_aquisitivo&#39;][&#39;fim&#39;]}&quot;)
+print(f&quot;Per&iacute;odo Concessivo: {r1[&#39;periodo&#39;][&#39;periodo_concessivo&#39;][&#39;inicio&#39;]} a {r1[&#39;periodo&#39;][&#39;periodo_concessivo&#39;][&#39;fim&#39;]}&quot;)
+print(f&quot;\nValida&ccedil;&atilde;o: {r1[&#39;perda_direito&#39;][&#39;motivo&#39;]}&quot;)
+print(f&quot;Dias de F&eacute;rias: {r1[&#39;perda_direito&#39;][&#39;dias_ferias&#39;]}&quot;)
+print(f&quot;\nF&eacute;rias Gozadas:&quot;)
+print(f&quot;  Dias Gozados: {r1[&#39;ferias&#39;][&#39;dias_gozados&#39;]}&quot;)
+print(f&quot;  Dias Abono: {r1[&#39;ferias&#39;][&#39;dias_abono&#39;]}&quot;)
+print(f&quot;  Valor F&eacute;rias Gozadas: R$ {r1[&#39;ferias&#39;][&#39;valor_ferias_gozadas&#39;]:.2f}&quot;)
+print(f&quot;  1/3 sobre F&eacute;rias: R$ {r1[&#39;ferias&#39;][&#39;valor_um_terco_gozadas&#39;]:.2f}&quot;)
+print(f&quot;  Valor Abono Pecuni&aacute;rio: R$ {r1[&#39;ferias&#39;][&#39;valor_abono_pecuniario&#39;]:.2f}&quot;)
+print(f&quot;  1/3 sobre Abono: R$ {r1[&#39;ferias&#39;][&#39;valor_um_terco_abono&#39;]:.2f}&quot;)
+print(f&quot;  Total F&eacute;rias (Salarial): R$ {r1[&#39;ferias&#39;][&#39;total_ferias_salarial&#39;]:.2f}&quot;)
+print(f&quot;  Total Abono (Indenizat&oacute;rio): R$ {r1[&#39;ferias&#39;][&#39;total_abono_indenizatorio&#39;]:.2f}&quot;)
+print(f&quot;  TOTAL GERAL: R$ {r1[&#39;ferias&#39;][&#39;total_geral&#39;]:.2f}&quot;)
+print(f&quot;  FGTS: R$ {r1[&#39;ferias&#39;][&#39;fgts_ferias&#39;]:.2f}&quot;)
+print(f&quot;\nNaturezas eSocial:&quot;)
+for k, v in r1[&#39;ferias&#39;][&#39;naturezas_esocial&#39;].items():
+    print(f&quot;  {k}: {v}&quot;)
+print(f&quot;\nProvis&atilde;o Mensal (CPC 25): R$ {r1[&#39;provisao_mensal&#39;][&#39;provisao_geral_mensal&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: F&Eacute;RIAS EM DOBRO (PENALIDADE)&quot;)
+print(&quot;=&quot; * 80)
+emp2 = Empregado(
+    nome=&quot;Maria Santos&quot;,
+    salario_base=Decimal(&#39;4000.00&#39;),
+    data_admissao=date(2023, 1, 10),
+    media_horas_extras=Decimal(&#39;400.00&#39;)
+)
+r2 = motor.processar_completo(
+    empregado=emp2,
+    data_referencia=date(2025, 6, 15),
+    ferias_em_dobro=True
+)
+print(f&quot;Empregado: {r2[&#39;empregado&#39;]}&quot;)
+print(f&quot;\n⚠️  ALERTA: {r2[&#39;ferias&#39;][&#39;alerta&#39;]}&quot;)
+print(f&quot;\nF&eacute;rias Simples: R$ {r2[&#39;ferias&#39;][&#39;total_simples&#39;]:.2f}&quot;)
+print(f&quot;F&eacute;rias em Dobro: R$ {r2[&#39;ferias&#39;][&#39;total_dobro&#39;]:.2f}&quot;)
+print(f&quot;TOTAL GERAL: R$ {r2[&#39;ferias&#39;][&#39;total_geral&#39;]:.2f}&quot;)
+print(f&quot;FGTS: R$ {r2[&#39;ferias&#39;][&#39;fgts&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: F&Eacute;RIAS PROPORCIONAIS NA RESCIS&Atilde;O&quot;)
+print(&quot;=&quot; * 80)
+emp3 = Empregado(
+    nome=&quot;Pedro Costa&quot;,
+    salario_base=Decimal(&#39;2500.00&#39;),
+    data_admissao=date(2025, 1, 1),
+    media_comissoes=Decimal(&#39;300.00&#39;)
+)
+r3 = motor.processar_completo(
+    empregado=emp3,
+    data_referencia=date(2025, 9, 20),
+    modalidade_rescisao=&#39;DISPENSA_SEM_JUSTA_CAUSA&#39;,
+    meses_servico_rescisao=9  # 9/12 avos
+)
+print(f&quot;Empregado: {r3[&#39;empregado&#39;]}&quot;)
+print(f&quot;Modalidade: {r3[&#39;ferias&#39;][&#39;modalidade_rescisao&#39;]}&quot;)
+print(f&quot;Meses de Servi&ccedil;o: {r3[&#39;ferias&#39;][&#39;meses_servico&#39;]}&quot;)
+print(f&quot;Propor&ccedil;&atilde;o: {r3[&#39;ferias&#39;][&#39;proporcao&#39;]}&quot;)
+print(f&quot;\nF&eacute;rias Proporcionais: R$ {r3[&#39;ferias&#39;][&#39;valor_ferias_proporcionais&#39;]:.2f}&quot;)
+print(f&quot;1/3 Constitucional: R$ {r3[&#39;ferias&#39;][&#39;valor_um_terco&#39;]:.2f}&quot;)
+print(f&quot;TOTAL: R$ {r3[&#39;ferias&#39;][&#39;total&#39;]:.2f}&quot;)
+print(f&quot;FGTS: R$ {r3[&#39;ferias&#39;][&#39;fgts&#39;]:.2f}&quot;)
+print(f&quot;Natureza eSocial: {r3[&#39;ferias&#39;][&#39;natureza_esocial&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 4: PERDA DO DIREITO POR FALTAS&quot;)
+print(&quot;=&quot; * 80)
+emp4 = Empregado(
+    nome=&quot;Ana Oliveira&quot;,
+    salario_base=Decimal(&#39;2000.00&#39;),
+    data_admissao=date(2024, 1, 15),
+    faltas_injustificadas=35  # Mais de 32 faltas
+)
+r4 = motor.processar_completo(
+    empregado=emp4,
+    data_referencia=date(2025, 6, 15)
+)
+print(f&quot;Empregado: {r4[&#39;empregado&#39;]}&quot;)
+print(f&quot;Faltas Injustificadas: {r4[&#39;perda_direito&#39;][&#39;faltas_injustificadas&#39;]}&quot;)
+print(f&quot;Perda Total do Direito: {r4[&#39;perda_direito&#39;][&#39;perda_total&#39;]}&quot;)
+print(f&quot;Motivo: {r4[&#39;perda_direito&#39;][&#39;motivo&#39;]}&quot;)
+print(f&quot;Dias de F&eacute;rias: {r4[&#39;perda_direito&#39;][&#39;dias_ferias&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 5: PROVIS&Atilde;O MENSAL (CPC 25)&quot;)
+print(&quot;=&quot; * 80)
+emp5 = Empregado(
+    nome=&quot;Carlos Souza&quot;,
+    salario_base=Decimal(&#39;5000.00&#39;),
+    data_admissao=date(2023, 6, 1),
+    media_horas_extras=Decimal(&#39;600.00&#39;),
+    media_comissoes=Decimal(&#39;800.00&#39;),
+    media_adicionais=Decimal(&#39;200.00&#39;)
+)
+r5 = motor.processar_completo(
+    empregado=emp5,
+    data_referencia=date(2025, 6, 15)
+)
+print(f&quot;Empregado: {r5[&#39;empregado&#39;]}&quot;)
+print(f&quot;\nProvis&atilde;o Mensal (CPC 25):&quot;)
+print(f&quot;  Remunera&ccedil;&atilde;o de F&eacute;rias: R$ {r5[&#39;provisao_mensal&#39;][&#39;remuneracao_ferias&#39;]:.2f}&quot;)
+print(f&quot;  Provis&atilde;o F&eacute;rias Mensal: R$ {r5[&#39;provisao_mensal&#39;][&#39;provisao_ferias_mensal&#39;]:.2f}&quot;)
+print(f&quot;  Provis&atilde;o 1/3 Mensal: R$ {r5[&#39;provisao_mensal&#39;][&#39;provisao_um_terco_mensal&#39;]:.2f}&quot;)
+print(f&quot;  Provis&atilde;o Total F&eacute;rias: R$ {r5[&#39;provisao_mensal&#39;][&#39;provisao_total_ferias&#39;]:.2f}&quot;)
+print(f&quot;  Provis&atilde;o FGTS Mensal: R$ {r5[&#39;provisao_mensal&#39;][&#39;provisao_fgts_mensal&#39;]:.2f}&quot;)
+print(f&quot;  PROVIS&Atilde;O GERAL MENSAL: R$ {r5[&#39;provisao_mensal&#39;][&#39;provisao_geral_mensal&#39;]:.2f}&quot;)
+print(f&quot;  PROVIS&Atilde;O ANUAL ESTIMADA: R$ {r5[&#39;provisao_mensal&#39;][&#39;provisao_anual_estimada&#39;]:.2f}&quot;)
+print(f&quot;  Norma Cont&aacute;bil: {r5[&#39;provisao_mensal&#39;][&#39;norma_contabil&#39;]}&quot;)</code></pre>
+		<h2>
+			1</h2>
+
+
+</div>
+
+{% endblock titudos %}

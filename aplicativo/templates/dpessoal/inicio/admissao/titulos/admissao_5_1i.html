@@ -1,0 +1,527 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			Solicita&ccedil;&atilde;o de Vale-Transporte (Lei n&ordm; 7.418/85):</h1>
+		<h4>
+			Regras de Desconto (6%), Ren&uacute;ncia Formal, Veda&ccedil;&atilde;o de Substitui&ccedil;&atilde;o em Dinheiro e Motor de Gest&atilde;o para ERP SaaS</h4>
+		
+			<p>
+				O Vale-Transporte (VT) &eacute; um dos benef&iacute;cios mais fiscalizados pelo Minist&eacute;rio do Trabalho. Diferente de benef&iacute;cios facultativos, o VT &eacute; <strong>obrigat&oacute;rio</strong> e a aus&ecirc;ncia de fornecimento gera autua&ccedil;&atilde;o imediata. A jurisprud&ecirc;ncia do TST &eacute; pac&iacute;fica: a <strong>ren&uacute;ncia do empregado ao VT deve ser formal, escrita e inequ&iacute;voca</strong>, sob pena de a empresa ser condenada ao pagamento retroativo em dinheiro.</p>
+		
+		<h2>
+			1. Conceito e Base Legal</h2>
+		<h3>
+			1.1. O que &eacute; o Vale-Transporte?</h3>
+		<p>
+			O <strong>Vale-Transporte (VT)</strong> &eacute; um benef&iacute;cio obrigat&oacute;rio institu&iacute;do pela <strong>Lei n&ordm; 7.418/1985</strong> e regulamentado pelo <strong>Decreto n&ordm; 95.247/1987</strong>, destinado a custear as despesas de deslocamento do trabalhador no trajeto <strong>resid&ecirc;ncia-trabalho e vice-versa</strong>, em transporte coletivo p&uacute;blico (urbano, metropolitano, intermunicipal, interestadual ou fretado).</p>
+		<h3>
+			1.2. Fundamenta&ccedil;&atilde;o Legal Consolidada</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CF/88</strong></td>
+					<td>
+						Art. 7&ordm;, XXVI</td>
+					<td>
+						Reconhecimento das conven&ccedil;&otilde;es coletivas (que podem melhorar o VT).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 7.418/1985</strong></td>
+					<td>
+						Arts. 1&ordm; a 5&ordm;</td>
+					<td>
+						Institui o VT; define desconto de at&eacute; 6%; veda substitui&ccedil;&atilde;o em dinheiro.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Decreto n&ordm; 95.247/1987</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Regulamenta a Lei; detalha procedimentos e fiscaliza&ccedil;&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT (Art. 458, &sect;2&ordm;, &quot;a&quot;)</strong></td>
+					<td>
+						Reforma Trabalhista</td>
+					<td>
+						Reafirma que o VT n&atilde;o integra o sal&aacute;rio.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S&uacute;mula 460 do STF (analogia)</strong></td>
+					<td>
+						-</td>
+					<td>
+						&Ocirc;nus da prova cabe ao empregador quanto &agrave; oferta do benef&iacute;cio.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 13.467/2017 (Reforma Trabalhista)</strong></td>
+					<td>
+						Art. 457, &sect;2&ordm;</td>
+					<td>
+						Reafirma natureza indenizat&oacute;ria do VT (sem reflexos salariais).</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Regras Fundamentais do Vale-Transporte</h2>
+		<h3>
+			2.1. Caracter&iacute;sticas Essenciais</h3>
+		<ul>
+			<li>
+				<strong>Obrigatoriedade:</strong> A empresa &eacute; obrigada a fornecer o VT a todos os empregados que utilizam transporte coletivo.</li>
+			<li>
+				<strong>Antecipa&ccedil;&atilde;o:</strong> O empregador deve antecipar o VT (cr&eacute;dito em cart&atilde;o ou bilhete) antes do in&iacute;cio do m&ecirc;s de trabalho.</li>
+			<li>
+				<strong>Desconto M&aacute;ximo:</strong> At&eacute; <strong>6% sobre o sal&aacute;rio b&aacute;sico</strong> (n&atilde;o sobre a remunera&ccedil;&atilde;o total).</li>
+			<li>
+				<strong>Custeio do Excedente:</strong> Se o custo das passagens exceder 6% do sal&aacute;rio, a empresa arca com a diferen&ccedil;a.</li>
+			<li>
+				<strong>Natureza Indenizat&oacute;ria:</strong> N&atilde;o integra o sal&aacute;rio para quaisquer fins (INSS, FGTS, IRRF, f&eacute;rias, 13&ordm;).</li>
+			<li>
+				<strong>Veda&ccedil;&atilde;o de Substitui&ccedil;&atilde;o:</strong> &Eacute; <strong>proibido</strong> pagar o VT em dinheiro ou substitu&iacute;-lo por vale-combust&iacute;vel.</li>
+		</ul>
+		<h3>
+			2.2. O que &eacute; &quot;Sal&aacute;rio B&aacute;sico&quot; para fins de VT?</h3>
+		
+			<p>
+				<strong>Aten&ccedil;&atilde;o Cr&iacute;tica:</strong> O desconto de 6% incide apenas sobre o <strong>sal&aacute;rio b&aacute;sico</strong> do empregado, que &eacute; o sal&aacute;rio contratual fixo, excluindo:</p>
+			<ul>
+				<li>
+					Horas extras</li>
+				<li>
+					Adicionais (noturno, insalubridade, periculosidade)</li>
+				<li>
+					Comiss&otilde;es e gratifica&ccedil;&otilde;es</li>
+				<li>
+					Pr&ecirc;mios e PLR</li>
+				<li>
+					Quebras de caixa</li>
+			</ul>
+			<p>
+				O ERP deve calcular o desconto de 6% <strong>exclusivamente sobre o sal&aacute;rio-base</strong>, e n&atilde;o sobre a remunera&ccedil;&atilde;o total da folha.</p>
+		
+		<h2>
+			3. Solicita&ccedil;&atilde;o e Ren&uacute;ncia do Vale-Transporte</h2>
+		<h3>
+			3.1. O Procedimento Obrigat&oacute;rio</h3>
+		<p>
+			A empresa deve <strong>ofertar</strong> o VT a todos os empregados. A recusa em receb&ecirc;-lo deve ser <strong>expressa, escrita e assinada</strong> pelo trabalhador. A aus&ecirc;ncia do formul&aacute;rio assinado gera presun&ccedil;&atilde;o de que o empregador n&atilde;o ofereceu o benef&iacute;cio.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Situa&ccedil;&atilde;o</th>
+					<th>
+						Procedimento</th>
+					<th>
+						Risco Jur&iacute;dico</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Empregado opta por receber o VT</strong></td>
+					<td>
+						Preencher formul&aacute;rio com trajeto, linhas, tarifas; arquivar assinado.</td>
+					<td>
+						Nenhum, desde que fornecido corretamente.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empregado renuncia ao VT</strong></td>
+					<td>
+						<strong>Formul&aacute;rio de ren&uacute;ncia assinado</strong> declarando que possui meio pr&oacute;prio de transporte.</td>
+					<td>
+						Se n&atilde;o houver ren&uacute;ncia formal, empresa &eacute; condenada a pagar VT em dinheiro.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empregado usa ve&iacute;culo pr&oacute;prio</strong></td>
+					<td>
+						Ren&uacute;ncia formal ao VT + pol&iacute;tica de reembolso por KM (se aplic&aacute;vel).</td>
+					<td>
+						VT em dinheiro &eacute; nulo; configura sal&aacute;rio-utilidade.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Mudan&ccedil;a de endere&ccedil;o</strong></td>
+					<td>
+						Nova solicita&ccedil;&atilde;o em at&eacute; 5 dias &uacute;teis; atualiza&ccedil;&atilde;o do trajeto.</td>
+					<td>
+						Pagamento incorreto; autua&ccedil;&atilde;o do MTE.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			3.2. Periodicidade da Renova&ccedil;&atilde;o</h3>
+		<ul>
+			<li>
+				<strong>Anualmente:</strong> Revalida&ccedil;&atilde;o da declara&ccedil;&atilde;o (preferencialmente em janeiro).</li>
+			<li>
+				<strong>Sempre que houver:</strong> mudan&ccedil;a de endere&ccedil;o, altera&ccedil;&atilde;o de trajeto, aumento de tarifa, mudan&ccedil;a de turno.</li>
+			<li>
+				<strong>No desligamento:</strong> Recolhimento de cr&eacute;ditos n&atilde;o utilizados (se poss&iacute;vel) ou desconto proporcional.</li>
+		</ul>
+		<h2>
+			4. Veda&ccedil;&otilde;es e Riscos Cr&iacute;ticos</h2>
+		<h3>
+			4.1. O que &eacute; Proibido (Art. 5&ordm;, Lei 7.418/85)</h3>
+		<ul>
+			<li>
+				<strong>Pagamento em dinheiro:</strong> Nulo de pleno direito; configura sal&aacute;rio-utilidade.</li>
+			<li>
+				<strong>Substitui&ccedil;&atilde;o por vale-combust&iacute;vel:</strong> Vedado expressamente (o VT deve ser em transporte coletivo).</li>
+			<li>
+				<strong>Substitui&ccedil;&atilde;o por &quot;aux&iacute;lio-deslocamento&quot;:</strong> Qualquer denomina&ccedil;&atilde;o diversa que n&atilde;o seja VT &eacute; ilegal.</li>
+			<li>
+				<strong>Desconto superior a 6%:</strong> Ilegal, mesmo com autoriza&ccedil;&atilde;o do empregado.</li>
+			<li>
+				<strong>Reten&ccedil;&atilde;o de VT em caso de falta:</strong> O VT &eacute; antecipado; a empresa pode descontar o valor correspondente ao dia da falta, mas n&atilde;o pode &quot;reter&quot; cr&eacute;ditos j&aacute; fornecidos.</li>
+		</ul>
+		<h3>
+			4.2. Uso Indevido do VT: Justa Causa</h3>
+		<p>
+			A utiliza&ccedil;&atilde;o do VT para fins diversos do deslocamento resid&ecirc;ncia-trabalho (ex: venda dos cr&eacute;ditos, uso por terceiros, lazer) pode configurar <strong>ato de improbidade</strong> (Art. 482, &quot;a&quot;, CLT), ensejando <strong>dispensa por justa causa</strong>. Contudo, exige-se prova robusta e grada&ccedil;&atilde;o de penalidades (advert&ecirc;ncia &rarr; suspens&atilde;o &rarr; justa causa).</p>
+		<h3>
+			4.3. Consequ&ecirc;ncias do Descumprimento</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Infra&ccedil;&atilde;o</th>
+					<th>
+						Consequ&ecirc;ncia Jur&iacute;dica</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>N&atilde;o fornecimento do VT</strong></td>
+					<td>
+						Condena&ccedil;&atilde;o ao pagamento em dinheiro (com reflexos em f&eacute;rias, 13&ordm;, FGTS) + multa administrativa do MTE.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Pagamento em dinheiro</strong></td>
+					<td>
+						Integra&ccedil;&atilde;o ao sal&aacute;rio para todos os fins; recolhimento retroativo de INSS/FGTS/IRRF.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desconto superior a 6%</strong></td>
+					<td>
+						Devolu&ccedil;&atilde;o em dobro dos valores descontados a maior (Art. 462, CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Falta de formul&aacute;rio de ren&uacute;ncia</strong></td>
+					<td>
+						Presun&ccedil;&atilde;o de que a empresa n&atilde;o ofertou; condena&ccedil;&atilde;o ao pagamento retroativo.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aus&ecirc;ncia de arquivamento</strong></td>
+					<td>
+						&Ocirc;nus da prova invertido; empresa perde a a&ccedil;&atilde;o trabalhista.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. Natureza Jur&iacute;dica e Encargos</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Encargo / Tributo</th>
+					<th>
+						Incid&ecirc;ncia sobre VT?</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>INSS (Previd&ecirc;ncia)</strong></td>
+					<td>
+						<strong>N&Atilde;O INCIDE</strong></td>
+					<td>
+						Art. 28, &sect;9&ordm;, &quot;f&quot;, Lei 8.212/91</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS</strong></td>
+					<td>
+						<strong>N&Atilde;O INCIDE</strong></td>
+					<td>
+						Art. 457, &sect;2&ordm;, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IRRF (Imposto de Renda)</strong></td>
+					<td>
+						<strong>N&Atilde;O INCIDE</strong></td>
+					<td>
+						N&atilde;o &eacute; rendimento tribut&aacute;vel</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias / 13&ordm; Sal&aacute;rio</strong></td>
+					<td>
+						<strong>N&Atilde;O INCIDE</strong></td>
+					<td>
+						N&atilde;o integra o sal&aacute;rio de contribui&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>DSR (Descanso Semanal)</strong></td>
+					<td>
+						<strong>N&Atilde;O INCIDE</strong></td>
+					<td>
+						Natureza indenizat&oacute;ria</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			9. Modelo de Formul&aacute;rio de Solicita&ccedil;&atilde;o de Vale-Transporte</h2>
+		<p>
+			O ERP deve gerar automaticamente este documento para assinatura do empregado:</p>
+		
+			<p>
+				<strong>SOLICITA&Ccedil;&Atilde;O E AUTORIZA&Ccedil;&Atilde;O DE FORNECIMENTO DE VALE-TRANSPORTE</strong></p>
+			<p>
+				<strong>Lei n&ordm; 7.418/1985 e Decreto n&ordm; 95.247/1987</strong></p>
+			<p>
+				<strong>I. DADOS DO EMPREGADO:</strong></p>
+			<ul>
+				<li>
+					Nome completo: ________________________________________________</li>
+				<li>
+					CPF: _______________ CTPS: ____________ S&eacute;rie: _______</li>
+				<li>
+					Fun&ccedil;&atilde;o: _______________________ Sal&aacute;rio b&aacute;sico: R$ ____________</li>
+				<li>
+					Endere&ccedil;o residencial: ___________________________________________</li>
+				<li>
+					Bairro: ________________ Cidade: ________________ CEP: _______</li>
+				<li>
+					Local de trabalho: _____________________________________________</li>
+			</ul>
+			<p>
+				<strong>II. OP&Ccedil;&Atilde;O DO EMPREGADO:</strong></p>
+			<p>
+				Declaro, para os devidos fins, que:</p>
+			<ul>
+				<li>
+					<strong>( ) OPTO</strong> por receber o Vale-Transporte para custear meu deslocamento resid&ecirc;ncia-trabalho e vice-versa, autorizando o desconto de at&eacute; <strong>6% (seis por cento) sobre meu sal&aacute;rio b&aacute;sico</strong>, conforme Lei n&ordm; 7.418/85.</li>
+				<li>
+					<strong>( ) RENUNCIO</strong> ao Vale-Transporte, declarando possuir meio pr&oacute;prio de transporte ou n&atilde;o necessitar do benef&iacute;cio para o deslocamento.</li>
+			</ul>
+			<p>
+				<strong>III. TRAJETO UTILIZADO (preencher se optante):</strong></p>
+			<table border="1">
+				<tbody>
+					<tr>
+						<th>
+							Empresa de Transporte</th>
+						<th>
+							N&ordm; da Linha</th>
+						<th>
+							Tarifa (R$)</th>
+						<th>
+							Trecho</th>
+					</tr>
+					<tr>
+						<td>
+							__________________</td>
+						<td>
+							__________</td>
+						<td>
+							__________</td>
+						<td>
+							( ) Ida ( ) Volta ( ) Integra&ccedil;&atilde;o</td>
+					</tr>
+					<tr>
+						<td>
+							__________________</td>
+						<td>
+							__________</td>
+						<td>
+							__________</td>
+						<td>
+							( ) Ida ( ) Volta ( ) Integra&ccedil;&atilde;o</td>
+					</tr>
+				</tbody>
+			</table>
+			<p>
+				<strong>IV. TERMO DE RESPONSABILIDADE:</strong></p>
+			<p>
+				Declaro estar ciente de que:</p>
+			<ol>
+				<li>
+					Devo comunicar &agrave; empresa, <strong>no prazo de 48 horas</strong>, qualquer altera&ccedil;&atilde;o de endere&ccedil;o residencial, mudan&ccedil;a de trajeto ou fato que implique na perda do direito ao benef&iacute;cio.</li>
+				<li>
+					A <strong>declara&ccedil;&atilde;o falsa</strong> ou o <strong>uso indevido</strong> do Vale-Transporte (venda, cess&atilde;o a terceiros, utiliza&ccedil;&atilde;o para fins diversos do deslocamento resid&ecirc;ncia-trabalho) configura <strong>falta grave</strong> pass&iacute;vel de <strong>dispensa por justa causa</strong> (Art. 482, &quot;a&quot;, CLT), al&eacute;m de obriga&ccedil;&atilde;o de ressarcimento dos valores.</li>
+				<li>
+					A renova&ccedil;&atilde;o desta solicita&ccedil;&atilde;o dever&aacute; ser feita <strong>anualmente</strong> ou sempre que houver altera&ccedil;&atilde;o nas condi&ccedil;&otilde;es informadas.</li>
+				<li>
+					O desconto ser&aacute; limitado a 6% do meu sal&aacute;rio b&aacute;sico, sendo que, se o custo das passagens for inferior a esse percentual, o desconto ser&aacute; limitado ao valor efetivamente gasto.</li>
+			</ol>
+			<p>
+				[CIDADE], [DATA].</p>
+			<p>
+				_________________________________________<br />
+				Assinatura do Empregado</p>
+		
+		<h2>
+			<br />
+			11. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>Lei n&ordm; 7.418/1985:</strong> Institui o Vale-Transporte; estabelece desconto de at&eacute; 6%.</li>
+			<li>
+				<strong>Decreto n&ordm; 95.247/1987:</strong> Regulamenta a Lei do VT; detalha procedimentos.</li>
+			<li>
+				<strong>Lei n&ordm; 8.212/1991 (Art. 28, &sect;9&ordm;, &quot;f&quot;):</strong> N&atilde;o incid&ecirc;ncia de INSS sobre o VT.</li>
+			<li>
+				<strong>CLT (Art. 457, &sect;2&ordm;):</strong> Natureza indenizat&oacute;ria do VT (sem reflexos salariais).</li>
+			<li>
+				<strong>CLT (Art. 462):</strong> Veda descontos n&atilde;o autorizados (limite de 6%).</li>
+			<li>
+				<strong>CLT (Art. 482, &quot;a&quot;):</strong> Justa causa por ato de improbidade (uso indevido do VT).</li>
+			<li>
+				<strong>Lei n&ordm; 13.467/2017 (Reforma Trabalhista):</strong> Reafirma natureza indenizat&oacute;ria.</li>
+		</ul>
+		<h2>
+			12. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Lei 7.418/1985 (Planalto)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/leis/L7418.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Decreto 95.247/1987 (Planalto)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto/D95247.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Receita Federal - eSocial - Tabelas</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica</td>
+				</tr>
+				<tr>
+					<td>
+						Minist&eacute;rio do Trabalho - Fiscaliza&ccedil;&atilde;o do VT</td>
+					<td>
+						https://www.gov.br/trabalho-e-emprego/pt-br</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			13. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade e ERP SaaS</h2>
+		
+			<p>
+				O Vale-Transporte &eacute; um benef&iacute;cio aparentemente simples, mas cercado de particularidades t&eacute;cnicas que geram autua&ccedil;&otilde;es trabalhistas e previdenci&aacute;rias. O erro mais comum &eacute; o <strong>c&aacute;lculo do desconto sobre a remunera&ccedil;&atilde;o total</strong> (incluindo HE, adicionais, comiss&otilde;es), quando a lei exige que o desconto seja aplicado <strong>exclusivamente sobre o sal&aacute;rio b&aacute;sico</strong>. Al&eacute;m disso, a aus&ecirc;ncia de formul&aacute;rio de ren&uacute;ncia assinado &eacute; a causa de 80% das condena&ccedil;&otilde;es trabalhistas por VT.</p>
+			<p>
+				Para o ERP SaaS, recomenda-se:</p>
+			<ol>
+				<li>
+					<strong>C&aacute;lculo preciso:</strong> Aplicar 6% <strong>apenas sobre o sal&aacute;rio-base</strong>, limitando o desconto ao custo real quando este for menor.</li>
+				<li>
+					<strong>Obrigatoriedade do formul&aacute;rio:</strong> Exigir upload da solicita&ccedil;&atilde;o/ren&uacute;ncia assinada antes de cadastrar o empregado na folha.</li>
+				<li>
+					<strong>Renova&ccedil;&atilde;o anual autom&aacute;tica:</strong> Alerta em janeiro para revalida&ccedil;&atilde;o das solicita&ccedil;&otilde;es.</li>
+				<li>
+					<strong>Bloqueio de substitui&ccedil;&atilde;o ilegal:</strong> Nunca permitir VT em dinheiro ou vale-combust&iacute;vel.</li>
+				<li>
+					<strong>Integra&ccedil;&atilde;o com operadoras:</strong> API com RioCard, Bilhete &Uacute;nico, SPTrans, etc. para cr&eacute;dito autom&aacute;tico nos cart&otilde;es.</li>
+				<li>
+					<strong>Controle de teletrabalho:</strong> Suspender VT nos dias remotos.</li>
+				<li>
+					<strong>Gest&atilde;o de irregularidades:</strong> Workflow de advert&ecirc;ncia &rarr; suspens&atilde;o &rarr; justa causa em caso de uso indevido.</li>
+				<li>
+					<strong>Arquivamento digital:</strong> Manter documentos por 5 anos com log de auditoria.</li>
+			</ol>
+		
+		<h2>
+			14. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>Vale-Transporte (VT):&nbsp;</strong>Benef&iacute;cio obrigat&oacute;rio destinado a custear o deslocamento resid&ecirc;ncia-trabalho em transporte coletivo.</dt>
+			<dt>
+				<strong>Sal&aacute;rio B&aacute;sico:&nbsp;</strong>Sal&aacute;rio contratual fixo, excluindo horas extras, adicionais, comiss&otilde;es e gratifica&ccedil;&otilde;es. &Eacute; a base de c&aacute;lculo do desconto de 6%.</dt>
+			<dt>
+				<strong>Desconto de 6%:&nbsp;</strong>Percentual m&aacute;ximo que o empregador pode descontar do sal&aacute;rio b&aacute;sico do empregado para custeio do VT.</dt>
+			<dt>
+				<strong>Ren&uacute;ncia Formal:&nbsp;</strong>Documento assinado pelo empregado declarando que n&atilde;o deseja receber o VT, geralmente por possuir meio pr&oacute;prio de transporte.</dt>
+			<dt>
+				<strong>Transporte Coletivo:&nbsp;</strong>Modalidade de transporte p&uacute;blico (&ocirc;nibus, metr&ocirc;, trem, barca, fretado) aceita para fins de VT.</dt>
+			<dt>
+				<strong>Integra&ccedil;&atilde;o Tarif&aacute;ria:&nbsp;</strong>Sistema que permite o uso de m&uacute;ltiplas linhas com pagamento de tarifa &uacute;nica ou reduzida.</dt>
+			<dt>
+				<strong>Natureza Indenizat&oacute;ria:&nbsp;</strong>Classifica&ccedil;&atilde;o jur&iacute;dica do VT que o exclui da base de c&aacute;lculo de INSS, FGTS, IRRF, f&eacute;rias e 13&ordm;.</dt>
+			<dt>
+				<strong>Uso Indevido:&nbsp;</strong>Utiliza&ccedil;&atilde;o do VT para fins diversos do deslocamento resid&ecirc;ncia-trabalho (ex: venda, cess&atilde;o a terceiros). Pode configurar justa causa.</dt>
+			<dt>
+				<strong>Rubrica 1601 (eSocial):&nbsp;</strong>C&oacute;digo utilizado na tabela 3 do eSocial para identificar a rubrica de Vale-Transporte.</dt>
+			<dt>
+				<strong>Antecipa&ccedil;&atilde;o do VT:&nbsp;</strong>Obriga&ccedil;&atilde;o do empregador de fornecer o VT antes do in&iacute;cio do m&ecirc;s de trabalho (geralmente nos &uacute;ltimos dias do m&ecirc;s anterior).</dt>
+		</dl>
+		<h2>
+			15. Conclus&atilde;o</h2>
+		<p>
+			A gest&atilde;o do Vale-Transporte exige rigor t&eacute;cnico e processual. A combina&ccedil;&atilde;o da obrigatoriedade legal com as particularidades do c&aacute;lculo (6% sobre o sal&aacute;rio b&aacute;sico), a veda&ccedil;&atilde;o de substitui&ccedil;&atilde;o em dinheiro e a necessidade de documenta&ccedil;&atilde;o formal torna o VT um dos benef&iacute;cios mais sens&iacute;veis do Departamento Pessoal.</p>
+		
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para o seu ERP SaaS Cont&aacute;bil, a implementa&ccedil;&atilde;o do motor de Vale-Transporte com c&aacute;lculo preciso do desconto (6% sobre sal&aacute;rio-base), gest&atilde;o de solicita&ccedil;&otilde;es e renova&ccedil;&otilde;es, bloqueio de substitui&ccedil;&otilde;es ilegais e integra&ccedil;&atilde;o com operadoras de VT &eacute; um diferencial competitivo massivo.</p>
+			<p>
+				&nbsp;</p>
+		
+
+
+</div>
+
+{% endblock titudos %}

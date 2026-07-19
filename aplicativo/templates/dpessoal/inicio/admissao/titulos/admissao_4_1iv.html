@@ -1,0 +1,266 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_4_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_4_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_4_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_4_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			Declara&ccedil;&atilde;o de Dependentes para IRRF (Lei n&ordm; 9.250/1995):</h1>
+		<h4>
+			Regras de Elegibilidade, Dedu&ccedil;&atilde;o Legal vs. Simplificada e Motor de Valida&ccedil;&atilde;o para ERP SaaS</h4>
+		<p>
+			Para o ERP SaaS, o motor n&atilde;o deve apenas &quot;aceitar&quot; o CPF do dependente; ele deve <strong>validar automaticamente as regras de elegibilidade</strong> (idade, parentesco, guarda judicial) e <strong>calcular qual regime de dedu&ccedil;&atilde;o &eacute; mais vantajoso</strong> para o empregado: a Dedu&ccedil;&atilde;o Legal (R$ 189,59 por dependente) ou a Dedu&ccedil;&atilde;o Simplificada (R$ 607,20 fixos, institu&iacute;da pela Lei 15.270/2025).</p>
+		<p>
+			<strong>Aten&ccedil;&atilde;o Cr&iacute;tica para o ERP:</strong> A regra da <strong>exclusividade</strong> &eacute; fundamental. Um dependente s&oacute; pode ser declarado por <strong>uma &uacute;nica pessoa</strong> no ano-calend&aacute;rio. Se o casal optar por declara&ccedil;&otilde;es em separado, apenas um dos c&ocirc;njuges pode declarar os filhos. O ERP deve alertar o empregado sobre essa regra para evitar a &quot;Malha Fina&quot; da Receita Federal.</p>
+		<p>
+			Para o ERP SaaS, recomenda-se:</p>
+		<ol>
+			<li>
+				<strong>Motor de Valida&ccedil;&atilde;o de Elegibilidade:</strong> Bloquear cadastro de dependentes fora das regras de idade e parentesco.</li>
+			<li>
+				<strong>C&aacute;lculo Autom&aacute;tico da Melhor Dedu&ccedil;&atilde;o:</strong> Comparar Legal vs. Simplificada e aplicar a maior.</li>
+			<li>
+				<strong>Exig&ecirc;ncia de Documentos:</strong> Upload obrigat&oacute;rio de matr&iacute;cula (universit&aacute;rios) e guarda judicial (netos/irm&atilde;os).</li>
+			<li>
+				<strong>Alerta de Exclusividade:</strong> Informar o empregado sobre a veda&ccedil;&atilde;o de declara&ccedil;&atilde;o simult&acirc;nea por c&ocirc;njuges.</li>
+			<li>
+				<strong>Rotina de Renova&ccedil;&atilde;o Anual:</strong> Alertar em janeiro para revalida&ccedil;&atilde;o dos dependentes.</li>
+			<li>
+				<strong>Conformidade com a LGPD:</strong> Criptografar dados sens&iacute;veis dos dependentes.</li>
+		</ol>
+		<p>
+			<strong>Recomenda&ccedil;&atilde;o final:</strong> Para o seu ERP SaaS Cont&aacute;bil, a implementa&ccedil;&atilde;o do motor de dependentes com valida&ccedil;&atilde;o de elegibilidade e c&aacute;lculo autom&aacute;tico da melhor dedu&ccedil;&atilde;o (Legal vs. Simplificada) &eacute; um diferencial competitivo massivo.</p>
+		<p>
+			O sistema deve:&nbsp;</p>
+		<ul>
+			<li>
+				(i) bloqueia dependentes inelig&iacute;veis,</li>
+			<li>
+				(ii) exige documenta&ccedil;&atilde;o comprobat&oacute;ria,</li>
+			<li>
+				(iii) calcula automaticamente a melhor op&ccedil;&atilde;o de dedu&ccedil;&atilde;o</li>
+			<li>
+				(iv) gera relat&oacute;rios de economia fiscal, transforma o contador em um verdadeiro <strong>arquiteto de conformidade e otimiza&ccedil;&atilde;o tribut&aacute;ria</strong>.</li>
+		</ul>
+		<p>
+			O escrit&oacute;rio que domina a gest&atilde;o de dependentes no ERP entrega ao cliente n&atilde;o apenas conformidade fiscal, mas tamb&eacute;m <strong>otimiza&ccedil;&atilde;o tribut&aacute;ria</strong> (garantindo que o empregado pague o menor IRRF poss&iacute;vel dentro da lei) e <strong>prote&ccedil;&atilde;o contra a Malha Fina</strong>.</p>
+		<h2>
+			4. Motor de Valida&ccedil;&atilde;o e C&aacute;lculo para ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que valida a elegibilidade do dependente e calcula automaticamente o melhor regime de dedu&ccedil;&atilde;o (Legal vs. Simplificada).</p>
+		<pre>
+<code># Motor de Gest&atilde;o de Dependentes e IRRF para ERP SaaS
+from decimal import Decimal
+from dataclasses import dataclass, field
+from datetime import date, datetime
+from typing import List, Optional
+from enum import Enum
+
+class GrauParentesco(Enum):
+    CONJUGE = &quot;conjuge&quot;
+    FILHO_ENTEADO = &quot;filho_enteado&quot;
+    FILHO_UNIVERSITARIO = &quot;filho_universitario&quot;
+    IRMAO_NETO_GUARDA = &quot;irmao_neto_guarda&quot;
+    PAIS_AVOS = &quot;pais_avos&quot;
+    MENOR_POBRE_GUARDA = &quot;menor_pobre_guarda&quot;
+    INCAPAZ_TUTELA = &quot;incapaz_tutela&quot;
+
+@dataclass
+class Dependente:
+    &quot;&quot;&quot;Estrutura de dados do dependente.&quot;&quot;&quot;
+    cpf: str
+    nome: str
+    data_nascimento: date
+    grau_parentesco: GrauParentesco
+    eh_universitario: bool = False
+    possui_guarda_judicial: bool = False
+    data_inicio_guarda: Optional[date] = None
+
+class MotorDependentesIRRF_2026:
+    &quot;&quot;&quot;Motor de valida&ccedil;&atilde;o de elegibilidade e c&aacute;lculo de dedu&ccedil;&otilde;es.&quot;&quot;&quot;
+    
+    def __init__(self):
+        self.valor_dependente_legal = Decimal(&#39;189.59&#39;)
+        self.deducao_simplificada = Decimal(&#39;607.20&#39;)
+        self.idade_maxima_geral = 21
+        self.idade_maxima_universitario = 24
+        
+    def _calcular_idade(self, data_nascimento: date, data_referencia: date = None) -&gt; int:
+        if data_referencia is None:
+            data_referencia = date.today()
+        return data_referencia.year - data_nascimento.year - (
+            (data_referencia.month, data_referencia.day) &lt; 
+            (data_nascimento.month, data_nascimento.day)
+        )
+    
+    # ============================================================
+    # 1. VALIDA&Ccedil;&Atilde;O DE ELEGIBILIDADE (BLINDAGEM CONTRA MALHA FISCAL)
+    # ============================================================
+    
+    def validar_elegibilidade(self, dependente: Dependente, data_referencia: date = None) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se o dependente atende aos crit&eacute;rios legais da Lei 9.250/95.
+        &quot;&quot;&quot;
+        if data_referencia is None:
+            data_referencia = date.today()
+            
+        idade = self._calcular_idade(dependente.data_nascimento, data_referencia)
+        erros = []
+        alertas = []
+        
+        # Regras por grau de parentesco
+        if dependente.grau_parentesco == GrauParentesco.FILHO_ENTEADO:
+            if idade &gt; self.idade_maxima_geral:
+                erros.append(f&quot;Filho/Enteado com {idade} anos excede o limite de 21 anos.&quot;)
+                
+        elif dependente.grau_parentesco == GrauParentesco.FILHO_UNIVERSITARIO:
+            if idade &gt; self.idade_maxima_universitario:
+                erros.append(f&quot;Filho universit&aacute;rio com {idade} anos excede o limite de 24 anos.&quot;)
+            if not dependente.eh_universitario:
+                erros.append(&quot;Marcado como universit&aacute;rio, mas flag &#39;eh_universitario&#39; est&aacute; desativada.&quot;)
+                
+        elif dependente.grau_parentesco in [GrauParentesco.IRMAO_NETO_GUARDA, GrauParentesco.MENOR_POBRE_GUARDA]:
+            if idade &gt; self.idade_maxima_geral:
+                erros.append(f&quot;Irm&atilde;o/Neto/Menor com {idade} anos excede o limite de 21 anos.&quot;)
+            if not dependente.possui_guarda_judicial:
+                erros.append(&quot;Exige guarda judicial para irm&atilde;os, netos ou menores pobres.&quot;)
+                
+        elif dependente.grau_parentesco == GrauParentesco.INCAPAZ_TUTELA:
+            if not dependente.possui_guarda_judicial: # Tutela/Curatela
+                erros.append(&quot;Exige termo de tutela ou curatela para absolutamente incapazes.&quot;)
+        
+        # C&ocirc;njuge, Pais, Av&oacute;s n&atilde;o t&ecirc;m limite de idade, mas exigem comprova&ccedil;&atilde;o
+        
+        status = &quot;ELEG&Iacute;VEL&quot; if not erros else &quot;INELEG&Iacute;VEL&quot;
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;cpf&quot;: dependente.cpf,
+            &quot;nome&quot;: dependente.nome,
+            &quot;idade&quot;: idade,
+            &quot;grau_parentesco&quot;: dependente.grau_parentesco.value,
+            &quot;erros&quot;: erros,
+            &quot;alertas&quot;: alertas,
+            &quot;fundamento&quot;: &quot;Lei 9.250/95, Art. 35&quot;
+        }
+    
+    # ============================================================
+    # 2. C&Aacute;LCULO DA MELHOR DEDU&Ccedil;&Atilde;O (LEGAL vs. SIMPLIFICADA)
+    # ============================================================
+    
+    def calcular_melhor_deducao(self, dependentes_validos: List[Dependente], 
+                                 inss_retido: Decimal, 
+                                 pensao_alimenticia: Decimal = Decimal(&#39;0&#39;)) -&gt; dict:
+        &quot;&quot;&quot;
+        Compara a Dedu&ccedil;&atilde;o Legal vs. Dedu&ccedil;&atilde;o Simplificada e retorna a mais vantajosa.
+        &quot;&quot;&quot;
+        # 1. Calcular Dedu&ccedil;&atilde;o Legal
+        total_dependentes = len(dependentes_validos)
+        deducao_dependentes = Decimal(str(total_dependentes)) * self.valor_dependente_legal
+        deducao_legal_total = deducao_dependentes + Decimal(str(inss_retido)) + Decimal(str(pensao_alimenticia))
+        
+        # 2. Dedu&ccedil;&atilde;o Simplificada
+        deducao_simplificada_total = self.deducao_simplificada
+        
+        # 3. Comparar
+        if deducao_legal_total &gt; deducao_simplificada_total:
+            melhor_opcao = &quot;LEGAL&quot;
+            valor_melhor_opcao = deducao_legal_total
+            diferenca = deducao_legal_total - deducao_simplificada_total
+        else:
+            melhor_opcao = &quot;SIMPLIFICADA&quot;
+            valor_melhor_opcao = deducao_simplificada_total
+            diferenca = deducao_simplificada_total - deducao_legal_total
+            
+        return {
+            &quot;total_dependentes&quot;: total_dependentes,
+            &quot;deducao_legal&quot;: {
+                &quot;dependentes&quot;: float(deducao_dependentes.quantize(Decimal(&#39;0.01&#39;))),
+                &quot;inss&quot;: float(Decimal(str(inss_retido))),
+                &quot;pensao&quot;: float(Decimal(str(pensao_alimenticia))),
+                &quot;total&quot;: float(deducao_legal_total.quantize(Decimal(&#39;0.01&#39;)))
+            },
+            &quot;deducao_simplificada&quot;: {
+                &quot;total&quot;: float(self.deducao_simplificada)
+            },
+            &quot;melhor_opcao&quot;: melhor_opcao,
+            &quot;valor_melhor_opcao&quot;: float(valor_melhor_opcao.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;economia_vs_outra_opcao&quot;: float(diferenca.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;observacao&quot;: &quot;O ERP deve aplicar automaticamente a melhor op&ccedil;&atilde;o na base de c&aacute;lculo do IRRF.&quot;
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorDependentesIRRF_2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;TESTE 1: VALIDA&Ccedil;&Atilde;O DE ELEGIBILIDADE (Filho Universit&aacute;rio de 23 anos)&quot;)
+print(&quot;=&quot; * 80)
+dep1 = Dependente(
+    cpf=&quot;12345678900&quot;,
+    nome=&quot;Ana Silva&quot;,
+    data_nascimento=date(2003, 5, 10),  # 23 anos em 2026
+    grau_parentesco=GrauParentesco.FILHO_UNIVERSITARIO,
+    eh_universitario=True
+)
+val1 = motor.validar_elegibilidade(dep1, date(2026, 7, 2))
+print(f&quot;Status: {val1[&#39;status&#39;]}&quot;)
+print(f&quot;Nome: {val1[&#39;nome&#39;]} | Idade: {val1[&#39;idade&#39;]} anos&quot;)
+if val1[&#39;erros&#39;]:
+    for e in val1[&#39;erros&#39;]: print(f&quot;  ⚠️ {e}&quot;)
+else:
+    print(&quot;  ✓ Dependente eleg&iacute;vel para fins de IRRF.&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 2: VALIDA&Ccedil;&Atilde;O DE ELEGIBILIDADE (Neto sem guarda judicial)&quot;)
+print(&quot;=&quot; * 80)
+dep2 = Dependente(
+    cpf=&quot;98765432100&quot;,
+    nome=&quot;Pedro Santos&quot;,
+    data_nascimento=date(2015, 8, 20),
+    grau_parentesco=GrauParentesco.IRMAO_NETO_GUARDA,
+    possui_guarda_judicial=False
+)
+val2 = motor.validar_elegibilidade(dep2, date(2026, 7, 2))
+print(f&quot;Status: {val2[&#39;status&#39;]}&quot;)
+for e in val2[&#39;erros&#39;]: print(f&quot;  ⚠️ {e}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 3: COMPARA&Ccedil;&Atilde;O DE DEDU&Ccedil;&Atilde;O (2 dependentes, INSS R$ 450)&quot;)
+print(&quot;=&quot; * 80)
+deps_validos = [dep1]  # Apenas 1 dependente v&aacute;lido
+calc = motor.calcular_melhor_deducao(deps_validos, inss_retido=Decimal(&#39;450.00&#39;))
+print(f&quot;Total de dependentes v&aacute;lidos: {calc[&#39;total_dependentes&#39;]}&quot;)
+print(f&quot;Dedu&ccedil;&atilde;o Legal Total: R$ {calc[&#39;deducao_legal&#39;][&#39;total&#39;]:.2f}&quot;)
+print(f&quot;Dedu&ccedil;&atilde;o Simplificada: R$ {calc[&#39;deducao_simplificada&#39;][&#39;total&#39;]:.2f}&quot;)
+print(f&quot;Melhor Op&ccedil;&atilde;o: {calc[&#39;melhor_opcao&#39;]}&quot;)
+print(f&quot;Economia: R$ {calc[&#39;economia_vs_outra_opcao&#39;]:.2f}&quot;)
+print(f&quot;Observa&ccedil;&atilde;o: {calc[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 4: COMPARA&Ccedil;&Atilde;O DE DEDU&Ccedil;&Atilde;O (4 dependentes, INSS R$ 900)&quot;)
+print(&quot;=&quot; * 80)
+deps_validos_4 = [dep1, dep1, dep1, dep1]  # Simulando 4 dependentes
+calc2 = motor.calcular_melhor_deducao(deps_validos_4, inss_retido=Decimal(&#39;900.00&#39;))
+print(f&quot;Total de dependentes v&aacute;lidos: {calc2[&#39;total_dependentes&#39;]}&quot;)
+print(f&quot;Dedu&ccedil;&atilde;o Legal Total: R$ {calc2[&#39;deducao_legal&#39;][&#39;total&#39;]:.2f}&quot;)
+print(f&quot;Dedu&ccedil;&atilde;o Simplificada: R$ {calc2[&#39;deducao_simplificada&#39;][&#39;total&#39;]:.2f}&quot;)
+print(f&quot;Melhor Op&ccedil;&atilde;o: {calc2[&#39;melhor_opcao&#39;]}&quot;)
+print(f&quot;Economia: R$ {calc2[&#39;economia_vs_outra_opcao&#39;]:.2f}&quot;)</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

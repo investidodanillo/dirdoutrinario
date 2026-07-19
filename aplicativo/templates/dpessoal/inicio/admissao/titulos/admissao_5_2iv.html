@@ -1,0 +1,123 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_2i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_2ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_2iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_2iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			AUTORIZA&Ccedil;&Atilde;O DE DESCONTO DE VALE REFEI&Ccedil;&Atilde;O/ALIMENTA&Ccedil;&Atilde;O</h1>
+		<p>
+			S</p>
+		<h2>
+			4. REGRAS DE NEG&Oacute;CIO PARA O ERP SAAS</h2>
+		<h3>
+			5.1. Valida&ccedil;&otilde;es Obrigat&oacute;rias no Sistema</h3>
+		<pre>
+<code># Regras de Neg&oacute;cio: Autoriza&ccedil;&atilde;o VA/VR
+regras_autorizacao = {
+    &quot;campos_obrigatorios&quot;: [
+        &quot;cpf_empregado&quot;,
+        &quot;tipo_beneficio&quot;,  # &#39;ALIMENTACAO&#39;, &#39;REFEICAO&#39; ou &#39;AMBOS&#39;
+        &quot;valor_desconto&quot;,  # Decimal ou None
+        &quot;percentual_desconto&quot;,  # Decimal ou None
+        &quot;data_assinatura&quot;,
+        &quot;documento_anexo&quot;  # PDF/image da assinatura
+    ],
+    &quot;validacoes&quot;: {
+        &quot;desconto_nao_pode_exceder_cct&quot;: True,
+        &quot;apenas_um_tipo_de_valor&quot;: True,  # valor OU percentual, n&atilde;o ambos
+        &quot;salario_base_obrigatorio&quot;: True,
+        &quot;assinatura_digital_ou_upload&quot;: True
+    },
+    &quot;impacto_folha&quot;: {
+        &quot;rubrica_desconto&quot;: &quot;DESC_VA_VR&quot;,
+        &quot;natureza&quot;: &quot;DESCONTO_AUTORIZADO&quot;,
+        &quot;incide_inss&quot;: False,
+        &quot;incide_fgts&quot;: False,
+        &quot;incide_irrf&quot;: False,
+        &quot;base_calculo&quot;: &quot;SALARIO_BASE&quot;  # N&atilde;o sobre remunera&ccedil;&atilde;o total
+    }
+}</code></pre>
+		<h3>
+			5.2. Motor de C&aacute;lculo do Desconto (Python/Django)</h3>
+		<pre>
+<code>from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from datetime import date
+from typing import Optional
+
+@dataclass
+class AutorizacaoVAVR:
+    cpf_empregado: str
+    tipo_beneficio: str  # &#39;ALIMENTACAO&#39;, &#39;REFEICAO&#39;, &#39;AMBOS&#39;
+    valor_fixo: Optional[Decimal] = None
+    percentual: Optional[Decimal] = None
+    salario_base: Decimal = Decimal(&#39;0.00&#39;)
+    data_assinatura: date = None
+    cct_valor_maximo: Optional[Decimal] = None  # Limite da conven&ccedil;&atilde;o coletiva
+
+class CalculadoraDescontoVAVR:
+    &quot;&quot;&quot;Motor de c&aacute;lculo do desconto de VA/VR conforme autoriza&ccedil;&atilde;o e CCT.&quot;&quot;&quot;
+    
+    def calcular_desconto(self, autorizacao: AutorizacaoVAVR) -&gt; dict:
+        &quot;&quot;&quot;Retorna o valor do desconto a ser aplicado na folha.&quot;&quot;&quot;
+        
+        # Valida&ccedil;&atilde;o: apenas um tipo de valor permitido
+        if autorizacao.valor_fixo and autorizacao.percentual:
+            return {
+                &quot;erro&quot;: &quot;N&atilde;o &eacute; permitido definir valor fixo e percentual simultaneamente.&quot;,
+                &quot;desconto&quot;: Decimal(&#39;0&#39;)
+            }
+        
+        # Valida&ccedil;&atilde;o: sal&aacute;rio-base obrigat&oacute;rio
+        if autorizacao.salario_base &lt;= 0:
+            return {
+                &quot;erro&quot;: &quot;Sal&aacute;rio-base inv&aacute;lido para c&aacute;lculo do desconto.&quot;,
+                &quot;desconto&quot;: Decimal(&#39;0&#39;)
+            }
+        
+        # C&aacute;lculo do desconto
+        if autorizacao.valor_fixo:
+            desconto_calculado = autorizacao.valor_fixo
+        elif autorizacao.percentual:
+            desconto_calculado = autorizacao.salario_base * (autorizacao.percentual / Decimal(&#39;100&#39;))
+        else:
+            return {
+                &quot;erro&quot;: &quot;Nenhum valor ou percentual de desconto informado.&quot;,
+                &quot;desconto&quot;: Decimal(&#39;0&#39;)
+            }
+        
+        # Valida&ccedil;&atilde;o do limite da CCT (se aplic&aacute;vel)
+        if autorizacao.cct_valor_maximo and desconto_calculado &gt; autorizacao.cct_valor_maximo:
+            return {
+                &quot;erro&quot;: f&quot;Desconto calculado (R$ {desconto_calculado:.2f}) excede o limite da CCT (R$ {autorizacao.cct_valor_maximo:.2f}).&quot;,
+                &quot;desconto&quot;: autorizacao.cct_valor_maximo,
+                &quot;ajuste_aplicado&quot;: True
+            }
+        
+        # Arredondamento para 2 casas decimais
+        desconto_final = desconto_calculado.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+        
+        return {
+            &quot;status&quot;: &quot;OK&quot;,
+            &quot;desconto&quot;: float(desconto_final),
+            &quot;base_calculo&quot;: float(autorizacao.salario_base),
+            &quot;tipo_calculo&quot;: &quot;VALOR_FIXO&quot; if autorizacao.valor_fixo else &quot;PERCENTUAL&quot;,
+            &quot;observacao&quot;: &quot;Desconto n&atilde;o incide sobre horas extras, adicionais ou comiss&otilde;es.&quot;
+        }</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

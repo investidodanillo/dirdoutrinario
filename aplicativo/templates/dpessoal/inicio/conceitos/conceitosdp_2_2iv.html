@@ -1,0 +1,349 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2_2i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2_2ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2_2iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2_2iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+<h1><strong>INTERVALOS DE JORNADA: INTRAJORNADA E INTERJORNADA - GEST&Atilde;O, CONFORMIDADE E IMPACTOS NO ERP</strong></h1>
+
+<h1>5.2. Valida&ccedil;&otilde;es Automatizadas no ERP</h1>
+
+<table>
+	<thead>
+		<tr>
+			<th>Valida&ccedil;&atilde;o</th>
+			<th>Regra de Neg&oacute;cio</th>
+			<th>A&ccedil;&atilde;o do Sistema</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>Intervalo intrajornada m&iacute;nimo</strong></td>
+			<td>Jornada &gt;6h exige &ge;1h (ou 30min se CCT permitir)</td>
+			<td>Alerta se intervalo inferior ao m&iacute;nimo legal/convencional</td>
+		</tr>
+		<tr>
+			<td><strong>Intervalo interjornada</strong></td>
+			<td>M&iacute;nimo 11h entre sa&iacute;das e entradas consecutivas</td>
+			<td>Bloqueio de marca&ccedil;&atilde;o de entrada se violar as 11h</td>
+		</tr>
+		<tr>
+			<td><strong>Jornada m&aacute;xima di&aacute;ria</strong></td>
+			<td>M&aacute;ximo 10h (8h + 2h extras) salvo CCT</td>
+			<td>Alerta se ultrapassar limite; trava se atingir 12h</td>
+		</tr>
+		<tr>
+			<td><strong>Registro de intervalo ausente</strong></td>
+			<td>Empregado n&atilde;o registrou sa&iacute;da/retorno de intervalo</td>
+			<td>Solicitar ajuste com justificativa e valida&ccedil;&atilde;o do gestor</td>
+		</tr>
+		<tr>
+			<td><strong>Intervalo fracionado</strong></td>
+			<td>Intervalo intrajornada n&atilde;o pode ser dividido em m&uacute;ltiplos per&iacute;odos</td>
+			<td>Bloqueio de registros m&uacute;ltiplos de intervalo no mesmo dia</td>
+		</tr>
+	</tbody>
+</table>
+
+<h2>8. Regras de Neg&oacute;cio para Valida&ccedil;&atilde;o Automatizada (Exemplo Conceitual)</h2>
+
+<pre>
+<code># Exemplo de l&oacute;gica para valida&ccedil;&atilde;o de intervalos no ERP
+class GestaoIntervalos:
+    
+    def validar_intervalo_intrajornada(self, jornada_horas, intervalo_minutos, cct_aplicavel=None):
+        &quot;&quot;&quot;
+        Valida se o intervalo intrajornada atende ao m&iacute;nimo legal/convencional.
+        Retorna status e c&aacute;lculo de eventual pagamento por supress&atilde;o.
+        &quot;&quot;&quot;
+        # Definir m&iacute;nimo legal conforme jornada
+        if jornada_horas &lt;= 4:
+            minimo_legal = 0
+        elif jornada_horas &lt;= 6:
+            minimo_legal = 15
+        else:
+            minimo_legal = 60  # 1 hora padr&atilde;o
+        
+        # Verificar se CCT permite redu&ccedil;&atilde;o
+        minimo_aplicavel = minimo_legal
+        if cct_aplicavel and cct_aplicavel.permite_reducao_30min and jornada_horas &gt; 6:
+            minimo_aplicavel = 30
+        
+        # Avaliar conformidade
+        if intervalo_minutos &gt;= minimo_aplicavel:
+            return {
+                &quot;conforme&quot;: True,
+                &quot;minimo_aplicavel&quot;: minimo_aplicavel,
+                &quot;intervalo_efetivo&quot;: intervalo_minutos,
+                &quot;pagamento_devido&quot;: 0
+            }
+        
+        # Calcular pagamento por supress&atilde;o (natureza indenizat&oacute;ria p&oacute;s-2017)
+        minutos_suprimidos = minimo_aplicavel - intervalo_minutos
+        
+        return {
+            &quot;conforme&quot;: False,
+            &quot;minimo_aplicavel&quot;: minimo_aplicavel,
+            &quot;intervalo_efetivo&quot;: intervalo_minutos,
+            &quot;minutos_suprimidos&quot;: minutos_suprimidos,
+            &quot;natureza&quot;: &quot;indenizatoria&quot;,  # p&oacute;s-Reforma 2017
+            &quot;adicional&quot;: 0.50,  # 50% sobre hora normal
+            &quot;acao&quot;: f&quot;Calcular pagamento de {minutos_suprimidos} minutos + 50% como verba indenizat&oacute;ria&quot;
+        }
+    
+    def validar_intervalo_interjornada(self, data_saida_anterior, data_entrada_atual):
+        &quot;&quot;&quot;
+        Valida se o intervalo interjornada de 11h foi respeitado.
+        &quot;&quot;&quot;
+        from datetime import timedelta
+        
+        intervalo_efetivo = data_entrada_atual - data_saida_anterior
+        minimo_legal = timedelta(hours=11)
+        
+        if intervalo_efetivo &gt;= minimo_legal:
+            return {
+                &quot;conforme&quot;: True,
+                &quot;horas_descanso&quot;: intervalo_efetivo.total_seconds() / 3600,
+                &quot;bloquear_entrada&quot;: False
+            }
+        
+        horas_faltantes = (minimo_legal - intervalo_efetivo).total_seconds() / 3600
+        
+        return {
+            &quot;conforme&quot;: False,
+            &quot;horas_descanso&quot;: intervalo_efetivo.total_seconds() / 3600,
+            &quot;horas_faltantes&quot;: horas_faltantes,
+            &quot;bloquear_entrada&quot;: True,
+            &quot;acao&quot;: f&quot;Bloquear entrada; faltam {horas_faltantes:.2f}h para completar 11h de descanso&quot;
+        }
+    
+    def validar_regras_especificas_categoria(self, cbo, jornada_continua_minutos, intervalos_concedidos):
+        &quot;&quot;&quot;
+        Valida regras espec&iacute;ficas de intervalo por categoria profissional.
+        &quot;&quot;&quot;
+        regras_especiais = {
+            &quot;telefonista&quot;: {
+                &quot;pausa_a_cada_minutos&quot;: 60,
+                &quot;duracao_pausa_minutos&quot;: 10,
+                &quot;quantidade_pausas&quot;: 2,
+                &quot;base_legal&quot;: &quot;Art. 227, CLT&quot;
+            },
+            &quot;operador_frigorifico&quot;: {
+                &quot;pausa_a_cada_minutos&quot;: 100,  # 1h40
+                &quot;duracao_pausa_minutos&quot;: 20,
+                &quot;quantidade_pausas&quot;: None,  # conforme necessidade
+                &quot;base_legal&quot;: &quot;Art. 71, &sect;2&ordm;, CLT + NR-36&quot;
+            },
+            &quot;digitador&quot;: {
+                &quot;pausa_a_cada_minutos&quot;: 90,
+                &quot;duracao_pausa_minutos&quot;: 10,
+                &quot;quantidade_pausas&quot;: None,
+                &quot;base_legal&quot;: &quot;NR-17 (recomenda&ccedil;&atilde;o ergon&ocirc;mica)&quot;
+            },
+            &quot;motorista_profissional&quot;: {
+                &quot;pausa_a_cada_minutos&quot;: 330,  # 5h30
+                &quot;duracao_pausa_minutos&quot;: 60,
+                &quot;quantidade_pausas&quot;: None,
+                &quot;base_legal&quot;: &quot;Lei 13.103/2015&quot;
+            }
+        }
+        
+        categoria = self._mapear_cbo_para_categoria(cbo)
+        
+        if categoria not in regras_especiais:
+            return {&quot;aplicavel&quot;: False, &quot;motivo&quot;: &quot;Categoria sem regra espec&iacute;fica de intervalo&quot;}
+        
+        regra = regras_especiais[categoria]
+        
+        # Validar se pausas foram concedidas conforme frequ&ecirc;ncia exigida
+        pausas_necessarias = jornada_continua_minutos // regra[&quot;pausa_a_cada_minutos&quot;]
+        pausas_concedidas = len(intervalos_concedidos)
+        
+        if pausas_concedidas &lt; pausas_necessarias:
+            return {
+                &quot;aplicavel&quot;: True,
+                &quot;conforme&quot;: False,
+                &quot;pausas_necessarias&quot;: pausas_necessarias,
+                &quot;pausas_concedidas&quot;: pausas_concedidas,
+                &quot;base_legal&quot;: regra[&quot;base_legal&quot;],
+                &quot;acao&quot;: f&quot;Conceder {pausas_necessarias - pausas_concedidas} pausa(s) adicional(is) de {regra[&#39;duracao_pausa_minutos&#39;]}min&quot;
+            }
+        
+        return {
+            &quot;aplicavel&quot;: True,
+            &quot;conforme&quot;: True,
+            &quot;pausas_concedidas&quot;: pausas_concedidas,
+            &quot;base_legal&quot;: regra[&quot;base_legal&quot;]
+        }
+    
+    def calcular_pagamento_intervalo_suprimido(self, salario_base, minutos_suprimidos, natureza=&quot;indenizatoria&quot;):
+        &quot;&quot;&quot;
+        Calcula valor devido por supress&atilde;o de intervalo intrajornada.
+        &quot;&quot;&quot;
+        # Sal&aacute;rio-hora normal (divisor 220 para 44h semanais)
+        valor_hora = salario_base / 220
+        valor_minuto = valor_hora / 60
+        
+        # Valor base do per&iacute;odo suprimido
+        valor_base = valor_minuto * minutos_suprimidos
+        
+        # Adicional de 50%
+        valor_com_adicional = valor_base * 1.50
+        
+        # Definir reflexos conforme natureza
+        if natureza == &quot;indenizatoria&quot;:  # Regra geral p&oacute;s-2017
+            return {
+                &quot;valor_devido&quot;: valor_com_adicional,
+                &quot;natureza&quot;: &quot;indenizatoria&quot;,
+                &quot;incide_inss&quot;: False,
+                &quot;incide_fgts&quot;: False,
+                &quot;gera_reflexos</code></pre>
+
+<p>Arquitetura e Regras de Neg&oacute;cio: Intervalos de Jornada</p>
+
+<h1>Especifica&ccedil;&atilde;o T&eacute;cnica: Intervalos de Jornada (Intrajornada e Interjornada)</h1>
+
+<p>Como Arquiteto de Software Enterprise e Especialista em Departamento Pessoal e eSocial, apresento a modelagem completa do dom&iacute;nio de &quot;Intervalos de Jornada&quot;, estruturada conforme a Clean Architecture e as premissas do nosso ERP Corporativo, com base estrita na CLT e nos leiautes do eSocial (v. S-1.3).</p>
+
+
+<h2>1. Camada de Dom&iacute;nio (Domain Layer)</h2>
+
+<p>Esta camada cont&eacute;m as regras invariantes e de neg&oacute;cio puras, independentes de framework.</p>
+
+<h3>1.1. Value Objects (VOs)</h3>
+
+<ul>
+	<li><strong>DuracaoJornada:</strong> VO que valida se a dura&ccedil;&atilde;o est&aacute; entre 0 e 24 horas.</li>
+	<li><strong>IntervaloIntrajornada:</strong> VO que valida a dura&ccedil;&atilde;o do intervalo com base na dura&ccedil;&atilde;o total da jornada (regras de neg&oacute;cio abaixo).</li>
+	<li><strong>IntervaloInterjornada:</strong> VO que valida o tempo m&iacute;nimo entre o fim de uma jornada e o in&iacute;cio da outra.</li>
+</ul>
+
+<h3>1.2. Regras de Neg&oacute;cio (Invariantes)</h3>
+
+<ul>
+	<li><strong>Intervalo Intrajornada (Art. 71 CLT):</strong>
+
+	<ul>
+		<li>Jornada at&eacute; 4 horas: Intervalo n&atilde;o obrigat&oacute;rio (0 minutos).</li>
+		<li>Jornada superior a 4 horas e at&eacute; 6 horas: Intervalo obrigat&oacute;rio de 15 minutos.</li>
+		<li>Jornada superior a 6 horas: Intervalo obrigat&oacute;rio de no m&iacute;nimo 1 hora e no m&aacute;ximo 2 horas.</li>
+		<li><em>Exce&ccedil;&atilde;o:</em> O intervalo de 1h a 2h pode ser reduzido para no m&iacute;nimo 30 minutos, mediante acordo escrito individual ou conven&ccedil;&atilde;o/acordo coletivo de trabalho (Art. 611-A, III, CLT).</li>
+	</ul>
+	</li>
+	<li><strong>Intervalo Interjornada (Art. 66 CLT):</strong>
+	<ul>
+		<li>Regra Geral: M&iacute;nimo de 11 horas consecutivas de descanso entre duas jornadas.</li>
+		<li>Casos Espec&iacute;ficos: Ferrovi&aacute;rios cabineiros (14h), equipagem de trem (10h), telefonia/telegrafia (17h), jornalistas profissionais (10h), operadores cinematogr&aacute;ficos (12h).</li>
+	</ul>
+	</li>
+	<li><strong>San&ccedil;&atilde;o por Supress&atilde;o (Art. 71, &sect; 4&ordm; CLT):</strong> A n&atilde;o concess&atilde;o ou concess&atilde;o parcial do intervalo obrigat&oacute;rio implica o pagamento, de natureza indenizat&oacute;ria, do per&iacute;odo suprimido, com acr&eacute;scimo de 50% sobre o valor da remunera&ccedil;&atilde;o da hora normal de trabalho.</li>
+</ul>
+
+
+<h2>2. Camada de Aplica&ccedil;&atilde;o (Application Layer)</h2>
+
+<p>Orquestra&ccedil;&atilde;o dos casos de uso e valida&ccedil;&atilde;o de aplica&ccedil;&atilde;o.</p>
+
+<h3>2.1. Casos de Uso (Use Cases)</h3>
+
+<ul>
+	<li><code>ValidarRegistroPontoUseCase</code>: Recebe os batidas de ponto (DTO), calcula a dura&ccedil;&atilde;o efetiva e o intervalo concedido, e retorna uma lista de <code>ViolacoesDeRegraDTO</code> (ex: &quot;Intervalo intrajornada de 45 minutos concedido para jornada de 8 horas&quot;).</li>
+	<li><code>CalcularIndenizacaoIntervaloSuprimidoUseCase</code>: Calcula o valor devido com base na f&oacute;rmula: <code>(Tempo Suprimido em Horas) * (Valor da Hora Normal) * 1.5</code>.</li>
+</ul>
+
+<h3>2.2. DTOs (Data Transfer Objects)</h3>
+
+<pre>
+@dataclass
+class RegistroPontoDTO:
+data: date
+entrada: time
+saida_almoco: time
+retorno_almoco: time
+saida: time
+codigo_funcionario: str
+</pre>
+
+
+<h2>3. Camada de Apresenta&ccedil;&atilde;o (Presentation Layer)</h2>
+
+<p>Intera&ccedil;&atilde;o com o usu&aacute;rio, utilizando Django de forma estruturada.</p>
+
+<ul>
+	<li><strong>Views (CBVs):</strong> <code>ParametrizacaoJornadaUpdateView</code> e <code>RelatorioInconsistenciaPontoView</code>.</li>
+	<li><strong>Forms:</strong> <code>JornadaForm</code> (utilizando <code>django-crispy-forms</code> para renderiza&ccedil;&atilde;o limpa), com valida&ccedil;&atilde;o no m&eacute;todo <code>clean()</code> que invoca o <code>ValidarRegistroPontoUseCase</code> antes de salvar.</li>
+	<li><strong>Templates:</strong> Exibi&ccedil;&atilde;o de alertas visuais (sem CSS inline, usando classes de framework como Bootstrap, se aplic&aacute;vel ao projeto base) quando um intervalo estiver fora da conformidade legal.</li>
+</ul>
+
+
+<h2>4. Camada de Infraestrutura (Infrastructure Layer)</h2>
+
+<p>Detalhes de implementa&ccedil;&atilde;o, persist&ecirc;ncia e integra&ccedil;&otilde;es.</p>
+
+<h3>4.1. Django Models e Managers</h3>
+
+<pre>
+class ParametroJornada(models.Model):
+empresa = models.ForeignKey(Empresa, on_delete=models.CASCADE)
+duracao_maxima_diaria = models.DurationField(help_text=&quot;Ex: 08:00:00&quot;)
+intervalo_padrao = models.DurationField(help_text=&quot;Ex: 01:00:00&quot;)
+permite_reducao_30_min = models.BooleanField(default=False, help_text=&quot;Exige acordo coletivo&quot;)
+
+class RegistroPonto(models.Model):
+funcionario = models.ForeignKey(Funcionario, on_delete=models.CASCADE)
+data = models.DateField()
+entrada = models.TimeField(null=True, blank=True)
+saida_almoco = models.TimeField(null=True, blank=True)
+retorno_almoco = models.TimeField(null=True, blank=True)
+saida = models.TimeField(null=True, blank=True)
+1
+</pre>
+
+<h3>4.2. Integra&ccedil;&atilde;o com eSocial (M&oacute;dulo Exports)</h3>
+
+<ul>
+	<li><strong>Evento S-2200 (Cadastramento Inicial do V&iacute;nculo):</strong> O grupo <code>horContratual</code> deve ser preenchido corretamente com a <code>durJorn</code> (dura&ccedil;&atilde;o da jornada em minutos, ex: 480 para 8h) e <code>tpJornada</code> (ex: 4 para hor&aacute;rio fixo com folga fixa no domingo).</li>
+	<li><strong>Evento S-2230 (Afastamento Tempor&aacute;rio):</strong> Impacta o c&aacute;lculo de intervalos em per&iacute;odos de retorno (ex: retorno de aux&iacute;lio-doen&ccedil;a).</li>
+	<li><strong>Evento S-5011 (Infos Per&iacute;odo Apura&ccedil;&atilde;o - Bases do FGTS/INSS):</strong> O valor da indeniza&ccedil;&atilde;o do intervalo suprimido (Art. 71, &sect; 4&ordm;) deve ser mapeado na rubrica correta. Por ter natureza indenizat&oacute;ria, o sistema deve permitir a parametriza&ccedil;&atilde;o de <strong>n&atilde;o incid&ecirc;ncia</strong> de INSS/FGTS, conforme entendimento jurisprudencial dominante, mas com rastreabilidade total no XML.</li>
+</ul>
+
+
+<h2>5. Estrutura Funcional do ERP Aplicada</h2>
+
+<ol>
+	<li><strong>Management:</strong> Tela de parametriza&ccedil;&atilde;o de jornadas por cargo/sindicato, permitindo definir se a redu&ccedil;&atilde;o para 30 minutos &eacute; v&aacute;lida mediante upload do PDF da Conven&ccedil;&atilde;o Coletiva.</li>
+	<li><strong>Imports:</strong> M&oacute;dulo de importa&ccedil;&atilde;o de espelho de ponto (CSV/XML de rel&oacute;gios de ponto). O importador valida linha a linha, gerando um <code>LogDeInconsistencia</code> (ex: &quot;Funcion&aacute;rio X: Intervalo de 10 minutos em jornada de 9 horas&quot;) sem interromper a importa&ccedil;&atilde;o dos dados v&aacute;lidos.</li>
+	<li><strong>Exports:</strong> Gera&ccedil;&atilde;o do XML do eSocial garantindo que as dura&ccedil;&otilde;es de jornada declaradas no S-2200 sejam coerentes com as m&eacute;dias calculadas na folha. Gera&ccedil;&atilde;o de arquivo de ajuste para o sistema de ponto.</li>
+	<li><strong>Reports:</strong>
+	<ul>
+		<li>Relat&oacute;rio Anal&iacute;tico de Intervalos Suprimidos (com c&aacute;lculo autom&aacute;tico da indeniza&ccedil;&atilde;o de 50%).</li>
+		<li>Dashboard de Conformidade: % de funcion&aacute;rios com registro de ponto fora da norma legal no m&ecirc;s.</li>
+	</ul>
+	</li>
+</ol>
+
+
+<h2>Pr&oacute;ximos Passos Sugeridos</h2>
+
+<p>Para avan&ccedil;armos com a implementa&ccedil;&atilde;o, por favor, especifique qual componente deseja desenvolver primeiro:</p>
+
+<ol>
+	<li>Implementa&ccedil;&atilde;o do <code>ValidarRegistroPontoUseCase</code> com as regras de 4h, 6h e 11h.</li>
+	<li>Cria&ccedil;&atilde;o dos Django Models e Managers para a parametriza&ccedil;&atilde;o de jornadas e registro de ponto.</li>
+	<li>Mapeamento das rubricas de &quot;Indeniza&ccedil;&atilde;o de Intervalo Suprimido&quot; para a gera&ccedil;&atilde;o correta do evento S-5011 do eSocial.</li>
+	<li>Desenvolvimento do formul&aacute;rio Django (com Crispy Forms) para cadastro de par&acirc;metros de jornada.</li>
+</ol>
+
+</div>
+
+{% endblock titudos %}

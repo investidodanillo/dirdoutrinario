@@ -1,0 +1,739 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			Contrata&ccedil;&atilde;o de PCD (Lei n&ordm; 8.213/91, Art. 93 + Lei 13.146/2015 - LBI):</h1>
+		<h4>
+			Cota Obrigat&oacute;ria, Regra da Substitui&ccedil;&atilde;o Pr&eacute;via, Fiscaliza&ccedil;&atilde;o do MTE e Motor de Compliance para ERP SaaS</h4>
+		<blockquote>
+			<p>
+				A cota de PCD &eacute; uma das obriga&ccedil;&otilde;es mais fiscalizadas pelo Minist&eacute;rio do Trabalho e pelo MPT (Minist&eacute;rio P&uacute;blico do Trabalho). O n&atilde;o cumprimento gera multas que podem ultrapassar <strong>R$ 300.000,00 por autua&ccedil;&atilde;o</strong>, al&eacute;m de Termos de Ajustamento de Conduta (TACs) milion&aacute;rios.</p>
+			<p>
+				Um dos maiores passivos ocultos &eacute; a <strong>rescis&atilde;o sem substitui&ccedil;&atilde;o</strong> (Art. 93, &sect;1&ordm;): demitir um PCD sem contratar outro imediatamente gera autua&ccedil;&atilde;o autom&aacute;tica, mesmo que a empresa esteja momentaneamente com a cota preenchida.</p>
+		</blockquote>
+		<h2>
+			1. Conceito e Base Legal</h2>
+		<h3>
+			1.1. O que &eacute; a Contrata&ccedil;&atilde;o de PCD?</h3>
+		<p>
+			A contrata&ccedil;&atilde;o de <strong>Pessoas com Defici&ecirc;ncia (PCD)</strong> e de <strong>benefici&aacute;rios reabilitados da Previd&ecirc;ncia Social</strong> &eacute; uma obriga&ccedil;&atilde;o legal das empresas com 100 ou mais empregados, visando &agrave; inclus&atilde;o social e &agrave; igualdade de oportunidades no mercado de trabalho. &Eacute; regida principalmente pelo <strong>Art. 93 da Lei n&ordm; 8.213/1991</strong> e pela <strong>Lei n&ordm; 13.146/2015 (Lei Brasileira de Inclus&atilde;o - LBI)</strong>.</p>
+		<h3>
+			1.2. Fundamenta&ccedil;&atilde;o Legal Consolidada</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CF/88</strong></td>
+					<td>
+						Arts. 1&ordm;, 3&ordm;, 5&ordm;, 7&ordm;, XXXI</td>
+					<td>
+						Princ&iacute;pio da igualdade; proibi&ccedil;&atilde;o de discrimina&ccedil;&atilde;o no trabalho; prote&ccedil;&atilde;o do mercado de trabalho da PCD.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 7.853/1989</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Disp&otilde;e sobre o apoio &agrave;s PCDs, integra&ccedil;&atilde;o social e institui a CORDE.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Decreto n&ordm; 3.298/1999</strong></td>
+					<td>
+						Arts. 4&ordm; e 36 a 44</td>
+					<td>
+						Regulamenta a Pol&iacute;tica Nacional para Integra&ccedil;&atilde;o da PCD; define tipos de defici&ecirc;ncia e cotas.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 8.213/1991</strong></td>
+					<td>
+						Art. 93 e &sect;1&ordm; (reda&ccedil;&atilde;o Lei 13.467/2017)</td>
+					<td>
+						Cotas obrigat&oacute;rias (2% a 5%); regra da substitui&ccedil;&atilde;o pr&eacute;via na rescis&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 13.146/2015 (LBI)</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Lei Brasileira de Inclus&atilde;o; atualiza conceito de defici&ecirc;ncia (biopsicossocial).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Conven&ccedil;&atilde;o n&ordm; 159 da OIT</strong></td>
+					<td>
+						Decreto n&ordm; 129/1991</td>
+					<td>
+						Reabilita&ccedil;&atilde;o profissional e emprego de PCDs (ratificada pelo Brasil).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria MTP n&ordm; 3.659/2020</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Estabelece valores de multas por descumprimento da cota (atualizados periodicamente).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Decreto n&ordm; 11.086/2022</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Consolida regras do eSocial aplic&aacute;veis &agrave; contrata&ccedil;&atilde;o de PCD.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Cota Obrigat&oacute;ria de PCD (Art. 93, Lei 8.213/91)</h2>
+		<h3>
+			2.1. A Regra dos 2% a 5%</h3>
+		<p>
+			Toda empresa com <strong>100 ou mais empregados</strong> &eacute; obrigada a preencher uma parcela de seus cargos com <strong>PCDs ou benefici&aacute;rios reabilitados da Previd&ecirc;ncia Social</strong>, na seguinte propor&ccedil;&atilde;o:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Total de Empregados</th>
+					<th>
+						Cota Obrigat&oacute;ria</th>
+					<th>
+						Exemplo Pr&aacute;tico</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>100 a 200</strong></td>
+					<td>
+						<strong>2%</strong></td>
+					<td>
+						150 empregados &rarr; 3 PCDs/reabilitados</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>201 a 500</strong></td>
+					<td>
+						<strong>3%</strong></td>
+					<td>
+						300 empregados &rarr; 9 PCDs/reabilitados</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>501 a 1.000</strong></td>
+					<td>
+						<strong>4%</strong></td>
+					<td>
+						800 empregados &rarr; 32 PCDs/reabilitados</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Acima de 1.001</strong></td>
+					<td>
+						<strong>5%</strong></td>
+					<td>
+						2.000 empregados &rarr; 100 PCDs/reabilitados</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.2. F&oacute;rmula de C&aacute;lculo da Cota</h3>
+		<pre>
+<code>Se Total_Empregados &lt; 100:
+    Cota = 0 (facultativo)
+Sen&atilde;o:
+    Se 100 &lt;= Total_Empregados &lt;= 200:
+        Cota = CEIL(Total_Empregados &times; 0,02)
+    Sen&atilde;o Se 201 &lt;= Total_Empregados &lt;= 500:
+        Cota = CEIL(Total_Empregados &times; 0,03)
+    Sen&atilde;o Se 501 &lt;= Total_Empregados &lt;= 1000:
+        Cota = CEIL(Total_Empregados &times; 0,04)
+    Sen&atilde;o:
+        Cota = CEIL(Total_Empregados &times; 0,05)
+
+Onde:
+- CEIL = arredonda para cima (garante o m&iacute;nimo legal)
+- Total_Empregados = todos os v&iacute;nculos CLT ativos na empresa (soma de todos os estabelecimentos)</code></pre>
+		<blockquote>
+			<p>
+				<strong>Aten&ccedil;&atilde;o Cr&iacute;tica:</strong> A cota &eacute; calculada sobre o <strong>total de empregados da empresa em todos os estabelecimentos</strong> (matriz + filiais), e n&atilde;o por estabelecimento individual. A empresa pode distribuir os PCDs entre os estabelecimentos conforme sua conveni&ecirc;ncia operacional, desde que atinja o total da cota.</p>
+		</blockquote>
+		<h3>
+			2.3. Quem Entra no C&aacute;lculo da Cota?</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de V&iacute;nculo</th>
+					<th>
+						Conta no Total de Empregados?</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Empregado CLT (prazo indeterminado)</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Regra geral</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empregado CLT (prazo determinado)</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Inclui contratos de experi&ecirc;ncia</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empregado afastado (INSS &gt; 15 dias)</strong></td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Mant&eacute;m o v&iacute;nculo ativo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aprendiz</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong> (conforme Nota T&eacute;cnica MTE 119/2011)</td>
+					<td>
+						Contrato especial de forma&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Estagi&aacute;rio</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						N&atilde;o &eacute; v&iacute;nculo empregat&iacute;cio</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aut&ocirc;nomo / PJ</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						N&atilde;o &eacute; v&iacute;nculo empregat&iacute;cio</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Tempor&aacute;rio (Lei 6.019/74)</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						Conta no quadro da empresa de trabalho tempor&aacute;rio</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. Tipos de Defici&ecirc;ncia Reconhecidos</h2>
+		<h3>
+			3.1. Classifica&ccedil;&atilde;o conforme Decreto 3.298/99 e LBI</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Defici&ecirc;ncia</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						CID-10 T&iacute;picos</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>F&iacute;sica</strong></td>
+					<td>
+						Altera&ccedil;&atilde;o completa ou parcial de segmentos do corpo, comprometendo a fun&ccedil;&atilde;o f&iacute;sica</td>
+					<td>
+						G80-G83, Q65-Q79, T87</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Auditiva</strong></td>
+					<td>
+						Perda bilateral, parcial ou total, de 41 dB ou mais</td>
+					<td>
+						H90, H91</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Visual</strong></td>
+					<td>
+						Cegueira, baixa vis&atilde;o ou soma da medida do campo visual &le; 60&deg;</td>
+					<td>
+						H54, H40</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Mental/Intelectual</strong></td>
+					<td>
+						Funcionamento intelectual significativamente abaixo da m&eacute;dia, com limita&ccedil;&otilde;es adaptativas</td>
+					<td>
+						F70-F79</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Transtorno do Espectro Autista (TEA)</strong></td>
+					<td>
+						Considerada PCD para todos os efeitos legais (Lei Berenice Piana 12.764/2012)</td>
+					<td>
+						F84</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&uacute;ltipla</strong></td>
+					<td>
+						Associa&ccedil;&atilde;o de duas ou mais defici&ecirc;ncias</td>
+					<td>
+						Vari&aacute;vel</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Reabilitado da Previd&ecirc;ncia Social</strong></td>
+					<td>
+						Segurado que passou por processo de reabilita&ccedil;&atilde;o profissional no INSS</td>
+					<td>
+						Conforme certificado de reabilita&ccedil;&atilde;o</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			3.2. Documenta&ccedil;&atilde;o Obrigat&oacute;ria</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Trabalhador</th>
+					<th>
+						Documento Exigido</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>PCD</strong></td>
+					<td>
+						<strong>Laudo M&eacute;dico</strong> com CID, descri&ccedil;&atilde;o da defici&ecirc;ncia e compatibilidade com a fun&ccedil;&atilde;o</td>
+					<td>
+						Deve ser emitido por m&eacute;dico do trabalho ou especialista</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Reabilitado INSS</strong></td>
+					<td>
+						<strong>Certificado de Reabilita&ccedil;&atilde;o Profissional</strong> emitido pelo INSS</td>
+					<td>
+						Documento oficial do programa de reabilita&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Avalia&ccedil;&atilde;o Biopsicossocial</strong></td>
+					<td>
+						Equipe multiprofissional (LBI - Lei 13.146/2015)</td>
+					<td>
+						Em fase de regulamenta&ccedil;&atilde;o pelo Poder Executivo</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<strong>Aten&ccedil;&atilde;o:</strong> A LBI (Lei 13.146/2015) alterou o paradigma da defici&ecirc;ncia, passando de um modelo m&eacute;dico para um <strong>modelo biopsicossocial</strong>. A defici&ecirc;ncia n&atilde;o est&aacute; apenas na pessoa, mas na intera&ccedil;&atilde;o com barreiras ambientais. Isso amplia significativamente o rol de pessoas eleg&iacute;veis para fins de cota.</p>
+		<h2>
+			4. Admiss&atilde;o e Direitos do Trabalhador PCD</h2>
+		<h3>
+			4.1. Processo de Admiss&atilde;o</h3>
+		<ul>
+			<li>
+				<strong>Adequa&ccedil;&atilde;o da fun&ccedil;&atilde;o:</strong> A fun&ccedil;&atilde;o deve ser compat&iacute;vel com a capacidade do trabalhador.</li>
+			<li>
+				<strong>Adapta&ccedil;&otilde;es razo&aacute;veis:</strong> A empresa deve fornecer adapta&ccedil;&otilde;es necess&aacute;rias (equipamentos, mobili&aacute;rio, software).</li>
+			<li>
+				<strong>N&atilde;o discrimina&ccedil;&atilde;o:</strong> Veda&ccedil;&atilde;o de qualquer crit&eacute;rio discriminat&oacute;rio no recrutamento e sele&ccedil;&atilde;o.</li>
+			<li>
+				<strong>Canais de recrutamento:</strong> Contrata&ccedil;&atilde;o direta, ag&ecirc;ncias de emprego, INSS, escolas especiais, entidades representativas.</li>
+		</ul>
+		<h3>
+			4.2. Direitos Ison&ocirc;micos</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Direito</th>
+					<th>
+						Aplica&ccedil;&atilde;o ao PCD</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Sal&aacute;rio</strong></td>
+					<td>
+						Igual aos demais empregados na mesma fun&ccedil;&atilde;o</td>
+					<td>
+						Vedada discrimina&ccedil;&atilde;o salarial</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Jornada de trabalho</strong></td>
+					<td>
+						8h di&aacute;rias / 44h semanais (regra geral)</td>
+					<td>
+						Pode ser flex&iacute;vel conforme necessidade (Art. 35, LBI)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias + 1/3</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Direito pleno</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>13&ordm; sal&aacute;rio</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Direito pleno</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS</strong></td>
+					<td>
+						8% (normal)</td>
+					<td>
+						Sem redu&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>INSS</strong></td>
+					<td>
+						Conforme tabela progressiva</td>
+					<td>
+						Sem isen&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Horas extras</strong></td>
+					<td>
+						Permitidas (com adicional)</td>
+					<td>
+						Respeitada a capacidade do trabalhador</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Adicional de insalubridade/periculosidade</strong></td>
+					<td>
+						Sim (se aplic&aacute;vel)</td>
+					<td>
+						Desde que compat&iacute;vel com a defici&ecirc;ncia</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Vale-transporte</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Direito pleno</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Seguro-desemprego</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Regras gerais</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. Rescis&atilde;o do Contrato: A Regra da Substitui&ccedil;&atilde;o Pr&eacute;via</h2>
+		<h3>
+			5.1. O Artigo 93, &sect;1&ordm; da Lei 8.213/91 (Reda&ccedil;&atilde;o da Reforma Trabalhista)</h3>
+		<blockquote>
+			<p>
+				<strong>&quot;&sect; 1&ordm; A dispensa de pessoa com defici&ecirc;ncia ou de benefici&aacute;rio reabilitado da Previd&ecirc;ncia Social ao final de contrato por prazo determinado de mais de 90 (noventa) dias, e a imotivada, no contrato por prazo indeterminado, somente poder&aacute; ocorrer ap&oacute;s a contrata&ccedil;&atilde;o de outro trabalhador com defici&ecirc;ncia ou benefici&aacute;rio reabilitado da Previd&ecirc;ncia Social.&quot;</strong></p>
+			<p>
+				(Reda&ccedil;&atilde;o dada pela Lei n&ordm; 13.467/2017 - Reforma Trabalhista)</p>
+		</blockquote>
+		<h3>
+			5.2. Interpreta&ccedil;&atilde;o T&eacute;cnica Atualizada (P&oacute;s-2017)</h3>
+		<p>
+			A regra da substitui&ccedil;&atilde;o pr&eacute;via <strong>n&atilde;o &eacute; absoluta</strong>. Conforme entendimento consolidado do MTE e da jurisprud&ecirc;ncia:</p>
+		<ul>
+			<li>
+				<strong>Se a empresa permanece acima da cota ap&oacute;s a dispensa:</strong> N&Atilde;O precisa contratar substituto.</li>
+			<li>
+				<strong>Se a dispensa fizer a empresa ficar abaixo da cota:</strong> OBRIGAT&Oacute;RIA a contrata&ccedil;&atilde;o pr&eacute;via de substituto.</li>
+			<li>
+				<strong>Dispensa por justa causa:</strong> N&Atilde;O exige substitui&ccedil;&atilde;o pr&eacute;via.</li>
+			<li>
+				<strong>Pedido de demiss&atilde;o:</strong> N&Atilde;O exige substitui&ccedil;&atilde;o pr&eacute;via.</li>
+			<li>
+				<strong>T&eacute;rmino de contrato por prazo determinado (&gt; 90 dias):</strong> Exige substitui&ccedil;&atilde;o se ficar abaixo da cota.</li>
+			<li>
+				<strong>Experi&ecirc;ncia (&lt; 90 dias):</strong> N&Atilde;O exige substitui&ccedil;&atilde;o pr&eacute;via.</li>
+		</ul>
+		<h3>
+			5.3. Exemplos Pr&aacute;ticos</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Cen&aacute;rio</th>
+					<th>
+						Cota Obrigat&oacute;ria</th>
+					<th>
+						PCDs Atuais</th>
+					<th>
+						Ap&oacute;s Dispensa</th>
+					<th>
+						Exige Substitui&ccedil;&atilde;o?</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Empresa com 100 empregados, 5 PCDs, dispensa 1 PCD</td>
+					<td>
+						2</td>
+					<td>
+						5</td>
+					<td>
+						4</td>
+					<td>
+						<strong>N&Atilde;O</strong> (acima da cota)</td>
+				</tr>
+				<tr>
+					<td>
+						Empresa com 100 empregados, 2 PCDs, dispensa 1 PCD</td>
+					<td>
+						2</td>
+					<td>
+						2</td>
+					<td>
+						1</td>
+					<td>
+						<strong>SIM</strong> (abaixo da cota)</td>
+				</tr>
+				<tr>
+					<td>
+						PCD pede demiss&atilde;o voluntariamente</td>
+					<td>
+						2</td>
+					<td>
+						2</td>
+					<td>
+						1</td>
+					<td>
+						<strong>N&Atilde;O</strong> (pedido de demiss&atilde;o)</td>
+				</tr>
+				<tr>
+					<td>
+						PCD &eacute; dispensado por justa causa</td>
+					<td>
+						2</td>
+					<td>
+						2</td>
+					<td>
+						1</td>
+					<td>
+						<strong>N&Atilde;O</strong> (justa causa)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.4. Multa por Descumprimento da Cota</h3>
+		<p>
+			Conforme <strong>Portaria MTP n&ordm; 3.659/2020</strong> e atualiza&ccedil;&otilde;es subsequentes:</p>
+		<ul>
+			<li>
+				<strong>Valor m&iacute;nimo:</strong> R$ 2.519,31 por PCD n&atilde;o contratado</li>
+			<li>
+				<strong>Valor m&aacute;ximo:</strong> R$ 251.929,36 por PCD n&atilde;o contratado (multiplicado pelo n&uacute;mero de PCDs faltantes)</li>
+			<li>
+				<strong>Reincid&ecirc;ncia:</strong> Multa em dobro</li>
+			<li>
+				<strong>Corre&ccedil;&atilde;o:</strong> Valores atualizados anualmente pelo IPCA-E</li>
+		</ul>
+		<h2>
+			6. Fiscaliza&ccedil;&atilde;o e Autua&ccedil;&atilde;o</h2>
+		<h3>
+			6.1. &Oacute;rg&atilde;os Fiscalizadores</h3>
+		<ul>
+			<li>
+				<strong>Minist&eacute;rio do Trabalho e Emprego (MTE):</strong> Fiscaliza&ccedil;&atilde;o administrativa.</li>
+			<li>
+				<strong>Minist&eacute;rio P&uacute;blico do Trabalho (MPT):</strong> A&ccedil;&otilde;es civis p&uacute;blicas e TACs.</li>
+			<li>
+				<strong>INSS:</strong> Valida&ccedil;&atilde;o de certificados de reabilita&ccedil;&atilde;o.</li>
+		</ul>
+		<h3>
+			6.2. Procedimento de Fiscaliza&ccedil;&atilde;o</h3>
+		<ol>
+			<li>
+				<strong>Notifica&ccedil;&atilde;o:</strong> Auditor fiscal solicita documenta&ccedil;&atilde;o (rela&ccedil;&atilde;o de empregados, laudos, certificados).</li>
+			<li>
+				<strong>An&aacute;lise:</strong> Verifica&ccedil;&atilde;o do cumprimento da cota.</li>
+			<li>
+				<strong>Auto de Infra&ccedil;&atilde;o:</strong> Em caso de descumprimento, com prazo para regulariza&ccedil;&atilde;o.</li>
+			<li>
+				<strong>Multa:</strong> Aplica&ccedil;&atilde;o de multa por PCD n&atilde;o contratado.</li>
+			<li>
+				<strong>Defesa administrativa:</strong> Prazo de 10 dias para apresenta&ccedil;&atilde;o de defesa.</li>
+		</ol>
+		<h2>
+			8. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CF/88 (Arts. 1&ordm;, 3&ordm;, 5&ordm;, 7&ordm;, XXXI):</strong> Princ&iacute;pio da igualdade; proibi&ccedil;&atilde;o de discrimina&ccedil;&atilde;o.</li>
+			<li>
+				<strong>Lei n&ordm; 7.853/1989:</strong> Apoio &agrave;s PCDs e integra&ccedil;&atilde;o social.</li>
+			<li>
+				<strong>Lei n&ordm; 8.213/1991 (Art. 93 e &sect;1&ordm;):</strong> Cotas obrigat&oacute;rias e regra da substitui&ccedil;&atilde;o pr&eacute;via.</li>
+			<li>
+				<strong>Lei n&ordm; 13.146/2015 (LBI):</strong> Lei Brasileira de Inclus&atilde;o; conceito biopsicossocial.</li>
+			<li>
+				<strong>Lei n&ordm; 13.467/2017:</strong> Reforma Trabalhista (nova reda&ccedil;&atilde;o do Art. 93, &sect;1&ordm;).</li>
+			<li>
+				<strong>Decreto n&ordm; 3.298/1999:</strong> Regulamenta a Pol&iacute;tica Nacional para Integra&ccedil;&atilde;o da PCD.</li>
+			<li>
+				<strong>Portaria MTP n&ordm; 3.659/2020:</strong> Valores de multas por descumprimento da cota.</li>
+			<li>
+				<strong>Conven&ccedil;&atilde;o n&ordm; 159 da OIT:</strong> Reabilita&ccedil;&atilde;o profissional e emprego de PCDs.</li>
+		</ul>
+		<h2>
+			9. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Lei 8.213/91 (Art. 93)</td>
+					<td>
+						https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Lei 13.146/2015 (LBI)</td>
+					<td>
+						https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Decreto 3.298/99</td>
+					<td>
+						https://www.planalto.gov.br/ccivil_03/decreto/d3298.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Portaria MTP 3.659/2020 (Multas)</td>
+					<td>
+						https://www.in.gov.br/en/web/dou/-/portaria-n-3.659-de-16-de-dezembro-de-2020-294338820</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Tabela 22 (Tipos de Defici&ecirc;ncia)</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/tabelas</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			14. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>PCD:&nbsp;</strong>Pessoa com Defici&ecirc;ncia. Indiv&iacute;duo com impedimento de longo prazo de natureza f&iacute;sica, mental, intelectual ou sensorial.</dt>
+			<dt>
+				<strong>Reabilitado INSS:&nbsp;</strong>Segurado que passou por processo de reabilita&ccedil;&atilde;o profissional no INSS e recebeu certificado de reabilita&ccedil;&atilde;o.</dt>
+			<dt>
+				<strong>Cota Obrigat&oacute;ria:&nbsp;</strong>Percentual de 2% a 5% dos empregados que devem ser PCDs ou reabilitados, conforme Art. 93 da Lei 8.213/91.</dt>
+			<dt>
+				<strong>Substitui&ccedil;&atilde;o Pr&eacute;via:&nbsp;</strong>Obriga&ccedil;&atilde;o de contratar outro PCD/reabilitado antes de dispensar um PCD, quando a rescis&atilde;o fizer a empresa ficar abaixo da cota.</dt>
+			<dt>
+				<strong>LBI:&nbsp;</strong>Lei Brasileira de Inclus&atilde;o (Lei 13.146/2015). Marco legal que atualizou o conceito de defici&ecirc;ncia para o modelo biopsicossocial.</dt>
+			<dt>
+				<strong>Laudo M&eacute;dico:&nbsp;</strong>Documento emitido por m&eacute;dico que atesta a defici&ecirc;ncia, com CID e descri&ccedil;&atilde;o da limita&ccedil;&atilde;o. Deve ser atualizado periodicamente.</dt>
+			<dt>
+				<strong>Certificado de Reabilita&ccedil;&atilde;o:&nbsp;</strong>Documento oficial emitido pelo INSS ap&oacute;s processo de reabilita&ccedil;&atilde;o profissional.</dt>
+			<dt>
+				<strong>Avalia&ccedil;&atilde;o Biopsicossocial:&nbsp;</strong>Avalia&ccedil;&atilde;o multiprofissional prevista na LBI para caracterizar a defici&ecirc;ncia (em fase de regulamenta&ccedil;&atilde;o).</dt>
+			<dt>
+				<strong>TEA:&nbsp;</strong>Transtorno do Espectro Autista. Considerado defici&ecirc;ncia para todos os efeitos legais (Lei Berenice Piana 12.764/2012).</dt>
+			<dt>
+				<strong>Adapta&ccedil;&otilde;es Razo&aacute;veis:&nbsp;</strong>Modifica&ccedil;&otilde;es e ajustes necess&aacute;rios para garantir que a PCD possa exercer suas fun&ccedil;&otilde;es em igualdade de condi&ccedil;&otilde;es.</dt>
+			<dt>
+				<strong>TAC:&nbsp;</strong>Termo de Ajustamento de Conduta. Acordo firmado com o MPT para regularizar a cota de PCDs, evitando a&ccedil;&atilde;o civil p&uacute;blica.</dt>
+			<dt>
+				<strong>CORDE:&nbsp;</strong>Coordenadoria Nacional para Integra&ccedil;&atilde;o da Pessoa Portadora de Defici&ecirc;ncia.</dt>
+		</dl>
+		<h2>
+			15. Conclus&atilde;o</h2>
+		<p>
+			A contrata&ccedil;&atilde;o de PCDs &eacute; um direito assegurado por lei e um dever social das empresas com 100 ou mais empregados. O cumprimento rigoroso da cota obrigat&oacute;ria n&atilde;o &eacute; apenas uma obriga&ccedil;&atilde;o legal, mas uma oportunidade de <strong>promover a inclus&atilde;o social</strong> e de <strong>evitar autua&ccedil;&otilde;es milion&aacute;rias</strong> do Minist&eacute;rio do Trabalho e do Minist&eacute;rio P&uacute;blico do Trabalho.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar a gest&atilde;o da cota de PCD significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar multas administrativas</strong> (a partir de R$ 2.519,31 por PCD n&atilde;o contratado)</li>
+			<li>
+				<strong>Evitar TACs com o MPT</strong> (que podem ultrapassar R$ 1 milh&atilde;o)</li>
+			<li>
+				<strong>Garantir conformidade com o eSocial</strong> (Tabela 22 de defici&ecirc;ncias)</li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ul>
+		<blockquote>
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas de m&eacute;dio e grande porte, a parametriza&ccedil;&atilde;o do motor da cota de PCD no ERP SaaS &eacute; um dos investimentos de maior retorno. Um sistema que (i) calcula automaticamente a cota obrigat&oacute;ria, (ii) valida documenta&ccedil;&atilde;o de cada PCD, (iii) controla vencimento de laudos, (iv) aplica a regra da substitui&ccedil;&atilde;o pr&eacute;via na rescis&atilde;o, (v) projeta multas potenciais, e (vi) audita isonomia salarial, transforma o contador em um verdadeiro <strong>guardi&atilde;o da conformidade trabalhista e da inclus&atilde;o social</strong>. Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</p>
+		</blockquote>
+
+
+</div>
+
+{% endblock titudos %}

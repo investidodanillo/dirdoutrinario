@@ -1,0 +1,238 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			Trabalho Intermitente</h1>
+            
+		<h4>
+			Lei 13.467/2017 (Art. 452-A CLT), Convoca&ccedil;&atilde;o, Multa de 50%, Provis&otilde;es por Chamada, eSocial (S-1202) e Motor de Gest&atilde;o Completo para ERP SaaS</h4>
+<hr />            <li><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3doc1' %}">1.5.1 - MODELO DE CONTRATO DE TRABALHO INTERMITENTE</a></li>
+<hr />
+            <h2>
+			Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Convoca&ccedil;&atilde;o com anteced&ecirc;ncia &lt;3 dias</strong></td>
+					<td>
+						Bloquear envio de convoca&ccedil;&atilde;o se (data_prestacao - data_atual) &lt; 3 dias.</td>
+					<td>
+						Convoca&ccedil;&atilde;o nula; empregado n&atilde;o obrigado a comparecer.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Resposta do empregado n&atilde;o registrada</strong></td>
+					<td>
+						Job autom&aacute;tico: se sem resposta em T+1 dia &uacute;til, marcar como RECUSA_PRESUMIDA.</td>
+					<td>
+						Presun&ccedil;&atilde;o de aceite indevida; passivo por horas n&atilde;o trabalhadas.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Multa de 50% n&atilde;o calculada</strong></td>
+					<td>
+						Motor deve aplicar multa automaticamente em caso de NAO_COMPARECIMENTO ou CANCELADA_EMPREGADOR.</td>
+					<td>
+						Perda do direito &agrave; indeniza&ccedil;&atilde;o; a&ccedil;&atilde;o trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Provis&otilde;es (f&eacute;rias/13&ordm;) n&atilde;o pagas a cada chamada</strong></td>
+					<td>
+						Motor de folha deve calcular proporcionais a cada presta&ccedil;&atilde;o conclu&iacute;da.</td>
+					<td>
+						Pagamento a menor; passivo trabalhista massivo.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Convoca&ccedil;&atilde;o durante per&iacute;odo de f&eacute;rias</strong></td>
+					<td>
+						Bloquear novas convoca&ccedil;&otilde;es automaticamente durante o gozo de f&eacute;rias.</td>
+					<td>
+						Viola&ccedil;&atilde;o do direito ao descanso; autua&ccedil;&atilde;o do MTE.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Sal&aacute;rio-hora inferior ao piso da categoria</strong></td>
+					<td>
+						Valida&ccedil;&atilde;o autom&aacute;tica: valor_hora &gt;= piso_categoria ou salario_minimo_hora.</td>
+					<td>
+						Diferen&ccedil;as salariais retroativas; multa sindical.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Pagamento ap&oacute;s o &uacute;ltimo dia &uacute;til do m&ecirc;s</strong></td>
+					<td>
+						Alerta de vencimento; bloqueio de novas convoca&ccedil;&otilde;es se inadimplente.</td>
+					<td>
+						Multa do Art. 477, &sect;8&ordm;, CLT (equivalente a 1 sal&aacute;rio).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Prioridade para PCD/filhos &le;4 anos ignorada</strong></td>
+					<td>
+						Algoritmo de prioriza&ccedil;&atilde;o em vagas intermitentes.</td>
+					<td>
+						A&ccedil;&atilde;o trabalhista por discrimina&ccedil;&atilde;o; multa administrativa.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>eSocial S-1202 n&atilde;o transmitido</strong></td>
+					<td>
+						Integra&ccedil;&atilde;o autom&aacute;tica: cada presta&ccedil;&atilde;o gera evento S-1202 (Remunera&ccedil;&atilde;o Intermitente).</td>
+					<td>
+						Rejei&ccedil;&atilde;o do eSocial; travamento da folha.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Canal de convoca&ccedil;&atilde;o sem comprova&ccedil;&atilde;o</strong></td>
+					<td>
+						Exigir log de sistema, print com &quot;visto&quot; ou AR dos Correios.</td>
+					<td>
+						Impossibilidade de provar descumprimento; perda da multa.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			9. Fluxograma Decis&oacute;rio: Ciclo Completo do Intermitente</h2>
+		<pre>
+<code>IN&Iacute;CIO: Necessidade de Presta&ccedil;&atilde;o de Servi&ccedil;o
+│
+├─► 1. Verificar Prioridade (PCD/Filhos &le;4 anos):
+│   │
+│   ├─► H&aacute; empregados priorit&aacute;rios dispon&iacute;veis?
+│   │   ├─► SIM &rarr; Convocar priorit&aacute;rios primeiro
+│   │   └─► N&Atilde;O &rarr; Convocar demais empregados
+│
+├─► 2. Enviar Convoca&ccedil;&atilde;o:
+│   │
+│   ├─► Data de presta&ccedil;&atilde;o &ge; (data_atual + 3 dias)?
+│   │   ├─► SIM &rarr; Prosseguir
+│   │   └─► N&Atilde;O &rarr; BLOQUEAR. Reagendar.
+│   │
+│   └─► Canal: WhatsApp (com &quot;visto&quot;), e-mail, telegrama AR ou app
+│       └─► Registrar log com timestamp
+│
+├─► 3. Aguardar Resposta (1 dia &uacute;til):
+│   │
+│   ├─► Empregado respondeu &quot;ACEITE&quot;?
+│   │   ├─► SIM &rarr; Status = ACEITA. Prosseguir.
+│   │   │
+│   ├─► Empregado respondeu &quot;RECUSA&quot;?
+│   │   ├─► SIM &rarr; Status = RECUSADA. Sem multa. Encerrar.
+│   │   │
+│   └─► Sil&ecirc;ncio ap&oacute;s 1 dia &uacute;til?
+│       └─► SIM &rarr; Status = RECUSA_PRESUMIDA. Sem multa. Encerrar.
+│
+├─► 4. Presta&ccedil;&atilde;o do Servi&ccedil;o:
+│   │
+│   ├─► Empregado compareceu e trabalhou as horas convocadas?
+│   │   ├─► SIM &rarr; Status = CONCLUIDA. Prosseguir para pagamento.
+│   │   │
+│   ├─► Empregado n&atilde;o compareceu sem justa causa?
+│   │   ├─► SIM &rarr; Status = NAO_COMPARECIMENTO
+│   │   │   └─► Aplicar multa de 50% da remunera&ccedil;&atilde;o devida
+│   │   │
+│   └─► Empregador cancelou sem justa causa?
+│       └─► SIM &rarr; Status = CANCELADA_EMPREGADOR
+│           └─► Aplicar multa de 50% da remunera&ccedil;&atilde;o devida
+│
+├─► 5. Calcular Verbas da Chamada (se CONCLUIDA):
+│   │
+│   ├─► Remunera&ccedil;&atilde;o = horas &times; valor_hora
+│   ├─► F&eacute;rias proporcional = remunera&ccedil;&atilde;o / 12
+│   ├─► 1/3 constitucional sobre f&eacute;rias
+│   ├─► 13&ordm; proporcional = remunera&ccedil;&atilde;o / 12
+│   ├─► DSR = (remunera&ccedil;&atilde;o / dias_&uacute;teis) &times; domingos_feriados
+│   └─► Total bruto = soma das verbas
+│
+├─► 6. Efetuar Pagamento:
+│   │
+│   ├─► Prazo: at&eacute; o &uacute;ltimo dia &uacute;til do m&ecirc;s
+│   │   (ou 5&ordm; dia &uacute;til do m&ecirc;s seguinte se presta&ccedil;&atilde;o &gt;1 m&ecirc;s)
+│   │
+│   ├─► Forma: em esp&eacute;cie, diretamente ao empregado
+│   │
+│   └─► Recibo: discriminar cada verba (remunera&ccedil;&atilde;o, f&eacute;rias, 13&ordm;, DSR)
+│
+├─► 7. Recolher Encargos:
+│   │
+│   ├─► INSS: sobre a remunera&ccedil;&atilde;o (tabela progressiva)
+│   ├─► FGTS: 8% sobre a remunera&ccedil;&atilde;o
+│   └─► IRRF: sobre base (remunera&ccedil;&atilde;o - INSS - dependentes)
+│
+├─► 8. Transmitir ao eSocial:
+│   │
+│   ├─► S-2200: Admiss&atilde;o (na contrata&ccedil;&atilde;o inicial)
+│   ├─► S-1202: Remunera&ccedil;&atilde;o Intermitente (a cada chamada)
+│   └─► S-1210: Pagamentos (a cada pagamento)
+│
+├─► 9. Monitorar F&eacute;rias:
+│   │
+│   ├─► A cada 12 meses de trabalho, conceder 30 dias de f&eacute;rias
+│   ├─► Bloquear novas convoca&ccedil;&otilde;es durante o gozo
+│   └─► Permitir fracionamento em at&eacute; 3 per&iacute;odos
+│
+└─► FIM: Ciclo da chamada encerrado. Aguardar pr&oacute;xima convoca&ccedil;&atilde;o.</code></pre>
+		<h2>
+			12. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		
+			<p>
+				O contrato de trabalho intermitente &eacute; uma das modalidades mais complexas do ponto de vista de engenharia de folha. A automa&ccedil;&atilde;o do ciclo completo (convoca&ccedil;&atilde;o &rarr; resposta &rarr; presta&ccedil;&atilde;o &rarr; pagamento &rarr; provis&atilde;o &rarr; multa) &eacute; essencial para evitar passivos trabalhistas e autua&ccedil;&otilde;es do MTE.</p>
+			<p>
+				Para o ERP SaaS, recomenda-se:</p>
+			<ol>
+				<li>
+					<strong>Workflow de convoca&ccedil;&atilde;o:</strong> Bloquear envios com anteced&ecirc;ncia &lt;3 dias; registrar log com timestamp e canal.</li>
+				<li>
+					<strong>Job de resposta:</strong> Se sem resposta em T+1 dia &uacute;til, marcar automaticamente como RECUSA_PRESUMIDA.</li>
+				<li>
+					<strong>Multa autom&aacute;tica:</strong> Calcular 50% da remunera&ccedil;&atilde;o devida em caso de n&atilde;o comparecimento ou cancelamento.</li>
+				<li>
+					<strong>Provis&otilde;es por chamada:</strong> Motor de folha deve calcular f&eacute;rias, 13&ordm;, DSR e adicionais a cada presta&ccedil;&atilde;o.</li>
+				<li>
+					<strong>Bloqueio de f&eacute;rias:</strong> Impedir novas convoca&ccedil;&otilde;es durante o per&iacute;odo de gozo de f&eacute;rias.</li>
+				<li>
+					<strong>Valida&ccedil;&atilde;o de piso:</strong> Garantir que valor_hora &gt;= piso da categoria ou sal&aacute;rio m&iacute;nimo/hora.</li>
+				<li>
+					<strong>Alerta de pagamento:</strong> Notificar se pagamento n&atilde;o efetuado at&eacute; o &uacute;ltimo dia &uacute;til do m&ecirc;s.</li>
+				<li>
+					<strong>Prioriza&ccedil;&atilde;o:</strong> Algoritmo que prioriza PCDs e pais de filhos &le;4 anos em vagas intermitentes.</li>
+				<li>
+					<strong>eSocial integrado:</strong> Transmitir S-1202 automaticamente a cada presta&ccedil;&atilde;o conclu&iacute;da.</li>
+				<li>
+					<strong>Precis&atilde;o decimal:</strong> Usar <code>Decimal</code> do Python com <code>ROUND_HALF_UP</code> apenas no final.</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina a engenharia do trabalho intermitente entrega ao cliente n&atilde;o apenas uma folha correta, mas uma <strong>blindagem contra os passivos mais comuns dessa modalidade</strong>: multas por descumprimento, provisionamentos omitidos e discrimina&ccedil;&atilde;o de grupos protegidos.</p>
+		
+
+
+</div>
+
+{% endblock titudos %}

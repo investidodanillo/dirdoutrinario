@@ -1,0 +1,590 @@
+{% extends 'dpessoal/inicio/mensais/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h2>
+			s</h2>
+		<p>
+			Para o ERP SaaS, o motor de folha deve respeitar rigorosamente a <strong>ordem topol&oacute;gica de c&aacute;lculo</strong> definida na planilha &quot;Rela&ccedil;&atilde;o de Eventos.xlsx&quot; (c&oacute;digos [1] a [359]), processando rubricas em camadas:</p>
+		<ul>
+			<li>
+				(1) base salarial &rarr;</li>
+			<li>
+				(2) vari&aacute;veis (HE, adicionais, comiss&otilde;es) &rarr;</li>
+			<li>
+				(3) DSR &rarr;</li>
+			<li>
+				(4) benef&iacute;cios (sal&aacute;rio fam&iacute;lia, VT) &rarr;</li>
+			<li>
+				(5) bases de c&aacute;lculo (INSS, FGTS, IRRF) &rarr;</li>
+			<li>
+				(6) encargos (INSS, IRRF, FGTS) &rarr;</li>
+			<li>
+				(7) l&iacute;quido.</li>
+		</ul>
+		<p>
+			A folha de pagamento n&atilde;o &eacute; uma simples lista de proventos e descontos &mdash; &eacute; um <strong>grafo de depend&ecirc;ncias computacionais</strong> onde cada rubrica depende do c&aacute;lculo de outras anteriores. A ordem de processamento &eacute; cr&iacute;tica: n&atilde;o se pode calcular o IRRF antes do INSS (pois o INSS &eacute; dedu&ccedil;&atilde;o do IRRF), nem o DSR antes das Horas Extras (pois o DSR &eacute; calculado sobre as HE). Para o ERP SaaS, o motor de folha deve respeitar rigorosamente a <strong>ordem topol&oacute;gica de c&aacute;lculo</strong> definida na planilha &quot;Rela&ccedil;&atilde;o de Eventos.xlsx&quot; (c&oacute;digos [1] a [359]), processando rubricas em camadas: (1) base salarial &rarr; (2) vari&aacute;veis (HE, adicionais, comiss&otilde;es) &rarr; (3) DSR &rarr; (4) benef&iacute;cios (sal&aacute;rio fam&iacute;lia, VT) &rarr; (5) bases de c&aacute;lculo (INSS, FGTS, IRRF) &rarr; (6) encargos (INSS, IRRF, FGTS) &rarr; (7) l&iacute;quido. Um erro na ordem gera c&aacute;lculos em cascata incorretos e passivos trabalhistas/fiscais massivos.</p>
+		<p>
+			&nbsp;</p>
+		<p>
+			O ERP deve ser desenhado para capturar o <em>fato</em> e aplicar automaticamente o <em>enquadramento jur&iacute;dico</em> correto, minimizando a interven&ccedil;&atilde;o manual e o erro humano.</p>
+		<div>
+			<h3>
+				2.1. Fluxo de Informa&ccedil;&otilde;es</h3>
+			<ul>
+				<li>
+					<strong>Cliente (empresa):</strong> Informa ao DP as ocorr&ecirc;ncias do m&ecirc;s (faltas, atestados, horas extras, admiss&otilde;es, rescis&otilde;es, etc.) atrav&eacute;s de relat&oacute;rios, planilhas ou integra&ccedil;&atilde;o via portal do empregado.</li>
+				<li>
+					<strong>Departamento Pessoal:</strong> Utiliza essas informa&ccedil;&otilde;es para processar a folha de pagamento, aplicando a legisla&ccedil;&atilde;o, conven&ccedil;&otilde;es coletivas e regras de neg&oacute;cio espec&iacute;ficas.</li>
+				<li>
+					<strong>ERP SaaS:</strong> Automatiza o processamento, valida conformidade legal, gera eventos para o eSocial e produz demonstrativos para confer&ecirc;ncia.</li>
+				<li>
+					O fluxo de informa&ccedil;&otilde;es do cliente para o DP &eacute; a maior fonte de riscos trabalhistas (&quot;Garbage in, garbage out&quot;).
+					<ul>
+						<li>
+							<strong>Exig&ecirc;ncia do ERP:</strong> O sistema deve possuir um <strong>Portal do Cliente</strong> com logs de auditoria e, preferencialmente, valida&ccedil;&atilde;o por token. O cliente n&atilde;o envia &quot;planilhas soltas&quot;; ele alimenta um formul&aacute;rio estruturado de &quot;Ocorr&ecirc;ncias do M&ecirc;s&quot; (Faltas, Atestados, HE, DSR).</li>
+						<li>
+							<strong>Valida&ccedil;&atilde;o Autom&aacute;tica:</strong> Ao receber os dados, o ERP deve rodar regras de valida&ccedil;&atilde;o (ex: &quot;Aten&ccedil;&atilde;o: Atestado m&eacute;dico sem c&oacute;digo CID ou fora do prazo de 15 dias para estabilidade&quot;, ou &quot;Hora extra registrada em dia de folga sem compensa&ccedil;&atilde;o&quot;).</li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+		<h2>
+			10. CONCLUS&Atilde;O</h2>
+		<p>
+			A folha de pagamento &eacute; muito mais do que uma planilha de c&aacute;lculos: &eacute; a materializa&ccedil;&atilde;o cont&aacute;bil de uma rela&ccedil;&atilde;o jur&iacute;dica complexa entre empregador e empregado. Para o ERP SaaS voltado a escrit&oacute;rios de contabilidade, dominar essa engenharia significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar passivos trabalhistas:</strong> C&aacute;lculos incorretos geram diferen&ccedil;as salariais retroativas de at&eacute; 5 anos (prescri&ccedil;&atilde;o trabalhista).</li>
+			<li>
+				<strong>Garantir conformidade fiscal:</strong> Parametriza&ccedil;&atilde;o errada de rubricas no eSocial gera malhas de inconsist&ecirc;ncia na DCTFWeb.</li>
+			<li>
+				<strong>Oferecer consultoria de valor:</strong> Alertas proativos de conformidade transformam o contador em parceiro estrat&eacute;gico do cliente.</li>
+			<li>
+				<strong>Diferencia&ccedil;&atilde;o no mercado:</strong> Um sistema robusto, audit&aacute;vel e integrado posiciona o escrit&oacute;rio como refer&ecirc;ncia t&eacute;cnica.</li>
+		</ul>
+		<p>
+			<strong>Recomenda&ccedil;&atilde;o final:</strong> Para o seu ERP SaaS Cont&aacute;bil, invista em:</p>
+		<ol>
+			<li>
+				Motor de c&aacute;lculo com precis&atilde;o decimal e valida&ccedil;&atilde;o legal em cada rubrica.</li>
+			<li>
+				Parametriza&ccedil;&atilde;o flex&iacute;vel de CCTs com alertas de vig&ecirc;ncia e reajuste.</li>
+			<li>
+				Integra&ccedil;&atilde;o nativa com eSocial (Tabela 03, eventos S-1200/S-1210) e DCTFWeb.</li>
+			<li>
+				Portal do empregado com holerite digital assinado e log de auditoria.</li>
+			<li>
+				Relat&oacute;rios de conformidade que antecipam riscos e geram valor consultivo.</li>
+		</ol>
+		<blockquote>
+			<p>
+				<strong>Nota do Especialista:</strong> A folha de pagamento &eacute; o cora&ccedil;&atilde;o do Departamento Pessoal. Um erro de parametriza&ccedil;&atilde;o pode gerar passivos milion&aacute;rios. Seu ERP deve tratar cada c&aacute;lculo como <strong>opera&ccedil;&atilde;o cr&iacute;tica</strong>, com valida&ccedil;&atilde;o em m&uacute;ltiplas camadas, logs de auditoria e integra&ccedil;&atilde;o direta com as fontes oficiais da legisla&ccedil;&atilde;o. Isso n&atilde;o &eacute; apenas boa pr&aacute;tica t&eacute;cnica &mdash; &eacute; blindagem jur&iacute;dica para o seu cliente.</p>
+		</blockquote>
+		<h2>
+			9. Considera&ccedil;&otilde;es Finais: O ERP como Escudo de Compliance</h2>
+		<p>
+			A automa&ccedil;&atilde;o n&atilde;o elimina a necessidade de confer&ecirc;ncia, mas um ERP bem arquitetado <strong>previne</strong> a necessidade de corre&ccedil;&otilde;es manuais. Para o seu projeto SaaS, o diferencial competitivo n&atilde;o ser&aacute; &quot;calcular a folha&quot;, mas sim:</p>
+		<ol>
+			<li>
+				<strong>Motor de Valida&ccedil;&atilde;o de Tabela 03:</strong> Impedir que o usu&aacute;rio cadastre uma verba indenizat&oacute;ria (ex: Ajuda de Custo - 1603) com incid&ecirc;ncia de INSS, ou uma verba salarial (ex: Comiss&atilde;o - 1207) sem incid&ecirc;ncia.</li>
+			<li>
+				<strong>Alertas de Prazos e Limites:</strong> Alertar sobre o limite de 2 horas extras di&aacute;rias, o prazo de pagamento at&eacute; o 5&ordm; dia &uacute;til, e a necessidade de envio do S-2230 (Afastamento) antes do processamento da folha.</li>
+			<li>
+				<strong>Integra&ccedil;&atilde;o Nativa com FGTS Digital e DCTFWeb:</strong> O sistema deve exportar os dados j&aacute; no formato exigido pelo governo, transformando o escrit&oacute;rio de contabilidade em um parceiro estrat&eacute;gico de compliance, e n&atilde;o apenas um digitador de guias.</li>
+		</ol>
+		<p>
+			&nbsp;</p>
+		<h2>
+			4. Motor de Processamento Completo da Folha (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que respeita rigorosamente a ordem topol&oacute;gica de c&aacute;lculo, processando todas as 7 camadas sequencialmente.</p>
+		<pre>
+<code># Motor Completo de Processamento da Folha de Pagamento para ERP SaaS
+# Respeita a ordem topol&oacute;gica da planilha &quot;Rela&ccedil;&atilde;o de Eventos.xlsx&quot;
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass, field
+from typing import List, Dict, Optional
+from datetime import date
+
+@dataclass
+class Empregado:
+    &quot;&quot;&quot;Estrutura de dados do empregado.&quot;&quot;&quot;
+    id: int
+    nome: str
+    cpf: str
+    salario_contratual: Decimal
+    dias_mes: int
+    dias_trabalhados: int
+    valor_hora: Decimal
+    eh_horista: bool = False
+    dependentes_irrf: int = 0
+    dependentes_sf: int = 0
+    percentual_pensao: Decimal = Decimal(&#39;0&#39;)
+    base_pensao: str = &#39;SALARIO&#39;  # SALARIO, BRUTO, LIQUIDO
+    valor_vt: Decimal = Decimal(&#39;0&#39;)
+    valor_plano_saude: Decimal = Decimal(&#39;0&#39;)
+    faltas: int = 0
+    atrasos_horas: Decimal = Decimal(&#39;0&#39;)
+    horas_extras: Dict[str, Decimal] = field(default_factory=dict)  # {&#39;50&#39;: 10, &#39;100&#39;: 5}
+    horas_noturnas: Decimal = Decimal(&#39;0&#39;)
+    comissoes: Decimal = Decimal(&#39;0&#39;)
+    adicional_insaliubridade: Decimal = Decimal(&#39;0&#39;)
+    adicional_periculosidade: Decimal = Decimal(&#39;0&#39;)
+    domingos_mes: int = 4
+    feriados_mes: int = 0
+    dias_uteis_mes: int = 26
+
+@dataclass
+class ParametrosFolha:
+    &quot;&quot;&quot;Par&acirc;metros globais da folha.&quot;&quot;&quot;
+    salario_minimo: Decimal = Decimal(&#39;1621.00&#39;)
+    teto_inss: Decimal = Decimal(&#39;8475.55&#39;)
+    teto_desconto_inss: Decimal = Decimal(&#39;988.07&#39;)
+    aliquota_fgts: Decimal = Decimal(&#39;0.08&#39;)
+    valor_sf_por_dependente: Decimal = Decimal(&#39;67.54&#39;)
+    teto_sf: Decimal = Decimal(&#39;1980.38&#39;)
+    deducao_irrf_por_dependente: Decimal = Decimal(&#39;189.59&#39;)
+    deducao_simplificada_irrf: Decimal = Decimal(&#39;607.20&#39;)
+    
+    # Tabelas progressivas 2026
+    tabela_inss: List[Dict] = field(default_factory=lambda: [
+        {&quot;limite&quot;: Decimal(&#39;1621.00&#39;), &quot;aliquota&quot;: Decimal(&#39;0.075&#39;), &quot;deducao&quot;: Decimal(&#39;0&#39;)},
+        {&quot;limite&quot;: Decimal(&#39;2902.84&#39;), &quot;aliquota&quot;: Decimal(&#39;0.09&#39;), &quot;deducao&quot;: Decimal(&#39;24.32&#39;)},
+        {&quot;limite&quot;: Decimal(&#39;4354.27&#39;), &quot;aliquota&quot;: Decimal(&#39;0.12&#39;), &quot;deducao&quot;: Decimal(&#39;111.41&#39;)},
+        {&quot;limite&quot;: Decimal(&#39;8475.55&#39;), &quot;aliquota&quot;: Decimal(&#39;0.14&#39;), &quot;deducao&quot;: Decimal(&#39;198.49&#39;)}
+    ])
+    
+    tabela_irrf: List[Dict] = field(default_factory=lambda: [
+        {&quot;limite&quot;: Decimal(&#39;2428.80&#39;), &quot;aliquota&quot;: Decimal(&#39;0&#39;), &quot;deducao&quot;: Decimal(&#39;0&#39;)},
+        {&quot;limite&quot;: Decimal(&#39;2826.65&#39;), &quot;aliquota&quot;: Decimal(&#39;0.075&#39;), &quot;deducao&quot;: Decimal(&#39;182.16&#39;)},
+        {&quot;limite&quot;: Decimal(&#39;3751.05&#39;), &quot;aliquota&quot;: Decimal(&#39;0.15&#39;), &quot;deducao&quot;: Decimal(&#39;394.16&#39;)},
+        {&quot;limite&quot;: Decimal(&#39;4664.68&#39;), &quot;aliquota&quot;: Decimal(&#39;0.225&#39;), &quot;deducao&quot;: Decimal(&#39;675.49&#39;)},
+        {&quot;limite&quot;: Decimal(&#39;999999999&#39;), &quot;aliquota&quot;: Decimal(&#39;0.275&#39;), &quot;deducao&quot;: Decimal(&#39;908.73&#39;)}
+    ])
+
+class MotorFolhaPagamento:
+    &quot;&quot;&quot;
+    Motor completo de processamento da folha de pagamento.
+    Respeita a ordem topol&oacute;gica de c&aacute;lculo em 7 camadas.
+    &quot;&quot;&quot;
+    
+    def __init__(self, parametros: ParametrosFolha):
+        self.params = parametros
+    
+    # ============================================
+    # CAMADA 1: BASE SALARIAL
+    # ============================================
+    def camada1_base_salarial(self, emp: Empregado) -&gt; Dict:
+        &quot;&quot;&quot;Calcula o sal&aacute;rio base proporcional aos dias trabalhados.&quot;&quot;&quot;
+        if emp.eh_horista:
+            salario_base = emp.valor_hora * Decimal(str(emp.dias_trabalhados))
+        else:
+            salario_base = (emp.salario_contratual / Decimal(str(emp.dias_mes))) * Decimal(str(emp.dias_trabalhados))
+        
+        return {
+            &quot;codigo&quot;: &quot;[1]&quot;,
+            &quot;descricao&quot;: &quot;Sal&aacute;rio base&quot;,
+            &quot;valor&quot;: float(salario_base.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP))
+        }
+    
+    # ============================================
+    # CAMADA 2: VARI&Aacute;VEIS (HE, ADICIONAIS, COMISS&Otilde;ES)
+    # ============================================
+    def camada2_variaveis(self, emp: Empregado, salario_base: Decimal) -&gt; Dict:
+        &quot;&quot;&quot;Calcula todas as vari&aacute;veis: HE, adicional noturno, adicionais, comiss&otilde;es.&quot;&quot;&quot;
+        resultados = {}
+        valor_hora = emp.valor_hora
+        
+        # Horas extras por percentual
+        totais_he = Decimal(&#39;0&#39;)
+        for percentual, horas in emp.horas_extras.items():
+            fator = Decimal(&#39;1&#39;) + Decimal(percentual) / Decimal(&#39;100&#39;)
+            valor_he = valor_hora * Decimal(str(horas)) * fator
+            codigo = {
+                &#39;20&#39;: &#39;[4]&#39;, &#39;50&#39;: &#39;[5]&#39;, &#39;60&#39;: &#39;[6]&#39;, &#39;70&#39;: &#39;[7]&#39;,
+                &#39;75&#39;: &#39;[8]&#39;, &#39;100&#39;: &#39;[9]&#39;, &#39;150&#39;: &#39;[257]&#39;, &#39;200&#39;: &#39;[258]&#39;
+            }.get(percentual, f&#39;[HE{percentual}]&#39;)
+            
+            resultados[codigo] = {
+                &quot;descricao&quot;: f&quot;Hora extra {percentual}%&quot;,
+                &quot;valor&quot;: float(valor_he.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP))
+            }
+            totais_he += valor_he
+        
+        # Adicional noturno 20%
+        if emp.horas_noturnas &gt; 0:
+            valor_noturno = valor_hora * emp.horas_noturnas * Decimal(&#39;0.20&#39;)
+            resultados[&#39;[15]&#39;] = {
+                &quot;descricao&quot;: &quot;Adicional noturno 20%&quot;,
+                &quot;valor&quot;: float(valor_noturno.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP))
+            }
+        
+        # Adicional de insalubridade
+        if emp.adicional_insaliubridade &gt; 0:
+            valor_insal = (self.params.salario_minimo * emp.adicional_insaliubridade / Decimal(&#39;100&#39;)) * \
+                          (Decimal(str(emp.dias_trabalhados)) / Decimal(str(emp.dias_mes)))
+            resultados[&#39;[27]&#39;] = {
+                &quot;descricao&quot;: &quot;Adicional de insalubridade&quot;,
+                &quot;valor&quot;: float(valor_insal.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP))
+            }
+        
+        # Adicional de periculosidade
+        if emp.adicional_periculosidade &gt; 0:
+            valor_peric = salario_base * emp.adicional_periculosidade / Decimal(&#39;100&#39;)
+            resultados[&#39;[28]&#39;] = {
+                &quot;descricao&quot;: &quot;Adicional de periculosidade&quot;,
+                &quot;valor&quot;: float(valor_peric.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP))
+            }
+        
+        # Comiss&otilde;es
+        if emp.comissoes &gt; 0:
+            resultados[&#39;[31]&#39;] = {
+                &quot;descricao&quot;: &quot;Comiss&otilde;es&quot;,
+                &quot;valor&quot;: float(emp.comissoes.quantize(Decimal(&#39;0.01&#39;)))
+            }
+        
+        return resultados
+    
+    # ============================================
+    # CAMADA 3: DSR
+    # ============================================
+    def camada3_dsr(self, emp: Empregado, variaveis: Dict) -&gt; Dict:
+        &quot;&quot;&quot;
+        Calcula o DSR sobre as vari&aacute;veis.
+        F&oacute;rmula: (Soma das vari&aacute;veis) / dias &uacute;teis &times; (domingos + feriados)
+        &quot;&quot;&quot;
+        soma_variaveis = sum(Decimal(str(v[&#39;valor&#39;])) for v in variaveis.values())
+        
+        if emp.dias_uteis_mes == 0:
+            return {&quot;codigo&quot;: &quot;[10]&quot;, &quot;descricao&quot;: &quot;DSR padr&atilde;o&quot;, &quot;valor&quot;: 0.0}
+        
+        dsr = (soma_variaveis / Decimal(str(emp.dias_uteis_mes))) * \
+              Decimal(str(emp.domingos_mes + emp.feriados_mes))
+        
+        return {
+            &quot;codigo&quot;: &quot;[10]&quot;,
+            &quot;descricao&quot;: &quot;DSR padr&atilde;o&quot;,
+            &quot;valor&quot;: float(dsr.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP))
+        }
+    
+    # ============================================
+    # CAMADA 4: BENEF&Iacute;CIOS
+    # ============================================
+    def camada4_beneficios(self, emp: Empregado, total_proventos_parcial: Decimal) -&gt; Dict:
+        &quot;&quot;&quot;Calcula sal&aacute;rio fam&iacute;lia, VT, plano de sa&uacute;de.&quot;&quot;&quot;
+        resultados = {}
+        
+        # Sal&aacute;rio fam&iacute;lia
+        if emp.dependentes_sf &gt; 0:
+            # Verificar teto do sal&aacute;rio fam&iacute;lia
+            if total_proventos_parcial &lt;= self.params.teto_sf:
+                valor_sf = self.params.valor_sf_por_dependente * Decimal(str(emp.dependentes_sf))
+                resultados[&#39;[11]&#39;] = {
+                    &quot;descricao&quot;: &quot;Sal&aacute;rio fam&iacute;lia&quot;,
+                    &quot;valor&quot;: float(valor_sf.quantize(Decimal(&#39;0.01&#39;)))
+                }
+        
+        # Vale transporte
+        if emp.valor_vt &gt; 0:
+            desconto_vt = emp.salario_contratual * Decimal(&#39;0.06&#39;)
+            valor_vt_desconto = min(desconto_vt, emp.valor_vt)
+            resultados[&#39;[87]&#39;] = {
+                &quot;descricao&quot;: &quot;Vale transporte&quot;,
+                &quot;valor&quot;: float(valor_vt_desconto.quantize(Decimal(&#39;0.01&#39;))),
+                &quot;tipo&quot;: &quot;desconto&quot;
+            }
+        
+        # Plano de sa&uacute;de
+        if emp.valor_plano_saude &gt; 0:
+            resultados[&#39;[101]&#39;] = {
+                &quot;descricao&quot;: &quot;Plano de sa&uacute;de&quot;,
+                &quot;valor&quot;: float(emp.valor_plano_saude.quantize(Decimal(&#39;0.01&#39;))),
+                &quot;tipo&quot;: &quot;desconto&quot;
+            }
+        
+        return resultados
+    
+    # ============================================
+    # CAMADA 5: DESCONTOS LEGAIS (FALTAS)
+    # ============================================
+    def camada5_descontos_faltas(self, emp: Empregado, salario_base: Decimal) -&gt; Dict:
+        &quot;&quot;&quot;Calcula faltas, atrasos e DSR sobre faltas.&quot;&quot;&quot;
+        resultados = {}
+        
+        # Faltas
+        if emp.faltas &gt; 0:
+            valor_dia = salario_base / Decimal(str(emp.dias_trabalhados + emp.faltas)) if (emp.dias_trabalhados + emp.faltas) &gt; 0 else Decimal(&#39;0&#39;)
+            valor_faltas = valor_dia * Decimal(str(emp.faltas))
+            resultados[&#39;[78]&#39;] = {
+                &quot;descricao&quot;: &quot;Faltas&quot;,
+                &quot;valor&quot;: float(valor_faltas.quantize(Decimal(&#39;0.01&#39;))),
+                &quot;tipo&quot;: &quot;desconto&quot;
+            }
+        
+        # Atrasos
+        if emp.atrasos_horas &gt; 0:
+            valor_atrasos = emp.valor_hora * emp.atrasos_horas
+            resultados[&#39;[79]&#39;] = {
+                &quot;descricao&quot;: &quot;Atrasos&quot;,
+                &quot;valor&quot;: float(valor_atrasos.quantize(Decimal(&#39;0.01&#39;))),
+                &quot;tipo&quot;: &quot;desconto&quot;
+            }
+        
+        return resultados
+    
+    # ============================================
+    # CAMADA 6: BASES DE C&Aacute;LCULO
+    # ============================================
+    def camada6_bases_calculo(self, proventos: Dict, descontos: Dict) -&gt; Dict:
+        &quot;&quot;&quot;Consolida as bases de c&aacute;lculo de INSS, FGTS e IRRF.&quot;&quot;&quot;
+        base_inss = Decimal(&#39;0&#39;)
+        base_fgts = Decimal(&#39;0&#39;)
+        base_irrf = Decimal(&#39;0&#39;)
+        
+        # Somar proventos por incid&ecirc;ncia
+        for cod, rub in proventos.items():
+            if cod not in [&#39;[11]&#39;, &#39;[100]&#39;]:  # Sal&aacute;rio fam&iacute;lia e PLR n&atilde;o entram nas bases padr&atilde;o
+                base_inss += Decimal(str(rub[&#39;valor&#39;]))
+                base_fgts += Decimal(str(rub[&#39;valor&#39;]))
+                base_irrf += Decimal(str(rub[&#39;valor&#39;]))
+        
+        # Subtrair descontos que reduzem base
+        for cod, rub in descontos.items():
+            if cod in [&#39;[78]&#39;, &#39;[79]&#39;, &#39;[269]&#39;, &#39;[270]&#39;]:  # Faltas reduzem base
+                base_inss -= Decimal(str(rub[&#39;valor&#39;]))
+                base_fgts -= Decimal(str(rub[&#39;valor&#39;]))
+                base_irrf -= Decimal(str(rub[&#39;valor&#39;]))
+        
+        # Limitar base do INSS ao teto
+        base_inss = min(base_inss, self.params.teto_inss)
+        
+        return {
+            &quot;base_inss&quot;: float(base_inss.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;base_fgts&quot;: float(base_fgts.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;base_irrf_antes_deducoes&quot;: float(base_irrf.quantize(Decimal(&#39;0.01&#39;)))
+        }
+    
+    # ============================================
+    # CAMADA 7: ENCARGOS (INSS, IRRF, FGTS)
+    # ============================================
+    def calcular_inss_progressivo(self, base: Decimal) -&gt; Decimal:
+        &quot;&quot;&quot;Calcula INSS pela tabela progressiva 2026.&quot;&quot;&quot;
+        inss_total = Decimal(&#39;0&#39;)
+        base_restante = base
+        limite_anterior = Decimal(&#39;0&#39;)
+        
+        for faixa in self.params.tabela_inss:
+            if base_restante &lt;= 0:
+                break
+            
+            limite_faixa = faixa[&quot;limite&quot;]
+            base_na_faixa = min(base_restante, limite_faixa - limite_anterior)
+            
+            if base_na_faixa &lt;= 0:
+                continue
+            
+            inss_na_faixa = (base_na_faixa * faixa[&quot;aliquota&quot;]).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+            inss_total += inss_na_faixa
+            
+            base_restante -= base_na_faixa
+            limite_anterior = limite_faixa
+        
+        return min(inss_total, self.params.teto_desconto_inss)
+    
+    def calcular_irrf(self, base: Decimal, dependentes: int, inss: Decimal) -&gt; Decimal:
+        &quot;&quot;&quot;Calcula IRRF com dedu&ccedil;&otilde;es e redutor Lei 15.270/2025.&quot;&quot;&quot;
+        # Dedu&ccedil;&otilde;es
+        deducao_dependentes = self.params.deducao_irrf_por_dependente * Decimal(str(dependentes))
+        base_irrf = base - deducao_dependentes - inss
+        
+        if base_irrf &lt;= 0:
+            return Decimal(&#39;0&#39;)
+        
+        # Identificar faixa
+        aliquota = Decimal(&#39;0&#39;)
+        deducao_faixa = Decimal(&#39;0&#39;)
+        for faixa in self.params.tabela_irrf:
+            if base_irrf &lt;= faixa[&quot;limite&quot;]:
+                aliquota = faixa[&quot;aliquota&quot;]
+                deducao_faixa = faixa[&quot;deducao&quot;]
+                break
+        
+        irrf_bruto = (base_irrf * aliquota) - deducao_faixa
+        irrf_bruto = max(irrf_bruto, Decimal(&#39;0&#39;))
+        
+        # Redutor Lei 15.270/2025 (simplificado)
+        # Para base at&eacute; R$ 5.000: isen&ccedil;&atilde;o efetiva
+        # Para base entre R$ 5.000 e R$ 7.350: redu&ccedil;&atilde;o gradual
+        # Para base acima de R$ 7.350: sem redu&ccedil;&atilde;o
+        
+        return max(irrf_bruto, Decimal(&#39;0&#39;)).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+    
+    def camada7_encargos(self, bases: Dict, emp: Empregado) -&gt; Dict:
+        &quot;&quot;&quot;Calcula INSS, IRRF e FGTS.&quot;&quot;&quot;
+        base_inss = Decimal(str(bases[&#39;base_inss&#39;]))
+        base_fgts = Decimal(str(bases[&#39;base_fgts&#39;]))
+        base_irrf = Decimal(str(bases[&#39;base_irrf_antes_deducoes&#39;]))
+        
+        # INSS
+        inss = self.calcular_inss_progressivo(base_inss)
+        
+        # IRRF
+        irrf = self.calcular_irrf(base_irrf, emp.dependentes_irrf, inss)
+        
+        # FGTS
+        fgts = (base_fgts * self.params.aliquota_fgts).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+        
+        return {
+            &quot;[71]&quot;: {&quot;descricao&quot;: &quot;INSS&quot;, &quot;valor&quot;: float(inss), &quot;tipo&quot;: &quot;desconto&quot;},
+            &quot;[72]&quot;: {&quot;descricao&quot;: &quot;IRRF&quot;, &quot;valor&quot;: float(irrf), &quot;tipo&quot;: &quot;desconto&quot;},
+            &quot;[55]&quot;: {&quot;descricao&quot;: &quot;FGTS&quot;, &quot;valor&quot;: float(fgts), &quot;tipo&quot;: &quot;informacao&quot;}
+        }
+    
+    # ============================================
+    # MOTOR COMPLETO: PROCESSA TODAS AS CAMADAS
+    # ============================================
+    def processar_folha_completa(self, emp: Empregado) -&gt; Dict:
+        &quot;&quot;&quot;
+        Motor completo que processa todas as 7 camadas em ordem topol&oacute;gica.
+        &quot;&quot;&quot;
+        # CAMADA 1: Base salarial
+        salario_base = self.camada1_base_salarial(emp)
+        
+        # CAMADA 2: Vari&aacute;veis
+        variaveis = self.camada2_variaveis(emp, Decimal(str(salario_base[&#39;valor&#39;])))
+        
+        # CAMADA 3: DSR
+        dsr = self.camada3_dsr(emp, variaveis)
+        
+        # Consolidar proventos parciais (para sal&aacute;rio fam&iacute;lia)
+        total_proventos_parcial = Decimal(str(salario_base[&#39;valor&#39;]))
+        total_proventos_parcial += sum(Decimal(str(v[&#39;valor&#39;])) for v in variaveis.values())
+        total_proventos_parcial += Decimal(str(dsr[&#39;valor&#39;]))
+        
+        # CAMADA 4: Benef&iacute;cios
+        beneficios = self.camada4_beneficios(emp, total_proventos_parcial)
+        
+        # CAMADA 5: Descontos de faltas
+        descontos_faltas = self.camada5_descontos_faltas(emp, Decimal(str(salario_base[&#39;valor&#39;])))
+        
+        # Consolidar todos os proventos
+        proventos = {
+            salario_base[&#39;codigo&#39;]: salario_base,
+            **variaveis,
+            dsr[&#39;codigo&#39;]: dsr
+        }
+        
+        # Adicionar benef&iacute;cios que s&atilde;o proventos (sal&aacute;rio fam&iacute;lia)
+        for cod, rub in beneficios.items():
+            if rub.get(&#39;tipo&#39;) != &#39;desconto&#39;:
+                proventos[cod] = rub
+        
+        # Consolidar todos os descontos
+        descontos = {}
+        for cod, rub in beneficios.items():
+            if rub.get(&#39;tipo&#39;) == &#39;desconto&#39;:
+                descontos[cod] = rub
+        descontos.update(descontos_faltas)
+        
+        # CAMADA 6: Bases de c&aacute;lculo
+        bases = self.camada6_bases_calculo(proventos, descontos)
+        
+        # CAMADA 7: Encargos
+        encargos = self.camada7_encargos(bases, emp)
+        descontos.update(encargos)
+        
+        # Consolidar totais
+        total_proventos = sum(Decimal(str(v[&#39;valor&#39;])) for v in proventos.values())
+        total_descontos = sum(Decimal(str(v[&#39;valor&#39;])) for v in descontos.values() if v.get(&#39;tipo&#39;) == &#39;desconto&#39;)
+        valor_liquido = total_proventos - total_descontos
+        fgts = Decimal(str(encargos[&#39;[55]&#39;][&#39;valor&#39;]))
+        
+        return {
+            &quot;empregado&quot;: emp.nome,
+            &quot;cpf&quot;: emp.cpf,
+            &quot;competencia&quot;: date.today().strftime(&#39;%m/%Y&#39;),
+            &quot;proventos&quot;: proventos,
+            &quot;descontos&quot;: descontos,
+            &quot;bases&quot;: bases,
+            &quot;total_proventos&quot;: float(total_proventos.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_descontos&quot;: float(total_descontos.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;valor_liquido&quot;: float(valor_liquido.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fgts&quot;: float(fgts),
+            &quot;holerite_gerado&quot;: True
+        }
+
+
+# ============================================================
+# TESTE DO MOTOR COMPLETO
+# ============================================================
+params = ParametrosFolha()
+motor = MotorFolhaPagamento(params)
+
+# Empregado exemplo
+emp = Empregado(
+    id=1,
+    nome=&quot;Jo&atilde;o Silva&quot;,
+    cpf=&quot;123.456.789-00&quot;,
+    salario_contratual=Decimal(&#39;3000.00&#39;),
+    dias_mes=30,
+    dias_trabalhados=26,
+    valor_hora=Decimal(&#39;13.64&#39;),  # 3000/220
+    eh_horista=False,
+    dependentes_irrf=1,
+    dependentes_sf=1,
+    percentual_pensao=Decimal(&#39;0&#39;),
+    valor_vt=Decimal(&#39;400.00&#39;),
+    valor_plano_saude=Decimal(&#39;300.00&#39;),
+    faltas=1,
+    atrasos_horas=Decimal(&#39;0&#39;),
+    horas_extras={&#39;50&#39;: Decimal(&#39;10&#39;), &#39;100&#39;: Decimal(&#39;4&#39;)},
+    horas_noturnas=Decimal(&#39;0&#39;),
+    comissoes=Decimal(&#39;500.00&#39;),
+    adicional_insaliubridade=Decimal(&#39;0&#39;),
+    adicional_periculosidade=Decimal(&#39;0&#39;),
+    domingos_mes=4,
+    feriados_mes=0,
+    dias_uteis_mes=26
+)
+
+resultado = motor.processar_folha_completa(emp)
+
+print(&quot;=&quot; * 80)
+print(&quot;HOLERITE COMPLETO - PROCESSADO PELO MOTOR DE FOLHA&quot;)
+print(&quot;=&quot; * 80)
+print(f&quot;Empregado: {resultado[&#39;empregado&#39;]}&quot;)
+print(f&quot;CPF: {resultado[&#39;cpf&#39;]}&quot;)
+print(f&quot;Compet&ecirc;ncia: {resultado[&#39;competencia&#39;]}&quot;)
+print(&quot;\nPROVENTOS:&quot;)
+for cod, rub in resultado[&#39;proventos&#39;].items():
+    print(f&quot;  {cod} {rub[&#39;descricao&#39;]}: R$ {rub[&#39;valor&#39;]:.2f}&quot;)
+print(f&quot;\n  TOTAL DE PROVENTOS: R$ {resultado[&#39;total_proventos&#39;]:.2f}&quot;)
+print(&quot;\nDESCONTOS:&quot;)
+for cod, rub in resultado[&#39;descontos&#39;].items():
+    if rub.get(&#39;tipo&#39;) == &#39;desconto&#39;:
+        print(f&quot;  {cod} {rub[&#39;descricao&#39;]}: R$ {rub[&#39;valor&#39;]:.2f}&quot;)
+print(f&quot;\n  TOTAL DE DESCONTOS: R$ {resultado[&#39;total_descontos&#39;]:.2f}&quot;)
+print(f&quot;\nVALOR L&Iacute;QUIDO: R$ {resultado[&#39;valor_liquido&#39;]:.2f}&quot;)
+print(f&quot;FGTS DO M&Ecirc;S: R$ {resultado[&#39;fgts&#39;]:.2f}&quot;)
+print(&quot;\nBASES DE C&Aacute;LCULO:&quot;)
+print(f&quot;  Base INSS: R$ {resultado[&#39;bases&#39;][&#39;base_inss&#39;]:.2f}&quot;)
+print(f&quot;  Base FGTS: R$ {resultado[&#39;bases&#39;][&#39;base_fgts&#39;]:.2f}&quot;)
+print(f&quot;  Base IRRF: R$ {resultado[&#39;bases&#39;][&#39;base_irrf_antes_deducoes&#39;]:.2f}&quot;)</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

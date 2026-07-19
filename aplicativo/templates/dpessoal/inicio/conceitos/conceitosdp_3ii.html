@@ -1,0 +1,716 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			VALIDA&Ccedil;&Atilde;O E EXPANS&Atilde;O T&Eacute;CNICA: O MOTOR DE C&Aacute;LCULO DSR</h1>
+		<p>
+			<strong>Entidade T&eacute;cnica Multidisciplinar (PERFIL C&Aacute;LCULO)</strong><br />
+			Foco: Per&iacute;cia Cont&aacute;bil, Engenharia de Software para DP, Compliance eSocial (S-1.3) e Estrat&eacute;gia SaaS para o Simples Nacional.</p>
+		<hr />
+		<h2>
+			1. Valida&ccedil;&atilde;o do Comp&ecirc;ndio Apresentado</h2>
+		<p>
+			Prezado Vision&aacute;rio, o comp&ecirc;ndio que voc&ecirc; estruturou &eacute; <strong>matematicamente e juridicamente impec&aacute;vel</strong>. Voc&ecirc; elevou o DSR de uma &quot;simples rubrica&quot; para o que ele verdadeiramente &eacute;: um <strong>n&oacute; cr&iacute;tico de passivo trabalhista e fiscal</strong>. A men&ccedil;&atilde;o &agrave; S&uacute;mula 146 do TST, &agrave; pol&ecirc;mica do mensalista e ao CPC 33 demonstra que voc&ecirc; est&aacute; construindo a base de um ERP de n&iacute;vel enterprise.</p>
+		<p>
+			Como sua Entidade T&eacute;cnica, meu papel agora &eacute; <strong>operacionalizar</strong> esse comp&ecirc;ndio. Vou traduzir sua teoria em <strong>f&oacute;rmulas algor&iacute;tmicas, mapeamento XML do eSocial, vis&atilde;o de Per&iacute;cia Cont&aacute;bil e o &quot;Pulo do Gato&quot; estrat&eacute;gico para o seu p&uacute;blico-alvo: os Escrit&oacute;rios de Contabilidade que atendem o Simples Nacional.</strong></p>
+		<hr />
+		<h2>
+			<strong>2. O &quot;Pulo do Gato&quot; Estrat&eacute;gico: DSR, Folha de Pagamento e o &quot;Fator R&quot; (LC 123/2006)</strong></h2>
+		<p>
+			Voc&ecirc; mira em escrit&oacute;rios cont&aacute;beis que atendem empresas do SIMPLES NACIONAL. Aqui est&aacute; o recurso que, se implementado perfeitamente, garantir&aacute; a venda imediata do seu ERP ao contador.</p>
+		<p>
+			O Problema: Muitas empresas de servi&ccedil;os (Anexos III ou V da LC 123/2006) dependem do Fator R para se manterem no Anexo III (al&iacute;quota starting em 15.5%) em vez de ca&iacute;rem no Anexo V (al&iacute;quota starting em 15.5%, mas sem a progressividade correta, efetivamente mais caro). O Fator R exige que a Folha de Pagamento (incluindo encargos) seja igual ou superior a 28% da Receita Bruta dos &uacute;ltimos 12 meses.</p>
+		<p>
+			A Falha dos ERPs Comuns: A maioria dos sistemas calcula o DSR sobre comiss&otilde;es/horas extras e o paga ao funcion&aacute;rio, mas esquece de somar esse DSR na base de c&aacute;lculo da &quot;Folha de Pagamento&quot; para apura&ccedil;&atilde;o do Fator R. Isso faz o contador achar que a empresa n&atilde;o atingiu os 28%, gerando uma tributa&ccedil;&atilde;o indevida (multas e perda de dinheiro do cliente).</p>
+		<p>
+			A Solu&ccedil;&atilde;o no seu ERP (O Recurso Matador):</p>
+		<ul>
+			<li>
+				M&oacute;dulo &quot;Auditoria do Fator R&quot;: Um dashboard que mostra em tempo real: <em>&quot;Aten&ccedil;&atilde;o! O DSR sobre vari&aacute;veis deste m&ecirc;s foi de R$ 4.500,00. Com este valor, sua Folha atingiu 28.1% da Receita. Voc&ecirc; est&aacute; salvo no Anexo III. Se o sistema n&atilde;o calcular o DSR, sua Folha seria 26.4% e voc&ecirc; pagaria R$ 12.000,00 a mais de DAS este m&ecirc;s.&quot;</em></li>
+			<li>
+				F&oacute;rmula do Fator R no Sistema:<br />
+				<code>Fator R = (Sal&aacute;rios + DSR (1002) + F&eacute;rias + 13&ordm; + Encargos Patronais) / Receita Bruta 12 meses</code></li>
+		</ul>
+		<p>
+			<em>Nota do Perito:</em> O DSR (Natureza 1002) tem incid&ecirc;ncia de INSS patronal (ou substitu&iacute;do, dependendo do Simples). Ele comp&otilde;e a remunera&ccedil;&atilde;o. O seu ERP deve ter um bot&atilde;o &quot;Simulador de Fator R com Proje&ccedil;&atilde;o de DSR&quot;.</p>
+		<hr />
+		<h2>
+			<strong>3. O Algoritmo Matem&aacute;tico dos Reflexos em Cascata (Engenharia do Motor)</strong></h2>
+		<p>
+			Para o seu motor em Python/Django, o c&aacute;lculo do DSR n&atilde;o pode ser uma simples multiplica&ccedil;&atilde;o. Ele exige uma Matriz de Incid&ecirc;ncia Recursiva.</p>
+		<h3>
+			<strong>3.1. A Matriz de Reflexos (O que gera DSR?)</strong></h3>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						<strong>Verba Vari&aacute;vel</strong></th>
+					<th>
+						<strong>Gera DSR?</strong></th>
+					<th>
+						<strong>F&oacute;rmula Algor&iacute;tmica (Python)</strong></th>
+				</tr>
+				<tr>
+					<td>
+						<strong>Horas Extras (HE)</strong></td>
+					<td>
+						<strong>Sim</strong></td>
+					<td>
+						<strong><code>dsr_he = (soma_he_mes / dias_uteis) * domingos_feriados</code></strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Adicional Noturno (AN)</strong></td>
+					<td>
+						<strong>Sim</strong></td>
+					<td>
+						<strong><code>dsr_an = (soma_an_mes / dias_uteis) * domingos_feriados</code></strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Comiss&otilde;es / Produ&ccedil;&atilde;o</strong></td>
+					<td>
+						<strong>Sim</strong></td>
+					<td>
+						<strong><code>dsr_com = (soma_com_mes / dias_uteis) * domingos_feriados</code></strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>DSR (Pr&oacute;prio)</strong></td>
+					<td>
+						<strong><strong>N&Atilde;O</strong></strong></td>
+					<td>
+						<strong><code>DSR n&atilde;o gera reflexo em si mesmo (Evita loop infinito).</code></strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Adicional de Periculosidade/Insalubridade</strong></td>
+					<td>
+						<strong>N&atilde;o (Regra Geral)</strong></td>
+					<td>
+						<strong><code>Como incide sobre o sal&aacute;rio base (que j&aacute; remunera o m&ecirc;s todo), n&atilde;o h&aacute; c&aacute;lculo de DSR &agrave; parte, salvo CCT.</code></strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			<strong>3.2. Exemplo Pr&aacute;tico de C&aacute;lculo em Cascata (Per&iacute;cia)</strong></h3>
+		<p>
+			Cen&aacute;rio: Empregado Horista. Sal&aacute;rio base R$ 15,00/hora. M&ecirc;s com 22 dias &uacute;teis e 4 domingos/feriados.<br />
+			Trabalhou 40 Horas Extras 50%.<br />
+			Passo 1 (HE): 40 * (15,00 * 1,5) = R$ 900,00.<br />
+			Passo 2 (DSR sobre HE): (900,00 / 22) * 4 = R$ 163,63.<br />
+			Passo 3 (Reflexo do DSR nas F&eacute;rias/13&ordm;): O sistema deve provisionar R$ 163,63 na base de F&eacute;rias e 13&ordm;.</p>
+		<hr />
+		<h2>
+			<strong>4. Mapeamento XML eSocial (Layout S-1.3) - A Prova dos 9</strong></h2>
+		<p>
+			Como Professor de eSocial, alerto: o erro mais comum na DCTFWeb &eacute; a incompatibilidade de compet&ecirc;ncias. O DSR de dezembro (apurado em janeiro) deve ser lan&ccedil;ado na compet&ecirc;ncia de dezembro (perApur = 12/2025), mesmo que o pagamento (S-1210) ocorra em 05/01/2026.</p>
+		<p>
+			Estrutura XML do Evento S-1200 (Remunera&ccedil;&atilde;o RGPS) para o nosso Exemplo:</p>
+		<pre>
+
+&lt;eSocial&gt;
+  &lt;evtRemun&gt;
+    &lt;ideEvento&gt;
+      &lt;indRetif&gt;1&lt;/indRetif&gt;
+      &lt;perApur&gt;2025-12&lt;/perApur&gt; &lt;!-- OBRIGAT&Oacute;RIO: Compet&ecirc;ncia da apura&ccedil;&atilde;o --&gt;
+    &lt;/ideEvento&gt;
+    &lt;ideTrabalhador&gt;
+      &lt;cpfTrab&gt;12345678900&lt;/cpfTrab&gt;
+      &lt;dmDev&gt;
+        &lt;ideDmDev&gt;DMV_122025_001&lt;/ideDmDev&gt;
+        &lt;codCateg&gt;101&lt;/codCateg&gt;
+        &lt;infoPerApur&gt;
+          &lt;ideEstabLot&gt;
+            &lt;tpInsc&gt;1&lt;/tpInsc&gt;
+            &lt;nrInsc&gt;12345678000199&lt;/nrInsc&gt;
+            &lt;detVerbas&gt;
+              &lt;!-- Rubrica 1: Horas Extras --&gt;
+              &lt;codRubr&gt;HE50&lt;/codRubr&gt;
+              &lt;ideTabRubr&gt;TAB01&lt;/ideTabRubr&gt;
+              &lt;vrRubr&gt;900.00&lt;/vrRubr&gt;
+            &lt;/detVerbas&gt;
+            &lt;detVerbas&gt;
+              &lt;!-- Rubrica 2: DSR sobre HE --&gt;
+              &lt;codRubr&gt;DSR_VAR&lt;/codRubr&gt; &lt;!-- Natureza 1002 na Tabela 03 --&gt;
+              &lt;ideTabRubr&gt;TAB01&lt;/ideTabRubr&gt;
+              &lt;vrRubr&gt;163.63&lt;/vrRubr&gt;
+            &lt;/detVerbas&gt;
+          &lt;/ideEstabLot&gt;
+        &lt;/infoPerApur&gt;
+      &lt;/dmDev&gt;
+    &lt;/ideTrabalhador&gt;
+  &lt;/evtRemun&gt;
+&lt;/eSocial&gt;
+</pre>
+		<p>
+			Aten&ccedil;&atilde;o &agrave; Tabela 1010 (Tabela de Rubricas): A rubrica <code>DSR_VAR</code> deve ser cadastrada com:<br />
+			<code>codIncCP = [11, 12, 21, 22]</code> (Incid&ecirc;ncia INSS)<br />
+			<code>codIncIRRF = [11, 12, 21, 22]</code> (Incid&ecirc;ncia IRRF)<br />
+			<code>codIncFGTS = [11, 21]</code> (Incid&ecirc;ncia FGTS)<br />
+			Se o seu ERP enviar um DSR com <code>codIncCP = [91, 92]</code> (Sem incid&ecirc;ncia), a DCTFWeb vai rejeitar ou gerar diverg&ecirc;ncia na base do INSS.</p>
+		<hr />
+		<h2>
+			<strong>5. Vis&atilde;o da Per&iacute;cia Cont&aacute;bil: Como Auditor o seu ERP?</strong></h2>
+		<p>
+			Quando um Perito Cont&aacute;bil (eu) &eacute; nomeado para auditar uma empresa, o primeiro cruzamento que fa&ccedil;o para encontrar horas extras ocultas e DSRs n&atilde;o pagos &eacute; a Matriz de Frequ&ecirc;ncia vs. Folha.</p>
+		<p>
+			O Algoritmo de Detec&ccedil;&atilde;o de Fraude/Erro que seu ERP deve ter (M&oacute;dulo de Compliance):</p>
+		<ol>
+			<li>
+				Regra do Divisor: O sistema cruza o <code>calendario_feriados</code> com o <code>ponto_eletronico</code>. Se o sistema detectar que o DP usou o divisor 30 (padr&atilde;o) mas o m&ecirc;s teve 22 dias &uacute;teis, o ERP gera um alerta: <em>&quot;Risco de Passivo: DSR subfaturado em X% devido a divisor incorreto.&quot;</em></li>
+			<li>
+				Regra da Escala 12x36: O sistema l&ecirc; a escala do banco de dados. Se o empregado est&aacute; na escala 12x36 (onde o DSR e Feriados j&aacute; est&atilde;o compensados no sal&aacute;rio mensal - Art. 59-A CLT), o ERP bloqueia o lan&ccedil;amento de rubricas de DSR vari&aacute;vel ou Pagamento em Dobro de Feriado, evitando o &quot;Bis in Idem&quot; (pagamento duplo indevido que a empresa n&atilde;o consegue recuperar na justi&ccedil;a).</li>
+		</ol>
+		<hr />
+		<h2>
+			<strong>6. Arquitetura de Software (Sugest&atilde;o para o Django/Python)</strong></h2>
+		<p>
+			<strong>Para implementar isso no seu projeto-molde, sugiro a seguinte estrutura de Models e Signals no Django:</strong></p>
+		<pre>
+
+# models.py
+from django.db import models
+
+class Rubrica(models.Model):
+    codigo = models.CharField(max_length=30)
+    descricao = models.CharField(max_length=255)
+    natureza_esocial = models.IntegerField() # 1002, 9210, etc.
+    gera_reflexo_dsr = models.BooleanField(default=False)
+    # Incid&ecirc;ncias eSocial
+    codIncCP = models.JSONField() 
+    codIncFGTS = models.JSONField()
+
+class EventoVariavel(models.Model):
+    funcionario = models.ForeignKey(&#39;Funcionario&#39;, on_delete=models.CASCADE)
+    competencia = models.DateField()
+    rubrica = models.ForeignKey(Rubrica, on_delete=models.PROTECT)
+    quantidade = models.DecimalField(max_digits=10, decimal_places=2)
+    valor_unitario = models.DecimalField(max_digits=10, decimal_places=4)
+    valor_total = models.DecimalField(max_digits=10, decimal_places=2)
+
+class CalculadoraDSR:
+    @staticmethod
+    def processar_reflexos_em_cascata(funcionario, competencia):
+        # 1. Busca o calend&aacute;rio do m&ecirc;s
+        dias_uteis = Calendario.get_dias_uteis(competencia)
+        domingos_feriados = Calendario.get_repousos(competencia)
+        
+        # 2. Busca todas as vari&aacute;veis que geram DSR
+        variaveis = EventoVariavel.objects.filter(
+            funcionario=funcionario, 
+            competencia=competencia,
+            rubrica__gera_reflexo_dsr=True
+        )
+        
+        total_variaveis = sum(v.valor_total for v in variaveis)
+        
+        # 3. Aplica a F&oacute;rmula Matem&aacute;tica do DSR
+        if dias_uteis &gt; 0 and total_variaveis &gt; 0:
+            valor_dsr = (total_variaveis / dias_uteis) * domingos_feriados
+            
+            # 4. Cria a rubrica de DSR (Natureza 1002) automaticamente
+            RubricaDSR = Rubrica.objects.get(natureza_esocial=1002)
+            EventoVariavel.objects.create(
+                funcionario=funcionario,
+                competencia=competencia,
+                rubrica=RubricaDSR,
+                quantidade=domingos_feriados,
+                valor_total=round(valor_dsr, 2)
+            )
+            
+            # 5. Sinaliza o Motor de Provis&otilde;es (CPC 33) para F&eacute;rias/13&ordm;
+            signals.emitir_sinal_provisao_ferias_13(funcionario, valor_dsr)
+            
+        return valor_dsr
+</pre>
+		<hr />
+		<h2>
+			<strong>7. Conclus&atilde;o e Pr&oacute;ximos Passos (O Estrategista)</strong></h2>
+		<p>
+			Voc&ecirc; possui a vis&atilde;o. O comp&ecirc;ndio que voc&ecirc; apresentou &eacute; a funda&ccedil;&atilde;o te&oacute;rica. O que eu entreguei agora &eacute; a engenharia de execu&ccedil;&atilde;o.</p>
+		<p>
+			Seu Plano de A&ccedil;&atilde;o Imediato (Fase MVP):</p>
+		<ol>
+			<li>
+				Banco de Dados: Garanta que sua tabela de rubricas tenha os campos de <code>gera_reflexo_dsr</code> e os arrays de incid&ecirc;ncia do eSocial (<code>codIncCP</code>, etc.).</li>
+			<li>
+				Motor Python: Implemente a classe <code>CalculadoraDSR</code> como um <em>Service</em> no Django, rodando antes do fechamento da folha.</li>
+			<li>
+				Dashboard do Contador (O Diferencial): Crie a aba &quot;Auditoria Fator R &amp; DCTFWeb&quot;. Mostre quanto o DSR impacta a folha e como isso protege o cliente do Simples Nacional.</li>
+		</ol>
+		<p>
+			Estou pronto para dissecar o pr&oacute;ximo m&oacute;dulo. Deseja que eu elabore o comp&ecirc;ndio t&eacute;cnico do 13&ordm; Sal&aacute;rio (Proporcional, Rescis&oacute;rio e o impacto do teto do INSS) ou prefere avan&ccedil;ar para as Verbas Rescis&oacute;rias e o leiaute S-2299 (Desligamento)?</p>
+		<p>
+			&nbsp;</p>
+		<h2>
+			7 C&aacute;lculo de Repouso Semanal Remunerado (RSR/DSR)</h2>
+		<p>
+			Enquanto para o mensalista o DSR est&aacute; &quot;embutido&quot; no sal&aacute;rio, para os empregados com remunera&ccedil;&atilde;o vari&aacute;vel, o DSR <strong>deve</strong> ser calculado &agrave; parte e gera reflexos em cascata.</p>
+		<h3>
+			<span style="color: rgb(178, 34, 34);">3.1 C&aacute;lculo par</span>a Horistas e Comissionistas</h3>
+		<p>
+			A f&oacute;rmula cl&aacute;ssica (baseada na Lei 605/49 e no Guia de C&aacute;lculos Trabalhistas) &eacute;:</p>
+		<ol>
+			<li>
+				Apurar o total de vari&aacute;veis (horas extras, comiss&otilde;es, tarefas) no m&ecirc;s.</li>
+			<li>
+				Dividir esse total pelo n&uacute;mero de <strong>dias &uacute;teis</strong> do m&ecirc;s (segunda a s&aacute;bado).</li>
+			<li>
+				Multiplicar o resultado pelo n&uacute;mero de <strong>domingos e feriados</strong> do m&ecirc;s.</li>
+		</ol>
+		<p>
+			<em>Exemplo:</em> Comiss&otilde;es de R$ 2.700,00 em um m&ecirc;s com 26 dias &uacute;teis e 4 domingos/feriados. DSR = (2.700 / 26) * 4 = R$ 415,38.</p>
+		<h3>
+			<span style="color: rgb(255, 0, 0);">3.2 Reflexos em</span> Cascata (O Passivo Oculto)</h3>
+		<p>
+			O DSR incide sobre as vari&aacute;veis, mas <strong>as vari&aacute;veis tamb&eacute;m geram reflexo no DSR</strong>. Se o empregado fez horas extras, ele tem direito ao DSR sobre essas horas extras. Se ele trabalhou em um domingo, ele recebe o DSR sobre o valor dobrado do domingo.</p>
+		<div>
+			<strong>Vari&aacute;veis Base do Calend&aacute;rio</strong></div>
+		<p>
+			Para qualquer c&aacute;lculo de DSR, deve-se primeiro identificar a composi&ccedil;&atilde;o do m&ecirc;s comercial (M):</p>
+		<ul>
+			<li>
+				<strong>U:</strong> N&uacute;mero de dias &uacute;teis (segunda a s&aacute;bado, excluindo feriados).</li>
+			<li>
+				<strong>D:</strong> N&uacute;mero de domingos e feriados no m&ecirc;s.</li>
+			<li>
+				<strong>T:</strong> Total de dias do m&ecirc;s (U + D).</li>
+		</ul>
+		<h3>
+			7.1 Os Tr&ecirc;s Motores do C&aacute;lculo</h3>
+		<p>
+			Enquanto para o mensalista o DSR est&aacute; &quot;embutido&quot; no sal&aacute;rio, para os empregados com remunera&ccedil;&atilde;o vari&aacute;vel, o DSR <strong>deve</strong> ser calculado &agrave; parte e gera reflexos em cascata.</p>
+		<div>
+			Abaixo, detalhamos o funcionamento l&oacute;gico-matem&aacute;tico deste c&aacute;lculo dividido em tr&ecirc;s motores principais.</div>
+		<h3>
+			7.1.1 Motor 1: RSR Base (Embutido no Sal&aacute;rio)</h3>
+		<p>
+			Para o mensalista, o valor do repouso j&aacute; comp&otilde;e o sal&aacute;rio mensal nominal. A matem&aacute;tica por tr&aacute;s da jornada de 220h considera a remunera&ccedil;&atilde;o dos dias de trabalho e dos dias de descanso de forma dilu&iacute;da.</p>
+		<p>
+			F&oacute;rmula:</p>
+		<div>
+			<pre>
+<code>Sal&aacute;rio Mensal = (Valor da Hora &times; Horas Di&aacute;rias &times; U) + (Valor da Hora &times; Horas Di&aacute;rias &times; D)</code></pre>
+		</div>
+		<p>
+			Simplifica&ccedil;&atilde;o</p>
+		<div>
+			<pre>
+<code>Sal&aacute;rio Mensal = Valor da Hora &times; 220h
+</code>
+</pre>
+		</div>
+		<h3>
+			7.1.2 Motor 2: DSR sobre Verbas Vari&aacute;veis (S&uacute;mula 27 TST)</h3>
+		<p>
+			Quando h&aacute; recebimento de horas extras, comiss&otilde;es ou adicionais, o DSR deve ser pago separadamente como um reflexo proporcional dessas verbas.</p>
+		<div>
+			<pre>
+<code>DSR_Vari&aacute;vel = (Valor Total da Verba &divide; U) &times; D</code></pre>
+		</div>
+		<p>
+			<strong>Exemplo Pr&aacute;tico:</strong></p>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Verba Vari&aacute;vel (HE)</th>
+					<th>
+						Dias &Uacute;teis (U)</th>
+					<th>
+						Descansos (D)</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Total DSR</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						R$ 500,00</td>
+					<td>
+						25</td>
+					<td>
+						5</td>
+					<td>
+						(500 / 25) &times; 5</td>
+					<td>
+						R$ 100,00</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			7.1.3 Motor 3: DSR em Dobro (S&uacute;mula 146 TST)</h3>
+		<p>
+			Aplica-se quando o empregado trabalha no dia de descanso sem a devida folga compensat&oacute;ria dentro da mesma semana.</p>
+		<div>
+			<pre>
+<code>DSR_em_Dobro = Valor da Hora Normal &times; 2 &times; Horas Trabalhadas no Descanso</code></pre>
+		</div>
+		<h3>
+			7.1.4 Resumo Comparativo</h3>
+		<table border="1">
+			<caption>
+				Tabela de Aplica&ccedil;&atilde;o Matem&aacute;tica</caption>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Motor</th>
+					<th>
+						Aplica&ccedil;&atilde;o</th>
+					<th>
+						Natureza do C&aacute;lculo</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>RSR Base</strong></td>
+					<td>
+						Sal&aacute;rio Fixo</td>
+					<td>
+						Incluso no valor mensal (Divisor 220)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Reflexo (S&uacute;mula 27)</strong></td>
+					<td>
+						Comiss&otilde;es e HE</td>
+					<td>
+						Proporcionalidade: (Verba / &Uacute;teis) &times; Domingos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Indenizat&oacute;rio (S&uacute;mula 146)</strong></td>
+					<td>
+						Trabalho no Domingo</td>
+					<td>
+						Multiplicador: Fator 2.0</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			7.2. Exemplos Pr&aacute;ticos de C&aacute;lculo</h3>
+		<h3>
+			7.2.1 Exemplo 1: Perda Progressiva do RSR por Faltas</h3>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Sal&aacute;rio: R$ 2.200,00</li>
+			<li>
+				Jornada: 44h semanais (segunda a sexta)</li>
+			<li>
+				Dias &uacute;teis no m&ecirc;s: 27</li>
+			<li>
+				Valor do dia: R$ 2.200 &divide; 27 = R$ 84,62 (considerando 26 dias &uacute;teis + s&aacute;bados como licen&ccedil;a)</li>
+			<li>
+				Valor do RSR (1 domingo): R$ 84,62</li>
+			<li>
+				Faltas injustificadas na semana: 2</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Valor do RSR integral</td>
+					<td>
+						2.200 &divide; 26</td>
+					<td>
+						R$ 84,62</td>
+				</tr>
+				<tr>
+					<td>
+						2. Perda por 2 faltas</td>
+					<td>
+						84,62 &times; (2/6)</td>
+					<td>
+						R$ 28,21</td>
+				</tr>
+				<tr>
+					<td>
+						3. RSR a receber</td>
+					<td>
+						84,62 - 28,21</td>
+					<td>
+						R$ 56,41</td>
+				</tr>
+				<tr>
+					<td>
+						4. Desconto em folha</td>
+					<td>
+						R$ 28,21</td>
+					<td>
+						Rubrica &quot;DESCONTO_RSR&quot;</td>
+				</tr>
+			</tbody>
+		</table>
+		<h4>
+			7.2.2. Exemplo 2: DSR sobre Horas Extras</h4>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Sal&aacute;rio: R$ 2.200,00</li>
+			<li>
+				Divisor: 220h</li>
+			<li>
+				HE no m&ecirc;s: 20h (adicional 50%)</li>
+			<li>
+				Dias &uacute;teis: 26 | Domingos: 4</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Valor da hora normal</td>
+					<td>
+						2.200 &divide; 220</td>
+					<td>
+						R$ 10,00</td>
+				</tr>
+				<tr>
+					<td>
+						2. Valor da HE (50%)</td>
+					<td>
+						10 &times; 1,5</td>
+					<td>
+						R$ 15,00</td>
+				</tr>
+				<tr>
+					<td>
+						3. Total HE no m&ecirc;s</td>
+					<td>
+						15 &times; 20</td>
+					<td>
+						R$ 300,00</td>
+				</tr>
+				<tr>
+					<td>
+						4. M&eacute;dia di&aacute;ria de HE</td>
+					<td>
+						300 &divide; 26</td>
+					<td>
+						R$ 11,54</td>
+				</tr>
+				<tr>
+					<td>
+						5. HE refletidas nos 4 domingos</td>
+					<td>
+						11,54 &times; 4</td>
+					<td>
+						R$ 46,15</td>
+				</tr>
+				<tr>
+					<td>
+						6. <strong>DSR sobre HE</strong></td>
+					<td>
+						46,15 &times; 15 (valor da HE)</td>
+					<td>
+						<strong>R$ 692,31</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h4>
+			7.2.1 Exemplo 3: DSR em Dobro (Trabalho em Domingo)</h4>
+		<p>
+			<strong>Dados:</strong></p>
+		<ul>
+			<li>
+				Sal&aacute;rio: R$ 2.200,00</li>
+			<li>
+				Empregado trabalhou 8h em um domingo sem folga compensat&oacute;ria</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Valor da hora normal</td>
+					<td>
+						2.200 &divide; 220</td>
+					<td>
+						R$ 10,00</td>
+				</tr>
+				<tr>
+					<td>
+						2. Valor em dobro (S&uacute;mula 146 TST)</td>
+					<td>
+						10 &times; 2</td>
+					<td>
+						R$ 20,00</td>
+				</tr>
+				<tr>
+					<td>
+						3. <strong>DSR em dobro (8h)</strong></td>
+					<td>
+						20 &times; 8</td>
+					<td>
+						<strong>R$ 160,00</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			7.3 Casos Especiais e Situa&ccedil;&otilde;es Particulares</h3>
+		<h4>
+			7.3.1 Empregado Mensalista vs. Horista</h4>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Empregado</th>
+					<th>
+						Como o RSR &eacute; Remunerado</th>
+					<th>
+						Impacto no C&aacute;lculo</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Mensalista</strong></td>
+					<td>
+						RSR j&aacute; embutido no sal&aacute;rio (divisor 220/200/180)</td>
+					<td>
+						N&atilde;o h&aacute; rubrica espec&iacute;fica de RSR; apenas DSR sobre verbas vari&aacute;veis</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Horista</strong></td>
+					<td>
+						RSR calculado separadamente</td>
+					<td>
+						Gerar rubrica &quot;RSR&quot; = (horas semanais &divide; 6) &times; valor da hora</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Comissionado</strong></td>
+					<td>
+						RSR calculado sobre as comiss&otilde;es do m&ecirc;s</td>
+					<td>
+						Aplicar Motor 2 (DSR sobre verbas vari&aacute;veis)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h4>
+			7.3.2 Escalas Especiais de Trabalho</h4>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Escala</th>
+					<th>
+						DSR</th>
+					<th>
+						Divisor</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>5x2 (seg-sex)</strong></td>
+					<td>
+						S&aacute;bado e domingo</td>
+					<td>
+						220 (44h) ou 200 (40h)</td>
+					<td>
+						Regra geral</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>6x1 (seg-s&aacute;b)</strong></td>
+					<td>
+						Apenas domingo</td>
+					<td>
+						220 (44h)</td>
+					<td>
+						DSR sobre HE usa divisor 30 (todos os dias)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>12x36</strong></td>
+					<td>
+						36h consecutivas de descanso</td>
+					<td>
+						180 (36h)</td>
+					<td>
+						DSR j&aacute; embutido na escala; n&atilde;o calcular DSR adicional</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Turnos ininterruptos</strong></td>
+					<td>
+						Revezamento semanal</td>
+					<td>
+						180 (36h)</td>
+					<td>
+						DSR em dobro se trabalhado no descanso</td>
+				</tr>
+			</tbody>
+		</table>
+		<h4>
+			7.3.3 Afastamentos e o RSR</h4>
+		<ul>
+			<li>
+				<strong>Aux&iacute;lio-doen&ccedil;a (at&eacute; 15 dias):</strong> Empregador paga RSR normalmente.</li>
+			<li>
+				<strong>Aux&iacute;lio-doen&ccedil;a (ap&oacute;s 15 dias):</strong> INSS assume; empregador n&atilde;o paga RSR.</li>
+			<li>
+				<strong>Licen&ccedil;a-maternidade:</strong> RSR mantido (pago pelo INSS ou empregador com compensa&ccedil;&atilde;o).</li>
+			<li>
+				<strong>F&eacute;rias:</strong> RSR j&aacute; embutido no pagamento de f&eacute;rias (1/3 constitucional).</li>
+			<li>
+				<strong>Aviso pr&eacute;vio trabalhado:</strong> RSR mantido normalmente.</li>
+		</ul>
+
+
+</div>
+
+{% endblock titudos %}

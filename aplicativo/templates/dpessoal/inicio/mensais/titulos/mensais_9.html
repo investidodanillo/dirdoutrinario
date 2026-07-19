@@ -1,0 +1,1535 @@
+{% extends 'dpessoal/inicio/mensais/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+		<h1>
+			Desconto de Horas Ausentes: Faltas Injustificadas, Perda do DSR (Art. 6&ordm; Lei 605/49), Faltas Justificadas (Art. 473 CLT), Banco de Horas e Motor de C&aacute;lculo Completo para ERP SaaS</h1>
+		<blockquote>
+			<p>
+				<strong>Nota T&eacute;cnica Multidisciplinar (Trabalhista, Previdenci&aacute;ria e Engenharia de Software):</strong> O desconto de horas ausentes (atrasos, sa&iacute;das antecipadas e faltas injustificadas) &eacute; um dos procedimentos mais sens&iacute;veis do Departamento Pessoal. A apostila original cont&eacute;m uma <strong>imprecis&atilde;o jur&iacute;dica grave</strong>: afirma que o desconto do DSR &quot;fica a crit&eacute;rio do empregador&quot;. Na realidade, a perda do DSR por faltas injustificadas &eacute; <strong>regulamentada pelo Art. 6&ordm; da Lei n&ordm; 605/1949</strong>, que estabelece uma tabela progressiva obrigat&oacute;ria (de 1 a 6 faltas semanais). Al&eacute;m disso, o ERP deve:</p>
+			<ul>
+				<li>
+					(i) distinguir faltas justificadas (Art. 473 CLT) de injustificadas;</li>
+				<li>
+					(ii) respeitar o limite de desconto do Art. 462 CLT;</li>
+				<li>
+					(iii) tratar banco de horas como alternativa;</li>
+				<li>
+					(iv) n&atilde;o aplicar FGTS sobre horas descontadas; e</li>
+				<li>
+					(v) calcular a perda do DSR conforme a tabela legal. Um erro nessa l&oacute;gica gera autua&ccedil;&atilde;o do MTE e passivo trabalhista certo.</li>
+			</ul>
+		</blockquote>
+		<h2>
+			1. Conceito e Base Legal</h2>
+		<h3>
+			1.1. O que s&atilde;o Horas Ausentes?</h3>
+		<p>
+			Horas ausentes s&atilde;o os per&iacute;odos em que o empregado <strong>n&atilde;o est&aacute; &agrave; disposi&ccedil;&atilde;o do empregador</strong> durante sua jornada de trabalho, sem justificativa legal reconhecida. Incluem:</p>
+		<ul>
+			<li>
+				<strong>Atrasos na entrada:</strong> Chegada ap&oacute;s o hor&aacute;rio contratual</li>
+			<li>
+				<strong>Sa&iacute;das antecipadas:</strong> Sa&iacute;da antes do t&eacute;rmino da jornada</li>
+			<li>
+				<strong>Faltas injustificadas:</strong> Aus&ecirc;ncia integral em dias de trabalho</li>
+			<li>
+				<strong>Abandono de fun&ccedil;&atilde;o:</strong> Aus&ecirc;ncia prolongada sem comunica&ccedil;&atilde;o (ap&oacute;s 30 dias, configura justa causa)</li>
+		</ul>
+		<h3>
+			1.2. Corre&ccedil;&atilde;o T&eacute;cnica: O DSR N&Atilde;O &eacute; &quot;a crit&eacute;rio do empregador&quot;</h3>
+		<blockquote>
+			<p>
+				<strong>⚠️ ALERTA CR&Iacute;TICO:</strong> A apostila original afirma que &quot;o desconto do DSR em decorr&ecirc;ncia de horas ausentes fica a crit&eacute;rio do empregador&quot;. <strong>Isso est&aacute; juridicamente incorreto.</strong> A perda do DSR por faltas injustificadas &eacute; regulada pelo <strong>Art. 6&ordm; da Lei n&ordm; 605/1949</strong>, que estabelece uma tabela progressiva <strong>obrigat&oacute;ria</strong>. O empregador n&atilde;o pode descontar o DSR arbitrariamente; deve seguir a tabela legal.</p>
+		</blockquote>
+		<h3>
+			1.3. Fundamenta&ccedil;&atilde;o Legal Consolidada</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Art. 462</td>
+					<td>
+						Limites de desconto em folha (salvo adiantamentos, dispositivos legais ou coletivos)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Art. 473</td>
+					<td>
+						Faltas justificadas (rol taxativo: casamento, falecimento, doa&ccedil;&atilde;o de sangue, etc.)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Art. 477-A</td>
+					<td>
+						Compensa&ccedil;&atilde;o de jornada (banco de horas)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Art. 58, &sect;1&ordm;</td>
+					<td>
+						Toler&acirc;ncia de 5 minutos (n&atilde;o pode ser descontada)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 605/1949</strong></td>
+					<td>
+						<strong>Art. 6&ordm;</strong></td>
+					<td>
+						<strong>Tabela progressiva de perda do DSR por faltas injustificadas</strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S&uacute;mula 15 TST</strong></td>
+					<td>
+						Enunciado</td>
+					<td>
+						&Eacute; l&iacute;cito o desconto do DSR em caso de faltas injustificadas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S&uacute;mula 85, IV TST</strong></td>
+					<td>
+						Enunciado</td>
+					<td>
+						Banco de horas: compensa&ccedil;&atilde;o no mesmo ano (acordo coletivo) ou 12 meses (acordo individual)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. A Tabela de Perda do DSR (Art. 6&ordm;, Lei 605/49)</h2>
+		<h3>
+			2.1. Tabela Legal Obrigat&oacute;ria</h3>
+		<p>
+			O Art. 6&ordm; da Lei n&ordm; 605/1949 estabelece quantas faltas injustificadas o empregado pode ter por semana antes de perder total ou parcialmente o direito ao DSR:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						N&ordm; de Faltas Injustificadas na Semana</th>
+					<th>
+						Perda do DSR</th>
+					<th>
+						Percentual a Receber</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>0 faltas</strong></td>
+					<td>
+						Nenhuma</td>
+					<td>
+						100% (6/6)</td>
+					<td>
+						DSR integral</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>1 falta</strong></td>
+					<td>
+						1/6 do DSR</td>
+					<td>
+						83,33% (5/6)</td>
+					<td>
+						Art. 6&ordm;, Lei 605/49</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>2 faltas</strong></td>
+					<td>
+						2/6 do DSR</td>
+					<td>
+						66,67% (4/6)</td>
+					<td>
+						Art. 6&ordm;, Lei 605/49</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>3 faltas</strong></td>
+					<td>
+						3/6 do DSR</td>
+					<td>
+						50% (3/6)</td>
+					<td>
+						Art. 6&ordm;, Lei 605/49</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>4 faltas</strong></td>
+					<td>
+						4/6 do DSR</td>
+					<td>
+						33,33% (2/6)</td>
+					<td>
+						Art. 6&ordm;, Lei 605/49</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>5 faltas</strong></td>
+					<td>
+						5/6 do DSR</td>
+					<td>
+						16,67% (1/6)</td>
+					<td>
+						Art. 6&ordm;, Lei 605/49</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>6 ou mais faltas</strong></td>
+					<td>
+						6/6 do DSR (perda total)</td>
+					<td>
+						0% (0/6)</td>
+					<td>
+						Art. 6&ordm;, Lei 605/49</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.2. Exemplo de Aplica&ccedil;&atilde;o da Tabela</h3>
+		<p>
+			<strong>Cen&aacute;rio:</strong> Empregado com sal&aacute;rio de R$ 2.200,00 (divisor 220). Na semana de 10 a 16/06/2026, faltou injustificadamente nas <strong>ter&ccedil;as e quartas-feiras</strong> (2 faltas).</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Valor do dia de trabalho</td>
+					<td>
+						2.200 &divide; 30 (dias do m&ecirc;s)</td>
+					<td>
+						R$ 73,33</td>
+				</tr>
+				<tr>
+					<td>
+						2. Valor do DSR (1 domingo)</td>
+					<td>
+						73,33 &times; 1</td>
+					<td>
+						R$ 73,33</td>
+				</tr>
+				<tr>
+					<td>
+						3. N&ordm; de faltas na semana</td>
+					<td>
+						2 faltas injustificadas</td>
+					<td>
+						2/6 do DSR</td>
+				</tr>
+				<tr>
+					<td>
+						4. Perda do DSR</td>
+					<td>
+						73,33 &times; (2/6)</td>
+					<td>
+						R$ 24,44</td>
+				</tr>
+				<tr>
+					<td>
+						5. <strong>DSR a receber</strong></td>
+					<td>
+						73,33 - 24,44</td>
+					<td>
+						<strong>R$ 48,89</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. Faltas Justificadas: O Rol Taxativo do Art. 473 CLT</h2>
+		<h3>
+			3.1. Faltas que N&Atilde;O Podem Ser Descontadas</h3>
+		<p>
+			O Art. 473 da CLT estabelece um rol taxativo de aus&ecirc;ncias justificadas que <strong>n&atilde;o podem ser descontadas</strong> do sal&aacute;rio nem consideradas para perda do DSR:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Motivo da Falta</th>
+					<th>
+						Dias Permitidos</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Casamento</strong></td>
+					<td>
+						3 dias consecutivos</td>
+					<td>
+						Art. 473, III, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Falecimento de c&ocirc;njuge, ascendente, descendente, irm&atilde;o ou dependente</strong></td>
+					<td>
+						2 dias consecutivos</td>
+					<td>
+						Art. 473, I, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Nascimento de filho</strong></td>
+					<td>
+						1 dia (licen&ccedil;a-paternidade de 5 dias)</td>
+					<td>
+						Art. 473, II, CLT + Art. 7&ordm;, XIX, CF/88</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Doa&ccedil;&atilde;o volunt&aacute;ria de sangue</strong></td>
+					<td>
+						1 dia por ano</td>
+					<td>
+						Art. 473, IV, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Alistamento eleitoral</strong></td>
+					<td>
+						At&eacute; 2 dias</td>
+					<td>
+						Art. 473, V, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Servi&ccedil;o militar obrigat&oacute;rio</strong></td>
+					<td>
+						Tempo necess&aacute;rio</td>
+					<td>
+						Art. 473, VI, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Comparecimento em ju&iacute;zo</strong></td>
+					<td>
+						Tempo necess&aacute;rio</td>
+					<td>
+						Art. 473, VII, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Prova de vestibular</strong></td>
+					<td>
+						Dias de realiza&ccedil;&atilde;o das provas</td>
+					<td>
+						Art. 473, VIII, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Representante sindical em organismo internacional</strong></td>
+					<td>
+						Tempo necess&aacute;rio</td>
+					<td>
+						Art. 473, IX, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Acompanhamento de filho at&eacute; 6 anos em consulta m&eacute;dica</strong></td>
+					<td>
+						1 dia por ano (ou conforme CCT)</td>
+					<td>
+						Art. 473, X, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Provas do ENEM</strong></td>
+					<td>
+						2 dias (Lei 12.796/2013)</td>
+					<td>
+						Lei 12.796/2013</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Consulta prenatal (gestante)</strong></td>
+					<td>
+						Conforme CCT (geralmente 6 consultas)</td>
+					<td>
+						CCT da categoria</td>
+				</tr>
+			</tbody>
+		</table>
+		<blockquote>
+			<p>
+				<strong>Aten&ccedil;&atilde;o Cr&iacute;tica para o ERP:</strong> O sistema deve possuir um m&oacute;dulo de &quot;Justificativas de Aus&ecirc;ncia&quot; que, ao receber uma justificativa do Art. 473 CLT, <strong>bloqueie automaticamente</strong> o desconto da hora e a contagem para perda do DSR. Um erro aqui gera a&ccedil;&atilde;o trabalhista com devolu&ccedil;&atilde;o em dobro (Art. 477 CLT).</p>
+		</blockquote>
+		<h2>
+			4. Toler&acirc;ncia de 5 Minutos (Art. 58, &sect;1&ordm;, CLT)</h2>
+		<h3>
+			4.1. A Regra da Toler&acirc;ncia</h3>
+		<p>
+			O Art. 58, &sect;1&ordm; da CLT estabelece que <strong>n&atilde;o ser&atilde;o descontadas</strong> as varia&ccedil;&otilde;es de hor&aacute;rio no registro de ponto que n&atilde;o excedam:</p>
+		<ul>
+			<li>
+				<strong>5 minutos</strong> de atraso na entrada ou antecipa&ccedil;&atilde;o na sa&iacute;da</li>
+			<li>
+				<strong>Limite m&aacute;ximo de 10 minutos di&aacute;rios</strong> (5 min na entrada + 5 min na sa&iacute;da)</li>
+		</ul>
+		<h3>
+			4.2. Exemplo de Aplica&ccedil;&atilde;o</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Situa&ccedil;&atilde;o</th>
+					<th>
+						Atraso</th>
+					<th>
+						Desconto?</th>
+					<th>
+						Hora Extra?</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Atraso de 3 minutos</td>
+					<td>
+						3 min</td>
+					<td>
+						N&Atilde;O (dentro da toler&acirc;ncia)</td>
+					<td>
+						N&Atilde;O</td>
+				</tr>
+				<tr>
+					<td>
+						Atraso de 7 minutos</td>
+					<td>
+						7 min</td>
+					<td>
+						SIM (2 minutos descontados)</td>
+					<td>
+						N&Atilde;O</td>
+				</tr>
+				<tr>
+					<td>
+						Antecipa&ccedil;&atilde;o de 4 minutos na sa&iacute;da</td>
+					<td>
+						4 min</td>
+					<td>
+						N&Atilde;O (dentro da toler&acirc;ncia)</td>
+					<td>
+						N&Atilde;O</td>
+				</tr>
+				<tr>
+					<td>
+						Perman&ecirc;ncia 8 minutos ap&oacute;s sa&iacute;da</td>
+					<td>
+						8 min</td>
+					<td>
+						N&Atilde;O</td>
+					<td>
+						SIM (3 minutos HE)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. C&aacute;lculo do Desconto de Horas Ausentes</h2>
+		<h3>
+			5.1. F&oacute;rmula Correta</h3>
+		<pre>
+<code>1. Valor da Hora Normal = Sal&aacute;rio Mensal / Divisor Legal (220, 200, 180, etc.)
+2. Horas Ausentes (em horas decimais) = Horas + (Minutos / 60)
+3. Valor do Desconto = Valor da Hora Normal &times; Horas Ausentes</code></pre>
+		<h3>
+			5.2. Exemplos Pr&aacute;ticos (da Apostila Original)</h3>
+		<h4>
+			Exemplo 1: 30 minutos de atraso</h4>
+		<ul>
+			<li>
+				Sal&aacute;rio: R$ 1.200,00</li>
+			<li>
+				Divisor: 220 horas</li>
+			<li>
+				Atraso: 30 minutos</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Valor da hora</td>
+					<td>
+						1.200 &divide; 220</td>
+					<td>
+						R$ 5,4545</td>
+				</tr>
+				<tr>
+					<td>
+						2. Horas ausentes</td>
+					<td>
+						30 &divide; 60</td>
+					<td>
+						0,5 hora</td>
+				</tr>
+				<tr>
+					<td>
+						3. Desconto</td>
+					<td>
+						5,4545 &times; 0,5</td>
+					<td>
+						R$ 2,7273</td>
+				</tr>
+				<tr>
+					<td>
+						4. <strong>Desconto arredondado</strong></td>
+					<td>
+						Arredondamento</td>
+					<td>
+						<strong>R$ 2,73</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h4>
+			Exemplo 2: 1 hora e 53 minutos</h4>
+		<ul>
+			<li>
+				Sal&aacute;rio: R$ 1.300,00</li>
+			<li>
+				Divisor: 200 horas</li>
+			<li>
+				Atraso: 1h53min</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Valor da hora</td>
+					<td>
+						1.300 &divide; 200</td>
+					<td>
+						R$ 6,50</td>
+				</tr>
+				<tr>
+					<td>
+						2. Horas ausentes</td>
+					<td>
+						1 + (53 &divide; 60)</td>
+					<td>
+						1,8833 horas</td>
+				</tr>
+				<tr>
+					<td>
+						3. Desconto</td>
+					<td>
+						6,50 &times; 1,8833</td>
+					<td>
+						R$ 12,2417</td>
+				</tr>
+				<tr>
+					<td>
+						4. <strong>Desconto arredondado</strong></td>
+					<td>
+						Arredondamento</td>
+					<td>
+						<strong>R$ 12,24</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h4>
+			Exemplo 3: 18 horas e 15 minutos (falta integral)</h4>
+		<ul>
+			<li>
+				Sal&aacute;rio: R$ 1.400,00</li>
+			<li>
+				Divisor: 220 horas</li>
+			<li>
+				Falta: 18h15min</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Valor da hora</td>
+					<td>
+						1.400 &divide; 220</td>
+					<td>
+						R$ 6,3636</td>
+				</tr>
+				<tr>
+					<td>
+						2. Horas ausentes</td>
+					<td>
+						18 + (15 &divide; 60)</td>
+					<td>
+						18,25 horas</td>
+				</tr>
+				<tr>
+					<td>
+						3. Desconto</td>
+					<td>
+						6,3636 &times; 18,25</td>
+					<td>
+						R$ 116,1364</td>
+				</tr>
+				<tr>
+					<td>
+						4. <strong>Desconto arredondado</strong></td>
+					<td>
+						Arredondamento</td>
+					<td>
+						<strong>R$ 116,14</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. Banco de Horas: Alternativa ao Desconto</h2>
+		<h3>
+			6.1. O Conceito</h3>
+		<p>
+			O banco de horas &eacute; um sistema de compensa&ccedil;&atilde;o de jornada que permite ao empregado &quot;guardar&quot; horas extras trabalhadas para folgar em outro momento, ou vice-versa (trabalhar menos hoje para compensar depois).</p>
+		<h3>
+			6.2. Modalidades de Banco de Horas</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Modalidade</th>
+					<th>
+						Prazo de Compensa&ccedil;&atilde;o</th>
+					<th>
+						Formaliza&ccedil;&atilde;o</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Individual (curto prazo)</strong></td>
+					<td>
+						At&eacute; 6 meses</td>
+					<td>
+						Acordo individual escrito</td>
+					<td>
+						Art. 59, &sect;5&ordm;, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Coletivo (longo prazo)</strong></td>
+					<td>
+						At&eacute; 12 meses</td>
+					<td>
+						Conven&ccedil;&atilde;o ou Acordo Coletivo</td>
+					<td>
+						Art. 59, &sect;2&ordm;, CLT</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			6.3. Impacto no Desconto de Horas Ausentes</h3>
+		<p>
+			Se a empresa possui banco de horas v&aacute;lido:</p>
+		<ul>
+			<li>
+				<strong>Atrasos/sa&iacute;das antecipadas:</strong> Podem ser compensados com horas extras anteriores (d&eacute;bito no banco)</li>
+			<li>
+				<strong>Faltas injustificadas:</strong> S&atilde;o debitadas do banco de horas</li>
+			<li>
+				<strong>Saldo negativo n&atilde;o compensado no prazo:</strong> Pode ser descontado em folha ao final do per&iacute;odo</li>
+		</ul>
+		<h2>
+			7. Natureza do Desconto e Reflexos Trabalhistas</h2>
+		<h3>
+			7.1. O que N&Atilde;O Incide sobre Horas Descontadas</h3>
+		<p>
+			Quando o empregador desconta horas ausentes do sal&aacute;rio, essa verba <strong>n&atilde;o &eacute; considerada remunera&ccedil;&atilde;o</strong>, portanto:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Encargo / Verba</th>
+					<th>
+						Incid&ecirc;ncia?</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>INSS</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						A base do INSS &eacute; o sal&aacute;rio efetivamente pago (ap&oacute;s desconto)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						N&atilde;o h&aacute; dep&oacute;sito sobre horas n&atilde;o trabalhadas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IRRF</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						A base do IRRF &eacute; o sal&aacute;rio ap&oacute;s descontos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias + 1/3</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						F&eacute;rias s&atilde;o calculadas sobre a remunera&ccedil;&atilde;o efetiva</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>13&ordm; Sal&aacute;rio</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						13&ordm; &eacute; calculado sobre a remunera&ccedil;&atilde;o efetiva</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>DSR</strong></td>
+					<td>
+						<strong>PARCIAL</strong></td>
+					<td>
+						Perda conforme Art. 6&ordm;, Lei 605/49 (tabela progressiva)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			7.2. Exemplo Completo: Desconto com Perda do DSR</h3>
+		<p>
+			<strong>Cen&aacute;rio:</strong> Empregado com sal&aacute;rio de R$ 2.200,00 (divisor 220). Na semana, atrasou 30 minutos na segunda-feira e faltou integralmente na ter&ccedil;a-feira (8 horas). Total: 8h30min ausentes em 2 dias da semana.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Resultado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Valor da hora</td>
+					<td>
+						2.200 &divide; 220</td>
+					<td>
+						R$ 10,00</td>
+				</tr>
+				<tr>
+					<td>
+						2. Horas ausentes</td>
+					<td>
+						8 + (30 &divide; 60)</td>
+					<td>
+						8,5 horas</td>
+				</tr>
+				<tr>
+					<td>
+						3. Desconto das horas</td>
+					<td>
+						10,00 &times; 8,5</td>
+					<td>
+						R$ 85,00</td>
+				</tr>
+				<tr>
+					<td>
+						4. N&ordm; de faltas na semana</td>
+					<td>
+						2 dias com aus&ecirc;ncia (segunda e ter&ccedil;a)</td>
+					<td>
+						2/6 do DSR</td>
+				</tr>
+				<tr>
+					<td>
+						5. Valor do DSR</td>
+					<td>
+						(2.200 &divide; 30) &times; 1 domingo</td>
+					<td>
+						R$ 73,33</td>
+				</tr>
+				<tr>
+					<td>
+						6. Perda do DSR</td>
+					<td>
+						73,33 &times; (2/6)</td>
+					<td>
+						R$ 24,44</td>
+				</tr>
+				<tr>
+					<td>
+						7. <strong>Total descontado</strong></td>
+					<td>
+						85,00 + 24,44</td>
+					<td>
+						<strong>R$ 109,44</strong></td>
+				</tr>
+				<tr>
+					<td>
+						8. Sal&aacute;rio l&iacute;quido (antes de INSS/IRRF)</td>
+					<td>
+						2.200 - 109,44</td>
+					<td>
+						R$ 2.090,56</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. Regras de Neg&oacute;cio para o ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor completo que trata desconto de horas, toler&acirc;ncia de 5 minutos, faltas justificadas, perda do DSR e banco de horas.</p>
+		<pre>
+<code># Motor Completo de Desconto de Horas Ausentes para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from datetime import date, timedelta
+from typing import List, Optional
+
+@dataclass
+class OcorrenciaPonto:
+    &quot;&quot;&quot;Estrutura para representar uma ocorr&ecirc;ncia de ponto.&quot;&quot;&quot;
+    data: date
+    tipo: str  # &#39;ATRASO&#39;, &#39;SAIDA_ANTECIPADA&#39;, &#39;FALTA_INJUSTIFICADA&#39;, &#39;FALTA_JUSTIFICADA&#39;
+    minutos_ausentes: Decimal
+    justificativa: Optional[str] = None
+    dia_semana: int = 0  # 0=segunda, 6=domingo
+
+@dataclass
+class BancoDeHoras:
+    &quot;&quot;&quot;Estrutura para controle de banco de horas.&quot;&quot;&quot;
+    saldo_horas: Decimal  # Positivo = cr&eacute;dito, Negativo = d&eacute;bito
+    prazo_compensacao: date
+    modalidade: str  # &#39;INDIVIDUAL&#39; ou &#39;COLETIVO&#39;
+
+class MotorDescontoHorasAusentes:
+    &quot;&quot;&quot;Motor completo para c&aacute;lculo de desconto de horas ausentes.&quot;&quot;&quot;
+    
+    def __init__(self):
+        self.tolerancia_minutos = Decimal(&#39;5&#39;)
+        self.tolerancia_diaria_max = Decimal(&#39;10&#39;)
+        self.dias_semana = 7
+        self.dias_dsr_semana = 1  # 1 domingo por semana
+        
+    def aplicar_tolerancia(self, minutos_atraso: Decimal) -&gt; dict:
+        &quot;&quot;&quot;
+        Aplica a toler&acirc;ncia de 5 minutos (Art. 58, &sect;1&ordm;, CLT).
+        Retorna os minutos efetivamente descont&aacute;veis.
+        &quot;&quot;&quot;
+        minutos = Decimal(str(minutos_atraso))
+        
+        if minutos &lt;= self.tolerancia_minutos:
+            return {
+                &quot;minutos_totais&quot;: float(minutos),
+                &quot;minutos_descontaveis&quot;: 0.0,
+                &quot;tolerancia_aplicada&quot;: True,
+                &quot;observacao&quot;: &quot;Dentro da toler&acirc;ncia de 5 minutos. N&atilde;o pode ser descontado.&quot;
+            }
+        
+        minutos_descontaveis = minutos - self.tolerancia_minutos
+        minutos_descontaveis = min(minutos_descontaveis, self.tolerancia_diaria_max - self.tolerancia_minutos)
+        
+        return {
+            &quot;minutos_totais&quot;: float(minutos),
+            &quot;minutos_descontaveis&quot;: float(minutos_descontaveis),
+            &quot;tolerancia_aplicada&quot;: True,
+            &quot;observacao&quot;: f&quot;Toler&acirc;ncia de 5min aplicada. Descont&aacute;veis: {minutos_descontaveis}min&quot;
+        }
+    
+    def validar_falta_justificada(self, ocorrencia: OcorrenciaPonto) -&gt; bool:
+        &quot;&quot;&quot;
+        Valida se a falta &eacute; justificada conforme Art. 473 CLT ou CCT.
+        &quot;&quot;&quot;
+        justificativas_validas = [
+            &quot;casamento&quot;,
+            &quot;falecimento&quot;,
+            &quot;nascimento_filho&quot;,
+            &quot;doacao_sangue&quot;,
+            &quot;alistamento_eleitoral&quot;,
+            &quot;servico_militar&quot;,
+            &quot;comparecimento_juizo&quot;,
+            &quot;vestibular&quot;,
+            &quot;enem&quot;,
+            &quot;acompanhamento_filho&quot;,
+            &quot;consulta_prenatal&quot;
+        ]
+        
+        if ocorrencia.tipo == &#39;FALTA_JUSTIFICADA&#39;:
+            return True
+        
+        if ocorrencia.justificativa and ocorrencia.justificativa.lower() in justificativas_validas:
+            return True
+        
+        return False
+    
+    def calcular_desconto_horas(self, salario_base: Decimal, divisor: int,
+                                 ocorrencias: List[OcorrenciaPonto]) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula o desconto total de horas ausentes no m&ecirc;s.
+        &quot;&quot;&quot;
+        salario = Decimal(str(salario_base))
+        div = Decimal(str(divisor))
+        
+        valor_hora = (salario / div).quantize(Decimal(&#39;0.0001&#39;), rounding=ROUND_HALF_UP)
+        
+        total_minutos_descontaveis = Decimal(&#39;0&#39;)
+        total_horas_descontaveis = Decimal(&#39;0&#39;)
+        detalhamento = []
+        
+        for ocorrencia in ocorrencias:
+            # Verificar se &eacute; falta justificada
+            if self.validar_falta_justificada(ocorrencia):
+                detalhamento.append({
+                    &quot;data&quot;: ocorrencia.data.isoformat(),
+                    &quot;tipo&quot;: ocorrencia.tipo,
+                    &quot;minutos&quot;: float(ocorrencia.minutos_ausentes),
+                    &quot;descontado&quot;: False,
+                    &quot;motivo&quot;: &quot;Falta justificada (Art. 473 CLT)&quot;
+                })
+                continue
+            
+            # Aplicar toler&acirc;ncia (apenas para atrasos e sa&iacute;das antecipadas)
+            if ocorrencia.tipo in [&#39;ATRASO&#39;, &#39;SAIDA_ANTECIPADA&#39;]:
+                tolerancia = self.aplicar_tolerancia(ocorrencia.minutos_ausentes)
+                minutos_descontaveis = Decimal(str(tolerancia[&quot;minutos_descontaveis&quot;]))
+            else:
+                # Faltas integrais n&atilde;o t&ecirc;m toler&acirc;ncia
+                minutos_descontaveis = ocorrencia.minutos_ausentes
+            
+            # Converter minutos para horas decimais
+            horas_descontaveis = (minutos_descontaveis / Decimal(&#39;60&#39;)).quantize(Decimal(&#39;0.0001&#39;))
+            
+            # Calcular valor do desconto
+            valor_desconto = (valor_hora * horas_descontaveis).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+            
+            total_minutos_descontaveis += minutos_descontaveis
+            total_horas_descontaveis += horas_descontaveis
+            
+            detalhamento.append({
+                &quot;data&quot;: ocorrencia.data.isoformat(),
+                &quot;tipo&quot;: ocorrencia.tipo,
+                &quot;minutos&quot;: float(ocorrencia.minutos_ausentes),
+                &quot;minutos_descontaveis&quot;: float(minutos_descontaveis),
+                &quot;horas_descontaveis&quot;: float(horas_descontaveis),
+                &quot;valor_desconto&quot;: float(valor_desconto),
+                &quot;descontado&quot;: True
+            })
+        
+        return {
+            &quot;salario_base&quot;: float(salario),
+            &quot;divisor&quot;: divisor,
+            &quot;valor_hora&quot;: float(valor_hora),
+            &quot;total_minutos_descontaveis&quot;: float(total_minutos_descontaveis),
+            &quot;total_horas_descontaveis&quot;: float(total_horas_descontaveis.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;detalhamento&quot;: detalhamento,
+            &quot;valor_total_desconto_horas&quot;: float((valor_hora * total_horas_descontaveis).quantize(Decimal(&#39;0.01&#39;)))
+        }
+    
+    def calcular_perda_dsr(self, salario_base: Decimal, dias_mes: int,
+                            ocorrencias_semana: List[OcorrenciaPonto]) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula a perda do DSR conforme Art. 6&ordm;, Lei 605/49.
+        Conta quantos dias da semana tiveram faltas injustificadas.
+        &quot;&quot;&quot;
+        salario = Decimal(str(salario_base))
+        dias = Decimal(str(dias_mes))
+        
+        # Contar dias com faltas injustificadas na semana
+        dias_com_falta_injustificada = set()
+        
+        for ocorrencia in ocorrencias_semana:
+            if not self.validar_falta_justificada(ocorrencia):
+                if ocorrencia.minutos_ausentes &gt; 0:
+                    dias_com_falta_injustificada.add(ocorrencia.data)
+        
+        num_faltas = len(dias_com_falta_injustificada)
+        
+        # Aplicar tabela do Art. 6&ordm;, Lei 605/49
+        if num_faltas == 0:
+            perda_fracao = Decimal(&#39;0&#39;)
+        elif num_faltas &gt;= 6:
+            perda_fracao = Decimal(&#39;1&#39;)  # Perda total
+        else:
+            perda_fracao = Decimal(str(num_faltas)) / Decimal(&#39;6&#39;)
+        
+        # Calcular valor do DSR
+        valor_dia = (salario / dias).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+        valor_dsr = valor_dia  # 1 domingo por semana
+        
+        # Calcular perda
+        valor_perda_dsr = (valor_dsr * perda_fracao).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+        valor_dsr_recebido = (valor_dsr - valor_perda_dsr).quantize(Decimal(&#39;0.01&#39;))
+        
+        return {
+            &quot;dias_com_falta_injustificada&quot;: num_faltas,
+            &quot;fracao_perda&quot;: f&quot;{num_faltas}/6&quot; if num_faltas &lt; 6 else &quot;6/6 (total)&quot;,
+            &quot;valor_dsr_integral&quot;: float(valor_dsr),
+            &quot;valor_perda_dsr&quot;: float(valor_perda_dsr),
+            &quot;valor_dsr_recebido&quot;: float(valor_dsr_recebido),
+            &quot;fundamento&quot;: &quot;Art. 6&ordm;, Lei 605/49&quot;,
+            &quot;observacao&quot;: f&quot;{num_faltas} falta(s) injustificada(s) na semana&quot;
+        }
+    
+    def processar_folha_com_descontos(self, salario_base: Decimal, divisor: int,
+                                       dias_mes: int, ocorrencias_mes: List[OcorrenciaPonto],
+                                       banco_horas: Optional[BancoDeHoras] = None) -&gt; dict:
+        &quot;&quot;&quot;
+        Motor completo: processa folha com desconto de horas e perda do DSR.
+        &quot;&quot;&quot;
+        salario = Decimal(str(salario_base))
+        
+        # 1. Calcular desconto de horas
+        desconto_horas = self.calcular_desconto_horas(salario, divisor, ocorrencias_mes)
+        
+        # 2. Calcular perda do DSR (considerando a semana com mais faltas)
+        # Agrupar ocorr&ecirc;ncias por semana
+        semanas = {}
+        for ocorrencia in ocorrencias_mes:
+            semana_key = ocorrencia.data.isocalendar()[1]
+            if semana_key not in semanas:
+                semanas[semana_key] = []
+            semanas[semana_key].append(ocorrencia)
+        
+        # Calcular perda do DSR para cada semana e pegar a maior
+        perda_dsr_semanas = []
+        for semana_key, ocorrencias_semana in semanas.items():
+            perda = self.calcular_perda_dsr(salario, dias_mes, ocorrencias_semana)
+            perda_semana = {
+                &quot;semana&quot;: semana_key,
+                &quot;perda_dsr&quot;: perda
+            }
+            perda_dsr_semanas.append(perda_semana)
+        
+        # Somar perdas de todas as semanas
+        total_perda_dsr = sum(Decimal(str(p[&quot;perda_dsr&quot;][&quot;valor_perda_dsr&quot;])) for p in perda_dsr_semanas)
+        
+        # 3. Calcular total descontado
+        total_descontado = (
+            Decimal(str(desconto_horas[&quot;valor_total_desconto_horas&quot;])) +
+            total_perda_dsr
+        )
+        
+        # 4. Sal&aacute;rio ap&oacute;s descontos
+        salario_liquido = salario - total_descontado
+        
+        # 5. Verificar banco de horas (se houver)
+        banco_horas_info = None
+        if banco_horas:
+            # Converter horas descontadas para d&eacute;bito no banco
+            horas_debito = Decimal(str(desconto_horas[&quot;total_horas_descontaveis&quot;]))
+            novo_saldo = banco_horas.saldo_horas - horas_debito
+            
+            banco_horas_info = {
+                &quot;saldo_anterior&quot;: float(banco_horas.saldo_horas),
+                &quot;debito_horas&quot;: float(horas_debito),
+                &quot;novo_saldo&quot;: float(novo_saldo),
+                &quot;prazo_compensacao&quot;: banco_horas.prazo_compensacao.isoformat(),
+                &quot;alerta_vencimento&quot;: date.today() &gt; banco_horas.prazo_compensacao
+            }
+        
+        return {
+            &quot;salario_base&quot;: float(salario),
+            &quot;desconto_horas&quot;: desconto_horas,
+            &quot;perda_dsr_semanas&quot;: perda_dsr_semanas,
+            &quot;total_perda_dsr&quot;: float(total_perda_dsr.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_descontado&quot;: float(total_descontado.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;salario_apos_descontos&quot;: float(salario_liquido.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;banco_horas&quot;: banco_horas_info,
+            &quot;rubricas_geradas&quot;: [
+                {&quot;codigo&quot;: &quot;DESCONTO_FALTAS&quot;, &quot;valor&quot;: -float(desconto_horas[&quot;valor_total_desconto_horas&quot;])},
+                {&quot;codigo&quot;: &quot;PERDA_DSR&quot;, &quot;valor&quot;: -float(total_perda_dsr)}
+            ]
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorDescontoHorasAusentes()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: ATRASO DE 30 MINUTOS (COM TOLER&Acirc;NCIA)&quot;)
+print(&quot;=&quot; * 80)
+ocorrencias1 = [
+    OcorrenciaPonto(
+        data=date(2026, 6, 8),
+        tipo=&#39;ATRASO&#39;,
+        minutos_ausentes=Decimal(&#39;30&#39;),
+        dia_semana=0  # Segunda-feira
+    )
+]
+r1 = motor.calcular_desconto_horas(
+    salario_base=1200.00,
+    divisor=220,
+    ocorrencias=ocorrencias1
+)
+print(f&quot;Valor da hora: R$ {r1[&#39;valor_hora&#39;]:.4f}&quot;)
+print(f&quot;Minutos descont&aacute;veis: {r1[&#39;total_minutos_descontaveis&#39;]}&quot;)
+print(f&quot;Horas descont&aacute;veis: {r1[&#39;total_horas_descontaveis&#39;]}&quot;)
+print(f&quot;Valor do desconto: R$ {r1[&#39;valor_total_desconto_horas&#39;]:.2f}&quot;)
+print(f&quot;Detalhamento: {r1[&#39;detalhamento&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: FALTA INJUSTIFICADA (1 DIA INTEGRAL)&quot;)
+print(&quot;=&quot; * 80)
+ocorrencias2 = [
+    OcorrenciaPonto(
+        data=date(2026, 6, 9),
+        tipo=&#39;FALTA_INJUSTIFICADA&#39;,
+        minutos_ausentes=Decimal(&#39;480&#39;),  # 8 horas
+        dia_semana=1  # Ter&ccedil;a-feira
+    )
+]
+r2 = motor.calcular_desconto_horas(
+    salario_base=1300.00,
+    divisor=200,
+    ocorrencias=ocorrencias2
+)
+print(f&quot;Valor da hora: R$ {r2[&#39;valor_hora&#39;]:.4f}&quot;)
+print(f&quot;Horas descont&aacute;veis: {r2[&#39;total_horas_descontaveis&#39;]}&quot;)
+print(f&quot;Valor do desconto: R$ {r2[&#39;valor_total_desconto_horas&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: PERDA DO DSR (2 FALTAS NA SEMANA)&quot;)
+print(&quot;=&quot; * 80)
+ocorrencias_semana = [
+    OcorrenciaPonto(
+        data=date(2026, 6, 8),
+        tipo=&#39;ATRASO&#39;,
+        minutos_ausentes=Decimal(&#39;30&#39;),
+        dia_semana=0
+    ),
+    OcorrenciaPonto(
+        data=date(2026, 6, 9),
+        tipo=&#39;FALTA_INJUSTIFICADA&#39;,
+        minutos_ausentes=Decimal(&#39;480&#39;),
+        dia_semana=1
+    )
+]
+r3 = motor.calcular_perda_dsr(
+    salario_base=2200.00,
+    dias_mes=30,
+    ocorrencias_semana=ocorrencias_semana
+)
+print(f&quot;Dias com falta injustificada: {r3[&#39;dias_com_falta_injustificada&#39;]}&quot;)
+print(f&quot;Fra&ccedil;&atilde;o de perda: {r3[&#39;fracao_perda&#39;]}&quot;)
+print(f&quot;Valor DSR integral: R$ {r3[&#39;valor_dsr_integral&#39;]:.2f}&quot;)
+print(f&quot;Valor perda DSR: R$ {r3[&#39;valor_perda_dsr&#39;]:.2f}&quot;)
+print(f&quot;Valor DSR recebido: R$ {r3[&#39;valor_dsr_recebido&#39;]:.2f}&quot;)
+print(f&quot;Fundamento: {r3[&#39;fundamento&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 4: FOLHA COMPLETA COM DESCONTOS E PERDA DO DSR&quot;)
+print(&quot;=&quot; * 80)
+ocorrencias_mes = [
+    OcorrenciaPonto(date(2026, 6, 8), &#39;ATRASO&#39;, Decimal(&#39;30&#39;), dia_semana=0),
+    OcorrenciaPonto(date(2026, 6, 9), &#39;FALTA_INJUSTIFICADA&#39;, Decimal(&#39;480&#39;), dia_semana=1),
+    OcorrenciaPonto(date(2026, 6, 10), &#39;FALTA_JUSTIFICADA&#39;, Decimal(&#39;480&#39;), justificativa=&#39;falecimento&#39;, dia_semana=2),
+]
+r4 = motor.processar_folha_com_descontos(
+    salario_base=2200.00,
+    divisor=220,
+    dias_mes=30,
+    ocorrencias_mes=ocorrencias_mes
+)
+print(f&quot;Sal&aacute;rio Base: R$ {r4[&#39;salario_base&#39;]:.2f}&quot;)
+print(f&quot;Desconto de Horas: R$ {r4[&#39;desconto_horas&#39;][&#39;valor_total_desconto_horas&#39;]:.2f}&quot;)
+print(f&quot;Perda do DSR: R$ {r4[&#39;total_perda_dsr&#39;]:.2f}&quot;)
+print(f&quot;Total Descontado: R$ {r4[&#39;total_descontado&#39;]:.2f}&quot;)
+print(f&quot;Sal&aacute;rio Ap&oacute;s Descontos: R$ {r4[&#39;salario_apos_descontos&#39;]:.2f}&quot;)
+print(&quot;\nRubricas geradas:&quot;)
+for rub in r4[&#39;rubricas_geradas&#39;]:
+    print(f&quot;  - {rub[&#39;codigo&#39;]}: R$ {rub[&#39;valor&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 5: FALTA JUSTIFICADA (N&Atilde;O DESCONTA)&quot;)
+print(&quot;=&quot; * 80)
+ocorrencias5 = [
+    OcorrenciaPonto(
+        data=date(2026, 6, 10),
+        tipo=&#39;FALTA_JUSTIFICADA&#39;,
+        minutos_ausentes=Decimal(&#39;480&#39;),
+        justificativa=&#39;falecimento&#39;,
+        dia_semana=2
+    )
+]
+r5 = motor.calcular_desconto_horas(
+    salario_base=2200.00,
+    divisor=220,
+    ocorrencias=ocorrencias5
+)
+print(f&quot;Horas descont&aacute;veis: {r5[&#39;total_horas_descontaveis&#39;]}&quot;)
+print(f&quot;Valor do desconto: R$ {r5[&#39;valor_total_desconto_horas&#39;]:.2f}&quot;)
+print(f&quot;Motivo: {r5[&#39;detalhamento&#39;][0][&#39;motivo&#39;]}&quot;)</code></pre>
+		<h2>
+			9. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Desconto sem aplica&ccedil;&atilde;o da toler&acirc;ncia de 5 minutos</strong></td>
+					<td>
+						Motor deve aplicar automaticamente a toler&acirc;ncia do Art. 58, &sect;1&ordm; CLT antes de calcular desconto.</td>
+					<td>
+						Desconto indevido; a&ccedil;&atilde;o trabalhista com devolu&ccedil;&atilde;o em dobro.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desconto de falta justificada (Art. 473 CLT)</strong></td>
+					<td>
+						M&oacute;dulo de justificativas que bloqueia desconto para casamento, falecimento, nascimento, etc.</td>
+					<td>
+						Desconto ilegal; autua&ccedil;&atilde;o do MTE; devolu&ccedil;&atilde;o em dobro.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Perda do DSR &quot;a crit&eacute;rio do empregador&quot;</strong></td>
+					<td>
+						Motor deve aplicar tabela do Art. 6&ordm;, Lei 605/49 (1 a 6 faltas). Nunca desconto arbitr&aacute;rio.</td>
+					<td>
+						Desconto indevido; passivo trabalhista certo.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>DSR descontado integralmente com 1 falta</strong></td>
+					<td>
+						Trava: 1 falta = perda de apenas 1/6 do DSR, n&atilde;o do DSR total.</td>
+					<td>
+						Desconto excessivo; a&ccedil;&atilde;o trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS aplicado sobre horas descontadas</strong></td>
+					<td>
+						Motor deve calcular FGTS sobre sal&aacute;rio ap&oacute;s descontos, n&atilde;o sobre sal&aacute;rio bruto.</td>
+					<td>
+						Recolhimento indevido; glosa na compensa&ccedil;&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Banco de horas sem acordo formal</strong></td>
+					<td>
+						Exigir upload de acordo individual (6 meses) ou CCT (12 meses) antes de ativar banco.</td>
+					<td>
+						Nulidade do banco; pagamento de horas extras com adicional.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Banco de horas com prazo vencido</strong></td>
+					<td>
+						Alerta autom&aacute;tico quando prazo de compensa&ccedil;&atilde;o expira; converter em pagamento.</td>
+					<td>
+						Horas n&atilde;o compensadas devem ser pagas com adicional.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desconto que reduz sal&aacute;rio abaixo do m&iacute;nimo</strong></td>
+					<td>
+						Trava: desconto total n&atilde;o pode resultar em sal&aacute;rio inferior ao m&iacute;nimo (salvo em casos espec&iacute;ficos).</td>
+					<td>
+						Viola&ccedil;&atilde;o do Art. 7&ordm;, IV, CF/88; autua&ccedil;&atilde;o do MTE.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Uso de float em vez de Decimal</strong></td>
+					<td>
+						Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+					<td>
+						Erros de centavos acumulados; diverg&ecirc;ncia na DCTFWeb.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			10. Fluxograma Decis&oacute;rio: Desconto de Horas Ausentes no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Processamento do Arquivo de Ponto
+│
+├─► 1. Identificar Ocorr&ecirc;ncias de Ponto:
+│   │
+│   ├─► Atraso na entrada? &rarr; Registrar minutos de atraso
+│   ├─► Sa&iacute;da antecipada? &rarr; Registrar minutos de sa&iacute;da
+│   ├─► Falta integral? &rarr; Registrar horas do dia
+│   └─► Justificativa apresentada? &rarr; Classificar como justificada ou n&atilde;o
+│
+├─► 2. Validar Justificativa (Art. 473 CLT):
+│   │
+│   ├─► &Eacute; casamento, falecimento, nascimento, doa&ccedil;&atilde;o de sangue, etc.?
+│   │   ├─► SIM &rarr; Marcar como FALTA_JUSTIFICADA
+│   │   │   └─► N&Atilde;O descontar horas, N&Atilde;O contar para perda do DSR
+│   │   └─► N&Atilde;O &rarr; Marcar como FALTA_INJUSTIFICADA
+│   │       └─► Prosseguir para desconto
+│
+├─► 3. Aplicar Toler&acirc;ncia de 5 Minutos (Art. 58, &sect;1&ordm; CLT):
+│   │
+│   ├─► Atraso &le; 5 minutos?
+│   │   ├─► SIM &rarr; N&Atilde;O descontar (dentro da toler&acirc;ncia)
+│   │   └─► N&Atilde;O &rarr; Descontar (atraso - 5 minutos)
+│   │
+│   └─► Verificar limite di&aacute;rio de 10 minutos
+│
+├─► 4. Calcular Desconto de Horas:
+│   │
+│   ├─► Valor da hora = Sal&aacute;rio / Divisor
+│   ├─► Horas ausentes = Horas + (Minutos / 60)
+│   └─► Desconto = Valor da hora &times; Horas ausentes
+│
+├─► 5. Verificar Banco de Horas (se houver):
+│   │
+│   ├─► Existe acordo v&aacute;lido (individual ou CCT)?
+│   │   ├─► SIM &rarr; Debitar horas do banco (n&atilde;o descontar em folha)
+│   │   │   └─► Verificar prazo de compensa&ccedil;&atilde;o
+│   │   └─► N&Atilde;O &rarr; Descontar em folha normalmente
+│   │
+│   └─► Saldo negativo vencido?
+│       └─► SIM &rarr; Descontar em folha no m&ecirc;s seguinte
+│
+├─► 6. Calcular Perda do DSR (Art. 6&ordm;, Lei 605/49):
+│   │
+│   ├─► Agrupar faltas injustificadas por semana
+│   ├─► Contar dias com falta na semana (1 a 6+)
+│   ├─► Aplicar tabela:
+│   │   ├─► 0 faltas &rarr; DSR integral
+│   │   ├─► 1 falta &rarr; Perda de 1/6
+│   │   ├─► 2 faltas &rarr; Perda de 2/6
+│   │   ├─► ...
+│   │   └─► 6+ faltas &rarr; Perda total
+│   └─► Calcular valor da perda = DSR &times; Fra&ccedil;&atilde;o
+│
+├─► 7. Consolidar Descontos:
+│   │
+│   ├─► Desconto de horas ausentes
+│   ├─► Perda do DSR (conforme tabela legal)
+│   └─► Total descontado = Horas + DSR
+│
+├─► 8. Calcular Sal&aacute;rio Ap&oacute;s Descontos:
+│   │
+│   └─► Sal&aacute;rio l&iacute;quido = Sal&aacute;rio bruto - Total descontado
+│
+├─► 9. Aplicar Encargos (sobre sal&aacute;rio ap&oacute;s descontos):
+│   │
+│   ├─► INSS: base = sal&aacute;rio ap&oacute;s descontos (limitado ao teto)
+│   ├─► FGTS: 8% sobre sal&aacute;rio ap&oacute;s descontos
+│   └─► IRRF: base = sal&aacute;rio ap&oacute;s descontos - INSS
+│
+├─► 10. Gerar Rubricas na Folha:
+│   │
+│   ├─► Rubrica &quot;DESCONTO_FALTAS&quot; (negativo)
+│   ├─► Rubrica &quot;PERDA_DSR&quot; (negativo)
+│   └─► N&Atilde;O gerar rubrica para faltas justificadas
+│
+└─► FIM: Folha processada com descontos legais e conformes</code></pre>
+		<h2>
+			11. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CLT (Art. 462):</strong> Limites de desconto em folha</li>
+			<li>
+				<strong>CLT (Art. 473):</strong> Rol taxativo de faltas justificadas</li>
+			<li>
+				<strong>CLT (Art. 477-A):</strong> Compensa&ccedil;&atilde;o de jornada (banco de horas)</li>
+			<li>
+				<strong>CLT (Art. 58, &sect;1&ordm;):</strong> Toler&acirc;ncia de 5 minutos</li>
+			<li>
+				<strong>CLT (Art. 59):</strong> Banco de horas individual (6 meses) e coletivo (12 meses)</li>
+			<li>
+				<strong>Lei n&ordm; 605/1949 (Art. 6&ordm;):</strong> Tabela progressiva de perda do DSR por faltas injustificadas</li>
+			<li>
+				<strong>S&uacute;mula 15 do TST:</strong> Legalidade do desconto do DSR em caso de faltas injustificadas</li>
+			<li>
+				<strong>S&uacute;mula 85, IV do TST:</strong> Prazos de compensa&ccedil;&atilde;o do banco de horas</li>
+			<li>
+				<strong>CF/88 (Art. 7&ordm;, IV):</strong> Sal&aacute;rio m&iacute;nimo como piso inegoci&aacute;vel</li>
+		</ul>
+		<h2>
+			12. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						CLT Consolidada</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Lei 605/1949 (DSR)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/LEIS/L605.htm</td>
+				</tr>
+				<tr>
+					<td>
+						S&uacute;mulas do TST</td>
+					<td>
+						https://www.tst.jus.br/sumulas</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			13. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<blockquote>
+			<p>
+				O desconto de horas ausentes &eacute; um dos procedimentos mais sens&iacute;veis do Departamento Pessoal. A apostila original continha uma imprecis&atilde;o jur&iacute;dica grave ao afirmar que o desconto do DSR &quot;fica a crit&eacute;rio do empregador&quot;. Na realidade, a perda do DSR &eacute; rigidamente regulamentada pelo Art. 6&ordm; da Lei n&ordm; 605/1949, com tabela progressiva obrigat&oacute;ria.</p>
+			<p>
+				Para o ERP SaaS, recomenda-se:</p>
+			<ol>
+				<li>
+					<strong>Aplicar toler&acirc;ncia de 5 minutos</strong> automaticamente antes de qualquer desconto.</li>
+				<li>
+					<strong>M&oacute;dulo de justificativas</strong> que bloqueia desconto para faltas do Art. 473 CLT.</li>
+				<li>
+					<strong>Tabela do Art. 6&ordm;, Lei 605/49</strong> implementada rigidamente para perda do DSR.</li>
+				<li>
+					<strong>Banco de horas</strong> com valida&ccedil;&atilde;o de acordo formal e controle de prazo.</li>
+				<li>
+					<strong>N&atilde;o aplicar FGTS/INSS</strong> sobre horas descontadas.</li>
+				<li>
+					<strong>Mem&oacute;ria de c&aacute;lculo audit&aacute;vel</strong> com detalhamento de cada ocorr&ecirc;ncia.</li>
+				<li>
+					<strong>Precis&atilde;o decimal absoluta</strong> para evitar erros de centavos.</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina essa engenharia entrega ao cliente n&atilde;o apenas uma folha correta, mas uma blindagem contra autua&ccedil;&otilde;es do MTE e a&ccedil;&otilde;es trabalhistas por descontos indevidos.</p>
+		</blockquote>
+		<h2>
+			14. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>Horas Ausentes</strong></dt>
+			<dd>
+				Per&iacute;odos em que o empregado n&atilde;o est&aacute; &agrave; disposi&ccedil;&atilde;o do empregador durante a jornada, sem justificativa legal.</dd>
+			<dt>
+				<strong>Toler&acirc;ncia de 5 Minutos</strong></dt>
+			<dd>
+				Per&iacute;odo de atraso ou antecipa&ccedil;&atilde;o que n&atilde;o pode ser descontado (Art. 58, &sect;1&ordm; CLT). Limite de 10 minutos di&aacute;rios.</dd>
+			<dt>
+				<strong>Falta Justificada (Art. 473 CLT)</strong></dt>
+			<dd>
+				Aus&ecirc;ncia por motivo legal (casamento, falecimento, nascimento, etc.) que n&atilde;o pode ser descontada nem gerar perda do DSR.</dd>
+			<dt>
+				<strong>Perda do DSR (Art. 6&ordm;, Lei 605/49)</strong></dt>
+			<dd>
+				Tabela progressiva que determina a perda parcial ou total do DSR conforme o n&uacute;mero de faltas injustificadas na semana (1 a 6 faltas).</dd>
+			<dt>
+				<strong>Banco de Horas</strong></dt>
+			<dd>
+				Sistema de compensa&ccedil;&atilde;o de jornada que permite acumular cr&eacute;ditos ou d&eacute;bitos de horas para compensa&ccedil;&atilde;o futura.</dd>
+			<dt>
+				<strong>Desconto em Folha</strong></dt>
+			<dd>
+				Redu&ccedil;&atilde;o do sal&aacute;rio bruto por faltas injustificadas, atrasos ou sa&iacute;das antecipadas, respeitando os limites legais.</dd>
+			<dt>
+				<strong>Natureza do Desconto</strong></dt>
+			<dd>
+				O desconto de horas ausentes n&atilde;o &eacute; verba salarial, portanto n&atilde;o incide INSS, FGTS ou IRRF sobre o valor descontado.</dd>
+		</dl>
+		<h2>
+			15. Conclus&atilde;o</h2>
+		<p>
+			O desconto de horas ausentes &eacute; um procedimento que exige precis&atilde;o jur&iacute;dica e t&eacute;cnica. A corre&ccedil;&atilde;o da imprecis&atilde;o da apostila original (DSR &quot;a crit&eacute;rio do empregador&quot;) &eacute; fundamental para evitar passivos trabalhistas. A aplica&ccedil;&atilde;o rigorosa da toler&acirc;ncia de 5 minutos, do rol de faltas justificadas e da tabela de perda do DSR s&atilde;o os pilares da conformidade legal.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar essa engenharia significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar autua&ccedil;&otilde;es do MTE</strong> por descontos indevidos</li>
+			<li>
+				<strong>Prevenir a&ccedil;&otilde;es trabalhistas</strong> com devolu&ccedil;&atilde;o em dobro</li>
+			<li>
+				<strong>Garantir conformidade com a Lei 605/49</strong> (tabela de perda do DSR)</li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ul>
+		<blockquote>
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas com controle de ponto rigoroso, a parametriza&ccedil;&atilde;o do motor de desconto de horas ausentes no ERP SaaS &eacute; um dos investimentos de maior retorno. Um sistema que (i) aplica toler&acirc;ncia de 5 minutos, (ii) bloqueia desconto de faltas justificadas, (iii) aplica tabela legal de perda do DSR, (iv) gerencia banco de horas com controle de prazo, e (v) usa precis&atilde;o decimal absoluta, transforma o contador em um verdadeiro guardi&atilde;o da conformidade trabalhista. Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</p>
+		</blockquote>
+
+
+</div>
+
+{% endblock titudos %}

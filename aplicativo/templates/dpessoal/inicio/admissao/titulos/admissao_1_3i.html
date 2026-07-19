@@ -1,0 +1,550 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_3iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>Trabalho Intermitente</h1>
+		<h4>
+			Lei 13.467/2017 (Art. 452-A CLT), Convoca&ccedil;&atilde;o, Multa de 50%, Provis&otilde;es por Chamada, eSocial (S-1202) e Motor de Gest&atilde;o Completo para ERP SaaS</h4>
+		
+			<p>
+				O contrato de trabalho intermitente, introduzido pela Reforma Trabalhista (Lei 13.467/2017), &eacute; uma das modalidades mais complexas do ponto de vista de engenharia de folha.</p>
+			<p>
+				Diferente do contrato tradicional, ele exige:</p>
+			<ul>
+				<li>
+					(i) <strong>fluxo de convoca&ccedil;&atilde;o/resposta</strong> rastre&aacute;vel (3 dias de anteced&ecirc;ncia + 1 dia &uacute;til de resposta);</li>
+				<li>
+					(ii) <strong>provis&atilde;o simult&acirc;nea</strong> de f&eacute;rias, 13&ordm;, FGTS e INSS a cada chamada;</li>
+				<li>
+					(iii) <strong>multa de 50%</strong> em caso de descumprimento (Art. 452-A, &sect;3&ordm;); e</li>
+				<li>
+					(iv) integra&ccedil;&atilde;o com eventos espec&iacute;ficos do eSocial (S-2200, S-1202, S-1210).</li>
+			</ul>
+			<p>
+				O desafio &eacute; automatizar o ciclo completo:</p>
+			<ul>
+				<li>
+					Convoca&ccedil;&atilde;o &rarr; aceite &rarr; presta&ccedil;&atilde;o &rarr; pagamento &rarr; provis&atilde;o &rarr; multa (se aplic&aacute;vel), com precis&atilde;o decimal absoluta e rastreabilidade jur&iacute;dica.</li>
+			</ul>
+		
+		<h2>
+			1. Conceito e Base Legal</h2>
+		<p>
+			O contrato de trabalho intermitente &eacute; aquele em que a presta&ccedil;&atilde;o de servi&ccedil;os <strong>n&atilde;o &eacute; cont&iacute;nua</strong>, ocorrendo altern&acirc;ncia de per&iacute;odos de presta&ccedil;&atilde;o de servi&ccedil;o e de inatividade, determinados em horas, dias ou meses, independentemente do tipo de atividade (Art. 443, &sect;3&ordm;, CLT).</p>
+		<h3>
+			1.2. Fundamenta&ccedil;&atilde;o Legal Consolidada</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Art. 443, &sect;3&ordm;</td>
+					<td>
+						Define o contrato de trabalho intermitente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Arts. 452-A a 452-E</td>
+					<td>
+						Regulamenta&ccedil;&atilde;o completa: convoca&ccedil;&atilde;o, remunera&ccedil;&atilde;o, multa, f&eacute;rias, rescis&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei 13.467/2017</strong></td>
+					<td>
+						Reforma Trabalhista</td>
+					<td>
+						Institui o contrato intermitente no ordenamento brasileiro</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria MTb 349/2018</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Disciplina o registro eletr&ocirc;nico e a folha do intermitente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei 14.442/2022</strong></td>
+					<td>
+						Art. 75-C, &sect;3&ordm; e &sect;4&ordm;</td>
+					<td>
+						Prioridade para PCDs e pais de filhos &le;4 anos em vagas intermitentes</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Manual eSocial</strong></td>
+					<td>
+						S-2200, S-1202, S-1210</td>
+					<td>
+						Eventos de admiss&atilde;o, remunera&ccedil;&atilde;o e pagamentos do intermitente</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Matriz de Regras do Contrato Intermitente</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Aspecto</th>
+					<th>
+						Regra</th>
+					<th>
+						Base Legal</th>
+					<th>
+						Impacto no ERP</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Prazo do Contrato</strong></td>
+					<td>
+						Prazo <strong>indeterminado</strong> (com per&iacute;odos de inatividade)</td>
+					<td>
+						Art. 452-A, caput, CLT</td>
+					<td>
+						Cadastro com data de in&iacute;cio, sem data de fim</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Remunera&ccedil;&atilde;o</strong></td>
+					<td>
+						Sal&aacute;rio-hora &ge; ao dos demais empregados da mesma fun&ccedil;&atilde;o; &ge; sal&aacute;rio m&iacute;nimo/hora</td>
+					<td>
+						Art. 452-A, &sect;1&ordm;, CLT</td>
+					<td>
+						Valida&ccedil;&atilde;o autom&aacute;tica: valor_hora &gt;= piso_categoria</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Convoca&ccedil;&atilde;o</strong></td>
+					<td>
+						Anteced&ecirc;ncia m&iacute;nima de <strong>3 dias corridos</strong></td>
+					<td>
+						Art. 452-A, &sect;2&ordm;, CLT</td>
+					<td>
+						Workflow de convoca&ccedil;&atilde;o com timestamp e canal (WhatsApp/e-mail/AR)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Resposta</strong></td>
+					<td>
+						Prazo de <strong>1 dia &uacute;til</strong>; sil&ecirc;ncio = recusa</td>
+					<td>
+						Art. 452-A, &sect;3&ordm;, CLT</td>
+					<td>
+						Job autom&aacute;tico: se sem resposta em T+1, marcar como RECUSA</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Multa por Descumprimento</strong></td>
+					<td>
+						<strong>50% da remunera&ccedil;&atilde;o que caberia</strong>, em 30 dias</td>
+					<td>
+						Art. 452-A, &sect;3&ordm;, CLT</td>
+					<td>
+						C&aacute;lculo autom&aacute;tico de multa em caso de n&atilde;o comparecimento/cancelamento</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Per&iacute;odo de Inatividade</strong></td>
+					<td>
+						N&Atilde;O &eacute; tempo &agrave; disposi&ccedil;&atilde;o; empregado pode trabalhar para outros</td>
+					<td>
+						Art. 452-A, &sect;4&ordm;, CLT</td>
+					<td>
+						Sem gera&ccedil;&atilde;o de HE, DSR ou adicional noturno fora das chamadas</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Provis&otilde;es por Chamada</strong></td>
+					<td>
+						F&eacute;rias + 1/3, 13&ordm;, DSR, adicionais legais pagos <strong>a cada chamada</strong></td>
+					<td>
+						Art. 452-A, &sect;5&ordm;, CLT</td>
+					<td>
+						Motor de folha calcula proporcionais a cada presta&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Prazo de Pagamento</strong></td>
+					<td>
+						At&eacute; o <strong>&uacute;ltimo dia &uacute;til do m&ecirc;s</strong> (ou 5&ordm; dia &uacute;til do m&ecirc;s seguinte se &gt;1 m&ecirc;s)</td>
+					<td>
+						Art. 452-A, &sect;6&ordm;, CLT</td>
+					<td>
+						Alerta de vencimento; bloqueio de nova convoca&ccedil;&atilde;o se inadimplente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias</strong></td>
+					<td>
+						30 dias a cada 12 meses de trabalho; <strong>n&atilde;o pode ser convocado</strong> no per&iacute;odo</td>
+					<td>
+						Art. 452-A, &sect;7&ordm;, CLT</td>
+					<td>
+						Calend&aacute;rio de f&eacute;rias bloqueia novas convoca&ccedil;&otilde;es automaticamente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Rescis&atilde;o</strong></td>
+					<td>
+						Verbas rescis&oacute;rias padr&atilde;o + indeniza&ccedil;&atilde;o de 50% se rompimento sem justa causa</td>
+					<td>
+						Art. 452-A, &sect;8&ordm;, CLT</td>
+					<td>
+						Motor de TRCT espec&iacute;fico para intermitente</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. O Fluxo Cr&iacute;tico: Convoca&ccedil;&atilde;o &rarr; Resposta &rarr; Presta&ccedil;&atilde;o &rarr; Pagamento</h2>
+		<h3>
+			3.1. A Regra dos 3+1 Dias</h3>
+		<p>
+			O ciclo de convoca&ccedil;&atilde;o &eacute; o cora&ccedil;&atilde;o jur&iacute;dico do intermitente. Qualquer falha no registro pode descaracterizar o contrato ou gerar multa:</p>
+		<ol>
+			<li>
+				<strong>Dia 0:</strong> Empregador envia convoca&ccedil;&atilde;o (WhatsApp, e-mail, telegrama com AR)</li>
+			<li>
+				<strong>Dia 1 a 3:</strong> Per&iacute;odo de anteced&ecirc;ncia obrigat&oacute;ria (m&iacute;nimo 3 dias corridos)</li>
+			<li>
+				<strong>Dia 4:</strong> Empregado tem <strong>1 dia &uacute;til</strong> para responder</li>
+			<li>
+				<strong>Dia 5:</strong> Se sem resposta, presume-se <strong>RECUSA</strong></li>
+			<li>
+				<strong>Dia 6+:</strong> Presta&ccedil;&atilde;o do servi&ccedil;o (se aceito)</li>
+			<li>
+				<strong>Fim do m&ecirc;s:</strong> Pagamento das verbas proporcionais</li>
+		</ol>
+		<h3>
+			3.2. Canais de Convoca&ccedil;&atilde;o Aceitos</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Canal</th>
+					<th>
+						Validade Jur&iacute;dica</th>
+					<th>
+						Requisito de Comprova&ccedil;&atilde;o</th>
+					<th>
+						Integra&ccedil;&atilde;o no ERP</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>WhatsApp</strong></td>
+					<td>
+						V&aacute;lido (com confirma&ccedil;&atilde;o de leitura)</td>
+					<td>
+						Print da conversa + &quot;Visto&quot; azul</td>
+					<td>
+						API do WhatsApp Business com log de mensagens</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>E-mail corporativo</strong></td>
+					<td>
+						V&aacute;lido</td>
+					<td>
+						Confirma&ccedil;&atilde;o de recebimento (read receipt)</td>
+					<td>
+						SMTP com tracking de abertura</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Telegrama com AR</strong></td>
+					<td>
+						V&aacute;lido (mais seguro juridicamente)</td>
+					<td>
+						Comprovante dos Correios com AR</td>
+					<td>
+						Upload de PDF do AR no prontu&aacute;rio</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>App pr&oacute;prio do empregador</strong></td>
+					<td>
+						V&aacute;lido</td>
+					<td>
+						Log de sistema com timestamp</td>
+					<td>
+						Integra&ccedil;&atilde;o nativa com banco de dados</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Liga&ccedil;&atilde;o telef&ocirc;nica</strong></td>
+					<td>
+						<strong>FR&Aacute;GIL</strong> (sem prova documental)</td>
+					<td>
+						Grava&ccedil;&atilde;o + confirma&ccedil;&atilde;o por e-mail posterior</td>
+					<td>
+						N&atilde;o recomendado como canal &uacute;nico</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			4. Remunera&ccedil;&atilde;o e Provis&otilde;es por Chamada</h2>
+		<h3>
+			4.1. A Regra da Provis&atilde;o Simult&acirc;nea (Art. 452-A, &sect;5&ordm;, CLT)</h3>
+		<p>
+			A cada per&iacute;odo de presta&ccedil;&atilde;o de servi&ccedil;o, o empregador deve pagar <strong>simultaneamente</strong>:</p>
+		<ul>
+			<li>
+				<strong>Remunera&ccedil;&atilde;o:</strong> Valor da hora &times; horas trabalhadas</li>
+			<li>
+				<strong>F&eacute;rias proporcionais:</strong> 1/12 da remunera&ccedil;&atilde;o + 1/3 constitucional</li>
+			<li>
+				<strong>13&ordm; proporcional:</strong> 1/12 da remunera&ccedil;&atilde;o</li>
+			<li>
+				<strong>DSR:</strong> Calculado sobre a remunera&ccedil;&atilde;o (f&oacute;rmula Lei 605/49)</li>
+			<li>
+				<strong>Adicionais legais:</strong> Noturno, insalubridade, periculosidade (se aplic&aacute;vel)</li>
+		</ul>
+		<h3>
+			4.2. Exemplo Pr&aacute;tico: Chamada de 8 horas</h3>
+		<ul>
+			<li>
+				Sal&aacute;rio-hora: R$ 20,00</li>
+			<li>
+				Horas trabalhadas: 8h</li>
+			<li>
+				Dias &uacute;teis do m&ecirc;s: 22 | Domingos/feriados: 4</li>
+		</ul>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Verba</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Valor</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Remunera&ccedil;&atilde;o</td>
+					<td>
+						8h &times; R$ 20,00</td>
+					<td>
+						R$ 160,00</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias proporcionais (1/12)</td>
+					<td>
+						R$ 160,00 &divide; 12</td>
+					<td>
+						R$ 13,33</td>
+				</tr>
+				<tr>
+					<td>
+						1/3 constitucional sobre f&eacute;rias</td>
+					<td>
+						R$ 13,33 &divide; 3</td>
+					<td>
+						R$ 4,44</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; proporcional (1/12)</td>
+					<td>
+						R$ 160,00 &divide; 12</td>
+					<td>
+						R$ 13,33</td>
+				</tr>
+				<tr>
+					<td>
+						DSR sobre remunera&ccedil;&atilde;o</td>
+					<td>
+						(R$ 160,00 &divide; 22) &times; 4</td>
+					<td>
+						R$ 29,09</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>TOTAL BRUTO DA CHAMADA</strong></td>
+					<td>
+						Soma das verbas</td>
+					<td>
+						<strong>R$ 220,19</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. A Multa de 50% (Art. 452-A, &sect;3&ordm;, CLT)</h2>
+		<h3>
+			5.1. Hip&oacute;teses de Aplica&ccedil;&atilde;o</h3>
+		<p>
+			A multa de 50% da remunera&ccedil;&atilde;o que seria devida &eacute; aplicada em duas situa&ccedil;&otilde;es:</p>
+		<ol>
+			<li>
+				<strong>Empregado aceita a convoca&ccedil;&atilde;o e n&atilde;o comparece sem justa causa.</strong></li>
+			<li>
+				<strong>Empregador cancela a convoca&ccedil;&atilde;o sem justa causa ap&oacute;s o aceite.</strong></li>
+		</ol>
+		<h3>
+			5.2. F&oacute;rmula da Multa</h3>
+		<pre>
+<code>Multa = (Valor_Hora &times; Horas_Convocadas) &times; 0,50
+
+Prazo para pagamento: 30 dias
+Permitida compensa&ccedil;&atilde;o em igual prazo</code></pre>
+		<h3>
+			5.3. Exemplo Pr&aacute;tico</h3>
+		<ul>
+			<li>
+				Convoca&ccedil;&atilde;o: 16 horas (2 dias de trabalho)</li>
+			<li>
+				Sal&aacute;rio-hora: R$ 20,00</li>
+			<li>
+				Remunera&ccedil;&atilde;o que caberia: R$ 320,00</li>
+			<li>
+				<strong>Multa de 50%:</strong> R$ 160,00</li>
+		</ul>
+		<h2>
+			6. F&eacute;rias no Contrato Intermitente</h2>
+		<h3>
+			6.1. A Regra dos 12 Meses (Art. 452-A, &sect;7&ordm;, CLT)</h3>
+		<p>
+			O empregado intermitente adquire direito a <strong>30 dias de f&eacute;rias</strong> a cada 12 meses de trabalho, mas com uma particularidade cr&iacute;tica:</p>
+		
+			<p>
+				<strong>Durante o per&iacute;odo de f&eacute;rias, o empregado N&Atilde;O pode ser convocado para prestar servi&ccedil;os ao mesmo empregador.</strong> Isso protege o direito ao descanso efetivo.</p>
+		
+		<h3>
+			6.2. Impacto no ERP</h3>
+		<ul>
+			<li>
+				<strong>Cadastro de f&eacute;rias:</strong> Bloquear novas convoca&ccedil;&otilde;es automaticamente durante o per&iacute;odo de gozo.</li>
+			<li>
+				<strong>Fracionamento:</strong> Permite at&eacute; 3 per&iacute;odos, mediante acordo pr&eacute;vio (Art. 134, &sect;&sect;1&ordm; e 3&ordm;, CLT).</li>
+			<li>
+				<strong>Abono pecuni&aacute;rio:</strong> Vedado no intermitente (n&atilde;o h&aacute; previs&atilde;o legal expressa).</li>
+		</ul>
+		<h2>
+			10. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CLT (Art. 443, &sect;3&ordm;):</strong> Define o contrato de trabalho intermitente</li>
+			<li>
+				<strong>CLT (Arts. 452-A a 452-E):</strong> Regulamenta&ccedil;&atilde;o completa do intermitente</li>
+			<li>
+				<strong>Lei 13.467/2017:</strong> Reforma Trabalhista (institui o intermitente)</li>
+			<li>
+				<strong>Portaria MTb 349/2018:</strong> Disciplina o registro e a folha do intermitente</li>
+			<li>
+				<strong>Lei 14.442/2022 (Art. 75-C, &sect;3&ordm; e &sect;4&ordm;):</strong> Prioridade para PCDs e pais de filhos &le;4 anos</li>
+			<li>
+				<strong>Lei 605/1949:</strong> DSR (aplic&aacute;vel ao intermitente)</li>
+			<li>
+				<strong>Decreto 3.048/1999 (Art. 214):</strong> Base de contribui&ccedil;&atilde;o previdenci&aacute;ria</li>
+			<li>
+				<strong>Manual eSocial:</strong> Eventos S-2200, S-1202, S-1210</li>
+		</ul>
+		<h2>
+			11. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						CLT Consolidada (Arts. 443, 452-A a 452-E)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Lei 13.467/2017 (Reforma Trabalhista)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13467.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Portaria MTb 349/2018</td>
+					<td>
+						https://www.in.gov.br/materia/-/asset_publisher/Kujrw0TZC2Mb/content/id/32224224</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Manual T&eacute;cnico</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+				<tr>
+					<td>
+						Cartilha do Trabalho Intermitente (MTE)</td>
+					<td>
+						https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			12. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>Trabalho Intermitente:&nbsp;</strong>Contrato de trabalho com presta&ccedil;&atilde;o de servi&ccedil;os n&atilde;o cont&iacute;nua, com altern&acirc;ncia de per&iacute;odos de atividade e inatividade (Art. 443, &sect;3&ordm;, CLT).</dt>
+			<dt>
+				<strong>Convoca&ccedil;&atilde;o:&nbsp;</strong>Ato formal pelo qual o empregador chama o trabalhador intermitente para prestar servi&ccedil;os. Deve ocorrer com 3 dias de anteced&ecirc;ncia.</dt>
+			<dt>
+				<strong>Recusa Presumida:&nbsp;</strong>Situa&ccedil;&atilde;o em que o empregado n&atilde;o responde &agrave; convoca&ccedil;&atilde;o em 1 dia &uacute;til, presumindo-se recusa (Art. 452-A, &sect;3&ordm;, CLT).</dt>
+			<dt>
+				<strong>Multa de 50%:&nbsp;</strong>Indeniza&ccedil;&atilde;o devida quando h&aacute; descumprimento da convoca&ccedil;&atilde;o sem justa causa (Art. 452-A, &sect;3&ordm;, CLT).</dt>
+			<dt>
+				<strong>Provis&atilde;o por Chamada:&nbsp;</strong>Pagamento simult&acirc;neo de f&eacute;rias, 13&ordm;, DSR e adicionais a cada per&iacute;odo de presta&ccedil;&atilde;o de servi&ccedil;o (Art. 452-A, &sect;5&ordm;, CLT).</dt>
+			<dt>
+				<strong>Per&iacute;odo de Inatividade:&nbsp;</strong>Intervalo entre chamadas em que o empregado n&atilde;o est&aacute; &agrave; disposi&ccedil;&atilde;o do empregador e pode trabalhar para outros contratantes.</dt>
+			<dt>
+				<strong>Sal&aacute;rio-Hora:&nbsp;</strong>Valor da hora de trabalho no intermitente. Deve ser &ge; ao dos demais empregados da mesma fun&ccedil;&atilde;o e &ge; sal&aacute;rio m&iacute;nimo/hora.</dt>
+			<dt>
+				<strong>eSocial S-1202:&nbsp;</strong>Evento espec&iacute;fico para registro da remunera&ccedil;&atilde;o do trabalhador intermitente a cada presta&ccedil;&atilde;o de servi&ccedil;o.</dt>
+			<dt>
+				<strong>Prioridade Legal (Art. 75-C, &sect;3&ordm; e &sect;4&ordm;, CLT):&nbsp;</strong>PCDs e pais de filhos at&eacute; 4 anos t&ecirc;m prioridade para ocupar vagas em teletrabalho e intermitente.</dt>
+			<dt>
+				<strong>F&eacute;rias no Intermitente:&nbsp;</strong>Durante o per&iacute;odo de f&eacute;rias, o empregado intermitente n&atilde;o pode ser convocado para prestar servi&ccedil;os ao mesmo empregador.</dt>
+		</dl>
+
+
+</div>
+
+{% endblock titudos %}

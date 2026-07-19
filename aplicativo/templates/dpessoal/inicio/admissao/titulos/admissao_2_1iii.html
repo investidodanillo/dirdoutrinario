@@ -1,0 +1,164 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			Documentos para Admiss&atilde;o de Funcion&aacute;rios:</h1>
+		<h4>
+			Compliance Trabalhista, LGPD, Lei 9.029/95 (Antidiscrimina&ccedil;&atilde;o), Prazos do eSocial e Motor de Valida&ccedil;&atilde;o para ERP SaaS</h4>
+		      <hr />
+	  <li><a class="nav-link" href="{% url 'dp:admissao_2_1doc1' %}">CHEK LIST ADMISSIONAL</a></li>
+	  <li><a class="nav-link" href="{% url 'dp:admissao_2_1doc1' %}">TERMO DE CONSENTIMENTO, DADOS</a></li>
+	  <hr />
+            <h2>
+			Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Solicita&ccedil;&atilde;o de documentos proibidos</strong></td>
+					<td>
+						Bloquear a cria&ccedil;&atilde;o de checklists com &quot;Exame de Gravidez&quot;, &quot;HIV&quot;, &quot;Certid&atilde;o Trabalhista&quot; ou &quot;Antecedentes Criminais&quot; (salvo exce&ccedil;&otilde;es de cargo).</td>
+					<td>
+						A&ccedil;&atilde;o por danos morais; multa da Lei 9.029/95; dano reputacional.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Admiss&atilde;o sem ASO Admissional</strong></td>
+					<td>
+						Bloquear o in&iacute;cio do ponto e o envio do S-2200 se o ASO n&atilde;o estiver uploadado e validado pelo M&eacute;dico do Trabalho.</td>
+					<td>
+						Multa do MTE (NR-7); nulidade da admiss&atilde;o; responsabilidade em caso de acidente.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Atraso no envio do S-2190/S-2200</strong></td>
+					<td>
+						Motor de prazos que alerta o DP 5 dias antes do dia 15 do m&ecirc;s subsequente.</td>
+					<td>
+						Multa de R$ 600,00 por empregado (Art. 55, &sect;2&ordm;, CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Reservista n&atilde;o exigida para homens eleg&iacute;veis</strong></td>
+					<td>
+						Validar sexo e idade (18 a 45 anos) e exigir o upload do Certificado de Reservista.</td>
+					<td>
+						Infra&ccedil;&atilde;o &agrave; Lei do Servi&ccedil;o Militar; multa administrativa.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Armazenamento do ASO sem criptografia</strong></td>
+					<td>
+						O ASO cont&eacute;m dados de sa&uacute;de (sens&iacute;veis). O ERP deve criptografar o arquivo e restringir o acesso.</td>
+					<td>
+						Viola&ccedil;&atilde;o da LGPD; multas de at&eacute; 2% do faturamento.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Falta de Termo LGPD na admiss&atilde;o</strong></td>
+					<td>
+						Gerar automaticamente o &quot;Termo de Ci&ecirc;ncia e Consentimento para Tratamento de Dados&quot; para assinatura no onboarding.</td>
+					<td>
+						Base legal fr&aacute;gil para tratamento de dados; autua&ccedil;&atilde;o da ANPD.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Antecedentes Criminais para cargos administrativos</strong></td>
+					<td>
+						Trava: s&oacute; permitir a exig&ecirc;ncia se a fun&ccedil;&atilde;o conter palavras-chave como &quot;vigilante&quot;, &quot;seguran&ccedil;a&quot;, &quot;transporte de valores&quot;.</td>
+					<td>
+						Viola&ccedil;&atilde;o da S&uacute;mula 686 do STF; discrimina&ccedil;&atilde;o.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			Fluxograma Decis&oacute;rio: Onboarding e Admiss&atilde;o no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Candidato aprovado no processo seletivo
+│
+├─► 1. Gera&ccedil;&atilde;o do Checklist de Documentos (Motor do ERP):
+│   ├─► ERP gera lista personalizada com base no sexo, idade e fun&ccedil;&atilde;o.
+│   ├─► ERP bloqueia automaticamente documentos proibidos (Lei 9.029/95).
+│   └─► ERP envia link seguro para o candidato uploadar os documentos (Portal do Candidato).
+│
+├─► 2. Valida&ccedil;&atilde;o de Completude e LGPD:
+│   ├─► Candidato faz upload.
+│   ├─► ERP verifica se todos os obrigat&oacute;rios foram anexados.
+│   ├─► ERP armazena o ASO com criptografia (dados sens&iacute;veis).
+│   └─► SE INCOMPLETO &rarr; Alertar RH e Candidato.
+│
+├─► 3. Envio do S-2190 (Admiss&atilde;o Preliminar):
+│   ├─► Idealmente, enviar 1 dia antes do in&iacute;cio das atividades.
+│   ├─► Prazo legal: at&eacute; o dia 15 do m&ecirc;s subsequente.
+│   └─► Isso permite que o candidato fa&ccedil;a o exame admissional (ASO).
+│
+├─► 4. Exame Admissional (ASO):
+│   ├─► M&eacute;dico do Trabalho emite o ASO &quot;APTO&quot;.
+│   ├─► ERP armazena o ASO e vincula ao S-2200.
+│   └─► SE &quot;INAPTO&quot; &rarr; Bloquear admiss&atilde;o.
+│
+├─► 5. Assinatura do Termo LGPD e Contrato:
+│   ├─► Empregado assina digitalmente o Contrato de Trabalho.
+│   ├─► Empregado assina o Termo de Ci&ecirc;ncia LGPD.
+│   └─► Empregado assina a Declara&ccedil;&atilde;o de Vale-Transporte e Sal&aacute;rio-Fam&iacute;lia.
+│
+├─► 6. Envio do S-2200 (Admiss&atilde;o Efetiva):
+│   ├─► ERP monta o XML com todos os dados e v&iacute;nculos.
+│   ├─► ERP assina digitalmente e transmite ao eSocial.
+│   ├─► Prazo legal: at&eacute; o dia 15 do m&ecirc;s subsequente.
+│   └─► ERP recebe o Recibo de Processamento.
+│
+├─► 7. In&iacute;cio das Atividades (Dia 0):
+│   ├─► Empregado come&ccedil;a a trabalhar.
+│   ├─► ERP inicia o &quot;Rel&oacute;gio dos 5 Dias &Uacute;teis&quot; para a CTPS Digital.
+│   └─► Fim do processo de Onboarding.
+│
+└─► FIM: Empregado admitido com conformidade total (Trabalhista, Previdenci&aacute;ria, LGPD e eSocial).</code></pre>
+		<h2>
+			S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade e ERP SaaS</h2>
+		<p>
+			O processo de admiss&atilde;o deixou de ser apenas burocr&aacute;tico para se tornar um <strong>processo de engenharia de dados e compliance</strong>. A coleta de documentos exige a observ&acirc;ncia rigorosa da Lei 9.029/95 (para evitar discrimina&ccedil;&atilde;o), da NR-7 (para garantir a sa&uacute;de ocupacional) e da LGPD (para proteger dados sens&iacute;veis). Al&eacute;m disso, os prazos do eSocial (S-2190 e S-2200) exigem um &quot;rel&oacute;gio&quot; interno no ERP para evitar multas de R$ 600,00.</p>
+		<p>
+			A admiss&atilde;o de funcion&aacute;rios &eacute; um processo multidisciplinar que envolve Direito do Trabalho, Medicina Ocupacional, Direito Digital (LGPD) e Engenharia de Software. A evolu&ccedil;&atilde;o da CTPS Digital e do eSocial eliminou o papel, mas transferiu a responsabilidade para a <strong>tempestividade e precis&atilde;o dos dados</strong>.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar o onboarding digital significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar multas trabalhistas e previdenci&aacute;rias</strong> (R$ 600,00 por empregado no eSocial).</li>
+			<li>
+				<strong>Evitar a&ccedil;&otilde;es por discrimina&ccedil;&atilde;o</strong> (Lei 9.029/95).</li>
+			<li>
+				<strong>Garantir conformidade com a LGPD</strong> (prote&ccedil;&atilde;o de dados sens&iacute;veis).</li>
+			<li>
+				<strong>Agilizar o onboarding</strong> com portais de autoatendimento para candidatos.</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnologicamente avan&ccedil;ado.</li>
+		</ul>
+
+</div>
+
+{% endblock titudos %}

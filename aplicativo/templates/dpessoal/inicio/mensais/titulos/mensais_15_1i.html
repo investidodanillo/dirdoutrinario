@@ -1,0 +1,1296 @@
+{% extends 'dpessoal/inicio/mensais/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			FOLHA DE PAGAMENTO: GUIA T&Eacute;CNICO PARA ERP SAAS CONT&Aacute;BIL</h1>
+		<h2>
+			1. INTRODU&Ccedil;&Atilde;O</h2>
+		<p>
+			A folha de pagamento &eacute; um documento essencial na gest&atilde;o de recursos humanos, detalhando os valores pagos aos empregados e os descontos efetuados em um determinado per&iacute;odo.&nbsp;</p>
+		<p>
+			A <strong>folha de pagamento</strong> &eacute; o documento cont&aacute;bil-fiscal que registra mensalmente todos os proventos (remunera&ccedil;&otilde;es), descontos (tributos e benef&iacute;cios) e bases de c&aacute;lculo (INSS, FGTS, IRRF) devidos a cada empregado de uma empresa. &Eacute; a principal fonte de informa&ccedil;&atilde;o para:</p>
+		<ul>
+			<li>
+				<strong>eSocial:</strong> Eventos S-1200 (remunera&ccedil;&atilde;o), S-1210 (pagamentos) e S-1299 (fechamento)</li>
+			<li>
+				<strong>DCTFWeb:</strong> Apura&ccedil;&atilde;o de INSS patronal e contribui&ccedil;&otilde;es terceiras</li>
+			<li>
+				<strong>FGTS Digital:</strong> Dep&oacute;sitos mensais nas contas vinculadas</li>
+			<li>
+				<strong>DIRF:</strong> Declara&ccedil;&atilde;o anual de impostos retidos</li>
+			<li>
+				<strong>Contabilidade:</strong> Lan&ccedil;amentos de despesa com pessoal no DRE e balan&ccedil;o</li>
+		</ul>
+		<p>
+			A folha de pagamento &eacute; a materializa&ccedil;&atilde;o cont&aacute;bil e jur&iacute;dica do contrato de trabalho. Cada linha de um holerite representa um &quot;fato gerador&quot; (ex: trabalhar &agrave; noite, faltar, vender mais) que a lei traduz em uma consequ&ecirc;ncia financeira e tribut&aacute;ria espec&iacute;fica.</p>
+		<p>
+			A folha de pagamento n&atilde;o &eacute; um sistema de f&oacute;rmulas. Ela &eacute; um sistema de <strong>enquadramento jur&iacute;dico de fatos geradores</strong> que, ao final do processo, produz valores monet&aacute;rios. Cada rubrica representa um evento jur&iacute;dico qualificado (trabalho, aus&ecirc;ncia, benef&iacute;cio, desconto legal) que deve ser parametrizado conforme a legisla&ccedil;&atilde;o trabalhista, previdenci&aacute;ria e fiscal vigente.</p>
+		<p>
+			A folha de pagamento n&atilde;o &eacute; uma simples lista de proventos e descontos &mdash; &eacute; um <strong>grafo de depend&ecirc;ncias computacionais</strong> onde cada rubrica depende do c&aacute;lculo de outras anteriores. A ordem de processamento &eacute; cr&iacute;tica: n&atilde;o se pode calcular o IRRF antes do INSS (pois o INSS &eacute; dedu&ccedil;&atilde;o do IRRF), nem o DSR antes das Horas Extras (pois o DSR &eacute; calculado sobre as HE).</p>
+		<h2>
+			2. RELA&Ccedil;&Atilde;O ENTRE O DEPARTAMENTO PESSOAL (DP) E O CLIENTE</h2>
+		<h3>
+			2.1. Fluxo de Informa&ccedil;&otilde;es</h3>
+		<ul>
+			<li>
+				<strong>Cliente (empresa):</strong> Informa ao DP as ocorr&ecirc;ncias do m&ecirc;s (faltas, atestados, horas extras, admiss&otilde;es, rescis&otilde;es, etc.) atrav&eacute;s de relat&oacute;rios, planilhas ou integra&ccedil;&atilde;o via portal do empregado.</li>
+			<li>
+				<strong>Departamento Pessoal:</strong> Utiliza essas informa&ccedil;&otilde;es para processar a folha de pagamento, aplicando a legisla&ccedil;&atilde;o, conven&ccedil;&otilde;es coletivas e regras de neg&oacute;cio espec&iacute;ficas.</li>
+			<li>
+				<strong>ERP SaaS:</strong> Automatiza o processamento, valida conformidade legal, gera eventos para o eSocial e produz demonstrativos para confer&ecirc;ncia.</li>
+			<li>
+				O fluxo de informa&ccedil;&otilde;es do cliente para o DP &eacute; a maior fonte de riscos trabalhistas (&quot;Garbage in, garbage out&quot;).
+				<ul>
+					<li>
+						<strong>Exig&ecirc;ncia do ERP:</strong> O sistema deve possuir um <strong>Portal do Cliente</strong> com logs de auditoria e, preferencialmente, valida&ccedil;&atilde;o por token. O cliente n&atilde;o envia &quot;planilhas soltas&quot;; ele alimenta um formul&aacute;rio estruturado de &quot;Ocorr&ecirc;ncias do M&ecirc;s&quot; (Faltas, Atestados, HE, DSR).</li>
+					<li>
+						<strong>Valida&ccedil;&atilde;o Autom&aacute;tica:</strong> Ao receber os dados, o ERP deve rodar regras de valida&ccedil;&atilde;o (ex: &quot;Aten&ccedil;&atilde;o: Atestado m&eacute;dico sem c&oacute;digo CID ou fora do prazo de 15 dias para estabilidade&quot;, ou &quot;Hora extra registrada em dia de folga sem compensa&ccedil;&atilde;o&quot;).</li>
+				</ul>
+			</li>
+		</ul>
+		<h3>
+			2.2. Fluxo de Informa&ccedil;&otilde;es DP &harr; Cliente</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Etapas</th>
+					<th>
+						Respons&aacute;vel</th>
+					<th>
+						Entreg&aacute;vel</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1. Envio de ocorr&ecirc;ncias do m&ecirc;s</td>
+					<td>
+						Cliente (RH interno)</td>
+					<td>
+						Relat&oacute;rio de ponto, atestados, avisos de admiss&atilde;o/demiss&atilde;o, avisos de f&eacute;rias</td>
+				</tr>
+				<tr>
+					<td>
+						2. Confer&ecirc;ncia de ocorr&ecirc;ncias</td>
+					<td>
+						DP</td>
+					<td>
+						Valida&ccedil;&atilde;o de horas extras, faltas, DSR, adicionais</td>
+				</tr>
+				<tr>
+					<td>
+						3. Processamento da folha</td>
+					<td>
+						DP (via ERP)</td>
+					<td>
+						Holerites, resumo da folha, extrato mensal</td>
+				</tr>
+				<tr>
+					<td>
+						4. Confer&ecirc;ncia pelo cliente</td>
+					<td>
+						Cliente</td>
+					<td>
+						Aprova&ccedil;&atilde;o ou solicita&ccedil;&atilde;o de ajustes</td>
+				</tr>
+				<tr>
+					<td>
+						5. Fechamento e transmiss&atilde;o</td>
+					<td>
+						DP</td>
+					<td>
+						Transmiss&atilde;o eSocial (S-1200, S-1210, S-1299), DCTFWeb, FGTS Digital</td>
+				</tr>
+				<tr>
+					<td>
+						6. Pagamento aos empregados</td>
+					<td>
+						Cliente (financeiro)</td>
+					<td>
+						Transfer&ecirc;ncias banc&aacute;rias at&eacute; o 5&ordm; dia &uacute;til do m&ecirc;s subsequente</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.2. Pontos Cr&iacute;ticos de Integra&ccedil;&atilde;o</h3>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Etapa</th>
+					<th>
+						Dado de Entrada</th>
+					<th>
+						Processamento no ERP</th>
+					<th>
+						Sa&iacute;da/Entrega</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Cadastro Inicial</td>
+					<td>
+						Dados do empregado, cargo, sal&aacute;rio, jornada, CCT aplic&aacute;vel</td>
+					<td>
+						Valida&ccedil;&atilde;o de CPF/PIS, c&aacute;lculo de divisor, vincula&ccedil;&atilde;o a rubricas</td>
+					<td>
+						Registro no eSocial (S-2200) e prontu&aacute;rio digital</td>
+				</tr>
+				<tr>
+					<td>
+						Ocorr&ecirc;ncias Mensais</td>
+					<td>
+						Faltas, atestados, HE, adicionais, afastamentos</td>
+					<td>
+						Aplica&ccedil;&atilde;o de f&oacute;rmulas legais, c&aacute;lculo de DSR, valida&ccedil;&atilde;o de limites</td>
+					<td>
+						Rubricas processadas na folha e eventos S-1200/S-2299</td>
+				</tr>
+				<tr>
+					<td>
+						Fechamento da Folha</td>
+					<td>
+						Base de c&aacute;lculo consolidada por empregado</td>
+					<td>
+						C&aacute;lculo de INSS, IRRF, FGTS, gera&ccedil;&atilde;o de guias DCTFWeb</td>
+					<td>
+						Holerites, extrato mensal, arquivos para bancos e eSocial</td>
+				</tr>
+				<tr>
+					<td>
+						P&oacute;s-Folha</td>
+					<td>
+						Altera&ccedil;&otilde;es retroativas, complementa&ccedil;&otilde;es</td>
+					<td>
+						Rec&aacute;lculo com preserva&ccedil;&atilde;o de hist&oacute;rico, gera&ccedil;&atilde;o de eventos retificadores</td>
+					<td>
+						Eventos S-1202/S-1207 e atualiza&ccedil;&atilde;o do DCTFWeb</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. ELEMENTOS DA FOLHA DE PAGAMENTO</h2>
+		<h3>
+			3.1. Dados da Empresa</h3>
+		<ul>
+			<li>
+				Raz&atilde;o Social, CNPJ, endere&ccedil;o, CNAE principal e secund&aacute;rios.</li>
+			<li>
+				Regime tribut&aacute;rio (Simples Nacional, Lucro Presumido/Real) - impacta c&aacute;lculo de encargos.</li>
+			<li>
+				CCT/ACT aplic&aacute;vel por categoria de empregado.</li>
+			<li>
+				Configura&ccedil;&otilde;es de rubricas padr&atilde;o e par&acirc;metros de c&aacute;lculo (divisor, toler&acirc;ncia, etc.).</li>
+		</ul>
+		<h3>
+			3.2. Dados do Empregado</h3>
+		<ul>
+			<li>
+				Nome completo, CPF, PIS/PASEP, CTPS (n&ordm;/s&eacute;rie/UF).</li>
+			<li>
+				Cargo, fun&ccedil;&atilde;o, c&oacute;digo CBO, data de admiss&atilde;o, regime de trabalho (CLT, estatut&aacute;rio, etc.).</li>
+			<li>
+				Sal&aacute;rio-base, jornada semanal, divisor mensal, modalidade de controle de jornada.</li>
+			<li>
+				Dependentes para IRRF, pens&atilde;o aliment&iacute;cia, benef&iacute;cios opcionais (plano de sa&uacute;de, VA/VR).</li>
+		</ul>
+		<h3>
+			3.3. Proventos (Valores a Serem Pagos)</h3>
+		<table border="1" cellpadding="6" cellspacing="0" width="100%">
+			<thead>
+				<tr style="background-color: rgb(240, 240, 240);">
+					<th>
+						C&oacute;d. SaaS</th>
+					<th>
+						Rubrica / Descri&ccedil;&atilde;o</th>
+					<th>
+						Natureza Jur&iacute;dica</th>
+					<th>
+						Base Legal</th>
+					<th>
+						F&oacute;rmula Algor&iacute;tmica (L&oacute;gica do Sistema)</th>
+					<th>
+						Incid&ecirc;ncias (INSS / FGTS / IRRF)</th>
+					<th>
+						Reflexos em Cascata (O Passivo Oculto)</th>
+					<th>
+						Natureza eSocial (Tab. 03)</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						[1]</td>
+					<td>
+						<strong>Sal&aacute;rio-base</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						Art. 457, CLT</td>
+					<td>
+						<code>(Sal&aacute;rio Contratual / Dias do M&ecirc;s) &times; Dias Trabalhados</code></td>
+					<td>
+						INSS: Sim<br />
+						FGTS: Sim<br />
+						IRRF: Sim</td>
+					<td>
+						F&eacute;rias, 13&ordm;, FGTS, DSR (se horista)</td>
+					<td>
+						1000</td>
+				</tr>
+				<tr>
+					<td>
+						[3]</td>
+					<td>
+						<strong>Pr&oacute;-labore</strong></td>
+					<td>
+						Salarial (Previdenci&aacute;ria)</td>
+					<td>
+						Lei 8.212/91, Art. 28, III</td>
+					<td>
+						<code>Valor Contratual Proporcional aos dias</code></td>
+					<td>
+						INSS: Sim (11% ou 20% seg. + 20% ou 11% patronal)<br />
+						FGTS: <strong>N&atilde;o</strong> (Salvo v&iacute;nculo CLT caracterizado - S&uacute;mula 363 TST)<br />
+						IRRF: Sim</td>
+					<td>
+						Nenhum (n&atilde;o gera f&eacute;rias/13&ordm; se n&atilde;o houver v&iacute;nculo empregat&iacute;cio)</td>
+					<td>
+						1000 (com codCateg espec&iacute;fico, ex: 118)</td>
+				</tr>
+				<tr>
+					<td>
+						[4] a [9]</td>
+					<td>
+						<strong>Hora Extra (20% a 100%)</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						Art. 59, CLT + CCT</td>
+					<td>
+						<code>Horas Extras &times; (Sal&aacute;rio / Horas Mensais) &times; (1 + % Adicional)</code></td>
+					<td>
+						INSS: Sim<br />
+						FGTS: Sim<br />
+						IRRF: Sim</td>
+					<td>
+						<strong>DSR</strong>, F&eacute;rias (+1/3), 13&ordm; Sal&aacute;rio, FGTS</td>
+					<td>
+						1003</td>
+				</tr>
+				<tr>
+					<td>
+						[10]</td>
+					<td>
+						<strong>DSR sobre Vari&aacute;veis</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						Lei 605/49, Art. 7&ordm;; S&uacute;mula 101, TST</td>
+					<td>
+						<code>(Soma das Vari&aacute;veis do M&ecirc;s / Dias &Uacute;teis) &times; (Domingos + Feriados)</code></td>
+					<td>
+						INSS: Sim<br />
+						FGTS: Sim<br />
+						IRRF: Sim</td>
+					<td>
+						F&eacute;rias (+1/3), 13&ordm; Sal&aacute;rio</td>
+					<td>
+						1002</td>
+				</tr>
+				<tr>
+					<td>
+						[15]</td>
+					<td>
+						<strong>Adicional Noturno (20%)</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						Art. 73, CLT</td>
+					<td>
+						<code>Horas Noturnas &times; Valor da Hora &times; 0,20</code><br />
+						<em>(Obs: Hora noturna &eacute; 52min30s para urbano)</em></td>
+					<td>
+						INSS: Sim<br />
+						FGTS: Sim<br />
+						IRRF: Sim</td>
+					<td>
+						<strong>DSR</strong>, F&eacute;rias (+1/3), 13&ordm; Sal&aacute;rio</td>
+					<td>
+						1205</td>
+				</tr>
+				<tr>
+					<td>
+						[27]</td>
+					<td>
+						<strong>Adicional de Insalubridade</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						Arts. 189-197, CLT</td>
+					<td>
+						<code>% (10%, 20% ou 40%) &times; Sal&aacute;rio M&iacute;nimo Vigente</code><br />
+						<em>(Ou base da categoria se CCT for mais ben&eacute;fica)</em></td>
+					<td>
+						INSS: Sim<br />
+						FGTS: Sim<br />
+						IRRF: Sim (Integra a base)</td>
+					<td>
+						F&eacute;rias (+1/3), 13&ordm; Sal&aacute;rio</td>
+					<td>
+						1201</td>
+				</tr>
+				<tr>
+					<td>
+						[28]</td>
+					<td>
+						<strong>Adicional de Periculosidade</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						Arts. 193-197, CLT</td>
+					<td>
+						<code>30% &times; Sal&aacute;rio Base</code><br />
+						<em>(Exclui gratifica&ccedil;&otilde;es, pr&ecirc;mios ou participa&ccedil;&otilde;es nos lucros)</em></td>
+					<td>
+						INSS: Sim<br />
+						FGTS: Sim<br />
+						IRRF: Sim (Integra a base)</td>
+					<td>
+						F&eacute;rias (+1/3), 13&ordm; Sal&aacute;rio</td>
+					<td>
+						1203</td>
+				</tr>
+				<tr>
+					<td>
+						[31]</td>
+					<td>
+						<strong>Comiss&otilde;es</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						Art. 457, &sect;1&ordm;, CLT</td>
+					<td>
+						<code>Valor Apurado nas Vendas &times; % Contratual</code></td>
+					<td>
+						INSS: Sim<br />
+						FGTS: Sim<br />
+						IRRF: Sim</td>
+					<td>
+						<strong>DSR</strong>, F&eacute;rias (+1/3), 13&ordm; Sal&aacute;rio</td>
+					<td>
+						1008 (ou 1000 se integrado)</td>
+				</tr>
+				<tr>
+					<td>
+						[35]</td>
+					<td>
+						<strong>Gratifica&ccedil;&atilde;o / Pr&ecirc;mio (Habitual)</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						Art. 457, &sect;1&ordm;, CLT</td>
+					<td>
+						<code>Valor Fixo ou Percentual sobre o Sal&aacute;rio</code></td>
+					<td>
+						INSS: Sim<br />
+						FGTS: Sim<br />
+						IRRF: Sim</td>
+					<td>
+						F&eacute;rias (+1/3), 13&ordm; Sal&aacute;rio, DSR (se vari&aacute;vel)</td>
+					<td>
+						1213</td>
+				</tr>
+				<tr>
+					<td>
+						[100]</td>
+					<td>
+						<strong>PLR (Participa&ccedil;&atilde;o nos Lucros)</strong></td>
+					<td>
+						Indenizat&oacute;ria (Trabalhista)<br />
+						Tribut&aacute;vel (Fiscal)</td>
+					<td>
+						Lei 10.101/2000</td>
+					<td>
+						<code>Valor Apurado conforme Acordo/Programa</code></td>
+					<td>
+						INSS: <strong>N&atilde;o</strong><br />
+						FGTS: <strong>N&atilde;o</strong><br />
+						IRRF: <strong>Sim</strong> (Tabela espec&iacute;fica e exclusiva)</td>
+					<td>
+						Nenhum (N&atilde;o integra sal&aacute;rio de contribui&ccedil;&atilde;o)</td>
+					<td>
+						1301 (com codIncIRRF = 14)</td>
+				</tr>
+				<tr>
+					<td>
+						[199] a [202]</td>
+					<td>
+						<strong>Anu&ecirc;nio / Bi&ecirc;nio / Tri&ecirc;nio / Quinqu&ecirc;nio</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						Art. 457, CLT / CCT</td>
+					<td>
+						<code>(% Definida) &times; Sal&aacute;rio Base &times; Anos de Casa</code></td>
+					<td>
+						INSS: Sim<br />
+						FGTS: Sim<br />
+						IRRF: Sim</td>
+					<td>
+						F&eacute;rias (+1/3), 13&ordm; Sal&aacute;rio</td>
+					<td>
+						1206</td>
+				</tr>
+				<tr>
+					<td>
+						[286]</td>
+					<td>
+						<strong>Diferen&ccedil;a de Acordo/Conven&ccedil;&atilde;o (RRA)</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						Art. 457, CLT / RIR/2018</td>
+					<td>
+						<code>Valor Retroativo Apurado</code></td>
+					<td>
+						INSS: Sim<br />
+						FGTS: Sim<br />
+						IRRF: Sim (C&aacute;lculo exclusivo RRA ou mensal, o que for mais ben&eacute;fico)</td>
+					<td>
+						Reflexos proporcionais nas verbas do per&iacute;odo</td>
+					<td>
+						1299 (com ajuste de RRA no IRRF)</td>
+				</tr>
+				<tr>
+					<td>
+						[16]</td>
+					<td>
+						<strong>Sal&aacute;rio-Maternidade</strong></td>
+					<td>
+						Salarial (Substitui&ccedil;&atilde;o)</td>
+					<td>
+						Art. 7&ordm;, XVIII, CF/88; Lei 8.213/91</td>
+					<td>
+						<code>Sal&aacute;rio Mensal + M&eacute;dia de Vari&aacute;veis (&uacute;ltimos 6 meses)</code></td>
+					<td>
+						INSS: Sim (C&oacute;digo 21/22)<br />
+						FGTS: Sim<br />
+						IRRF: Sim</td>
+					<td>
+						F&eacute;rias (+1/3), 13&ordm; Sal&aacute;rio</td>
+					<td>
+						1011</td>
+				</tr>
+				<tr>
+					<td>
+						[14] / [336]</td>
+					<td>
+						<strong>13&ordm; Sal&aacute;rio (Proporcional ou Rescis&oacute;rio)</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						Lei 4.090/62</td>
+					<td>
+						<code>(Maior Remunera&ccedil;&atilde;o do Ano / 12) &times; Meses Trabalhados (&ge;15 dias)</code></td>
+					<td>
+						INSS: Sim<br />
+						FGTS: Sim<br />
+						IRRF: Sim (Apenas na 2&ordf; parcela ou rescis&atilde;o)</td>
+					<td>
+						Nenhum (&Eacute; o destino final dos reflexos)</td>
+					<td>
+						6001 (se aviso) ou 1013</td>
+				</tr>
+				<tr>
+					<td>
+						[20] / [21]</td>
+					<td>
+						<strong>F&eacute;rias + 1/3 Constitucional</strong></td>
+					<td>
+						Salarial</td>
+					<td>
+						Art. 7&ordm;, XVII, CF/88; Art. 142, CLT</td>
+					<td>
+						<code>((Remunera&ccedil;&atilde;o Mensal / 30) &times; Dias de F&eacute;rias) + 1/3 deste valor</code></td>
+					<td>
+						INSS: Sim<br />
+						FGTS: Sim<br />
+						IRRF: Sim</td>
+					<td>
+						Nenhum (&Eacute; o destino final dos reflexos)</td>
+					<td>
+						1014 (F&eacute;rias) e 1015 (1/3)</td>
+				</tr>
+				<tr>
+					<td>
+						[11]</td>
+					<td>
+						<strong>Sal&aacute;rio-Fam&iacute;lia</strong></td>
+					<td>
+						Indenizat&oacute;ria</td>
+					<td>
+						Art. 65, Lei 8.213/91</td>
+					<td>
+						<code>Valor Fixo por Dependente (conforme faixa salarial do INSS)</code></td>
+					<td>
+						INSS: <strong>N&atilde;o</strong><br />
+						FGTS: <strong>N&atilde;o</strong><br />
+						IRRF: <strong>N&atilde;o</strong></td>
+					<td>
+						Nenhum</td>
+					<td>
+						1009 (ou c&oacute;digos espec&iacute;ficos de benef&iacute;cio)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h4>
+			A Armadilha do IRRF na Insalubridade/Periculosidade</h4>
+		<p>
+			Muitos sistemas erram ao tratar adicionais de insalubridade/periculosidade como &quot;isentos&quot; de IRRF por serem &quot;indenizat&oacute;rios&quot; em algumas interpreta&ccedil;&otilde;es doutrin&aacute;rias antigas. A Receita Federal (RIR/2018) e o eSocial exigem que <strong>integrem a base de c&aacute;lculo do IRRF</strong>. Seu ERP deve ter uma trava de valida&ccedil;&atilde;o: se <code>Rubrica == Insalubridade</code>, ent&atilde;o <code>codIncIRRF != 00</code>.</p>
+		<h4>
+			O &quot;Pulo do Gato&quot; do DSR em Comiss&otilde;es (S&uacute;mula 101 TST)</h4>
+		<p>
+			Observe a linha <code>[31] Comiss&otilde;es</code>. O sistema <strong>n&atilde;o pode</strong> apenas calcular a comiss&atilde;o. Ele deve, automaticamente, acionar a rotina da linha <code>[10] DSR sobre Vari&aacute;veis</code>. Se o seu sistema permitir lan&ccedil;ar comiss&atilde;o sem gerar o DSR correspondente, ele estar&aacute; criando um passivo trabalhista autom&aacute;tico para o cliente do escrit&oacute;rio de contabilidade. O dashboard do seu ERP deve alertar: <em>&quot;Comiss&atilde;o lan&ccedil;ada sem DSR correspondente. Risco de passivo detectado.&quot;</em></p>
+		<h4>
+			PLR: A &Uacute;nica Rubrica com Tratamento Trif&aacute;sico</h4>
+		<p>
+			A linha <code>[100] PLR</code> &eacute; o exemplo perfeito de &quot;enquadramento jur&iacute;dico de fato gerador&quot;. Ela &eacute;:</p>
+		<ul>
+			<li>
+				<strong>Indenizat&oacute;ria para a CLT:</strong> N&atilde;o conta para aviso pr&eacute;vio, f&eacute;rias ou 13&ordm;.</li>
+			<li>
+				<strong>Isenta para INSS/FGTS:</strong> N&atilde;o comp&otilde;e o sal&aacute;rio de contribui&ccedil;&atilde;o (Lei 10.101/2000).</li>
+			<li>
+				<strong>Tribut&aacute;vel para IRRF:</strong> Possui tabela progressiva pr&oacute;pria e exclusiva, separada da folha mensal.</li>
+		</ul>
+		<p>
+			Seu banco de dados deve ter um flag <code>gera_reflexo_verbas = False</code> e <code>incide_inss_fgts = False</code> para esta rubrica, mas <code>incide_irrf = True</code> com apontamento para a tabela de PLR.</p>
+		<h4>
+			Pr&oacute;-labore vs. V&iacute;nculo Empregat&iacute;cio (S&uacute;mula 363 TST)</h4>
+		<p>
+			Na linha <code>[3]</code>, note a ressalva. O ERP deve permitir que o contador marque um checkbox: <em>&quot;H&aacute; subordina&ccedil;&atilde;o, habitualidade, onerosidade e pessoalidade?&quot;</em>. Se <strong>SIM</strong>, o sistema deve liberar o campo de FGTS e alterar a natureza para empregado comum. Se <strong>N&Atilde;O</strong>, o FGTS deve ser bloqueado (codIncFGTS = 00), evitando dep&oacute;sitos indevidos que a empresa n&atilde;o consegue recuperar.</p>
+		<h3>
+			3.4. Descontos (Valores a Serem Deduzidos)</h3>
+		<p>
+			Esta tabela foi projetada para ser traduzida diretamente em <em>Models</em> e <em>Services</em> no Django. A coluna &quot;Natureza eSocial&quot; garante a conformidade com a Tabela 03 do eSocial (NT 06.2026).</p>
+		<table border="1" cellpadding="6" cellspacing="0" width="100%">
+			<thead>
+				<tr style="background-color: rgb(240, 240, 240);">
+					<th>
+						C&oacute;d. SaaS</th>
+					<th>
+						Rubrica / Descri&ccedil;&atilde;o</th>
+					<th>
+						Natureza Jur&iacute;dica</th>
+					<th>
+						Base Legal</th>
+					<th>
+						F&oacute;rmula Algor&iacute;tmica (L&oacute;gica do Sistema)</th>
+					<th>
+						Incid&ecirc;ncia no Empregado (INSS/FGTS/IRRF)</th>
+					<th>
+						Reflexos / Impactos</th>
+					<th>
+						Natureza eSocial (Tab. 03)</th>
+					<th>
+						Riscos e Travas de Compliance</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						[71]</td>
+					<td>
+						<strong>INSS (Previd&ecirc;ncia Social)</strong></td>
+					<td>
+						Contributivo (Desconto Legal)</td>
+					<td>
+						Lei 8.212/91, Art. 28; EC 103/2019</td>
+					<td>
+						<code>Aplicar al&iacute;quotas progressivas (7,5% a 14%) sobre a Base de C&aacute;lculo INSS, limitado ao Teto Mensal vigente.</code></td>
+					<td>
+						INSS: Sim (Origem)<br />
+						FGTS: N&atilde;o<br />
+						IRRF: Dedut&iacute;vel</td>
+					<td>
+						Reduz a base de c&aacute;lculo do IRRF.</td>
+					<td>
+						9201</td>
+					<td>
+						<strong>Trava:</strong> Verificar se a soma das bases de todos os v&iacute;nculos do trabalhador ultrapassa o teto. Se sim, aplicar a regra de desconto sobre a diferen&ccedil;a (infoMV no eSocial).</td>
+				</tr>
+				<tr>
+					<td>
+						[72]</td>
+					<td>
+						<strong>IRRF (Imposto de Renda Retido na Fonte)</strong></td>
+					<td>
+						Tribut&aacute;rio (Desconto Legal)</td>
+					<td>
+						Lei 9.250/95; RIR/2018; Lei 14.654/2023</td>
+					<td>
+						<code>(Base IRRF * Al&iacute;quota) - Parcela a Deduzir</code><br />
+						<em>O sistema deve calcular DUAS vezes e aplicar a mais ben&eacute;fica: (A) Dedu&ccedil;&otilde;es Legais (Dependentes + INSS) vs (B) Desconto Simplificado (R$ 564,80).</em></td>
+					<td>
+						INSS: N&atilde;o<br />
+						FGTS: N&atilde;o<br />
+						IRRF: Sim (Origem)</td>
+					<td>
+						Nenhum (&eacute; o destino final do c&aacute;lculo).</td>
+					<td>
+						9203</td>
+					<td>
+						<strong>Trava:</strong> O eSocial exige o preenchimento do grupo <code>infoIRComplem</code> indicando qual op&ccedil;&atilde;o de dedu&ccedil;&atilde;o foi utilizada pelo empregador. O ERP deve automatizar essa escolha.</td>
+				</tr>
+				<tr>
+					<td>
+						[78]</td>
+					<td>
+						<strong>Faltas Injustificadas</strong></td>
+					<td>
+						Desconto Legal</td>
+					<td>
+						Art. 462, CLT</td>
+					<td>
+						<code>(Sal&aacute;rio Contratual / 30) * Dias de Falta</code></td>
+					<td>
+						INSS: Reduz a base<br />
+						FGTS: Reduz a base<br />
+						IRRF: Reduz a base</td>
+					<td>
+						Gera desconto de DSR (se aplic&aacute;vel &agrave; categoria/pol&iacute;tica da empresa).</td>
+					<td>
+						9207</td>
+					<td>
+						<strong>Trava:</strong> Se a falta for justificada (atestado m&eacute;dico), o c&oacute;digo muda para &quot;Aus&ecirc;ncia Autorizada&quot; (Natureza 9207, mas sem desconto, ou natureza espec&iacute;fica de afastamento), e pode gerar benef&iacute;cio previdenci&aacute;rio.</td>
+				</tr>
+				<tr>
+					<td>
+						[269]/[270]</td>
+					<td>
+						<strong>DSR sobre Faltas/Atrasos</strong></td>
+					<td>
+						Desconto Legal</td>
+					<td>
+						Lei 605/49, Art. 6&ordm;</td>
+					<td>
+						<code>(Valor das Vari&aacute;veis da Semana / Dias &Uacute;teis da Semana) * Dias de Falta/Atraso</code> (Para horistas/comissionistas).</td>
+					<td>
+						INSS: N&atilde;o reduz base<br />
+						FGTS: N&atilde;o reduz base<br />
+						IRRF: N&atilde;o reduz base</td>
+					<td>
+						Apenas reduz o l&iacute;quido a receber.</td>
+					<td>
+						9210, 9211 ou 9212</td>
+					<td>
+						<strong>Trava:</strong> Para mensalistas, o desconto do DSR por falta &eacute; pol&ecirc;mico. O ERP deve ter um par&acirc;metro global: &quot;Descontar DSR de mensalista por falta?&quot; (Sim/N&atilde;o), baseado na CCT.</td>
+				</tr>
+				<tr>
+					<td>
+						[87]</td>
+					<td>
+						<strong>Vale-Transporte (Desconto)</strong></td>
+					<td>
+						Desconto Autorizado</td>
+					<td>
+						Lei 7.418/85, Art. 9&ordm;</td>
+					<td>
+						<code>MIN(Sal&aacute;rio Base * 6%, Custo Real das Passagens)</code></td>
+					<td>
+						INSS: N&atilde;o<br />
+						FGTS: N&atilde;o<br />
+						IRRF: N&atilde;o</td>
+					<td>
+						Nenhum.</td>
+					<td>
+						9216</td>
+					<td>
+						<strong>Trava:</strong> O desconto s&oacute; &eacute; v&aacute;lido se houver autoriza&ccedil;&atilde;o expressa do empregado (campo no S-2205). O valor descontado n&atilde;o pode, em hip&oacute;tese alguma, superar o custo real do transporte nem os 6% do sal&aacute;rio base.</td>
+				</tr>
+				<tr>
+					<td>
+						[77]</td>
+					<td>
+						<strong>Pens&atilde;o Aliment&iacute;cia</strong></td>
+					<td>
+						Desconto Judicial</td>
+					<td>
+						Art. 529, CPC; Art. 462, &sect;1&ordm;, CLT</td>
+					<td>
+						<code>% definida em ju&iacute;zo sobre a base de c&aacute;lculo (geralmente Sal&aacute;rio Bruto - INSS)</code></td>
+					<td>
+						INSS: N&atilde;o reduz base<br />
+						FGTS: N&atilde;o reduz base<br />
+						IRRF: Dedut&iacute;vel</td>
+					<td>
+						Reduz a base de c&aacute;lculo do IRRF do empregado.</td>
+					<td>
+						9213</td>
+					<td>
+						<strong>Trava:</strong> O eSocial exige o CPF do dependente e o c&oacute;digo de incid&ecirc;ncia 9051 (mensal) ou 9052 (13&ordm;). O desconto pode ultrapassar o limite de 30% ou o sal&aacute;rio m&iacute;nimo se for para alimentos (S&uacute;mula 364, STJ), o ERP n&atilde;o deve travar isso rigidamente, mas alertar.</td>
+				</tr>
+				<tr>
+					<td>
+						[101]</td>
+					<td>
+						<strong>Plano de Sa&uacute;de/Odontol&oacute;gico (Parte Empregado)</strong></td>
+					<td>
+						Desconto Autorizado</td>
+					<td>
+						Art. 462, &sect;1&ordm;, CLT</td>
+					<td>
+						<code>Valor da mensalidade ou coparticipa&ccedil;&atilde;o definida em contrato</code></td>
+					<td>
+						INSS: N&atilde;o<br />
+						FGTS: N&atilde;o<br />
+						IRRF: N&atilde;o (salvo se ultrapassar o limite de isen&ccedil;&atilde;o, o que &eacute; raro em desconto)</td>
+					<td>
+						Nenhum.</td>
+					<td>
+						9219 ou 9212</td>
+					<td>
+						<strong>Trava:</strong> Exige autoriza&ccedil;&atilde;o expressa do empregado. Se for plano coletivo empresarial, usar natureza 9219. Se for desconto de reembolso, usar 9212.</td>
+				</tr>
+				<tr>
+					<td>
+						[17]/[9200]</td>
+					<td>
+						<strong>Adiantamento Salarial (Vale)</strong></td>
+					<td>
+						Antecipa&ccedil;&atilde;o (Desconto)</td>
+					<td>
+						Art. 462, &sect;2&ordm;, CLT / Pr&aacute;tica</td>
+					<td>
+						<code>Sal&aacute;rio Base * Percentual (geralmente 40%)</code></td>
+					<td>
+						INSS: N&atilde;o<br />
+						FGTS: N&atilde;o<br />
+						IRRF: N&atilde;o</td>
+					<td>
+						Nenhum. &Eacute; uma antecipa&ccedil;&atilde;o do l&iacute;quido.</td>
+					<td>
+						9200</td>
+					<td>
+						<strong>Trava:</strong> O valor do adiantamento n&atilde;o pode ser superior ao saldo l&iacute;quido projetado do m&ecirc;s. O sistema deve calcular uma &quot;Folha Espelho&quot; antes de autorizar o vale.</td>
+				</tr>
+				<tr>
+					<td>
+						[347]</td>
+					<td>
+						<strong>Empr&eacute;stimo Consignado</strong></td>
+					<td>
+						Desconto Autorizado</td>
+					<td>
+						Lei 10.820/2003</td>
+					<td>
+						<code>Valor da parcela definida no contrato de empr&eacute;stimo</code></td>
+					<td>
+						INSS: N&atilde;o<br />
+						FGTS: N&atilde;o<br />
+						IRRF: N&atilde;o</td>
+					<td>
+						Nenhum.</td>
+					<td>
+						9254 (ou 9253 se eConsignado FGTS)</td>
+					<td>
+						<strong>Trava:</strong> A soma dos descontos consignados + VT n&atilde;o pode ultrapassar a margem consign&aacute;vel (geralmente 30% a 35% do sal&aacute;rio). O ERP deve validar a margem antes de processar o desconto.</td>
+				</tr>
+				<tr>
+					<td>
+						[55] / [9908]</td>
+					<td>
+						<strong>FGTS (Dep&oacute;sito Mensal)</strong></td>
+					<td>
+						<strong>Encargo Patronal</strong> (Informativo na Folha)</td>
+					<td>
+						Lei 8.036/90, Art. 15</td>
+					<td>
+						<code>Base de C&aacute;lculo FGTS * 8% (ou 11,2% para contrato a termo)</code></td>
+					<td>
+						<strong>INSS: N&atilde;o<br />
+						FGTS: N&atilde;o (&eacute; o pr&oacute;prio encargo)<br />
+						IRRF: N&atilde;o</strong></td>
+					<td>
+						Acumula na conta vinculada do trabalhador.</td>
+					<td>
+						9908</td>
+					<td>
+						<strong>TRAVA CR&Iacute;TICA:</strong> Este valor <strong>N&Atilde;O</strong> deve ser subtra&iacute;do do sal&aacute;rio do empregado. Deve aparecer no holerite apenas como &quot;Dep&oacute;sito FGTS do M&ecirc;s&quot; para transpar&ecirc;ncia. O ERP deve somar isso na guia de recolhimento da empresa.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h4>
+			3.4.1 A L&oacute;gica do IRRF: Simplificado vs. Legal (O Grande Diferencial)</h4>
+		<p>
+			A Lei 14.654/2023 instituiu a dedu&ccedil;&atilde;o simplificada mensal de R$ 564,80. O seu motor Python deve executar esta l&oacute;gica obrigatoriamente:</p>
+		<h4>
+			A L&oacute;gica do IRRF: Simplificado vs. Legal (O Grande Diferencial)</h4>
+		<p>
+			A Lei 14.654/2023 instituiu a dedu&ccedil;&atilde;o simplificada mensal de R$ 564,80. O seu motor Python deve executar esta l&oacute;gica obrigatoriamente:</p>
+		<pre>
+if deducao_simplificada &gt; deducao_legal:
+    base_irrf = base_calculo - deducao_simplificada
+    flag_esocial = &quot;S&quot; # Indicador de uso do desconto simplificado
+else:
+    base_irrf = base_calculo - deducao_legal
+    flag_esocial = &quot;N&quot;
+    
+return aplicar_tabela_progressiva(base_irrf), flag_esocial
+</pre>
+		<p>
+			Se o seu ERP fizer isso automaticamente e exibir no holerite &quot;Op&ccedil;&atilde;o pela dedu&ccedil;&atilde;o mais ben&eacute;fica aplicada&quot;, o contador cliente perceber&aacute; valor imediato e conformidade total.</p>
+		<h4>
+			O &quot;Efeito Cascata&quot; do Desconto de Faltas no eSocial</h4>
+		<p>
+			Quando o ERP processa uma falta (C&oacute;digo 9207), ele reduz a base do INSS e do FGTS. Por&eacute;m, se essa falta gerar o desconto do DSR (C&oacute;digo 9211), <strong>este desconto do DSR N&Atilde;O pode reduzir novamente a base do INSS/FGTS</strong>. O eSocial valida isso. Se o seu sistema reduzir a base duas vezes pela mesma falta, a DCTFWeb acusar&aacute; inconsist&ecirc;ncia. A natureza 9211 &eacute; &quot;N&atilde;o Incidente&quot; para fins de redu&ccedil;&atilde;o de base, servindo apenas para abater do l&iacute;quido.</p>
+		<h4>
+			Pens&atilde;o Aliment&iacute;cia e a Base do IRRF</h4>
+		<p>
+			Muitos ERPs erram ao deduzir a pens&atilde;o aliment&iacute;cia da base do INSS. A pens&atilde;o aliment&iacute;cia <strong>deduz a base do IRRF</strong> (C&oacute;digos 9051/9052 na Tabela 21), mas <strong>n&atilde;o deduz a base do INSS</strong>. O seu modelo de dados deve ter um flag <code>deduz_irrf = True</code> e <code>deduz_inss = False</code> para esta rubrica.</p>
+		<h3>
+			3.5. Bases de C&aacute;lculo</h3>
+		<p>
+			Esta tabela expande o seu material, adicionando o mapeamento exato dos campos do leiaute eSocial (S-1.3) e as travas de compliance que o seu sistema deve impor.</p>
+		<table border="1" cellpadding="6" cellspacing="0" width="100%">
+			<thead>
+				<tr style="background-color: rgb(240, 240, 240);">
+					<th>
+						C&oacute;d. SaaS</th>
+					<th>
+						Base de C&aacute;lculo</th>
+					<th>
+						Composi&ccedil;&atilde;o Algor&iacute;tmica (F&oacute;rmula)</th>
+					<th>
+						Mapeamento eSocial (S-1.3)</th>
+					<th>
+						Exclus&otilde;es Cr&iacute;ticas (Onde os ERPs erram)</th>
+					<th>
+						Trava de Compliance / Per&iacute;cia</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						[50]</td>
+					<td>
+						<strong>Base INSS (Folha/13&ordm;)</strong></td>
+					<td>
+						<code>&Sigma;(Rendimentos com codIncCP &isin; [11,12,15...]) - &Sigma;(Dedu&ccedil;&otilde;es permitidas)</code><br />
+						<em>Aplicar Tabela Progressiva (7,5% a 14%) e limitar ao Teto INSS vigente.</em></td>
+					<td>
+						<code>vrBcCpMensal</code> (S-1200/S-1202/S-2299)<br />
+						<code>vrBcCp13</code> (para 13&ordm;)</td>
+					<td>
+						PLR, Sal&aacute;rio-Fam&iacute;lia, Sal&aacute;rio-Maternidade (tem c&oacute;digo pr&oacute;prio, n&atilde;o soma na base mensal comum), Verbas Indenizat&oacute;rias (codIncCP = 91, 92, etc.).</td>
+					<td>
+						<strong>Trava infoMV:</strong> Se o funcion&aacute;rio tiver outro v&iacute;nculo, o sistema deve calcular o INSS sobre a diferen&ccedil;a entre o Teto e a remunera&ccedil;&atilde;o do outro v&iacute;nculo, conforme grupo <code>infoMV</code> do eSocial.</td>
+				</tr>
+				<tr>
+					<td>
+						[51]</td>
+					<td>
+						<strong>Base FGTS (Mensal)</strong></td>
+					<td>
+						<code>&Sigma;(Rendimentos com codIncFGTS &isin; [11, 21]) - &Sigma;(Dedu&ccedil;&otilde;es FGTS)</code><br />
+						<em>Aplicar al&iacute;quota de 8% (ou 2% para menor aprendiz, codCateg 734).</em></td>
+					<td>
+						<code>remFGTS</code> no grupo <code>infoBaseFGTS</code> (S-1200/S-1202), vinculado ao <code>indIncid</code> da Tabela 23.</td>
+					<td>
+						F&eacute;rias Indenizadas, 13&ordm; Sal&aacute;rio Rescis&oacute;rio (este vai para o S-2299, n&atilde;o para a base mensal do S-1200), PLR.</td>
+					<td>
+						<strong>Trava Tabela 23:</strong> O ERP deve validar se o <code>tpValor</code> (ex: 11 para mensal) e o <code>indIncid</code> (ex: 1 para incid&ecirc;ncia normal) est&atilde;o compat&iacute;veis com a <code>codCateg</code> do trabalhador.</td>
+				</tr>
+				<tr>
+					<td>
+						[52]</td>
+					<td>
+						<strong>Base IRRF (Folha/13&ordm;)</strong></td>
+					<td>
+						<code>&Sigma;(Rendimentos Tribut&aacute;veis) - (INSS Efetivo + (N&ordm; Dependentes &times; 189,59) + Pens&atilde;o Aliment&iacute;cia Judicial)</code><br />
+						<em>Comparar com Dedu&ccedil;&atilde;o Simplificada (R$ 564,80) e aplicar a que for mais ben&eacute;fica.</em></td>
+					<td>
+						<code>vrRendTrib</code> e <code>infoIR</code> (S-1200/S-1202/S-2299).<br />
+						C&oacute;digo de Incid&ecirc;ncia (Tab. 21): 11 (Mensal), 12 (13&ordm;).</td>
+					<td>
+						Contribui&ccedil;&atilde;o Sindical (n&atilde;o deduz mais IRRF desde 2020), Previd&ecirc;ncia Privada (PGBL/VGBL fora dos limites legais).</td>
+					<td>
+						<strong>Trava Lei 14.654/2023:</strong> O sistema <strong>deve</strong> preencher o campo <code>indSimples</code> no grupo <code>infoIR</code> indicando se optou pela dedu&ccedil;&atilde;o simplificada (&quot;S&quot;) ou legal (&quot;N&quot;). A omiss&atilde;o gera rejei&ccedil;&atilde;o ou inconsist&ecirc;ncia na DIRF/Annual.</td>
+				</tr>
+				<tr>
+					<td>
+						[251]</td>
+					<td>
+						<strong>Base INSS F&eacute;rias</strong></td>
+					<td>
+						<code>Remunera&ccedil;&atilde;o das F&eacute;rias + 1/3 Constitucional</code><br />
+						<em>Calculada em evento separado (S-1210 ou S-2299), mas consolida no S-1299.</em></td>
+					<td>
+						<code>vrBcCpMensal</code> (dentro do grupo <code>infoFerias</code> no S-1200) ou evento S-1210.</td>
+					<td>
+						F&eacute;rias em Dobro (a parte &quot;em dobro&quot; por concess&atilde;o fora do prazo &eacute; indenizat&oacute;ria e <strong>n&atilde;o</strong> incide INSS/FGTS, conforme IN SIT 144/2018).</td>
+					<td>
+						<strong>Trava de Per&iacute;cia:</strong> O INSS das f&eacute;rias deve ser destacado. Se as f&eacute;rias forem gozadas no m&ecirc;s, o INSS delas soma ao INSS da folha para verificar o Teto, mas o c&aacute;lculo da al&iacute;quota progressiva deve considerar a remunera&ccedil;&atilde;o global do m&ecirc;s.</td>
+				</tr>
+				<tr>
+					<td>
+						[248]</td>
+					<td>
+						<strong>Base IRRF F&eacute;rias</strong></td>
+					<td>
+						<code>Base INSS F&eacute;rias - (INSS F&eacute;rias + Dependentes + Pens&atilde;o Aliment&iacute;cia proporcional)</code></td>
+					<td>
+						<code>vrRendTrib</code> no grupo <code>infoIR</code> do evento de f&eacute;rias.</td>
+					<td>
+						Mesmas da Base IRRF mensal.</td>
+					<td>
+						O IRRF das f&eacute;rias &eacute; calculado de forma <strong>exclusiva</strong> (n&atilde;o se mistura com a base mensal para fins de al&iacute;quota, mas a dedu&ccedil;&atilde;o do INSS &eacute; real).</td>
+				</tr>
+				<tr>
+					<td>
+						[261]</td>
+					<td>
+						<strong>Base INSS 13&ordm; Rescis&atilde;o</strong></td>
+					<td>
+						<code>Base 13&ordm; Proporcional Rescis&oacute;rio</code><br />
+						<em>Limitada ao Teto INSS, considerando o que j&aacute; foi pago nas parcelas anteriores no ano.</em></td>
+					<td>
+						<code>vrBcCp13</code> no evento S-2299.</td>
+					<td>
+						13&ordm; Sal&aacute;rio pago em folha normal (j&aacute; tributado).</td>
+					<td>
+						<strong>Trava S-2299:</strong> O sistema deve buscar o acumulado de 13&ordm; pago no ano (c&oacute;digo [136] do Excel) para n&atilde;o ultrapassar o Teto INSS na rescis&atilde;o, gerando INSS a maior e preju&iacute;zo ao trabalhador.</td>
+				</tr>
+				<tr>
+					<td>
+						[262]</td>
+					<td>
+						<strong>Base IRRF 13&ordm; Rescis&atilde;o</strong></td>
+					<td>
+						<code>Base 13&ordm; Rescis&atilde;o - (INSS 13&ordm; Rescis&atilde;o + Dependentes)</code></td>
+					<td>
+						<code>vrRendTrib13</code> no evento S-2299.</td>
+					<td>
+						Pens&atilde;o aliment&iacute;cia (geralmente j&aacute; descontada na folha mensal, mas se houver ajuste, deve ser considerado).</td>
+					<td>
+						O IRRF do 13&ordm; na rescis&atilde;o &eacute; calculado sobre o valor total da parcela rescis&oacute;ria, aplicando a al&iacute;quota da tabela progressiva, sem a dedu&ccedil;&atilde;o simplificada mensal (pois &eacute; tributa&ccedil;&atilde;o exclusiva).</td>
+				</tr>
+			</tbody>
+		</table>
+		<div>
+			Para que o seu ERP processe isso corretamente, a l&oacute;gica n&atilde;o pode ser uma simples soma de colunas. Ela deve ser uma fun&ccedil;&atilde;o de agrega&ccedil;&atilde;o condicional baseada nos flags da Tabela de Rubricas (S-1010).</div>
+		<p>
+			<strong>3.5.1. Insights de per&iacute;cia cont&aacute;bil e compliance (os &quot;pontos cegos&quot;)</strong></p>
+		<ol>
+			<li>
+				<strong>A Armadilha da Base IRRF Negativa:</strong> Muitos sistemas permitem que a base de c&aacute;lculo do IRRF fique negativa quando os descontos (INSS + Dependentes + Pens&atilde;o) superam os rendimentos tribut&aacute;veis (ex: m&ecirc;s com muitas faltas). O eSocial e a Receita Federal <strong>n&atilde;o aceitam base negativa</strong>. O algoritmo deve aplicar um <code>max(0, base_calculada)</code>.</li>
+			<li>
+				<strong>FGTS na Rescis&atilde;o (S-2299 vs S-1200):</strong> O 13&ordm; Sal&aacute;rio Proporcional na Rescis&atilde;o <strong>n&atilde;o</strong> comp&otilde;e a base de c&aacute;lculo do FGTS mensal (S-1200). Ele deve ser lan&ccedil;ado no evento S-2299, com <code>tpAcConv</code> (Tipo de Acerto) espec&iacute;fico e <code>indIncid</code> correspondente (ex: 21 para aviso pr&eacute;vio indenizado, ou 12 para 13&ordm; rescis&oacute;rio, conforme Tabela 23). Misturar isso na base mensal &eacute; erro grave de DCTFWeb.</li>
+			<li>
+				<strong>F&eacute;rias em Dobro (Art. 137 CLT):</strong> Se o ERP lan&ccedil;ar &quot;F&eacute;rias em Dobro&quot; como uma rubrica &uacute;nica, ele estar&aacute; incidindo INSS e FGTS sobre a parte indenizat&oacute;ria (a dobra). A f&oacute;rmula correta &eacute; separar: <code>Remunera&ccedil;&atilde;o Simples (Incide INSS/FGTS/IRRF)</code> + <code>Dobra Indenizat&oacute;ria (N&atilde;o incide INSS/FGTS, mas pode ter regras espec&iacute;ficas de IRRF dependendo da interpreta&ccedil;&atilde;o, embora a maioria considere isenta na rescis&atilde;o, mas tribut&aacute;vel no gozo)</code>.</li>
+		</ol>
+		<h3>
+			3.6. Informa&ccedil;&otilde;es Adicionais</h3>
+		<ul>
+			<li>
+				<strong>Total de Vencimentos:</strong> Soma de todos os proventos.</li>
+			<li>
+				<strong>Total de Descontos:</strong> Soma de todos os descontos legais e autorizados.</li>
+			<li>
+				<strong>Sal&aacute;rio L&iacute;quido:</strong> Total de vencimentos menos total de descontos (valor a receber pelo empregado).</li>
+			<li>
+				<strong>FGTS a Depositar:</strong> 8% (ou al&iacute;quota aplic&aacute;vel) sobre a base de c&aacute;lculo do FGTS.</li>
+			<li>
+				<strong>Base para eSocial:</strong> Cada rubrica deve ser mapeada para um c&oacute;digo da Tabela 03 do eSocial para transmiss&atilde;o correta dos eventos S-1200.</li>
+		</ul>
+		<h2>
+			4. DEMONSTRA&Ccedil;&Otilde;ES PR&Aacute;TICAS: MODELO DE HOLERITE</h2>
+		<h3>
+			4.1. Estrutura do Recibo de Pagamento</h3>
+		<pre>
+<code>========================================
+RECIBO DE PAGAMENTO DE SAL&Aacute;RIO
+========================================
+Empresa: [RAZ&Atilde;O SOCIAL] - CNPJ: [XX.XXX.XXX/XXXX-XX]
+Compet&ecirc;ncia: [MM/AAAA]
+
+EMPREGADO:
+Nome: [NOME COMPLETO]
+CPF: [XXX.XXX.XXX-XX] | PIS: [XXX.XXXXX.XX-X]
+Cargo: [CARGO] | CBO: [XXXX-XX]
+Admiss&atilde;o: [DD/MM/AAAA] | Jornada: [44h]
+
+----------------------------------------
+PROVENTOS                    VALOR (R$)
+----------------------------------------
+Sal&aacute;rio-base                 2.200,00
+Horas Extras (50%)             150,00
+Adicional Noturno (20%)         44,00
+DSR sobre HE                    25,00
+Sal&aacute;rio-Fam&iacute;lia                 56,78
+----------------------------------------
+TOTAL PROVENTOS              2.475,78
+
+----------------------------------------
+DESCONTOS                    VALOR (R$)
+----------------------------------------
+INSS                           198,45
+IRRF                            32,10
+Vale-Transporte (6%)           132,00
+Faltas (2 dias)                146,67
+----------------------------------------
+TOTAL DESCONTOS                509,22
+
+========================================
+SAL&Aacute;RIO L&Iacute;QUIDO A RECEBER: 1.966,56
+========================================
+
+BASES DE C&Aacute;LCULO:
+- INSS: R$ 2.419,00
+- FGTS: R$ 2.419,00 (Dep&oacute;sito: R$ 193,52)
+- IRRF: R$ 2.188,45 (ap&oacute;s dedu&ccedil;&otilde;es)
+
+Assinatura do Empregado: _________________________
+Data: [DD/MM/AAAA]
+========================================</code></pre>
+		<h3>
+			4.2. Cen&aacute;rios Comuns de C&aacute;lculo</h3>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Cen&aacute;rio</th>
+					<th>
+						Impacto na Folha</th>
+					<th>
+						Aten&ccedil;&atilde;o no ERP</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Empregado com 3 faltas injustificadas</td>
+					<td>
+						Desconto de 3 dias de sal&aacute;rio + DSR sobre as faltas</td>
+					<td>
+						Calcular DSR sobre faltas: (Sal&aacute;rio / Dias do m&ecirc;s) &times; Dias de falta &times; (Dias &uacute;teis / Dias de descanso)</td>
+				</tr>
+				<tr>
+					<td>
+						Horas extras noturnas</td>
+					<td>
+						C&aacute;lculo em cascata: hora normal +20% (noturno) +50% (HE)</td>
+					<td>
+						Aplicar adicionais sequencialmente; hora noturna tem dura&ccedil;&atilde;o reduzida (52m30s = 1h)</td>
+				</tr>
+				<tr>
+					<td>
+						Admiss&atilde;o no dia 15 do m&ecirc;s</td>
+					<td>
+						Sal&aacute;rio proporcional + 13&ordm; proporcional + f&eacute;rias proporcionais (para rescis&atilde;o futura)</td>
+					<td>
+						Calcular proporcionalidade com base nos dias trabalhados; arredondamento correto</td>
+				</tr>
+				<tr>
+					<td>
+						Pens&atilde;o aliment&iacute;cia de 30%</td>
+					<td>
+						Desconto sobre sal&aacute;rio l&iacute;quido ap&oacute;s INSS/IRRF, respeitando m&iacute;nimo existencial</td>
+					<td>
+						Validar ordem de prefer&ecirc;ncia dos descontos; travar para n&atilde;o reduzir abaixo do sal&aacute;rio m&iacute;nimo</td>
+				</tr>
+				<tr>
+					<td>
+						Empregado com 2 dependentes para IRRF</td>
+					<td>
+						Dedu&ccedil;&atilde;o de R$ 189,59 &times; 2 = R$ 379,18 da base de c&aacute;lculo do IRRF</td>
+					<td>
+						Armazenar n&uacute;mero de dependentes no cadastro; atualizar anualmente o valor da dedu&ccedil;&atilde;o</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. RESUMO DA FOLHA DE PAGAMENTO (VIS&Atilde;O GERENCIAL)</h2>
+		<h3>
+			5.1. Estrutura do Relat&oacute;rio Consolidado</h3>
+		<pre>
+<code>RESUMO DA FOLHA - COMPET&Ecirc;NCIA: [MM/AAAA]
+Empresa: [RAZ&Atilde;O SOCIAL] | CNPJ: [XX.XXX.XXX/XXXX-XX]
+
+DADOS GERAIS:
+- Total de Empregados Ativos: [N]
+- Total de Admiss&otilde;es no M&ecirc;s: [N]
+- Total de Rescis&otilde;es no M&ecirc;s: [N]
+
+TOTAIS FINANCEIROS:
+- Total de Proventos: R$ [XXX.XXX,XX]
+- Total de Descontos Legais: R$ [XXX.XXX,XX]
+- Total de Descontos Autorizados: R$ [XXX.XXX,XX]
+- Sal&aacute;rio L&iacute;quido Total: R$ [XXX.XXX,XX]
+
+ENCARGOS SOCIAIS:
+- Base de C&aacute;lculo INSS: R$ [XXX.XXX,XX]
+- INSS Retido (Empregados): R$ [XX.XXX,XX]
+- INSS Patronal (Empresa): R$ [XX.XXX,XX]
+- Base de C&aacute;lculo FGTS: R$ [XXX.XXX,XX]
+- FGTS a Depositar (8%): R$ [XX.XXX,XX]
+- Base de C&aacute;lculo IRRF: R$ [XXX.XXX,XX]
+- IRRF Retido: R$ [XX.XXX,XX]
+
+DISTRIBUI&Ccedil;&Atilde;O POR RUBRICA (Top 10):
+1. Sal&aacute;rio-base: R$ [XXX.XXX,XX] ([XX]% do total)
+2. Horas Extras: R$ [XX.XXX,XX] ([XX]% do total)
+3. INSS: R$ [XX.XXX,XX]
+4. ...
+
+ALERTAS DE CONFORMIDADE:
+[ ] 3 empregados com sal&aacute;rio abaixo do piso da CCT
+[ ] 1 empregado com desconto de VT acima de 6%
+[ ] CCT do Com&eacute;rcio vence em 15 dias - verificar reajuste
+
+========================================
+Gerado em: [DD/MM/AAAA HH:MM] | Usu&aacute;rio: [CONTADOR]</code></pre>
+		<h2>
+			6. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						CLT Consolidada</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Lei 8.212/1991 (Custeio INSS)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/LEIS/L8212compilado.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Lei 8.036/1990 (FGTS)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/LEIS/L8036compilado.htm</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Portal</td>
+					<td>
+						https://www.gov.br/esocial/pt-br</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Manuais T&eacute;cnicos</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+				<tr>
+					<td>
+						DCTFWeb - Receita Federal</td>
+					<td>
+						https://www.gov.br/receitafederal/pt-br/assuntos/declaracoes-e-demonstracoes/dfctfweb</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Digital - Caixa</td>
+					<td>
+						https://www.caixa.gov.br/empresa/fgts-digital</td>
+				</tr>
+				<tr>
+					<td>
+						Tabelas INSS 2026</td>
+					<td>
+						https://www.gov.br/inss/pt-br/centrais-de-conteudo/tabelas</td>
+				</tr>
+				<tr>
+					<td>
+						Tabela IRRF 2026</td>
+					<td>
+						https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/tabelas-de-imposto-de-renda<br />
+						&nbsp;</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			7. GLOSS&Aacute;RIO T&Eacute;CNICO</h2>
+		<dl>
+			<dt>
+				<strong>Fato Gerador:&nbsp;</strong>Evento jur&iacute;dico que d&aacute; origem &agrave; obriga&ccedil;&atilde;o de pagar ou descontar uma verba na folha (ex: trabalho efetivo gera sal&aacute;rio; aus&ecirc;ncia gera desconto).</dt>
+			<dt>
+				<strong>Rubrica:&nbsp;</strong>C&oacute;digo que identifica uma verba espec&iacute;fica na folha de pagamento (ex: 0001 = Sal&aacute;rio-base, 0201 = Hora Extra). No eSocial, segue a Tabela 03.</dt>
+			<dt>
+				<strong>Divisor Mensal:&nbsp;</strong>N&uacute;mero de horas utilizado para calcular o valor da hora normal (ex: 220 para jornada 44h). Deve ser parametrizado conforme a jornada contratual.</dt>
+			<dt>
+				<strong>DSR (Descanso Semanal Remunerado):&nbsp;</strong>Direito constitucional ao repouso semanal remunerado. Sobre vari&aacute;veis (HE, comiss&otilde;es), calcula-se um adicional proporcional (S&uacute;mula 101, TST).</dt>
+			<dt>
+				<strong>Base de C&aacute;lculo:&nbsp;</strong>Valor sobre o qual se aplica uma al&iacute;quota para calcular um encargo (ex: base INSS &times; al&iacute;quota = valor do INSS).</dt>
+			<dt>
+				<strong>Natureza da Rubrica:&nbsp;</strong>Classifica&ccedil;&atilde;o da verba para fins de incid&ecirc;ncia de encargos (Salarial, Indenizat&oacute;ria, Base de C&aacute;lculo, etc.). Crucial para parametriza&ccedil;&atilde;o no eSocial.</dt>
+			<dt>
+				<strong>Evento eSocial S-1200:&nbsp;</strong>Evento de remunera&ccedil;&atilde;o que informa os valores pagos ao empregado na compet&ecirc;ncia, com detalhamento por rubrica.</dt>
+			<dt>
+				<strong>DCTFWeb:&nbsp;</strong>Declara&ccedil;&atilde;o de D&eacute;bitos e Cr&eacute;ditos Tribut&aacute;rios Federais Previdenci&aacute;rios. Consolida INSS, FGTS e IRRF para gera&ccedil;&atilde;o da guia de recolhimento.</dt>
+			<dt>
+				<strong>Princ&iacute;pio da Norma Mais Favor&aacute;vel:&nbsp;</strong>Regra do Direito do Trabalho que determina a aplica&ccedil;&atilde;o da norma (lei, CCT, contrato) que conceder o maior benef&iacute;cio ao trabalhador.</dt>
+			<dt>
+				<strong>M&iacute;nimo Existencial:&nbsp;</strong>Parcela do sal&aacute;rio que n&atilde;o pode ser comprometida por descontos, garantindo a subsist&ecirc;ncia digna do trabalhador e de sua fam&iacute;lia.</dt>
+			<dt>
+				&nbsp;</dt>
+		</dl>
+		<dl>
+			<dt>
+				<strong>Folha de Pagamento: </strong>Documento cont&aacute;bil-fiscal que registra mensalmente proventos, descontos e bases de c&aacute;lculo de todos os empregados.</dt>
+			<dt>
+				<strong>Ordem Topol&oacute;gica de C&aacute;lculo: </strong>Sequ&ecirc;ncia rigorosa em que as rubricas devem ser processadas, respeitando as depend&ecirc;ncias entre elas (ex: INSS antes de IRRF).</dt>
+			<dt>
+				<strong>Holerite (Recibo de Pagamento): </strong>Documento individual do empregado com detalhamento de proventos, descontos e valor l&iacute;quido.</dt>
+			<dt>
+				<strong>Resumo da Folha: </strong>Documento consolidado com totais de proventos, descontos e bases de c&aacute;lculo de todos os empregados.</dt>
+			<dt>
+				<strong>Extrato Mensal: </strong>Consolida&ccedil;&atilde;o das informa&ccedil;&otilde;es para transmiss&atilde;o ao eSocial e apura&ccedil;&atilde;o na DCTFWeb.</dt>
+			<dt>
+				<strong>eSocial (S-1200/S-1210/S-1299): </strong>Eventos de remunera&ccedil;&atilde;o, pagamentos e fechamento transmitidos mensalmente ao eSocial.</dt>
+			<dt>
+				<strong>DCTFWeb: </strong>Declara&ccedil;&atilde;o de D&eacute;bitos e Cr&eacute;ditos Tribut&aacute;rios Federais Previdenci&aacute;rios, gerada ap&oacute;s processamento do eSocial.</dt>
+			<dt>
+				<strong>FGTS Digital: </strong>Sistema de dep&oacute;sitos mensais do FGTS nas contas vinculadas dos empregados.</dt>
+			<dt>
+				<strong>Base de C&aacute;lculo: </strong>Valor sobre o qual se aplica uma al&iacute;quota para calcular um tributo (INSS, FGTS, IRRF).</dt>
+			<dt>
+				<strong>Encargos Patronais: </strong>Tributos de responsabilidade da empresa sobre a folha (INSS patronal, RAT, Terceiros, FGTS).</dt>
+			<dt>
+				<strong>Proventos: </strong>Valores pagos ao empregado (sal&aacute;rio, HE, adicionais, comiss&otilde;es, DSR, benef&iacute;cios).</dt>
+			<dt>
+				<strong>Descontos: </strong>Valores deduzidos do sal&aacute;rio (INSS, IRRF, VT, pens&atilde;o, faltas, planos de sa&uacute;de, empr&eacute;stimos).</dt>
+		</dl>
+
+
+
+
+</div>
+
+{% endblock titudos %}

@@ -9,7 +9,59 @@ from datetime import datetime
 from django.http import HttpResponse
 from django.http import Http404
 
-class Mensais_I(TemplateView):
+class Mensais_1(TemplateView):
     template_name = 'dpessoal/inicio/mensais/titulos/mensais_1.html'
 
 
+class Mensais_2(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_2.html'
+
+
+class Mensais_3(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_3.html'
+
+
+class Mensais_4(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_4.html'
+
+class Mensais_5(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_5.html'
+
+class Mensais_6(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_6.html'
+
+class Mensais_7(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_7.html'
+
+class Mensais_8(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_8.html'
+
+class Mensais_9(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_9.html'
+
+class Mensais_10(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_10.html'
+
+class Mensais_11(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_11.html'
+
+class Mensais_12(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_12.html'
+
+class Mensais_13(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_13.html'
+
+class Mensais_14(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_14.html'
+
+class Mensais_15_1i(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_15_1i.html'
+class Mensais_15_1ii(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_15_1ii.html'
+class Mensais_15_1iii(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_15_1iii.html'
+class Mensais_15_1iv(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_15_1iv.html'
+
+class Mensais_16(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_16.html'

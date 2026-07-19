@@ -1,0 +1,165 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+<h1>DECLARAÇÃO DE DEPENDENTES PARA FINS DE IMPOSTO DE RENDA (IRRF) E eSOCIAL</h1>
+<p><strong>Nota da Entidade Técnica Multidisciplinar (Perfil 3):</strong> O modelo original fornecido continha termos obsoletos (como "C.I.C.", que foi extinto há décadas) e falhas críticas que geram passivo fiscal e rejeição no eSocial. A Receita Federal do Brasil (RFB) exige o <strong>CPF de TODOS os dependentes, independentemente da idade</strong>. Além disso, as regras de idade para dedução no IRRF (até 21 anos, ou 24 se estudante) são <strong>diferentes</strong> das regras para Salário-Família (até 14 anos). Este modelo foi blindado para atender à Instrução Normativa RFB nº 1.500/2014, ao Layout S-1.3 do eSocial (NT 06.2026) e à Lei Geral de Proteção de Dados (LGPD).</p>
+
+<hr>
+
+<h2>FOLHA DE ROSTO / IDENTIFICAÇÃO</h2>
+<table border="1" cellpadding="5" width="100%">
+    <tr>
+        <td width="50%"><strong>EMPREGADOR (FONTE PAGADORA):</strong><br>
+        Razão Social: _________________________________________________________<br>
+        CNPJ: ____________________________ Endereço: __________________________</td>
+        <td width="50%"><strong>EMPREGADO (DECLARANTE):</strong><br>
+        Nome Completo: ______________________________________________________<br>
+        CPF: ____________________________ Data Admissão: ___/___/______<br>
+        Função/CBO: ________________________ Matrícula: ______________________</td>
+    </tr>
+</table>
+
+<h2>TERMO DE DECLARAÇÃO E RESPONSABILIDADE</h2>
+<p>Eu, <strong>______________________________________________________________________</strong>, inscrito(a) no CPF sob o nº <strong>______________________</strong>, declaro para os devidos fins de direito, especialmente para a apuração da base de cálculo do Imposto de Renda Retido na Fonte (IRRF) e para fins de cadastramento no eSocial (Grupo <code>infoDep</code> / <code>dependente</code>), que as pessoas abaixo listadas são meus legítimos dependentes econômicos, conforme as regras vigentes da Receita Federal do Brasil.</p>
+
+<h3>RELAÇÃO DE DEPENDENTES</h3>
+<table border="1" cellpadding="5" width="100%">
+    <thead>
+        <tr>
+            <th>Nº</th>
+            <th>NOME COMPLETO DO DEPENDENTE</th>
+            <th>CPF (OBRIGATÓRIO)</th>
+            <th>PARENTESCO<br>(Tabela 07 eSocial)</th>
+            <th>DATA DE<br>NASCIMENTO</th>
+            <th>CONDIÇÃO ESPECIAL<br>(Estudante / Inválido)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>01</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>02</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>03</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>04</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>TERMO DE CIÊNCIA E RESPONSABILIDADE LEGAL (LEITURA OBRIGATÓRIA)</h3>
+<p>Declaro estar ciente e concordo integralmente com as seguintes regras, sob as penas da lei:</p>
+<ol>
+    <li><strong>Crime de Falsidade Ideológica e Sonegação:</strong> A prestação de declaração falsa (Art. 299 do Código Penal) ou a omissão de rendimentos/dependentes (Art. 1º da Lei 8.137/90) sujeita-me às sanções penais e cíveis, além do pagamento de multas pesadas pela Receita Federal.</li>
+    <li><strong>CPF Obrigatório:</strong> O CPF é obrigatório para <strong>TODOS</strong> os dependentes, independentemente da idade (inclusive recém-nascidos).</li>
+    <li><strong>Limites de Idade para IRRF:</strong>
+        <ul>
+            <li><strong>Filhos/Enteados:</strong> Até 21 anos de idade, OU até 24 anos se ainda estiverem cursando ensino superior ou escola técnica de 2º grau.</li>
+            <li><strong>Inválidos:</strong> Filhos de qualquer idade, desde que tenham incapacidade física ou mental para o trabalho (laudo médico obrigatório).</li>
+            <li><strong>Cônjuge/Companheiro(a):</strong> Sem limite de idade, desde que possua rendimentos (tributáveis ou isentos) abaixo do limite de isenção anual da RFB.</li>
+        </ul>
+    </li>
+    <li><strong>Vedação de Dupla Dedução:</strong> Declaro que <strong>NENHUM</strong> dos dependentes aqui listados está sendo considerado como dependente por outro contribuinte (ex: o outro genitor, em caso de guarda compartilhada, onde apenas um pode deduzir o filho no IR mensal).</li>
+    <li><strong>Pensão Alimentícia:</strong> ( ) Não há / ( ) Há decisão judicial de pensão alimentícia para os dependentes abaixo, cujos valores são descontados em folha conforme ofício da Vara de Família (anexo). <em>Nota: Pensão alimentícia segue regra de dedução integral, mas o dependente não pode ser deduzido novamente no valor fixo da RFB se houver dedução da pensão.</em></li>
+    <li><strong>Dever de Atualização:</strong> Comprometo-me a informar imediatamente o Departamento Pessoal caso ocorra fato que implique a perda da condição de dependente (ex: filho completa 21 anos, filho deixa a faculdade, divórcio, óbito), ciente de que a não comunicação gera recolhimento indevido de tributos e responsabilidade solidária.</li>
+</ol>
+
+<br>
+<p>Local e Data: ___________________________, _____ de _______________________ de 20___.</p>
+
+<br><br>
+<p>_______________________________________________________<br>
+<strong>ASSINATURA DO EMPREGADO (DECLARANTE)</strong><br>
+CPF: ___________________________</p>
+
+<br>
+<hr>
+<h2>ORIENTAÇÕES TÉCNICAS AO ESCRITÓRIO DE CONTABILIDADE (NÃO IMPRIMIR NA FOLHA DE ASSINATURA)</h2>
+
+<h3>1. DIFERENÇA CRÍTICA: IRRF vs. SALÁRIO-FAMÍLIA</h3>
+<p>Este formulário é para <strong>IRRF</strong>. O Departamento Pessoal não pode usar esta mesma declaração para conceder <strong>Salário-Família</strong>, pois as regras são distintas:</p>
+<ul>
+    <li><strong>IRRF:</strong> Filho até 21 anos, ou até 24 se universitário/técnico. (Dedução de valor fixo anual na base de cálculo).</li>
+    <li><strong>SALÁRIO-FAMÍLIA:</strong> Filho apenas até <strong>14 anos</strong> (ou inválido de qualquer idade). Exige apresentação de <strong>certidão de nascimento, caderneta de vacinação (até 6 anos) e comprovante de frequência escolar (a partir de 4 anos)</strong> diretamente ao INSS ou via eSocial.</li>
+</ul>
+
+<h3>2. INTEGRAÇÃO COM O eSOCIAL (Layout S-1.3 - NT 06.2026)</h3>
+<p>Os dados coletados neste formulário devem ser digitados no sistema de folha e transmitidos ao eSocial. O mapeamento correto é vital para evitar rejeições e divergências na DCTFWeb/DIRF:</p>
+<ul>
+    <li><strong>Evento S-2200 (Admissão) / S-2205 (Alteração):</strong> Preencher o grupo <code>{dependente}</code>.</li>
+    <li><strong>Campo <code>cpfDep</code>:</strong> Obrigatório. O sistema deve validar o CPF na base da RFB.</li>
+    <li><strong>Campo <code>tpDep</code> (Tabela 07 do eSocial):</strong> Mapear corretamente o parentesco declarado:
+        <ul>
+            <li><strong>01</strong> - Cônjuge</li>
+            <li><strong>02</strong> - Companheiro(a) com filho ou união estável</li>
+            <li><strong>03</strong> - Filho(a) ou enteado(a)</li>
+            <li><strong>05</strong> - Filho(a) ou enteado(a) universitário(a) ou escola técnica (até 24 anos)</li>
+            <li><strong>06</strong> - Irmão(ã), neto(a) ou bisneto(a) sem arrimo dos pais (guarda judicial)</li>
+            <li><strong>07</strong> - Pais, avós ou bisavós (sem rendimentos acima do limite)</li>
+            <li><strong>10</strong> - Menor pobre (tutor/curador)</li>
+            <li><strong>11</strong> - Absoluto incapaz (tutor/curador)</li>
+            <li><strong>99</strong> - Outros (exige descrição no campo <code>descrDep</code>)</li>
+        </ul>
+    </li>
+    <li><strong>Campo <code>depIRRF</code>:</strong> "S" (Sim) para todos os listados neste formulário.</li>
+    <li><strong>Campo <code>depSF</code>:</strong> "S" ou "N" (O escritório deve cruzar com a documentação do Salário-Família. Se o filho tem 18 anos e é universitário, <code>depIRRF</code> = S, mas <code>depSF</code> = N).</li>
+</ul>
+
+<h3>3. ROTINA DE FOLHA E CÁLCULO DO IRRF</h3>
+<ul>
+    <li><strong>Base de Cálculo:</strong> O sistema deve deduzir o valor fixo por dependente (atualizado anualmente pela RFB) da base de cálculo mensal do IRRF.</li>
+    <li><strong>Pensão Alimentícia:</strong> Se o empregado paga pensão por decisão judicial, o valor é deduzido <strong>integralmente</strong> da base de cálculo do IRRF (não se limita ao valor fixo por dependente). O escritório deve cadastrar essa rubrica de desconto com a incidência correta (Tabela 21 do eSocial, código 91 para dedução de pensão).</li>
+    <li><strong>Regime de Caixa:</strong> O IRRF é calculado no regime de caixa. O que importa é a data do efetivo pagamento do salário ao empregado.</li>
+    <li><strong>DIRF:</strong> Ao final do ano, os dados deste formulário alimentarão a DIRF (Declaração do Imposto de Renda Retido na Fonte), que hoje é consolidada via DCTFWeb/anexos do eSocial.</li>
+</ul>
+
+<h3>4. RISCOS DE NÃO CONFORMIDADE (PASSIVO FISCAL E TRABALHISTA)</h3>
+<ul>
+    <li><strong>Aceitação de "Dependente Fictício":</strong> Se o empregado declara um "filho" que não existe ou que já é maior e não estuda, e a empresa aceita sem validar, a empresa pode ser solidarizada na multa de sonegação fiscal.</li>
+    <li><strong>Falha na LGPD:</strong> Este formulário contém dados pessoais de terceiros (filhos, cônjuge). O escritório e a empresa devem armazenar este documento em ambiente seguro (Data Room com controle de acesso), pois a LGPD se aplica integralmente a dados de dependentes.</li>
+    <li><strong>Multa da RFB por Erro na DIRF/DCTFWeb:</strong> Se o sistema de folha não atualizar a saída do dependente (ex: filho casou ou morreu) e a empresa continuar deduzindo, a RFB gerará malha fina para o empregado e multa para a empresa por erro na declaração.</li>
+</ul>
+
+<h3>5. CHECKLIST PARA O ESCRITÓRIO DE CONTABILIDADE</h3>
+<ol>
+    <li>Receber o formulário preenchido e assinado pelo empregado no ato da admissão ou quando houver alteração no núcleo familiar.</li>
+    <li>Conferir se o CPF de todos os dependentes foi informado.</li>
+    <li>Validar a idade: Se o dependente tem entre 21 e 24 anos, exigir comprovante de matrícula em ensino superior ou técnico.</li>
+    <li>Se houver dependente inválido, exigir e arquivar laudo médico de incapacidade.</li>
+    <li>Cadastrar os dependentes no sistema de folha, vinculando-os corretamente à Tabela 07 do eSocial.</li>
+    <li>Transmitir o grupo <code>{dependente}</code> no evento S-2200 ou S-2205 ao eSocial.</li>
+    <li>Alertar o empregado (por e-mail ou sistema) anualmente, em janeiro, para que atualize seus dependentes para o novo ano-calendário.</li>
+</ol>
+
+<hr>
+<p><em>"A conformidade legal deve prevalecer sobre a conveniência operacional. A declaração de dependentes não é uma mera burocracia de RH; é o alicerce da correta retenção do IRRF e do envio fidedigno ao eSocial. O cruzamento automático da Receita Federal com as bases do CPF detecta dependentes fictícios ou duplicados em segundos. O seu ERP deve ser a barreira intransponível que valida o CPF do dependente e as regras de idade antes que o erro humano gere sonegação fiscal e multas para a empresa e para o trabalhador."</em></p>
+</div>
+
+{% endblock titudos %}

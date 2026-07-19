@@ -1,0 +1,357 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			CTPS Digital (Lei n&ordm; 13.874/2019):</h1>
+		<h4>
+			Integra&ccedil;&atilde;o com eSocial, Prazos de Anota&ccedil;&atilde;o, Multas e Motor de Valida&ccedil;&atilde;o para ERP SaaS</h4>
+		
+			<p>
+				A Carteira de Trabalho e Previd&ecirc;ncia Social (CTPS) Digital, institu&iacute;da pela Lei da Liberdade Econ&ocirc;mica (Lei n&ordm; 13.874/2019) e regulamentada pela Portaria n&ordm; 1.065/2019, transformou o documento f&iacute;sico em um mero reposit&oacute;rio hist&oacute;rico. A partir de setembro de <span style="color:#ff0000;">2019</span>, <strong>todas as anota&ccedil;&otilde;es de v&iacute;nculos empregat&iacute;cios devem ser feitas exclusivamente via eSocial</strong>. Para um ERP SaaS, isso significa que o sistema n&atilde;o &quot;emite&quot; uma CTPS; ele <strong>alimenta o banco de dados do governo</strong> atrav&eacute;s do evento S-2200 (Admiss&atilde;o). O atraso no envio do S-2200 (prazo de 5 dias &uacute;teis) gera multas autom&aacute;ticas de R$ 600,00 por empregado, al&eacute;m de bloquear o trabalhador de acessar benef&iacute;cios no app &quot;Carteira de Trabalho Digital&quot;. O motor do ERP deve possuir travas r&iacute;gidas de prazo, valida&ccedil;&atilde;o de CPF/PIS e monitoramento de lotes pendentes.</p>
+		
+		<h2>
+			1. Conceito e Evolu&ccedil;&atilde;o Normativa</h2>
+		<h3>
+			1.1. O que &eacute; a CTPS Digital?</h3>
+		<p>
+			A CTPS Digital &eacute; a vers&atilde;o eletr&ocirc;nica, oficial e definitiva do documento que comprova a rela&ccedil;&atilde;o de emprego no Brasil. Ela consolida todo o hist&oacute;rico profissional do trabalhador (v&iacute;nculos atuais e anteriores) em um ambiente digital acess&iacute;vel via aplicativo ou portal <strong>Gov.br</strong>.</p>
+		<h3>
+			1.2. Marco Legal da Desmaterializa&ccedil;&atilde;o</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 13.874/2019</strong></td>
+					<td>
+						Art. 29-A (inclu&iacute;do na CLT)</td>
+					<td>
+						Institui a CTPS Digital; dispensa de anota&ccedil;&otilde;es f&iacute;sicas; define CPF como identificador.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria n&ordm; 1.065/2019</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Regulamenta a emiss&atilde;o e o funcionamento da CTPS Digital; prazos de anota&ccedil;&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria n&ordm; 671/2021</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Consolida as normas de SST e DP; reafirma o eSocial como meio oficial de registro.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT (Arts. 13 a 56)</strong></td>
+					<td>
+						Se&ccedil;&otilde;es I a IV</td>
+					<td>
+						Regulamenta&ccedil;&atilde;o geral da CTPS (adaptada &agrave; realidade digital).</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Funcionamento e Regras de Neg&oacute;cio</h2>
+		<h3>
+			2.1. A Regra do eSocial como Fonte &Uacute;nica da Verdade</h3>
+		<p>
+			As empresas <strong>n&atilde;o realizam mais anota&ccedil;&otilde;es na CTPS f&iacute;sica</strong>. O empregador envia o evento <strong>S-2200 (Cadastramento Inicial, V&iacute;nculo e Admiss&atilde;o)</strong> ao eSocial. O governo processa o evento e atualiza automaticamente o aplicativo do trabalhador.</p>
+		<h3>
+			2.2. Identifica&ccedil;&atilde;o do Trabalhador na CTPS Digital</h3>
+		<p>
+			Com a desmaterializa&ccedil;&atilde;o, o n&uacute;mero da CTPS passou a ser derivado do CPF:</p>
+		<ul>
+			<li>
+				<strong>N&uacute;mero da CTPS:</strong> Os 7 primeiros d&iacute;gitos do CPF (sem os d&iacute;gitos verificadores).</li>
+			<li>
+				<strong>S&eacute;rie da CTPS:</strong> Os 4 &uacute;ltimos d&iacute;gitos do CPF.</li>
+		</ul>
+		
+			<p>
+				<strong>Aten&ccedil;&atilde;o para o ERP:</strong> Ao cadastrar um empregado no sistema, o ERP deve preencher automaticamente os campos &quot;N&uacute;mero CTPS&quot; e &quot;S&eacute;rie CTPS&quot; com base no CPF informado, evitando erros de digita&ccedil;&atilde;o e rejei&ccedil;&otilde;es no eSocial.</p>
+		
+		<h3>
+			2.3. Prazos Cr&iacute;ticos de Anota&ccedil;&atilde;o (O &quot;Rel&oacute;gio&quot; do ERP)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Evento</th>
+					<th>
+						Prazo Legal</th>
+					<th>
+						Evento eSocial Correspondente</th>
+					<th>
+						Consequ&ecirc;ncia do Atraso</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Admiss&atilde;o</strong></td>
+					<td>
+						At&eacute; 5 dias &uacute;teis do in&iacute;cio da presta&ccedil;&atilde;o de servi&ccedil;o</td>
+					<td>
+						S-2200</td>
+					<td>
+						Multa de R$ 600,00 por empregado (Art. 55, &sect;2&ordm;, CLT)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Altera&ccedil;&atilde;o Cadastral/Salarial</strong></td>
+					<td>
+						At&eacute; o dia 15 do m&ecirc;s subsequente ao da altera&ccedil;&atilde;o</td>
+					<td>
+						S-2206</td>
+					<td>
+						Multa administrativa; inconsist&ecirc;ncia na folha</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Afastamento (INSS, Licen&ccedil;a)</strong></td>
+					<td>
+						At&eacute; o dia 15 do m&ecirc;s subsequente ao in&iacute;cio</td>
+					<td>
+						S-2230</td>
+					<td>
+						Bloqueio de benef&iacute;cios do trabalhador no app</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desligamento</strong></td>
+					<td>
+						At&eacute; 10 dias corridos do t&eacute;rmino do contrato</td>
+					<td>
+						S-2299</td>
+					<td>
+						Multa; trava o saque do FGTS e seguro-desemprego</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. Benef&iacute;cios da CTPS Digital para as Partes</h2>
+		<h3>
+			3.1. Para as Empresas (Empregadores)</h3>
+		<ul>
+			<li>
+				<strong>Elimina&ccedil;&atilde;o de Custos Operacionais:</strong> Fim da guarda, carimbos e devolu&ccedil;&atilde;o da CTPS f&iacute;sica.</li>
+			<li>
+				<strong>Seguran&ccedil;a Jur&iacute;dica:</strong> O recibo de entrega do eSocial (S-2200) substitui a anota&ccedil;&atilde;o f&iacute;sica como prova do registro.</li>
+			<li>
+				<strong>Agilidade no Onboarding:</strong> O RH pode integrar o ERP diretamente &agrave; API do eSocial, registrando o empregado em minutos.</li>
+		</ul>
+		<h3>
+			3.2. Para os Trabalhadores (Empregados)</h3>
+		<ul>
+			<li>
+				<strong>Acesso em Tempo Real:</strong> O trabalhador v&ecirc; a admiss&atilde;o no app em at&eacute; 48 horas ap&oacute;s o processamento do S-2200.</li>
+			<li>
+				<strong>Fim da Burocracia:</strong> N&atilde;o &eacute; mais necess&aacute;rio solicitar 2&ordf; via em caso de perda, roubo ou enchimento da carteira f&iacute;sica.</li>
+			<li>
+				<strong>Portabilidade de Benef&iacute;cios:</strong> Solicita&ccedil;&atilde;o de seguro-desemprego e saque do FGTS diretamente pelo app, sem filas no INSS ou na Caixa.</li>
+		</ul>
+		<h2>
+			4. Integra&ccedil;&atilde;o com o eSocial</h2>
+		<h3>
+			4.1. Eventos que Alimentam a CTPS Digital</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Evento</th>
+					<th>
+						Finalidade</th>
+					<th>
+						Impacto na CTPS Digital</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>S-2190</strong></td>
+					<td>
+						Admiss&atilde;o preliminar (antes do S-2200)</td>
+					<td>
+						N&atilde;o reflete na CTPS Digital, apenas no eSocial para fins de SST.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2200</strong></td>
+					<td>
+						Cadastramento Inicial, V&iacute;nculo e Admiss&atilde;o</td>
+					<td>
+						<strong>Registra o v&iacute;nculo</strong> na CTPS Digital do trabalhador.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2206</strong></td>
+					<td>
+						Altera&ccedil;&atilde;o de Contrato de Trabalho</td>
+					<td>
+						<strong>Atualiza</strong> cargo, sal&aacute;rio, jornada na CTPS Digital.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2230</strong></td>
+					<td>
+						Afastamento Tempor&aacute;rio</td>
+					<td>
+						<strong>Anota</strong> o afastamento (INSS, licen&ccedil;a-maternidade) na CTPS.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2299</strong></td>
+					<td>
+						Desligamento</td>
+					<td>
+						<strong>Encerra o v&iacute;nculo</strong> na CTPS Digital; libera FGTS/Seguro.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-3000</strong></td>
+					<td>
+						Exclus&atilde;o / Retifica&ccedil;&atilde;o</td>
+					<td>
+						Corrige ou exclui um evento anterior enviado incorretamente.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>Lei n&ordm; 13.874/2019 (Lei da Liberdade Econ&ocirc;mica):</strong> Institui a CTPS Digital e altera a CLT.</li>
+			<li>
+				<strong>CLT (Art. 29-A e Art. 55, &sect;2&ordm;):</strong> Dispensa de anota&ccedil;&otilde;es f&iacute;sicas e multa por atraso.</li>
+			<li>
+				<strong>Portaria n&ordm; 1.065/2019:</strong> Regulamenta a emiss&atilde;o e o funcionamento da CTPS Digital.</li>
+			<li>
+				<strong>Portaria n&ordm; 671/2021:</strong> Consolida as normas de SST e DP no &acirc;mbito do eSocial.</li>
+			<li>
+				<strong>Manual de Orienta&ccedil;&atilde;o do eSocial (MOS):</strong> Layouts e regras de valida&ccedil;&atilde;o dos eventos S-2200, S-2206, S-2230, S-2299.</li>
+		</ul>
+		<h2>
+			7. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Portal Gov.br - CTPS Digital</td>
+					<td>
+						https://www.gov.br/pt-br/servicos/obter-a-carteira-de-trabalho</td>
+				</tr>
+				<tr>
+					<td>
+						Lei 13.874/2019 (Planalto)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/L13874.htm</td>
+				</tr>
+				<tr>
+					<td>
+						CLT Consolidada (Planalto)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Portal do Desenvolvedor</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica</td>
+				</tr>
+				<tr>
+					<td>
+						App Carteira de Trabalho Digital</td>
+					<td>
+						Dispon&iacute;vel para Android e iOS (buscar &quot;Carteira de Trabalho Digital&quot;)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade e ERP SaaS</h2>
+		
+			<p>
+				A CTPS Digital eliminou a burocracia do papel, mas transferiu a responsabilidade para a <strong>tempestividade e precis&atilde;o dos dados no eSocial</strong>. O erro de digita&ccedil;&atilde;o ou o atraso no envio do S-2200 n&atilde;o &eacute; mais um &quot;problema de cart&oacute;rio&quot;, mas uma <strong>infra&ccedil;&atilde;o fiscal</strong> que gera multa autom&aacute;tica e trava o acesso do trabalhador aos seus direitos.O escrit&oacute;rio que domina a integra&ccedil;&atilde;o do ERP com a CTPS Digital entrega ao cliente n&atilde;o apenas conformidade legal, mas tamb&eacute;m <strong>agilidade operacional</strong> e <strong>prote&ccedil;&atilde;o contra multas</strong>. Esse &eacute; um dos pilares da transforma&ccedil;&atilde;o digital na contabilidade.</p>
+		
+		<h2>
+			9. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>CTPS Digital:&nbsp;</strong>Vers&atilde;o eletr&ocirc;nica da Carteira de Trabalho, alimentada automaticamente pelos eventos do eSocial.</dt>
+			<dt>
+				<strong>eSocial:&nbsp;</strong>Sistema P&uacute;blico de Escritura&ccedil;&atilde;o Digital que unifica as obriga&ccedil;&otilde;es fiscais, previdenci&aacute;rias e trabalhistas.</dt>
+			<dt>
+				<strong>S-2200:&nbsp;</strong>Evento do eSocial que registra a admiss&atilde;o do empregado. &Eacute; o que efetivamente &quot;anota&quot; a CTPS Digital.</dt>
+			<dt>
+				<strong>S-2299:&nbsp;</strong>Evento do eSocial que registra o desligamento do empregado.</dt>
+			<dt>
+				<strong>Recibo de Processamento:&nbsp;</strong>Retorno do eSocial informando se o evento foi aceito com sucesso, com advert&ecirc;ncias ou com erro.</dt>
+			<dt>
+				<strong>Gov.br:&nbsp;</strong>Portal de servi&ccedil;os do Governo Federal, onde o trabalhador acessa sua CTPS Digital via app ou web.</dt>
+			<dt>
+				<strong>Lei da Liberdade Econ&ocirc;mica (13.874/2019):&nbsp;</strong>Legisla&ccedil;&atilde;o que desburocratizou o ambiente de neg&oacute;cios e instituiu a CTPS Digital.</dt>
+			<dt>
+				<strong>Rel&oacute;gio dos 5 Dias:&nbsp;</strong>Controle interno do ERP que monitora o prazo legal de 5 dias &uacute;teis para envio do S-2200 ap&oacute;s a admiss&atilde;o.</dt>
+		</dl>
+		<h2>
+			10. Conclus&atilde;o</h2>
+		<p>
+			A CTPS Digital &eacute; um dos maiores avan&ccedil;os na desburocratiza&ccedil;&atilde;o trabalhista no Brasil. Ao eliminar o documento f&iacute;sico, o governo transferiu a &quot;fonte da verdade&quot; para o banco de dados do eSocial. Para escrit&oacute;rios de contabilidade e ERPs SaaS, isso exige uma mudan&ccedil;a de mentalidade: o foco n&atilde;o &eacute; mais o papel, mas a <strong>engenharia de dados</strong>.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar a CTPS Digital significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar multas administrativas</strong> (R$ 600,00 por empregado)</li>
+			<li>
+				<strong>Garantir o acesso r&aacute;pido do trabalhador aos seus direitos</strong> (FGTS, Seguro-Desemprego)</li>
+			<li>
+				<strong>Reduzir custos operacionais</strong> com guarda e manuseio de documentos f&iacute;sicos</li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnologicamente avan&ccedil;ado</li>
+		</ul>
+		
+			<p>
+				&nbsp;</p>
+			<p>
+				&nbsp;</p>
+		
+
+
+</div>
+
+{% endblock titudos %}

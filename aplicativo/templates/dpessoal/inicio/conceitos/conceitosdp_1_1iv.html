@@ -1,0 +1,624 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_1_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			Regra de Neg&oacute;cio para Valida&ccedil;&atilde;o Automatizada (Exemplo Conceitual)</h1>
+		<pre>
+<code># Exemplo de l&oacute;gica para valida&ccedil;&atilde;o de altera&ccedil;&atilde;o contratual no ERP
+def validar_alteracao_contratual(contrato, nova_condicao):
+    alteracoes_licitas = {
+        &quot;jornada&quot;: &quot;permitida_se_acordo_ou_CCT&quot;,
+        &quot;remuneracao&quot;: &quot;vedada_reducao_sem_CCT&quot;,
+        &quot;local_trabalho&quot;: &quot;exige_consentimento_ou_excecao_art_469&quot;
+    }
+    
+    tipo = nova_condicao[&#39;tipo_alteracao&#39;]
+    
+    if tipo == &quot;transferencia_municipio_diferente&quot;:
+        if not nova_condicao[&#39;consentimento_empregado&#39;]:
+            if not verificar_excecao_art_469(contrato):
+                return &quot;BLOQUEADO: Transfer&ecirc;ncia sem consentimento e sem hip&oacute;tese legal&quot;
+        nova_condicao[&#39;adicional_transferencia&#39;] = 0.25
+        
+    if tipo == &quot;reducao_salarial&quot;:
+        if not nova_condicao[&#39;tem_CCT_autorizando&#39;]:
+            return &quot;BLOQUEADO: Veda&ccedil;&atilde;o constitucional &agrave; redu&ccedil;&atilde;o salarial sem negocia&ccedil;&atilde;o coletiva&quot;
+            
+    return &quot;APROVADO: Altera&ccedil;&atilde;o v&aacute;lida com documenta&ccedil;&atilde;o anexa&quot;</code></pre>
+		<p>
+			&nbsp;</p>
+		<h3>
+			<span style="font-size: 13px;">4.5.2 Regra de Neg&oacute;cio para Classifica&ccedil;&atilde;o Automatizada (Exemplo Conceitual)</span></h3>
+		<pre>
+<code># Exemplo de l&oacute;gica para classifica&ccedil;&atilde;o de afastamento no ERP
+def classificar_afastamento(motivo, dias_afastamento, data_inicio):
+    &quot;&quot;&quot;
+    Classifica afastamento como SUSPENSAO ou INTERRUCAO
+    e retorna efeitos sobre sal&aacute;rio, FGTS e contagem de tempo.
+    &quot;&quot;&quot;
+    regras_interrupcao = [
+        &quot;ferias&quot;, &quot;repouso_semanal&quot;, &quot;licenca_paternidade&quot;,
+        &quot;acidente_trabalho&quot;, &quot;auxilio_doenca_1_15&quot;, 
+        &quot;aborto_nao_criminoso&quot;, &quot;nojo_gala&quot;, &quot;doacao_sangue&quot;,
+        &quot;faltas_justificadas_art473&quot;, &quot;licenca_gestante&quot;
+    ]
+    
+    regras_suspensao = [
+        &quot;servico_militar&quot;, &quot;auxilio_doenca_apos_16&quot;, 
+        &quot;greve&quot;, &quot;representacao_sindical&quot;, 
+        &quot;acordo_suspensao_art476a&quot;, &quot;prisao_preventiva&quot;
+    ]
+    
+    if motivo in regras_interrupcao:
+        return {
+            &quot;tipo&quot;: &quot;INTERRUCAO&quot;,
+            &quot;salario_devido&quot;: True,
+            &quot;fgts_obrigatorio&quot;: True,
+            &quot;conta_tempo_servico&quot;: True,
+            &quot;conta_ferias_13o&quot;: True
+        }
+    elif motivo in regras_suspensao:
+        # Exce&ccedil;&atilde;o: FGTS obrigat&oacute;rio em aux&iacute;lio-doen&ccedil;a/acidente
+        fgts = motivo in [&quot;auxilio_doenca_apos_16&quot;, &quot;acidente_trabalho&quot;]
+        return {
+            &quot;tipo&quot;: &quot;SUSPENSAO&quot;,
+            &quot;salario_devido&quot;: False,
+            &quot;fgts_obrigatorio&quot;: fgts,
+            &quot;conta_tempo_servico&quot;: False,
+            &quot;conta_ferias_13o&quot;: dias_afastamento &lt;= 15
+        }
+    else:
+        return {&quot;tipo&quot;: &quot;ANALISE_MANUAL_NECESSARIA&quot;}</code></pre>
+		<h4>
+			4.6.2 Regra de Neg&oacute;cio para C&aacute;lculo Rescis&oacute;rio (Exemplo Conceitual)</h4>
+		<pre>
+<code># Exemplo de l&oacute;gica para c&aacute;lculo de verbas por tipo de rescis&atilde;o
+def calcular_verbas_rescisorias(motivo, salario_base, meses_trabalhados, fgts_saldo, aviso_previo_dias=30):
+    verbas = {&quot;saldo_salario&quot;: 0, &quot;ferias_prop&quot;: 0, &quot;decimo_terceiro&quot;: 0, &quot;aviso&quot;: 0, &quot;multa_fgts&quot;: 0}
+    
+    # Saldo e 13&ordm; s&atilde;o devidos em todas as modalidades
+    verbas[&quot;saldo_salario&quot;] = salario_base / 30 * 10  # exemplo: 10 dias
+    verbas[&quot;decimo_terceiro&quot;] = (salario_base / 12) * meses_trabalhados
+    verbas[&quot;ferias_prop&quot;] = (salario_base / 12) * meses_trabalhados + ((salario_base / 12) * meses_trabalhados) / 3
+    
+    if motivo == &quot;justa_causa&quot;:
+        verbas.update({&quot;aviso&quot;: 0, &quot;multa_fgts&quot;: 0})
+    elif motivo == &quot;sem_justa_causa&quot;:
+        verbas[&quot;aviso&quot;] = salario_base / 30 * aviso_previo_dias
+        verbas[&quot;multa_fgts&quot;] = fgts_saldo * 0.40
+    elif motivo == &quot;pedido_demissao&quot;:
+        verbas[&quot;aviso&quot;] = 0  # ou desconto se n&atilde;o cumprido
+        verbas[&quot;multa_fgts&quot;] = fgts_saldo * 0.20
+    elif motivo == &quot;acordo_mutuo&quot;:
+        verbas[&quot;aviso&quot;] = (salario_base / 30 * aviso_previo_dias) * 0.50
+        verbas[&quot;multa_fgts&quot;] = fgts_saldo * 0.20
+    elif motivo == &quot;culpa_reciproca&quot;:
+        verbas[&quot;ferias_prop&quot;] *= 0.50
+        verbas[&quot;decimo_terceiro&quot;] *= 0.50
+        verbas[&quot;aviso&quot;] = (salario_base / 30 * aviso_previo_dias) * 0.50
+        
+    return verbas</code></pre>
+		
+
+		<h3>
+			Para o ERP SaaS, o motor deve:</h3>
+		<ul>
+			<li>
+				(i) cadastrar o tipo de contrato no eSocial (c&oacute;digos de motivo de admiss&atilde;o);</li>
+			<li>
+				(ii) controlar prazos de experi&ecirc;ncia (90 dias) e tempor&aacute;rio (180+90 dias);</li>
+			<li>
+				(iii) calcular rescis&otilde;es antecipadas com indeniza&ccedil;&otilde;es espec&iacute;ficas;</li>
+			<li>
+				(iv) validar cotas de aprendizagem (5-15%); e</li>
+			<li>
+				(v) gerenciar convoca&ccedil;&atilde;o de intermitentes. Um erro na parametriza&ccedil;&atilde;o gera passivos trabalhistas massivos e autua&ccedil;&otilde;es do MTE.</li>
+		</ul>
+		<h2>
+			10. Motor de Gest&atilde;o de Contratos de Trabalho (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que gerencia todos os tipos de contratos, calcula rescis&otilde;es antecipadas, valida prazos e gera c&oacute;digos eSocial.</p>
+		<pre>
+<code># Motor Completo de Gest&atilde;o de Contratos de Trabalho para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import Optional, Dict
+from datetime import date, timedelta
+
+@dataclass
+class ContratoTrabalho:
+    &quot;&quot;&quot;Estrutura de dados do contrato de trabalho.&quot;&quot;&quot;
+    tipo: str  # &#39;INDETERMINADO&#39;, &#39;DETERMINADO&#39;, &#39;EXPERIENCIA&#39;, &#39;TEMPORARIO&#39;, &#39;APRENDIZAGEM&#39;, &#39;INTERMITENTE&#39;
+    data_inicio: date
+    data_fim: Optional[date] = None  # Prazo final (se tempo determinado)
+    salario_base: Decimal = Decimal(&#39;0&#39;)
+    salario_hora: Decimal = Decimal(&#39;0&#39;)  # Para intermitente
+    dias_trabalhados: int = 0
+    dias_faltam: int = 0  # Para rescis&atilde;o antecipada de tempo determinado
+
+class MotorContratosTrabalho:
+    &quot;&quot;&quot;
+    Motor completo para gest&atilde;o de contratos de trabalho.
+    Implementa todos os tipos de contrato, rescis&otilde;es antecipadas e c&oacute;digos eSocial.
+    &quot;&quot;&quot;
+    
+    def __init__(self):
+        self.codigos_admissao_esocial = {
+            &#39;INDETERMINADO&#39;: &#39;01&#39;,
+            &#39;DETERMINADO&#39;: &#39;03&#39;,
+            &#39;EXPERIENCIA&#39;: &#39;04&#39;,
+            &#39;TEMPORARIO&#39;: &#39;03&#39;,  # Mesmo c&oacute;digo de tempo determinado
+            &#39;APRENDIZAGEM&#39;: &#39;07&#39;,
+            &#39;INTERMITENTE&#39;: &#39;06&#39;
+        }
+        
+        self.codigos_desligamento_esocial = {
+            &#39;DISPENSA_SEM_JUSTA_CAUSA&#39;: &#39;01&#39;,
+            &#39;PEDIDO_DEMISSAO&#39;: &#39;02&#39;,
+            &#39;TERMINO_CONTRATO_PRAZO&#39;: &#39;03&#39;,
+            &#39;TERMINO_EXPERIENCIA&#39;: &#39;04&#39;,
+            &#39;JUSTA_CAUSA_EMPREGADOR&#39;: &#39;05&#39;,
+            &#39;RESCISAO_INDIRETA&#39;: &#39;06&#39;,
+            &#39;FALECIMENTO_EMPREGADOR&#39;: &#39;07&#39;,
+            &#39;FALECIMENTO_EMPREGADO&#39;: &#39;08&#39;,
+            &#39;APOSENTADORIA&#39;: &#39;09&#39;
+        }
+    
+    def validar_contrato_experiencia(self, contrato: ContratoTrabalho) -&gt; Dict:
+        &quot;&quot;&quot;
+        Valida contrato de experi&ecirc;ncia (m&aacute;ximo 90 dias, prorroga&ccedil;&atilde;o &uacute;nica).
+        &quot;&quot;&quot;
+        if contrato.tipo != &#39;EXPERIENCIA&#39;:
+            return {&quot;erro&quot;: &quot;Contrato n&atilde;o &eacute; de experi&ecirc;ncia&quot;}
+        
+        dias_contrato = (contrato.data_fim - contrato.data_inicio).days + 1 if contrato.data_fim else 0
+        
+        if dias_contrato &gt; 90:
+            return {
+                &quot;valido&quot;: False,
+                &quot;erro&quot;: &quot;Contrato de experi&ecirc;ncia n&atilde;o pode exceder 90 dias&quot;,
+                &quot;dias_contrato&quot;: dias_contrato,
+                &quot;acao&quot;: &quot;Reduzir prazo para no m&aacute;ximo 90 dias&quot;
+            }
+        
+        return {
+            &quot;valido&quot;: True,
+            &quot;dias_contrato&quot;: dias_contrato,
+            &quot;data_inicio&quot;: contrato.data_inicio.isoformat(),
+            &quot;data_fim&quot;: contrato.data_fim.isoformat() if contrato.data_fim else None,
+            &quot;codigo_esocial&quot;: self.codigos_admissao_esocial[&#39;EXPERIENCIA&#39;]
+        }
+    
+    def calcular_rescisao_experiencia_antecipada(self, contrato: ContratoTrabalho,
+                                                   iniciativa: str,  # &#39;EMPREGADOR&#39; ou &#39;EMPREGADO&#39;
+                                                   justa_causa: bool = False) -&gt; Dict:
+        &quot;&quot;&quot;
+        Calcula rescis&atilde;o antecipada de contrato de experi&ecirc;ncia (Art. 479/480 CLT).
+        &quot;&quot;&quot;
+        salario = Decimal(str(contrato.salario_base))
+        dias_trab = Decimal(str(contrato.dias_trabalhados))
+        dias_faltam = Decimal(str(contrato.dias_faltam))
+        
+        # Saldo de sal&aacute;rio
+        saldo_salario = (salario / Decimal(&#39;30&#39;)) * dias_trab
+        
+        # 13&ordm; proporcional (1/12 avos por m&ecirc;s trabalhado)
+        meses_trab = dias_trab / Decimal(&#39;30&#39;)
+        decimo_terceiro = (salario / Decimal(&#39;12&#39;)) * meses_trab
+        
+        # F&eacute;rias proporcionais (1/12 avos por m&ecirc;s trabalhado)
+        ferias_proporcionais = (salario / Decimal(&#39;12&#39;)) * meses_trab
+        um_terco_ferias = ferias_proporcionais / Decimal(&#39;3&#39;)
+        
+        # Indeniza&ccedil;&atilde;o (se aplic&aacute;vel)
+        indenizacao = Decimal(&#39;0&#39;)
+        if iniciativa == &#39;EMPREGADOR&#39; and not justa_causa:
+            # Art. 479 CLT: 50% dos dias que faltam
+            indenizacao = (salario / Decimal(&#39;30&#39;)) * dias_faltam * Decimal(&#39;0.50&#39;)
+        elif iniciativa == &#39;EMPREGADO&#39; and not justa_causa:
+            # Art. 480 CLT: Empregador pode descontar preju&iacute;zos (limitado &agrave; remunera&ccedil;&atilde;o at&eacute; o t&eacute;rmino)
+            # Simplifica&ccedil;&atilde;o: considerar como indeniza&ccedil;&atilde;o de 50% dos dias que faltam
+            indenizacao = (salario / Decimal(&#39;30&#39;)) * dias_faltam * Decimal(&#39;0.50&#39;)
+        
+        # Total
+        total = saldo_salario + decimo_terceiro + ferias_proporcionais + um_terco_ferias + indenizacao
+        
+        # FGTS
+        fgts = (total * Decimal(&#39;0.08&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        # Multa 40% FGTS (se dispensa sem justa causa pelo empregador)
+        multa_fgts = Decimal(&#39;0&#39;)
+        if iniciativa == &#39;EMPREGADOR&#39; and not justa_causa:
+            multa_fgts = (fgts * Decimal(&#39;0.40&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        return {
+            &quot;tipo_contrato&quot;: &quot;EXPERIENCIA&quot;,
+            &quot;iniciativa&quot;: iniciativa,
+            &quot;justa_causa&quot;: justa_causa,
+            &quot;saldo_salario&quot;: float(saldo_salario.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;decimo_terceiro_proporcional&quot;: float(decimo_terceiro.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;ferias_proporcionais&quot;: float(ferias_proporcionais.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;um_terco_ferias&quot;: float(um_terco_ferias.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;indenizacao_art_479_480&quot;: float(indenizacao.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_verbas&quot;: float(total.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fgts&quot;: float(fgts),
+            &quot;multa_40_porc_fgts&quot;: float(multa_fgts),
+            &quot;codigo_desligamento_esocial&quot;: self.codigos_desligamento_esocial[&#39;TERMINO_EXPERIENCIA&#39;]
+        }
+    
+    def validar_contrato_temporario(self, contrato: ContratoTrabalho) -&gt; Dict:
+        &quot;&quot;&quot;
+        Valida contrato tempor&aacute;rio (m&aacute;ximo 180+90 dias).
+        &quot;&quot;&quot;
+        if contrato.tipo != &#39;TEMPORARIO&#39;:
+            return {&quot;erro&quot;: &quot;Contrato n&atilde;o &eacute; tempor&aacute;rio&quot;}
+        
+        dias_contrato = (contrato.data_fim - contrato.data_inicio).days + 1 if contrato.data_fim else 0
+        
+        if dias_contrato &gt; 270:  # 180 + 90 dias
+            return {
+                &quot;valido&quot;: False,
+                &quot;erro&quot;: &quot;Contrato tempor&aacute;rio n&atilde;o pode exceder 270 dias (180 + 90 de prorroga&ccedil;&atilde;o)&quot;,
+                &quot;dias_contrato&quot;: dias_contrato,
+                &quot;acao&quot;: &quot;Reduzir prazo ou rescindir contrato&quot;
+            }
+        
+        return {
+            &quot;valido&quot;: True,
+            &quot;dias_contrato&quot;: dias_contrato,
+            &quot;data_inicio&quot;: contrato.data_inicio.isoformat(),
+            &quot;data_fim&quot;: contrato.data_fim.isoformat() if contrato.data_fim else None,
+            &quot;codigo_esocial&quot;: self.codigos_admissao_esocial[&#39;TEMPORARIO&#39;]
+        }
+    
+    def validar_contrato_aprendizagem(self, contrato: ContratoTrabalho, data_nascimento: date) -&gt; Dict:
+        &quot;&quot;&quot;
+        Valida contrato de aprendizagem (14-24 anos, m&aacute;ximo 2 anos).
+        &quot;&quot;&quot;
+        if contrato.tipo != &#39;APRENDIZAGEM&#39;:
+            return {&quot;erro&quot;: &quot;Contrato n&atilde;o &eacute; de aprendizagem&quot;}
+        
+        # Calcular idade
+        idade = (contrato.data_inicio - data_nascimento).days / 365.25
+        
+        if idade &lt; 14 or idade &gt; 24:
+            return {
+                &quot;valido&quot;: False,
+                &quot;erro&quot;: &quot;Aprendiz deve ter entre 14 e 24 anos&quot;,
+                &quot;idade&quot;: round(idade, 2),
+                &quot;acao&quot;: &quot;Verificar data de nascimento&quot;
+            }
+        
+        # Validar dura&ccedil;&atilde;o (m&aacute;ximo 2 anos)
+        dias_contrato = (contrato.data_fim - contrato.data_inicio).days + 1 if contrato.data_fim else 0
+        
+        if dias_contrato &gt; 730:  # 2 anos
+            return {
+                &quot;valido&quot;: False,
+                &quot;erro&quot;: &quot;Contrato de aprendizagem n&atilde;o pode exceder 2 anos&quot;,
+                &quot;dias_contrato&quot;: dias_contrato,
+                &quot;acao&quot;: &quot;Reduzir prazo para no m&aacute;ximo 2 anos&quot;
+            }
+        
+        return {
+            &quot;valido&quot;: True,
+            &quot;idade&quot;: round(idade, 2),
+            &quot;dias_contrato&quot;: dias_contrato,
+            &quot;data_inicio&quot;: contrato.data_inicio.isoformat(),
+            &quot;data_fim&quot;: contrato.data_fim.isoformat() if contrato.data_fim else None,
+            &quot;codigo_esocial&quot;: self.codigos_admissao_esocial[&#39;APRENDIZAGEM&#39;],
+            &quot;aliquota_fgts&quot;: &quot;2% (aprendiz)&quot;
+        }
+    
+    def calcular_rescisao_aprendizagem(self, contrato: ContratoTrabalho, motivo: str) -&gt; Dict:
+        &quot;&quot;&quot;
+        Calcula rescis&atilde;o de contrato de aprendizagem (Art. 433 CLT).
+        &quot;&quot;&quot;
+        salario = Decimal(str(contrato.salario_base))
+        dias_trab = Decimal(str(contrato.dias_trabalhados))
+        
+        # Saldo de sal&aacute;rio
+        saldo_salario = (salario / Decimal(&#39;30&#39;)) * dias_trab
+        
+        # 13&ordm; proporcional
+        meses_trab = dias_trab / Decimal(&#39;30&#39;)
+        decimo_terceiro = (salario / Decimal(&#39;12&#39;)) * meses_trab
+        
+        # F&eacute;rias proporcionais
+        ferias_proporcionais = (salario / Decimal(&#39;12&#39;)) * meses_trab
+        um_terco_ferias = ferias_proporcionais / Decimal(&#39;3&#39;)
+        
+        # Total
+        total = saldo_salario + decimo_terceiro + ferias_proporcionais + um_terco_ferias
+        
+        # FGTS (al&iacute;quota de 2% para aprendiz)
+        fgts = (total * Decimal(&#39;0.02&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        # Multa 40% FGTS (apenas se dispensa sem justa causa pelo empregador)
+        multa_fgts = Decimal(&#39;0&#39;)
+        if motivo == &#39;DISPENSA_SEM_JUSTA_CAUSA&#39;:
+            multa_fgts = (fgts * Decimal(&#39;0.40&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        return {
+            &quot;tipo_contrato&quot;: &quot;APRENDIZAGEM&quot;,
+            &quot;motivo&quot;: motivo,
+            &quot;saldo_salario&quot;: float(saldo_salario.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;decimo_terceiro_proporcional&quot;: float(decimo_terceiro.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;ferias_proporcionais&quot;: float(ferias_proporcionais.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;um_terco_ferias&quot;: float(um_terco_ferias.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_verbas&quot;: float(total.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fgts_aliquota_2_porc&quot;: float(fgts),
+            &quot;multa_40_porc_fgts&quot;: float(multa_fgts),
+            &quot;codigo_desligamento_esocial&quot;: self.codigos_desligamento_esocial.get(motivo, &#39;03&#39;)
+        }
+    
+    def validar_contrato_intermitente(self, contrato: ContratoTrabalho) -&gt; Dict:
+        &quot;&quot;&quot;
+        Valida contrato intermitente (Art. 452-A CLT).
+        &quot;&quot;&quot;
+        if contrato.tipo != &#39;INTERMITENTE&#39;:
+            return {&quot;erro&quot;: &quot;Contrato n&atilde;o &eacute; intermitente&quot;}
+        
+        if contrato.salario_hora &lt;= 0:
+            return {
+                &quot;valido&quot;: False,
+                &quot;erro&quot;: &quot;Contrato intermitente deve ter valor da hora definido&quot;,
+                &quot;acao&quot;: &quot;Definir sal&aacute;rio/hora (m&iacute;nimo: sal&aacute;rio m&iacute;nimo/hora)&quot;
+            }
+        
+        return {
+            &quot;valido&quot;: True,
+            &quot;salario_hora&quot;: float(contrato.salario_hora),
+            &quot;data_inicio&quot;: contrato.data_inicio.isoformat(),
+            &quot;codigo_esocial&quot;: self.codigos_admissao_esocial[&#39;INTERMITENTE&#39;],
+            &quot;observacoes&quot;: [
+                &quot;Trabalho descont&iacute;nuo (convoca&ccedil;&atilde;o sob demanda)&quot;,
+                &quot;Empregado pode trabalhar para outras empresas&quot;,
+                &quot;Pagamento apenas pelas horas efetivamente trabalhadas&quot;,
+                &quot;Convoca&ccedil;&atilde;o com 3 dias de anteced&ecirc;ncia&quot;
+            ]
+        }
+    
+    def calcular_rescisao_intermitente(self, contrato: ContratoTrabalho,
+                                        iniciativa: str,  # &#39;EMPREGADOR&#39; ou &#39;EMPREGADO&#39;
+                                        justa_causa: bool = False) -&gt; Dict:
+        &quot;&quot;&quot;
+        Calcula rescis&atilde;o de contrato intermitente.
+        &quot;&quot;&quot;
+        salario_hora = Decimal(str(contrato.salario_hora))
+        horas_trabalhadas = Decimal(str(contrato.dias_trabalhados * 8))  # Considerando 8h/dia
+        
+        # Saldo de sal&aacute;rio
+        saldo_salario = salario_hora * horas_trabalhadas
+        
+        # F&eacute;rias proporcionais
+        meses_trab = Decimal(str(contrato.dias_trabalhados / 30))
+        ferias_proporcionais = (salario_hora * Decimal(&#39;8&#39;) / Decimal(&#39;12&#39;)) * meses_trab
+        um_terco_ferias = ferias_proporcionais / Decimal(&#39;3&#39;)
+        
+        # 13&ordm; proporcional
+        decimo_terceiro = (salario_hora * Decimal(&#39;8&#39;) / Decimal(&#39;12&#39;)) * meses_trab
+        
+        # Total
+        total = saldo_salario + ferias_proporcionais + um_terco_ferias + decimo_terceiro
+        
+        # FGTS
+        fgts = (total * Decimal(&#39;0.08&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        # Multa 50% FGTS (se dispensa sem justa causa pelo empregador - Art. 452-A, &sect;3&ordm;, CLT)
+        multa_fgts = Decimal(&#39;0&#39;)
+        if iniciativa == &#39;EMPREGADOR&#39; and not justa_causa:
+            multa_fgts = (fgts * Decimal(&#39;0.50&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        return {
+            &quot;tipo_contrato&quot;: &quot;INTERMITENTE&quot;,
+            &quot;iniciativa&quot;: iniciativa,
+            &quot;justa_causa&quot;: justa_causa,
+            &quot;saldo_salario&quot;: float(saldo_salario.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;ferias_proporcionais&quot;: float(ferias_proporcionais.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;um_terco_ferias&quot;: float(um_terco_ferias.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;decimo_terceiro_proporcional&quot;: float(decimo_terceiro.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_verbas&quot;: float(total.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fgts&quot;: float(fgts),
+            &quot;multa_50_porc_fgts&quot;: float(multa_fgts),
+            &quot;codigo_desligamento_esocial&quot;: self.codigos_desligamento_esocial.get(iniciativa, &#39;01&#39;)
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorContratosTrabalho()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: VALIDA&Ccedil;&Atilde;O DE CONTRATO DE EXPERI&Ecirc;NCIA&quot;)
+print(&quot;=&quot; * 80)
+contrato1 = ContratoTrabalho(
+    tipo=&#39;EXPERIENCIA&#39;,
+    data_inicio=date(2026, 1, 15),
+    data_fim=date(2026, 4, 14),  # 90 dias
+    salario_base=Decimal(&#39;2000.00&#39;)
+)
+r1 = motor.validar_contrato_experiencia(contrato1)
+print(f&quot;Tipo: {contrato1.tipo}&quot;)
+print(f&quot;V&aacute;lido: {r1[&#39;valido&#39;]}&quot;)
+print(f&quot;Dias de contrato: {r1[&#39;dias_contrato&#39;]}&quot;)
+print(f&quot;Data in&iacute;cio: {r1[&#39;data_inicio&#39;]}&quot;)
+print(f&quot;Data fim: {r1[&#39;data_fim&#39;]}&quot;)
+print(f&quot;C&oacute;digo eSocial: {r1[&#39;codigo_esocial&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: RESCIS&Atilde;O ANTECIPADA DE EXPERI&Ecirc;NCIA (EMPREGADOR)&quot;)
+print(&quot;=&quot; * 80)
+contrato2 = ContratoTrabalho(
+    tipo=&#39;EXPERIENCIA&#39;,
+    data_inicio=date(2026, 1, 15),
+    data_fim=date(2026, 4, 14),
+    salario_base=Decimal(&#39;2000.00&#39;),
+    dias_trabalhados=30,
+    dias_faltam=60
+)
+r2 = motor.calcular_rescisao_experiencia_antecipada(contrato2, &#39;EMPREGADOR&#39;, justa_causa=False)
+print(f&quot;Tipo: {r2[&#39;tipo_contrato&#39;]}&quot;)
+print(f&quot;Iniciativa: {r2[&#39;iniciativa&#39;]}&quot;)
+print(f&quot;Saldo de sal&aacute;rio: R$ {r2[&#39;saldo_salario&#39;]:.2f}&quot;)
+print(f&quot;13&ordm; proporcional: R$ {r2[&#39;decimo_terceiro_proporcional&#39;]:.2f}&quot;)
+print(f&quot;F&eacute;rias proporcionais: R$ {r2[&#39;ferias_proporcionais&#39;]:.2f}&quot;)
+print(f&quot;1/3 f&eacute;rias: R$ {r2[&#39;um_terco_ferias&#39;]:.2f}&quot;)
+print(f&quot;Indeniza&ccedil;&atilde;o Art. 479: R$ {r2[&#39;indenizacao_art_479_480&#39;]:.2f}&quot;)
+print(f&quot;Total verbas: R$ {r2[&#39;total_verbas&#39;]:.2f}&quot;)
+print(f&quot;FGTS: R$ {r2[&#39;fgts&#39;]:.2f}&quot;)
+print(f&quot;Multa 40% FGTS: R$ {r2[&#39;multa_40_porc_fgts&#39;]:.2f}&quot;)
+print(f&quot;C&oacute;digo eSocial: {r2[&#39;codigo_desligamento_esocial&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: VALIDA&Ccedil;&Atilde;O DE CONTRATO DE APRENDIZAGEM&quot;)
+print(&quot;=&quot; * 80)
+contrato3 = ContratoTrabalho(
+    tipo=&#39;APRENDIZAGEM&#39;,
+    data_inicio=date(2026, 1, 15),
+    data_fim=date(2027, 12, 31),
+    salario_base=Decimal(&#39;1500.00&#39;)
+)
+data_nascimento = date(2009, 5, 10)  # 16 anos em 2026
+r3 = motor.validar_contrato_aprendizagem(contrato3, data_nascimento)
+print(f&quot;Tipo: {contrato3.tipo}&quot;)
+print(f&quot;V&aacute;lido: {r3[&#39;valido&#39;]}&quot;)
+print(f&quot;Idade: {r3[&#39;idade&#39;]} anos&quot;)
+print(f&quot;Dias de contrato: {r3[&#39;dias_contrato&#39;]}&quot;)
+print(f&quot;C&oacute;digo eSocial: {r3[&#39;codigo_esocial&#39;]}&quot;)
+print(f&quot;Al&iacute;quota FGTS: {r3[&#39;aliquota_fgts&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 4: VALIDA&Ccedil;&Atilde;O DE CONTRATO INTERMITENTE&quot;)
+print(&quot;=&quot; * 80)
+contrato4 = ContratoTrabalho(
+    tipo=&#39;INTERMITENTE&#39;,
+    data_inicio=date(2026, 1, 15),
+    salario_hora=Decimal(&#39;15.00&#39;)
+)
+r4 = motor.validar_contrato_intermitente(contrato4)
+print(f&quot;Tipo: {contrato4.tipo}&quot;)
+print(f&quot;V&aacute;lido: {r4[&#39;valido&#39;]}&quot;)
+print(f&quot;Sal&aacute;rio/hora: R$ {r4[&#39;salario_hora&#39;]:.2f}&quot;)
+print(f&quot;C&oacute;digo eSocial: {r4[&#39;codigo_esocial&#39;]}&quot;)
+print(f&quot;Observa&ccedil;&otilde;es:&quot;)
+for obs in r4[&#39;observacoes&#39;]:
+    print(f&quot;  - {obs}&quot;)</code></pre>
+		<p>
+			s</p>
+		<h2>
+			11. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Contrato de experi&ecirc;ncia superior a 90 dias</strong></td>
+					<td>
+						Motor deve validar prazo m&aacute;ximo de 90 dias e prorroga&ccedil;&atilde;o &uacute;nica.</td>
+					<td>
+						Convers&atilde;o autom&aacute;tica em tempo indeterminado; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Contrato tempor&aacute;rio superior a 270 dias</strong></td>
+					<td>
+						Motor deve validar prazo m&aacute;ximo de 180+90 dias.</td>
+					<td>
+						Autua&ccedil;&atilde;o do MTE; convers&atilde;o em tempo indeterminado.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aprendiz fora da faixa et&aacute;ria (14-24 anos)</strong></td>
+					<td>
+						Motor deve validar idade na admiss&atilde;o (exceto PCD).</td>
+					<td>
+						Autua&ccedil;&atilde;o do MTE; nulidade do contrato.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Cota de aprendizagem n&atilde;o cumprida (5-15%)</strong></td>
+					<td>
+						Motor deve calcular cota e alertar sobre d&eacute;ficit.</td>
+					<td>
+						Multa administrativa do MTE; a&ccedil;&atilde;o do MPT.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Rescis&atilde;o antecipada de experi&ecirc;ncia sem indeniza&ccedil;&atilde;o</strong></td>
+					<td>
+						Motor deve calcular indeniza&ccedil;&atilde;o Art. 479/480 CLT automaticamente.</td>
+					<td>
+						Passivo trabalhista; a&ccedil;&atilde;o trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS de aprendiz com al&iacute;quota de 8% (n&atilde;o 2%)</strong></td>
+					<td>
+						Motor deve aplicar al&iacute;quota de 2% para aprendizes.</td>
+					<td>
+						Recolhimento indevido; glosa na compensa&ccedil;&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Contrato intermitente sem valor/hora definido</strong></td>
+					<td>
+						Motor deve exigir cadastro de sal&aacute;rio/hora para intermitentes.</td>
+					<td>
+						Nulidade do contrato; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Multa de 40% FGTS aplicada a intermitente</strong></td>
+					<td>
+						Motor deve aplicar multa de 50% (n&atilde;o 40%) para intermitentes.</td>
+					<td>
+						Pagamento a menor; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>C&oacute;digo eSocial de admiss&atilde;o incorreto</strong></td>
+					<td>
+						Motor deve mapear tipo de contrato para c&oacute;digo eSocial correto (01, 03, 04, 06, 07).</td>
+					<td>
+						Rejei&ccedil;&atilde;o do eSocial; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Prorroga&ccedil;&atilde;o de contrato de experi&ecirc;ncia mais de uma vez</strong></td>
+					<td>
+						Motor deve bloquear segunda prorroga&ccedil;&atilde;o de experi&ecirc;ncia.</td>
+					<td>
+						Convers&atilde;o em tempo indeterminado; passivo trabalhista</td>
+				</tr>
+			</tbody>
+		</table>
+
+
+</div>
+
+{% endblock titudos %}

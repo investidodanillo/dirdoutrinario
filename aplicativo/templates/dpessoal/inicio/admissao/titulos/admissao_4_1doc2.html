@@ -1,0 +1,225 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+<h1>DECLARAÇÃO ANUAL DE DEPENDENTES E PENSÃO ALIMENTÍCIA</h1>
+<h2>(Fins de Imposto de Renda Retido na Fonte - IRRF e Salário-Família | eSocial Layout S-1.3)</h2>
+<p><strong>Nota da Entidade Técnica Multidisciplinar (Perfil 3):</strong> O modelo original fornecido continha campos obsoletos (como "CTPS e Série", extintos com a Carteira de Trabalho Digital) e falhas críticas que geram passivo fiscal e rejeição no eSocial. A Receita Federal do Brasil (RFB) exige o <strong>CPF de TODOS os dependentes, independentemente da idade</strong>. Além disso, as regras de dedução no IRRF (filhos até 21 anos, ou até 24 se estudantes) são <strong>diferentes</strong> das regras para Salário-Família (apenas até 14 anos, ou inválidos). Este modelo foi blindado para atender à Instrução Normativa RFB nº 1.500/2014, ao Layout S-1.3 do eSocial (NT 06.2026) e à Lei Geral de Proteção de Dados (LGPD).</p>
+
+<hr>
+
+<h2>I. IDENTIFICAÇÃO</h2>
+<table border="1" cellpadding="5" width="100%">
+    <tr>
+        <td width="50%"><strong>EMPREGADOR (FONTE PAGADORA):</strong><br>
+        Razão Social: _________________________________________________________<br>
+        CNPJ: ____________________________ Endereço: __________________________</td>
+        <td width="50%"><strong>EMPREGADO (DECLARANTE):</strong><br>
+        Nome Completo: ______________________________________________________<br>
+        CPF: ____________________________ Data Admissão: ___/___/______<br>
+        Função/CBO: ________________________ Matrícula: ______________________</td>
+    </tr>
+</table>
+
+<h2>II. TERMO DE DECLARAÇÃO E RESPONSABILIDADE</h2>
+<p>Eu, <strong>______________________________________________________________________</strong>, inscrito(a) no CPF sob o nº <strong>______________________</strong>, declaro para os devidos fins de direito, especialmente para a apuração da base de cálculo do Imposto de Renda Retido na Fonte (IRRF), para fins de recebimento do benefício de Salário-Família e para cadastramento no eSocial (Grupo <code>{dependente}</code>), que as pessoas abaixo listadas são meus legítimos dependentes econômicos e/ou beneficiários de pensão alimentícia, conforme as regras vigentes da Receita Federal do Brasil.</p>
+
+<h2>III. RELAÇÃO DE DEPENDENTES</h2>
+<p><em>(Preencher com base na Tabela 07 do eSocial e nas regras da RFB. O CPF é obrigatório para todos).</em></p>
+<table border="1" cellpadding="5" width="100%">
+    <thead>
+        <tr>
+            <th>Nº</th>
+            <th>NOME COMPLETO</th>
+            <th>CPF<br>(Obrigatório)</th>
+            <th>DATA DE<br>NASCIMENTO</th>
+            <th>PARENTESCO<br>(Código Tabela 07 eSocial)</th>
+            <th>SITUAÇÃO ESPECIAL<br>(Estudante / Inválido)</th>
+            <th>INCIDÊNCIA<br>(IRRF / Salário-Família)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>01</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>02</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>03</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>04</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Legenda para Preenchimento (Tabela 07 do eSocial):</h3>
+<ul>
+    <li><strong>01</strong> - Cônjuge / <strong>02</strong> - Companheiro(a) com filho ou união estável</li>
+    <li><strong>03</strong> - Filho(a) ou enteado(a) (até 21 anos, ou até 24 se estudante universitário/técnico)</li>
+    <li><strong>06</strong> - Irmão(ã), neto(a) ou bisneto(a) sem arrimo dos pais (com guarda judicial)</li>
+    <li><strong>07</strong> - Pais, avós ou bisavós (sem rendimentos acima do limite de isenção)</li>
+    <li><strong>08</strong> - Absoluto incapaz (tutor/curador) / <strong>11</strong> - Filho/enteado universitário ou escola técnica (até 24 anos)</li>
+    <li><strong>99</strong> - Outros (exige descrição no campo "Situação Especial")</li>
+</ul>
+
+<h2>IV. DECLARAÇÃO DE PENSÃO ALIMENTÍCIA (Dedução Integral no IRRF)</h2>
+<p>( ) <strong>NÃO</strong> pago pensão alimentícia decretada judicialmente.</p>
+<p>( ) <strong>SIM</strong>, pago pensão alimentícia em cumprimento a decisão judicial ou acordo homologado. Declaro que os valores são descontados integralmente da minha base de cálculo do IRRF, conforme legislação vigente.</p>
+<table border="1" cellpadding="5" width="100%">
+    <tr>
+        <th>Nome do Beneficiário da Pensão</th>
+        <th>CPF do Beneficiário</th>
+        <th>Valor Mensal da Pensão (R$)</th>
+        <th>Nº do Processo Judicial / Acordo</th>
+    </tr>
+    <tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>R$ ______________</td>
+        <td>&nbsp;</td>
+    </tr>
+    <tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>R$ ______________</td>
+        <td>&nbsp;</td>
+    </tr>
+</table>
+
+<h2>V. TERMO DE CIÊNCIA E RESPONSABILIDADE LEGAL (LEITURA OBRIGATÓRIA)</h2>
+<p>Declaro estar ciente e concordo integralmente com as seguintes disposições, sob as penas da lei:</p>
+<ol>
+    <li><strong>Crime de Falsidade Ideológica e Sonegação:</strong> A prestação de declaração falsa (Art. 299 do Código Penal) ou a omissão de rendimentos/dependentes (Art. 1º da Lei 8.137/90) sujeita-me às sanções penais e cíveis, além do pagamento de multas pesadas pela Receita Federal.</li>
+    <li><strong>CPF Obrigatório:</strong> O CPF é obrigatório para <strong>TODOS</strong> os dependentes, independentemente da idade (inclusive recém-nascidos).</li>
+    <li><strong>Limites de Idade para IRRF:</strong>
+        <ul>
+            <li><strong>Filhos/Enteados:</strong> Até 21 anos de idade, OU até 24 anos se ainda estiverem cursando ensino superior ou escola técnica de 2º grau.</li>
+            <li><strong>Inválidos:</strong> Filhos de qualquer idade, desde que tenham incapacidade física ou mental para o trabalho (laudo médico obrigatório).</li>
+            <li><strong>Cônjuge/Companheiro(a):</strong> Sem limite de idade, desde que possua rendimentos (tributáveis ou isentos) abaixo do limite de isenção anual da RFB.</li>
+        </ul>
+    </li>
+    <li><strong>Vedação de Dupla Dedução:</strong> Declaro que <strong>NENHUM</strong> dos dependentes aqui listados está sendo considerado como dependente por outro contribuinte (ex: o outro genitor, em caso de guarda compartilhada, onde apenas um pode deduzir o filho no IR mensal).</li>
+    <li><strong>Diferença entre IRRF e Salário-Família:</strong> Estou ciente de que o Salário-Família possui regras distintas (filhos apenas até 14 anos, ou inválidos de qualquer idade, mediante apresentação de certidão de nascimento, caderneta de vacinação e frequência escolar ao INSS/eSocial). A inclusão neste formulário não garante automaticamente o direito ao Salário-Família.</li>
+    <li><strong>Dever de Atualização:</strong> Comprometo-me a informar imediatamente o Departamento Pessoal caso ocorra fato que implique a perda da condição de dependente (ex: filho completa 21 anos, filho deixa a faculdade, divórcio, óbito, fim da pensão alimentícia), ciente de que a não comunicação gera recolhimento indevido de tributos e responsabilidade solidária.</li>
+    <li><strong>LGPD:</strong> Autorizo a EMPRESA e o ESCRITÓRIO DE CONTABILIDADE a armazenar e tratar os dados pessoais dos meus dependentes exclusivamente para fins de cumprimento de obrigações legais (eSocial, DIRF, DCTFWeb, Folha de Pagamento), em conformidade com a Lei Geral de Proteção de Dados (Lei 13.709/2018).</li>
+</ol>
+
+<p>E por ser a expressão da verdade, firmo o presente documento.</p>
+
+<br>
+<p>Local e Data: ___________________________, _____ de _______________________ de 20___.</p>
+
+<br><br>
+<p>_______________________________________________________<br>
+<strong>ASSINATURA DO EMPREGADO (DECLARANTE)</strong><br>
+CPF: ___________________________</p>
+
+<br>
+<p>_______________________________________________________<br>
+<strong>RECEBIDO PELO DEPARTAMENTO PESSOAL / RH</strong><br>
+Data do Recebimento: ___/___/______ | Assinatura do Responsável: ________________________</p>
+
+<hr>
+
+<h2>ORIENTAÇÕES TÉCNICAS AO ESCRITÓRIO DE CONTABILIDADE (NÃO IMPRIMIR NA FOLHA DE ASSINATURA)</h2>
+
+<h3>1. CORREÇÕES CRÍTICAS EM RELAÇÃO AO RASCUNHO ORIGINAL</h3>
+<ul>
+    <li><strong>Fim da CTPS Física:</strong> Nunca solicite "Número e Série da CTPS". A Carteira de Trabalho é 100% digital. O CPF é o único identificador necessário.</li>
+    <li><strong>Unificação do Formulário:</strong> O modelo original separava "Encargos de Família" de forma confusa. Este modelo unifica Dependentes IRRF, Salário-Família e Pensão Alimentícia, facilitando a rotina do RH e a parametrização no sistema de folha.</li>
+    <li><strong>Extinção do Código 04 na Tabela 07 do eSocial:</strong> A NT 06.2026 extinguiu o código 04 (Filho universitário) da Tabela 07 do eSocial em 25/04/2023. Agora, para filho estudante até 24 anos, utiliza-se o código <strong>03</strong> (Filho/Enteado) ou <strong>11</strong> (dependendo da parametrização do sistema), e o cruzamento da idade com a declaração de IR do trabalhador valida a condição de estudante. O escritório deve orientar o RH a preencher a "Situação Especial" para fins de controle interno.</li>
+</ul>
+
+<h3>2. DIFERENÇA CRÍTICA: IRRF vs. SALÁRIO-FAMÍLIA</h3>
+<p>Este formulário coleta dados para <strong>IRRF</strong> e <strong>Salário-Família</strong>. O Departamento Pessoal não pode tratar ambos como a mesma coisa, pois as regras são distintas:</p>
+<ul>
+    <li><strong>IRRF:</strong> Filho até 21 anos, ou até 24 se universitário/técnico. (Dedução de valor fixo anual na base de cálculo).</li>
+    <li><strong>SALÁRIO-FAMÍLIA:</strong> Filho apenas até <strong>14 anos</strong> (ou inválido de qualquer idade). Exige apresentação de <strong>certidão de nascimento, caderneta de vacinação (até 6 anos) e comprovante de frequência escolar (a partir de 4 anos)</strong> diretamente ao INSS ou via eSocial. O teto de remuneração para direito ao benefício também deve ser validado mensalmente.</li>
+</ul>
+
+<h3>3. INTEGRAÇÃO COM O eSOCIAL (Layout S-1.3 - NT 06.2026)</h3>
+<p>Os dados coletados neste formulário devem ser digitados no sistema de folha e transmitidos ao eSocial. O mapeamento correto é vital para evitar rejeições e divergências na DCTFWeb/DIRF:</p>
+<ul>
+    <li><strong>Eventos:</strong> S-2200 (Admissão), S-2205 (Alteração de Dados Cadastrais) ou S-2300 (Estagiário).</li>
+    <li><strong>Grupo Obrigatório {dependente}:</strong>
+        <ul>
+            <li><code>tpDep</code>: Mapear corretamente o parentesco declarado usando a <strong>Tabela 07</strong> do eSocial (01, 02, 03, 06, 07, 08, 09, 10, 11, 99).</li>
+            <li><code>cpfDep</code>: Obrigatório. O sistema deve validar o CPF na base da RFB.</li>
+            <li><code>depIRRF</code>: "S" (Sim) para todos os listados na Seção III que se enquadrem nas regras da RFB para IRRF.</li>
+            <li><code>depSF</code>: "S" ou "N". O escritório deve cruzar com a documentação do Salário-Família. Se o filho tem 18 anos e é universitário, <code>depIRRF</code> = S, mas <code>depSF</code> = N.</li>
+            <li><code>incFisMen</code> / <code>incTrab</code>: "S" se o dependente for inválido/incapaz (exige laudo médico arquivado).</li>
+        </ul>
+    </li>
+    <li><strong>Pensão Alimentícia:</strong> Os valores de pensão alimentícia devem ser cadastrados como uma rubrica de desconto no sistema de folha, vinculada ao <strong>Código de Incidência Tributária 51 (Tabela 21 do eSocial)</strong> para remuneração mensal, 52 para 13º salário, etc. Isso garante a dedução integral na base de cálculo do IRRF.</li>
+</ul>
+
+<h3>4. ROTINA DE FOLHA E CÁLCULO DO IRRF</h3>
+<ul>
+    <li><strong>Base de Cálculo:</strong> O sistema deve deduzir o valor fixo por dependente (atualizado anualmente pela RFB, ex: R$ 189,59 para 2024/2025) da base de cálculo mensal do IRRF.</li>
+    <li><strong>Pensão Alimentícia:</strong> Se o empregado paga pensão por decisão judicial, o valor é deduzido <strong>integralmente</strong> da base de cálculo do IRRF (não se limita ao valor fixo por dependente). O escritório deve cadastrar essa rubrica de desconto com a incidência correta (Tabela 21 do eSocial, código 51/52/53/54).</li>
+    <li><strong>Regime de Caixa:</strong> O IRRF é calculado no regime de caixa. O que importa é a data do efetivo pagamento do salário ao empregado.</li>
+    <li><strong>DIRF / DCTFWeb:</strong> Ao final do ano, os dados deste formulário alimentarão a DIRF (hoje consolidada via eSocial e DCTFWeb).</li>
+</ul>
+
+<h3>5. RISCOS DE NÃO CONFORMIDADE (PASSIVO FISCAL E TRABALHISTA)</h3>
+<ul>
+    <li><strong>Aceitação de "Dependente Fictício":</strong> Se o empregado declara um "filho" que não existe ou que já é maior e não estuda, e a empresa aceita sem validar o CPF, a empresa pode ser solidarizada na multa de sonegação fiscal.</li>
+    <li><strong>Falha na LGPD:</strong> Este formulário contém dados pessoais de terceiros (filhos, cônjuge, ex-cônjuge). O escritório e a empresa devem armazenar este documento em ambiente seguro (Data Room com controle de acesso), pois a LGPD se aplica integralmente a dados de dependentes.</li>
+    <li><strong>Multa da RFB por Erro na DIRF/DCTFWeb:</strong> Se o sistema de folha não atualizar a saída do dependente (ex: filho casou, morreu ou completou 21 anos e parou de estudar) e a empresa continuar deduzindo, a RFB gerará malha fina para o empregado e multa para a empresa por erro na declaração.</li>
+</ul>
+
+<h3>6. CHECKLIST PARA O ESCRITÓRIO DE CONTABILIDADE</h3>
+<ol>
+    <li>Receber o formulário preenchido e assinado pelo empregado no ato da admissão ou quando houver alteração no núcleo familiar.</li>
+    <li>Conferir se o CPF de todos os dependentes foi informado e validar na base da RFB.</li>
+    <li>Validar a idade: Se o dependente tem entre 21 e 24 anos, exigir comprovante de matrícula em ensino superior ou técnico e arquivar no dossiê.</li>
+    <li>Se houver dependente inválido, exigir e arquivar laudo médico de incapacidade (Perícia Médica Federal para Salário-Família).</li>
+    <li>Se houver pensão alimentícia, exigir cópia da decisão judicial ou acordo homologado e cadastrar a rubrica de desconto no sistema de folha com a Tabela 21 correta.</li>
+    <li>Cadastrar os dependentes no sistema de folha, vinculando-os corretamente à Tabela 07 do eSocial e marcando as flags <code>depIRRF</code> e <code>depSF</code> corretamente.</li>
+    <li>Transmitir o grupo <code>{dependente}</code> no evento S-2200 ou S-2205 ao eSocial.</li>
+    <li>Alertar o empregado (por e-mail ou sistema) anualmente, em janeiro, para que atualize seus dependentes para o novo ano-calendário.</li>
+</ol>
+
+<hr>
+<p><em>"A conformidade legal deve prevalecer sobre a conveniência operacional. A declaração de dependentes não é uma mera burocracia de RH; é o alicerce da correta retenção do IRRF e do envio fidedigno ao eSocial. O cruzamento automático da Receita Federal com as bases do CPF detecta dependentes fictícios ou duplicados em segundos. O seu ERP deve ser a barreira intransponível que valida o CPF do dependente, as regras de idade e a Tabela 07 antes que o erro humano gere sonegação fiscal e multas para a empresa e para o trabalhador."</em></p>
+</div>
+
+{% endblock titudos %}

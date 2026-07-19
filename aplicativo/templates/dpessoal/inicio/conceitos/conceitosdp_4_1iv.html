@@ -1,0 +1,512 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+Clevert
+Outras ferramentas 
+Contato
+Sobre
+Editor HTML online
+
+Este editor HTML online pode ser utilizado por qualquer pessoa que necessite de usar o código HTML para blog, site ou outro objetivo. Use o editor WYSIWYG para obter o código HTML que você precisa. Basta digitar e formatar o seu conteúdo conforme desejado abaixo usando as ferramentas fornecidas.
+
+Quando estiver pronto, clique no botão "Código-Fonte" e ele irá exibir o código HTML. Copie e cole o código para o seu site.
+
+<p>Adicional Noturno: Hora Noturna Reduzida (52min30s), Trabalho Projetado, HE Noturna Cumulativa (S&uacute;mula 60 TST)</p>
+
+<p>O&nbsp;desafio &eacute;:</p>
+
+<ul>
+	<li>(i) converter horas cronol&oacute;gicas em horas noturnas reduzidas;</li>
+	<li>(ii) calcular a proje&ccedil;&atilde;o da jornada noturna ap&oacute;s as 5h;</li>
+	<li>(iii) aplicar cumulativamente adicional noturno + HE noturna;</li>
+	<li>(iv) calcular DSR sobre o adicional; e</li>
+	<li>(v) integrar tudo &agrave; base de INSS/FGTS/IRRF. Um erro na convers&atilde;o 52,5min &rarr; 1h gera passivo oculto massivo em empresas com trabalho em turnos.</li>
+</ul>
+
+<p>Especifica&ccedil;&atilde;o T&eacute;cnica: Adicional Noturno</p>
+
+<h1>&nbsp;</h1>
+
+<h2>Regras de Neg&oacute;cio para o ERP (Python/Django)</h2>
+
+<p>Abaixo, a implementa&ccedil;&atilde;o de um motor completo que trata hora noturna reduzida, proje&ccedil;&atilde;o, HE noturna cumulativa, periculosidade na base, DSR e todos os reflexos.</p>
+
+<pre>
+<code># Motor Completo de C&aacute;lculo do Adicional Noturno para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import List, Optional
+from datetime import time, datetime, timedelta
+
+@dataclass
+class JornadaNoturna:
+    &quot;&quot;&quot;Estrutura para representar uma jornada noturna trabalhada.&quot;&quot;&quot;
+    data: datetime
+    hora_inicio: time
+    hora_fim: time
+    horas_cronologicas: Decimal
+    
+@dataclass
+class DadosMes:
+    &quot;&quot;&quot;Dados do m&ecirc;s de apura&ccedil;&atilde;o.&quot;&quot;&quot;
+    ano: int
+    mes: int
+    dias_uteis: int
+    domingos_feriados: int
+
+class MotorAdicionalNoturno_2026:
+    &quot;&quot;&quot;Motor completo para c&aacute;lculo de adicional noturno urbano e rural.&quot;&quot;&quot;
+    
+    def __init__(self):
+        # Constantes do trabalho noturno urbano
+        self.hora_noturna_urbana_minutos = Decimal(&#39;52.5&#39;)  # 52min30s
+        self.hora_cronologica_minutos = Decimal(&#39;60&#39;)
+        self.fator_reducao_urbano = self.hora_cronologica_minutos / self.hora_noturna_urbana_minura  # 60/52,5 = 1,142857
+        
+        # Per&iacute;odo noturno urbano
+        self.inicio_noturno_urbano = time(22, 0)  # 22h
+        self.fim_noturno_urbano = time(5, 0)      # 5h
+        
+        # Per&iacute;odo noturno rural (agricultura)
+        self.inicio_noturno_rural = time(21, 0)   # 21h
+        self.fim_noturno_rural = time(5, 0)       # 5h
+        
+        # Adicionais m&iacute;nimos
+        self.adicional_noturno_urbano = Decimal(&#39;0.20&#39;)  # 20%
+        self.adicional_noturno_rural = Decimal(&#39;0.25&#39;)   # 25%
+        
+        # Teto INSS 2026
+        self.teto_inss = Decimal(&#39;988.07&#39;)
+        self.aliquota_fgts = Decimal(&#39;0.08&#39;)
+    
+    def converter_horas_cronologicas_para_noturnas(self, horas_cronologicas: Decimal) -&gt; Decimal:
+        &quot;&quot;&quot;
+        Converte horas cronol&oacute;gicas em horas noturnas reduzidas (urbanas).
+        1 hora cronol&oacute;gica = 1,142857 horas noturnas (60/52,5)
+        &quot;&quot;&quot;
+        cronologicas = Decimal(str(horas_cronologicas))
+        noturnas = cronologicas * self.fator_reducao_urbano
+        return noturnas.quantize(Decimal(&#39;0.0001&#39;), rounding=ROUND_HALF_UP)
+    
+    def calcular_valor_hora_normal(self, salario_base: Decimal, divisor: int) -&gt; Decimal:
+        &quot;&quot;&quot;Calcula o valor da hora normal.&quot;&quot;&quot;
+        salario = Decimal(str(salario_base))
+        div = Decimal(str(divisor))
+        return (salario / div).quantize(Decimal(&#39;0.0001&#39;), rounding=ROUND_HALF_UP)
+    
+    def calcular_adicional_noturno(self, salario_base: Decimal, divisor: int,
+                                    horas_cronologicas_noturnas: Decimal,
+                                    adicional_cct: Decimal = None,
+                                    adicional_periculosidade: Decimal = None,
+                                    tipo: str = &#39;URBANO&#39;) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula o adicional noturno com suporte a periculosidade na base.
+        &quot;&quot;&quot;
+        salario = Decimal(str(salario_base))
+        horas_crono = Decimal(str(horas_cronologicas_noturnas))
+        
+        # 1. Converter horas cronol&oacute;gicas em horas noturnas reduzidas
+        horas_noturnas = self.converter_horas_cronologicas_para_noturnas(horas_crono)
+        
+        # 2. Definir base de c&aacute;lculo (com ou sem periculosidade)
+        base_calculo = salario
+        if adicional_periculosidade:
+            perc = Decimal(str(adicional_periculosidade))
+            base_calculo = salario + (salario * perc)
+        
+        # 3. Valor da hora normal (sobre a base ampliada se houver periculosidade)
+        valor_hora = self.calcular_valor_hora_normal(base_calculo, divisor)
+        
+        # 4. Definir percentual do adicional (CCT ou m&iacute;nimo legal)
+        if adicional_cct:
+            adicional = max(Decimal(str(adicional_cct)), 
+                           self.adicional_noturno_urbano if tipo == &#39;URBANO&#39; else self.adicional_noturno_rural)
+        else:
+            adicional = self.adicional_noturno_urbano if tipo == &#39;URBANO&#39; else self.adicional_noturno_rural
+        
+        # 5. Calcular valor do adicional noturno
+        valor_adicional = valor_hora * horas_noturnas * adicional
+        valor_adicional = valor_adicional.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+        
+        return {
+            &quot;salario_base&quot;: float(salario),
+            &quot;adicional_periculosidade_aplicado&quot;: float(Decimal(str(adicional_periculosidade)) if adicional_periculosidade else Decimal(&#39;0&#39;)),
+            &quot;base_calculo_noturno&quot;: float(base_calculo.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;valor_hora_normal&quot;: float(valor_hora),
+            &quot;horas_cronologicas&quot;: float(horas_crono),
+            &quot;horas_noturnas_reduzidas&quot;: float(horas_noturnas.quantize(Decimal(&#39;0.0001&#39;))),
+            &quot;fator_conversao&quot;: float(self.fator_reducao_urbano),
+            &quot;adicional_aplicado&quot;: float(adicional * 100),
+            &quot;valor_adicional_noturno&quot;: float(valor_adicional),
+            &quot;tipo&quot;: tipo,
+            &quot;observacao&quot;: &quot;Periculosidade integrada &agrave; base (OJ 259 SDI-1 TST)&quot; if adicional_periculosidade else &quot;Base: sal&aacute;rio normal&quot;
+        }
+    
+    def calcular_he_noturna(self, salario_base: Decimal, divisor: int,
+                             horas_cronologicas_he_noturna: Decimal,
+                             adicional_he: Decimal = Decimal(&#39;0.50&#39;),
+                             adicional_noturno: Decimal = None,
+                             adicional_periculosidade: Decimal = None) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula HE noturna com cumulatividade (S&uacute;mula 60 TST).
+        F&oacute;rmula: Valor_HE = Valor_Hora &times; (1 + Adic_HE + Adic_Noturno) &times; Horas_Noturnas
+        &quot;&quot;&quot;
+        salario = Decimal(str(salario_base))
+        horas_crono = Decimal(str(horas_cronologicas_he_noturna))
+        
+        # 1. Converter horas cronol&oacute;gicas em horas noturnas reduzidas
+        horas_noturnas = self.converter_horas_cronologicas_para_noturnas(horas_crono)
+        
+        # 2. Base de c&aacute;lculo (com ou sem periculosidade)
+        base_calculo = salario
+        if adicional_periculosidade:
+            perc = Decimal(str(adicional_periculosidade))
+            base_calculo = salario + (salario * perc)
+        
+        # 3. Valor da hora normal
+        valor_hora = self.calcular_valor_hora_normal(base_calculo, divisor)
+        
+        # 4. Adicionais
+        adic_he = Decimal(str(adicional_he))
+        adic_not = Decimal(str(adicional_noturno)) if adicional_noturno else self.adicional_noturno_urbano
+        
+        # 5. Valor da HE noturna (cumulativo - S&uacute;mula 60 TST)
+        # F&oacute;rmula: Valor_Hora &times; (1 + Adic_HE + Adic_Noturno + (Adic_HE &times; Adic_Noturno))
+        fator_cumulativo = Decimal(&#39;1&#39;) + adic_he + adic_not + (adic_he * adic_not)
+        valor_he_noturna = valor_hora * fator_cumulativo * horas_noturnas
+        valor_he_noturna = valor_he_noturna.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+        
+        return {
+            &quot;salario_base&quot;: float(salario),
+            &quot;base_calculo&quot;: float(base_calculo.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;valor_hora_normal&quot;: float(valor_hora),
+            &quot;horas_cronologicas_he&quot;: float(horas_crono),
+            &quot;horas_noturnas_reduzidas&quot;: float(horas_noturnas.quantize(Decimal(&#39;0.0001&#39;))),
+            &quot;adicional_he&quot;: float(adic_he * 100),
+            &quot;adicional_noturno&quot;: float(adic_not * 100),
+            &quot;fator_cumulativo&quot;: float(fator_cumulativo),
+            &quot;valor_he_noturna&quot;: float(valor_he_noturna),
+            &quot;observacao&quot;: &quot;Cumulatividade HE + Noturno (S&uacute;mula 60 TST)&quot;
+        }
+    
+    def calcular_dsr_sobre_adicional_noturno(self, total_adicional_noturno: Decimal,
+                                              dias_uteis: int,
+                                              domingos_feriados: int) -&gt; Decimal:
+        &quot;&quot;&quot;
+        Calcula o DSR sobre o adicional noturno (S&uacute;mula 27 TST).
+        &quot;&quot;&quot;
+        if dias_uteis == 0:
+            return Decimal(&#39;0&#39;)
+        
+        total = Decimal(str(total_adicional_noturno))
+        du = Decimal(str(dias_uteis))
+        df = Decimal(str(domingos_feriados))
+        
+        dsr = (total / du) * df
+        return dsr.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+    
+    def processar_folha_com_noturno(self, salario_base: Decimal, divisor: int,
+                                     horas_cronologicas_noturnas_mes: Decimal,
+                                     horas_cronologicas_he_noturna_mes: Decimal = None,
+                                     adicional_he: Decimal = Decimal(&#39;0.50&#39;),
+                                     adicional_noturno_cct: Decimal = None,
+                                     adicional_periculosidade: Decimal = None,
+                                     dados_mes: DadosMes = None) -&gt; dict:
+        &quot;&quot;&quot;
+        Motor completo: processa folha com adicional noturno, HE noturna, DSR.
+        &quot;&quot;&quot;
+        salario = Decimal(str(salario_base))
+        
+        # 1. Calcular adicional noturno
+        adicional_noturno = self.calcular_adicional_noturno(
+            salario, divisor, horas_cronologicas_noturnas_mes,
+            adicional_noturno_cct, adicional_periculosidade
+        )
+        
+        # 2. Calcular HE noturna (se houver)
+        he_noturna = None
+        if horas_cronologicas_he_noturna_mes and Decimal(str(horas_cronologicas_he_noturna_mes)) &gt; 0:
+            he_noturna = self.calcular_he_noturna(
+                salario, divisor, horas_cronologicas_he_noturna_mes,
+                adicional_he, adicional_noturno_cct, adicional_periculosidade
+            )
+        
+        # 3. Calcular DSR sobre adicional noturno
+        dsr_noturno = self.calcular_dsr_sobre_adicional_noturno(
+            adicional_noturno[&quot;valor_adicional_noturno&quot;],
+            dados_mes.dias_uteis,
+            dados_mes.domingos_feriados
+        )
+        
+        # 4. Calcular DSR sobre HE noturna (se houver)
+        dsr_he_noturna = Decimal(&#39;0&#39;)
+        if he_noturna:
+            dsr_he_noturna = self.calcular_dsr_sobre_adicional_noturno(
+                he_noturna[&quot;valor_he_noturna&quot;],
+                dados_mes.dias_uteis,
+                dados_mes.domingos_feriados
+            )
+        
+        # 5. Total de vencimentos
+        total_vencimentos = salario
+        total_vencimentos += Decimal(str(adicional_noturno[&quot;valor_adicional_noturno&quot;]))
+        if he_noturna:
+            total_vencimentos += Decimal(str(he_noturna[&quot;valor_he_noturna&quot;]))
+        total_vencimentos += dsr_noturno + dsr_he_noturna
+        
+        # 6. Calcular INSS (sobre total)
+        base_inss = min(total_vencimentos, self.teto_inss)
+        aliquota_inss = Decimal(&#39;0.14&#39;)  # Simplifica&ccedil;&atilde;o
+        inss = (base_inss * aliquota_inss).quantize(Decimal(&#39;0.01&#39;))
+        
+        # 7. Calcular FGTS (sobre total)
+        fgts = (total_vencimentos * self.aliquota_fgts).quantize(Decimal(&#39;0.01&#39;))
+        
+        # 8. Total de descontos
+        total_descontos = inss
+        
+        # 9. Sal&aacute;rio l&iacute;quido
+        salario_liquido = total_vencimentos - total_descontos
+        
+        return {
+            &quot;salario_base&quot;: float(salario),
+            &quot;adicional_noturno&quot;: adicional_noturno,
+            &quot;he_noturna&quot;: he_noturna,
+            &quot;dsr_sobre_adicional_noturno&quot;: float(dsr_noturno),
+            &quot;dsr_sobre_he_noturna&quot;: float(dsr_he_noturna),
+            &quot;total_vencimentos&quot;: float(total_vencimentos.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;inss_retido&quot;: float(inss),
+            &quot;fgts_patronal&quot;: float(fgts),
+            &quot;total_descontos&quot;: float(total_descontos),
+            &quot;salario_liquido&quot;: float(salario_liquido.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;rubricas_geradas&quot;: [
+                {&quot;codigo&quot;: &quot;SALARIO_BASE&quot;, &quot;valor&quot;: float(salario)},
+                {&quot;codigo&quot;: &quot;ADICIONAL_NOTURNO&quot;, &quot;valor&quot;: adicional_noturno[&quot;valor_adicional_noturno&quot;]},
+                {&quot;codigo&quot;: &quot;HE_NOTURNA&quot;, &quot;valor&quot;: he_noturna[&quot;valor_he_noturna&quot;] if he_noturna else 0.0},
+                {&quot;codigo&quot;: &quot;DSR_ADICIONAL_NOTURNO&quot;, &quot;valor&quot;: float(dsr_noturno)},
+                {&quot;codigo&quot;: &quot;DSR_HE_NOTURNA&quot;, &quot;valor&quot;: float(dsr_he_noturna)},
+                {&quot;codigo&quot;: &quot;INSS&quot;, &quot;valor&quot;: -float(inss)}
+            ]
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorAdicionalNoturno_2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: ADICIONAL NOTURNO SIMPLES (22h &agrave;s 05h, 22 dias)&quot;)
+print(&quot;=&quot; * 80)
+dados_mes = DadosMes(ano=2026, mes=6, dias_uteis=22, domingos_feriados=4)
+r1 = motor.processar_folha_com_noturno(
+    salario_base=2200.00,
+    divisor=220,
+    horas_cronologicas_noturnas_mes=Decimal(&#39;154&#39;),  # 7h &times; 22 dias
+    dados_mes=dados_mes
+)
+print(f&quot;Sal&aacute;rio Base: R$ {r1[&#39;salario_base&#39;]:.2f}&quot;)
+print(f&quot;Horas cronol&oacute;gicas noturnas: {r1[&#39;adicional_noturno&#39;][&#39;horas_cronologicas&#39;]}h&quot;)
+print(f&quot;Horas noturnas reduzidas (&times;1,142857): {r1[&#39;adicional_noturno&#39;][&#39;horas_noturnas_reduzidas&#39;]:.4f}h&quot;)
+print(f&quot;Valor Hora Normal: R$ {r1[&#39;adicional_noturno&#39;][&#39;valor_hora_normal&#39;]:.4f}&quot;)
+print(f&quot;Adicional Noturno (20%): R$ {r1[&#39;adicional_noturno&#39;][&#39;valor_adicional_noturno&#39;]:.2f}&quot;)
+print(f&quot;DSR sobre Adicional Noturno: R$ {r1[&#39;dsr_sobre_adicional_noturno&#39;]:.2f}&quot;)
+print(f&quot;Total Vencimentos: R$ {r1[&#39;total_vencimentos&#39;]:.2f}&quot;)
+print(f&quot;INSS Retido: R$ {r1[&#39;inss_retido&#39;]:.2f}&quot;)
+print(f&quot;SAL&Aacute;RIO L&Iacute;QUIDO: R$ {r1[&#39;salario_liquido&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: HE NOTURNA CUMULATIVA (S&uacute;mula 60 TST)&quot;)
+print(&quot;=&quot; * 80)
+r2 = motor.calcular_he_noturna(
+    salario_base=2200.00,
+    divisor=220,
+    horas_cronologicas_he_noturna=Decimal(&#39;20&#39;),  # 20h de HE noturna no m&ecirc;s
+    adicional_he=Decimal(&#39;0.50&#39;),
+    adicional_noturno=Decimal(&#39;0.20&#39;)
+)
+print(f&quot;Valor Hora Normal: R$ {r2[&#39;valor_hora_normal&#39;]:.4f}&quot;)
+print(f&quot;HE Cronol&oacute;gica: {r2[&#39;horas_cronologicas_he&#39;]}h&quot;)
+print(f&quot;HE Noturna Reduzida: {r2[&#39;horas_noturnas_reduzidas&#39;]:.4f}h&quot;)
+print(f&quot;Adicional HE: {r2[&#39;adicional_he&#39;]}%&quot;)
+print(f&quot;Adicional Noturno: {r2[&#39;adicional_noturno&#39;]}%&quot;)
+print(f&quot;Fator Cumulativo: {r2[&#39;fator_cumulativo&#39;]}&quot;)
+print(f&quot;VALOR HE NOTURNA: R$ {r2[&#39;valor_he_noturna&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: NOTURNO + PERICULOSIDADE (OJ 259 SDI-1 TST)&quot;)
+print(&quot;=&quot; * 80)
+r3 = motor.calcular_adicional_noturno(
+    salario_base=2200.00,
+    divisor=220,
+    horas_cronologicas_noturnas=Decimal(&#39;154&#39;),
+    adicional_periculosidade=Decimal(&#39;0.30&#39;)
+)
+print(f&quot;Sal&aacute;rio Base: R$ {r3[&#39;salario_base&#39;]:.2f}&quot;)
+print(f&quot;Periculosidade (30%): R$ {r3[&#39;adicional_periculosidade_aplicado&#39;] * r3[&#39;salario_base&#39;]:.2f}&quot;)
+print(f&quot;Base de C&aacute;lculo do Noturno: R$ {r3[&#39;base_calculo_noturno&#39;]:.2f}&quot;)
+print(f&quot;Valor Hora Normal (base ampliada): R$ {r3[&#39;valor_hora_normal&#39;]:.4f}&quot;)
+print(f&quot;ADICIONAL NOTURNO: R$ {r3[&#39;valor_adicional_noturno&#39;]:.2f}&quot;)
+print(f&quot;Observa&ccedil;&atilde;o: {r3[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 4: FOLHA COMPLETA (Noturno + HE Noturna + DSR)&quot;)
+print(&quot;=&quot; * 80)
+r4 = motor.processar_folha_com_noturno(
+    salario_base=2200.00,
+    divisor=220,
+    horas_cronologicas_noturnas_mes=Decimal(&#39;154&#39;),  # 7h &times; 22 dias
+    horas_cronologicas_he_noturna_mes=Decimal(&#39;20&#39;),  # 20h HE noturna
+    adicional_he=Decimal(&#39;0.50&#39;),
+    adicional_noturno_cct=Decimal(&#39;0.20&#39;),
+    dados_mes=dados_mes
+)
+print(f&quot;Sal&aacute;rio Base: R$ {r4[&#39;salario_base&#39;]:.2f}&quot;)
+print(f&quot;Adicional Noturno: R$ {r4[&#39;adicional_noturno&#39;][&#39;valor_adicional_noturno&#39;]:.2f}&quot;)
+print(f&quot;HE Noturna (cumulativa): R$ {r4[&#39;he_noturna&#39;][&#39;valor_he_noturna&#39;]:.2f}&quot;)
+print(f&quot;DSR sobre Adicional Noturno: R$ {r4[&#39;dsr_sobre_adicional_noturno&#39;]:.2f}&quot;)
+print(f&quot;DSR sobre HE Noturna: R$ {r4[&#39;dsr_sobre_he_noturna&#39;]:.2f}&quot;)
+print(f&quot;Total Vencimentos: R$ {r4[&#39;total_vencimentos&#39;]:.2f}&quot;)
+print(f&quot;INSS Retido: R$ {r4[&#39;inss_retido&#39;]:.2f}&quot;)
+print(f&quot;FGTS Patronal (8%): R$ {r4[&#39;fgts_patronal&#39;]:.2f}&quot;)
+print(f&quot;SAL&Aacute;RIO L&Iacute;QUIDO: R$ {r4[&#39;salario_liquido&#39;]:.2f}&quot;)
+print(&quot;\nRubricas geradas:&quot;)
+for rub in r4[&#39;rubricas_geradas&#39;]:
+    print(f&quot;  - {rub[&#39;codigo&#39;]}: R$ {rub[&#39;valor&#39;]:.2f}&quot;)</code></pre>
+
+<h2>&nbsp;</h2>
+
+<h2>1</h2>
+
+<h1>&nbsp;</h1>
+
+<h1>Especifica&ccedil;&atilde;o T&eacute;cnica de Dom&iacute;nio: Adicional Noturno</h1>
+
+<p>Como Arquiteto de Software Enterprise e Especialista em Departamento Pessoal e eSocial, apresento a modelagem completa do dom&iacute;nio de &quot;Adicional Noturno&quot;, estruturada em Clean Architecture, com ader&ecirc;ncia estrita &agrave; CLT, &agrave;s normas do TST e aos leiautes do eSocial (v. S-1.3).</p>
+
+<hr />
+<h2>1. Camada de Dom&iacute;nio (Domain Layer)</h2>
+
+<p>Regras de neg&oacute;cio puras e invariantes do sistema, independentes de framework.</p>
+
+<h3>1.1. Value Objects (VOs)</h3>
+
+<ul>
+	<li><code>HoraNoturna</code>: VO que encapsula a l&oacute;gica de convers&atilde;o. Para trabalho urbano, 1 hora noturna = 52 minutos e 30 segundos (fator de convers&atilde;o: 1.142857 ou 7/6). Para trabalho rural, 1 hora noturna = 60 minutos (sem redu&ccedil;&atilde;o).</li>
+	<li><code>PeriodoNoturno</code>: VO que define os limites. Urbano: 22:00 &agrave;s 05:00. Rural (Lavoura): 21:00 &agrave;s 05:00. Rural (Pecu&aacute;ria): 20:00 &agrave;s 04:00.</li>
+	<li><code>PercentualAdicional</code>: VO que valida o percentual m&iacute;nimo (20% para urbano, 25% para rural), permitindo percentuais superiores conforme conven&ccedil;&atilde;o coletiva.</li>
+</ul>
+
+<h3>1.2. Regras de Neg&oacute;cio (Invariantes)</h3>
+
+<ul>
+	<li><strong>Prorroga&ccedil;&atilde;o da Jornada Noturna:</strong> Se a jornada noturna for prorrogada al&eacute;m das 05:00 (urbano), o adicional noturno permanece devido sobre as horas prorrogadas (S&uacute;mula 60 do TST).</li>
+	<li><strong>Integra&ccedil;&atilde;o Salarial:</strong> O adicional noturno, quando pago com habitualidade, integra o sal&aacute;rio do empregado para todos os efeitos legais, servindo de base de c&aacute;lculo para: DSR, Horas Extras, F&eacute;rias, 13&ordm; Sal&aacute;rio, FGTS, INSS e IRRF.</li>
+	<li><strong>Natureza da Rubrica (eSocial):</strong> C&oacute;digo 1205 (Adicional por trabalho em hor&aacute;rio noturno). Incid&ecirc;ncias: FGTS (Sim), INSS (Sim), IRRF (Sim).</li>
+</ul>
+
+<hr />
+<h2>2. Camada de Aplica&ccedil;&atilde;o (Application Layer)</h2>
+
+<p>Orquestra&ccedil;&atilde;o dos casos de uso e valida&ccedil;&atilde;o de aplica&ccedil;&atilde;o.</p>
+
+<h3>2.1. Casos de Uso (Use Cases)</h3>
+
+<ul>
+	<li><code>CalcularAdicionalNoturnoUseCase</code>: Recebe um <code>RegistroPontoDTO</code>, identifica as horas sobrepostas ao per&iacute;odo noturno, aplica o redutor de 52m30s (se urbano) e calcula o valor financeiro.</li>
+	<li><code>CalcularReflexoDSRAdicionalNoturnoUseCase</code>: Calcula o reflexo no Descanso Semanal Remunerado. F&oacute;rmula: <code>(Valor Total do Adicional Noturno no M&ecirc;s / N&uacute;mero de Dias &Uacute;teis) * (N&uacute;mero de Domingos + Feriados)</code>.</li>
+	<li><code>CalcularMediaAdicionalParaFeriasE13UseCase</code>: Calcula a m&eacute;dia duodecimal do adicional noturno para integra&ccedil;&atilde;o nas verbas de F&eacute;rias e 13&ordm; Sal&aacute;rio, conforme hist&oacute;rico de remunera&ccedil;&atilde;o vari&aacute;vel.</li>
+</ul>
+
+<h3>2.2. DTOs (Data Transfer Objects)</h3>
+
+<pre>
+@dataclass
+class ResultadoCalculoNoturnoDTO:
+horas_noturnas_relogio: Decimal
+horas_noturnas_centesimal: Decimal # Aplicado o divisor 1.142857 se urbano
+valor_adicional_noturno: Decimal
+valor_reflexo_dsr: Decimal
+observacoes: List[str] # Ex: &quot;Prorroga&ccedil;&atilde;o al&eacute;m das 05:00 detectada&quot;
+</pre>
+
+<hr />
+<h2>3. Camada de Apresenta&ccedil;&atilde;o (Presentation Layer)</h2>
+
+<p>Intera&ccedil;&atilde;o com o usu&aacute;rio, utilizando Django de forma estruturada.</p>
+
+<ul>
+	<li><strong>Views (CBVs):</strong> <code>ParametrizacaoNoturnoUpdateView</code> (para definir se a empresa &eacute; urbana/rural e o percentual padr&atilde;o) e <code>ExtratoAdicionalNoturnoView</code>.</li>
+	<li><strong>Forms:</strong> <code>ParametroNoturnoForm</code> com <code>django-crispy-forms</code>, incluindo valida&ccedil;&atilde;o no m&eacute;todo <code>clean()</code> para garantir que o percentual n&atilde;o seja inferior a 20% (urbano) ou 25% (rural).</li>
+	<li><strong>Templates:</strong> Exibi&ccedil;&atilde;o clara da discrimina&ccedil;&atilde;o entre &quot;Horas Noturnas (Rel&oacute;gio)&quot; e &quot;Horas Noturnas (Centesimal/Reduzidas)&quot; no espelho de ponto do funcion&aacute;rio, garantindo transpar&ecirc;ncia.</li>
+</ul>
+
+<hr />
+<h2>4. Camada de Infraestrutura (Infrastructure Layer)</h2>
+
+<p>Detalhes de implementa&ccedil;&atilde;o, persist&ecirc;ncia e integra&ccedil;&otilde;es externas.</p>
+
+<h3>4.1. Django Models</h3>
+
+<pre>
+class ParametroAdicionalNoturno(models.Model):
+empresa = models.ForeignKey(Empresa, on_delete=models.CASCADE)
+TIPO_ATIVIDADE = ((&#39;U&#39;, &#39;Urbana&#39;), (&#39;R_L&#39;, &#39;Rural Lavoura&#39;), (&#39;R_P&#39;, &#39;Rural Pecu&aacute;ria&#39;))
+tipo_atividade = models.CharField(max_length=3, choices=TIPO_ATIVIDADE, default=&#39;U&#39;)
+percentual_adicional = models.DecimalField(max_digits=5, decimal_places=2, default=20.00)
+# Urbana: 22h-05h | Rural Lavoura: 21h-05h | Rural Pecu&aacute;ria: 20h-04h
+</pre>
+
+<h3>4.2. Integra&ccedil;&atilde;o com eSocial (M&oacute;dulo Exports)</h3>
+
+<ul>
+	<li><strong>Evento S-2200 (Cadastramento Inicial):</strong> No grupo <code>horContratual</code>, o campo <code>horNoturno</code> deve ser preenchido com &#39;S&#39; se a jornada semanal possuir hor&aacute;rio noturno.</li>
+	<li><strong>Evento S-1200 / S-1202 (Remunera&ccedil;&atilde;o):</strong> A rubrica de adicional noturno (c&oacute;digo 1205 da Tabela 03) deve ser enviada no grupo <code>itensRemun</code>. O sistema deve garantir que o valor declarado compose a base de c&aacute;lculo do INSS e FGTS.</li>
+	<li><strong>Evento S-5001 / S-5011 (Bases de C&aacute;lculo):</strong> O valor do adicional noturno deve ser somado &agrave; base de c&aacute;lculo previdenci&aacute;ria e do FGTS, garantindo a rastreabilidade fiscal.</li>
+</ul>
+
+<hr />
+<h2>5. Estrutura Funcional do ERP Aplicada</h2>
+
+<ol>
+	<li><strong>Management:</strong> Tela de parametriza&ccedil;&atilde;o global e por sindicato/categoria, permitindo definir o percentual do adicional (ex: 20%, 25%, 35%) e o tipo de atividade (Urbana/Rural) para aplica&ccedil;&atilde;o autom&aacute;tica do redutor de 52m30s.</li>
+	<li><strong>Imports:</strong> M&oacute;dulo de importa&ccedil;&atilde;o de arquivos de ponto (AFD/AJ). O importador deve conter uma rotina de <em>parsing</em> que identifica automaticamente as batidas entre 22:00 e 05:00, converte para horas centesimais noturnas e gera um <code>LogDeInconsistencia</code> se o c&aacute;lculo da folha divergir do c&aacute;lculo do sistema.</li>
+	<li><strong>Exports:</strong> Gera&ccedil;&atilde;o do arquivo de remessa do eSocial com a valida&ccedil;&atilde;o da regra <code>REGRA_RUBRICA_COMPATIVEL</code>, assegurando que a rubrica 1205 esteja marcada com as incid&ecirc;ncias corretas (FGTS: Sim, INSS: Sim).</li>
+	<li><strong>Reports:</strong>
+	<ul>
+		<li><strong>Relat&oacute;rio Anal&iacute;tico de Reflexos:</strong> Demonstra o valor do adicional noturno e seu impacto direto no DSR, F&eacute;rias e 13&ordm; Sal&aacute;rio de cada colaborador.</li>
+		<li><strong>Auditoria de Conformidade:</strong> Dashboard que aponta funcion&aacute;rios com horas noturnas registradas, mas sem a rubrica de adicional lan&ccedil;ada na folha (risco de passivo trabalhista).</li>
+	</ul>
+	</li>
+</ol>
+
+<hr />
+<h2>Pr&oacute;ximos Passos Sugeridos</h2>
+
+<p>Para avan&ccedil;armos com a implementa&ccedil;&atilde;o, por favor, especifique qual componente deseja desenvolver primeiro:</p>
+
+<ol>
+	<li>Implementa&ccedil;&atilde;o do Value Object <code>HoraNoturna</code> com a l&oacute;gica de convers&atilde;o de 52m30s (fator 1.142857) e valida&ccedil;&atilde;o de prorroga&ccedil;&atilde;o.</li>
+	<li>Cria&ccedil;&atilde;o do <code>CalcularReflexoDSRAdicionalNoturnoUseCase</code> com as f&oacute;rmulas exatas baseadas nos documentos de c&aacute;lculos trabalhistas fornecidos.</li>
+	<li>Mapeamento detalhado dos campos do evento S-1200 do eSocial para a rubrica de Adicional Noturno (c&oacute;digo 1205).</li>
+	<li>Desenvolvimento do Django Model e Form de parametriza&ccedil;&atilde;o de jornadas noturnas por categoria profissional.</li>
+</ol>
+
+ 
+O editor foi criado utilizando a biblioteca do CKEditor, que é um editor WYSIWYG, permite a edição de html sem a necessidade de conhecimento das tags de marcação/formatação do texto.
+
+Um editor WYSIWYG é aquele que permite que um desenvolvedor/editor de código html possa ver o resultado final no momento da edição, ou seja, a impressão final do conteúdo do texto será semelhante ao que o editor vê enquanto a o documento está sendo criado.
+
+Significado da sigla WYSIWYG: "what you see is what you get".
+Tradução: "o que você vê é o que você consegue".
+
+Existem várias outras bibliotecas similares com o mesmo propósito, como o Tinymce e o NicEdit.
+
+
+</div>
+
+{% endblock titudos %}

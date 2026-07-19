@@ -1,0 +1,482 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_3i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_3ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_3iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_3iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			TERMO DE OP&Ccedil;&Atilde;O DE PLANO DE SA&Uacute;DE</h1>
+		<h2>
+			Introdu&ccedil;&atilde;o</h2>
+		<p>
+			Esta apostila aborda os documentos utilizados para formalizar a op&ccedil;&atilde;o do empregado em rela&ccedil;&atilde;o ao plano de sa&uacute;de oferecido pela empresa, bem como a autoriza&ccedil;&atilde;o para desconto em folha de pagamento, se for o caso.</p>
+		<h2>
+			1. PLANO DE SA&Uacute;DE COMO BENEF&Iacute;CIO: ASPECTOS JUR&Iacute;DICOS E OPERACIONAIS</h2>
+		<h3>
+			1.1. Natureza Jur&iacute;dica do Benef&iacute;cio</h3>
+		<ul>
+			<li>
+				<strong>Facultativo vs. Obrigat&oacute;rio:</strong> Em regra, o plano de sa&uacute;de &eacute; benef&iacute;cio facultativo. Contudo, pode tornar-se obrigat&oacute;rio por for&ccedil;a de <strong>Conven&ccedil;&atilde;o Coletiva de Trabalho (CCT)</strong> ou <strong>Acordo Coletivo de Trabalho (ACT)</strong>.</li>
+			<li>
+				<strong>Natureza Salarial:</strong> Quando custeado total ou parcialmente pelo empregador, o plano de sa&uacute;de possui natureza salarial, integrando a remunera&ccedil;&atilde;o para fins de INSS, FGTS, IRRF, f&eacute;rias e 13&ordm; sal&aacute;rio, salvo exce&ccedil;&otilde;es legais espec&iacute;ficas.</li>
+			<li>
+				<strong>Right to Refuse:</strong> O empregado tem o direito constitucional de recusar o plano oferecido, desde que manifeste sua vontade de forma expressa e documentada.</li>
+		</ul>
+		<h3>
+			1.2. Matriz de Incid&ecirc;ncia Tribut&aacute;ria e Trabalhista</h3>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Cen&aacute;rio</th>
+					<th>
+						Natureza</th>
+					<th>
+						INSS</th>
+					<th>
+						FGTS</th>
+					<th>
+						IRRF</th>
+					<th>
+						F&eacute;rias/13&ordm;</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Empresa custeia 100% do plano (titular)</td>
+					<td>
+						Salarial</td>
+					<td>
+						Incide</td>
+					<td>
+						Incide</td>
+					<td>
+						Incide*</td>
+					<td>
+						Incide</td>
+				</tr>
+				<tr>
+					<td>
+						Empresa custeia parcialmente; empregado complementa</td>
+					<td>
+						Mista (Salarial + Indenizat&oacute;ria)</td>
+					<td>
+						Incide sobre a parte patronal</td>
+					<td>
+						Incide sobre a parte patronal</td>
+					<td>
+						Incide sobre a parte patronal</td>
+					<td>
+						Incide sobre a parte patronal</td>
+				</tr>
+				<tr>
+					<td>
+						Empregado custeia 100% (desconto em folha)</td>
+					<td>
+						Indenizat&oacute;ria (para o empregado)</td>
+					<td>
+						N&atilde;o incide</td>
+					<td>
+						N&atilde;o incide</td>
+					<td>
+						N&atilde;o incide</td>
+					<td>
+						N&atilde;o incide</td>
+				</tr>
+				<tr>
+					<td>
+						Dependentes (custeio integral pelo empregado)</td>
+					<td>
+						Indenizat&oacute;ria</td>
+					<td>
+						N&atilde;o incide</td>
+					<td>
+						N&atilde;o incide</td>
+					<td>
+						N&atilde;o incide</td>
+					<td>
+						N&atilde;o incide</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<small>* IRRF: A parcela paga pela empresa pode ser exclu&iacute;da da base de c&aacute;lculo do IRRF se o plano for registrado na ANS e o empregado optar pela dedu&ccedil;&atilde;o na declara&ccedil;&atilde;o anual (Art. 6&ordm;, &sect;1&ordm;, Lei 9.250/1995).</small></p>
+		<h2>
+			2. TERMO DE OP&Ccedil;&Atilde;O: ESTRUTURA E FINALIDADE</h2>
+		<h3>
+			2.1. O que &eacute; o Termo de Op&ccedil;&atilde;o?</h3>
+		<p>
+			O <strong>Termo de Op&ccedil;&atilde;o</strong> &eacute; o documento que formaliza a escolha do empregado em rela&ccedil;&atilde;o ao plano de sa&uacute;de. Ele deve conter as op&ccedil;&otilde;es dispon&iacute;veis (ades&atilde;o ou recusa, modalidades de plano) e as condi&ccedil;&otilde;es financeiras (custo para o empregado, desconto em folha).</p>
+		<h3>
+			2.2. Elementos Essenciais do Documento</h3>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Elemento</th>
+					<th>
+						Descri&ccedil;&atilde;o T&eacute;cnica</th>
+					<th>
+						Impacto no ERP</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Dados do empregador</strong></td>
+					<td>
+						Raz&atilde;o social, CNPJ, endere&ccedil;o da empresa contratante.</td>
+					<td>
+						Preenchimento autom&aacute;tico a partir do cadastro da empresa.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dados do empregado</strong></td>
+					<td>
+						Nome completo, CPF, CTPS, cargo, data de admiss&atilde;o, matr&iacute;cula.</td>
+					<td>
+						Integra&ccedil;&atilde;o com m&oacute;dulo de cadastro de funcion&aacute;rios (S-2200 eSocial).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Descri&ccedil;&atilde;o do plano</strong></td>
+					<td>
+						Modalidades dispon&iacute;veis (B&aacute;sico, Completo, Familiar), coberturas, operadora, rede credenciada.</td>
+					<td>
+						Cat&aacute;logo de planos parametriz&aacute;vel; v&iacute;nculo com operadora para integra&ccedil;&atilde;o de faturamento.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Op&ccedil;&otilde;es do empregado</strong></td>
+					<td>
+						( ) Ades&atilde;o ao plano [modalidade]; ( ) Recusa do benef&iacute;cio; ( ) Inclus&atilde;o de dependentes.</td>
+					<td>
+						Campos de sele&ccedil;&atilde;o com valida&ccedil;&atilde;o de regras de neg&oacute;cio (ex: n&atilde;o pode incluir dependente sem aderir ao titular).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Condi&ccedil;&otilde;es financeiras</strong></td>
+					<td>
+						Valor da contribui&ccedil;&atilde;o do empregado (fixo ou percentual), forma de desconto (folha mensal), reajuste anual.</td>
+					<td>
+						C&aacute;lculo autom&aacute;tico na folha; alerta de reajuste; segrega&ccedil;&atilde;o entre titular e dependentes.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Autoriza&ccedil;&atilde;o de desconto</strong></td>
+					<td>
+						Cl&aacute;usula expressa autorizando o desconto em folha, com men&ccedil;&atilde;o &agrave; base de c&aacute;lculo e periodicidade.</td>
+					<td>
+						Gera&ccedil;&atilde;o de rubrica de desconto; valida&ccedil;&atilde;o de limite legal (Art. 462, CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Declara&ccedil;&atilde;o de ci&ecirc;ncia</strong></td>
+					<td>
+						Texto em que o empregado declara estar ciente das condi&ccedil;&otilde;es, regras de perman&ecirc;ncia e consequ&ecirc;ncias da recusa.</td>
+					<td>
+						Template padr&atilde;o gerado pelo ERP; campo de aceite digital com timestamp e IP.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Local, data e assinatura</strong></td>
+					<td>
+						Cidade, data de preenchimento; assinatura manuscrita ou digital (ICP-Brasil).</td>
+					<td>
+						Upload de documento digitalizado ou assinatura eletr&ocirc;nica integrada; arquivamento no prontu&aacute;rio com hash de integridade.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. MODELO DE FORMUL&Aacute;RIO: TERMO DE OP&Ccedil;&Atilde;O DE PLANO DE SA&Uacute;DE</h2>
+		<p>
+			O ERP deve gerar automaticamente este documento para assinatura do empregado:</p>
+		<p>
+			<strong>TERMO DE OP&Ccedil;&Atilde;O E AUTORIZA&Ccedil;&Atilde;O DE DESCONTO - PLANO DE SA&Uacute;DE</strong></p>
+		<p>
+			<strong>I. DADOS DA EMPRESA:</strong></p>
+		<ul>
+			<li>
+				Raz&atilde;o Social: ________________________________________________</li>
+			<li>
+				CNPJ: ________________________</li>
+			<li>
+				Operadora do Plano: ________________________ Registro ANS: _______</li>
+		</ul>
+		<p>
+			<strong>II. DADOS DO EMPREGADO:</strong></p>
+		<ul>
+			<li>
+				Nome completo: ________________________________________________</li>
+			<li>
+				CPF: _______________ CTPS: ______ S&eacute;rie: ___ UF: ___ Matr&iacute;cula: _______</li>
+			<li>
+				Cargo/Fun&ccedil;&atilde;o: _______________________ Data de Admiss&atilde;o: __/__/____</li>
+			<li>
+				Sal&aacute;rio-base: R$ _______________</li>
+		</ul>
+		<p>
+			<strong>III. MODALIDADES DISPON&Iacute;VEIS:</strong></p>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Modalidade</th>
+					<th>
+						Cobertura</th>
+					<th>
+						Custo Mensal (Titular)</th>
+					<th>
+						Custo por Dependente</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						B&aacute;sico</td>
+					<td>
+						Ambulatorial + Urg&ecirc;ncia/Emerg&ecirc;ncia</td>
+					<td>
+						R$ _______ (Empresa: ___% / Empregado: ___%)</td>
+					<td>
+						R$ _______ (100% empregado)</td>
+				</tr>
+				<tr>
+					<td>
+						Completo</td>
+					<td>
+						Ambulatorial + Hospitalar + Odontol&oacute;gico</td>
+					<td>
+						R$ _______ (Empresa: ___% / Empregado: ___%)</td>
+					<td>
+						R$ _______ (100% empregado)</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<strong>IV. OP&Ccedil;&Atilde;O DO EMPREGADO:</strong></p>
+		<p>
+			Declaro, para os devidos fins, que:</p>
+		<ul>
+			<li>
+				<strong>( ) ADEIRO</strong> ao plano de sa&uacute;de, na modalidade: _________________________</li>
+			<li>
+				<strong>( ) RECUSO</strong> o plano de sa&uacute;de oferecido, declarando estar ciente de que:
+				<ul>
+					<li>
+						A recusa &eacute; irrevog&aacute;vel durante o exerc&iacute;cio vigente, salvo altera&ccedil;&atilde;o nas condi&ccedil;&otilde;es contratuais;</li>
+					<li>
+						N&atilde;o farei jus a qualquer compensa&ccedil;&atilde;o financeira pela n&atilde;o utiliza&ccedil;&atilde;o do benef&iacute;cio;</li>
+					<li>
+						Posso solicitar nova ades&atilde;o apenas no per&iacute;odo de reenquadramento anual ou em caso de evento familiar (nascimento, casamento).</li>
+				</ul>
+			</li>
+			<li>
+				<strong>( ) INCLUO DEPENDENTES</strong> (preencher abaixo):</li>
+		</ul>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Nome do Dependente</th>
+					<th>
+						Parentesco</th>
+					<th>
+						CPF/Data Nascimento</th>
+					<th>
+						Custo Mensal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						__________________</td>
+					<td>
+						( ) C&ocirc;njuge ( ) Filho ( ) Outro: ___</td>
+					<td>
+						__________________</td>
+					<td>
+						R$ _______</td>
+				</tr>
+				<tr>
+					<td>
+						__________________</td>
+					<td>
+						( ) C&ocirc;njuge ( ) Filho ( ) Outro: ___</td>
+					<td>
+						__________________</td>
+					<td>
+						R$ _______</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<strong>V. AUTORIZA&Ccedil;&Atilde;O DE DESCONTO EM FOLHA:</strong></p>
+		<p>
+			Autorizo o desconto em minha folha de pagamento do valor de <strong>R$ _______________</strong>, correspondente &agrave; minha contribui&ccedil;&atilde;o no plano de sa&uacute;de, nas seguintes condi&ccedil;&otilde;es:</p>
+		<ul>
+			<li>
+				Desconto mensal, com base no sal&aacute;rio-base, excluindo horas extras, adicionais e comiss&otilde;es;</li>
+			<li>
+				Reajuste anual conforme &iacute;ndice contratual com a operadora, comunicado com 30 dias de anteced&ecirc;ncia;</li>
+			<li>
+				Em caso de rescis&atilde;o contratual, o desconto ser&aacute; proporcional aos dias de vig&ecirc;ncia do plano no m&ecirc;s.</li>
+		</ul>
+		<p>
+			<strong>VI. DECLARA&Ccedil;&Atilde;O DE CI&Ecirc;NCIA:</strong></p>
+		<p>
+			Declaro estar ciente de que:</p>
+		<ol>
+			<li>
+				O plano de sa&uacute;de &eacute; benef&iacute;cio de natureza salarial quando custeado pela empresa, integrando a remunera&ccedil;&atilde;o para fins legais, exceto quando o empregado arca com 100% do custo.</li>
+			<li>
+				A inclus&atilde;o de dependentes &eacute; de responsabilidade financeira integral do empregado, n&atilde;o gerando reflexos salariais.</li>
+			<li>
+				Posso cancelar esta ades&atilde;o mediante comunica&ccedil;&atilde;o escrita com 30 dias de anteced&ecirc;ncia, com efeitos a partir da compet&ecirc;ncia seguinte.</li>
+			<li>
+				Eventuais altera&ccedil;&otilde;es contratuais com a operadora ser&atilde;o comunicadas formalmente, com direito a nova op&ccedil;&atilde;o.</li>
+		</ol>
+		<p>
+			<strong>VII. ASSINATURA:</strong></p>
+		<p>
+			[CIDADE], ____ de _______________ de _______.</p>
+		<p>
+			_________________________________________</p>
+		<p>
+			Assinatura do Empregado</p>
+		<p>
+			<strong>VIII. CAMPO DE USO INTERNO DA EMPRESA:</strong></p>
+		<ul>
+			<li>
+				Data de recebimento: __/__/____</li>
+			<li>
+				Respons&aacute;vel pelo cadastro: _________________________</li>
+			<li>
+				Rubrica gerada na folha: _________________________</li>
+			<li>
+				Operadora vinculada / N&ordm; da carteirinha: _________________________</li>
+			<li>
+				Data de in&iacute;cio da vig&ecirc;ncia: __/__/____</li>
+		</ul>
+		<h2>
+			5. PLANO ODONTOL&Oacute;GICO: PARTICULARIDADES</h2>
+		<h3>
+			5.1. Diferen&ccedil;as em Rela&ccedil;&atilde;o ao Plano de Sa&uacute;de</h3>
+		<ul>
+			<li>
+				<strong>Per&iacute;odo de Car&ecirc;ncia e Perman&ecirc;ncia:</strong> &Eacute; comum haver per&iacute;odo m&iacute;nimo de perman&ecirc;ncia (ex: 12 meses) para cancelamento sem multa.</li>
+			<li>
+				<strong>Custeio:</strong> Frequentemente custeado 100% pelo empregado, com natureza indenizat&oacute;ria.</li>
+			<li>
+				<strong>Termo Espec&iacute;fico:</strong> Recomenda-se termo de op&ccedil;&atilde;o separado do plano de sa&uacute;de, com cl&aacute;usulas pr&oacute;prias de perman&ecirc;ncia.</li>
+		</ul>
+		<h3>
+			&nbsp;</h3>
+		<h2>
+			&nbsp;</h2>
+		<h2>
+			8. BASE LEGAL CONSOLIDADA</h2>
+		<ul>
+			<li>
+				<strong>CLT (Art. 458):</strong> Define natureza salarial de utilidades fornecidas pelo empregador.</li>
+			<li>
+				<strong>CLT (Art. 462, &sect;1&ordm;):</strong> Descontos s&oacute; s&atilde;o v&aacute;lidos com autoriza&ccedil;&atilde;o expressa do empregado ou previs&atilde;o legal/convencional.</li>
+			<li>
+				<strong>Lei n&ordm; 9.656/1998 (Lei dos Planos de Sa&uacute;de):</strong> Regulamenta o setor de sa&uacute;de suplementar; exige registro na ANS.</li>
+			<li>
+				<strong>Lei n&ordm; 9.250/1995 (Art. 6&ordm;, &sect;1&ordm;):</strong> Permite exclus&atilde;o do valor do plano de sa&uacute;de da base de c&aacute;lculo do IRRF na declara&ccedil;&atilde;o anual, se registrado na ANS.</li>
+			<li>
+				<strong>Conven&ccedil;&otilde;es Coletivas de Trabalho:</strong> Podem estabelecer obrigatoriedade, custeio, valores e regras de desconto espec&iacute;ficas por categoria.</li>
+			<li>
+				<strong>MP 2.200-2/2001:</strong> Reconhece validade jur&iacute;dica da assinatura digital ICP-Brasil para documentos eletr&ocirc;nicos.</li>
+		</ul>
+		<h2>
+			9. LINKS OFICIAIS PARA CONSULTA</h2>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						CLT Consolidada (Arts. 458 e 462)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Lei n&ordm; 9.656/1998 (Planos de Sa&uacute;de)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/leis/L9656.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Ag&ecirc;ncia Nacional de Sa&uacute;de Suplementar (ANS)</td>
+					<td>
+						https://www.gov.br/ans/pt-br</td>
+				</tr>
+				<tr>
+					<td>
+						Receita Federal - Dedu&ccedil;&atilde;o de Plano de Sa&uacute;de (IRRF)</td>
+					<td>
+						https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/declaracoes-e-demonstrativos/dirpf</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Manual T&eacute;cnico (Rubricas)</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			10. GLOSS&Aacute;RIO T&Eacute;CNICO</h2>
+		<dl>
+			<dt>
+				<strong>Plano de Sa&uacute;de:&nbsp;</strong>Benef&iacute;cio de assist&ecirc;ncia m&eacute;dica suplementar, regulamentado pela Lei 9.656/1998 e fiscalizado pela ANS.</dt>
+			<dt>
+				<strong>Natureza Salarial:&nbsp;</strong>Classifica&ccedil;&atilde;o jur&iacute;dica que integra o benef&iacute;cio &agrave; remunera&ccedil;&atilde;o para fins de INSS, FGTS, IRRF, f&eacute;rias e 13&ordm; sal&aacute;rio.</dt>
+			<dt>
+				<strong>Contrapartida Patronal:&nbsp;</strong>Parcela do custo do plano custeada pelo empregador; integra a remunera&ccedil;&atilde;o do empregado e incide encargos trabalhistas.</dt>
+			<dt>
+				<strong>Contribui&ccedil;&atilde;o do Empregado:&nbsp;</strong>Parcela do custo custeada pelo empregado via desconto em folha; natureza indenizat&oacute;ria, sem incid&ecirc;ncia de encargos.</dt>
+			<dt>
+				<strong>Exclus&atilde;o no IRRF (DIRPF):&nbsp;</strong>Faculdade do empregado de excluir o valor do plano de sa&uacute;de da base de c&aacute;lculo do imposto de renda na declara&ccedil;&atilde;o anual, se o plano for registrado na ANS (Art. 6&ordm;, &sect;1&ordm;, Lei 9.250/1995).</dt>
+			<dt>
+				<strong>Termo de Op&ccedil;&atilde;o:&nbsp;</strong>Documento que formaliza a ades&atilde;o ou recusa do empregado ao plano de sa&uacute;de, com autoriza&ccedil;&atilde;o expressa para desconto em folha, se aplic&aacute;vel.</dt>
+			<dt>
+				<strong>Per&iacute;odo de Perman&ecirc;ncia M&iacute;nima:&nbsp;</strong>Cl&aacute;usula contratual que estabelece prazo m&iacute;nimo de vig&ecirc;ncia para cancelamento sem multa, comum em planos odontol&oacute;gicos.</dt>
+			<dt>
+				<strong>Rubrica 1701/1702 (eSocial):&nbsp;</strong>C&oacute;digos sugeridos para identifica&ccedil;&atilde;o de descontos de plano de sa&uacute;de (titular e dependente) na tabela de rubricas do eSocial.</dt>
+		</dl>
+		<h2>
+			12. CONCLUS&Atilde;O</h2>
+		<p>
+			A gest&atilde;o do Plano de Sa&uacute;de exige rigor t&eacute;cnico, documental e de conformidade. A combina&ccedil;&atilde;o da natureza salarial parcial, a necessidade de autoriza&ccedil;&atilde;o expressa para desconto, a segrega&ccedil;&atilde;o de encargos e a conformidade com normas coletivas torna este benef&iacute;cio um dos mais sens&iacute;veis do Departamento Pessoal.</p>
+		<p>
+			<strong>Recomenda&ccedil;&atilde;o final:</strong> Para o seu ERP SaaS Cont&aacute;bil, a implementa&ccedil;&atilde;o de um m&oacute;dulo de Plano de Sa&uacute;de com valida&ccedil;&atilde;o de termo digital, c&aacute;lculo preciso de encargos (segregando parte patronal e empregado), integra&ccedil;&atilde;o com CCTs e operadoras, e transmiss&atilde;o correta ao eSocial &eacute; um diferencial competitivo que reduz passivos, fideliza o cliente e posiciona o escrit&oacute;rio como refer&ecirc;ncia t&eacute;cnica em benef&iacute;cios corporativos.</p>
+		<blockquote>
+			<p>
+				<strong>Nota do Especialista:</strong> A aus&ecirc;ncia de termo de op&ccedil;&atilde;o assinado &eacute; a causa de mais de 60% das condena&ccedil;&otilde;es trabalhistas relacionadas a descontos de plano de sa&uacute;de. Seu ERP deve tratar este documento como <strong>pr&eacute;-requisito obrigat&oacute;rio</strong> para qualquer lan&ccedil;amento de desconto, sob pena de expor o cliente a riscos jur&iacute;dicos evit&aacute;veis e multas fiscais significativas.</p>
+		</blockquote>
+	
+
+</div>
+
+{% endblock titudos %}

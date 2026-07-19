@@ -1,0 +1,534 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_1_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+<h1>CONTRATO INDIVIDUAL DE TRABALHO</h1>
+
+<h2>S&iacute;ntese Operacional para Departamentos Pessoal e Cont&aacute;bil</h2>
+
+<p>A gest&atilde;o de altera&ccedil;&otilde;es contratuais exige controle documental rigoroso e parametriza&ccedil;&atilde;o sist&ecirc;mica. Para escrit&oacute;rios de contabilidade e ERPs SaaS, recomenda-se:</p>
+
+<ul>
+	<li>(i) implementar workflow de aprova&ccedil;&atilde;o com anu&ecirc;ncia digital do empregado;</li>
+	<li>(ii) validar automaticamente hip&oacute;teses legais de transfer&ecirc;ncia e ativar o adicional de 25%;</li>
+	<li>(iii) bloquear redu&ccedil;&otilde;es salariais sem upload de instrumento coletivo v&aacute;lido; e</li>
+	<li>(iv) manter hist&oacute;rico imut&aacute;vel de todas as modifica&ccedil;&otilde;es para fins de auditoria e defesa trabalhista. A conformidade proativa nessa fase do contrato evita passivos ocultos e fortalece a governan&ccedil;a corporativa.</li>
+</ul>
+
+<h2>Checklist de Conformidade:&nbsp;</h2>
+
+<table>
+	<thead>
+		<tr>
+			<th>Ponto de Verifica&ccedil;&atilde;o</th>
+			<th>A&ccedil;&atilde;o Preventiva no Sistema</th>
+			<th>Risco de N&atilde;o Conformidade</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>Altera&ccedil;&atilde;o sem consentimento documentado</strong></td>
+			<td>Exigir upload de termo aditivo ou registro de anu&ecirc;ncia eletr&ocirc;nica antes da vig&ecirc;ncia</td>
+			<td>Nulidade da altera&ccedil;&atilde;o + condena&ccedil;&atilde;o em diferen&ccedil;as salariais e indenizat&oacute;rias</td>
+		</tr>
+		<tr>
+			<td><strong>Transfer&ecirc;ncia sem adicional de 25%</strong></td>
+			<td>Trava sist&ecirc;mica: ativa&ccedil;&atilde;o autom&aacute;tica do adicional quando o CEP de destino for diferente do munic&iacute;pio de origem</td>
+			<td>Autua&ccedil;&atilde;o trabalhista + pagamento retroativo do adicional com reflexos em FGTS/INSS</td>
+		</tr>
+		<tr>
+			<td><strong>Redu&ccedil;&atilde;o salarial n&atilde;o negociada coletivamente</strong></td>
+			<td>Validar exist&ecirc;ncia de CCT/ACT autorizando redu&ccedil;&atilde;o antes de aplicar na folha</td>
+			<td>Nulidade de pleno direito + multa por supress&atilde;o de direito indispon&iacute;vel</td>
+		</tr>
+		<tr>
+			<td><strong>Desvio de fun&ccedil;&atilde;o n&atilde;o formalizado</strong></td>
+			<td>Alerta quando a descri&ccedil;&atilde;o de atividades no eSocial divergir do cargo registrado h&aacute; &gt;30 dias</td>
+			<td>Reconhecimento de equipara&ccedil;&atilde;o salarial + condena&ccedil;&atilde;o em diferen&ccedil;as e multas</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table>
+	<thead>
+		<tr>
+			<th>Ponto de Verifica&ccedil;&atilde;o</th>
+			<th>A&ccedil;&atilde;o Preventiva no Sistema</th>
+			<th>Risco de N&atilde;o Conformidade</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>Classifica&ccedil;&atilde;o incorreta do afastamento</strong></td>
+			<td>Cadastro obrigat&oacute;rio do tipo (suspens&atilde;o/interrup&ccedil;&atilde;o) com valida&ccedil;&atilde;o por motivo legal</td>
+			<td>C&aacute;lculo errado de f&eacute;rias, 13&ordm; e FGTS + autua&ccedil;&atilde;o fiscal</td>
+		</tr>
+		<tr>
+			<td><strong>FGTS n&atilde;o depositado em aux&iacute;lio-doen&ccedil;a</strong></td>
+			<td>Regra autom&aacute;tica: se motivo = &quot;aux&iacute;lio-doen&ccedil;a&quot; ou &quot;acidente&quot;, manter dep&oacute;sito FGTS ativo</td>
+			<td>Multa de 40% sobre dep&oacute;sitos n&atilde;o realizados + juros e corre&ccedil;&atilde;o</td>
+		</tr>
+		<tr>
+			<td><strong>Contagem de f&eacute;rias com afastamento &gt;15 dias</strong></td>
+			<td>Validar Art. 133, CLT: m&ecirc;s com &gt;15 dias de suspens&atilde;o n&atilde;o conta para f&eacute;rias proporcionais</td>
+			<td>Pagamento de f&eacute;rias indevidas + glosa em fiscaliza&ccedil;&atilde;o do MTE</td>
+		</tr>
+		<tr>
+			<td><strong>Licen&ccedil;a-gestante sem compensa&ccedil;&atilde;o de INSS</strong></td>
+			<td>M&oacute;dulo de compensa&ccedil;&atilde;o: gerar DARF compensat&oacute;rio do sal&aacute;rio-maternidade pago pelo empregador</td>
+			<td>Perda do direito &agrave; compensa&ccedil;&atilde;o + desembolso financeiro sem recupera&ccedil;&atilde;o</td>
+		</tr>
+		<tr>
+			<td><strong>Afastamento por greve sem acordo formalizado</strong></td>
+			<td>Exigir upload de acordo coletivo ou senten&ccedil;a normativa antes de classificar como suspens&atilde;o</td>
+			<td>Reconhecimento de interrup&ccedil;&atilde;o com pagamento retroativo de sal&aacute;rios</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<h4>4.5.3 S&iacute;ntese Operacional para Departamentos Pessoal e Cont&aacute;bil</h4>
+
+<p>A correta classifica&ccedil;&atilde;o entre suspens&atilde;o e interrup&ccedil;&atilde;o &eacute; etapa cr&iacute;tica na gest&atilde;o de afastamentos. Erros nessa fase geram passivo em cascata: c&aacute;lculo distorcido de f&eacute;rias e 13&ordm;, FGTS n&atilde;o depositado, base de INSS incorreta e glosas em fiscaliza&ccedil;&atilde;o. Para escrit&oacute;rios de contabilidade e ERPs SaaS, recomenda-se:</p>
+
+<ul>
+	<li>(i) cat&aacute;logo parametrizado de motivos de afastamento com classifica&ccedil;&atilde;o autom&aacute;tica;</li>
+	<li>(ii) valida&ccedil;&atilde;o sist&ecirc;mica dos efeitos sobre FGTS, f&eacute;rias e 13&ordm; conforme Art. 133, CLT;</li>
+	<li>(iii) m&oacute;dulo de compensa&ccedil;&atilde;o de sal&aacute;rio-maternidade com gera&ccedil;&atilde;o de DARF; e</li>
+	<li>(iv) hist&oacute;rico imut&aacute;vel de afastamentos para fins de auditoria e defesa trabalhista. A automa&ccedil;&atilde;o dessas regras reduz erros operacionais, mitiga riscos fiscais e agrega valor consultivo ao servi&ccedil;o cont&aacute;bil.</li>
+</ul>
+
+<h2>Fluxograma Decis&oacute;rio: Classifica&ccedil;&atilde;o de Afastamento</h2>
+
+<pre>
+<code>IN&Iacute;CIO: Registro de afastamento do empregado
+│
+├─► Qual o motivo legal do afastamento?
+│   │
+│   ├─► Est&aacute; no rol de INTERRUP&Ccedil;&Atilde;O (Art. 473, f&eacute;rias, licen&ccedil;a, etc.)?
+│   │   │
+│   │   ├─► SIM &rarr; Classificar como INTERRUCAO
+│   │   │   ├─► Manter sal&aacute;rio na folha (ou benef&iacute;cio compens&aacute;vel)
+│   │   │   ├─► Manter dep&oacute;sito FGTS ativo
+│   │   │   ├─► Contar m&ecirc;s para f&eacute;rias e 13&ordm; proporcionais
+│   │   │   └─► Atualizar eSocial com evento de interrup&ccedil;&atilde;o
+│   │   │
+│   │   └─► N&Atilde;O &rarr; Verificar rol de SUSPENS&Atilde;O
+│   │       │
+│   │       ├─► Est&aacute; no rol de SUSPENS&Atilde;O (servi&ccedil;o militar, greve, etc.)?
+│   │       │   │
+│   │       │   ├─► SIM &rarr; Classificar como SUSPENSAO
+│   │       │   │   ├─► Suspender pagamento salarial (salvo exce&ccedil;&otilde;es)
+│   │       │   │   ├─► Manter FGTS apenas se aux&iacute;lio-doen&ccedil;a/acidente
+│   │       │   │   ├─► Aplicar Art. 133: m&ecirc;s com &gt;15 dias n&atilde;o conta para f&eacute;rias/13&ordm;
+│   │       │   │   └─► Atualizar eSocial com evento de suspens&atilde;o
+│   │       │   │
+│   │       │   └─► N&Atilde;O &rarr; Sinalizar para an&aacute;lise jur&iacute;dica manual
+│   │       │
+│   │       └─► Documentar justificativa e anexar comprovantes
+│
+└─► Gerar relat&oacute;rio de impactos: sal&aacute;rio, FGTS, f&eacute;rias, 13&ordm;, INSS
+    │
+    └─► Integrar ao m&oacute;dulo de rescis&atilde;o para c&aacute;lculo futuro de verbas</code>
+</pre>
+
+<h2>T&eacute;rmino do Contrato de Trabalho: Modalidades, Verbas Rescis&oacute;rias e Conformidade</h2>
+
+<table>
+	<thead>
+		<tr>
+			<th>Ponto de Verifica&ccedil;&atilde;o</th>
+			<th>A&ccedil;&atilde;o Preventiva no Sistema</th>
+			<th>Risco de N&atilde;o Conformidade</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>Justa causa sem comprova&ccedil;&atilde;o de imediatidade</strong></td>
+			<td>Cadastrar data do fato e data da comunica&ccedil;&atilde;o; alertar se intervalo &gt;15 dias</td>
+			<td>Revers&atilde;o para sem justa causa com pagamento retroativo de multas e aviso</td>
+		</tr>
+		<tr>
+			<td><strong>Acordo sem formaliza&ccedil;&atilde;o do Art. 484-A</strong></td>
+			<td>Exigir upload de termo assinado com cl&aacute;usulas legais expl&iacute;citas</td>
+			<td>Nulidade da modalidade e aplica&ccedil;&atilde;o integral das verbas rescis&oacute;rias</td>
+		</tr>
+		<tr>
+			<td><strong>Abandono de emprego declarado unilateralmente</strong></td>
+			<td>Registrar notifica&ccedil;&atilde;o pr&eacute;via por AR e aguardar 30 dias antes de rescindir</td>
+			<td>Configura&ccedil;&atilde;o de dispensa sem justa causa + indeniza&ccedil;&atilde;o por danos morais</td>
+		</tr>
+		<tr>
+			<td><strong>C&aacute;lculo de f&eacute;rias/13&ordm; com per&iacute;odo aquisitivo incompleto</strong></td>
+			<td>Validar fra&ccedil;&atilde;o de 15 dias por m&ecirc;s trabalhado (Art. 130, 134, 146 CLT)</td>
+			<td>Glosa em fiscaliza&ccedil;&atilde;o trabalhista e autua&ccedil;&atilde;o do eSocial</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>O t&eacute;rmino do contrato &eacute; o momento de maior exposi&ccedil;&atilde;o a passivos trabalhistas e riscos de autua&ccedil;&atilde;o. A parametriza&ccedil;&atilde;o correta no ERP SaaS deve:</p>
+
+<ul>
+	<li>(i) classificar automaticamente o tipo de rescis&atilde;o com base no motivo documentado;</li>
+	<li>(ii) aplicar as tabelas de verbas conforme a modalidade (Art. 482 a 484-A CLT); (iii) validar imediatidade em justa causa e prazos de aviso pr&eacute;vio;</li>
+	<li>(iv) integrar o c&aacute;lculo ao eSocial (evento S-2299) e &agrave; GFIP/SEFIP para fechamento fiscal; e</li>
+	<li>(v) gerar TRCT digital com assinaturas e testemunhas. A automa&ccedil;&atilde;o criteriosa nessa fase mitiga lit&iacute;gios, assegura conformidade previdenci&aacute;ria e eleva a confiabilidade do servi&ccedil;o cont&aacute;bil.</li>
+</ul>
+
+
+
+		<h2>
+			9. eSocial - C&oacute;digos de Motivo de Admiss&atilde;o e Desligamento</h2>
+		<h3>
+			9.1. Motivos de Admiss&atilde;o (Grupo S-2200)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						C&oacute;digo</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Tipo de Contrato</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>01</strong></td>
+					<td>
+						Admiss&atilde;o de empregado (primeiro emprego ou retorno)</td>
+					<td>
+						Tempo indeterminado</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>03</strong></td>
+					<td>
+						Admiss&atilde;o de empregado por tempo determinado</td>
+					<td>
+						Tempo determinado (exceto experi&ecirc;ncia)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>04</strong></td>
+					<td>
+						Admiss&atilde;o de empregado por contrato de experi&ecirc;ncia</td>
+					<td>
+						Experi&ecirc;ncia (at&eacute; 90 dias)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>05</strong></td>
+					<td>
+						Admiss&atilde;o de trabalhador avulso</td>
+					<td>
+						Avulso</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>06</strong></td>
+					<td>
+						Admiss&atilde;o de empregado por contrato de trabalho intermitente</td>
+					<td>
+						Intermitente</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>07</strong></td>
+					<td>
+						Admiss&atilde;o de empregado por contrato de aprendizagem</td>
+					<td>
+						Aprendizagem</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			9.2. Motivos de Desligamento (Grupo S-2299)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						C&oacute;digo</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Verbas Rescis&oacute;rias</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>01</strong></td>
+					<td>
+						Dispensa sem justa causa (iniciativa do empregador)</td>
+					<td>
+						Aviso pr&eacute;vio + multa 40% FGTS</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>02</strong></td>
+					<td>
+						Pedido de demiss&atilde;o</td>
+					<td>
+						Sem aviso pr&eacute;vio (se n&atilde;o cumprido) + sem multa 40%</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>03</strong></td>
+					<td>
+						Rescis&atilde;o por t&eacute;rmino de contrato a termo (tempo determinado)</td>
+					<td>
+						Sem aviso pr&eacute;vio + sem multa 40%</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>04</strong></td>
+					<td>
+						Rescis&atilde;o por t&eacute;rmino de contrato de experi&ecirc;ncia antes do t&eacute;rmino</td>
+					<td>
+						Indeniza&ccedil;&atilde;o Art. 479/480 CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>05</strong></td>
+					<td>
+						Rescis&atilde;o por justa causa (iniciativa do empregador)</td>
+					<td>
+						Apenas saldo de sal&aacute;rio</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>06</strong></td>
+					<td>
+						Rescis&atilde;o indireta (iniciativa do empregado)</td>
+					<td>
+						Aviso pr&eacute;vio + multa 40% FGTS</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>07</strong></td>
+					<td>
+						Rescis&atilde;o por falecimento do empregador (empregador individual)</td>
+					<td>
+						Verbas normais</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>08</strong></td>
+					<td>
+						Rescis&atilde;o por falecimento do empregado</td>
+					<td>
+						Verbas pagas aos dependentes</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>09</strong></td>
+					<td>
+						Rescis&atilde;o por aposentadoria</td>
+					<td>
+						Sem multa 40% FGTS (se aposentadoria volunt&aacute;ria)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			12. Fluxograma Decis&oacute;rio: Gest&atilde;o de Contratos no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Admiss&atilde;o de Empregado
+│
+├─► 1. Identificar Tipo de Contrato:
+│   │
+│   ├─► Tempo Indeterminado?
+│   │   └─► C&oacute;digo eSocial: 01
+│   │
+│   ├─► Tempo Determinado?
+│   │   ├─► Experi&ecirc;ncia? &rarr; C&oacute;digo eSocial: 04
+│   │   │   └─► Validar prazo m&aacute;ximo: 90 dias (prorroga&ccedil;&atilde;o &uacute;nica)
+│   │   ├─► Tempor&aacute;rio? &rarr; C&oacute;digo eSocial: 03
+│   │   │   └─► Validar prazo m&aacute;ximo: 180+90 dias
+│   │   ├─► Aprendizagem? &rarr; C&oacute;digo eSocial: 07
+│   │   │   ├─► Validar idade: 14-24 anos (exceto PCD)
+│   │   │   ├─► Validar prazo m&aacute;ximo: 2 anos
+│   │   │   └─► Validar cota: 5-15% do total de empregados
+│   │   └─► Intermitente? &rarr; C&oacute;digo eSocial: 06
+│   │       └─► Validar sal&aacute;rio/hora (m&iacute;nimo: sal&aacute;rio m&iacute;nimo/hora)
+│   │
+│   └─► Cadastrar contrato no sistema
+│
+├─► 2. Processar Folha de Pagamento:
+│   │
+│   ├─► Aprendiz?
+│   │   └─► Aplicar al&iacute;quota FGTS de 2% (n&atilde;o 8%)
+│   │
+│   ├─► Intermitente?
+│   │   └─► Calcular apenas pelas horas efetivamente trabalhadas
+│   │
+│   └─► Demais contratos: Processamento normal
+│
+├─► 3. Rescis&atilde;o de Contrato:
+│   │
+│   ├─► Identificar motivo de desligamento
+│   ├─► Mapear para c&oacute;digo eSocial (01 a 09)
+│   │
+│   ├─► Experi&ecirc;ncia com rescis&atilde;o antecipada?
+│   │   ├─► Empregador dispensa? &rarr; Indeniza&ccedil;&atilde;o Art. 479 CLT (50% dos dias que faltam)
+│   │   └─► Empregado pede demiss&atilde;o? &rarr; Indeniza&ccedil;&atilde;o Art. 480 CLT (preju&iacute;zos)
+│   │
+│   ├─► Aprendizagem?
+│   │   └─► Verificar motivo (Art. 433 CLT)
+│   │       ├─► Desempenho insuficiente &rarr; Sem multa 40% FGTS
+│   │       ├─► Falta disciplinar grave &rarr; Apenas saldo de sal&aacute;rio
+│   │       └─► Dispensa sem justa causa &rarr; Multa 40% FGTS
+│   │
+│   ├─► Intermitente?
+│   │   └─► Aplicar multa de 50% FGTS (n&atilde;o 40%) se dispensa sem justa causa
+│   │
+│   └─► Demais contratos: Verbas rescis&oacute;rias normais
+│
+├─► 4. Transmitir ao eSocial:
+│   │
+│   ├─► S-2200: Admiss&atilde;o (c&oacute;digo de motivo de admiss&atilde;o)
+│   ├─► S-2299: Desligamento (c&oacute;digo de motivo de desligamento)
+│   └─► S-1200/S-1210: Remunera&ccedil;&atilde;o e pagamentos
+│
+└─► FIM: Contrato gerido com conformidade total</code></pre>
+		<h2>
+			13. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CLT (Art. 442):</strong> Conceito de contrato de trabalho</li>
+			<li>
+				<strong>CLT (Art. 443):</strong> Classifica&ccedil;&atilde;o quanto &agrave; dura&ccedil;&atilde;o (tempo indeterminado/determinado)</li>
+			<li>
+				<strong>CLT (Art. 445):</strong> Prazo m&aacute;ximo de 2 anos e contrato de experi&ecirc;ncia (90 dias)</li>
+			<li>
+				<strong>CLT (Art. 479):</strong> Indeniza&ccedil;&atilde;o por rescis&atilde;o antecipada pelo empregador (tempo determinado)</li>
+			<li>
+				<strong>CLT (Art. 480):</strong> Indeniza&ccedil;&atilde;o por rescis&atilde;o antecipada pelo empregado (tempo determinado)</li>
+			<li>
+				<strong>CLT (Art. 428):</strong> Contrato de aprendizagem (Lei 10.097/2000)</li>
+			<li>
+				<strong>CLT (Art. 429):</strong> Cota de aprendizes (5-15%)</li>
+			<li>
+				<strong>CLT (Art. 433):</strong> Rescis&atilde;o de contrato de aprendizagem</li>
+			<li>
+				<strong>CLT (Art. 452-A):</strong> Contrato intermitente (Reforma 2017)</li>
+			<li>
+				<strong>Lei 6.019/1974:</strong> Contrato de trabalho tempor&aacute;rio</li>
+			<li>
+				<strong>Lei 10.097/2000:</strong> Aprendizagem profissional</li>
+		</ul>
+		<h2>
+			14. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						CLT Consolidada</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Lei 6.019/1974 (Trabalho Tempor&aacute;rio)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/LEIS/L6019compilada.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Lei 10.097/2000 (Aprendizagem)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/LEIS/L10097compilado.htm</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Manual T&eacute;cnico</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+				<tr>
+					<td>
+						Sistema Mediador (CCTs/ACTs)</td>
+					<td>
+						http://www3.mte.gov.br/sistemas/mediador/</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			15. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<blockquote>
+			<p>
+				A gest&atilde;o de contratos de trabalho &eacute; o alicerce de todo o sistema de folha de pagamento. Cada modalidade contratual possui regras espec&iacute;ficas de dura&ccedil;&atilde;o, prorroga&ccedil;&atilde;o, rescis&atilde;o antecipada e incid&ecirc;ncia de encargos. Um erro na parametriza&ccedil;&atilde;o gera passivos trabalhistas massivos e autua&ccedil;&otilde;es do MTE.</p>
+			<p>
+				Para o ERP SaaS, recomenda-se:</p>
+			<ol>
+				<li>
+					<strong>Validar prazos de contrato</strong>: experi&ecirc;ncia (90 dias), tempor&aacute;rio (180+90 dias), aprendizagem (2 anos).</li>
+				<li>
+					<strong>Validar idade de aprendizes</strong>: 14-24 anos (exceto PCD).</li>
+				<li>
+					<strong>Calcular cotas de aprendizagem</strong>: 5-15% do total de empregados.</li>
+				<li>
+					<strong>Calcular rescis&otilde;es antecipadas</strong> com indeniza&ccedil;&otilde;es espec&iacute;ficas (Art. 479/480 CLT).</li>
+				<li>
+					<strong>Aplicar al&iacute;quota de FGTS correta</strong>: 2% para aprendizes, 8% para demais.</li>
+				<li>
+					<strong>Mapear c&oacute;digos eSocial</strong>: motivo de admiss&atilde;o (01, 03, 04, 06, 07) e desligamento (01 a 09).</li>
+				<li>
+					<strong>Aplicar multa de 50% FGTS</strong> para intermitentes (n&atilde;o 40%).</li>
+				<li>
+					<strong>Usar precis&atilde;o decimal absoluta</strong> (<code>Decimal</code> do Python).</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina essa engenharia entrega ao cliente n&atilde;o apenas uma folha correta, mas uma blindagem contra passivos trabalhistas massivos e autua&ccedil;&otilde;es do MTE.</p>
+		</blockquote>
+		<h2>
+			17. Conclus&atilde;o</h2>
+		<p>
+			A gest&atilde;o de contratos de trabalho &eacute; o alicerce de todo o sistema de folha de pagamento. Cada modalidade contratual (tempo indeterminado, tempo determinado, experi&ecirc;ncia, tempor&aacute;rio, aprendizagem, intermitente) possui regras espec&iacute;ficas de dura&ccedil;&atilde;o, prorroga&ccedil;&atilde;o, rescis&atilde;o antecipada e incid&ecirc;ncia de encargos. Um erro na parametriza&ccedil;&atilde;o gera passivos trabalhistas massivos e autua&ccedil;&otilde;es do MTE.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar essa engenharia significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar passivos trabalhistas massivos</strong> (indeniza&ccedil;&otilde;es Art. 479/480 CLT)</li>
+			<li>
+				<strong>Prevenir autua&ccedil;&otilde;es do MTE</strong> (cotas de aprendizagem, prazos de contrato)</li>
+			<li>
+				<strong>Garantir conformidade com eSocial</strong> (c&oacute;digos de admiss&atilde;o e desligamento)</li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ul>
+		<blockquote>
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas de todos os portes, a parametriza&ccedil;&atilde;o do motor de contratos de trabalho no ERP SaaS &eacute; um dos investimentos de maior retorno. Um sistema que (i) valida prazos de contrato, (ii) calcula rescis&otilde;es antecipadas com indeniza&ccedil;&otilde;es espec&iacute;ficas, (iii) aplica al&iacute;quotas de FGTS corretas (2% para aprendizes), (iv) mapeia c&oacute;digos eSocial, e (v) gerencia cotas de aprendizagem, transforma o contador em um verdadeiro guardi&atilde;o da conformidade trabalhista. Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</p>
+		</blockquote>
+
+
+</div>
+
+{% endblock titudos %}

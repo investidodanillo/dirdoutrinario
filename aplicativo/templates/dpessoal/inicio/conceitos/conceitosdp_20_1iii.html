@@ -1,0 +1,189 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h2>
+			14. Fluxograma Decis&oacute;rio: Gest&atilde;o de F&eacute;rias no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Fim do Per&iacute;odo Aquisitivo (12 meses)
+│
+├─► 1. Validar Perda do Direito (Art. 133, CLT):
+│   │
+│   ├─► Faltas injustificadas &gt; 32?
+│   │   └─► SIM &rarr; Perda total do direito. FIM.
+│   │
+│   ├─► Afastamento INSS &gt; 6 meses (180 dias)?
+│   │   └─► SIM &rarr; Perda total do direito. FIM.
+│   │
+│   └─► Faltas entre 6 e 32?
+│       └─► SIM &rarr; Reduzir dias de f&eacute;rias (24, 18 ou 12 dias)
+│
+├─► 2. Verificar Per&iacute;odo Concessivo:
+│   │
+│   ├─► F&eacute;rias j&aacute; concedidas dentro do per&iacute;odo concessivo?
+│   │   ├─► SIM &rarr; Prosseguir normalmente
+│   │   └─► N&Atilde;O &rarr; Calcular f&eacute;rias em dobro (Art. 137, CLT)
+│   │
+│   └─► Per&iacute;odo concessivo prestes a vencer?
+│       └─► SIM &rarr; Alertar DP para concess&atilde;o imediata
+│
+├─► 3. Calcular Remunera&ccedil;&atilde;o das F&eacute;rias:
+│   │
+│   ├─► Mensalista: Sal&aacute;rio vigente na data da concess&atilde;o
+│   ├─► Horista: M&eacute;dia de horas &times; valor da hora vigente
+│   ├─► Comissionista: M&eacute;dia das comiss&otilde;es dos &uacute;ltimos 12 meses
+│   └─► Tarefeiro: M&eacute;dia da produ&ccedil;&atilde;o no per&iacute;odo aquisitivo
+│
+├─► 4. Aplicar Fracionamento (se solicitado):
+│   │
+│   ├─► 1&ordm; per&iacute;odo: m&iacute;nimo 14 dias
+│   ├─► 2&ordm; per&iacute;odo: m&iacute;nimo 5 dias
+│   ├─► 3&ordm; per&iacute;odo: m&iacute;nimo 5 dias
+│   └─► Validar veda&ccedil;&atilde;o de in&iacute;cio em v&eacute;spera de feriado/RSR
+│
+├─► 5. Calcular Abono Pecuni&aacute;rio (se solicitado):
+│   │
+│   ├─► Pedido at&eacute; 15 dias antes do t&eacute;rmino do aquisitivo?
+│   │   ├─► SIM &rarr; Calcular abono (m&aacute;ximo 1/3 do per&iacute;odo)
+│   │   │   ├─► Valor abono = (Remunera&ccedil;&atilde;o / 30) &times; dias de abono
+│   │   │   ├─► 1/3 sobre abono = Valor abono / 3
+│   │   │   └─► Natureza: INDENIZAT&Oacute;RIA (c&oacute;digo 1022 eSocial)
+│   │   └─► N&Atilde;O &rarr; N&atilde;o calcular abono
+│   │
+│   └─► F&eacute;rias proporcionais (rescis&atilde;o)?
+│       └─► N&Atilde;O pode converter em abono (Art. 143, &sect;3&ordm;, CLT)
+│
+├─► 6. Calcular 1/3 Constitucional:
+│   │
+│   ├─► 1/3 sobre f&eacute;rias gozadas (natureza salarial)
+│   └─► 1/3 sobre abono (natureza indenizat&oacute;ria)
+│
+├─► 7. Aplicar Incid&ecirc;ncias:
+│   │
+│   ├─► F&eacute;rias gozadas: INSS, FGTS, IRRF (SIM)
+│   ├─► 1/3 sobre f&eacute;rias: INSS, FGTS, IRRF (SIM)
+│   ├─► Abono pecuni&aacute;rio: INSS, FGTS, IRRF (N&Atilde;O)
+│   └─► 1/3 sobre abono: INSS, FGTS, IRRF (N&Atilde;O)
+│
+├─► 8. Mapear Naturezas eSocial (Tabela 03):
+│   │
+│   ├─► C&oacute;digo 1016: F&eacute;rias (Salarial)
+│   ├─► C&oacute;digo 1017: 1/3 sobre f&eacute;rias (Salarial)
+│   ├─► C&oacute;digo 1022: Abono pecuni&aacute;rio (Indenizat&oacute;ria)
+│   └─► C&oacute;digo 1022: 1/3 sobre abono (Indenizat&oacute;ria)
+│
+├─► 9. Transmitir Eventos eSocial:
+│   │
+│   ├─► S-1200: Remunera&ccedil;&atilde;o das f&eacute;rias (compet&ecirc;ncia de gozo)
+│   ├─► S-1210: Pagamento efetivo (regime de caixa para IRRF)
+│   └─► S-2231: Afastamento tempor&aacute;rio (per&iacute;odo de gozo)
+│
+├─► 10. Provisionar Mensalmente (CPC 25):
+│   │
+│   ├─► Provis&atilde;o f&eacute;rias = (Remunera&ccedil;&atilde;o / 12)
+│   ├─► Provis&atilde;o 1/3 = Provis&atilde;o f&eacute;rias / 3
+│   ├─► Provis&atilde;o FGTS = (Provis&atilde;o f&eacute;rias + Provis&atilde;o 1/3) &times; 8%
+│   └─► Job autom&aacute;tico mensal
+│
+└─► FIM: F&eacute;rias processadas com conformidade total</code></pre>
+		<p>
+			&nbsp;</p>
+		<h2>
+			16. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						CLT Consolidada (Arts. 129-153)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Constitui&ccedil;&atilde;o Federal (Art. 7&ordm;, XVII)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm</td>
+				</tr>
+				<tr>
+					<td>
+						S&uacute;mulas do TST</td>
+					<td>
+						https://www.tst.jus.br/sumulas</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Tabela 03 (Naturezas de Rubrica)</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/assuntos/tabela-de-rubricas</td>
+				</tr>
+				<tr>
+					<td>
+						CPC 25 (Provis&otilde;es)</td>
+					<td>
+						http://www.cpc.org.br</td>
+				</tr>
+				<tr>
+					<td>
+						CPC 33 (Remunera&ccedil;&atilde;o a Empregados)</td>
+					<td>
+						http://www.cpc.org.br</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			17. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<blockquote>
+			<p>
+				As f&eacute;rias representam o maior passivo trabalhista provisionado das empresas brasileiras. A gest&atilde;o integrada exige dom&iacute;nio simult&acirc;neo de Direito do Trabalho, Previdenci&aacute;rio, Fiscal, Cont&aacute;bil e eSocial. A omiss&atilde;o do provisionamento mensal (CPC 25) distorce o Balan&ccedil;o Patrimonial e atrai ressalvas em auditorias independentes. A parametriza&ccedil;&atilde;o equivocada do abono pecuni&aacute;rio como salarial gera autua&ccedil;&atilde;o autom&aacute;tica na DCTFWeb.</p>
+			<p>
+				Para o ERP SaaS, recomenda-se:</p>
+			<ol>
+				<li>
+					<strong>Monitorar per&iacute;odos aquisitivo e concessivo</strong> automaticamente.</li>
+				<li>
+					<strong>Alertar sobre f&eacute;rias em dobro</strong> quando o per&iacute;odo concessivo estiver prestes a vencer.</li>
+				<li>
+					<strong>Validar perda do direito</strong> por faltas (&gt;32) e afastamentos INSS (&gt;6 meses).</li>
+				<li>
+					<strong>Calcular m&eacute;dias duodecimais</strong> de HE, comiss&otilde;es e adicionais no per&iacute;odo aquisitivo.</li>
+				<li>
+					<strong>Parametrizar abono pecuni&aacute;rio</strong> com natureza indenizat&oacute;ria (c&oacute;digo 1022 eSocial).</li>
+				<li>
+					<strong>Validar fracionamento</strong> (14+5+5) e veda&ccedil;&atilde;o de in&iacute;cio em v&eacute;spera de feriado/RSR.</li>
+				<li>
+					<strong>Bloquear f&eacute;rias proporcionais em justa causa</strong> (Art. 146, par&aacute;grafo &uacute;nico, CLT).</li>
+				<li>
+					<strong>Provisionar mensalmente</strong> (CPC 25) com job autom&aacute;tico.</li>
+				<li>
+					<strong>Reter IRRF no pagamento</strong> (regime de caixa), n&atilde;o na compet&ecirc;ncia de gozo.</li>
+				<li>
+					<strong>Usar precis&atilde;o decimal absoluta</strong> (<code>Decimal</code> do Python).</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina essa engenharia entrega ao cliente n&atilde;o apenas uma folha correta, mas uma blindagem contra passivos trabalhistas massivos e distor&ccedil;&otilde;es cont&aacute;beis.</p>
+		</blockquote>
+
+
+</div>
+
+{% endblock titudos %}

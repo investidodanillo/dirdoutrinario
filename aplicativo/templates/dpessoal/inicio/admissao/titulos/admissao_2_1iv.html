@@ -1,0 +1,349 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			Documentos para Admiss&atilde;o de Funcion&aacute;rios:</h1>
+		<h4>
+			Compliance Trabalhista, LGPD, Lei 9.029/95 (Antidiscrimina&ccedil;&atilde;o), Prazos do eSocial e Motor de Valida&ccedil;&atilde;o para ERP SaaS</h4>
+		<p>
+			Para o ERP SaaS, recomenda-se:</p>
+		<ol>
+			<li>
+				<strong>Motor de Bloqueio de Documentos Ilegais:</strong> Impedir que o RH solicite exames de gravidez, HIV ou antecedentes criminais (salvo exce&ccedil;&otilde;es de cargo).</li>
+			<li>
+				<strong>Valida&ccedil;&atilde;o de Completude:</strong> O sistema s&oacute; deve liberar o S-2200 se todos os documentos obrigat&oacute;rios (incluindo o ASO) estiverem uploadados.</li>
+			<li>
+				<strong>Monitoramento de Prazos:</strong> Alertas progressivos para o dia 15 do m&ecirc;s subsequente (prazo do eSocial).</li>
+			<li>
+				<strong>Criptografia de Dados Sens&iacute;veis:</strong> O ASO deve ser armazenado com criptografia e acesso restrito.</li>
+			<li>
+				<strong>Portal do Candidato:</strong> Permitir que o pr&oacute;prio candidato fa&ccedil;a o upload dos documentos antes do primeiro dia de trabalho, agilizando o onboarding.</li>
+		</ol>
+		<p>
+			O escrit&oacute;rio que domina o onboarding digital no ERP entrega ao cliente n&atilde;o apenas conformidade legal, mas tamb&eacute;m <strong>agilidade operacional</strong>, <strong>prote&ccedil;&atilde;o contra multas</strong> e <strong>adequa&ccedil;&atilde;o &agrave; LGPD</strong>.</p>
+		<p>
+			O sistema deve:</p>
+		<ul>
+			<li>
+				(i) protege o cliente de a&ccedil;&otilde;es discriminat&oacute;rias,</li>
+			<li>
+				(ii) garante a sa&uacute;de ocupacional (ASO),</li>
+			<li>
+				(iii) evita multas do eSocial, e</li>
+			<li>
+				(iv) est&aacute; adequado &agrave; LGPD, transforma o contador em um verdadeiro <strong>arquiteto de conformidade e onboarding digital</strong>.</li>
+			<li>
+				(v) motor de admiss&atilde;o com bloqueio de documentos ilegais</li>
+			<li>
+				(vii) valida&ccedil;&atilde;o de completude, monitoramento de prazos do eSocial</li>
+			<li>
+				(viii) criptografia de dados sens&iacute;veis (ASO)&nbsp;</li>
+		</ul>
+		<p>
+			Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</p>
+		<h2>
+			6. Motor de Valida&ccedil;&atilde;o e Compliance para ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que valida a documenta&ccedil;&atilde;o, bloqueia solicita&ccedil;&otilde;es ilegais (Lei 9.029/95) e monitora os prazos do eSocial.</p>
+		<pre>
+<code># Motor de Compliance de Admiss&atilde;o e eSocial para ERP SaaS
+from datetime import date, timedelta
+from decimal import Decimal
+from dataclasses import dataclass, field
+from typing import List, Optional, Dict
+from enum import Enum
+
+class DocumentoObrigatorio(Enum):
+    RG_CPF = &quot;rg_cpf&quot;
+    TITULO_ELEITOR = &quot;titulo_eleitor&quot;
+    CERTIDAO_CASAMENTO_NASCIMENTO = &quot;certidao_civil&quot;
+    RESERVISTA = &quot;reservista&quot;
+    PIS_PASEP = &quot;pis_pasep&quot;
+    ASO_ADMISSIONAL = &quot;aso_admissional&quot;
+    COMPROVANTE_RESIDENCIA = &quot;comprovante_residencia&quot;
+
+class DocumentoProibido(Enum):
+    EXAME_GRAVIDEZ = &quot;exame_gravidez&quot;
+    EXAME_HIV = &quot;exame_hiv&quot;
+    CERTIDAO_TRABALHISTA = &quot;certidao_trabalhista&quot;
+    SERASA_SPC = &quot;serasa_spc&quot;
+    ANTECEDENTES_CRIMINAIS = &quot;antecedentes_criminais&quot;
+
+@dataclass
+class Candidato:
+    &quot;&quot;&quot;Estrutura de dados do candidato/empregado.&quot;&quot;&quot;
+    cpf: str
+    nome: str
+    sexo: str  # &#39;M&#39; ou &#39;F&#39;
+    data_nascimento: date
+    data_inicio_prestacao_servico: date
+    funcao: str
+    documentos_anexados: List[DocumentoObrigatorio] = field(default_factory=list)
+    documentos_proibidos_solicitados: List[DocumentoProibido] = field(default_factory=list)
+    data_envio_s2190: Optional[date] = None
+    data_envio_s2200: Optional[date] = None
+
+class MotorAdmissaoESocial_2026:
+    &quot;&quot;&quot;Motor de valida&ccedil;&atilde;o de admiss&atilde;o, LGPD e prazos do eSocial.&quot;&quot;&quot;
+    
+    def __init__(self):
+        self.multa_atraso_esocial = Decimal(&#39;600.00&#39;)
+        self.idade_maxima_reservista = 45
+        self.idade_minima_reservista = 18
+        
+    def _calcular_idade(self, data_nascimento: date, data_referencia: date = None) -&gt; int:
+        if data_referencia is None:
+            data_referencia = date.today()
+        return data_referencia.year - data_nascimento.year - (
+            (data_referencia.month, data_referencia.day) &lt; 
+            (data_nascimento.month, data_nascimento.day)
+        )
+    
+    # ============================================================
+    # 1. BLOQUEIO DE DOCUMENTOS PROIBIDOS (LEI 9.029/95)
+    # ============================================================
+    
+    def validar_documentos_proibidos(self, candidato: Candidato) -&gt; dict:
+        &quot;&quot;&quot;
+        Bloqueia a admiss&atilde;o se o RH tentar solicitar documentos ilegais.
+        &quot;&quot;&quot;
+        if not candidato.documentos_proibidos_solicitados:
+            return {
+                &quot;status&quot;: &quot;CONFORME&quot;,
+                &quot;observacao&quot;: &quot;Nenhum documento proibido foi solicitado. Conformidade com a Lei 9.029/95.&quot;
+            }
+        
+        erros = []
+        for doc in candidato.documentos_proibidos_solicitados:
+            if doc == DocumentoProibido.ANTECEDENTES_CRIMINAIS:
+                # Exce&ccedil;&atilde;o: Pode ser exigido para cargos espec&iacute;ficos (S&uacute;mula 686 STF)
+                cargos_excecao = [&quot;vigilante&quot;, &quot;transporte_valores&quot;, &quot;cuidador_menores&quot;, &quot;seguranca&quot;]
+                if any(exc in candidato.funcao.lower() for exc in cargos_excecao):
+                    continue  # Permitido para este cargo
+                erros.append(f&quot;CR&Iacute;TICO: Exig&ecirc;ncia de Antecedentes Criminais para a fun&ccedil;&atilde;o &#39;{candidato.funcao}&#39; viola a Lei 9.029/95 e a S&uacute;mula 686 do STF.&quot;)
+            else:
+                erros.append(f&quot;CR&Iacute;TICO: A solicita&ccedil;&atilde;o de &#39;{doc.value}&#39; &eacute; expressamente proibida pela Lei 9.029/95. Risco de a&ccedil;&atilde;o por danos morais e multa.&quot;)
+        
+        return {
+            &quot;status&quot;: &quot;BLOQUEADO_POR_LEI_ANTIDISCRIMINACAO&quot;,
+            &quot;erros&quot;: erros,
+            &quot;acao&quot;: &quot;Remover imediatamente a exig&ecirc;ncia destes documentos do checklist de admiss&atilde;o.&quot;
+        }
+    
+    # ============================================================
+    # 2. VALIDA&Ccedil;&Atilde;O DE COMPLETUDE DOCUMENTAL
+    # ============================================================
+    
+    def validar_completude_documental(self, candidato: Candidato, data_referencia: date = None) -&gt; dict:
+        &quot;&quot;&quot;
+        Verifica se todos os documentos obrigat&oacute;rios foram anexados.
+        &quot;&quot;&quot;
+        if data_referencia is None:
+            data_referencia = date.today()
+            
+        documentos_obrigatorios = set(DocumentoObrigatorio)
+        documentos_anexados = set(candidato.documentos_anexados)
+        
+        # Exce&ccedil;&atilde;o: Reservista apenas para homens entre 18 e 45 anos
+        idade = self._calcular_idade(candidato.data_nascimento, data_referencia)
+        if candidato.sexo == &#39;F&#39; or idade &lt; self.idade_minima_reservista or idade &gt; self.idade_maxima_reservista:
+            documentos_obrigatorios.remove(DocumentoObrigatorio.RESERVISTA)
+        
+        faltantes = documentos_obrigatorios - documentos_anexados
+        
+        if not faltantes:
+            return {
+                &quot;status&quot;: &quot;DOCUMENTACAO_COMPLETA&quot;,
+                &quot;observacao&quot;: &quot;Todos os documentos obrigat&oacute;rios foram anexados. Pronto para envio ao eSocial.&quot;
+            }
+        
+        return {
+            &quot;status&quot;: &quot;DOCUMENTACAO_INCOMPLETA&quot;,
+            &quot;documentos_faltantes&quot;: [doc.value for doc in faltantes],
+            &quot;acao&quot;: &quot;Solicitar ao candidato o envio dos documentos pendentes antes de prosseguir.&quot;
+        }
+    
+    # ============================================================
+    # 3. MONITORAMENTO DE PRAZOS DO eSocial (S-2190 e S-2200)
+    # ============================================================
+    
+    def validar_prazos_esocial(self, candidato: Candidato, data_atual: date = None) -&gt; dict:
+        &quot;&quot;&quot;
+        Monitora os prazos do S-2190 e S-2200 para evitar multas.
+        Prazo legal: At&eacute; o dia 15 do m&ecirc;s subsequente ao da admiss&atilde;o.
+        &quot;&quot;&quot;
+        if data_atual is None:
+            data_atual = date.today()
+            
+        data_admissao = candidato.data_inicio_prestacao_servico
+        
+        # Calcular o prazo limite (dia 15 do m&ecirc;s subsequente)
+        if data_admissao.month == 12:
+            mes_subsequente = 1
+            ano_subsequente = data_admissao.year + 1
+        else:
+            mes_subsequente = data_admissao.month + 1
+            ano_subsequente = data_admissao.year
+            
+        prazo_limite = date(ano_subsequente, mes_subsequente, 15)
+        
+        alertas = []
+        erros = []
+        
+        # Verificar S-2190 (Admiss&atilde;o Preliminar)
+        if not candidato.data_envio_s2190:
+            dias_para_prazo = (prazo_limite - data_atual).days
+            if dias_para_prazo &lt; 0:
+                erros.append(f&quot;CR&Iacute;TICO: Prazo do S-2190 vencido h&aacute; {abs(dias_para_prazo)} dias. Multa de R$ 600,00 devida.&quot;)
+            elif dias_para_prazo &lt;= 3:
+                alertas.append(f&quot;ALERTA: Prazo do S-2190 vence em {dias_para_prazo} dias. Enviar imediatamente.&quot;)
+        
+        # Verificar S-2200 (Admiss&atilde;o Efetiva)
+        if not candidato.data_envio_s2200:
+            dias_para_prazo = (prazo_limite - data_atual).days
+            if dias_para_prazo &lt; 0:
+                erros.append(f&quot;CR&Iacute;TICO: Prazo do S-2200 vencido h&aacute; {abs(dias_para_prazo)} dias. Multa de R$ 600,00 devida.&quot;)
+            elif dias_para_prazo &lt;= 5:
+                alertas.append(f&quot;ALERTA: Prazo do S-2200 vence em {dias_para_prazo} dias.&quot;)
+                
+        status = &quot;REGULAR&quot; if not erros else &quot;IRREGULAR_COM_MULTA&quot;
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;data_admissao&quot;: data_admissao.isoformat(),
+            &quot;prazo_limite_esocial&quot;: prazo_limite.isoformat(),
+            &quot;erros&quot;: erros,
+            &quot;alertas&quot;: alertas,
+            &quot;multa_potencial&quot;: float(self.multa_atraso_esocial) if erros else 0.0
+        }
+    
+    # ============================================================
+    # 4. CHECKLIST DE CONFORMIDADE LGPD
+    # ============================================================
+    
+    def validar_conformidade_lgpd(self, candidato: Candidato) -&gt; dict:
+        &quot;&quot;&quot;
+        Garante que o tratamento de dados est&aacute; em conformidade com a LGPD.
+        &quot;&quot;&quot;
+        alertas = []
+        
+        # O ASO &eacute; dado pessoal sens&iacute;vel (sa&uacute;de)
+        if DocumentoObrigatorio.ASO_ADMISSIONAL in candidato.documentos_anexados:
+            alertas.append(&quot;LGPD: O ASO cont&eacute;m dados de sa&uacute;de (sens&iacute;veis). Garantir criptografia no banco e acesso restrito ao M&eacute;dico do Trabalho.&quot;)
+        
+        # Termos de consentimento e pol&iacute;tica de privacidade
+        alertas.append(&quot;LGPD: Exigir assinatura do &#39;Termo de Ci&ecirc;ncia e Consentimento para Tratamento de Dados Pessoais&#39; no ato da admiss&atilde;o.&quot;)
+        
+        return {
+            &quot;status&quot;: &quot;ATENCAO_LGPD&quot;,
+            &quot;alertas&quot;: alertas,
+            &quot;acao&quot;: &quot;Implementar criptografia de campo para o ASO e exigir assinatura do termo LGPD.&quot;
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorAdmissaoESocial_2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;TESTE 1: BLOQUEIO DE DOCUMENTO PROIBIDO (Exame de Gravidez)&quot;)
+print(&quot;=&quot; * 80)
+cand1 = Candidato(
+    cpf=&quot;12345678900&quot;,
+    nome=&quot;Maria Silva&quot;,
+    sexo=&quot;F&quot;,
+    data_nascimento=date(1995, 5, 10),
+    data_inicio_prestacao_servico=date(2026, 7, 1),
+    funcao=&quot;Analista de Marketing&quot;,
+    documentos_proibidos_solicitados=[DocumentoProibido.EXAME_GRAVIDEZ]
+)
+val1 = motor.validar_documentos_proibidos(cand1)
+print(f&quot;Status: {val1[&#39;status&#39;]}&quot;)
+for e in val1[&#39;erros&#39;]: print(f&quot;  ⚠️ {e}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 2: EXCE&Ccedil;&Atilde;O DE ANTECEDENTES CRIMINAIS (Vigilante)&quot;)
+print(&quot;=&quot; * 80)
+cand2 = Candidato(
+    cpf=&quot;98765432100&quot;,
+    nome=&quot;Jo&atilde;o Santos&quot;,
+    sexo=&quot;M&quot;,
+    data_nascimento=date(1990, 3, 15),
+    data_inicio_prestacao_servico=date(2026, 7, 1),
+    funcao=&quot;Vigilante Patrimonial&quot;,
+    documentos_proibidos_solicitados=[DocumentoProibido.ANTECEDENTES_CRIMINAIS]
+)
+val2 = motor.validar_documentos_proibidos(cand2)
+print(f&quot;Status: {val2[&#39;status&#39;]}&quot;)
+print(f&quot;Observa&ccedil;&atilde;o: {val2[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 3: VALIDA&Ccedil;&Atilde;O DE COMPLETUDE (Faltando ASO e Reservista)&quot;)
+print(&quot;=&quot; * 80)
+cand3 = Candidato(
+    cpf=&quot;55555555555&quot;,
+    nome=&quot;Pedro Oliveira&quot;,
+    sexo=&quot;M&quot;,
+    data_nascimento=date(2000, 8, 20),  # 25 anos (precisa de reservista)
+    data_inicio_prestacao_servico=date(2026, 7, 1),
+    funcao=&quot;Desenvolvedor&quot;,
+    documentos_anexados=[DocumentoObrigatorio.RG_CPF, DocumentoObrigatorio.PIS_PASEP]
+)
+val3 = motor.validar_completude_documental(cand3, date(2026, 7, 2))
+print(f&quot;Status: {val3[&#39;status&#39;]}&quot;)
+print(f&quot;Documentos faltantes: {val3[&#39;documentos_faltantes&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 4: MONITORAMENTO DE PRAZO eSocial (Admiss&atilde;o em 20/06/2026, Hoje &eacute; 10/07/2026)&quot;)
+print(&quot;=&quot; * 80)
+cand4 = Candidato(
+    cpf=&quot;11122233344&quot;,
+    nome=&quot;Ana Costa&quot;,
+    sexo=&quot;F&quot;,
+    data_nascimento=date(1998, 1, 1),
+    data_inicio_prestacao_servico=date(2026, 6, 20),  # Prazo limite: 15/07/2026
+    funcao=&quot;Contadora&quot;,
+    data_envio_s2190=None,
+    data_envio_s2200=None
+)
+val4 = motor.validar_prazos_esocial(cand4, date(2026, 7, 10))
+print(f&quot;Status: {val4[&#39;status&#39;]}&quot;)
+print(f&quot;Prazo limite: {val4[&#39;prazo_limite_esocial&#39;]}&quot;)
+for a in val4[&#39;alertas&#39;]: print(f&quot;  ⚠️ {a}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 5: CONFORMIDADE LGPD (ASO Anexado)&quot;)
+print(&quot;=&quot; * 80)
+cand5 = Candidato(
+    cpf=&quot;44455566677&quot;,
+    nome=&quot;Carlos Souza&quot;,
+    sexo=&quot;M&quot;,
+    data_nascimento=date(1985, 11, 11),
+    data_inicio_prestacao_servico=date(2026, 7, 1),
+    funcao=&quot;Engenheiro&quot;,
+    documentos_anexados=[DocumentoObrigatorio.ASO_ADMISSIONAL]
+)
+val5 = motor.validar_conformidade_lgpd(cand5)
+print(f&quot;Status: {val5[&#39;status&#39;]}&quot;)
+for a in val5[&#39;alertas&#39;]: print(f&quot;  ⚠️ {a}&quot;)</code></pre>
+	</body>
+
+
+</div>
+
+{% endblock titudos %}

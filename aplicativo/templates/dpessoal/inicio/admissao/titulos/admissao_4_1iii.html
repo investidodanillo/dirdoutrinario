@@ -1,0 +1,153 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_4_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_4_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_4_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_4_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			Declara&ccedil;&atilde;o de Dependentes para IRRF (Lei n&ordm; 9.250/1995):</h1>
+		<h4>
+			Regras de Elegibilidade, Dedu&ccedil;&atilde;o Legal vs. Simplificada e Motor de Valida&ccedil;&atilde;o para ERP SaaS</h4>
+		      <hr />
+	  <li><a class="nav-link" href="{% url 'dp:admissao_4_1doc1' %}">DECLARAÇÃO DE DEPENDENTES PARA FINS DE IMPOSTO DE RENDA (IRRF) E eSOCIAL 1</a></li>
+	  <li><a class="nav-link" href="{% url 'dp:admissao_4_1doc2' %}">DECLARAÇÃO DE DEPENDENTES PARA FINS DE IMPOSTO DE RENDA (IRRF) E eSOCIAL 2</a></li>
+	  <hr />
+			<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar essa rotina significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar a Malha Fina</strong> para os empregados (protegendo a reputa&ccedil;&atilde;o do escrit&oacute;rio).</li>
+			<li>
+				<strong>Otimizar o IRRF retido</strong> (garantindo que o trabalhador pague o m&iacute;nimo legal).</li>
+			<li>
+				<strong>Evitar autua&ccedil;&otilde;es da Receita Federal</strong> por dedu&ccedil;&otilde;es indevidas.</li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente.</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnologicamente avan&ccedil;ado.</li>
+		</ul>
+		<h2>
+			5. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Dependente ineleg&iacute;vel aceito</strong></td>
+					<td>
+						Motor de valida&ccedil;&atilde;o de idade e parentesco (ex: bloquear filho &gt;21 anos n&atilde;o universit&aacute;rio).</td>
+					<td>
+						Glosa na DIRPF do empregado; multa de of&iacute;cio da RFB; passivo por IRRF n&atilde;o retido.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dependente declarado por duas pessoas</strong></td>
+					<td>
+						Alerta claro no cadastro: &quot;Um dependente s&oacute; pode ser declarado por uma pessoa. Coordene com seu c&ocirc;njuge.&quot;</td>
+					<td>
+						Malha fiscal autom&aacute;tica na Declara&ccedil;&atilde;o de Ajuste Anual de ambos.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Guarda judicial n&atilde;o comprovada</strong></td>
+					<td>
+						Exigir upload do Termo de Guarda para irm&atilde;os, netos e menores pobres.</td>
+					<td>
+						Descaracteriza&ccedil;&atilde;o da depend&ecirc;ncia; glosa fiscal.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dedu&ccedil;&atilde;o Simplificada n&atilde;o aplicada</strong></td>
+					<td>
+						ERP deve calcular automaticamente se a Dedu&ccedil;&atilde;o Simplificada (R$ 607,20) &eacute; maior que a Legal.</td>
+					<td>
+						Preju&iacute;zo financeiro ao empregado (reten&ccedil;&atilde;o indevida de IRRF a maior).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Ex-c&ocirc;njuge cadastrado como dependente</strong></td>
+					<td>
+						Trava: Ex-c&ocirc;njuge <strong>n&atilde;o</strong> &eacute; dependente. A pens&atilde;o aliment&iacute;cia entra como dedu&ccedil;&atilde;o separada.</td>
+					<td>
+						Erro conceitual; glosa fiscal.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Falta de renova&ccedil;&atilde;o anual</strong></td>
+					<td>
+						Alerta em janeiro de cada ano: &quot;Solicite a renova&ccedil;&atilde;o da Declara&ccedil;&atilde;o de Dependentes.&quot;</td>
+					<td>
+						Manuten&ccedil;&atilde;o de dependentes que perderam a elegibilidade (ex: filho formou e tem 25 anos).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>LGPD e Dados Sens&iacute;veis</strong></td>
+					<td>
+						Criptografar CPFs e datas de nascimento dos dependentes no banco de dados.</td>
+					<td>
+						Vazamento de dados; multas da LGPD.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. Fluxograma Decis&oacute;rio: Gest&atilde;o de Dependentes no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Empregado informa novos dependentes ou altera&ccedil;&atilde;o cadastral
+│
+├─► 1. Coleta de Dados:
+│   ├─► CPF, Nome, Data de Nascimento, Grau de Parentesco.
+│   ├─► Se universit&aacute;rio: upload da declara&ccedil;&atilde;o de matr&iacute;cula.
+│   ├─► Se neto/irm&atilde;o/menor: upload do termo de guarda judicial.
+│   └─► Se incapaz: upload do termo de tutela/curatela.
+│
+├─► 2. Valida&ccedil;&atilde;o de Elegibilidade (Motor do ERP):
+│   ├─► Verificar idade (at&eacute; 21 anos geral; at&eacute; 24 se universit&aacute;rio).
+│   ├─► Verificar parentesco e condi&ccedil;&otilde;es (guarda, tutela).
+│   ├─► SE INELEG&Iacute;VEL &rarr; Bloquear cadastro e alertar empregado.
+│   └─► SE ELEG&Iacute;VEL &rarr; Prosseguir.
+│
+├─► 3. Alerta de Exclusividade:
+│   └─► Exibir mensagem: &quot;Aten&ccedil;&atilde;o: Este dependente n&atilde;o pode ser declarado por outra pessoa (ex: seu c&ocirc;njuge).&quot;
+│
+├─► 4. Processamento da Folha (C&aacute;lculo do IRRF):
+│   ├─► Contar total de dependentes eleg&iacute;veis.
+│   ├─► Calcular Dedu&ccedil;&atilde;o Legal: (N &times; R$ 189,59) + INSS + Pens&atilde;o Aliment&iacute;cia.
+│   ├─► Calcular Dedu&ccedil;&atilde;o Simplificada: R$ 607,20 fixos.
+│   ├─► Comparar e escolher a MAIOR dedu&ccedil;&atilde;o.
+│   └─► Aplicar a dedu&ccedil;&atilde;o escolhida na base de c&aacute;lculo do IRRF (tabela progressiva + redutor Lei 15.270).
+│
+├─► 5. Armazenamento e Rastreabilidade:
+│   ├─► Salvar a Declara&ccedil;&atilde;o de Dependentes assinada (PDF ou digital).
+│   ├─► Log de auditoria: quem cadastrou, quando, e qual dedu&ccedil;&atilde;o foi aplicada.
+│   └─► Criptografar dados sens&iacute;veis (LGPD).
+│
+├─► 6. Rotina Anual (Janeiro):
+│   ├─► Disparar notifica&ccedil;&atilde;o para todos os empregados: &quot;Atualize seus dependentes para o novo ano-calend&aacute;rio.&quot;
+│   ├─► Revalidar idades (ex: filho que fez 22 anos e n&atilde;o &eacute; universit&aacute;rio sai da lista).
+│   └─► Revalidar matr&iacute;culas universit&aacute;rias.
+│
+└─► FIM: IRRF retido corretamente e empregado protegido da Malha Fina.</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

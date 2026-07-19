@@ -1,0 +1,964 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>Classifica&ccedil;&atilde;o de Trabalhadores</h1>
+		<p>Esta modelagem tem como objetivo estruturar a classifica&ccedil;&atilde;o de trabalhadores de forma aderente ao eSocial, &agrave; legisla&ccedil;&atilde;o trabalhista, previdenci&aacute;ria e administrativa brasileira.</p>
+		<p>Em vez de utilizar uma &uacute;nica classifica&ccedil;&atilde;o para representar um trabalhador, a proposta consiste em dividir as informa&ccedil;&otilde;es em camadas independentes, permitindo maior flexibilidade, manuten&ccedil;&atilde;o e ader&ecirc;ncia &agrave;s constantes atualiza&ccedil;&otilde;es da legisla&ccedil;&atilde;o.</p>
+		<hr />
+		<h2>Objetivos da Modelagem</h2>
+		<ul>
+			<li>Alinhar o cadastro de trabalhadores ao modelo conceitual do eSocial.</li>
+			<li>Separar conceitos jur&iacute;dicos distintos em classifica&ccedil;&otilde;es independentes.</li>
+			<li>Facilitar futuras altera&ccedil;&otilde;es legais sem necessidade de remodelagem do banco de dados.</li>
+			<li>Reduzir redund&acirc;ncias.</li>
+			<li>Permitir que um mesmo trabalhador possua diversas caracter&iacute;sticas simultaneamente.</li>
+			<li>Facilitar a integra&ccedil;&atilde;o com Folha de Pagamento, SST, EFD-Reinf e demais obriga&ccedil;&otilde;es acess&oacute;rias.</li>
+		</ul>
+		<hr />
+		<h2>
+			Vis&atilde;o Geral da Arquitetura</h2>
+		<pre>
+Pessoa
+    │
+    ▼
+V&iacute;nculo Trabalhista
+    │
+    ├── Categoria do Trabalhador
+    ├── Regime Jur&iacute;dico
+    ├── Modalidade de Contrata&ccedil;&atilde;o
+    ├── Forma de Presta&ccedil;&atilde;o do Trabalho
+    ├── Jornada
+    ├── Condi&ccedil;&otilde;es Especiais
+    ├── Natureza do V&iacute;nculo
+    ├── Caracter&iacute;sticas do V&iacute;nculo
+    └── Enquadramentos Legais
+</pre>
+		<hr />
+		<h2>
+			Camadas da Modelagem</h2>
+		<table border="1" cellpadding="5" cellspacing="0">
+			<tbody>
+				<tr>
+					<th>Camada</th>
+					<th>Classifica&ccedil;&atilde;o</th>
+					<th>Origem no eSocial</th>
+					<th>Base Legal</th>
+					<th>Finalidade</th>
+				</tr>
+				<tr>
+					<td>
+						1</td>
+					<td>
+						Categoria do Trabalhador</td>
+					<td>
+						Tabela 01 do eSocial</td>
+					<td>
+						Tabela 01 do eSocial</td>
+					<td>
+						Classificar juridicamente o trabalhador perante o eSocial.</td>
+				</tr>
+				<tr>
+					<td>
+						2</td>
+					<td>
+						Regime Jur&iacute;dico</td>
+					<td>
+						Eventos do v&iacute;nculo (S-2200)</td>
+					<td>
+						CLT, Constitui&ccedil;&atilde;o Federal, Estatutos e legisla&ccedil;&otilde;es espec&iacute;ficas</td>
+					<td>
+						Definir o regime legal da rela&ccedil;&atilde;o de trabalho.</td>
+				</tr>
+				<tr>
+					<td>
+						3</td>
+					<td>
+						Modalidade de Contrata&ccedil;&atilde;o</td>
+					<td>
+						Eventos S-2200 e S-2300</td>
+					<td>
+						CLT, Lei 6.019/1974, Lei 11.788/2008, Lei 10.097/2000 e outras</td>
+					<td>
+						Definir a forma jur&iacute;dica da contrata&ccedil;&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						4</td>
+					<td>
+						Forma de Presta&ccedil;&atilde;o do Trabalho</td>
+					<td>
+						S-2200</td>
+					<td>
+						CLT (Teletrabalho) e legisla&ccedil;&atilde;o espec&iacute;fica</td>
+					<td>
+						Definir onde e como o trabalho &eacute; executado.</td>
+				</tr>
+				<tr>
+					<td>
+						5</td>
+					<td>
+						Jornada</td>
+					<td>
+						S-2200, S-1050 e demais eventos</td>
+					<td>
+						CLT, Constitui&ccedil;&atilde;o Federal, CCT e ACT</td>
+					<td>
+						Definir a organiza&ccedil;&atilde;o da jornada de trabalho.</td>
+				</tr>
+				<tr>
+					<td>
+						6</td>
+					<td>
+						Condi&ccedil;&otilde;es Especiais do Trabalhador</td>
+					<td>
+						Diversos eventos do eSocial</td>
+					<td>
+						Lei 8.213/91, LBI, CLT e demais legisla&ccedil;&otilde;es</td>
+					<td>
+						Identificar caracter&iacute;sticas que geram tratamentos diferenciados.</td>
+				</tr>
+				<tr>
+					<td>
+						7</td>
+					<td>
+						Natureza do V&iacute;nculo</td>
+					<td>
+						Derivada da Categoria e dos eventos do v&iacute;nculo</td>
+					<td>
+						CLT, C&oacute;digo Civil, Constitui&ccedil;&atilde;o Federal e legisla&ccedil;&atilde;o administrativa</td>
+					<td>
+						Definir a natureza jur&iacute;dica da rela&ccedil;&atilde;o entre trabalhador e declarante.</td>
+				</tr>
+				<tr>
+					<td>
+						8</td>
+					<td>
+						Caracter&iacute;sticas do V&iacute;nculo</td>
+					<td>
+						Eventos S-2200, S-2206, S-2300 e demais eventos</td>
+					<td>
+						Leiautes do eSocial e Manual de Orienta&ccedil;&atilde;o</td>
+					<td>
+						Armazenar atributos espec&iacute;ficos do v&iacute;nculo.</td>
+				</tr>
+				<tr>
+					<td>
+						9</td>
+					<td>
+						Enquadramentos Legais</td>
+					<td>
+						Eventos tribut&aacute;rios, SST e previdenci&aacute;rios</td>
+					<td>
+						Legisla&ccedil;&atilde;o Trabalhista, Previdenci&aacute;ria, Tribut&aacute;ria e SST</td>
+					<td>
+						Controlar enquadramentos que produzem efeitos legais.</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			Detalhamento das Camadas</h2>
+		<h3>
+			1. Categoria do Trabalhador</h3>
+		<p>
+			&Eacute; a principal classifica&ccedil;&atilde;o do trabalhador. Corresponde diretamente &agrave; Tabela 01 do eSocial e determina diversas regras de valida&ccedil;&atilde;o dos eventos.</p>
+		<h4>
+			Exemplos</h4>
+		<ul>
+			<li>
+				Empregado Geral</li>
+			<li>
+				Empregado Dom&eacute;stico</li>
+			<li>
+				Aprendiz</li>
+			<li>
+				Diretor Empregado</li>
+			<li>
+				Diretor sem v&iacute;nculo empregat&iacute;cio</li>
+			<li>
+				Servidor P&uacute;blico</li>
+			<li>
+				Estagi&aacute;rio</li>
+			<li>
+				Contribuinte Individual</li>
+			<li>
+				Cooperado</li>
+		</ul>
+		<hr />
+		<h3>
+			2. Regime Jur&iacute;dico</h3>
+		<p>
+			Define qual legisla&ccedil;&atilde;o rege a rela&ccedil;&atilde;o jur&iacute;dica existente entre o trabalhador e o empregador.</p>
+		<h4>
+			Exemplos</h4>
+		<ul>
+			<li>
+				Celetista</li>
+			<li>
+				Estatut&aacute;rio</li>
+			<li>
+				Militar</li>
+			<li>
+				Contrato Administrativo</li>
+			<li>
+				Regime Especial</li>
+		</ul>
+		<hr />
+		<h3>
+			3. Modalidade de Contrata&ccedil;&atilde;o</h3>
+		<p>
+			Define como o v&iacute;nculo foi formalizado. &Eacute; uma classifica&ccedil;&atilde;o distinta da Categoria do Trabalhador.</p>
+		<h4>
+			Exemplos</h4>
+		<ul>
+			<li>
+				Prazo Indeterminado</li>
+			<li>
+				Prazo Determinado</li>
+			<li>
+				Contrato de Experi&ecirc;ncia</li>
+			<li>
+				Contrato de Aprendizagem</li>
+			<li>
+				Contrato Intermitente</li>
+			<li>
+				Trabalho Tempor&aacute;rio</li>
+			<li>
+				Est&aacute;gio</li>
+			<li>
+				Safrista</li>
+			<li>
+				Atleta Profissional</li>
+		</ul>
+		<hr />
+		<h3>
+			4. Forma de Presta&ccedil;&atilde;o do Trabalho</h3>
+		<p>
+			Define como o trabalho &eacute; efetivamente executado.</p>
+		<h4>
+			Exemplos</h4>
+		<ul>
+			<li>
+				Presencial</li>
+			<li>
+				Teletrabalho Integral</li>
+			<li>
+				Teletrabalho Parcial</li>
+			<li>
+				H&iacute;brido</li>
+			<li>
+				Trabalho Externo</li>
+			<li>
+				Trabalho em Domic&iacute;lio</li>
+		</ul>
+		<hr />
+		<h3>
+			5. Jornada</h3>
+		<p>
+			Representa a forma de organiza&ccedil;&atilde;o do tempo de trabalho.</p>
+		<h4>
+			Exemplos</h4>
+		<ul>
+			<li>
+				Integral</li>
+			<li>
+				Parcial</li>
+			<li>
+				Intermitente</li>
+			<li>
+				Escala 12x36</li>
+			<li>
+				Turno Ininterrupto</li>
+			<li>
+				Banco de Horas</li>
+			<li>
+				Plant&atilde;o</li>
+		</ul>
+		<hr />
+		<h3>
+			6. Condi&ccedil;&otilde;es Especiais do Trabalhador</h3>
+		<p>
+			Representa caracter&iacute;sticas espec&iacute;ficas do trabalhador que geram tratamento diferenciado na legisla&ccedil;&atilde;o.</p>
+		<p>
+			Um trabalhador pode possuir v&aacute;rias condi&ccedil;&otilde;es especiais simultaneamente. Por isso, recomenda-se modelar esta camada utilizando relacionamento N:N.</p>
+		<h4>
+			Exemplos</h4>
+		<ul>
+			<li>
+				Pessoa com Defici&ecirc;ncia (PCD)</li>
+			<li>
+				Reabilitado pelo INSS</li>
+			<li>
+				Aprendiz</li>
+			<li>
+				Gestante</li>
+			<li>
+				Lactante</li>
+			<li>
+				Menor</li>
+			<li>
+				Estrangeiro</li>
+			<li>
+				Dirigente Sindical</li>
+			<li>
+				Aposentado</li>
+			<li>
+				Trabalhador Rural</li>
+			<li>
+				Trabalhador Portu&aacute;rio</li>
+		</ul>
+		<hr />
+		<h3>
+			7. Natureza do V&iacute;nculo</h3>
+		<p>
+			Define a natureza jur&iacute;dica da rela&ccedil;&atilde;o existente entre a pessoa e o declarante.</p>
+		<h4>
+			Exemplos</h4>
+		<ul>
+			<li>
+				Emprego</li>
+			<li>
+				Cargo P&uacute;blico</li>
+			<li>
+				Est&aacute;gio</li>
+			<li>
+				Presta&ccedil;&atilde;o de Servi&ccedil;o</li>
+			<li>
+				Mandato</li>
+			<li>
+				Cooperado</li>
+			<li>
+				Bolsista</li>
+			<li>
+				Benefici&aacute;rio</li>
+		</ul>
+		<hr />
+		<h3>
+			8. Caracter&iacute;sticas do V&iacute;nculo</h3>
+		<p>
+			S&atilde;o atributos espec&iacute;ficos do v&iacute;nculo utilizados pelos eventos do eSocial. N&atilde;o representam classifica&ccedil;&otilde;es jur&iacute;dicas, mas informa&ccedil;&otilde;es obrigat&oacute;rias para os eventos.</p>
+		<h4>
+			Exemplos</h4>
+		<ul>
+			<li>
+				Matr&iacute;cula</li>
+			<li>
+				Tipo de Admiss&atilde;o</li>
+			<li>
+				Tipo de Contrato</li>
+			<li>
+				Regime Previdenci&aacute;rio</li>
+			<li>
+				Categoria Previdenci&aacute;ria</li>
+			<li>
+				Indicador de Aprendizagem</li>
+			<li>
+				Indicador de Primeiro Emprego</li>
+			<li>
+				Indicador de Teletrabalho</li>
+			<li>
+				Lota&ccedil;&atilde;o Tribut&aacute;ria</li>
+			<li>
+				Cargo</li>
+			<li>
+				Fun&ccedil;&atilde;o</li>
+			<li>
+				CBO</li>
+			<li>
+				Hor&aacute;rio Contratual</li>
+		</ul>
+		<hr />
+		<h3>
+			9. Enquadramentos Legais</h3>
+		<p>
+			Representa os enquadramentos que produzem efeitos legais, tribut&aacute;rios, previdenci&aacute;rios e trabalhistas.</p>
+		<h4>
+			Exemplos</h4>
+		<ul>
+			<li>
+				Incid&ecirc;ncia de FGTS</li>
+			<li>
+				Incid&ecirc;ncia de INSS</li>
+			<li>
+				Incid&ecirc;ncia de IRRF</li>
+			<li>
+				Regime Previdenci&aacute;rio (RGPS/RPPS)</li>
+			<li>
+				Cota de Aprendizagem</li>
+			<li>
+				Cota de PCD</li>
+			<li>
+				Exposi&ccedil;&atilde;o a Agentes Nocivos (SST)</li>
+			<li>
+				Tributa&ccedil;&atilde;o Diferenciada</li>
+		</ul>
+		<hr />
+		<h2>
+			Princ&iacute;pios da Modelagem</h2>
+		<ul>
+			<li>
+				As camadas s&atilde;o independentes.</li>
+			<li>
+				Uma altera&ccedil;&atilde;o em determinada camada n&atilde;o deve impactar as demais.</li>
+			<li>
+				As classifica&ccedil;&otilde;es devem possuir fundamenta&ccedil;&atilde;o legal.</li>
+			<li>
+				Sempre que poss&iacute;vel, as listas devem ser baseadas nas tabelas oficiais do eSocial.</li>
+			<li>
+				O modelo deve refletir o dom&iacute;nio do neg&oacute;cio e n&atilde;o apenas os eventos do eSocial.</li>
+			<li>
+				O eSocial deve ser tratado como uma camada de integra&ccedil;&atilde;o, preservando o modelo de dom&iacute;nio do ERP.</li>
+		</ul>
+		<hr />
+		<h2>
+			Conclus&atilde;o</h2>
+		<p>
+			A utiliza&ccedil;&atilde;o desta modelagem h&iacute;brida proporciona maior ader&ecirc;ncia ao eSocial, facilita a manuten&ccedil;&atilde;o do sistema diante das constantes altera&ccedil;&otilde;es legislativas e reduz significativamente a complexidade das regras de neg&oacute;cio. A separa&ccedil;&atilde;o dos conceitos jur&iacute;dicos em camadas independentes torna o modelo mais reutiliz&aacute;vel, escal&aacute;vel e preparado para atender tanto empresas privadas quanto &oacute;rg&atilde;os p&uacute;blicos, entidades sem fins lucrativos e demais institui&ccedil;&otilde;es sujeitas &agrave;s obriga&ccedil;&otilde;es trabalhistas, previdenci&aacute;rias e tribut&aacute;rias brasileiras.</p>
+
+
+		<h1>Admiss&atilde;o</h1>
+		<h2>
+			CONCLUS&Atilde;O ESTRAT&Eacute;GICA PARA O ERP SAAS</h2>
+		<p>
+			A gest&atilde;o de contratos e o processo de admiss&atilde;o s&atilde;o o alicerce de todo o sistema de folha de pagamento. Um erro na parametriza&ccedil;&atilde;o inicial gera passivos trabalhistas massivos, autua&ccedil;&otilde;es do MTE e diverg&ecirc;ncias cr&ocirc;nicas na DCTFWeb.</p>
+		<p>
+			Para o seu ERP SaaS, a implementa&ccedil;&atilde;o rigorosa deste tutorial significa entregar ao escrit&oacute;rio cont&aacute;bil n&atilde;o apenas uma &quot;folha de pagamento&quot;, mas uma <strong>blindagem jur&iacute;dica automatizada</strong>. O escrit&oacute;rio que domina essa engenharia de dados se posiciona no mercado como um parceiro estrat&eacute;gico de alto valor agregado, fidelizando clientes atrav&eacute;s da seguran&ccedil;a e da conformidade absoluta.</p>
+		<p>
+			<em>&quot;A conformidade legal deve prevalecer sobre a conveni&ecirc;ncia operacional. O eSocial n&atilde;o aceita &#39;jeitinhos&#39;; o seu ERP deve ser a barreira intranspon&iacute;vel que impede o erro humano antes que ele chegue &agrave; Receita Federal e ao Minist&eacute;rio do Trabalho.&quot;</em></p>
+		<h2>
+			Arquitetura do ERP Cont&aacute;bil SaaS: O M&oacute;dulo de Admiss&atilde;o</h2>
+		<p>
+			Para que o seu ERP Cont&aacute;bil SaaS seja uma ferramenta de alta performance para escrit&oacute;rios de contabilidade, o m&oacute;dulo de Admiss&atilde;o deve possuir as seguintes automa&ccedil;&otilde;es e travas de seguran&ccedil;a:</p>
+		<ol>
+			<li>
+				<strong>Motor de Alertas de Prazos (S-2190 e S-2200):</strong> O sistema deve bloquear o processamento da primeira folha se o recibo do S-2190 n&atilde;o estiver anexado ou se o S-2200 estiver com prazo de envio vencido. O contador deve receber um alerta vermelho no painel.</li>
+			<li>
+				<strong>Validador de CBO e Jornada:</strong> O sistema deve cruzar o CBO informado com a jornada de trabalho. Exemplo: Se o CBO for de &quot;Enfermeiro&quot; e a jornada for 44h semanais sem previs&atilde;o de intervalo espec&iacute;fico, o sistema deve alertar sobre a possibilidade de jornada de 30h (Lei 7.498/86), prevenindo passivos trabalhistas.</li>
+			<li>
+				<strong>Parametriza&ccedil;&atilde;o Autom&aacute;tica do Contrato de Experi&ecirc;ncia:</strong> O sistema deve calcular automaticamente a data de t&eacute;rmino do contrato de experi&ecirc;ncia (45+45 ou 90 dias) e gerar um alerta para o DP 10 dias antes do fim do prazo, perguntando se haver&aacute; efetiva&ccedil;&atilde;o ou rescis&atilde;o antecipada (Art. 479/480 CLT).</li>
+			<li>
+				<strong>Integra&ccedil;&atilde;o com o FGTS Digital:</strong> A admiss&atilde;o deve gerar automaticamente a vincula&ccedil;&atilde;o do trabalhador no sistema do FGTS Digital, garantindo que a primeira guia (com o c&oacute;digo de recolhimento correto) seja emitida sem erros.</li>
+			<li>
+				<strong>Checklist de Documenta&ccedil;&atilde;o e LGPD:</strong> Um painel onde o cliente (empresa) pode fazer o upload dos documentos e do ASO. O sistema deve validar se o ASO foi emitido <em>antes</em> da `dtAdm`. Se o ASO for posterior &agrave; data de admiss&atilde;o, o sistema emite um alerta de &quot;Risco de Autua&ccedil;&atilde;o Fiscal/Trabalhista&quot;.</li>
+		</ol>
+		<h3>
+			Para o ERP SaaS, o motor deve:</h3>
+		<ul>
+			<li>
+				(i) cadastrar o tipo de contrato no eSocial (c&oacute;digos de motivo de admiss&atilde;o);</li>
+			<li>
+				(ii) controlar prazos de experi&ecirc;ncia (90 dias) e tempor&aacute;rio (180+90 dias);</li>
+			<li>
+				(iii) calcular rescis&otilde;es antecipadas com indeniza&ccedil;&otilde;es espec&iacute;ficas;</li>
+			<li>
+				(iv) validar cotas de aprendizagem (5-15%); e</li>
+			<li>
+				(v) gerenciar convoca&ccedil;&atilde;o de intermitentes. Um erro na parametriza&ccedil;&atilde;o gera passivos trabalhistas massivos e autua&ccedil;&otilde;es do MTE.</li>
+		</ul>
+		<h2>
+			10. Motor de Gest&atilde;o de Contratos de Trabalho (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que gerencia todos os tipos de contratos, calcula rescis&otilde;es antecipadas, valida prazos e gera c&oacute;digos eSocial.</p>
+		<pre>
+<code># Motor Completo de Gest&atilde;o de Contratos de Trabalho para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import Optional, Dict
+from datetime import date, timedelta
+
+@dataclass
+class ContratoTrabalho:
+    &quot;&quot;&quot;Estrutura de dados do contrato de trabalho.&quot;&quot;&quot;
+    tipo: str  # &#39;INDETERMINADO&#39;, &#39;DETERMINADO&#39;, &#39;EXPERIENCIA&#39;, &#39;TEMPORARIO&#39;, &#39;APRENDIZAGEM&#39;, &#39;INTERMITENTE&#39;
+    data_inicio: date
+    data_fim: Optional[date] = None  # Prazo final (se tempo determinado)
+    salario_base: Decimal = Decimal(&#39;0&#39;)
+    salario_hora: Decimal = Decimal(&#39;0&#39;)  # Para intermitente
+    dias_trabalhados: int = 0
+    dias_faltam: int = 0  # Para rescis&atilde;o antecipada de tempo determinado
+
+class MotorContratosTrabalho:
+    &quot;&quot;&quot;
+    Motor completo para gest&atilde;o de contratos de trabalho.
+    Implementa todos os tipos de contrato, rescis&otilde;es antecipadas e c&oacute;digos eSocial.
+    &quot;&quot;&quot;
+    
+    def __init__(self):
+        self.codigos_admissao_esocial = {
+            &#39;INDETERMINADO&#39;: &#39;01&#39;,
+            &#39;DETERMINADO&#39;: &#39;03&#39;,
+            &#39;EXPERIENCIA&#39;: &#39;04&#39;,
+            &#39;TEMPORARIO&#39;: &#39;03&#39;,  # Mesmo c&oacute;digo de tempo determinado
+            &#39;APRENDIZAGEM&#39;: &#39;07&#39;,
+            &#39;INTERMITENTE&#39;: &#39;06&#39;
+        }
+        
+        self.codigos_desligamento_esocial = {
+            &#39;DISPENSA_SEM_JUSTA_CAUSA&#39;: &#39;01&#39;,
+            &#39;PEDIDO_DEMISSAO&#39;: &#39;02&#39;,
+            &#39;TERMINO_CONTRATO_PRAZO&#39;: &#39;03&#39;,
+            &#39;TERMINO_EXPERIENCIA&#39;: &#39;04&#39;,
+            &#39;JUSTA_CAUSA_EMPREGADOR&#39;: &#39;05&#39;,
+            &#39;RESCISAO_INDIRETA&#39;: &#39;06&#39;,
+            &#39;FALECIMENTO_EMPREGADOR&#39;: &#39;07&#39;,
+            &#39;FALECIMENTO_EMPREGADO&#39;: &#39;08&#39;,
+            &#39;APOSENTADORIA&#39;: &#39;09&#39;
+        }
+    
+    def validar_contrato_experiencia(self, contrato: ContratoTrabalho) -&gt; Dict:
+        &quot;&quot;&quot;
+        Valida contrato de experi&ecirc;ncia (m&aacute;ximo 90 dias, prorroga&ccedil;&atilde;o &uacute;nica).
+        &quot;&quot;&quot;
+        if contrato.tipo != &#39;EXPERIENCIA&#39;:
+            return {&quot;erro&quot;: &quot;Contrato n&atilde;o &eacute; de experi&ecirc;ncia&quot;}
+        
+        dias_contrato = (contrato.data_fim - contrato.data_inicio).days + 1 if contrato.data_fim else 0
+        
+        if dias_contrato &gt; 90:
+            return {
+                &quot;valido&quot;: False,
+                &quot;erro&quot;: &quot;Contrato de experi&ecirc;ncia n&atilde;o pode exceder 90 dias&quot;,
+                &quot;dias_contrato&quot;: dias_contrato,
+                &quot;acao&quot;: &quot;Reduzir prazo para no m&aacute;ximo 90 dias&quot;
+            }
+        
+        return {
+            &quot;valido&quot;: True,
+            &quot;dias_contrato&quot;: dias_contrato,
+            &quot;data_inicio&quot;: contrato.data_inicio.isoformat(),
+            &quot;data_fim&quot;: contrato.data_fim.isoformat() if contrato.data_fim else None,
+            &quot;codigo_esocial&quot;: self.codigos_admissao_esocial[&#39;EXPERIENCIA&#39;]
+        }
+    
+    def calcular_rescisao_experiencia_antecipada(self, contrato: ContratoTrabalho,
+                                                   iniciativa: str,  # &#39;EMPREGADOR&#39; ou &#39;EMPREGADO&#39;
+                                                   justa_causa: bool = False) -&gt; Dict:
+        &quot;&quot;&quot;
+        Calcula rescis&atilde;o antecipada de contrato de experi&ecirc;ncia (Art. 479/480 CLT).
+        &quot;&quot;&quot;
+        salario = Decimal(str(contrato.salario_base))
+        dias_trab = Decimal(str(contrato.dias_trabalhados))
+        dias_faltam = Decimal(str(contrato.dias_faltam))
+        
+        # Saldo de sal&aacute;rio
+        saldo_salario = (salario / Decimal(&#39;30&#39;)) * dias_trab
+        
+        # 13&ordm; proporcional (1/12 avos por m&ecirc;s trabalhado)
+        meses_trab = dias_trab / Decimal(&#39;30&#39;)
+        decimo_terceiro = (salario / Decimal(&#39;12&#39;)) * meses_trab
+        
+        # F&eacute;rias proporcionais (1/12 avos por m&ecirc;s trabalhado)
+        ferias_proporcionais = (salario / Decimal(&#39;12&#39;)) * meses_trab
+        um_terco_ferias = ferias_proporcionais / Decimal(&#39;3&#39;)
+        
+        # Indeniza&ccedil;&atilde;o (se aplic&aacute;vel)
+        indenizacao = Decimal(&#39;0&#39;)
+        if iniciativa == &#39;EMPREGADOR&#39; and not justa_causa:
+            # Art. 479 CLT: 50% dos dias que faltam
+            indenizacao = (salario / Decimal(&#39;30&#39;)) * dias_faltam * Decimal(&#39;0.50&#39;)
+        elif iniciativa == &#39;EMPREGADO&#39; and not justa_causa:
+            # Art. 480 CLT: Empregador pode descontar preju&iacute;zos (limitado &agrave; remunera&ccedil;&atilde;o at&eacute; o t&eacute;rmino)
+            # Simplifica&ccedil;&atilde;o: considerar como indeniza&ccedil;&atilde;o de 50% dos dias que faltam
+            indenizacao = (salario / Decimal(&#39;30&#39;)) * dias_faltam * Decimal(&#39;0.50&#39;)
+        
+        # Total
+        total = saldo_salario + decimo_terceiro + ferias_proporcionais + um_terco_ferias + indenizacao
+        
+        # FGTS
+        fgts = (total * Decimal(&#39;0.08&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        # Multa 40% FGTS (se dispensa sem justa causa pelo empregador)
+        multa_fgts = Decimal(&#39;0&#39;)
+        if iniciativa == &#39;EMPREGADOR&#39; and not justa_causa:
+            multa_fgts = (fgts * Decimal(&#39;0.40&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        return {
+            &quot;tipo_contrato&quot;: &quot;EXPERIENCIA&quot;,
+            &quot;iniciativa&quot;: iniciativa,
+            &quot;justa_causa&quot;: justa_causa,
+            &quot;saldo_salario&quot;: float(saldo_salario.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;decimo_terceiro_proporcional&quot;: float(decimo_terceiro.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;ferias_proporcionais&quot;: float(ferias_proporcionais.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;um_terco_ferias&quot;: float(um_terco_ferias.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;indenizacao_art_479_480&quot;: float(indenizacao.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_verbas&quot;: float(total.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fgts&quot;: float(fgts),
+            &quot;multa_40_porc_fgts&quot;: float(multa_fgts),
+            &quot;codigo_desligamento_esocial&quot;: self.codigos_desligamento_esocial[&#39;TERMINO_EXPERIENCIA&#39;]
+        }
+    
+    def validar_contrato_temporario(self, contrato: ContratoTrabalho) -&gt; Dict:
+        &quot;&quot;&quot;
+        Valida contrato tempor&aacute;rio (m&aacute;ximo 180+90 dias).
+        &quot;&quot;&quot;
+        if contrato.tipo != &#39;TEMPORARIO&#39;:
+            return {&quot;erro&quot;: &quot;Contrato n&atilde;o &eacute; tempor&aacute;rio&quot;}
+        
+        dias_contrato = (contrato.data_fim - contrato.data_inicio).days + 1 if contrato.data_fim else 0
+        
+        if dias_contrato &gt; 270:  # 180 + 90 dias
+            return {
+                &quot;valido&quot;: False,
+                &quot;erro&quot;: &quot;Contrato tempor&aacute;rio n&atilde;o pode exceder 270 dias (180 + 90 de prorroga&ccedil;&atilde;o)&quot;,
+                &quot;dias_contrato&quot;: dias_contrato,
+                &quot;acao&quot;: &quot;Reduzir prazo ou rescindir contrato&quot;
+            }
+        
+        return {
+            &quot;valido&quot;: True,
+            &quot;dias_contrato&quot;: dias_contrato,
+            &quot;data_inicio&quot;: contrato.data_inicio.isoformat(),
+            &quot;data_fim&quot;: contrato.data_fim.isoformat() if contrato.data_fim else None,
+            &quot;codigo_esocial&quot;: self.codigos_admissao_esocial[&#39;TEMPORARIO&#39;]
+        }
+    
+    def validar_contrato_aprendizagem(self, contrato: ContratoTrabalho, data_nascimento: date) -&gt; Dict:
+        &quot;&quot;&quot;
+        Valida contrato de aprendizagem (14-24 anos, m&aacute;ximo 2 anos).
+        &quot;&quot;&quot;
+        if contrato.tipo != &#39;APRENDIZAGEM&#39;:
+            return {&quot;erro&quot;: &quot;Contrato n&atilde;o &eacute; de aprendizagem&quot;}
+        
+        # Calcular idade
+        idade = (contrato.data_inicio - data_nascimento).days / 365.25
+        
+        if idade &lt; 14 or idade &gt; 24:
+            return {
+                &quot;valido&quot;: False,
+                &quot;erro&quot;: &quot;Aprendiz deve ter entre 14 e 24 anos&quot;,
+                &quot;idade&quot;: round(idade, 2),
+                &quot;acao&quot;: &quot;Verificar data de nascimento&quot;
+            }
+        
+        # Validar dura&ccedil;&atilde;o (m&aacute;ximo 2 anos)
+        dias_contrato = (contrato.data_fim - contrato.data_inicio).days + 1 if contrato.data_fim else 0
+        
+        if dias_contrato &gt; 730:  # 2 anos
+            return {
+                &quot;valido&quot;: False,
+                &quot;erro&quot;: &quot;Contrato de aprendizagem n&atilde;o pode exceder 2 anos&quot;,
+                &quot;dias_contrato&quot;: dias_contrato,
+                &quot;acao&quot;: &quot;Reduzir prazo para no m&aacute;ximo 2 anos&quot;
+            }
+        
+        return {
+            &quot;valido&quot;: True,
+            &quot;idade&quot;: round(idade, 2),
+            &quot;dias_contrato&quot;: dias_contrato,
+            &quot;data_inicio&quot;: contrato.data_inicio.isoformat(),
+            &quot;data_fim&quot;: contrato.data_fim.isoformat() if contrato.data_fim else None,
+            &quot;codigo_esocial&quot;: self.codigos_admissao_esocial[&#39;APRENDIZAGEM&#39;],
+            &quot;aliquota_fgts&quot;: &quot;2% (aprendiz)&quot;
+        }
+    
+    def calcular_rescisao_aprendizagem(self, contrato: ContratoTrabalho, motivo: str) -&gt; Dict:
+        &quot;&quot;&quot;
+        Calcula rescis&atilde;o de contrato de aprendizagem (Art. 433 CLT).
+        &quot;&quot;&quot;
+        salario = Decimal(str(contrato.salario_base))
+        dias_trab = Decimal(str(contrato.dias_trabalhados))
+        
+        # Saldo de sal&aacute;rio
+        saldo_salario = (salario / Decimal(&#39;30&#39;)) * dias_trab
+        
+        # 13&ordm; proporcional
+        meses_trab = dias_trab / Decimal(&#39;30&#39;)
+        decimo_terceiro = (salario / Decimal(&#39;12&#39;)) * meses_trab
+        
+        # F&eacute;rias proporcionais
+        ferias_proporcionais = (salario / Decimal(&#39;12&#39;)) * meses_trab
+        um_terco_ferias = ferias_proporcionais / Decimal(&#39;3&#39;)
+        
+        # Total
+        total = saldo_salario + decimo_terceiro + ferias_proporcionais + um_terco_ferias
+        
+        # FGTS (al&iacute;quota de 2% para aprendiz)
+        fgts = (total * Decimal(&#39;0.02&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        # Multa 40% FGTS (apenas se dispensa sem justa causa pelo empregador)
+        multa_fgts = Decimal(&#39;0&#39;)
+        if motivo == &#39;DISPENSA_SEM_JUSTA_CAUSA&#39;:
+            multa_fgts = (fgts * Decimal(&#39;0.40&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        return {
+            &quot;tipo_contrato&quot;: &quot;APRENDIZAGEM&quot;,
+            &quot;motivo&quot;: motivo,
+            &quot;saldo_salario&quot;: float(saldo_salario.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;decimo_terceiro_proporcional&quot;: float(decimo_terceiro.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;ferias_proporcionais&quot;: float(ferias_proporcionais.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;um_terco_ferias&quot;: float(um_terco_ferias.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_verbas&quot;: float(total.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fgts_aliquota_2_porc&quot;: float(fgts),
+            &quot;multa_40_porc_fgts&quot;: float(multa_fgts),
+            &quot;codigo_desligamento_esocial&quot;: self.codigos_desligamento_esocial.get(motivo, &#39;03&#39;)
+        }
+    
+    def validar_contrato_intermitente(self, contrato: ContratoTrabalho) -&gt; Dict:
+        &quot;&quot;&quot;
+        Valida contrato intermitente (Art. 452-A CLT).
+        &quot;&quot;&quot;
+        if contrato.tipo != &#39;INTERMITENTE&#39;:
+            return {&quot;erro&quot;: &quot;Contrato n&atilde;o &eacute; intermitente&quot;}
+        
+        if contrato.salario_hora &lt;= 0:
+            return {
+                &quot;valido&quot;: False,
+                &quot;erro&quot;: &quot;Contrato intermitente deve ter valor da hora definido&quot;,
+                &quot;acao&quot;: &quot;Definir sal&aacute;rio/hora (m&iacute;nimo: sal&aacute;rio m&iacute;nimo/hora)&quot;
+            }
+        
+        return {
+            &quot;valido&quot;: True,
+            &quot;salario_hora&quot;: float(contrato.salario_hora),
+            &quot;data_inicio&quot;: contrato.data_inicio.isoformat(),
+            &quot;codigo_esocial&quot;: self.codigos_admissao_esocial[&#39;INTERMITENTE&#39;],
+            &quot;observacoes&quot;: [
+                &quot;Trabalho descont&iacute;nuo (convoca&ccedil;&atilde;o sob demanda)&quot;,
+                &quot;Empregado pode trabalhar para outras empresas&quot;,
+                &quot;Pagamento apenas pelas horas efetivamente trabalhadas&quot;,
+                &quot;Convoca&ccedil;&atilde;o com 3 dias de anteced&ecirc;ncia&quot;
+            ]
+        }
+    
+    def calcular_rescisao_intermitente(self, contrato: ContratoTrabalho,
+                                        iniciativa: str,  # &#39;EMPREGADOR&#39; ou &#39;EMPREGADO&#39;
+                                        justa_causa: bool = False) -&gt; Dict:
+        &quot;&quot;&quot;
+        Calcula rescis&atilde;o de contrato intermitente.
+        &quot;&quot;&quot;
+        salario_hora = Decimal(str(contrato.salario_hora))
+        horas_trabalhadas = Decimal(str(contrato.dias_trabalhados * 8))  # Considerando 8h/dia
+        
+        # Saldo de sal&aacute;rio
+        saldo_salario = salario_hora * horas_trabalhadas
+        
+        # F&eacute;rias proporcionais
+        meses_trab = Decimal(str(contrato.dias_trabalhados / 30))
+        ferias_proporcionais = (salario_hora * Decimal(&#39;8&#39;) / Decimal(&#39;12&#39;)) * meses_trab
+        um_terco_ferias = ferias_proporcionais / Decimal(&#39;3&#39;)
+        
+        # 13&ordm; proporcional
+        decimo_terceiro = (salario_hora * Decimal(&#39;8&#39;) / Decimal(&#39;12&#39;)) * meses_trab
+        
+        # Total
+        total = saldo_salario + ferias_proporcionais + um_terco_ferias + decimo_terceiro
+        
+        # FGTS
+        fgts = (total * Decimal(&#39;0.08&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        # Multa 50% FGTS (se dispensa sem justa causa pelo empregador - Art. 452-A, &sect;3&ordm;, CLT)
+        multa_fgts = Decimal(&#39;0&#39;)
+        if iniciativa == &#39;EMPREGADOR&#39; and not justa_causa:
+            multa_fgts = (fgts * Decimal(&#39;0.50&#39;)).quantize(Decimal(&#39;0.01&#39;))
+        
+        return {
+            &quot;tipo_contrato&quot;: &quot;INTERMITENTE&quot;,
+            &quot;iniciativa&quot;: iniciativa,
+            &quot;justa_causa&quot;: justa_causa,
+            &quot;saldo_salario&quot;: float(saldo_salario.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;ferias_proporcionais&quot;: float(ferias_proporcionais.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;um_terco_ferias&quot;: float(um_terco_ferias.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;decimo_terceiro_proporcional&quot;: float(decimo_terceiro.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_verbas&quot;: float(total.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fgts&quot;: float(fgts),
+            &quot;multa_50_porc_fgts&quot;: float(multa_fgts),
+            &quot;codigo_desligamento_esocial&quot;: self.codigos_desligamento_esocial.get(iniciativa, &#39;01&#39;)
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorContratosTrabalho()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: VALIDA&Ccedil;&Atilde;O DE CONTRATO DE EXPERI&Ecirc;NCIA&quot;)
+print(&quot;=&quot; * 80)
+contrato1 = ContratoTrabalho(
+    tipo=&#39;EXPERIENCIA&#39;,
+    data_inicio=date(2026, 1, 15),
+    data_fim=date(2026, 4, 14),  # 90 dias
+    salario_base=Decimal(&#39;2000.00&#39;)
+)
+r1 = motor.validar_contrato_experiencia(contrato1)
+print(f&quot;Tipo: {contrato1.tipo}&quot;)
+print(f&quot;V&aacute;lido: {r1[&#39;valido&#39;]}&quot;)
+print(f&quot;Dias de contrato: {r1[&#39;dias_contrato&#39;]}&quot;)
+print(f&quot;Data in&iacute;cio: {r1[&#39;data_inicio&#39;]}&quot;)
+print(f&quot;Data fim: {r1[&#39;data_fim&#39;]}&quot;)
+print(f&quot;C&oacute;digo eSocial: {r1[&#39;codigo_esocial&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: RESCIS&Atilde;O ANTECIPADA DE EXPERI&Ecirc;NCIA (EMPREGADOR)&quot;)
+print(&quot;=&quot; * 80)
+contrato2 = ContratoTrabalho(
+    tipo=&#39;EXPERIENCIA&#39;,
+    data_inicio=date(2026, 1, 15),
+    data_fim=date(2026, 4, 14),
+    salario_base=Decimal(&#39;2000.00&#39;),
+    dias_trabalhados=30,
+    dias_faltam=60
+)
+r2 = motor.calcular_rescisao_experiencia_antecipada(contrato2, &#39;EMPREGADOR&#39;, justa_causa=False)
+print(f&quot;Tipo: {r2[&#39;tipo_contrato&#39;]}&quot;)
+print(f&quot;Iniciativa: {r2[&#39;iniciativa&#39;]}&quot;)
+print(f&quot;Saldo de sal&aacute;rio: R$ {r2[&#39;saldo_salario&#39;]:.2f}&quot;)
+print(f&quot;13&ordm; proporcional: R$ {r2[&#39;decimo_terceiro_proporcional&#39;]:.2f}&quot;)
+print(f&quot;F&eacute;rias proporcionais: R$ {r2[&#39;ferias_proporcionais&#39;]:.2f}&quot;)
+print(f&quot;1/3 f&eacute;rias: R$ {r2[&#39;um_terco_ferias&#39;]:.2f}&quot;)
+print(f&quot;Indeniza&ccedil;&atilde;o Art. 479: R$ {r2[&#39;indenizacao_art_479_480&#39;]:.2f}&quot;)
+print(f&quot;Total verbas: R$ {r2[&#39;total_verbas&#39;]:.2f}&quot;)
+print(f&quot;FGTS: R$ {r2[&#39;fgts&#39;]:.2f}&quot;)
+print(f&quot;Multa 40% FGTS: R$ {r2[&#39;multa_40_porc_fgts&#39;]:.2f}&quot;)
+print(f&quot;C&oacute;digo eSocial: {r2[&#39;codigo_desligamento_esocial&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: VALIDA&Ccedil;&Atilde;O DE CONTRATO DE APRENDIZAGEM&quot;)
+print(&quot;=&quot; * 80)
+contrato3 = ContratoTrabalho(
+    tipo=&#39;APRENDIZAGEM&#39;,
+    data_inicio=date(2026, 1, 15),
+    data_fim=date(2027, 12, 31),
+    salario_base=Decimal(&#39;1500.00&#39;)
+)
+data_nascimento = date(2009, 5, 10)  # 16 anos em 2026
+r3 = motor.validar_contrato_aprendizagem(contrato3, data_nascimento)
+print(f&quot;Tipo: {contrato3.tipo}&quot;)
+print(f&quot;V&aacute;lido: {r3[&#39;valido&#39;]}&quot;)
+print(f&quot;Idade: {r3[&#39;idade&#39;]} anos&quot;)
+print(f&quot;Dias de contrato: {r3[&#39;dias_contrato&#39;]}&quot;)
+print(f&quot;C&oacute;digo eSocial: {r3[&#39;codigo_esocial&#39;]}&quot;)
+print(f&quot;Al&iacute;quota FGTS: {r3[&#39;aliquota_fgts&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 4: VALIDA&Ccedil;&Atilde;O DE CONTRATO INTERMITENTE&quot;)
+print(&quot;=&quot; * 80)
+contrato4 = ContratoTrabalho(
+    tipo=&#39;INTERMITENTE&#39;,
+    data_inicio=date(2026, 1, 15),
+    salario_hora=Decimal(&#39;15.00&#39;)
+)
+r4 = motor.validar_contrato_intermitente(contrato4)
+print(f&quot;Tipo: {contrato4.tipo}&quot;)
+print(f&quot;V&aacute;lido: {r4[&#39;valido&#39;]}&quot;)
+print(f&quot;Sal&aacute;rio/hora: R$ {r4[&#39;salario_hora&#39;]:.2f}&quot;)
+print(f&quot;C&oacute;digo eSocial: {r4[&#39;codigo_esocial&#39;]}&quot;)
+print(f&quot;Observa&ccedil;&otilde;es:&quot;)
+for obs in r4[&#39;observacoes&#39;]:
+    print(f&quot;  - {obs}&quot;)</code></pre>
+		<p>
+			s</p>
+		<h2>
+			11. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Contrato de experi&ecirc;ncia superior a 90 dias</strong></td>
+					<td>
+						Motor deve validar prazo m&aacute;ximo de 90 dias e prorroga&ccedil;&atilde;o &uacute;nica.</td>
+					<td>
+						Convers&atilde;o autom&aacute;tica em tempo indeterminado; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Contrato tempor&aacute;rio superior a 270 dias</strong></td>
+					<td>
+						Motor deve validar prazo m&aacute;ximo de 180+90 dias.</td>
+					<td>
+						Autua&ccedil;&atilde;o do MTE; convers&atilde;o em tempo indeterminado.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aprendiz fora da faixa et&aacute;ria (14-24 anos)</strong></td>
+					<td>
+						Motor deve validar idade na admiss&atilde;o (exceto PCD).</td>
+					<td>
+						Autua&ccedil;&atilde;o do MTE; nulidade do contrato.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Cota de aprendizagem n&atilde;o cumprida (5-15%)</strong></td>
+					<td>
+						Motor deve calcular cota e alertar sobre d&eacute;ficit.</td>
+					<td>
+						Multa administrativa do MTE; a&ccedil;&atilde;o do MPT.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Rescis&atilde;o antecipada de experi&ecirc;ncia sem indeniza&ccedil;&atilde;o</strong></td>
+					<td>
+						Motor deve calcular indeniza&ccedil;&atilde;o Art. 479/480 CLT automaticamente.</td>
+					<td>
+						Passivo trabalhista; a&ccedil;&atilde;o trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS de aprendiz com al&iacute;quota de 8% (n&atilde;o 2%)</strong></td>
+					<td>
+						Motor deve aplicar al&iacute;quota de 2% para aprendizes.</td>
+					<td>
+						Recolhimento indevido; glosa na compensa&ccedil;&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Contrato intermitente sem valor/hora definido</strong></td>
+					<td>
+						Motor deve exigir cadastro de sal&aacute;rio/hora para intermitentes.</td>
+					<td>
+						Nulidade do contrato; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Multa de 40% FGTS aplicada a intermitente</strong></td>
+					<td>
+						Motor deve aplicar multa de 50% (n&atilde;o 40%) para intermitentes.</td>
+					<td>
+						Pagamento a menor; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>C&oacute;digo eSocial de admiss&atilde;o incorreto</strong></td>
+					<td>
+						Motor deve mapear tipo de contrato para c&oacute;digo eSocial correto (01, 03, 04, 06, 07).</td>
+					<td>
+						Rejei&ccedil;&atilde;o do eSocial; autua&ccedil;&atilde;o da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Prorroga&ccedil;&atilde;o de contrato de experi&ecirc;ncia mais de uma vez</strong></td>
+					<td>
+						Motor deve bloquear segunda prorroga&ccedil;&atilde;o de experi&ecirc;ncia.</td>
+					<td>
+						Convers&atilde;o em tempo indeterminado; passivo trabalhista</td>
+				</tr>
+			</tbody>
+		</table>
+
+
+</div>
+
+{% endblock titudos %}

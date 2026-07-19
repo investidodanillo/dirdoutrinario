@@ -1,0 +1,217 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_3i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_3ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_3iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_3iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			TERMO DE OP&Ccedil;&Atilde;O DE PLANO DE SA&Uacute;DE</h1>
+		<h3>
+			11. S&Iacute;NTESE OPERACIONAL PARA ESCRIT&Oacute;RIOS DE CONTABILIDADE E ERP SAAS</h3>
+		      <hr />
+	  <li><a class="nav-link" href="{% url 'dp:admissao_4_1doc1' %}">TERMO DE ADESÃO, OPÇÃO E AUTORIZAÇÃO DE DESCONTO EM FOLHA DE PAGAMENTO : PLANO DE ASSISTÊNCIA MÉDICA / SAÚDE (Coletivo Empresarial)</a></li>
+	  <li><a class="nav-link" href="{% url 'dp:admissao_4_1doc1' %}">TERMO DE ADESÃO E AUTORIZAÇÃO DE DESCONTO EM FOLHA DE PAGAMENTO: PLANO DE ASSISTÊNCIA ODONTOLÓGICA (Coletivo Empresarial)</a></li>
+
+	  <hr />
+            <p>
+			O Plano de Sa&uacute;de &eacute; um benef&iacute;cio de alto valor percebido, mas cercado de complexidades t&eacute;cnicas que geram autua&ccedil;&otilde;es fiscais e passivos trabalhistas quando mal parametrizado. Os erros mais comuns incluem: <strong>c&aacute;lculo incorreto da base de incid&ecirc;ncia de encargos</strong> (aplicar sobre o valor total em vez de segregar parte patronal vs. empregado), <strong>aus&ecirc;ncia de termo de op&ccedil;&atilde;o assinado</strong> e <strong>desconto de reajuste sem comunica&ccedil;&atilde;o pr&eacute;via</strong>.</p>
+		<p>
+			<strong>Para o ERP SaaS, recomenda-se:</strong></p>
+		<ol>
+			<li>
+				<strong>Cadastro obrigat&oacute;rio de termo:</strong> Bloquear lan&ccedil;amento de desconto sem upload de documento assinado ou aceite digital com timestamp, IP e hash de integridade.</li>
+			<li>
+				<strong>Segrega&ccedil;&atilde;o de custeio:</strong> Motor deve calcular separadamente: parte patronal (incide INSS/FGTS/IRRF) e parte empregado (n&atilde;o incide).</li>
+			<li>
+				<strong>Valida&ccedil;&atilde;o contra CCT:</strong> Integrar regras da Conven&ccedil;&atilde;o Coletiva (obrigatoriedade, limites de desconto) e alertar sobre inconsist&ecirc;ncias.</li>
+			<li>
+				<strong>Gest&atilde;o de dependentes:</strong> Validar CPF e data de nascimento obrigat&oacute;rios; bloquear inclus&atilde;o com dados incompletos.</li>
+			<li>
+				<strong>Alertas de reajuste:</strong> Agendar notifica&ccedil;&atilde;o autom&aacute;tica 30 dias antes do reajuste contratual; exigir confirma&ccedil;&atilde;o de ci&ecirc;ncia do empregado.</li>
+			<li>
+				<strong>Integra&ccedil;&atilde;o com operadoras:</strong> API para sincroniza&ccedil;&atilde;o de carteirinhas, faturamento e cancelamentos com operadoras (Amil, Bradesco Sa&uacute;de, SulAm&eacute;rica, etc.).</li>
+			<li>
+				<strong>eSocial automatizado:</strong> Mapear rubricas 1701/1702/0501 e transmitir eventos S-1200 com informa&ccedil;&otilde;es consistentes de desconto e contrapartida.</li>
+			<li>
+				<strong>Arquivamento com auditoria:</strong> Manter termos por 5 anos com log de acesso, certifica&ccedil;&atilde;o de integridade e n&atilde;o-rep&uacute;dio.</li>
+		</ol>
+		<h3>
+			5.2. Cl&aacute;usula de Perman&ecirc;ncia M&iacute;nima (Modelo)</h3>
+		<pre>
+<code>CL&Aacute;USULA DE PERMAN&Ecirc;NCIA M&Iacute;NIMA
+
+O empregado declara estar ciente de que, ao aderir ao plano odontol&oacute;gico, 
+compromete-se a permanecer no benef&iacute;cio por per&iacute;odo m&iacute;nimo de 12 (doze) meses, 
+contados a partir da data de in&iacute;cio da vig&ecirc;ncia.
+
+Par&aacute;grafo &uacute;nico: O cancelamento antecipado, sem justa causa, implicar&aacute; no 
+pagamento de multa rescis&oacute;ria equivalente a 3 (tr&ecirc;s) mensalidades do plano, 
+a ser descontada em folha de pagamento, nos termos do Art. 462, &sect;1&ordm;, da CLT.</code></pre>
+		<p>
+			&nbsp;</p>
+		<h2>
+			6. CHECKLIST DE CONFORMIDADE PARA ERP/COMPLIANCE</h2>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Termo sem assinatura v&aacute;lida</td>
+					<td>
+						Bloquear lan&ccedil;amento de desconto sem upload de documento assinado ou aceite digital com timestamp e IP.</td>
+					<td>
+						Desconto considerado indevido; devolu&ccedil;&atilde;o em dobro (Art. 462, CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						C&aacute;lculo de encargos sobre valor incorreto</td>
+					<td>
+						Motor deve segregar: parte patronal (incide encargos) vs. parte empregado (n&atilde;o incide).</td>
+					<td>
+						Glosa fiscal de INSS/FGTS; multa de 75% a 225% por sonega&ccedil;&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						Desconto superior ao limite da CCT</td>
+					<td>
+						Integrar valores m&aacute;ximos da Conven&ccedil;&atilde;o Coletiva; validar no c&aacute;lculo e alertar antes do processamento.</td>
+					<td>
+						A&ccedil;&atilde;o sindical; devolu&ccedil;&atilde;o de valores descontados a maior.</td>
+				</tr>
+				<tr>
+					<td>
+						Dependente inclu&iacute;do sem dados completos</td>
+					<td>
+						Validar CPF e data de nascimento obrigat&oacute;rios para dependentes; bloquear cadastro incompleto.</td>
+					<td>
+						Impossibilidade de emiss&atilde;o de carteirinha; reclama&ccedil;&atilde;o do empregado; custo operacional.</td>
+				</tr>
+				<tr>
+					<td>
+						Recusa de plano obrigat&oacute;rio por CCT</td>
+					<td>
+						Alertar se CCT torna plano obrigat&oacute;rio e empregado opta por recusa; exigir justificativa documentada.</td>
+					<td>
+						Autua&ccedil;&atilde;o do MTE; a&ccedil;&atilde;o trabalhista por descumprimento de norma coletiva.</td>
+				</tr>
+				<tr>
+					<td>
+						Reajuste anual n&atilde;o comunicado com anteced&ecirc;ncia</td>
+					<td>
+						Agendar alerta autom&aacute;tico 30 dias antes do reajuste contratual; exigir confirma&ccedil;&atilde;o de ci&ecirc;ncia do empregado.</td>
+					<td>
+						Desconto de valor reajustado sem autoriza&ccedil;&atilde;o; passivo por desconto indevido.</td>
+				</tr>
+				<tr>
+					<td>
+						Aus&ecirc;ncia de arquivamento com integridade</td>
+					<td>
+						Armazenar termo com hash SHA-256, log de acesso e certifica&ccedil;&atilde;o de n&atilde;o-rep&uacute;dio.</td>
+					<td>
+						&Ocirc;nus da prova invertido; empresa perde a&ccedil;&atilde;o trabalhista por falta de documento v&aacute;lido.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			7. INTEGRA&Ccedil;&Atilde;O COM ESOCIAL E ROTINAS DE FOLHA</h2>
+		<h3>
+			7.1. Mapeamento para o eSocial</h3>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Evento eSocial</th>
+					<th>
+						Campo Relacionado</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>S-2200 (Cadastramento Inicial)</strong></td>
+					<td>
+						infoRegimeTrab / infoVinculo</td>
+					<td>
+						Vincular benef&iacute;cio ao regime de trabalho; informar operadora e n&ordm; da carteirinha se dispon&iacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-1200 (Remunera&ccedil;&atilde;o)</strong></td>
+					<td>
+						ideEstabLot / remunera&ccedil;&atilde;o / outrosVencimentos</td>
+					<td>
+						Informar rubrica de desconto (empregado) e rubrica de contrapartida patronal com c&oacute;digos espec&iacute;ficos.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2299 (Desligamento)</strong></td>
+					<td>
+						infoDeslig / verbasRescis&oacute;rias</td>
+					<td>
+						Calcular desconto proporcional de plano de sa&uacute;de no m&ecirc;s da rescis&atilde;o, se aplic&aacute;vel.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			7.2. Rubricas Sugeridas para a Folha de Pagamento</h3>
+		<pre>
+<code># Exemplo de configura&ccedil;&atilde;o de rubricas no ERP
+rubricas_plano_saude = {
+    &quot;DESC_PLANO_TITULAR&quot;: {
+        &quot;codigo&quot;: &quot;1701&quot;,
+        &quot;descricao&quot;: &quot;Desconto Plano de Sa&uacute;de - Titular&quot;,
+        &quot;tipo&quot;: &quot;DESCONTO&quot;,
+        &quot;natureza&quot;: &quot;INDENIZATORIO_EMPREGADO&quot;,
+        &quot;incide_inss&quot;: False,
+        &quot;incide_fgts&quot;: False,
+        &quot;incide_irrf&quot;: False,
+        &quot;requer_autorizacao&quot;: True
+    },
+    &quot;DESC_PLANO_DEPENDENTE&quot;: {
+        &quot;codigo&quot;: &quot;1702&quot;,
+        &quot;descricao&quot;: &quot;Desconto Plano de Sa&uacute;de - Dependente&quot;,
+        &quot;tipo&quot;: &quot;DESCONTO&quot;,
+        &quot;natureza&quot;: &quot;INDENIZATORIO_EMPREGADO&quot;,
+        &quot;incide_inss&quot;: False,
+        &quot;incide_fgts&quot;: False,
+        &quot;incide_irrf&quot;: False,
+        &quot;requer_autorizacao&quot;: True
+    },
+    &quot;BENEF_PLANO_PATRONAL&quot;: {
+        &quot;codigo&quot;: &quot;0501&quot;,
+        &quot;descricao&quot;: &quot;Contrapartida Patronal - Plano de Sa&uacute;de&quot;,
+        &quot;tipo&quot;: &quot;PROVENTO_INTEGRAL&quot;,
+        &quot;natureza&quot;: &quot;SALARIAL&quot;,
+        &quot;incide_inss&quot;: True,
+        &quot;incide_fgts&quot;: True,
+        &quot;incide_irrf&quot;: True,
+        &quot;exclusao_dirpf&quot;: True  # Pode ser exclu&iacute;do na declara&ccedil;&atilde;o anual do empregado
+    }
+}</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,378 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			Solicita&ccedil;&atilde;o de Vale-Transporte (Lei n&ordm; 7.418/85):</h1>
+		<h4>
+			Regras de Desconto (6%), Ren&uacute;ncia Formal, Veda&ccedil;&atilde;o de Substitui&ccedil;&atilde;o em Dinheiro e Motor de Gest&atilde;o para ERP SaaS</h4>
+		<p>
+			Para o ERP SaaS, o motor deve calcular automaticamente o desconto legal (m&aacute;ximo 6% sobre o sal&aacute;rio b&aacute;sico), comparar com o custo real das passagens e bloquear qualquer tentativa de substitui&ccedil;&atilde;o do VT por vale-combust&iacute;vel ou dinheiro &mdash; pr&aacute;tica que gera nulidade e integra&ccedil;&atilde;o salarial. Al&eacute;m disso, o sistema deve controlar a renova&ccedil;&atilde;o anual e alertar sobre mudan&ccedil;as de endere&ccedil;o ou trajeto.</p>
+		<p>
+			O ERP deve calcular o desconto de 6% <strong>exclusivamente sobre o sal&aacute;rio-base</strong>, e n&atilde;o sobre a remunera&ccedil;&atilde;o total da folha.</p>
+		<p>
+			<strong>Para o ERP SaaS, recomenda-se:</strong></p>
+		<ol>
+			<li>
+				<strong>C&aacute;lculo preciso:</strong> Aplicar 6% <strong>apenas sobre o sal&aacute;rio-base</strong>, limitando o desconto ao custo real quando este for menor.</li>
+			<li>
+				<strong>Obrigatoriedade do formul&aacute;rio:</strong> Exigir upload da solicita&ccedil;&atilde;o/ren&uacute;ncia assinada antes de cadastrar o empregado na folha.</li>
+			<li>
+				<strong>Renova&ccedil;&atilde;o anual autom&aacute;tica:</strong> Alerta em janeiro para revalida&ccedil;&atilde;o das solicita&ccedil;&otilde;es.</li>
+			<li>
+				<strong>Bloqueio de substitui&ccedil;&atilde;o ilegal:</strong> Nunca permitir VT em dinheiro ou vale-combust&iacute;vel.</li>
+			<li>
+				<strong>Integra&ccedil;&atilde;o com operadoras:</strong> API com RioCard, Bilhete &Uacute;nico, SPTrans, etc. para cr&eacute;dito autom&aacute;tico nos cart&otilde;es.</li>
+			<li>
+				<strong>Controle de teletrabalho:</strong> Suspender VT nos dias remotos.</li>
+			<li>
+				<strong>Gest&atilde;o de irregularidades:</strong> Workflow de advert&ecirc;ncia &rarr; suspens&atilde;o &rarr; justa causa em caso de uso indevido.</li>
+			<li>
+				<strong>Arquivamento digital:</strong> Manter documentos por 5 anos com log de auditoria.</li>
+		</ol>
+		<p>
+			<strong>O sistema deve:</strong></p>
+		<ul>
+			<li>
+				(i) calcula automaticamente o desconto legal,</li>
+			<li>
+				(ii) exige upload de formul&aacute;rios assinados,</li>
+			<li>
+				(iii) alerta sobre renova&ccedil;&otilde;es e mudan&ccedil;as de endere&ccedil;o, e</li>
+			<li>
+				(iv) integra-se com as operadoras de transporte, transforma o contador em um verdadeiro <strong>arquiteto de conformidade trabalhista</strong>.</li>
+		</ul>
+		<h2>
+			Motor de Gest&atilde;o do Vale-Transporte para ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que calcula o desconto legal, compara com o custo real, valida a elegibilidade e alerta sobre riscos de compliance.</p>
+		<pre>
+<code># Motor de Gest&atilde;o de Vale-Transporte para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass, field
+from datetime import date
+from typing import List, Optional
+from enum import Enum
+
+class StatusVT(Enum):
+    OPTANTE = &quot;optante&quot;
+    RENUNCIA = &quot;renuncia&quot;
+    VEICULO_PROPRIO = &quot;veiculo_proprio&quot;
+
+@dataclass
+class LinhaTransporte:
+    &quot;&quot;&quot;Estrutura de uma linha de transporte utilizada pelo empregado.&quot;&quot;&quot;
+    empresa: str
+    numero_linha: str
+    tarifa: Decimal
+    passagens_diarias: int = 2  # ida + volta
+
+@dataclass
+class SolicitacaoVT:
+    &quot;&quot;&quot;Estrutura da solicita&ccedil;&atilde;o de VT do empregado.&quot;&quot;&quot;
+    cpf: str
+    nome: str
+    salario_basico: Decimal
+    endereco_residencial: str
+    endereco_trabalho: str
+    linhas: List[LinhaTransporte] = field(default_factory=list)
+    status: StatusVT = StatusVT.OPTANTE
+    data_solicitacao: date = None
+    data_renovacao: Optional[date] = None
+    tem_renuncia_formal: bool = False
+
+class MotorValeTransporte_2026:
+    &quot;&quot;&quot;Motor de c&aacute;lculo e valida&ccedil;&atilde;o do Vale-Transporte.&quot;&quot;&quot;
+    
+    def __init__(self):
+        self.percentual_desconto_maximo = Decimal(&#39;0.06&#39;)  # 6%
+        self.validade_solicitacao_dias = 365  # Renova&ccedil;&atilde;o anual
+    
+    # ============================================================
+    # 1. C&Aacute;LCULO DO VT (Desconto vs. Custo Real)
+    # ============================================================
+    
+    def calcular_vt(self, solicitacao: SolicitacaoVT, dias_trabalhados_mes: int = 22) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula o valor do VT, o desconto do empregado e o custo para a empresa.
+        &quot;&quot;&quot;
+        if solicitacao.status != StatusVT.OPTANTE:
+            return {
+                &quot;status&quot;: &quot;SEM_VT&quot;,
+                &quot;motivo&quot;: f&quot;Empregado optou por {solicitacao.status.value}.&quot;,
+                &quot;valor_desconto_empregado&quot;: 0.0,
+                &quot;custo_empresa&quot;: 0.0,
+                &quot;valor_total_passagens&quot;: 0.0
+            }
+        
+        salario_basico = Decimal(str(solicitacao.salario_basico))
+        
+        # 1. Calcular desconto m&aacute;ximo (6% do sal&aacute;rio b&aacute;sico)
+        desconto_maximo = salario_basico * self.percentual_desconto_maximo
+        
+        # 2. Calcular custo real das passagens no m&ecirc;s
+        custo_diario = Decimal(&#39;0&#39;)
+        detalhes_linhas = []
+        for linha in solicitacao.linhas:
+            custo_linha_diario = linha.tarifa * Decimal(str(linha.passagens_diarias))
+            custo_linha_mensal = custo_linha_diario * Decimal(str(dias_trabalhados_mes))
+            custo_diario += custo_linha_diario
+            detalhes_linhas.append({
+                &quot;empresa&quot;: linha.empresa,
+                &quot;linha&quot;: linha.numero_linha,
+                &quot;tarifa&quot;: float(linha.tarifa),
+                &quot;passagens_diarias&quot;: linha.passagens_diarias,
+                &quot;custo_mensal&quot;: float(custo_linha_mensal.quantize(Decimal(&#39;0.01&#39;)))
+            })
+        
+        custo_mensal_passagens = custo_diario * Decimal(str(dias_trabalhados_mes))
+        
+        # 3. Aplicar a regra legal
+        if custo_mensal_passagens &lt;= desconto_maximo:
+            # Empregado paga apenas o custo real (n&atilde;o pode descontar mais que o custo)
+            desconto_efetivo = custo_mensal_passagens
+            custo_empresa = Decimal(&#39;0&#39;)
+            observacao = &quot;Custo das passagens &eacute; menor que 6% do sal&aacute;rio. Desconto limitado ao custo real.&quot;
+        else:
+            # Empregado paga 6%, empresa arca com o excedente
+            desconto_efetivo = desconto_maximo
+            custo_empresa = custo_mensal_passagens - desconto_maximo
+            observacao = &quot;Empresa arca com o valor que exceder 6% do sal&aacute;rio b&aacute;sico.&quot;
+        
+        return {
+            &quot;status&quot;: &quot;VT_CALCULADO&quot;,
+            &quot;salario_basico&quot;: float(salario_basico),
+            &quot;dias_trabalhados&quot;: dias_trabalhados_mes,
+            &quot;desconto_maximo_6_porc&quot;: float(desconto_maximo.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;custo_total_passagens&quot;: float(custo_mensal_passagens.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;desconto_efetivo_empregado&quot;: float(desconto_efetivo.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;custo_empresa&quot;: float(custo_empresa.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;detalhes_linhas&quot;: detalhes_linhas,
+            &quot;percentual_real_desconto&quot;: float((desconto_efetivo / salario_basico * 100).quantize(Decimal(&#39;0.01&#39;))) if salario_basico &gt; 0 else 0.0,
+            &quot;observacao&quot;: observacao
+        }
+    
+    # ============================================================
+    # 2. VALIDA&Ccedil;&Atilde;O DE COMPLIANCE (REN&Uacute;NCIA E DOCUMENTA&Ccedil;&Atilde;O)
+    # ============================================================
+    
+    def validar_compliance(self, solicitacao: SolicitacaoVT, data_referencia: date = None) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se a solicita&ccedil;&atilde;o est&aacute; em conformidade com a Lei 7.418/85.
+        &quot;&quot;&quot;
+        if data_referencia is None:
+            data_referencia = date.today()
+            
+        erros_criticos = []
+        alertas = []
+        
+        # 1. Valida&ccedil;&atilde;o de ren&uacute;ncia formal
+        if solicitacao.status == StatusVT.RENUNCIA and not solicitacao.tem_renuncia_formal:
+            erros_criticos.append(
+                &quot;CR&Iacute;TICO: Empregado renunciou ao VT, mas n&atilde;o h&aacute; formul&aacute;rio de ren&uacute;ncia assinado. &quot;
+                &quot;Risco de condena&ccedil;&atilde;o ao pagamento retroativo em dinheiro.&quot;
+            )
+        
+        # 2. Valida&ccedil;&atilde;o de trajeto (optante)
+        if solicitacao.status == StatusVT.OPTANTE:
+            if not solicitacao.linhas:
+                erros_criticos.append(&quot;CR&Iacute;TICO: Optante pelo VT sem linhas de transporte cadastradas.&quot;)
+            if not solicitacao.endereco_residencial or not solicitacao.endereco_trabalho:
+                erros_criticos.append(&quot;CR&Iacute;TICO: Endere&ccedil;os residencial ou de trabalho ausentes.&quot;)
+        
+        # 3. Validade da solicita&ccedil;&atilde;o (renova&ccedil;&atilde;o anual)
+        if solicitacao.data_renovacao:
+            dias_desde_renovacao = (data_referencia - solicitacao.data_renovacao).days
+            if dias_desde_renovacao &gt; self.validade_solicitacao_dias:
+                alertas.append(
+                    f&quot;ALERTA: Solicita&ccedil;&atilde;o de VT vencida h&aacute; {dias_desde_renovacao - 365} dias. &quot;
+                    &quot;Solicitar renova&ccedil;&atilde;o anual.&quot;
+                )
+            elif dias_desde_renovacao &gt; (self.validade_solicitacao_dias - 30):
+                alertas.append(
+                    f&quot;ALERTA: Solicita&ccedil;&atilde;o de VT vence em {self.validade_solicitacao_dias - dias_desde_renovacao} dias. &quot;
+                    &quot;Planejar renova&ccedil;&atilde;o.&quot;
+                )
+        
+        # 4. Verificar sal&aacute;rio b&aacute;sico zerado ou negativo
+        if solicitacao.salario_basico &lt;= 0:
+            erros_criticos.append(&quot;CR&Iacute;TICO: Sal&aacute;rio b&aacute;sico inv&aacute;lido (&lt;= 0). Imposs&iacute;vel calcular VT.&quot;)
+        
+        status = &quot;CONFORME&quot; if not erros_criticos else &quot;RISCO_DE_AUTUA&Ccedil;&Atilde;O&quot;
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;cpf&quot;: solicitacao.cpf,
+            &quot;nome&quot;: solicitacao.nome,
+            &quot;status_vt&quot;: solicitacao.status.value,
+            &quot;erros_criticos&quot;: erros_criticos,
+            &quot;alertas&quot;: alertas,
+            &quot;fundamento&quot;: &quot;Lei 7.418/85 + Decreto 95.247/87&quot;
+        }
+    
+    # ============================================================
+    # 3. SIMULADOR: VALE A PENA O VT PARA O EMPREGADO?
+    # ============================================================
+    
+    def simular_vantagem_vt(self, salario_basico: Decimal, 
+                             custo_mensal_transporte: Decimal) -&gt; dict:
+        &quot;&quot;&quot;
+        Compara o custo do VT com outras alternativas (ex: ve&iacute;culo pr&oacute;prio).
+        &quot;&quot;&quot;
+        salario = Decimal(str(salario_basico))
+        custo_transporte = Decimal(str(custo_mensal_transporte))
+        
+        desconto_maximo = salario * self.percentual_desconto_maximo
+        
+        # Cen&aacute;rio 1: VT
+        if custo_transporte &lt;= desconto_maximo:
+            custo_efetivo_empregado_vt = custo_transporte
+            empresa_paga_vt = Decimal(&#39;0&#39;)
+        else:
+            custo_efetivo_empregado_vt = desconto_maximo
+            empresa_paga_vt = custo_transporte - desconto_maximo
+        
+        economia_vs_custo_cheio = custo_transporte - custo_efetivo_empregado_vt
+        
+        return {
+            &quot;salario_basico&quot;: float(salario),
+            &quot;custo_mensal_transporte&quot;: float(custo_transporte),
+            &quot;desconto_maximo_6_porc&quot;: float(desconto_maximo.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;cenarios&quot;: {
+                &quot;vt&quot;: {
+                    &quot;custo_efetivo_empregado&quot;: float(custo_efetivo_empregado_vt.quantize(Decimal(&#39;0.01&#39;))),
+                    &quot;empresa_paga&quot;: float(empresa_paga_vt.quantize(Decimal(&#39;0.01&#39;))),
+                    &quot;economia_empregado&quot;: float(economia_vs_custo_cheio.quantize(Decimal(&#39;0.01&#39;)))
+                }
+            },
+            &quot;recomendacao&quot;: &quot;VT &Eacute; VANTAJOSO&quot; if economia_vs_custo_cheio &gt; 0 else &quot;VT N&Atilde;O OFERECE VANTAGEM&quot;,
+            &quot;observacao&quot;: &quot;O VT sempre ser&aacute; vantajoso, pois o empregado paga no m&aacute;ximo 6% do sal&aacute;rio.&quot;
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorValeTransporte_2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;TESTE 1: C&Aacute;LCULO DO VT (Custo &gt; 6% do sal&aacute;rio)&quot;)
+print(&quot;=&quot; * 80)
+# Sal&aacute;rio R$ 2.000,00; 22 dias; 2 passagens/dia de R$ 5,00 cada = R$ 220,00/m&ecirc;s
+# 6% de 2.000 = R$ 120,00
+# Empresa paga: 220 - 120 = R$ 100,00
+solicitacao1 = SolicitacaoVT(
+    cpf=&quot;12345678900&quot;,
+    nome=&quot;Jo&atilde;o Silva&quot;,
+    salario_basico=Decimal(&#39;2000.00&#39;),
+    endereco_residencial=&quot;Rua A, 100&quot;,
+    endereco_trabalho=&quot;Av. B, 500&quot;,
+    status=StatusVT.OPTANTE,
+    linhas=[
+        LinhaTransporte(empresa=&quot;Empresa Municipal&quot;, numero_linha=&quot;501&quot;, tarifa=Decimal(&#39;5.00&#39;))
+    ],
+    data_renovacao=date(2026, 1, 10)
+)
+calc1 = motor.calcular_vt(solicitacao1, dias_trabalhados_mes=22)
+print(f&quot;Sal&aacute;rio b&aacute;sico: R$ {calc1[&#39;salario_basico&#39;]:.2f}&quot;)
+print(f&quot;Desconto m&aacute;ximo (6%): R$ {calc1[&#39;desconto_maximo_6_porc&#39;]:.2f}&quot;)
+print(f&quot;Custo total das passagens: R$ {calc1[&#39;custo_total_passagens&#39;]:.2f}&quot;)
+print(f&quot;Desconto efetivo do empregado: R$ {calc1[&#39;desconto_efetivo_empregado&#39;]:.2f}&quot;)
+print(f&quot;Percentual real descontado: {calc1[&#39;percentual_real_desconto&#39;]:.2f}%&quot;)
+print(f&quot;Custo para a empresa: R$ {calc1[&#39;custo_empresa&#39;]:.2f}&quot;)
+print(f&quot;Observa&ccedil;&atilde;o: {calc1[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 2: C&Aacute;LCULO DO VT (Custo &lt; 6% do sal&aacute;rio)&quot;)
+print(&quot;=&quot; * 80)
+# Sal&aacute;rio R$ 5.000,00; 22 dias; 2 passagens/dia de R$ 4,50 = R$ 198,00/m&ecirc;s
+# 6% de 5.000 = R$ 300,00
+# Como 198 &lt; 300, desconto = 198 (empregado paga s&oacute; o que gasta)
+solicitacao2 = SolicitacaoVT(
+    cpf=&quot;98765432100&quot;,
+    nome=&quot;Maria Santos&quot;,
+    salario_basico=Decimal(&#39;5000.00&#39;),
+    endereco_residencial=&quot;Rua C, 200&quot;,
+    endereco_trabalho=&quot;Av. D, 800&quot;,
+    status=StatusVT.OPTANTE,
+    linhas=[
+        LinhaTransporte(empresa=&quot;Empresa Intermunicipal&quot;, numero_linha=&quot;101&quot;, tarifa=Decimal(&#39;4.50&#39;))
+    ],
+    data_renovacao=date(2026, 1, 15)
+)
+calc2 = motor.calcular_vt(solicitacao2, dias_trabalhados_mes=22)
+print(f&quot;Sal&aacute;rio b&aacute;sico: R$ {calc2[&#39;salario_basico&#39;]:.2f}&quot;)
+print(f&quot;Desconto m&aacute;ximo (6%): R$ {calc2[&#39;desconto_maximo_6_porc&#39;]:.2f}&quot;)
+print(f&quot;Custo total das passagens: R$ {calc2[&#39;custo_total_passagens&#39;]:.2f}&quot;)
+print(f&quot;Desconto efetivo do empregado: R$ {calc2[&#39;desconto_efetivo_empregado&#39;]:.2f}&quot;)
+print(f&quot;Percentual real descontado: {calc2[&#39;percentual_real_desconto&#39;]:.2f}%&quot;)
+print(f&quot;Custo para a empresa: R$ {calc2[&#39;custo_empresa&#39;]:.2f}&quot;)
+print(f&quot;Observa&ccedil;&atilde;o: {calc2[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 3: VALIDA&Ccedil;&Atilde;O DE COMPLIANCE (REN&Uacute;NCIA SEM FORMUL&Aacute;RIO)&quot;)
+print(&quot;=&quot; * 80)
+solicitacao3 = SolicitacaoVT(
+    cpf=&quot;55555555555&quot;,
+    nome=&quot;Pedro Teste&quot;,
+    salario_basico=Decimal(&#39;3000.00&#39;),
+    endereco_residencial=&quot;Rua E, 300&quot;,
+    endereco_trabalho=&quot;Av. F, 1000&quot;,
+    status=StatusVT.RENUNCIA,
+    tem_renuncia_formal=False  # PROBLEMA!
+)
+comp3 = motor.validar_compliance(solicitacao3, date(2026, 7, 2))
+print(f&quot;Status: {comp3[&#39;status&#39;]}&quot;)
+for erro in comp3[&#39;erros_criticos&#39;]:
+    print(f&quot;  ⚠️ {erro}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 4: VALIDA&Ccedil;&Atilde;O DE COMPLIANCE (RENOVA&Ccedil;&Atilde;O VENCIDA)&quot;)
+print(&quot;=&quot; * 80)
+solicitacao4 = SolicitacaoVT(
+    cpf=&quot;11111111111&quot;,
+    nome=&quot;Ana Clara&quot;,
+    salario_basico=Decimal(&#39;2500.00&#39;),
+    endereco_residencial=&quot;Rua G, 400&quot;,
+    endereco_trabalho=&quot;Av. H, 1200&quot;,
+    status=StatusVT.OPTANTE,
+    linhas=[LinhaTransporte(empresa=&quot;Municipal&quot;, numero_linha=&quot;301&quot;, tarifa=Decimal(&#39;5.50&#39;))],
+    data_renovacao=date(2024, 6, 1)  # Vencida h&aacute; mais de 1 ano
+)
+comp4 = motor.validar_compliance(solicitacao4, date(2026, 7, 2))
+print(f&quot;Status: {comp4[&#39;status&#39;]}&quot;)
+for alerta in comp4[&#39;alertas&#39;]:
+    print(f&quot;  🔔 {alerta}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 5: SIMULADOR - VALE A PENA O VT?&quot;)
+print(&quot;=&quot; * 80)
+sim = motor.simular_vantagem_vt(
+    salario_basico=Decimal(&#39;2500.00&#39;),
+    custo_mensal_transporte=Decimal(&#39;350.00&#39;)
+)
+print(f&quot;Sal&aacute;rio b&aacute;sico: R$ {sim[&#39;salario_basico&#39;]:.2f}&quot;)
+print(f&quot;Custo mensal do transporte: R$ {sim[&#39;custo_mensal_transporte&#39;]:.2f}&quot;)
+print(f&quot;Desconto m&aacute;ximo legal (6%): R$ {sim[&#39;desconto_maximo_6_porc&#39;]:.2f}&quot;)
+print(f&quot;Custo efetivo do empregado (VT): R$ {sim[&#39;cenarios&#39;][&#39;vt&#39;][&#39;custo_efetivo_empregado&#39;]:.2f}&quot;)
+print(f&quot;Empresa paga: R$ {sim[&#39;cenarios&#39;][&#39;vt&#39;][&#39;empresa_paga&#39;]:.2f}&quot;)
+print(f&quot;Economia do empregado: R$ {sim[&#39;cenarios&#39;][&#39;vt&#39;][&#39;economia_empregado&#39;]:.2f}&quot;)
+print(f&quot;Recomenda&ccedil;&atilde;o: {sim[&#39;recomendacao&#39;]}&quot;)</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

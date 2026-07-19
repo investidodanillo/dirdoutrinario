@@ -1,0 +1,1585 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_4iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h2>
+			7 Piso Salarial, Sal&aacute;rio Normativo e Teto de Contribui&ccedil;&atilde;o</h2>
+		<h2>
+			74. Como o ERP SaaS Deve Automatizar a Consulta e Aplica&ccedil;&atilde;o do Piso</h2>
+		<p>
+			Manter uma tabela de pisos atualizada manualmente &eacute; imposs&iacute;vel para um escrit&oacute;rio de contabilidade que atende dezenas de categorias. O seu ERP deve prever as seguintes arquiteturas:</p>
+		<ol>
+			<li>
+				<strong>M&oacute;dulo de &quot;Intelig&ecirc;ncia Coletiva&quot;:</strong> O sistema deve permitir a importa&ccedil;&atilde;o (via API, scraping autorizado ou upload de PDF/CSV) das CCTs. O contador extrai o valor do piso e o sistema o vincula ao <strong>CBO (Classifica&ccedil;&atilde;o Brasileira de Ocupa&ccedil;&otilde;es)</strong> e ao <strong>C&oacute;digo de Sindicato</strong> do eSocial.</li>
+			<li>
+				<strong>Motor de Valida&ccedil;&atilde;o de Admiss&atilde;o (S-2200):</strong> No momento em que o DP cadastra a admiss&atilde;o de um novo empregado, o ERP cruza o CBO informado com a base de dados do sindicato. Se o sal&aacute;rio digitado for inferior ao piso vigente, o sistema exibe um <em>pop-up</em> de alerta: <em>&quot;Aten&ccedil;&atilde;o: O sal&aacute;rio informado &eacute; inferior ao Piso Normativo da CCT vigente (Sindicato X). Deseja ajustar ou justificar (ex: contrato de aprendizagem)?&quot;</em></li>
+			<li>
+				<strong>Base de Dados de Pisos Estaduais e Federais:</strong> O ERP deve ter uma tabela de dom&iacute;nio (tabela de par&acirc;metros globais) com o Sal&aacute;rio M&iacute;nimo Nacional, o Teto do INSS e os Pisos Estaduais (ex: SP, RJ, PR) e Federais (Enfermagem, Magist&eacute;rio), atualizados via API de portais governamentais ou alertas manuais do desenvolvedor.</li>
+			<li>
+				<strong>Alerta de Vig&ecirc;ncia:</strong> As CCTs possuem datas de expira&ccedil;&atilde;o. O ERP deve alertar o contador 60 dias antes do &quot;M&ecirc;s da Data-Base&quot; para que ele inicie a negocia&ccedil;&atilde;o ou aguarde a publica&ccedil;&atilde;o do novo acordo, evitando o processamento da folha com valores defasados.</li>
+		</ol>
+		<p>O Departamento Pessoal deve manter um módulo de "Gestão de Normas Coletivas" no ERP, pois o descumprimento da data da CCT gera multas específicas previstas no instrumento normativo, além dos riscos gerais da CLT.
+
+</p>
+		<h2>
+			7.4. S&iacute;ntese e Recomenda&ccedil;&otilde;es Estrat&eacute;gicas</h2>
+		<p>
+			O Piso Salarial &eacute; o alicerce da remunera&ccedil;&atilde;o. Ele n&atilde;o &eacute; apenas um n&uacute;mero para preencher a CTPS; &eacute; a fronteira entre a legalidade e o passivo trabalhista, entre a economia tribut&aacute;ria (Fator R) e a sonega&ccedil;&atilde;o, entre a isonomia e a discrimina&ccedil;&atilde;o.</p>
+		<p>
+			<strong>Checklist para a Equipe de Desenvolvimento do ERP:</strong></p>
+		<ul>
+			<li>
+				Garantir que o campo <code>vrSalFx</code> (Valor do Sal&aacute;rio Fixo) do eSocial seja validado contra o Piso Normativo antes da gera&ccedil;&atilde;o do XML.</li>
+			<li>
+				Implementar a l&oacute;gica do <strong>Fator R</strong> no dashboard do cliente, mostrando em tempo real quanto falta em folha de pagamento (baseada nos pisos das categorias contratadas) para a empresa migrar do Anexo V para o Anexo III do Simples Nacional.</li>
+			<li>
+				Criar uma &quot;trava&quot; de Teto do INSS apenas nos c&aacute;lculos de reten&ccedil;&atilde;o previdenci&aacute;ria e benef&iacute;cios, mas <em>jamais</em> no c&aacute;lculo do FGTS ou nas bases de c&aacute;lculo de impostos sobre a receita.</li>
+			<li>
+				Desenvolver um m&oacute;dulo de gest&atilde;o de CBOs vinculados a Sindicatos, pois &eacute; atrav&eacute;s dessa rela&ccedil;&atilde;o que o sistema saber&aacute; qual piso aplicar automaticamente.</li>
+		</ul>
+		<p>
+			Estou &agrave; inteira disposi&ccedil;&atilde;o para detalhar a estrutura do banco de dados (Python/Django/PostgreSQL) necess&aacute;ria para suportar essa l&oacute;gica de valida&ccedil;&atilde;o de Pisos Salarias e Fator R, ou para dissecar a jurisprud&ecirc;ncia recente do STF sobre a efic&aacute;cia das leis estaduais de piso salarial frente &agrave; Reforma Trabalhista.</p>
+		<p>
+			&nbsp;</p>
+		<h3>
+			7.4. Motor de Valida&ccedil;&atilde;o de Piso Salarial (Python/Django)</h3>
+		<h3>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que valida hierarquicamente o piso salarial, aplica o c&oacute;digo [338] automaticamente e calcula proporcionalidade em admiss&otilde;es/rescis&otilde;es.</h3>
+		<pre>
+<code># Motor Completo de Valida&ccedil;&atilde;o de Piso Salarial para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import List, Dict, Optional
+from datetime import date
+
+@dataclass
+class PisoSalarial:
+    &quot;&quot;&quot;Estrutura para representar um piso salarial.&quot;&quot;&quot;
+    tipo: str  # &#39;CCT&#39;, &#39;ESTADUAL&#39;, &#39;MINIMO_NACIONAL&#39;, &#39;PROFISSIONAL&#39;
+    valor: Decimal
+    vigencia_inicio: date
+    vigencia_fim: Optional[date] = None
+    categoria: str = &#39;&#39;  # Ex: &#39;Com&eacute;rcio&#39;, &#39;Engenharia&#39;
+    uf: str = &#39;&#39;  # Ex: &#39;SP&#39;, &#39;RJ&#39;
+    municipio: str = &#39;&#39;
+    cnae: str = &#39;&#39;
+    fonte: str = &#39;&#39;  # Ex: &#39;CCT Com&eacute;rcio SP 2025/2026&#39;, &#39;Lei Estadual 12345&#39;
+
+@dataclass
+class Empregado:
+    &quot;&quot;&quot;Estrutura de dados do empregado.&quot;&quot;&quot;
+    nome: str
+    salario_contratual: Decimal
+    categoria_profissional: str
+    cnae_empresa: str
+    uf: str
+    municipio: str
+    data_admissao: date
+    dias_mes: int = 30
+    dias_trabalhados: int = 30
+    total_rendimentos: Decimal = Decimal(&#39;0&#39;)
+
+class MotorPisoSalarial:
+    &quot;&quot;&quot;
+    Motor completo para valida&ccedil;&atilde;o e aplica&ccedil;&atilde;o de piso salarial.
+    Implementa a hierarquia: CCT &gt; Estadual &gt; M&iacute;nimo Nacional.
+    &quot;&quot;&quot;
+    
+    def __init__(self, salario_minimo_nacional: Decimal = Decimal(&#39;1621.00&#39;)):
+        self.salario_minimo = salario_minimo_nacional
+        # Base de dados de pisos (em produ&ccedil;&atilde;o, viria do banco de dados)
+        self.pisos_cadastrados: List[PisoSalarial] = []
+    
+    def cadastrar_piso(self, piso: PisoSalarial):
+        &quot;&quot;&quot;Cadastra um novo piso salarial na base.&quot;&quot;&quot;
+        self.pisos_cadastrados.append(piso)
+    
+    def buscar_piso_aplicavel(self, empregado: Empregado, data_referencia: date) -&gt; PisoSalarial:
+        &quot;&quot;&quot;
+        Busca o piso salarial aplic&aacute;vel ao empregado, seguindo a hierarquia:
+        1. Piso da Categoria (CCT/ACT)
+        2. Piso Estadual
+        3. Sal&aacute;rio M&iacute;nimo Nacional
+        &quot;&quot;&quot;
+        # 1. Buscar piso da categoria (CCT)
+        pisos_cct = [
+            p for p in self.pisos_cadastrados
+            if p.tipo == &#39;CCT&#39;
+            and p.categoria.upper() == empregado.categoria_profissional.upper()
+            and p.uf.upper() == empregado.uf.upper()
+            and (p.municipio == &#39;&#39; or p.municipio.upper() == empregado.municipio.upper())
+            and p.vigencia_inicio &lt;= data_referencia
+            and (p.vigencia_fim is None or p.vigencia_fim &gt;= data_referencia)
+        ]
+        
+        if pisos_cct:
+            # Retorna o piso mais recente
+            piso_cct = max(pisos_cct, key=lambda p: p.vigencia_inicio)
+            # Validar se n&atilde;o &eacute; inferior ao sal&aacute;rio m&iacute;nimo
+            if piso_cct.valor &gt;= self.salario_minimo:
+                return piso_cct
+        
+        # 2. Buscar piso estadual
+        pisos_estaduais = [
+            p for p in self.pisos_cadastrados
+            if p.tipo == &#39;ESTADUAL&#39;
+            and p.uf.upper() == empregado.uf.upper()
+            and p.vigencia_inicio &lt;= data_referencia
+            and (p.vigencia_fim is None or p.vigencia_fim &gt;= data_referencia)
+        ]
+        
+        if pisos_estaduais:
+            piso_estadual = max(pisos_estaduais, key=lambda p: p.vigencia_inicio)
+            if piso_estadual.valor &gt;= self.salario_minimo:
+                return piso_estadual
+        
+        # 3. Retornar sal&aacute;rio m&iacute;nimo nacional
+        return PisoSalarial(
+            tipo=&#39;MINIMO_NACIONAL&#39;,
+            valor=self.salario_minimo,
+            vigencia_inicio=date(2026, 1, 1),
+            fonte=&#39;CF/88 Art. 7&ordm; IV - Sal&aacute;rio M&iacute;nimo Nacional 2026&#39;
+        )
+    
+    def validar_salario_contratual(self, empregado: Empregado, data_referencia: date) -&gt; Dict:
+        &quot;&quot;&quot;
+        Valida se o sal&aacute;rio contratual do empregado est&aacute; de acordo com o piso aplic&aacute;vel.
+        &quot;&quot;&quot;
+        piso_aplicavel = self.buscar_piso_aplicavel(empregado, data_referencia)
+        salario = Decimal(str(empregado.salario_contratual))
+        piso = piso_aplicavel.valor
+        
+        if salario &gt;= piso:
+            return {
+                &quot;conforme&quot;: True,
+                &quot;salario_contratual&quot;: float(salario),
+                &quot;piso_aplicavel&quot;: float(piso),
+                &quot;tipo_piso&quot;: piso_aplicavel.tipo,
+                &quot;fonte_piso&quot;: piso_aplicavel.fonte,
+                &quot;diferenca&quot;: 0.0,
+                &quot;observacao&quot;: &quot;Sal&aacute;rio contratual est&aacute; acima do piso aplic&aacute;vel&quot;
+            }
+        else:
+            diferenca = piso - salario
+            return {
+                &quot;conforme&quot;: False,
+                &quot;salario_contratual&quot;: float(salario),
+                &quot;piso_aplicavel&quot;: float(piso),
+                &quot;tipo_piso&quot;: piso_aplicavel.tipo,
+                &quot;fonte_piso&quot;: piso_aplicavel.fonte,
+                &quot;diferenca&quot;: float(diferenca.quantize(Decimal(&#39;0.01&#39;))),
+                &quot;observacao&quot;: f&quot;ALERTA: Sal&aacute;rio contratual est&aacute; R$ {diferenca:.2f} ABAIXO do piso aplic&aacute;vel. Aplicar c&oacute;digo [338].&quot;
+            }
+    
+    def calcular_codigo_338_diferenca_garantia(self, total_rendimentos: Decimal, garantia_minima: Decimal) -&gt; Decimal:
+        &quot;&quot;&quot;
+        Implementa a f&oacute;rmula do c&oacute;digo [338] da planilha:
+        [@45] &lt; [@192] ? [@192] - [@45] : 0
+        &quot;&quot;&quot;
+        rendimentos = Decimal(str(total_rendimentos))
+        garantia = Decimal(str(garantia_minima))
+        
+        if rendimentos &lt; garantia:
+            diferenca = garantia - rendimentos
+            return diferenca.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+        
+        return Decimal(&#39;0&#39;)
+    
+    def calcular_piso_proporcional(self, piso_mensal: Decimal, dias_trabalhados: int, dias_mes: int) -&gt; Decimal:
+        &quot;&quot;&quot;
+        Calcula o piso salarial proporcional aos dias trabalhados (admiss&atilde;o/rescis&atilde;o).
+        &quot;&quot;&quot;
+        piso = Decimal(str(piso_mensal))
+        dias_trab = Decimal(str(dias_trabalhados))
+        dias = Decimal(str(dias_mes))
+        
+        piso_proporcional = (piso / dias) * dias_trab
+        return piso_proporcional.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+    
+    def processar_completo(self, empregado: Empregado, data_referencia: date) -&gt; Dict:
+        &quot;&quot;&quot;
+        Motor completo: valida piso, aplica c&oacute;digo [338] e calcula proporcionalidade.
+        &quot;&quot;&quot;
+        # 1. Buscar piso aplic&aacute;vel
+        piso_aplicavel = self.buscar_piso_aplicavel(empregado, data_referencia)
+        
+        # 2. Validar sal&aacute;rio contratual
+        validacao = self.validar_salario_contratual(empregado, data_referencia)
+        
+        # 3. Calcular proporcionalidade (se admiss&atilde;o ou rescis&atilde;o)
+        piso_mensal = piso_aplicavel.valor
+        piso_proporcional = self.calcular_piso_proporcional(
+            piso_mensal, empregado.dias_trabalhados, empregado.dias_mes
+        )
+        
+        # 4. Aplicar c&oacute;digo [338] (Diferen&ccedil;a Garantia M&iacute;nima)
+        total_rendimentos = Decimal(str(empregado.total_rendimentos))
+        diferenca_garantia = self.calcular_codigo_338_diferenca_garantia(
+            total_rendimentos, piso_proporcional
+        )
+        
+        # 5. Sal&aacute;rio final (se houver diferen&ccedil;a)
+        salario_final = total_rendimentos + diferenca_garantia
+        
+        return {
+            &quot;empregado&quot;: empregado.nome,
+            &quot;categoria&quot;: empregado.categoria_profissional,
+            &quot;uf&quot;: empregado.uf,
+            &quot;data_referencia&quot;: data_referencia.isoformat(),
+            &quot;piso_aplicavel&quot;: {
+                &quot;tipo&quot;: piso_aplicavel.tipo,
+                &quot;valor_mensal&quot;: float(piso_aplicavel.valor),
+                &quot;valor_proporcional&quot;: float(piso_proporcional),
+                &quot;fonte&quot;: piso_aplicavel.fonte,
+                &quot;dias_trabalhados&quot;: empregado.dias_trabalhados,
+                &quot;dias_mes&quot;: empregado.dias_mes
+            },
+            &quot;validacao_salario&quot;: validacao,
+            &quot;codigo_338&quot;: {
+                &quot;total_rendimentos&quot;: float(total_rendimentos),
+                &quot;garantia_minima_proporcional&quot;: float(piso_proporcional),
+                &quot;diferenca_calculada&quot;: float(diferenca_garantia),
+                &quot;formula_aplicada&quot;: f&quot;{total_rendimentos} &lt; {piso_proporcional} ? {piso_proporcional} - {total_rendimentos} : 0&quot;
+            },
+            &quot;salario_final&quot;: float(salario_final.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;alertas&quot;: [] if validacao[&quot;conforme&quot;] else [validacao[&quot;observacao&quot;]]
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorPisoSalarial(salario_minimo_nacional=Decimal(&#39;1621.00&#39;))
+
+# Cadastrar pisos de exemplo
+motor.cadastrar_piso(PisoSalarial(
+    tipo=&#39;CCT&#39;,
+    valor=Decimal(&#39;1850.00&#39;),
+    vigencia_inicio=date(2025, 5, 1),
+    vigencia_fim=date(2026, 4, 30),
+    categoria=&#39;Com&eacute;rcio&#39;,
+    uf=&#39;SP&#39;,
+    fonte=&#39;CCT Com&eacute;rcio SP 2025/2026 - Cl&aacute;usula 5&ordf;&#39;
+))
+
+motor.cadastrar_piso(PisoSalarial(
+    tipo=&#39;ESTADUAL&#39;,
+    valor=Decimal(&#39;1720.00&#39;),
+    vigencia_inicio=date(2025, 1, 1),
+    uf=&#39;SP&#39;,
+    fonte=&#39;Lei Estadual SP 17.500/2025&#39;
+))
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: EMPREGADO COM SAL&Aacute;RIO ACIMA DO PISO&quot;)
+print(&quot;=&quot; * 80)
+emp1 = Empregado(
+    nome=&quot;Jo&atilde;o Silva&quot;,
+    salario_contratual=Decimal(&#39;2200.00&#39;),
+    categoria_profissional=&#39;Com&eacute;rcio&#39;,
+    cnae_empresa=&#39;4711302&#39;,
+    uf=&#39;SP&#39;,
+    municipio=&#39;S&atilde;o Paulo&#39;,
+    data_admissao=date(2024, 1, 15),
+    total_rendimentos=Decimal(&#39;2200.00&#39;)
+)
+r1 = motor.processar_completo(emp1, date(2026, 6, 15))
+print(f&quot;Empregado: {r1[&#39;empregado&#39;]}&quot;)
+print(f&quot;Categoria: {r1[&#39;categoria&#39;]} | UF: {r1[&#39;uf&#39;]}&quot;)
+print(f&quot;\nPiso Aplic&aacute;vel:&quot;)
+print(f&quot;  Tipo: {r1[&#39;piso_aplicavel&#39;][&#39;tipo&#39;]}&quot;)
+print(f&quot;  Valor Mensal: R$ {r1[&#39;piso_aplicavel&#39;][&#39;valor_mensal&#39;]:.2f}&quot;)
+print(f&quot;  Fonte: {r1[&#39;piso_aplicavel&#39;][&#39;fonte&#39;]}&quot;)
+print(f&quot;\nValida&ccedil;&atilde;o:&quot;)
+print(f&quot;  Sal&aacute;rio Contratual: R$ {r1[&#39;validacao_salario&#39;][&#39;salario_contratual&#39;]:.2f}&quot;)
+print(f&quot;  Piso Aplic&aacute;vel: R$ {r1[&#39;validacao_salario&#39;][&#39;piso_aplicavel&#39;]:.2f}&quot;)
+print(f&quot;  Conforme: {r1[&#39;validacao_salario&#39;][&#39;conforme&#39;]}&quot;)
+print(f&quot;\nC&oacute;digo [338] - Diferen&ccedil;a Garantia M&iacute;nima:&quot;)
+print(f&quot;  Total Rendimentos: R$ {r1[&#39;codigo_338&#39;][&#39;total_rendimentos&#39;]:.2f}&quot;)
+print(f&quot;  Diferen&ccedil;a Calculada: R$ {r1[&#39;codigo_338&#39;][&#39;diferenca_calculada&#39;]:.2f}&quot;)
+print(f&quot;  Sal&aacute;rio Final: R$ {r1[&#39;salario_final&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: EMPREGADO COM SAL&Aacute;RIO ABAIXO DO PISO (APLICA [338])&quot;)
+print(&quot;=&quot; * 80)
+emp2 = Empregado(
+    nome=&quot;Maria Santos&quot;,
+    salario_contratual=Decimal(&#39;1500.00&#39;),
+    categoria_profissional=&#39;Com&eacute;rcio&#39;,
+    cnae_empresa=&#39;4711302&#39;,
+    uf=&#39;SP&#39;,
+    municipio=&#39;S&atilde;o Paulo&#39;,
+    data_admissao=date(2024, 3, 1),
+    total_rendimentos=Decimal(&#39;1500.00&#39;)
+)
+r2 = motor.processar_completo(emp2, date(2026, 6, 15))
+print(f&quot;Empregado: {r2[&#39;empregado&#39;]}&quot;)
+print(f&quot;Categoria: {r2[&#39;categoria&#39;]} | UF: {r2[&#39;uf&#39;]}&quot;)
+print(f&quot;\nPiso Aplic&aacute;vel:&quot;)
+print(f&quot;  Tipo: {r2[&#39;piso_aplicavel&#39;][&#39;tipo&#39;]}&quot;)
+print(f&quot;  Valor Mensal: R$ {r2[&#39;piso_aplicavel&#39;][&#39;valor_mensal&#39;]:.2f}&quot;)
+print(f&quot;  Fonte: {r2[&#39;piso_aplicavel&#39;][&#39;fonte&#39;]}&quot;)
+print(f&quot;\nValida&ccedil;&atilde;o:&quot;)
+print(f&quot;  Sal&aacute;rio Contratual: R$ {r2[&#39;validacao_salario&#39;][&#39;salario_contratual&#39;]:.2f}&quot;)
+print(f&quot;  Piso Aplic&aacute;vel: R$ {r2[&#39;validacao_salario&#39;][&#39;piso_aplicavel&#39;]:.2f}&quot;)
+print(f&quot;  Conforme: {r2[&#39;validacao_salario&#39;][&#39;conforme&#39;]}&quot;)
+print(f&quot;  ⚠️  ALERTA: {r2[&#39;validacao_salario&#39;][&#39;observacao&#39;]}&quot;)
+print(f&quot;\nC&oacute;digo [338] - Diferen&ccedil;a Garantia M&iacute;nima:&quot;)
+print(f&quot;  Total Rendimentos: R$ {r2[&#39;codigo_338&#39;][&#39;total_rendimentos&#39;]:.2f}&quot;)
+print(f&quot;  Garantia M&iacute;nima: R$ {r2[&#39;codigo_338&#39;][&#39;garantia_minima_proporcional&#39;]:.2f}&quot;)
+print(f&quot;  F&oacute;rmula: {r2[&#39;codigo_338&#39;][&#39;formula_aplicada&#39;]}&quot;)
+print(f&quot;  Diferen&ccedil;a Calculada: R$ {r2[&#39;codigo_338&#39;][&#39;diferenca_calculada&#39;]:.2f}&quot;)
+print(f&quot;  Sal&aacute;rio Final: R$ {r2[&#39;salario_final&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: ADMISS&Atilde;O NO MEIO DO M&Ecirc;S (PISO PROPORCIONAL)&quot;)
+print(&quot;=&quot; * 80)
+emp3 = Empregado(
+    nome=&quot;Pedro Costa&quot;,
+    salario_contratual=Decimal(&#39;1400.00&#39;),
+    categoria_profissional=&#39;Com&eacute;rcio&#39;,
+    cnae_empresa=&#39;4711302&#39;,
+    uf=&#39;SP&#39;,
+    municipio=&#39;S&atilde;o Paulo&#39;,
+    data_admissao=date(2026, 6, 10),
+    dias_mes=30,
+    dias_trabalhados=20,  # Admitido em 10/06, trabalhou 20 dias
+    total_rendimentos=Decimal(&#39;1400.00&#39;)
+)
+r3 = motor.processar_completo(emp3, date(2026, 6, 30))
+print(f&quot;Empregado: {r3[&#39;empregado&#39;]}&quot;)
+print(f&quot;Dias Trabalhados: {emp3.dias_trabalhados}/{emp3.dias_mes}&quot;)
+print(f&quot;\nPiso Aplic&aacute;vel:&quot;)
+print(f&quot;  Valor Mensal: R$ {r3[&#39;piso_aplicavel&#39;][&#39;valor_mensal&#39;]:.2f}&quot;)
+print(f&quot;  Valor Proporcional ({emp3.dias_trabalhados}/{emp3.dias_mes}): R$ {r3[&#39;piso_aplicavel&#39;][&#39;valor_proporcional&#39;]:.2f}&quot;)
+print(f&quot;\nC&oacute;digo [338] - Diferen&ccedil;a Garantia M&iacute;nima:&quot;)
+print(f&quot;  Total Rendimentos: R$ {r3[&#39;codigo_338&#39;][&#39;total_rendimentos&#39;]:.2f}&quot;)
+print(f&quot;  Garantia M&iacute;nima Proporcional: R$ {r3[&#39;codigo_338&#39;][&#39;garantia_minima_proporcional&#39;]:.2f}&quot;)
+print(f&quot;  Diferen&ccedil;a Calculada: R$ {r3[&#39;codigo_338&#39;][&#39;diferenca_calculada&#39;]:.2f}&quot;)
+print(f&quot;  Sal&aacute;rio Final: R$ {r3[&#39;salario_final&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 4: CATEGORIA SEM CCT (APLICA PISO ESTADUAL OU M&Iacute;NIMO)&quot;)
+print(&quot;=&quot; * 80)
+emp4 = Empregado(
+    nome=&quot;Ana Oliveira&quot;,
+    salario_contratual=Decimal(&#39;1550.00&#39;),
+    categoria_profissional=&#39;Servi&ccedil;os Gerais&#39;,  # Categoria sem CCT cadastrada
+    cnae_empresa=&#39;8121400&#39;,
+    uf=&#39;SP&#39;,
+    municipio=&#39;S&atilde;o Paulo&#39;,
+    data_admissao=date(2025, 1, 10),
+    total_rendimentos=Decimal(&#39;1550.00&#39;)
+)
+r4 = motor.processar_completo(emp4, date(2026, 6, 15))
+print(f&quot;Empregado: {r4[&#39;empregado&#39;]}&quot;)
+print(f&quot;Categoria: {r4[&#39;categoria&#39;]} (sem CCT cadastrada)&quot;)
+print(f&quot;\nPiso Aplic&aacute;vel:&quot;)
+print(f&quot;  Tipo: {r4[&#39;piso_aplicavel&#39;][&#39;tipo&#39;]}&quot;)
+print(f&quot;  Valor: R$ {r4[&#39;piso_aplicavel&#39;][&#39;valor_mensal&#39;]:.2f}&quot;)
+print(f&quot;  Fonte: {r4[&#39;piso_aplicavel&#39;][&#39;fonte&#39;]}&quot;)
+print(f&quot;\nValida&ccedil;&atilde;o:&quot;)
+print(f&quot;  Sal&aacute;rio Contratual: R$ {r4[&#39;validacao_salario&#39;][&#39;salario_contratual&#39;]:.2f}&quot;)
+print(f&quot;  Conforme: {r4[&#39;validacao_salario&#39;][&#39;conforme&#39;]}&quot;)
+print(f&quot;  Diferen&ccedil;a: R$ {r4[&#39;validacao_salario&#39;][&#39;diferenca&#39;]:.2f}&quot;)</code></pre>
+		<h2>
+			6. Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Piso da CCT desatualizado</strong></td>
+					<td>
+						Manter base de dados de CCTs com vig&ecirc;ncia. Alertar automaticamente ap&oacute;s data-base.</td>
+					<td>
+						Diferen&ccedil;as salariais retroativas; autua&ccedil;&atilde;o sindical; a&ccedil;&atilde;o trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>C&oacute;digo [338] n&atilde;o implementado</strong></td>
+					<td>
+						Implementar f&oacute;rmula <code>[@45]&lt;[@192]?[@192]-[@45]:0</code> para garantir piso m&iacute;nimo automaticamente.</td>
+					<td>
+						Empregado recebe abaixo do piso; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Hierarquia de pisos ignorada</strong></td>
+					<td>
+						Motor deve validar: CCT &gt; Estadual &gt; M&iacute;nimo Nacional, nesta ordem.</td>
+					<td>
+						Aplica&ccedil;&atilde;o de piso incorreto; diferen&ccedil;as salariais.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Piso da CCT inferior ao sal&aacute;rio m&iacute;nimo</strong></td>
+					<td>
+						Trava: se piso CCT &lt; sal&aacute;rio m&iacute;nimo, aplicar sal&aacute;rio m&iacute;nimo automaticamente.</td>
+					<td>
+						Cl&aacute;usula nula; viola&ccedil;&atilde;o da CF/88 Art. 7&ordm; IV; autua&ccedil;&atilde;o MTE.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Piso n&atilde;o proporcionalizado em admiss&atilde;o/rescis&atilde;o</strong></td>
+					<td>
+						Motor deve calcular piso proporcional: (Piso / Dias M&ecirc;s) &times; Dias Trabalhados.</td>
+					<td>
+						Piso aplicado indevidamente; diferen&ccedil;as salariais.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CNAE da empresa n&atilde;o mapeado para CCT</strong></td>
+					<td>
+						Cadastrar rela&ccedil;&atilde;o CNAE &rarr; Categoria &rarr; CCT aplic&aacute;vel.</td>
+					<td>
+						Piso incorreto aplicado; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Munic&iacute;pio com piso diferenciado n&atilde;o considerado</strong></td>
+					<td>
+						Permitir cadastro de pisos por munic&iacute;pio (algumas CCTs t&ecirc;m pisos municipais).</td>
+					<td>
+						Piso incorreto; diferen&ccedil;as salariais.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Sal&aacute;rio contratual n&atilde;o atualizado ap&oacute;s data-base</strong></td>
+					<td>
+						Job autom&aacute;tico que recalcula sal&aacute;rios ap&oacute;s vig&ecirc;ncia de nova CCT.</td>
+					<td>
+						Diferen&ccedil;as salariais retroativas; a&ccedil;&atilde;o trabalhista coletiva.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Uso de float em vez de Decimal</strong></td>
+					<td>
+						Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+					<td>
+						Erros de centavos acumulados; diverg&ecirc;ncia na folha.</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			&nbsp;</p>
+<html data-lt-installed="true">
+
+		<h1>
+			Modelo Robusto de Classifica&ccedil;&atilde;o de Rendimentos (Folha de Pagamento)</h1>
+		<p>
+			Ap&oacute;s analisar a estrutura do arquivo <b>Rendimentos.xlsx</b>, percebe-se que ele j&aacute; possui informa&ccedil;&otilde;es importantes como incid&ecirc;ncia de FGTS, INSS, acumula&ccedil;&otilde;es, integra&ccedil;&atilde;o em f&eacute;rias, 13&ordm; sal&aacute;rio, rescis&atilde;o, refer&ecirc;ncia, f&oacute;rmulas e indica&ccedil;&atilde;o de integra&ccedil;&atilde;o com o eSocial. :contentReference[oaicite:0]{index=0} :contentReference[oaicite:1]{index=1}</p>
+		<p>
+			Entretanto, para um ERP de Departamento Pessoal, essa classifica&ccedil;&atilde;o ainda &eacute; relativamente simples. Uma classifica&ccedil;&atilde;o realmente robusta deve separar cada rubrica sob dezenas de perspectivas jur&iacute;dicas, trabalhistas, previdenci&aacute;rias, tribut&aacute;rias, cont&aacute;beis e operacionais.</p>
+		<hr />
+		<h2>
+			TIPO</h2>
+		<ul>
+			<li>
+				Rendimento</li>
+			<li>
+				Desconto</li>
+			<li>
+				Informativo</li>
+		</ul>
+		<h2>
+			Camada 1 &mdash; Natureza Jur&iacute;dica da Parcela</h2>
+		<ul>
+			<li>
+				Sal&aacute;rio Base</li>
+			<li>
+				Sal&aacute;rio Vari&aacute;vel</li>
+			<li>
+				Remunera&ccedil;&atilde;o</li>
+			<li>
+				Parcela Salarial</li>
+			<li>
+				Parcela Indenizat&oacute;ria</li>
+			<li>
+				Parcela Mista</li>
+			<li>
+				Benef&iacute;cio Previdenci&aacute;rio</li>
+			<li>
+				Benef&iacute;cio Assistencial</li>
+			<li>
+				Benef&iacute;cio Contratual</li>
+			<li>
+				Benef&iacute;cio Convencional</li>
+			<li>
+				Benef&iacute;cio Legal</li>
+			<li>
+				Benef&iacute;cio Volunt&aacute;rio</li>
+		</ul>
+		<hr />
+		<h2>
+			Camada 2 &mdash; Origem da Obriga&ccedil;&atilde;o</h2>
+		<ul>
+			<li>
+				CLT</li>
+			<li>
+				Constitui&ccedil;&atilde;o Federal</li>
+			<li>
+				Lei Especial</li>
+			<li>
+				Conven&ccedil;&atilde;o Coletiva</li>
+			<li>
+				Acordo Coletivo</li>
+			<li>
+				Senten&ccedil;a Normativa</li>
+			<li>
+				Contrato Individual</li>
+			<li>
+				Liberalidade do empregador</li>
+			<li>
+				Determina&ccedil;&atilde;o Judicial</li>
+			<li>
+				Processo Trabalhista</li>
+		</ul>
+		<hr />
+		<h2>
+			Camada 3 &mdash; Natureza Econ&ocirc;mica</h2>
+		<ul>
+			<li>
+				Sal&aacute;rio Fixo</li>
+			<li>
+				Sal&aacute;rio Vari&aacute;vel</li>
+			<li>
+				Complemento Salarial</li>
+			<li>
+				Adicional</li>
+			<li>
+				Gratifica&ccedil;&atilde;o</li>
+			<li>
+				Pr&ecirc;mio</li>
+			<li>
+				Comiss&atilde;o</li>
+			<li>
+				Bonifica&ccedil;&atilde;o</li>
+			<li>
+				Ajuda de custo</li>
+			<li>
+				Reembolso</li>
+			<li>
+				Indeniza&ccedil;&atilde;o</li>
+			<li>
+				Participa&ccedil;&atilde;o nos Lucros</li>
+			<li>
+				Presta&ccedil;&atilde;o de Servi&ccedil;os</li>
+			<li>
+				Utilidade (Sal&aacute;rio in natura)</li>
+		</ul>
+		<hr />
+		<h2>
+			Camada 4 &mdash; Finalidade da Parcela</h2>
+		<ul>
+			<li>
+				Retribui&ccedil;&atilde;o pelo trabalho</li>
+			<li>
+				Reposi&ccedil;&atilde;o patrimonial</li>
+			<li>
+				Compensa&ccedil;&atilde;o financeira</li>
+			<li>
+				Prote&ccedil;&atilde;o social</li>
+			<li>
+				Estimular desempenho</li>
+			<li>
+				Premia&ccedil;&atilde;o</li>
+			<li>
+				Corre&ccedil;&atilde;o salarial</li>
+			<li>
+				Complementa&ccedil;&atilde;o salarial</li>
+			<li>
+				Pagamento rescis&oacute;rio</li>
+		</ul>
+		<hr />
+		<h2>
+			Camada 5 &mdash; Momento do Pagamento</h2>
+		<ul>
+			<li>
+				Mensal</li>
+			<li>
+				Semanal</li>
+			<li>
+				Quinzenal</li>
+			<li>
+				Eventual</li>
+			<li>
+				Anual</li>
+			<li>
+				Peri&oacute;dico</li>
+			<li>
+				Rescis&atilde;o</li>
+			<li>
+				F&eacute;rias</li>
+			<li>
+				13&ordm; Sal&aacute;rio</li>
+			<li>
+				Processo Trabalhista</li>
+		</ul>
+		<hr />
+		<h2>
+			Camada 6 &mdash; Natureza da Incid&ecirc;ncia Previdenci&aacute;ria</h2>
+		<ul>
+			<li>
+				Integra sal&aacute;rio de contribui&ccedil;&atilde;o</li>
+			<li>
+				N&atilde;o integra sal&aacute;rio de contribui&ccedil;&atilde;o</li>
+			<li>
+				Integra parcialmente</li>
+			<li>
+				Incid&ecirc;ncia especial</li>
+			<li>
+				Incid&ecirc;ncia sobre 13&ordm;</li>
+			<li>
+				Incid&ecirc;ncia exclusiva de f&eacute;rias</li>
+		</ul>
+		<hr />
+		<h2>
+			Camada 7 &mdash; Natureza da Incid&ecirc;ncia do FGTS</h2>
+		<ul>
+			<li>
+				Incide FGTS</li>
+			<li>
+				N&atilde;o incide FGTS</li>
+			<li>
+				FGTS somente folha</li>
+			<li>
+				FGTS somente rescis&atilde;o</li>
+			<li>
+				FGTS somente 13&ordm;</li>
+			<li>
+				FGTS somente f&eacute;rias</li>
+		</ul>
+		<hr />
+		<h2>
+			Camada 8 &mdash; Natureza da Incid&ecirc;ncia do IRRF</h2>
+		<ul>
+			<li>
+				Tribut&aacute;vel</li>
+			<li>
+				Isento</li>
+			<li>
+				Tributa&ccedil;&atilde;o exclusiva</li>
+			<li>
+				Tributa&ccedil;&atilde;o em separado</li>
+			<li>
+				Tributa&ccedil;&atilde;o sobre f&eacute;rias</li>
+			<li>
+				Tributa&ccedil;&atilde;o sobre PLR</li>
+		</ul>
+		<hr />
+		<h2>
+			Camada 9 &mdash; Natureza Trabalhista</h2>
+		<ul>
+			<li>
+				Integra Aviso Pr&eacute;vio</li>
+			<li>
+				Integra F&eacute;rias</li>
+			<li>
+				Integra 13&ordm;</li>
+			<li>
+				Integra Descanso Semanal Remunerado</li>
+			<li>
+				Integra Sal&aacute;rio-Maternidade</li>
+			<li>
+				Integra Rescis&atilde;o</li>
+			<li>
+				Integra M&eacute;dia</li>
+			<li>
+				N&atilde;o integra nenhuma verba</li>
+		</ul>
+		<hr />
+		<h2>
+			Camada 10 &mdash; Forma de Apura&ccedil;&atilde;o</h2>
+		<ul>
+			<li>
+				Valor Fixo</li>
+			<li>
+				Percentual</li>
+			<li>
+				Quantidade</li>
+			<li>
+				Horas</li>
+			<li>
+				Dias</li>
+			<li>
+				Produ&ccedil;&atilde;o</li>
+			<li>
+				Comiss&atilde;o</li>
+			<li>
+				M&eacute;dia</li>
+			<li>
+				F&oacute;rmula matem&aacute;tica</li>
+			<li>
+				Valor informado</li>
+			<li>
+				Valor calculado pelo sistema</li>
+		</ul>
+		<p>
+			Seu arquivo j&aacute; diferencia diversas rubricas por horas, percentual e f&oacute;rmulas de c&aacute;lculo, como horas extras, adicional noturno, f&eacute;rias e sal&aacute;rio-maternidade. :contentReference[oaicite:2]{index=2} :contentReference[oaicite:3]{index=3}</p>
+		<hr />
+		<h2>
+			Camada 11 &mdash; Tipo de Acumula&ccedil;&atilde;o</h2>
+		<ul>
+			<li>
+				Acumula para f&eacute;rias</li>
+			<li>
+				Acumula para 13&ordm;</li>
+			<li>
+				Acumula para aviso</li>
+			<li>
+				Acumula para rescis&atilde;o</li>
+			<li>
+				Acumula para sal&aacute;rio maternidade</li>
+			<li>
+				Acumula para m&eacute;dias</li>
+			<li>
+				N&atilde;o acumula</li>
+		</ul>
+		<hr />
+		<h2>
+			Camada 12 &mdash; Natureza Cont&aacute;bil</h2>
+		<ul>
+			<li>
+				Despesa com pessoal</li>
+			<li>
+				Despesa indenizat&oacute;ria</li>
+			<li>
+				Encargo Social</li>
+			<li>
+				Provis&atilde;o</li>
+			<li>
+				Passivo Trabalhista</li>
+			<li>
+				Passivo Previdenci&aacute;rio</li>
+			<li>
+				Passivo Tribut&aacute;rio</li>
+			<li>
+				Conta Transit&oacute;ria</li>
+		</ul>
+		<hr />
+		<h2>
+			Camada 13 &mdash; Classifica&ccedil;&atilde;o para eSocial</h2>
+		<ul>
+			<li>
+				C&oacute;digo da Rubrica (S-1010)</li>
+			<li>
+				Natureza da Rubrica</li>
+			<li>
+				Tipo da Rubrica</li>
+			<li>
+				C&oacute;digo de Incid&ecirc;ncia Previdenci&aacute;ria</li>
+			<li>
+				C&oacute;digo de Incid&ecirc;ncia do FGTS</li>
+			<li>
+				C&oacute;digo de Incid&ecirc;ncia do IRRF</li>
+			<li>
+				C&oacute;digo de Incid&ecirc;ncia de Contribui&ccedil;&atilde;o Sindical</li>
+			<li>
+				Validade</li>
+			<li>
+				Evento de utiliza&ccedil;&atilde;o</li>
+			<li>
+				Compatibilidade com categorias</li>
+		</ul>
+		<p>
+			Essas caracter&iacute;sticas derivam diretamente do evento S-1010 (Tabela de Rubricas), que controla todas as incid&ecirc;ncias fiscais, previdenci&aacute;rias e trabalhistas utilizadas pelos eventos remunerat&oacute;rios do eSocial. :contentReference[oaicite:4]{index=4}</p>
+		<hr />
+		<h2>
+			Camada 14 &mdash; Eventos do eSocial em que a Rubrica Pode Ser Utilizada</h2>
+		<ul>
+			<li>
+				S-1200</li>
+			<li>
+				S-1202</li>
+			<li>
+				S-1207</li>
+			<li>
+				S-2299</li>
+			<li>
+				S-2399</li>
+			<li>
+				S-2500</li>
+			<li>
+				S-2501</li>
+		</ul>
+		<p>
+			O Manual do eSocial separa claramente os eventos peri&oacute;dicos de remunera&ccedil;&atilde;o e pagamento, incluindo S-1200, S-1202, S-1207 e S-1210, al&eacute;m dos eventos decorrentes de processos trabalhistas. :contentReference[oaicite:5]{index=5}</p>
+		<hr />
+		<h2>
+			Camada 15 &mdash; Classifica&ccedil;&atilde;o Funcional (ERP)</h2>
+		<ul>
+			<li>
+				Rubrica de Entrada</li>
+			<li>
+				Rubrica de C&aacute;lculo</li>
+			<li>
+				Rubrica de Base</li>
+			<li>
+				Rubrica Informativa</li>
+			<li>
+				Rubrica Auxiliar</li>
+			<li>
+				Rubrica T&eacute;cnica</li>
+			<li>
+				Rubrica Tempor&aacute;ria</li>
+			<li>
+				Rubrica Autom&aacute;tica</li>
+			<li>
+				Rubrica Manual</li>
+			<li>
+				Rubrica Exclusiva do Sistema</li>
+		</ul>
+		<p>
+			O pr&oacute;prio arquivo j&aacute; demonstra essa distin&ccedil;&atilde;o ao conter diversas linhas marcadas como &quot;Calculado pelo sistema&quot;, evidenciando rubricas exclusivamente t&eacute;cnicas e auxiliares. :contentReference[oaicite:6]{index=6}</p>
+		<hr />
+		<h2>
+			Minha recomenda&ccedil;&atilde;o para um ERP de Departamento Pessoal</h2>
+		<p>
+			Em vez de armazenar apenas &quot;Rendimento&quot; ou &quot;Desconto&quot;, cada rubrica deveria possuir aproximadamente <b>40 a 60 atributos independentes</b>, permitindo que qualquer c&aacute;lculo trabalhista, previdenci&aacute;rio, tribut&aacute;rio, cont&aacute;bil, fiscal e do eSocial seja realizado apenas por regras de configura&ccedil;&atilde;o, sem necessidade de programa&ccedil;&atilde;o espec&iacute;fica.</p>
+		<p>
+			Esse modelo transforma a tabela de rubricas em um verdadeiro <b>motor de regras trabalhistas</b>, semelhante ao utilizado pelos grandes ERPs nacionais (Senior, TOTVS, SAP HCM, LG Lugar de Gente, Dom&iacute;nio, Alterdata, SCI e Questor), tornando o sistema altamente parametriz&aacute;vel, audit&aacute;vel e aderente ao eSocial.</p>
+		<p>
+			&nbsp;</p>
+		<h1>
+			Exemplos de Classifica&ccedil;&atilde;o Robusta de Rubricas</h1>
+		<p>
+			Uma mesma rubrica pode ser classificada simultaneamente em dezenas de dimens&otilde;es. A ideia &eacute; que cada classifica&ccedil;&atilde;o represente uma caracter&iacute;stica espec&iacute;fica da verba, permitindo que o ERP tome decis&otilde;es automaticamente durante os c&aacute;lculos, incid&ecirc;ncias, integra&ccedil;&otilde;es e envio ao eSocial.</p>
+		<hr />
+		<h2>
+			Exemplo 1 &mdash; Sal&aacute;rio Base</h2>
+		<table border="1" cellpadding="5">
+			<tbody>
+				<tr>
+					<th>
+						Crit&eacute;rio</th>
+					<th>
+						Classifica&ccedil;&atilde;o</th>
+				</tr>
+				<tr>
+					<td>
+						Natureza Jur&iacute;dica</td>
+					<td>
+						Parcela Salarial</td>
+				</tr>
+				<tr>
+					<td>
+						Origem</td>
+					<td>
+						CLT / Contrato de Trabalho</td>
+				</tr>
+				<tr>
+					<td>
+						Natureza Econ&ocirc;mica</td>
+					<td>
+						Sal&aacute;rio Fixo</td>
+				</tr>
+				<tr>
+					<td>
+						Finalidade</td>
+					<td>
+						Retribui&ccedil;&atilde;o pelo trabalho</td>
+				</tr>
+				<tr>
+					<td>
+						Periodicidade</td>
+					<td>
+						Mensal</td>
+				</tr>
+				<tr>
+					<td>
+						Incid&ecirc;ncia INSS</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Incid&ecirc;ncia FGTS</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Incid&ecirc;ncia IRRF</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra F&eacute;rias</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra 13&ordm;</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra Aviso</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra Rescis&atilde;o</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Forma de C&aacute;lculo</td>
+					<td>
+						Valor Fixo</td>
+				</tr>
+				<tr>
+					<td>
+						Evento eSocial</td>
+					<td>
+						S-1010 / S-1200</td>
+				</tr>
+				<tr>
+					<td>
+						Natureza da Rubrica</td>
+					<td>
+						1000 - Vencimento</td>
+				</tr>
+				<tr>
+					<td>
+						Contabiliza&ccedil;&atilde;o</td>
+					<td>
+						Despesa com Pessoal</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			Exemplo 2 &mdash; Hora Extra 50%</h2>
+		<table border="1" cellpadding="5">
+			<tbody>
+				<tr>
+					<th>
+						Crit&eacute;rio</th>
+					<th>
+						Classifica&ccedil;&atilde;o</th>
+				</tr>
+				<tr>
+					<td>
+						Natureza Jur&iacute;dica</td>
+					<td>
+						Parcela Salarial</td>
+				</tr>
+				<tr>
+					<td>
+						Natureza Econ&ocirc;mica</td>
+					<td>
+						Adicional</td>
+				</tr>
+				<tr>
+					<td>
+						Subgrupo</td>
+					<td>
+						Hora Extra</td>
+				</tr>
+				<tr>
+					<td>
+						Percentual</td>
+					<td>
+						50%</td>
+				</tr>
+				<tr>
+					<td>
+						Forma de Apura&ccedil;&atilde;o</td>
+					<td>
+						Horas</td>
+				</tr>
+				<tr>
+					<td>
+						Quantidade</td>
+					<td>
+						Horas Trabalhadas</td>
+				</tr>
+				<tr>
+					<td>
+						Periodicidade</td>
+					<td>
+						Vari&aacute;vel</td>
+				</tr>
+				<tr>
+					<td>
+						Integra M&eacute;dias</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra F&eacute;rias</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra 13&ordm;</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra Aviso</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra DSR</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						INSS</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						IRRF</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Evento eSocial</td>
+					<td>
+						S-1200</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			Exemplo 3 &mdash; Adicional Noturno</h2>
+		<table border="1" cellpadding="5">
+			<tbody>
+				<tr>
+					<th>
+						Crit&eacute;rio</th>
+					<th>
+						Classifica&ccedil;&atilde;o</th>
+				</tr>
+				<tr>
+					<td>
+						Grupo</td>
+					<td>
+						Adicional Legal</td>
+				</tr>
+				<tr>
+					<td>
+						Natureza Jur&iacute;dica</td>
+					<td>
+						Salarial</td>
+				</tr>
+				<tr>
+					<td>
+						Origem</td>
+					<td>
+						CLT</td>
+				</tr>
+				<tr>
+					<td>
+						Base Legal</td>
+					<td>
+						Art. 73 da CLT</td>
+				</tr>
+				<tr>
+					<td>
+						Forma de C&aacute;lculo</td>
+					<td>
+						Percentual</td>
+				</tr>
+				<tr>
+					<td>
+						Percentual</td>
+					<td>
+						20%</td>
+				</tr>
+				<tr>
+					<td>
+						Incide INSS</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Incide FGTS</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra M&eacute;dias</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra F&eacute;rias</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra 13&ordm;</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Evento</td>
+					<td>
+						S-1200</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			Exemplo 4 &mdash; Vale Transporte</h2>
+		<table border="1" cellpadding="5">
+			<tbody>
+				<tr>
+					<th>
+						Crit&eacute;rio</th>
+					<th>
+						Classifica&ccedil;&atilde;o</th>
+				</tr>
+				<tr>
+					<td>
+						Natureza Jur&iacute;dica</td>
+					<td>
+						Benef&iacute;cio</td>
+				</tr>
+				<tr>
+					<td>
+						Natureza Econ&ocirc;mica</td>
+					<td>
+						Benef&iacute;cio Social</td>
+				</tr>
+				<tr>
+					<td>
+						Tipo</td>
+					<td>
+						Desconto</td>
+				</tr>
+				<tr>
+					<td>
+						Origem</td>
+					<td>
+						Lei 7.418/1985</td>
+				</tr>
+				<tr>
+					<td>
+						Percentual M&aacute;ximo</td>
+					<td>
+						6%</td>
+				</tr>
+				<tr>
+					<td>
+						INSS</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						IRRF</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						Integra Sal&aacute;rio</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						Contabiliza&ccedil;&atilde;o</td>
+					<td>
+						Recupera&ccedil;&atilde;o de Benef&iacute;cio</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			Exemplo 5 &mdash; Pr&ecirc;mio</h2>
+		<table border="1" cellpadding="5">
+			<tbody>
+				<tr>
+					<th>
+						Crit&eacute;rio</th>
+					<th>
+						Classifica&ccedil;&atilde;o</th>
+				</tr>
+				<tr>
+					<td>
+						Natureza Jur&iacute;dica</td>
+					<td>
+						Pr&ecirc;mio</td>
+				</tr>
+				<tr>
+					<td>
+						Origem</td>
+					<td>
+						Liberalidade do Empregador</td>
+				</tr>
+				<tr>
+					<td>
+						Natureza Econ&ocirc;mica</td>
+					<td>
+						Premia&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						Periodicidade</td>
+					<td>
+						Eventual</td>
+				</tr>
+				<tr>
+					<td>
+						Base Legal</td>
+					<td>
+						Art. 457 &sect;2&ordm; da CLT</td>
+				</tr>
+				<tr>
+					<td>
+						Integra Sal&aacute;rio</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						Integra M&eacute;dias</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						INSS</td>
+					<td>
+						N&atilde;o (quando atendidos os requisitos legais)</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						IRRF</td>
+					<td>
+						Sim</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			Exemplo 6 &mdash; F&eacute;rias Gozadas</h2>
+		<table border="1" cellpadding="5">
+			<tbody>
+				<tr>
+					<th>
+						Crit&eacute;rio</th>
+					<th>
+						Classifica&ccedil;&atilde;o</th>
+				</tr>
+				<tr>
+					<td>
+						Grupo</td>
+					<td>
+						F&eacute;rias</td>
+				</tr>
+				<tr>
+					<td>
+						Natureza</td>
+					<td>
+						Remunera&ccedil;&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						Tipo</td>
+					<td>
+						Direito Trabalhista</td>
+				</tr>
+				<tr>
+					<td>
+						Origem</td>
+					<td>
+						CLT</td>
+				</tr>
+				<tr>
+					<td>
+						Periodicidade</td>
+					<td>
+						Anual</td>
+				</tr>
+				<tr>
+					<td>
+						INSS</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						IRRF</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Evento</td>
+					<td>
+						S-1200</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			Exemplo 7 &mdash; Ajuda de Custo</h2>
+		<table border="1" cellpadding="5">
+			<tbody>
+				<tr>
+					<th>
+						Crit&eacute;rio</th>
+					<th>
+						Classifica&ccedil;&atilde;o</th>
+				</tr>
+				<tr>
+					<td>
+						Natureza Jur&iacute;dica</td>
+					<td>
+						Indenizat&oacute;ria</td>
+				</tr>
+				<tr>
+					<td>
+						Origem</td>
+					<td>
+						Art. 457 CLT</td>
+				</tr>
+				<tr>
+					<td>
+						Objetivo</td>
+					<td>
+						Ressarcimento</td>
+				</tr>
+				<tr>
+					<td>
+						Integra Sal&aacute;rio</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						INSS</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						IRRF</td>
+					<td>
+						Depende da natureza</td>
+				</tr>
+				<tr>
+					<td>
+						Periodicidade</td>
+					<td>
+						Eventual</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h1>
+			Exemplo de Vis&atilde;o Multidimensional</h1>
+		<p>
+			Observe a quantidade de informa&ccedil;&otilde;es que uma &uacute;nica rubrica pode possuir.</p>
+		<table border="1" cellpadding="5">
+			<tbody>
+				<tr>
+					<th>
+						Categoria</th>
+					<th>
+						Valor</th>
+				</tr>
+				<tr>
+					<td>
+						Grupo</td>
+					<td>
+						Horas Extras</td>
+				</tr>
+				<tr>
+					<td>
+						Subgrupo</td>
+					<td>
+						Hora Extra 50%</td>
+				</tr>
+				<tr>
+					<td>
+						Natureza Jur&iacute;dica</td>
+					<td>
+						Salarial</td>
+				</tr>
+				<tr>
+					<td>
+						Natureza Econ&ocirc;mica</td>
+					<td>
+						Adicional</td>
+				</tr>
+				<tr>
+					<td>
+						Origem</td>
+					<td>
+						CLT</td>
+				</tr>
+				<tr>
+					<td>
+						Periodicidade</td>
+					<td>
+						Vari&aacute;vel</td>
+				</tr>
+				<tr>
+					<td>
+						Forma de C&aacute;lculo</td>
+					<td>
+						Horas &times; Valor Hora &times; 1,50</td>
+				</tr>
+				<tr>
+					<td>
+						Composi&ccedil;&atilde;o</td>
+					<td>
+						Remunera&ccedil;&atilde;o Vari&aacute;vel</td>
+				</tr>
+				<tr>
+					<td>
+						Integra F&eacute;rias</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra 13&ordm;</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra Aviso</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra DSR</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Integra M&eacute;dias</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						INSS</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						IRRF</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Contabiliza&ccedil;&atilde;o</td>
+					<td>
+						Despesa Operacional</td>
+				</tr>
+				<tr>
+					<td>
+						Evento eSocial</td>
+					<td>
+						S-1010 + S-1200</td>
+				</tr>
+				<tr>
+					<td>
+						Rubrica T&eacute;cnica</td>
+					<td>
+						1002</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h1>
+			N&iacute;vel Enterprise</h1>
+		<p>
+			Os grandes ERPs (SAP HCM, Oracle HCM, TOTVS RM, Senior HCM, LG, Questor e Dom&iacute;nio) normalmente armazenam entre <strong>50 e 120 atributos</strong> para cada rubrica. Al&eacute;m das classifica&ccedil;&otilde;es demonstradas, incluem informa&ccedil;&otilde;es como vig&ecirc;ncia, elegibilidade por categoria de trabalhador, incid&ecirc;ncias condicionais, reflexos em m&eacute;dias, compatibilidade com eventos do eSocial, regras de c&aacute;lculo parametrizadas, centros de custo, integra&ccedil;&atilde;o cont&aacute;bil, tribut&aacute;ria e previdenci&aacute;ria, al&eacute;m de controles de auditoria e versionamento. Quanto mais rica for a modelagem, menor ser&aacute; a necessidade de desenvolver regras espec&iacute;ficas no c&oacute;digo-fonte do sistema.</p>
+
+
+</div>
+
+{% endblock titudos %}

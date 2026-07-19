@@ -1,0 +1,288 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_6_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_6_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_6_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_6_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			Exame M&eacute;dico Admissional (NR-07 + CLT Art. 168):</h1>
+		<h4>
+			ASO, Exames Complementares, Proibi&ccedil;&otilde;es Discriminat&oacute;rias, eSocial S-2220 e Motor de Compliance para ERP SaaS</h4>
+		<h2>
+			Integra&ccedil;&atilde;o com o eSocial (Evento S-2220)</h2>
+		<h3>
+			O Evento S-2220 - Monitoramento da Sa&uacute;de do Trabalhador</h3>
+		<p>
+			A partir da implementa&ccedil;&atilde;o do eSocial, o ASO admissional deve ser transmitido ao governo atrav&eacute;s do evento <strong>S-2220</strong>. Este evento consolida as informa&ccedil;&otilde;es de sa&uacute;de ocupacional do trabalhador.</p>
+		<h3>
+			Informa&ccedil;&otilde;es Obrigat&oacute;rias no S-2220</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Campo</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Exemplo</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<code>cpfTrab</code></td>
+					<td>
+						CPF do trabalhador</td>
+					<td>
+						12345678900</td>
+				</tr>
+				<tr>
+					<td>
+						<code>dtAtendimento</code></td>
+					<td>
+						Data do exame admissional</td>
+					<td>
+						2026-07-01</td>
+				</tr>
+				<tr>
+					<td>
+						<code>indResult</code></td>
+					<td>
+						Resultado do exame</td>
+					<td>
+						0 (Normal) / 1 (Alterado) / 2 (Doen&ccedil;a ocupacional)</td>
+				</tr>
+				<tr>
+					<td>
+						<code>indAfast</code></td>
+					<td>
+						Indicador de afastamento</td>
+					<td>
+						N (n&atilde;o afastado) / S (afastado)</td>
+				</tr>
+				<tr>
+					<td>
+						<code>codExame</code></td>
+					<td>
+						C&oacute;digo do exame realizado</td>
+					<td>
+						Tabela 30 do eSocial</td>
+				</tr>
+				<tr>
+					<td>
+						<code>respReg</code></td>
+					<td>
+						Registro do m&eacute;dico respons&aacute;vel</td>
+					<td>
+						CRM/SP 123456</td>
+				</tr>
+				<tr>
+					<td>
+						<code>nisMed</code></td>
+					<td>
+						NIS do m&eacute;dico</td>
+					<td>
+						12345678901</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			Prazo de Transmiss&atilde;o</h3>
+		<p>
+			O evento S-2220 deve ser transmitido ao eSocial at&eacute; o dia <strong>15 do m&ecirc;s subsequente</strong> ao da realiza&ccedil;&atilde;o do exame, ou at&eacute; o envio do evento de remunera&ccedil;&atilde;o (S-1200) do trabalhador, o que ocorrer primeiro.</p>
+		<h2>
+			Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Admiss&atilde;o sem ASO v&aacute;lido</strong></td>
+					<td>
+						Trava absoluta: bloquear cadastro de empregado sem upload de ASO com resultado APTO.</td>
+					<td>
+						Multa de R$ 2.134,31 a R$ 6.813,18 por trabalhador; nulidade do ato.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>ASO realizado AP&Oacute;S o in&iacute;cio das atividades</strong></td>
+					<td>
+						Validar que a data do ASO &eacute; &le; data de admiss&atilde;o.</td>
+					<td>
+						Infra&ccedil;&atilde;o grave da NR-07; multa administrativa.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Exames complementares ausentes</strong></td>
+					<td>
+						Cruzar automaticamente agentes de risco (PGR/S-2240) com tabela NR-07 Anexo I.</td>
+					<td>
+						ASO considerado inv&aacute;lido; nulidade; multa.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Exames discriminat&oacute;rios solicitados</strong></td>
+					<td>
+						Lista negra de exames proibidos (gravidez, HIV, esteriliza&ccedil;&atilde;o, DNA). Bloqueio autom&aacute;tico.</td>
+					<td>
+						Dano moral individual e coletivo; multa de 10x o maior sal&aacute;rio; a&ccedil;&atilde;o do MPT.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&eacute;dico sem especializa&ccedil;&atilde;o em Medicina do Trabalho</strong></td>
+					<td>
+						Validar CRM e especializa&ccedil;&atilde;o do m&eacute;dico (RQE em Medicina do Trabalho).</td>
+					<td>
+						ASO nulo; nulidade da admiss&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>ASO sem dados obrigat&oacute;rios</strong></td>
+					<td>
+						Validar campos: CPF, data, CRM, UF, resultado, exames, n&uacute;mero do ASO.</td>
+					<td>
+						ASO considerado inexistente; multa.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Evento S-2220 n&atilde;o transmitido</strong></td>
+					<td>
+						Integrar motor de ASO com transmiss&atilde;o autom&aacute;tica ao eSocial.</td>
+					<td>
+						Multa por evento em atraso; inconsist&ecirc;ncia na fiscaliza&ccedil;&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Arquivamento do ASO inferior a 20 anos</strong></td>
+					<td>
+						Armazenar ASOs digitalmente com backup de longo prazo (m&iacute;nimo 20 anos p&oacute;s-desligamento).</td>
+					<td>
+						Perda de prova em a&ccedil;&atilde;o trabalhista; prescri&ccedil;&atilde;o vinten&aacute;ria (STF).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dispensa indevida do admissional</strong></td>
+					<td>
+						Validar prazos da Reforma Trabalhista (135/90 dias) conforme grau de risco.</td>
+					<td>
+						Admiss&atilde;o sem exame; multa; nulidade.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Trabalhador INAPTO admitido</strong></td>
+					<td>
+						Bloquear admiss&atilde;o se resultado do ASO for INAPTO.</td>
+					<td>
+						Responsabilidade civil por agravamento de doen&ccedil;a; a&ccedil;&atilde;o regressiva do INSS.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			Fluxograma Decis&oacute;rio: Gest&atilde;o de Exame Admissional no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Solicita&ccedil;&atilde;o de Admiss&atilde;o de Trabalhador
+│
+├─► 1. Verificar Exist&ecirc;ncia de Exame Anterior:
+│   │
+│   ├─► Tem exame peri&oacute;dico recente?
+│   │   │
+│   │   ├─► SIM &rarr; Calcular prazo conforme Grau de Risco:
+│   │   │   ├─► Grau 1-2: &le; 135 dias &rarr; DISPENSADO do admissional
+│   │   │   ├─► Grau 3-4: &le; 90 dias &rarr; DISPENSADO do admissional
+│   │   │   └─► Prazo excedido &rarr; EXAME ADMISSIONAL OBRIGAT&Oacute;RIO
+│   │   │
+│   │   └─► N&Atilde;O &rarr; EXAME ADMISSIONAL OBRIGAT&Oacute;RIO
+│
+├─► 2. Parametrizar Exames Complementares:
+│   │
+│   ├─► Consultar PGR da fun&ccedil;&atilde;o (agentes de risco)
+│   ├─► Consultar Grau de Risco do CNAE
+│   ├─► Consultar idade do trabalhador
+│   ├─► Gerar checklist autom&aacute;tico de exames (NR-07 Anexo I)
+│   └─► Adicionar ECG se idade &ge; 45 anos
+│
+├─► 3. Validar Exames N&Atilde;O Discriminat&oacute;rios:
+│   │
+│   ├─► Verificar lista negra: gravidez, HIV, esteriliza&ccedil;&atilde;o, DNA, etc.
+│   ├─► SE EXAME PROIBIDO DETECTADO:
+│   │   ├─► BLOQUEAR admiss&atilde;o imediatamente
+│   │   ├─► Alertar RH e jur&iacute;dico
+│   │   ├─► Orientar cl&iacute;nica sobre veda&ccedil;&otilde;es legais
+│   │   └─► Documentar ocorr&ecirc;ncia
+│   │
+│   └─► SE EXAMES PERMITIDOS &rarr; Prosseguir
+│
+├─► 4. Agendar Exame na Cl&iacute;nica:
+│   │
+│   ├─► Validar CRM do m&eacute;dico (especializa&ccedil;&atilde;o em Medicina do Trabalho)
+│   ├─► Enviar checklist de exames obrigat&oacute;rios
+│   ├─► Garantir que o exame ser&aacute; realizado ANTES do in&iacute;cio das atividades
+│   └─► Custos: todos por conta do empregador
+│
+├─► 5. Receber e Validar o ASO:
+│   │
+│   ├─► Validar dados obrigat&oacute;rios:
+│   │   ├─► CPF do trabalhador
+│   │   ├─► Data do exame (&le; data de admiss&atilde;o)
+│   │   ├─► Nome e CRM do m&eacute;dico
+│   │   ├─► Exames realizados
+│   │   ├─► Resultado: APTO / INAPTO / APTO COM RESTRI&Ccedil;&Otilde;ES
+│   │   └─► N&uacute;mero do ASO
+│   │
+│   ├─► SE resultado = INAPTO:
+│   │   └─► BLOQUEAR admiss&atilde;o. N&atilde;o contratar.
+│   │
+│   ├─► SE resultado = APTO COM RESTRI&Ccedil;&Otilde;ES:
+│   │   ├─► Analisar restri&ccedil;&otilde;es com SST
+│   │   ├─► Adaptar fun&ccedil;&atilde;o ou fornecer EPIs espec&iacute;ficos
+│   │   └─► Documentar adapta&ccedil;&otilde;es
+│   │
+│   └─► SE resultado = APTO &rarr; Prosseguir admiss&atilde;o
+│
+├─► 6. Arquivar ASO:
+│   │
+│   ├─► Armazenar digitalmente (m&iacute;nimo 20 anos ap&oacute;s desligamento)
+│   ├─► Vincular ao cadastro do empregado
+│   └─► Garantir backup e recupera&ccedil;&atilde;o
+│
+├─► 7. Transmitir ao eSocial (S-2220):
+│   │
+│   ├─► Preencher evento com dados do ASO
+│   ├─► Informar exames realizados (Tabela 30)
+│   ├─► Informar resultado (indResult)
+│   ├─► Transmitir at&eacute; 15 do m&ecirc;s subsequente
+│   └─► Armazenar recibo de processamento
+│
+├─► 8. Finalizar Admiss&atilde;o:
+│   │
+│   ├─► Cadastrar empregado no sistema (S-2200)
+│   ├─► Iniciar contagem de prazos para exame peri&oacute;dico
+│   ├─► Agendar pr&oacute;ximo exame conforme NR-07
+│   └─► Alerta de vencimento do ASO (1 ano)
+│
+└─► FIM: Admiss&atilde;o regularizada com ASO v&aacute;lido</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

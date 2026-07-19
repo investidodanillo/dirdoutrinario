@@ -1,0 +1,315 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_4i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_4ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_4iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_4iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+
+<div class="container">
+
+		<h1>
+			Lei do Aprendiz (Decreto n&ordm; 5.598/2005 + CLT Arts. 428 a 433)</h1>
+		    <hr />
+	  <li><a class="nav-link" href="{% url 'dp:admissao_1_4doc1' %}">Lei do Aprendiz (Decreto nº 5.598/2005 + CLT Arts. 428 a 433)</a></li>
+	  <hr />
+		<h2>
+			Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Cota obrigat&oacute;ria n&atilde;o atingida</strong></td>
+					<td>
+						Dashboard com c&aacute;lculo autom&aacute;tico da cota (5%-15%) por estabelecimento, com alerta de d&eacute;ficit.</td>
+					<td>
+						Multas do MTE (a partir de R$ 1.361,15 por aprendiz n&atilde;o contratado); TAC com MPT.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aprendiz fora da faixa et&aacute;ria</strong></td>
+					<td>
+						Trava no cadastro: bloquear admiss&atilde;o se idade &lt; 14 ou &gt; 24 (exceto PCD).</td>
+					<td>
+						Nulidade do contrato; reconhecimento de v&iacute;nculo empregat&iacute;cio regular; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Contrato excedendo 2 anos</strong></td>
+					<td>
+						Alerta autom&aacute;tico 60 dias antes do t&eacute;rmino; bloqueio de prorroga&ccedil;&atilde;o al&eacute;m de 2 anos.</td>
+					<td>
+						Convers&atilde;o autom&aacute;tica em contrato por prazo indeterminado; multa administrativa.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS recolhido a 8% (ao inv&eacute;s de 2%)</strong></td>
+					<td>
+						Parametrizar rubrica espec&iacute;fica de FGTS Aprendiz (2%) no eSocial (S-1200).</td>
+					<td>
+						Recolhimento indevido (preju&iacute;zo financeiro) ou a menor (autua&ccedil;&atilde;o da CEF).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Horas extras registradas para aprendiz</strong></td>
+					<td>
+						Bloqueio total de HE no apontamento de ponto de aprendizes.</td>
+					<td>
+						Nulidade da cl&aacute;usula; pagamento de HE + reflexos + multa administrativa.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aprendiz em atividade noturna ou insalubre</strong></td>
+					<td>
+						Valida&ccedil;&atilde;o do CNAE e da fun&ccedil;&atilde;o: bloquear lota&ccedil;&atilde;o em atividades proibidas (anexo do Decreto 6.481/2008 - Lista TIP).</td>
+					<td>
+						Multa administrativa; a&ccedil;&atilde;o civil p&uacute;blica do MPT; responsabilidade penal.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Falta de matr&iacute;cula em entidade qualificada</strong></td>
+					<td>
+						Exigir upload do certificado de matr&iacute;cula no Sistema S ou entidade do CNAAP.</td>
+					<td>
+						Nulidade do contrato de aprendizagem; convers&atilde;o em contrato regular.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Entidade n&atilde;o registrada no CMDCA</strong></td>
+					<td>
+						Validar se a entidade consta no CNAAP e possui registro no CMDCA.</td>
+					<td>
+						Nulidade da forma&ccedil;&atilde;o; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aprendiz PCD sem laudo m&eacute;dico</strong></td>
+					<td>
+						Exigir upload de laudo m&eacute;dico com CID e registro no CNAAP.</td>
+					<td>
+						Perda do benef&iacute;cio da idade estendida; autua&ccedil;&atilde;o do MTE.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Rescis&atilde;o antecipada sem indeniza&ccedil;&atilde;o Art. 479</strong></td>
+					<td>
+						Motor rescis&oacute;rio deve calcular automaticamente a indeniza&ccedil;&atilde;o dos meses restantes.</td>
+					<td>
+						Reclamat&oacute;ria trabalhista; condena&ccedil;&atilde;o em diferen&ccedil;as salariais.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>eSocial com c&oacute;digo de categoria errado</strong></td>
+					<td>
+						Usar c&oacute;digo de categoria 701 (Aprendiz) no S-2200 e S-1200.</td>
+					<td>
+						Rejei&ccedil;&atilde;o do evento; inconsist&ecirc;ncia na DCTFWeb.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			Fluxograma Decis&oacute;rio: Gest&atilde;o do Aprendiz</h2>
+		<pre>
+<code>IN&Iacute;CIO: Necessidade de Contrata&ccedil;&atilde;o de Aprendiz
+│
+├─► 1. Calcular Cota Obrigat&oacute;ria:
+│   ├─► Consultar total de empregados no estabelecimento
+│   ├─► Verificar se &eacute; ME/EPP ou entidade educacional (isento)
+│   ├─► Calcular cota m&iacute;nima (5%) e m&aacute;xima (15%)
+│   └─► Alertar se cota atual &lt; cota m&iacute;nima
+│
+├─► 2. Sele&ccedil;&atilde;o do Candidato:
+│   ├─► Verificar idade (14 a 24 anos; PCD sem limite)
+│   ├─► Verificar escolaridade (matriculado em escola se &lt; ensino m&eacute;dio)
+│   ├─► Verificar matr&iacute;cula em entidade qualificada (Sistema S, escola t&eacute;cnica, CNAAP)
+│   └─► SE INAPTO &rarr; Bloquear contrata&ccedil;&atilde;o
+│
+├─► 3. Defini&ccedil;&atilde;o do Contrato:
+│   ├─► Prazo determinado (m&aacute;ximo 2 anos)
+│   ├─► Jornada (6h ou 8h se concluiu fundamental)
+│   ├─► Remunera&ccedil;&atilde;o (sal&aacute;rio m&iacute;nimo hora)
+│   ├─► Fun&ccedil;&atilde;o compat&iacute;vel com o programa de aprendizagem
+│   └─► SE atividade perigosa/insalubre/noturna &rarr; BLOQUEAR (menor de 18)
+│
+├─► 4. Cadastro no ERP:
+│   ├─► Categoria eSocial: 701 (Aprendiz)
+│   ├─► Rubrica FGTS: 2% (reduzido)
+│   ├─► Trava de HE: bloqueada
+│   ├─► Trava de compensa&ccedil;&atilde;o: bloqueada
+│   └─► Alerta de t&eacute;rmino: 60 dias antes do prazo
+│
+├─► 5. Processamento da Folha Mensal:
+│   ├─► Calcular sal&aacute;rio-hora (SM / 220)
+│   ├─► Aplicar jornada di&aacute;ria &times; dias trabalhados
+│   ├─► Retirar INSS (tabela progressiva)
+│   ├─► Recolher FGTS (2%)
+│   ├─► Desconto VT (at&eacute; 6%)
+│   ├─► N&Atilde;O calcular HE, adicional noturno, DSR extra
+│   └─► Transmitir S-1200 ao eSocial
+│
+├─► 6. Monitoramento Cont&iacute;nuo:
+│   ├─► Controle de frequ&ecirc;ncia escolar (exigir comprovante)
+│   ├─► Controle de frequ&ecirc;ncia ao curso de aprendizagem
+│   ├─► Alerta de idade pr&oacute;xima a 24 anos
+│   ├─► Alerta de prazo pr&oacute;ximo a 2 anos
+│   └─► Valida&ccedil;&atilde;o de atividades (n&atilde;o perigosas/insalubres)
+│
+├─► 7. T&eacute;rmino ou Rescis&atilde;o:
+│   │
+│   ├─► T&Eacute;RMINO NORMAL (2 anos):
+│   │   ├─► Saldo de sal&aacute;rio
+│   │   ├─► F&eacute;rias proporcionais + 1/3
+│   │   ├─► 13&ordm; proporcional
+│   │   ├─► FGTS rescis&oacute;rio (2%)
+│   │   ├─► SEM multa 40% FGTS
+│   │   ├─► SEM aviso pr&eacute;vio
+│   │   └─► Emitir certificado de qualifica&ccedil;&atilde;o profissional
+│   │
+│   ├─► RESCIS&Atilde;O ANTECIPADA PELA EMPRESA:
+│   │   ├─► Todas as verbas acima
+│   │   ├─► Multa 40% FGTS
+│   │   └─► Indeniza&ccedil;&atilde;o Art. 479 CLT (meses restantes)
+│   │
+│   ├─► FALTA GRAVE / DESEMPENHO INSUFICIENTE:
+│   │   ├─► Saldo de sal&aacute;rio
+│   │   ├─► F&eacute;rias vencidas (se houver)
+│   │   └─► SEM multa 40% FGTS
+│   │
+│   └─► A PEDIDO DO APRENDIZ:
+│       ├─► Saldo de sal&aacute;rio
+│       ├─► F&eacute;rias proporcionais + 1/3
+│       └─► 13&ordm; proporcional
+│
+├─► 8. Transmiss&atilde;o ao eSocial:
+│   ├─► S-2299 (Desligamento) com c&oacute;digo de categoria 701
+│   ├─► S-1210 (Pagamentos)
+│   └─► S-2240 (Fatores de Risco - se aplic&aacute;vel)
+│
+└─► FIM: Contrato de aprendizagem regularizado</code></pre>
+		<h2>
+			Integra&ccedil;&atilde;o com o eSocial</h2>
+		<h3>
+			11.1. Eventos Envolvidos</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Evento</th>
+					<th>
+						Finalidade</th>
+					<th>
+						C&oacute;digo de Categoria</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>S-2200</strong></td>
+					<td>
+						Admiss&atilde;o do aprendiz</td>
+					<td>
+						701 (Aprendiz)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2206</strong></td>
+					<td>
+						Altera&ccedil;&atilde;o de dados cadastrais</td>
+					<td>
+						701</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-1200</strong></td>
+					<td>
+						Remunera&ccedil;&atilde;o mensal</td>
+					<td>
+						701</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-1210</strong></td>
+					<td>
+						Pagamentos realizados</td>
+					<td>
+						701</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2240</strong></td>
+					<td>
+						Condi&ccedil;&otilde;es ambientais (se houver exposi&ccedil;&atilde;o)</td>
+					<td>
+						701</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2299</strong></td>
+					<td>
+						Desligamento</td>
+					<td>
+						701</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			11.2. Rubricas Espec&iacute;ficas no S-1010</h3>
+		<ul>
+			<li>
+				<strong>Sal&aacute;rio Aprendiz:</strong> C&oacute;digo espec&iacute;fico para sal&aacute;rio-hora.</li>
+			<li>
+				<strong>FGTS Aprendiz (2%):</strong> Rubrica com incid&ecirc;ncia diferenciada.</li>
+			<li>
+				<strong>VT Aprendiz:</strong> Desconto de at&eacute; 6%.</li>
+			<li>
+				<strong>N&Atilde;O devem existir:</strong> Rubricas de HE, adicional noturno, DSR extra.</li>
+		</ul>
+		<h2>
+			S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		
+			<p>
+				A Lei do Aprendiz &eacute; uma das obriga&ccedil;&otilde;es mais fiscalizadas pelo MPT e pelo MTE. O n&atilde;o cumprimento da cota de 5% a 15% pode gerar multas que variam de R$ 1.361,15 a R$ 50.000,00 por aprendiz n&atilde;o contratado, al&eacute;m de Termos de Ajustamento de Conduta (TACs) milion&aacute;rios. Para o ERP SaaS, o motor deve ser parametrizado para:</p>
+			<ol>
+				<li>
+					<strong>Calcular automaticamente a cota</strong> por estabelecimento, considerando o CNAE e o total de empregados.</li>
+				<li>
+					<strong>Validar requisitos do aprendiz</strong>: idade (14-24, PCD sem limite), matr&iacute;cula em entidade qualificada, escolaridade.</li>
+				<li>
+					<strong>Controlar o prazo m&aacute;ximo de 2 anos</strong> com alertas autom&aacute;ticos.</li>
+				<li>
+					<strong>Aplicar o FGTS reduzido de 2%</strong> de forma segregada na folha.</li>
+				<li>
+					<strong>Bloquear HE e compensa&ccedil;&atilde;o</strong> para aprendizes.</li>
+				<li>
+					<strong>Validar atividades</strong>: bloquear fun&ccedil;&otilde;es perigosas, insalubres ou noturnas para menores de 18 anos (Lista TIP).</li>
+				<li>
+					<strong>Calcular verbas rescis&oacute;rias espec&iacute;ficas</strong> conforme o motivo da rescis&atilde;o (Art. 479 CLT para rescis&atilde;o antecipada).</li>
+				<li>
+					<strong>Transmitir ao eSocial</strong> com c&oacute;digo de categoria 701.</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina a Lei do Aprendiz entrega ao cliente n&atilde;o apenas conformidade legal, mas tamb&eacute;m <strong>prote&ccedil;&atilde;o contra autua&ccedil;&otilde;es milion&aacute;rias do MPT</strong>. Esse &eacute; um dos servi&ccedil;os de maior valor agregado que um ERP SaaS pode oferecer.</p>
+		
+
+
+</div>
+
+{% endblock titudos %}

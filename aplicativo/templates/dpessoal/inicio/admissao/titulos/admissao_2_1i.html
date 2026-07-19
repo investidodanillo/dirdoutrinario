@@ -1,0 +1,398 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			Documentos para Admiss&atilde;o de Funcion&aacute;rios:</h1>
+		<h4>
+			Compliance Trabalhista, LGPD, Lei 9.029/95 (Antidiscrimina&ccedil;&atilde;o), Prazos do eSocial e Motor de Valida&ccedil;&atilde;o para ERP SaaS</h4>
+	
+			<p>
+				O processo de admiss&atilde;o &eacute; o primeiro e mais cr&iacute;tico ponto de contato entre a empresa e o trabalhador. Erros na coleta de documentos podem gerar desde multas por discrimina&ccedil;&atilde;o (Lei 9.029/95) at&eacute; autua&ccedil;&otilde;es por falta de exame admissional (NR-7) e bloqueios no eSocial. Al&eacute;m disso, a <strong>LGPD (Lei 13.709/2018)</strong> exige que o ERP SaaS trate esses dados com minimiza&ccedil;&atilde;o, criptografia e controle de acesso rigoroso, especialmente para documentos sens&iacute;veis como o ASO (Atestado de Sa&uacute;de Ocupacional). Para o ERP, o motor n&atilde;o deve apenas &quot;anexar arquivos&quot;; ele deve <strong>validar a completude documental</strong>, <strong>bloquear solicita&ccedil;&otilde;es ilegais</strong> e <strong>monitorar os prazos do eSocial</strong> (S-2190 e S-2200) para evitar a multa de R$ 600,00 por empregado.</p>
+		
+		<h2>
+			1. Base Legal Consolidada</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Art. 14 a 56</td>
+					<td>
+						Regulamenta a CTPS e os documentos de admiss&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 13.874/2019</strong></td>
+					<td>
+						Art. 29-A (CLT)</td>
+					<td>
+						Institui a CTPS Digital; dispensa de anota&ccedil;&otilde;es f&iacute;sicas.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 9.029/1995</strong></td>
+					<td>
+						Arts. 1&ordm; e 2&ordm;</td>
+					<td>
+						Pro&iacute;be a exig&ecirc;ncia de certificados de gravidez, HIV e antecedentes criminais (salvo exce&ccedil;&otilde;es legais) para admiss&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 4.375/1964</strong></td>
+					<td>
+						Art. 74</td>
+					<td>
+						Obrigatoriedade do Certificado de Reservista para homens de 18 a 45 anos.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT (Art. 168) + NR-7</strong></td>
+					<td>
+						Item 7.5.6</td>
+					<td>
+						Obrigatoriedade do ASO (Atestado de Sa&uacute;de Ocupacional) admissional.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 13.709/2018 (LGPD)</strong></td>
+					<td>
+						Arts. 5&ordm; e 7&ordm;</td>
+					<td>
+						Prote&ccedil;&atilde;o de dados pessoais; base legal para coleta de documentos (&quot;cumprimento de obriga&ccedil;&atilde;o legal&quot;).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria MTE n&ordm; 671/2021</strong></td>
+					<td>
+						Arts. 32 a 36</td>
+					<td>
+						Consolida os prazos e eventos do eSocial (S-2190 e S-2200).</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Documentos Indispens&aacute;veis para Admiss&atilde;o</h2>
+		<p>
+			A empresa deve coletar os documentos abaixo para fins de identifica&ccedil;&atilde;o, cadastro no eSocial e garantia de direitos trabalhistas.&nbsp;</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Documento</th>
+					<th>
+						Finalidade</th>
+					<th>
+						Base Legal / Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>RG e CPF</strong> (ou CNH)</td>
+					<td>
+						Identifica&ccedil;&atilde;o civil e fiscal.</td>
+					<td>
+						Obrigat&oacute;rio para o eSocial (S-2200).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>T&iacute;tulo de Eleitor</strong></td>
+					<td>
+						Comprova&ccedil;&atilde;o de regularidade eleitoral.</td>
+					<td>
+						Exigido para fins cadastrais.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Certid&atilde;o de Nascimento ou Casamento</strong></td>
+					<td>
+						Comprova&ccedil;&atilde;o do estado civil.</td>
+					<td>
+						Define o regime de bens e dependentes.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Certificado de Reservista</strong></td>
+					<td>
+						Regularidade militar.</td>
+					<td>
+						<strong>Obrigat&oacute;rio para homens de 18 a 45 anos</strong> (Lei 4.375/64).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Registro Profissional (OAB, CREA, CRC, etc.)</strong></td>
+					<td>
+						Habilita&ccedil;&atilde;o para profiss&otilde;es regulamentadas.</td>
+					<td>
+						Exig&iacute;vel apenas se a fun&ccedil;&atilde;o exigir o registro ativo.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>ASO (Atestado de Sa&uacute;de Ocupacional)</strong></td>
+					<td>
+						Aptid&atilde;o m&eacute;dica para a fun&ccedil;&atilde;o.</td>
+					<td>
+						<strong>Obrigat&oacute;rio antes do in&iacute;cio das atividades</strong> (Art. 168, CLT + NR-7).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Comprovante de Resid&ecirc;ncia</strong></td>
+					<td>
+						Endere&ccedil;o para contato e c&aacute;lculo de VT.</td>
+					<td>
+						Recomendado (documento dos &uacute;ltimos 3 meses).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Carteira de Habilita&ccedil;&atilde;o (CNH)</strong></td>
+					<td>
+						Habilita&ccedil;&atilde;o para dirigir.</td>
+					<td>
+						Apenas se a fun&ccedil;&atilde;o exigir (ex: motorista, entregador).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>PISE/PASEP</strong></td>
+					<td>
+						Identifica&ccedil;&atilde;o previdenci&aacute;ria.</td>
+					<td>
+						Obrigat&oacute;rio para o eSocial.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Op&ccedil;&atilde;o pelo FGTS</strong></td>
+					<td>
+						Formaliza&ccedil;&atilde;o da vincula&ccedil;&atilde;o ao FGTS.</td>
+					<td>
+						Termo de op&ccedil;&atilde;o (hoje integrado ao S-2200).</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. Documentos de Dependentes (Filhos e C&ocirc;njuge)</h2>
+		<p>
+			Essenciais para fins de Sal&aacute;rio-Fam&iacute;lia, IRRF e benef&iacute;cios de sa&uacute;de suplementar.</p>
+		<ul>
+			<li>
+				<strong>Certid&atilde;o de Nascimento:</strong> Para filhos at&eacute; 14 anos (Sal&aacute;rio-Fam&iacute;lia) ou at&eacute; 21 anos (IRRF).</li>
+			<li>
+				<strong>Certificado de Vacina&ccedil;&atilde;o:</strong> Para filhos menores de 6 anos (obrigat&oacute;rio para Sal&aacute;rio-Fam&iacute;lia).</li>
+			<li>
+				<strong>Comprovante de Frequ&ecirc;ncia Escolar:</strong> Para filhos de 7 a 14 anos (obrigat&oacute;rio para Sal&aacute;rio-Fam&iacute;lia).</li>
+			<li>
+				<strong>Atestado de Invalidez (Laudo do INSS):</strong> Para filhos inv&aacute;lidos de qualquer idade.</li>
+			<li>
+				<strong>RG e CPF do dependente:</strong> Para cadastro no eSocial e IRRF.</li>
+		</ul>
+		<h2>
+			4. Documentos PROIBIDOS (Blindagem contra Discrimina&ccedil;&atilde;o - Lei 9.029/95 e LGPD)</h2>
+		
+			<p>
+				<strong>Alerta Cr&iacute;tico de Compliance:</strong> A exig&ecirc;ncia de certos documentos &eacute; <strong>ilegal</strong> e configura pr&aacute;tica discriminat&oacute;ria, sujeitando a empresa a multas e a&ccedil;&otilde;es por danos morais. O ERP SaaS deve <strong>bloquear sistemicamente</strong> a cria&ccedil;&atilde;o de checklists que incluam estes itens.</p>
+		
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Documento Proibido</th>
+					<th>
+						Motivo da Veda&ccedil;&atilde;o</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Exame de Gravidez (Beta HCG)</strong></td>
+					<td>
+						Discrimina&ccedil;&atilde;o por sexo/g&ecirc;nero e prote&ccedil;&atilde;o &agrave; maternidade.</td>
+					<td>
+						Art. 2&ordm;, Lei 9.029/95.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Exame de HIV/AIDS</strong></td>
+					<td>
+						Discrimina&ccedil;&atilde;o por condi&ccedil;&atilde;o de sa&uacute;de.</td>
+					<td>
+						Art. 2&ordm;, Lei 9.029/95 + S&uacute;mula 443 TST.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Certid&atilde;o Negativa de A&ccedil;&otilde;es Trabalhistas</strong></td>
+					<td>
+						Viola&ccedil;&atilde;o do direito constitucional de acesso &agrave; Justi&ccedil;a.</td>
+					<td>
+						Art. 5&ordm;, XXXV, CF/88 + Lei 9.029/95.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Certid&atilde;o Negativa SERASA/SPC/Protesto</strong></td>
+					<td>
+						Discrimina&ccedil;&atilde;o socioecon&ocirc;mica (salvo se a fun&ccedil;&atilde;o exigir manejo de alto valores e houver justificativa).</td>
+					<td>
+						Lei 9.029/95 + LGPD.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Antecedentes Criminais</strong></td>
+					<td>
+						Vedado, <strong>SALVO</strong> para cargos que exijam grau especial de confian&ccedil;a ou por natureza do of&iacute;cio (ex: vigilantes, cuidadores de menores, transporte de valores).</td>
+					<td>
+						Lei 9.029/95 + S&uacute;mula 686 STF.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. Prazos do eSocial: S-2190 vs. S-2200 (A Evolu&ccedil;&atilde;o Normativa)</h2>
+		<p>
+			<strong>Aten&ccedil;&atilde;o:</strong> Com a Lei da Liberdade Econ&ocirc;mica (Lei 13.874/2019) e o Decreto 10.282/2020, os prazos foram alterados. O ERP deve operar com os prazos vigentes:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Evento</th>
+					<th>
+						Finalidade</th>
+					<th>
+						Prazo Legal Vigente</th>
+					<th>
+						Consequ&ecirc;ncia do Atraso</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>S-2190 (Admiss&atilde;o Preliminar)</strong></td>
+					<td>
+						Registro simplificado para permitir o exame admissional e cadastro interno antes do S-2200.</td>
+					<td>
+						<strong>At&eacute; o dia 15 do m&ecirc;s subsequente ao do in&iacute;cio da presta&ccedil;&atilde;o do servi&ccedil;o.</strong> (Ou antes, se a empresa quiser garantir o ASO).</td>
+					<td>
+						Multa de R$ 600,00 por empregado (Art. 55, &sect;2&ordm;, CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2200 (Admiss&atilde;o Efetiva)</strong></td>
+					<td>
+						Cadastramento inicial, v&iacute;nculo e admiss&atilde;o completa.</td>
+					<td>
+						<strong>At&eacute; o dia 15 do m&ecirc;s subsequente ao da admiss&atilde;o.</strong></td>
+					<td>
+						Multa de R$ 600,00 por empregado; trava benef&iacute;cios do trabalhador.</td>
+				</tr>
+			</tbody>
+		</table>
+		
+			<p>
+				Embora o prazo legal seja at&eacute; o dia 15 do m&ecirc;s seguinte, o ERP deve ser configurado para enviar o <strong>S-2190 no dia anterior ao in&iacute;cio das atividades</strong>. Isso garante que o empregado j&aacute; esteja cadastrado no sistema de ponto, possa realizar o exame admissional (ASO) com o m&eacute;dico do trabalho credenciado e tenha seus dados de VT e Sal&aacute;rio-Fam&iacute;lia processados sem atrasos.</p>
+		
+		<h2>
+			9. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CLT (Arts. 14 a 56):</strong> Documenta&ccedil;&atilde;o e CTPS.</li>
+			<li>
+				<strong>Lei n&ordm; 13.874/2019 (Lei da Liberdade Econ&ocirc;mica):</strong> CTPS Digital e prazos do eSocial.</li>
+			<li>
+				<strong>Lei n&ordm; 9.029/1995:</strong> Pro&iacute;be pr&aacute;ticas discriminat&oacute;rias para admiss&atilde;o.</li>
+			<li>
+				<strong>Lei n&ordm; 4.375/1964:</strong> Servi&ccedil;o Militar (Reservista).</li>
+			<li>
+				<strong>CLT (Art. 168) + NR-7:</strong> Exames m&eacute;dicos ocupacionais (ASO).</li>
+			<li>
+				<strong>Lei n&ordm; 13.709/2018 (LGPD):</strong> Prote&ccedil;&atilde;o de dados pessoais e sens&iacute;veis.</li>
+			<li>
+				<strong>Portaria MTE n&ordm; 671/2021:</strong> Prazos e eventos do eSocial.</li>
+			<li>
+				<strong>S&uacute;mula 686 do STF:</strong> Exce&ccedil;&atilde;o para exig&ecirc;ncia de antecedentes criminais.</li>
+		</ul>
+		<h2>
+			10. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Lei 9.029/1995 (Planalto)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/leis/l9029.htm</td>
+				</tr>
+				<tr>
+					<td>
+						NR-7 (Sa&uacute;de Ocupacional)</td>
+					<td>
+						https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/normas-regulamentadoras/nr-07</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Manual de Orienta&ccedil;&atilde;o (MOS)</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+				<tr>
+					<td>
+						ANPD - Autoridade Nacional de Prote&ccedil;&atilde;o de Dados</td>
+					<td>
+						https://www.gov.br/anpd/pt-br</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			12. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>ASO (Atestado de Sa&uacute;de Ocupacional):&nbsp;</strong>Documento emitido pelo M&eacute;dico do Trabalho que atesta a aptid&atilde;o (ou inaptid&atilde;o) do empregado para a fun&ccedil;&atilde;o.</dt>
+			<dt>
+				<strong>S-2190 (Admiss&atilde;o Preliminar):&nbsp;</strong>Evento do eSocial que registra os dados b&aacute;sicos do empregado antes do S-2200, permitindo o exame admissional.</dt>
+			<dt>
+				<strong>S-2200 (Admiss&atilde;o Efetiva):&nbsp;</strong>Evento do eSocial que registra o v&iacute;nculo empregat&iacute;cio completo. &Eacute; o que &quot;anota&quot; a CTPS Digital.</dt>
+			<dt>
+				<strong>Lei 9.029/95:&nbsp;</strong>Lei Antidiscrimina&ccedil;&atilde;o. Pro&iacute;be a exig&ecirc;ncia de certificados de gravidez, HIV e antecedentes criminais (salvo exce&ccedil;&otilde;es).</dt>
+			<dt>
+				<strong>S&uacute;mula 686 do STF:&nbsp;</strong>Permite a exig&ecirc;ncia de antecedentes criminais apenas para cargos que exijam grau especial de confian&ccedil;a ou por natureza do of&iacute;cio.</dt>
+			<dt>
+				<strong>LGPD (Lei 13.709/2018):&nbsp;</strong>Lei Geral de Prote&ccedil;&atilde;o de Dados. Exige criptografia e controle de acesso para dados pessoais e sens&iacute;veis (como o ASO).</dt>
+			<dt>
+				<strong>Onboarding:&nbsp;</strong>Processo de integra&ccedil;&atilde;o e admissional de um novo colaborador na empresa.</dt>
+			<dt>
+				<strong>Dados Pessoais Sens&iacute;veis:&nbsp;</strong>Dados que exigem prote&ccedil;&atilde;o refor&ccedil;ada pela LGPD, incluindo origem racial, religi&atilde;o, opini&atilde;o pol&iacute;tica e <strong>dados de sa&uacute;de</strong> (ASO).</dt>
+		</dl>
+	
+
+</div>
+
+{% endblock titudos %}

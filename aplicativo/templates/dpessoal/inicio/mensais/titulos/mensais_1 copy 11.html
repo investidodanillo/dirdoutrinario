@@ -1,0 +1,1132 @@
+{% extends 'dpessoal/inicio/mensais/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+
+    <h1>Salário Maternidade: Licença de 120/180 dias, Cálculo com Médias dos Últimos 6 Meses de Variáveis, Compensação via DCTFWeb/PER/DCOMP e Motor de Cálculo Completo para ERP SaaS</h1>
+
+    <blockquote>
+        <p><strong>Nota Técnica Multidisciplinar (Previdenciária, Trabalhista e Engenharia de Software):</strong> O salário maternidade é um benefício previdenciário de responsabilidade de pagamento da empresa (que depois compensa junto ao INSS), calculado com base no <strong>salário base + média das variáveis dos últimos 6 meses</strong> (HE, adicional noturno, comissões, DSR sobre variáveis). A apostila original contém uma <strong>imprecisão técnica relevante</strong>: a fórmula apresentada calcula apenas o percentual do adicional, não o valor integral da variável. A fórmula correta (alinhada ao código [16] do arquivo de eventos) deve considerar o <strong>valor total da variável</strong> (salário hora × horas × (1 + adicional/100)). Para o ERP SaaS, o motor deve: (i) identificar rubricas que acumulam para salário maternidade ([163], [164]); (ii) calcular médias dos últimos 6 meses; (iii) proporcionalizar pelos dias de afastamento no mês; (iv) aplicar descontos de INSS e IRRF; e (v) gerar o evento S-1210 para compensação na DCTFWeb. Um erro no cálculo das médias gera passivo trabalhista (diferenças salariais) e fiscal (compensação indevida).</p>
+    </blockquote>
+
+    <h2>1. Conceito e Base Legal</h2>
+    
+    <h3>1.1. O que é o Salário Maternidade?</h3>
+    <p>O <strong>salário maternidade</strong> é um benefício previdenciário devido à segurada da Previdência Social durante o período de licença maternidade, garantindo a manutenção da renda da trabalhadora durante o afastamento para cuidado com o recém-nascido.</p>
+
+    <h3>1.2. Duração da Licença</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo de Empregador</th>
+                <th>Duração da Licença</th>
+                <th>Base Legal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Regra geral (CLT)</strong></td>
+                <td>120 dias</td>
+                <td>Art. 392, CLT + Art. 7º, XVIII, CF/88</td>
+            </tr>
+            <tr>
+                <td><strong>Empresa Cidadã (Lei 11.770/2008)</strong></td>
+                <td>180 dias (120 + 60 de prorrogação)</td>
+                <td>Art. 4º, Lei 11.770/2008</td>
+            </tr>
+            <tr>
+                <td><strong>Servidora pública federal</strong></td>
+                <td>180 dias</td>
+                <td>Lei 8.112/1990</td>
+            </tr>
+            <tr>
+                <td><strong>Empregada doméstica</strong></td>
+                <td>120 dias</td>
+                <td>LC 150/2015</td>
+            </tr>
+            <tr>
+                <td><strong>Segurada especial (rural)</strong></td>
+                <td>120 dias</td>
+                <td>Art. 71, Lei 8.213/91</td>
+            </tr>
+            <tr>
+                <td><strong>Adoção (qualquer idade)</strong></td>
+                <td>120 dias (ou 180 se Empresa Cidadã)</td>
+                <td>Art. 392-A, CLT</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>1.3. Fundamentação Legal Consolidada</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Norma</th>
+                <th>Dispositivo</th>
+                <th>Conteúdo Principal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>CF/88</strong></td>
+                <td>Art. 7º, XVIII</td>
+                <td>Licença à gestante sem prejuízo do emprego e do salário, com duração de 120 dias</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Arts. 392 a 396</td>
+                <td>Regulamenta a licença maternidade e o salário maternidade</td>
+            </tr>
+            <tr>
+                <td><strong>Lei 8.213/1991</strong></td>
+                <td>Arts. 71 a 73</td>
+                <td>Salário maternidade como benefício previdenciário</td>
+            </tr>
+            <tr>
+                <td><strong>Decreto 3.048/1999</strong></td>
+                <td>Arts. 93 a 100</td>
+                <td>Regulamento da Previdência Social (cálculo e compensação)</td>
+            </tr>
+            <tr>
+                <td><strong>Lei 11.770/2008</strong></td>
+                <td>Arts. 1º a 5º</td>
+                <td>Programa Empresa Cidadã (prorrogação para 180 dias)</td>
+            </tr>
+            <tr>
+                <td><strong>IN INSS 128/2022</strong></td>
+                <td>Arts. 245 a 260</td>
+                <td>Procedimentos de concessão e compensação</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Responsabilidade pelo Pagamento e Compensação</h2>
+    
+    <h3>2.1. Fluxo de Pagamento e Compensação</h3>
+    <p>Embora o salário maternidade seja um <strong>benefício previdenciário</strong> (de responsabilidade final do INSS), a empresa atua como <strong>responsável pelo pagamento direto à empregada</strong> e posterior compensação junto ao INSS.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Responsável</th>
+                <th>Procedimento</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1. Pagamento à empregada</strong></td>
+                <td>Empresa</td>
+                <td>Paga o salário maternidade diretamente à empregada na folha de pagamento do mês</td>
+            </tr>
+            <tr>
+                <td><strong>2. Aplicação de descontos</strong></td>
+                <td>Empresa</td>
+                <td>Aplica INSS e IRRF sobre o salário maternidade (como se fosse salário normal)</td>
+            </tr>
+            <tr>
+                <td><strong>3. Escrituração no eSocial</strong></td>
+                <td>Empresa</td>
+                <td>Transmite S-1200 (remuneração) com código específico de salário maternidade [16]</td>
+            </tr>
+            <tr>
+                <td><strong>4. Compensação na DCTFWeb</strong></td>
+                <td>Empresa</td>
+                <td>Compensa o valor pago com as contribuições previdenciárias devidas (INSS patronal + empregados)</td>
+            </tr>
+            <tr>
+                <td><strong>5. Saldo remanescente (se houver)</strong></td>
+                <td>Empresa → INSS</td>
+                <td>Se o valor pago exceder as contribuições devidas, a empresa solicita restituição/compensação via PER/DCOMP Web</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.2. Limites da Compensação</h3>
+    <ul>
+        <li><strong>Compensação direta:</strong> Até o limite das contribuições previdenciárias devidas no mês (INSS patronal + retenções dos empregados + RAT + terceiros)</li>
+        <li><strong>Excedente:</strong> Pode ser compensado em meses subsequentes ou solicitado em restituição via PER/DCOMP Web</li>
+        <li><strong>Prazo para compensação:</strong> Até 5 anos do pagamento do salário maternidade</li>
+    </ul>
+
+    <h2>3. Cálculo do Salário Maternidade: Fórmula Correta</h2>
+    
+    <h3>3.1. Correção Técnica da Fórmula</h3>
+    <blockquote>
+        <p><strong>⚠️ ALERTA CRÍTICO:</strong> A apostila original apresenta uma fórmula com imprecisão técnica. A fórmula <code>(Salário hora × Média hora × (Taxa rubrica / 100))</code> calcula apenas o <em>adicional</em> da rubrica, não o <em>valor total</em>. A fórmula correta (alinhada ao código [16] do arquivo de eventos do ERP) deve considerar o <strong>valor integral da variável</strong>:</p>
+        <p><strong>Fórmula Correta:</strong> <code>Valor da Média = Salário hora × Média hora × (1 + adicional/100)</code></p>
+        <p>Exemplo: Para HE 100%: <code>R$ 15,00 × 2h × (1 + 100/100) = R$ 15,00 × 2 × 2 = R$ 60,00</code> (não R$ 15,00)</p>
+    </blockquote>
+
+    <h3>3.2. Componentes do Cálculo</h3>
+    <p>O salário maternidade é composto por:</p>
+    <ol>
+        <li><strong>Salário base proporcional:</strong> Salário base × (dias de afastamento no mês / dias do mês)</li>
+        <li><strong>Média das variáveis dos últimos 6 meses:</strong>
+            <ul>
+                <li>Horas extras (todos os percentuais: 20%, 50%, 60%, 70%, 75%, 100%, 150%, 200%)</li>
+                <li>Adicional noturno</li>
+                <li>Comissões</li>
+                <li>DSR sobre variáveis</li>
+                <li>Adicionais de insalubridade/periculosidade (se variáveis)</li>
+                <li>Outras rubricas que acumulam para salário maternidade</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h3>3.3. Fórmula Completa (Alinhada ao Código [16])</h3>
+    <pre><code>Salário_Maternidade = 
+    (Salário_Base × (Dias_Afastamento / Dias_Mês)) +
+    (((Total_Rendimentos_Compostos - Total_Descontos_Compostos) + 
+      ((Total_Rendimentos_Acumulam_SM - Total_Descontos_Acumulam_SM) / 6)) / 
+     Dias_Mês × Dias_Afastamento)
+
+Onde:
+- Total_Rendimentos_Compostos: Soma das variáveis do mês atual
+- Total_Descontos_Compostos: Soma dos descontos incidentes sobre variáveis
+- Total_Rendimentos_Acumulam_SM: Média dos últimos 6 meses das variáveis que acumulam
+- Total_Descontos_Acumulam_SM: Média dos últimos 6 meses dos descontos incidentes</code></pre>
+
+    <h3>3.4. Rubricas que Acumulam para Salário Maternidade (Arquivo de Eventos)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Rubrica</th>
+                <th>Acumula para SM?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>[4]</td>
+                <td>Hora extra 20%</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>[5]</td>
+                <td>Hora extra 50%</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>[6]</td>
+                <td>Hora extra 60%</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>[7]</td>
+                <td>Hora extra 70%</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>[8]</td>
+                <td>Hora extra 75%</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>[9]</td>
+                <td>Hora extra 100%</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>[10]</td>
+                <td>DSR sobre variáveis (padrão)</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>[15]</td>
+                <td>Adicional noturno 20%</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>[27]</td>
+                <td>Adicional de insalubridade</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>[28]</td>
+                <td>Adicional de periculosidade</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>[31]</td>
+                <td>Comissões</td>
+                <td>SIM</td>
+            </tr>
+            <tr>
+                <td>[163]</td>
+                <td>Total de rendimentos que acumulam para salário maternidade</td>
+                <td>Base de cálculo</td>
+            </tr>
+            <tr>
+                <td>[164]</td>
+                <td>Total de descontos que acumulam para salário maternidade</td>
+                <td>Base de cálculo (negativo)</td>
+            </tr>
+            <tr>
+                <td>[170]</td>
+                <td>Nº de dias afastados licença maternidade durante o ano</td>
+                <td>Controle</td>
+            </tr>
+            <tr>
+                <td>[342]</td>
+                <td>Valor de salário maternidade pago pela Previdência</td>
+                <td>Controle (quando INSS paga diretamente)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Memória de Cálculo das Médias (Últimos 6 Meses)</h2>
+    
+    <h3>4.1. Passo a Passo da Memória de Cálculo</h3>
+    <ol>
+        <li><strong>Coletar histórico dos últimos 6 meses:</strong> Para cada rubrica variável que acumula, somar os valores dos últimos 6 meses</li>
+        <li><strong>Calcular a média mensal:</strong> Total dos 6 meses ÷ 6</li>
+        <li><strong>Calcular a média horária (se aplicável):</strong> Total de horas dos 6 meses ÷ 6</li>
+        <li><strong>Calcular o valor médio mensal:</strong> Média mensal × (1 + adicional/100)</li>
+        <li><strong>Proporcionalizar pelos dias de afastamento:</strong> (Valor médio mensal ÷ dias do mês) × dias de afastamento no mês</li>
+    </ol>
+
+    <h3>4.2. Exemplo 1: Horas Extras 100% (Fórmula Corrigida)</h3>
+    <p><strong>Dados:</strong></p>
+    <ul>
+        <li>Total de HE 100% nos últimos 6 meses: 12 horas</li>
+        <li>Salário hora: R$ 15,00</li>
+        <li>Dias de afastamento no mês: 22 dias</li>
+        <li>Dias no mês: 31 dias</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Média de HE/mês</td>
+                <td>12 horas ÷ 6 meses</td>
+                <td>2 horas/mês</td>
+            </tr>
+            <tr>
+                <td>2. Valor da média de HE (com adicional 100%)</td>
+                <td>R$ 15,00 × 2h × (1 + 100/100)</td>
+                <td>R$ 60,00</td>
+            </tr>
+            <tr>
+                <td>3. Valor médio mensal proporcional</td>
+                <td>(R$ 60,00 ÷ 31) × 22</td>
+                <td>R$ 42,58</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.3. Exemplo 2: Horas Extras 60% (Fórmula Corrigida)</h3>
+    <p><strong>Dados:</strong></p>
+    <ul>
+        <li>Total de HE 60% nos últimos 6 meses: 19 horas</li>
+        <li>Salário hora: R$ 15,00</li>
+        <li>Dias de afastamento no mês: 22 dias</li>
+        <li>Dias no mês: 31 dias</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Média de HE/mês</td>
+                <td>19 horas ÷ 6 meses</td>
+                <td>3,17 horas/mês</td>
+            </tr>
+            <tr>
+                <td>2. Valor da média de HE (com adicional 60%)</td>
+                <td>R$ 15,00 × 3,17h × (1 + 60/100)</td>
+                <td>R$ 76,08</td>
+            </tr>
+            <tr>
+                <td>3. Valor médio mensal proporcional</td>
+                <td>(R$ 76,08 ÷ 31) × 22</td>
+                <td>R$ 54,07</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.4. Exemplo 3: Adicional Noturno 20%</h3>
+    <p><strong>Dados:</strong></p>
+    <ul>
+        <li>Total de horas noturnas nos últimos 6 meses: 120 horas</li>
+        <li>Salário hora: R$ 15,00</li>
+        <li>Dias de afastamento no mês: 22 dias</li>
+        <li>Dias no mês: 31 dias</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Média de horas noturnas/mês</td>
+                <td>120 horas ÷ 6 meses</td>
+                <td>20 horas/mês</td>
+            </tr>
+            <tr>
+                <td>2. Valor da média (com adicional 20%)</td>
+                <td>R$ 15,00 × 20h × (1 + 20/100)</td>
+                <td>R$ 360,00</td>
+            </tr>
+            <tr>
+                <td>3. Valor médio mensal proporcional</td>
+                <td>(R$ 360,00 ÷ 31) × 22</td>
+                <td>R$ 255,48</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>5. Exemplo Completo: Salário Maternidade em um Mês</h2>
+    
+    <p><strong>Cenário:</strong></p>
+    <ul>
+        <li>Empregada mensalista com salário base: R$ 3.000,00</li>
+        <li>Mês com 31 dias</li>
+        <li>Dias de afastamento por licença maternidade: 22 dias (início em 10/06)</li>
+        <li>Dias trabalhados no mês: 9 dias (01/06 a 09/06)</li>
+        <li>Médias dos últimos 6 meses:
+            <ul>
+                <li>HE 50%: R$ 200,00/mês</li>
+                <li>Adicional noturno: R$ 150,00/mês</li>
+                <li>DSR sobre variáveis: R$ 50,00/mês</li>
+            </ul>
+        </li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Componente</th>
+                <th>Cálculo</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Salário base (dias trabalhados)</td>
+                <td>(3.000 ÷ 31) × 9</td>
+                <td>R$ 870,97</td>
+            </tr>
+            <tr>
+                <td>2. Salário maternidade (base proporcional)</td>
+                <td>(3.000 ÷ 31) × 22</td>
+                <td>R$ 2.129,03</td>
+            </tr>
+            <tr>
+                <td>3. Média HE 50% (proporcional)</td>
+                <td>(200 ÷ 31) × 22</td>
+                <td>R$ 141,94</td>
+            </tr>
+            <tr>
+                <td>4. Média adicional noturno (proporcional)</td>
+                <td>(150 ÷ 31) × 22</td>
+                <td>R$ 106,45</td>
+            </tr>
+            <tr>
+                <td>5. Média DSR variáveis (proporcional)</td>
+                <td>(50 ÷ 31) × 22</td>
+                <td>R$ 35,48</td>
+            </tr>
+            <tr>
+                <td><strong>Total Salário Maternidade</strong></td>
+                <td>2 + 3 + 4 + 5</td>
+                <td><strong>R$ 2.412,90</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Total Bruto do Mês</strong></td>
+                <td>1 + 6</td>
+                <td><strong>R$ 3.283,87</strong></td>
+            </tr>
+            <tr>
+                <td>(-) INSS (sobre total bruto)</td>
+                <td>Tabela progressiva 2026</td>
+                <td>R$ 269,24</td>
+            </tr>
+            <tr>
+                <td>(-) IRRF (sobre base após INSS)</td>
+                <td>Tabela progressiva + redutor Lei 15.270/2025</td>
+                <td>R$ 42,80</td>
+            </tr>
+            <tr>
+                <td><strong>Salário Líquido do Mês</strong></td>
+                <td>7 - 8 - 9</td>
+                <td><strong>R$ 2.971,83</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>6. Incidências sobre o Salário Maternidade</h2>
+    
+    <h3>6.1. Matriz de Incidências</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Encargo / Verba</th>
+                <th>Incidência?</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>INSS</strong></td>
+                <td><strong>SIM</strong></td>
+                <td>Integra base de cálculo, limitado ao teto (R$ 988,07 em 2026)</td>
+            </tr>
+            <tr>
+                <td><strong>FGTS</strong></td>
+                <td><strong>SIM</strong></td>
+                <td>8% sobre o valor do salário maternidade (empresa deposita normalmente)</td>
+            </tr>
+            <tr>
+                <td><strong>IRRF</strong></td>
+                <td><strong>SIM</strong></td>
+                <td>Tabela progressiva + redutor Lei 15.270/2025</td>
+            </tr>
+            <tr>
+                <td><strong>13º Salário</strong></td>
+                <td><strong>SIM</strong></td>
+                <td>Integra base do 13º (código [298] - 13º salário maternidade)</td>
+            </tr>
+            <tr>
+                <td><strong>Férias</strong></td>
+                <td><strong>SIM</strong></td>
+                <td>Integra base de cálculo das férias (considera período como trabalhado)</td>
+            </tr>
+            <tr>
+                <td><strong>DSR</strong></td>
+                <td>NÃO (diretamente)</td>
+                <td>O salário maternidade já é pago integralmente, sem novo DSR</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>6.2. Holerite com Destaque de Salário Maternidade</h3>
+    <p>O holerite deve <strong>destacar separadamente</strong> os dias trabalhados e os dias de licença maternidade:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Rubrica</th>
+                <th>Referência</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Salário base (dias trabalhados)</td>
+                <td>9/31 avos</td>
+                <td>R$ 870,97</td>
+            </tr>
+            <tr>
+                <td><strong>Salário maternidade</strong></td>
+                <td><strong>22/31 avos</strong></td>
+                <td><strong>R$ 2.129,03</strong></td>
+            </tr>
+            <tr>
+                <td>Média HE 50% (SM)</td>
+                <td>22/31 avos</td>
+                <td>R$ 141,94</td>
+            </tr>
+            <tr>
+                <td>Média Adicional noturno (SM)</td>
+                <td>22/31 avos</td>
+                <td>R$ 106,45</td>
+            </tr>
+            <tr>
+                <td>Média DSR variáveis (SM)</td>
+                <td>22/31 avos</td>
+                <td>R$ 35,48</td>
+            </tr>
+            <tr>
+                <td>(-) INSS</td>
+                <td>-</td>
+                <td>R$ 269,24</td>
+            </tr>
+            <tr>
+                <td>(-) IRRF</td>
+                <td>-</td>
+                <td>R$ 42,80</td>
+            </tr>
+            <tr>
+                <td><strong>Líquido</strong></td>
+                <td>-</td>
+                <td><strong>R$ 2.971,83</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>7. Regras de Negócio para o ERP (Python/Django)</h2>
+    
+    <p>Abaixo, a implementação de um motor completo que calcula o salário maternidade com base fixa + médias dos últimos 6 meses de variáveis, proporcionaliza pelos dias de afastamento e aplica descontos.</p>
+
+    <pre><code># Motor Completo de Cálculo de Salário Maternidade para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from datetime import date
+from typing import List, Dict, Optional
+
+@dataclass
+class RubricaVariavel:
+    """Estrutura para representar uma rubrica variável no histórico."""
+    codigo: int
+    descricao: str
+    valor: Decimal
+    horas: Optional[Decimal] = None  # Para HE e adicional noturno
+    adicional_percentual: Optional[Decimal] = None  # Para HE e adicional noturno
+    competencia: str  # MM/YYYY
+
+@dataclass
+class AfastamentoMaternidade:
+    """Estrutura para representar o afastamento por licença maternidade."""
+    data_inicio: date
+    data_fim: date
+    dias_totais: int  # 120 ou 180 (Empresa Cidadã)
+    dias_no_mes: int
+    dias_afastamento_no_mes: int
+    dias_trabalhados_no_mes: int
+    tipo: str  # 'GESTANTE', 'ADOTANTE', 'ADOTANTE_UNIPARENTAL'
+
+class MotorSalarioMaternidade:
+    """Motor completo para cálculo de salário maternidade."""
+    
+    def __init__(self):
+        self.meses_historico = 6  # Média dos últimos 6 meses
+        self.teto_inss = Decimal('988.07')  # Teto INSS 2026
+        self.aliquota_fgts = Decimal('0.08')
+        
+        # Códigos de rubricas que acumulam para salário maternidade
+        self.rubricas_acumulam_sm = [
+            4, 5, 6, 7, 8, 9,  # HE 20%, 50%, 60%, 70%, 75%, 100%
+            10,  # DSR sobre variáveis
+            15,  # Adicional noturno 20%
+            27,  # Adicional insalubridade
+            28,  # Adicional periculosidade
+            31,  # Comissões
+            257, 258,  # HE 150%, 200%
+        ]
+    
+    def calcular_media_ultimos_6_meses(self, historico: List[RubricaVariavel], 
+                                         codigo_rubrica: int) -> dict:
+        """
+        Calcula a média de uma rubrica variável nos últimos 6 meses.
+        Retorna a média mensal e o valor médio mensal (com adicional).
+        """
+        # Filtrar histórico pela rubrica
+        valores = [h for h in historico if h.codigo == codigo_rubrica]
+        
+        if not valores:
+            return {
+                "codigo": codigo_rubrica,
+                "media_mensal": 0.0,
+                "valor_medio_mensal": 0.0,
+                "total_6_meses": 0.0,
+                "meses_com_dados": 0
+            }
+        
+        # Calcular total dos 6 meses
+        total_6_meses = sum(v.valor for v in valores)
+        meses_com_dados = len(valores)
+        
+        # Calcular média mensal
+        media_mensal = total_6_meses / Decimal(str(self.meses_historico))
+        
+        # Para HE e adicional noturno, calcular com adicional
+        # (a rubrica já deve vir com o valor total, incluindo o adicional)
+        valor_medio_mensal = media_mensal
+        
+        return {
+            "codigo": codigo_rubrica,
+            "media_mensal": float(media_mensal.quantize(Decimal('0.01'))),
+            "valor_medio_mensal": float(valor_medio_mensal.quantize(Decimal('0.01'))),
+            "total_6_meses": float(total_6_meses.quantize(Decimal('0.01'))),
+            "meses_com_dados": meses_com_dados
+        }
+    
+    def calcular_salario_maternidade_mes(self, salario_base: Decimal, 
+                                          dias_mes: int,
+                                          afastamento: AfastamentoMaternidade,
+                                          historico_variaveis: List[RubricaVariavel]) -> dict:
+        """
+        Calcula o salário maternidade para um mês específico.
+        Inclui salário base proporcional + médias das variáveis dos últimos 6 meses.
+        """
+        salario = Decimal(str(salario_base))
+        dias = Decimal(str(dias_mes))
+        dias_af = Decimal(str(afastamento.dias_afastamento_no_mes))
+        dias_trab = Decimal(str(afastamento.dias_trabalhados_no_mes))
+        
+        # 1. Salário base (dias trabalhados)
+        salario_base_trabalhado = (salario / dias) * dias_trab
+        
+        # 2. Salário maternidade (base proporcional aos dias de afastamento)
+        salario_maternidade_base = (salario / dias) * dias_af
+        
+        # 3. Calcular médias das variáveis dos últimos 6 meses
+        medias_variaveis = []
+        total_medias_variaveis = Decimal('0')
+        
+        for codigo in self.rubricas_acumulam_sm:
+            media = self.calcular_media_ultimos_6_meses(historico_variaveis, codigo)
+            
+            if media['valor_medio_mensal'] > 0:
+                # Proporcionalizar pelos dias de afastamento
+                valor_proporcional = (
+                    Decimal(str(media['valor_medio_mensal'])) / dias
+                ) * dias_af
+                
+                medias_variaveis.append({
+                    "codigo": codigo,
+                    "media_mensal": media['media_mensal'],
+                    "valor_proporcional_mes": float(valor_proporcional.quantize(Decimal('0.01')))
+                })
+                
+                total_medias_variaveis += valor_proporcional
+        
+        # 4. Total do salário maternidade no mês
+        total_salario_maternidade = salario_maternidade_base + total_medias_variaveis
+        
+        # 5. Total bruto do mês (trabalhado + SM)
+        total_bruto_mes = salario_base_trabalhado + total_salario_maternidade
+        
+        return {
+            "salario_base": float(salario),
+            "dias_mes": int(dias),
+            "dias_trabalhados": int(dias_trab),
+            "dias_afastamento": int(dias_af),
+            "salario_base_trabalhado": float(salario_base_trabalhado.quantize(Decimal('0.01'))),
+            "salario_maternidade_base": float(salario_maternidade_base.quantize(Decimal('0.01'))),
+            "medias_variaveis": medias_variaveis,
+            "total_medias_variaveis": float(total_medias_variaveis.quantize(Decimal('0.01'))),
+            "total_salario_maternidade": float(total_salario_maternidade.quantize(Decimal('0.01'))),
+            "total_bruto_mes": float(total_bruto_mes.quantize(Decimal('0.01'))),
+            "rubricas_holerite": [
+                {"codigo": "SALARIO_BASE", "descricao": "Salário base (dias trabalhados)", 
+                 "ref": f"{dias_trab}/{dias} avos", "valor": float(salario_base_trabalhado.quantize(Decimal('0.01')))},
+                {"codigo": "SALARIO_MATERNIDADE", "descricao": "Salário maternidade (base)", 
+                 "ref": f"{dias_af}/{dias} avos", "valor": float(salario_maternidade_base.quantize(Decimal('0.01')))}
+            ] + [
+                {"codigo": f"MEDIA_SM_{m['codigo']}", "descricao": f"Média SM código [{m['codigo']}]", 
+                 "ref": f"{dias_af}/{dias} avos", "valor": m['valor_proporcional_mes']}
+                for m in medias_variaveis
+            ]
+        }
+    
+    def calcular_compensacao_dctfweb(self, salario_maternidade_pago: Decimal,
+                                      contribuicoes_devidas_mes: Decimal) -> dict:
+        """
+        Calcula a compensação do salário maternidade na DCTFWeb.
+        """
+        sm = Decimal(str(salario_maternidade_pago))
+        contrib = Decimal(str(contribuicoes_devidas_mes))
+        
+        if sm <= contrib:
+            # Compensação integral no mês
+            compensar = sm
+            saldo_remanescente = Decimal('0')
+            via_perdcomp = False
+        else:
+            # Compensação parcial + saldo via PER/DCOMP
+            compensar = contrib
+            saldo_remanescente = sm - contrib
+            via_perdcomp = True
+        
+        return {
+            "salario_maternidade_pago": float(sm),
+            "contribuicoes_devidas_mes": float(contrib),
+            "compensar_no_mes": float(compensar.quantize(Decimal('0.01'))),
+            "saldo_remanescente": float(saldo_remanescente.quantize(Decimal('0.01'))),
+            "via_perdcomp_web": via_perdcomp,
+            "observacao": "Compensar via PER/DCOMP Web em até 5 anos" if via_perdcomp else "Compensação integral na DCTFWeb do mês"
+        }
+    
+    def calcular_13_salario_maternidade(self, maior_remuneracao: Decimal,
+                                         meses_afastamento_ano: int) -> dict:
+        """
+        Calcula o 13º salário maternidade (código [298]).
+        """
+        maior_rem = Decimal(str(maior_remuneracao))
+        meses = Decimal(str(meses_afastamento_ano))
+        
+        # 13º SM = (Maior remuneração / 12) × meses de afastamento no ano
+        # (código [298] do arquivo de eventos)
+        decimo_terceiro_sm = (maior_rem / Decimal('12')) * meses
+        
+        return {
+            "maior_remuneracao": float(maior_rem),
+            "meses_afastamento_ano": int(meses),
+            "decimo_terceiro_sm": float(decimo_terceiro_sm.quantize(Decimal('0.01'))),
+            "codigo_evento": "[298] 13º salário maternidade"
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorSalarioMaternidade()
+
+print("=" * 80)
+print("CENÁRIO 1: CÁLCULO DE SALÁRIO MATERNIDADE EM UM MÊS")
+print("=" * 80)
+
+# Histórico de variáveis dos últimos 6 meses
+historico = [
+    # HE 50% (código 5)
+    RubricaVariavel(5, "HE 50%", Decimal('200.00'), competencia='01/2026'),
+    RubricaVariavel(5, "HE 50%", Decimal('220.00'), competencia='02/2026'),
+    RubricaVariavel(5, "HE 50%", Decimal('180.00'), competencia='03/2026'),
+    RubricaVariavel(5, "HE 50%", Decimal('210.00'), competencia='04/2026'),
+    RubricaVariavel(5, "HE 50%", Decimal('190.00'), competencia='05/2026'),
+    RubricaVariavel(5, "HE 50%", Decimal('200.00'), competencia='06/2026'),
+    # Adicional noturno (código 15)
+    RubricaVariavel(15, "Adic. Noturno", Decimal('150.00'), competencia='01/2026'),
+    RubricaVariavel(15, "Adic. Noturno", Decimal('160.00'), competencia='02/2026'),
+    RubricaVariavel(15, "Adic. Noturno", Decimal('140.00'), competencia='03/2026'),
+    RubricaVariavel(15, "Adic. Noturno", Decimal('155.00'), competencia='04/2026'),
+    RubricaVariavel(15, "Adic. Noturno", Decimal('145.00'), competencia='05/2026'),
+    RubricaVariavel(15, "Adic. Noturno", Decimal('150.00'), competencia='06/2026'),
+    # DSR sobre variáveis (código 10)
+    RubricaVariavel(10, "DSR Variáveis", Decimal('50.00'), competencia='01/2026'),
+    RubricaVariavel(10, "DSR Variáveis", Decimal('55.00'), competencia='02/2026'),
+    RubricaVariavel(10, "DSR Variáveis", Decimal('45.00'), competencia='03/2026'),
+    RubricaVariavel(10, "DSR Variáveis", Decimal('52.00'), competencia='04/2026'),
+    RubricaVariavel(10, "DSR Variáveis", Decimal('48.00'), competencia='05/2026'),
+    RubricaVariavel(10, "DSR Variáveis", Decimal('50.00'), competencia='06/2026'),
+]
+
+afastamento = AfastamentoMaternidade(
+    data_inicio=date(2026, 6, 10),
+    data_fim=date(2026, 10, 7),
+    dias_totais=120,
+    dias_no_mes=31,
+    dias_afastamento_no_mes=22,
+    dias_trabalhados_no_mes=9,
+    tipo='GESTANTE'
+)
+
+r1 = motor.calcular_salario_maternidade_mes(
+    salario_base=Decimal('3000.00'),
+    dias_mes=31,
+    afastamento=afastamento,
+    historico_variaveis=historico
+)
+
+print(f"Salário Base: R$ {r1['salario_base']:.2f}")
+print(f"Dias do mês: {r1['dias_mes']}")
+print(f"Dias trabalhados: {r1['dias_trabalhados']}")
+print(f"Dias afastamento: {r1['dias_afastamento']}")
+print(f"\nSalário Base (trabalhado): R$ {r1['salario_base_trabalhado']:.2f}")
+print(f"Salário Maternidade (base): R$ {r1['salario_maternidade_base']:.2f}")
+print(f"\nMédias das Variáveis (últimos 6 meses):")
+for m in r1['medias_variaveis']:
+    print(f"  - Código [{m['codigo']}]: Média R$ {m['media_mensal']:.2f} → Proporcional: R$ {m['valor_proporcional_mes']:.2f}")
+print(f"\nTotal Médias Variáveis: R$ {r1['total_medias_variaveis']:.2f}")
+print(f"TOTAL SALÁRIO MATERNIDADE: R$ {r1['total_salario_maternidade']:.2f}")
+print(f"TOTAL BRUTO DO MÊS: R$ {r1['total_bruto_mes']:.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 2: COMPENSAÇÃO NA DCTFWeb")
+print("=" * 80)
+r2 = motor.calcular_compensacao_dctfweb(
+    salario_maternidade_pago=Decimal('2412.90'),
+    contribuicoes_devidas_mes=Decimal('1800.00')
+)
+print(f"Salário Maternidade Pago: R$ {r2['salario_maternidade_pago']:.2f}")
+print(f"Contribuições Devidas no Mês: R$ {r2['contribuicoes_devidas_mes']:.2f}")
+print(f"Compensar no Mês: R$ {r2['compensar_no_mes']:.2f}")
+print(f"Saldo Remanescente: R$ {r2['saldo_remanescente']:.2f}")
+print(f"Via PER/DCOMP Web: {r2['via_perdcomp_web']}")
+print(f"Observação: {r2['observacao']}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 3: 13º SALÁRIO MATERNIDADE")
+print("=" * 80)
+r3 = motor.calcular_13_salario_maternidade(
+    maior_remuneracao=Decimal('3500.00'),
+    meses_afastamento_ano=6
+)
+print(f"Maior Remuneração: R$ {r3['maior_remuneracao']:.2f}")
+print(f"Meses de Afastamento no Ano: {r3['meses_afastamento_ano']}")
+print(f"13º Salário Maternidade: R$ {r3['decimo_terceiro_sm']:.2f}")
+print(f"Código Evento: {r3['codigo_evento']}")</code></pre>
+
+    <h2>8. Checklist de Conformidade para ERP/Compliance</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Médias de variáveis não calculadas</strong></td>
+                <td>Motor deve calcular automaticamente médias dos últimos 6 meses para todas as rubricas que acumulam ([163]).</td>
+                <td>Salário maternidade a menor; passivo trabalhista; diferenças salariais.</td>
+            </tr>
+            <tr>
+                <td><strong>Fórmula incorreta (apenas adicional)</strong></td>
+                <td>Usar fórmula completa: <code>Salário hora × Média hora × (1 + adicional/100)</code>.</td>
+                <td>Subpagamento do benefício; ação trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>Salário maternidade sem INSS/IRRF</strong></td>
+                <td>Aplicar descontos de INSS e IRRF sobre o salário maternidade como se fosse salário normal.</td>
+                <td>Sonegação previdenciária; autuação da RFB.</td>
+            </tr>
+            <tr>
+                <td><strong>FGTS não depositado durante licença</strong></td>
+                <td>Manter depósitos de FGTS normalmente durante a licença maternidade.</td>
+                <td>Multa de 40% + FGTS não depositado + multa do Art. 477 CLT.</td>
+            </tr>
+            <tr>
+                <td><strong>Compensação indevida na DCTFWeb</strong></td>
+                <td>Compensar apenas até o limite das contribuições devidas no mês; excedente via PER/DCOMP.</td>
+                <td>Compensação indevida; autuação da RFB; multa de 75% a 150%.</td>
+            </tr>
+            <tr>
+                <td><strong>13º salário maternidade não calculado</strong></td>
+                <td>Calcular 13º SM no mês de dezembro (código [298]).</td>
+                <td>Diferenças de 13º; passivo trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>Holerite sem destaque de SM</strong></td>
+                <td>Destacar separadamente dias trabalhados e dias de licença maternidade.</td>
+                <td>Dificuldade de comprovação em fiscalização; confusão contábil.</td>
+            </tr>
+            <tr>
+                <td><strong>Empresa Cidadã sem prorrogação</strong></td>
+                <td>Parametrizar duração de 180 dias para empresas optantes do Programa Empresa Cidadã.</td>
+                <td>Perda de benefício fiscal da empresa; questionamento trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de float em vez de Decimal</strong></td>
+                <td>Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+                <td>Erros de centavos acumulados; divergência na DCTFWeb.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>9. Fluxograma Decisório: Cálculo do Salário Maternidade no ERP</h2>
+    <pre><code>INÍCIO: Empregada entra em licença maternidade
+│
+├─► 1. Identificar Tipo de Afastamento:
+│   │
+│   ├─► Gestante? → 120 dias (ou 180 se Empresa Cidadã)
+│   ├─► Adotante? → 120 dias (ou 180 se Empresa Cidadã)
+│   └─► Adotante uniparental? → 120 dias (ou 180 se Empresa Cidadã)
+│
+├─► 2. Registrar Afastamento no Sistema:
+│   │
+│   ├─► Data de início
+│   ├─► Data de fim
+│   ├─► Total de dias
+│   ├─► Código de afastamento (eSocial S-2231)
+│   └─► Anexar certidão de nascimento / termo de guarda
+│
+├─► 3. Para cada mês de afastamento:
+│   │
+│   ├─► Calcular dias de afastamento no mês
+│   ├─► Calcular dias trabalhados no mês (se houver)
+│   │
+│   ├─► Calcular Salário Base:
+│   │   ├─► Salário base (dias trabalhados) = (Salário / Dias mês) × Dias trabalhados
+│   │   └─► Salário maternidade (base) = (Salário / Dias mês) × Dias afastamento
+│   │
+│   ├─► Calcular Médias das Variáveis (últimos 6 meses):
+│   │   ├─► Para cada rubrica que acumula ([163]):
+│   │   │   ├─► HE 20%, 50%, 60%, 70%, 75%, 100%, 150%, 200%
+│   │   │   ├─► Adicional noturno
+│   │   │   ├─► Comissões
+│   │   │   ├─► DSR sobre variáveis
+│   │   │   └─► Adicionais de insalubridade/periculosidade
+│   │   │
+│   │   ├─► Média mensal = Total 6 meses / 6
+│   │   └─► Valor proporcional = (Média mensal / Dias mês) × Dias afastamento
+│   │
+│   ├─► Consolidar Salário Maternidade:
+│   │   └─► SM = SM base + Soma das médias proporcionais
+│   │
+│   ├─► Aplicar Descontos:
+│   │   ├─► INSS (sobre total bruto do mês, limitado ao teto)
+│   │   ├─► IRRF (tabela progressiva + redutor Lei 15.270/2025)
+│   │   └─► FGTS (8% sobre SM, normalmente)
+│   │
+│   └─► Gerar Holerite com destaque:
+│       ├─► Rubrica "SALÁRIO MATERNIDADE" (código [16])
+│       ├─► Rubricas de médias (HE, adic. noturno, etc.)
+│       └─► Destacar dias trabalhados vs. dias de licença
+│
+├─► 4. Compensação na DCTFWeb:
+│   │
+│   ├─► Calcular contribuições devidas no mês (INSS patronal + empregados + RAT + terceiros)
+│   ├─► Compensar SM pago até o limite das contribuições devidas
+│   ├─► Se SM > contribuições: excedente via PER/DCOMP Web
+│   └─► Transmitir S-1210 com código específico de compensação
+│
+├─► 5. 13º Salário Maternidade (Dezembro):
+│   │
+│   ├─► Calcular: (Maior remuneração / 12) × Meses de afastamento no ano
+│   ├─► Gerar rubrica "13º SALÁRIO MATERNIDADE" (código [298])
+│   └─► Aplicar INSS e IRRF sobre 13º SM
+│
+├─► 6. Retorno ao Trabalho:
+│   │
+│   ├─► Registrar retorno no sistema (eSocial S-2231)
+│   ├─► Garantir estabilidade provisória (5 meses após parto)
+│   └─► Retomar processamento normal da folha
+│
+└─► FIM: Licença maternidade processada com conformidade</code></pre>
+
+    <h2>10. Base Legal Consolidada</h2>
+    <ul>
+        <li><strong>CF/88 (Art. 7º, XVIII):</strong> Licença à gestante sem prejuízo do emprego e do salário, 120 dias</li>
+        <li><strong>CLT (Arts. 392 a 396):</strong> Regulamenta a licença maternidade</li>
+        <li><strong>Lei 8.213/1991 (Arts. 71 a 73):</strong> Salário maternidade como benefício previdenciário</li>
+        <li><strong>Decreto 3.048/1999 (Arts. 93 a 100):</strong> Regulamento da Previdência Social</li>
+        <li><strong>Lei 11.770/2008:</strong> Programa Empresa Cidadã (prorrogação para 180 dias)</li>
+        <li><strong>IN INSS 128/2022 (Arts. 245 a 260):</strong> Procedimentos de concessão e compensação</li>
+        <li><strong>Decreto 10.854/2021:</strong> Regulamenta a compensação do salário maternidade</li>
+    </ul>
+
+    <h2>11. Links Oficiais para Consulta</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>CLT Consolidada</td>
+                <td>http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+            </tr>
+            <tr>
+                <td>Lei 8.213/1991</td>
+                <td>http://www.planalto.gov.br/ccivil_03/LEIS/L8213compilado.htm</td>
+            </tr>
+            <tr>
+                <td>Decreto 3.048/1999 (RPS)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/DECRETO/D3048compilado.htm</td>
+            </tr>
+            <tr>
+                <td>Lei 11.770/2008 (Empresa Cidadã)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11770.htm</td>
+            </tr>
+            <tr>
+                <td>Receita Federal - Compensação</td>
+                <td>https://www.gov.br/receitafederal/pt-br/assuntos/tributos/compensacao</td>
+            </tr>
+            <tr>
+                <td>eSocial - Manual Técnico</td>
+                <td>https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+            </tr>
+            <tr>
+                <td>DCTFWeb</td>
+                <td>https://www.gov.br/receitafederal/pt-br/assuntos/declaracoes-e-demonstracoes/dfctfweb</td>
+            </tr>
+            <tr>
+                <td>PER/DCOMP Web</td>
+                <td>https://www.gov.br/receitafederal/pt-br/assuntos/declaracoes-e-demonstracoes/per-dcomp-web</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>12. Síntese Operacional para Escritórios de Contabilidade</h2>
+    <blockquote>
+        <p>O salário maternidade é um benefício previdenciário de cálculo complexo, que exige: (i) cálculo do salário base proporcional aos dias de afastamento; (ii) cálculo das médias das variáveis dos últimos 6 meses (HE, adicional noturno, comissões, DSR); (iii) proporcionalização das médias pelos dias de afastamento no mês; (iv) aplicação de INSS e IRRF sobre o total; e (v) compensação via DCTFWeb ou PER/DCOMP Web.</p>
+        <p>Para o ERP SaaS, recomenda-se:</p>
+        <ol>
+            <li><strong>Implementar motor de médias dos últimos 6 meses</strong> para todas as rubricas que acumulam ([163]).</li>
+            <li><strong>Usar fórmula correta</strong>: <code>Salário hora × Média hora × (1 + adicional/100)</code>, não apenas o adicional.</li>
+            <li><strong>Proporcionalizar pelos dias de afastamento</strong> no mês (não pelo mês inteiro).</li>
+            <li><strong>Aplicar INSS e IRRF</strong> sobre o salário maternidade como se fosse salário normal.</li>
+            <li><strong>Manter depósitos de FGTS</strong> normalmente durante a licença.</li>
+            <li><strong>Compensar via DCTFWeb</strong> até o limite das contribuições devidas; excedente via PER/DCOMP Web.</li>
+            <li><strong>Calcular 13º salário maternidade</strong> no mês de dezembro (código [298]).</li>
+            <li><strong>Destacar no holerite</strong> dias trabalhados vs. dias de licença maternidade.</li>
+            <li><strong>Parametrizar Empresa Cidadã</strong> para licenças de 180 dias.</li>
+            <li><strong>Usar precisão decimal absoluta</strong> (<code>Decimal</code> do Python) em todos os cálculos.</li>
+        </ol>
+        <p>O escritório que domina a engenharia do salário maternidade entrega ao cliente não apenas uma folha correta, mas uma blindagem contra passivos trabalhistas e fiscais significativos.</p>
+    </blockquote>
+
+    <h2>13. Glossário Técnico</h2>
+    <dl>
+        <dt><strong>Salário Maternidade</strong></dt>
+        <dd>Benefício previdenciário pago à segurada durante a licença maternidade, calculado com base no salário + médias das variáveis dos últimos 6 meses.</dd>
+        
+        <dt><strong>Licença Maternidade</strong></dt>
+        <dd>Período de afastamento do trabalho (120 ou 180 dias) garantido à gestante, adotante ou mãe uniparental.</dd>
+        
+        <dt><strong>Empresa Cidadã</strong></dt>
+        <dd>Programa que permite a prorrogação da licença maternidade de 120 para 180 dias, em troca de incentivos fiscais.</dd>
+        
+        <dt><strong>Compensação na DCTFWeb</strong></dt>
+        <dd>Mecanismo pelo qual a empresa compensa o salário maternidade pago com as contribuições previdenciárias devidas no mês.</dd>
+        
+        <dt><strong>PER/DCOMP Web</strong></dt>
+        <dd>Sistema da Receita Federal para solicitar restituição ou compensação de créditos tributários (usado quando o SM excede as contribuições do mês).</dd>
+        
+        <dt><strong>Médias dos Últimos 6 Meses</strong></dt>
+        <dd>Cálculo da média das variáveis (HE, adicional noturno, comissões, etc.) dos últimos 6 meses anteriores ao afastamento, para compor o salário maternidade.</dd>
+        
+        <dt><strong>Rubricas que Acumulam para SM</strong></dt>
+        <dd>Verbas variáveis que integram o cálculo do salário maternidade (códigos [4] a [9], [10], [15], [27], [28], [31], [257], [258]).</dd>
+        
+        <dt><strong>13º Salário Maternidade</strong></dt>
+        <dd>Parcela do 13º salário proporcional aos meses de afastamento por licença maternidade no ano (código [298]).</dd>
+        
+        <dt><strong>Estabilidade Provisória</strong></dt>
+        <dd>Direito da empregada de não ser demitida sem justa causa desde a confirmação da gravidez até 5 meses após o parto (Súmula 244 TST).</dd>
+        
+        <dt><strong>S-2230 (eSocial)</strong></dt>
+        <dd>Evento de afastamento temporário (inclui licença maternidade).</dd>
+        
+        <dt><strong>S-2231 (eSocial)</strong></dt>
+        <dd>Evento de retorno ao trabalho ou prorrogação de afastamento.</dd>
+    </dl>
+
+    <h2>14. Conclusão</h2>
+    <p>O salário maternidade é um benefício previdenciário de cálculo complexo que exige precisão técnica em múltiplas frentes: cálculo de médias dos últimos 6 meses de variáveis, proporcionalização pelos dias de afastamento, aplicação de encargos e compensação via DCTFWeb/PER/DCOMP. A correção da fórmula apresentada na apostila original (que calculava apenas o adicional, não o valor integral da variável) é fundamental para evitar subpagamento do benefício e passivos trabalhistas.</p>
+    
+    <p>Para escritórios de contabilidade e ERPs SaaS, dominar essa engenharia significa:</p>
+    <ul>
+        <li><strong>Evitar autuações da Receita Federal</strong> por compensação indevida</li>
+        <li><strong>Prevenir passivos trabalhistas</strong> por subpagamento do benefício</li>
+        <li><strong>Garantir conformidade com eSocial e DCTFWeb</strong></li>
+        <li><strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+        <li><strong>Se diferenciar no mercado</strong> como um escritório tecnicamente impecável</li>
+    </ul>
+    
+    <blockquote>
+        <p><strong>Recomendação final:</strong> Para escritórios que atendem empresas com empregadas em idade fértil, a parametrização do motor de salário maternidade no ERP SaaS é um dos investimentos de maior retorno. Um sistema que (i) calcula médias dos últimos 6 meses com precisão, (ii) usa a fórmula correta (valor integral da variável), (iii) proporcionaliza pelos dias de afastamento, (iv) aplica INSS/IRRF/FGTS corretamente, (v) compensa via DCTFWeb com excedente via PER/DCOMP, e (vi) calcula 13º SM em dezembro, transforma o contador em um verdadeiro guardião da conformidade previdenciária e trabalhista. Isso fideliza o cliente, reduz o risco de autuações e posiciona o escritório como líder técnico no mercado.</p>
+    </blockquote>
+
+
+</div>
+
+{% endblock titudos %}

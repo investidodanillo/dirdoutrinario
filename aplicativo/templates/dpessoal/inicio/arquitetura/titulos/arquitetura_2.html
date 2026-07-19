@@ -1,0 +1,747 @@
+{% extends 'dpessoal/inicio/arquitetura/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+<!DOCTYPE html>
+<html data-lt-installed="true" lang="pt-BR">
+
+		<h1>
+			Arquitetura Profissional do Motor de C&aacute;lculo de Rubricas</h1>
+		<p>
+			Como Arquiteto de Software Enterprise e Especialista em Sistemas de Folha de Pagamento, afirmo que sua intui&ccedil;&atilde;o est&aacute; correta: <strong>nenhuma das duas alternativas que voc&ecirc; apresentou &eacute; a melhor pr&aacute;tica profissional</strong>. Criar 450 motores individuais &eacute; insustent&aacute;vel, e um motor monol&iacute;tico gigante &eacute; um pesadelo de manuten&ccedil;&atilde;o. A solu&ccedil;&atilde;o profissional adotada por ERPs corporativos de folha (como TOTVS, Senior, S&ecirc;nior e sistemas governamentais) &eacute; o padr&atilde;o <strong>Rule Engine + DAG (Directed Acyclic Graph)</strong>.</p>
+		<hr />
+		<h2>
+			1. Diagn&oacute;stico do Problema</h2>
+		<p>
+			Voc&ecirc; identificou corretamente os tr&ecirc;s caminhos poss&iacute;veis e seus problemas:</p>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Abordagem</th>
+					<th>
+						Problema</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Um motor por rubrica (450 classes)</td>
+					<td>
+						Invi&aacute;vel. C&oacute;digo duplicado, manuten&ccedil;&atilde;o imposs&iacute;vel, imposs&iacute;vel adicionar rubricas sem deploy.</td>
+				</tr>
+				<tr>
+					<td>
+						Motor monol&iacute;tico gigante</td>
+					<td>
+						Acoplamento total, imposs&iacute;vel testar, performance ruim, &quot;God Object&quot;.</td>
+				</tr>
+				<tr>
+					<td>
+						Calcular tudo e filtrar depois</td>
+					<td>
+						Desperd&iacute;cio de CPU. Se o funcion&aacute;rio n&atilde;o tem HE 100%, n&atilde;o faz sentido calcular.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. A Solu&ccedil;&atilde;o Profissional: Rule Engine + DAG + Lazy Evaluation</h2>
+		<p>
+			A arquitetura correta combina tr&ecirc;s conceitos fundamentais:</p>
+		<ol>
+			<li>
+				<strong>Regra como Dado (n&atilde;o como c&oacute;digo):</strong> A f&oacute;rmula da rubrica &eacute; armazenada no banco como uma express&atilde;o textual (ex: <code>[SALARIO_BASE] * 0.5</code>), n&atilde;o como c&oacute;digo Python.</li>
+			<li>
+				<strong>Grafo de Depend&ecirc;ncias (DAG):</strong> As rubricas dependem umas das outras. O INSS depende do Sal&aacute;rio Base; o IRRF depende do INSS. Precisamos calcular na ordem correta.</li>
+			<li>
+				<strong>Avalia&ccedil;&atilde;o Pregui&ccedil;osa (Lazy Evaluation):</strong> Calculamos apenas as rubricas vinculadas ao funcion&aacute;rio, na ordem topol&oacute;gica correta, com cache de resultados intermedi&aacute;rios.</li>
+		</ol>
+		<hr />
+		<h2>
+			3. Modelagem de Dom&iacute;nio (Clean Architecture)</h2>
+		<h3>
+			3.1. Camada de Dom&iacute;nio - Models Django</h3>
+		<pre>
+from django.db import models
+from django.core.exceptions import ValidationError
+import re
+
+class Rubrica(models.Model):
+    &quot;&quot;&quot;Cat&aacute;logo de rubricas - a &#39;biblioteca&#39; de f&oacute;rmulas.&quot;&quot;&quot;
+    codigo = models.CharField(max_length=10, unique=True)
+    descricao = models.CharField(max_length=100)
+    
+    # Classifica&ccedil;&otilde;es (conforme eSocial Tabela 03)
+    natureza_esocial = models.CharField(max_length=4)  # 1000, 1205, etc.
+    tipo_rubrica = models.CharField(max_length=4, choices=[
+        (&#39;1&#39;, &#39;Vencimento/Provento&#39;),
+        (&#39;2&#39;, &#39;Desconto&#39;),
+        (&#39;3&#39;, &#39;Informativa&#39;),
+        (&#39;4&#39;, &#39;Informativa Dedutora&#39;),
+    ])
+    
+    # A F&Oacute;RMULA - cora&ccedil;&atilde;o do sistema
+    # Exemplo: &quot;[SALARIO_BASE] * [HORAS_EXTRAS] * 1.5&quot;
+    # Ou: &quot;[@24]==1 ? ([@1]*[@3]) : ([@1]/[@2])&quot;
+    formula = models.TextField(
+        blank=True, 
+        help_text=&quot;Express&atilde;o matem&aacute;tica com vari&aacute;veis entre colchetes&quot;
+    )
+    
+    # Ordem de processamento (usada para DAG)
+    ordem_processamento = models.IntegerField(
+        default=0,
+        help_text=&quot;Ordem topol&oacute;gica. Rubricas com ordem menor s&atilde;o calculadas primeiro.&quot;
+    )
+    
+    # Incid&ecirc;ncias (eSocial)
+    cod_inc_cp = models.CharField(max_length=2, default=&#39;00&#39;)
+    cod_inc_fgts = models.CharField(max_length=2, default=&#39;00&#39;)
+    cod_inc_irrf = models.CharField(max_length=2, default=&#39;00&#39;)
+    
+    # Reflexos
+    compoe_base_dsr = models.BooleanField(default=False)
+    acumula_ferias = models.BooleanField(default=False)
+    acumula_decimo_terceiro = models.BooleanField(default=False)
+    
+    ativo = models.BooleanField(default=True)
+    
+    class Meta:
+        ordering = [&#39;ordem_processamento&#39;, &#39;codigo&#39;]
+    
+    def extrair_dependencias(self):
+        &quot;&quot;&quot;Extrai todas as vari&aacute;veis [X] da f&oacute;rmula.&quot;&quot;&quot;
+        if not self.formula:
+            return set()
+        return set(re.findall(r&#39;\[([^\]]+)\]&#39;, self.formula))
+    
+    def __str__(self):
+        return f&quot;{self.codigo} - {self.descricao}&quot;
+
+
+class RubricaDependencia(models.Model):
+    &quot;&quot;&quot;Grafo de depend&ecirc;ncias entre rubricas (DAG).&quot;&quot;&quot;
+    rubrica = models.ForeignKey(
+        Rubrica, 
+        on_delete=models.CASCADE, 
+        related_name=&#39;dependencias&#39;
+    )
+    depende_de = models.ForeignKey(
+        Rubrica, 
+        on_delete=models.CASCADE, 
+        related_name=&#39;dependentes&#39;
+    )
+    
+    class Meta:
+        unique_together = (&#39;rubrica&#39;, &#39;depende_de&#39;)
+
+
+class Funcionario(models.Model):
+    &quot;&quot;&quot;Cadastro do trabalhador.&quot;&quot;&quot;
+    cpf = models.CharField(max_length=11, unique=True)
+    nome = models.CharField(max_length=150)
+    data_admissao = models.DateField()
+    salario_base = models.DecimalField(max_digits=12, decimal_places=2)
+    # ... outros campos
+    
+    rubricas_vinculadas = models.ManyToManyField(
+        Rubrica, 
+        through=&#39;RubricaFuncionario&#39;,
+        related_name=&#39;funcionarios&#39;
+    )
+
+
+class RubricaFuncionario(models.Model):
+    &quot;&quot;&quot;Vincula&ccedil;&atilde;o: quais rubricas se aplicam a cada funcion&aacute;rio.&quot;&quot;&quot;
+    funcionario = models.ForeignKey(Funcionario, on_delete=models.CASCADE)
+    rubrica = models.ForeignKey(Rubrica, on_delete=models.CASCADE)
+    
+    # Par&acirc;metros espec&iacute;ficos (ex: percentual de adicional noturno do funcion&aacute;rio)
+    parametro_personalizado = models.JSONField(default=dict, blank=True)
+    
+    data_inicio = models.DateField()
+    data_fim = models.DateField(null=True, blank=True)
+    
+    class Meta:
+        unique_together = (&#39;funcionario&#39;, &#39;rubrica&#39;, &#39;data_inicio&#39;)
+
+
+class Rendimento(models.Model):
+    &quot;&quot;&quot;Lan&ccedil;amento calculado - o resultado do motor.&quot;&quot;&quot;
+    funcionario = models.ForeignKey(Funcionario, on_delete=models.CASCADE)
+    rubrica = models.ForeignKey(Rubrica, on_delete=models.PROTECT)
+    competencia = models.CharField(max_length=7)  # &#39;2026-07&#39;
+    
+    quantidade = models.DecimalField(max_digits=12, decimal_places=4, default=0)
+    fator = models.DecimalField(max_digits=12, decimal_places=4, default=0)
+    valor = models.DecimalField(max_digits=14, decimal_places=2)
+    
+    formula_utilizada = models.TextField()  # Auditoria
+    contexto_snapshot = models.JSONField()  # Snapshot das vari&aacute;veis usadas
+    
+    data_calculo = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        unique_together = (&#39;funcionario&#39;, &#39;rubrica&#39;, &#39;competencia&#39;)
+        indexes = [
+            models.Index(fields=[&#39;competencia&#39;, &#39;funcionario&#39;]),
+        ]
+</pre>
+		<hr />
+		<h2>
+			4. O Motor de C&aacute;lculo (Application Layer)</h2>
+		<h3>
+			4.1. Contexto de C&aacute;lculo</h3>
+		<pre>
+from dataclasses import dataclass, field
+from decimal import Decimal
+from typing import Dict, Any, Set, List
+from datetime import date
+
+
+@dataclass
+class ContextoCalculo:
+    &quot;&quot;&quot;
+    Contexto imut&aacute;vel de c&aacute;lculo para um funcion&aacute;rio em uma compet&ecirc;ncia.
+    Cont&eacute;m todas as vari&aacute;veis dispon&iacute;veis para as f&oacute;rmulas.
+    &quot;&quot;&quot;
+    funcionario_id: int
+    competencia: str
+    data_competencia: date
+    
+    # Vari&aacute;veis do funcion&aacute;rio (carregadas uma vez)
+    salario_base: Decimal
+    dias_mes: int
+    horas_mes: int
+    eh_horista: bool
+    
+    # Vari&aacute;veis de entrada (lan&ccedil;adas pelo usu&aacute;rio ou importadas)
+    horas_extras_50: Decimal = Decimal(&#39;0&#39;)
+    horas_extras_100: Decimal = Decimal(&#39;0&#39;)
+    dias_trabalhados: int = 0
+    faltas: int = 0
+    dependentes_irrf: int = 0
+    
+    # Cache de resultados j&aacute; calculados (outras rubricas)
+    _cache: Dict[str, Decimal] = field(default_factory=dict)
+    
+    def obter_variavel(self, nome: str) -&gt; Any:
+        &quot;&quot;&quot;Resolve uma vari&aacute;vel [X] da f&oacute;rmula.&quot;&quot;&quot;
+        # 1. Verifica cache de rubricas j&aacute; calculadas
+        if nome in self._cache:
+            return self._cache[nome]
+        
+        # 2. Verifica atributos do contexto
+        if hasattr(self, nome.lower()):
+            return getattr(self, nome.lower())
+        
+        # 3. Vari&aacute;veis especiais do sistema (ex: [@24] = &quot;&Eacute; horista?&quot;)
+        if nome.startswith(&#39;@&#39;):
+            return self._resolver_variavel_sistema(nome)
+        
+        raise KeyError(f&quot;Vari&aacute;vel [{nome}] n&atilde;o encontrada no contexto&quot;)
+    
+    def _resolver_variavel_sistema(self, nome: str) -&gt; Any:
+        &quot;&quot;&quot;Resolve vari&aacute;veis especiais do sistema.&quot;&quot;&quot;
+        mapa = {
+            &#39;@1&#39;: self.salario_base,
+            &#39;@2&#39;: self.dias_mes,
+            &#39;@3&#39;: self.dias_trabalhados,
+            &#39;@24&#39;: 1 if self.eh_horista else 0,
+            # ... mapeamento completo
+        }
+        return mapa.get(nome, 0)
+    
+    def registrar_resultado(self, codigo_rubrica: str, valor: Decimal):
+        &quot;&quot;&quot;Registra resultado no cache para uso por outras rubricas.&quot;&quot;&quot;
+        self._cache[codigo_rubrica] = valor
+</pre>
+		<h3>
+			4.2. Avaliador de Express&otilde;es Seguro</h3>
+		<pre>
+from simpleeval import simple_eval, EvalWithCompoundStatements
+from decimal import Decimal
+
+
+class AvaliadorExpressoes:
+    &quot;&quot;&quot;
+    Avalia f&oacute;rmulas textuais de forma segura.
+    Usa simpleeval para evitar execu&ccedil;&atilde;o de c&oacute;digo arbitr&aacute;rio.
+    &quot;&quot;&quot;
+    
+    NOMES_PERMITIDOS = {
+        &#39;Decimal&#39;: Decimal,
+        &#39;min&#39;: min,
+        &#39;max&#39;: max,
+        &#39;round&#39;: round,
+        &#39;abs&#39;: abs,
+    }
+    
+    def __init__(self, contexto: ContextoCalculo):
+        self.contexto = contexto
+    
+    def avaliar(self, formula: str) -&gt; Decimal:
+        &quot;&quot;&quot;
+        Avalia uma f&oacute;rmula substituindo [VARIAVEL] pelo valor do contexto.
+        Exemplo: &quot;[SALARIO_BASE] * 0.5&quot; -&gt; Decimal(&#39;1500.00&#39;)
+        &quot;&quot;&quot;
+        if not formula or not formula.strip():
+            return Decimal(&#39;0&#39;)
+        
+        # Substitui [VARIAVEL] pelo valor real
+        formula_resolvida = self._substituir_variaveis(formula)
+        
+        try:
+            resultado = simple_eval(
+                formula_resolvida,
+                names=self.NOMES_PERMITIDOS,
+                functions={&#39;Decimal&#39;: Decimal}
+            )
+            return Decimal(str(resultado))
+        except Exception as e:
+            raise ValueError(
+                f&quot;Erro ao avaliar f&oacute;rmula &#39;{formula}&#39;: {str(e)}&quot;
+            )
+    
+    def _substituir_variaveis(self, formula: str) -&gt; str:
+        &quot;&quot;&quot;Substitui [X] pelo valor do contexto.&quot;&quot;&quot;
+        import re
+        
+        def substituir(match):
+            nome_variavel = match.group(1)
+            valor = self.contexto.obter_variavel(nome_variavel)
+            return str(valor)
+        
+        return re.sub(r&#39;\[([^\]]+)\]&#39;, substituir, formula)
+</pre>
+		<h3>
+			4.3. Motor Principal com DAG</h3>
+		<pre>
+from typing import List, Set, Dict
+from collections import defaultdict, deque
+
+
+class MotorCalculoRubricas:
+    &quot;&quot;&quot;
+    Motor de c&aacute;lculo baseado em DAG (Directed Acyclic Graph).
+    Calcula apenas as rubricas necess&aacute;rias, na ordem correta.
+    &quot;&quot;&quot;
+    
+    def __init__(self):
+        self.avaliador_factory = AvaliadorExpressoes
+    
+    def calcular_folha(
+        self, 
+        funcionario: Funcionario, 
+        competencia: str,
+        dados_entrada: Dict[str, Any]
+    ) -&gt; List[Rendimento]:
+        &quot;&quot;&quot;
+        Calcula todos os rendimentos do funcion&aacute;rio na compet&ecirc;ncia.
+        
+        Estrat&eacute;gia:
+        1. Monta o contexto de c&aacute;lculo (carrega dados do funcion&aacute;rio uma vez)
+        2. Obt&eacute;m as rubricas vinculadas ao funcion&aacute;rio
+        3. Ordena topologicamente (respeitando depend&ecirc;ncias)
+        4. Calcula cada rubrica, cacheando resultados
+        5. Persiste apenas os resultados das rubricas vinculadas
+        &quot;&quot;&quot;
+        
+        # 1. Monta o contexto (carregamento pesado feito UMA VEZ)
+        contexto = self._montar_contexto(funcionario, competencia, dados_entrada)
+        
+        # 2. Obt&eacute;m rubricas vinculadas (apenas o necess&aacute;rio)
+        rubricas_vinculadas = self._obter_rubricas_vinculadas(funcionario, competencia)
+        
+        if not rubricas_vinculadas:
+            return []
+        
+        # 3. Ordena&ccedil;&atilde;o topol&oacute;gica (DAG)
+        rubricas_ordenadas = self._ordenar_topologicamente(rubricas_vinculadas)
+        
+        # 4. Calcula cada rubrica na ordem correta
+        avaliador = self.avaliador_factory(contexto)
+        rendimentos = []
+        
+        for rubrica in rubricas_ordenadas:
+            try:
+                valor = avaliador.avaliar(rubrica.formula)
+                
+                # Registra no cache para outras rubricas usarem
+                contexto.registrar_resultado(rubrica.codigo, valor)
+                
+                # Cria o rendimento
+                rendimento = Rendimento(
+                    funcionario=funcionario,
+                    rubrica=rubrica,
+                    competencia=competencia,
+                    valor=valor,
+                    formula_utilizada=rubrica.formula,
+                    contexto_snapshot={}  # Opcional: para auditoria
+                )
+                rendimentos.append(rendimento)
+                
+            except Exception as e:
+                # Log do erro, mas continua processando outras rubricas
+                self._registrar_erro_calculo(funcionario, rubrica, competencia, e)
+        
+        # 5. Persiste em bulk (performance)
+        Rendimento.objects.bulk_create(rendimentos, ignore_conflicts=True)
+        
+        return rendimentos
+    
+    def _montar_contexto(
+        self, 
+        funcionario: Funcionario, 
+        competencia: str,
+        dados_entrada: Dict
+    ) -&gt; ContextoCalculo:
+        &quot;&quot;&quot;
+        Monta o contexto de c&aacute;lculo.
+        Esta &eacute; a parte &quot;pesada&quot; - feita UMA VEZ por funcion&aacute;rio/compet&ecirc;ncia.
+        &quot;&quot;&quot;
+        from datetime import datetime
+        
+        ano, mes = map(int, competencia.split(&#39;-&#39;))
+        # Calcula dias do m&ecirc;s
+        import calendar
+        dias_mes = calendar.monthrange(ano, mes)[1]
+        
+        return ContextoCalculo(
+            funcionario_id=funcionario.id,
+            competencia=competencia,
+            data_competencia=date(ano, mes, 1),
+            salario_base=funcionario.salario_base,
+            dias_mes=dias_mes,
+            horas_mes=220,  # padr&atilde;o mensal
+            eh_horista=dados_entrada.get(&#39;eh_horista&#39;, False),
+            horas_extras_50=dados_entrada.get(&#39;horas_extras_50&#39;, 0),
+            horas_extras_100=dados_entrada.get(&#39;horas_extras_100&#39;, 0),
+            dias_trabalhados=dados_entrada.get(&#39;dias_trabalhados&#39;, dias_mes),
+            faltas=dados_entrada.get(&#39;faltas&#39;, 0),
+            dependentes_irrf=dados_entrada.get(&#39;dependentes_irrf&#39;, 0),
+        )
+    
+    def _obter_rubricas_vinculadas(
+        self, 
+        funcionario: Funcionario, 
+        competencia: str
+    ) -&gt; List[Rubrica]:
+        &quot;&quot;&quot;
+        Retorna apenas as rubricas vinculadas ao funcion&aacute;rio na compet&ecirc;ncia.
+        Query otimizada com prefetch.
+        &quot;&quot;&quot;
+        return list(
+            Rubrica.objects.filter(
+                rubricafuncionario__funcionario=funcionario,
+                rubricafuncionario__data_inicio__lte=self._fim_competencia(competencia),
+                ativo=True
+            ).filter(
+                models.Q(rubricafuncionario__data_fim__isnull=True) |
+                models.Q(rubricafuncionario__data_fim__gte=self._inicio_competencia(competencia))
+            ).distinct().order_by(&#39;ordem_processamento&#39;, &#39;codigo&#39;)
+        )
+    
+    def _ordenar_topologicamente(self, rubricas: List[Rubrica]) -&gt; List[Rubrica]:
+        &quot;&quot;&quot;
+        Ordena&ccedil;&atilde;o topol&oacute;gica usando algoritmo de Kahn.
+        Garante que rubricas dependentes sejam calculadas depois das que dependem.
+        
+        Exemplo: INSS depende de SALARIO_BASE.
+        SALARIO_BASE (ordem 1) -&gt; INSS (ordem 2) -&gt; IRRF (ordem 3)
+        &quot;&quot;&quot;
+        # Constr&oacute;i o grafo
+        grafo = defaultdict(set)
+        grau_entrada = defaultdict(int)
+        codigos_validos = {r.codigo for r in rubricas}
+        
+        for rubrica in rubricas:
+            dependencias = rubrica.extrair_dependencias()
+            for dep in dependencias:
+                # Se a depend&ecirc;ncia &eacute; outra rubrica do cat&aacute;logo
+                if dep in codigos_validos:
+                    grafo[dep].add(rubrica.codigo)
+                    grau_entrada[rubrica.codigo] += 1
+            if rubrica.codigo not in grau_entrada:
+                grau_entrada[rubrica.codigo] = 0
+        
+        # Algoritmo de Kahn
+        fila = deque([
+            r for r in rubricas 
+            if grau_entrada[r.codigo] == 0
+        ])
+        resultado = []
+        
+        while fila:
+            atual = fila.popleft()
+            resultado.append(atual)
+            
+            for dependente_codigo in grafo[atual.codigo]:
+                grau_entrada[dependente_codigo] -= 1
+                if grau_entrada[dependente_codigo] == 0:
+                    # Busca a rubrica no conjunto original
+                    dependente = next(r for r in rubricas if r.codigo == dependente_codigo)
+                    fila.append(dependente)
+        
+        # Detecta ciclos
+        if len(resultado) != len(rubricas):
+            raise ValueError(
+                &quot;Ciclo detectado nas depend&ecirc;ncias das rubricas. &quot;
+                &quot;Verifique as f&oacute;rmulas.&quot;
+            )
+        
+        return resultado
+    
+    def _registrar_erro_calculo(self, funcionario, rubrica, competencia, erro):
+        &quot;&quot;&quot;Registra erro sem interromper o processamento.&quot;&quot;&quot;
+        # Implementar log estruturado
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.error(
+            f&quot;Erro c&aacute;lculo rubrica {rubrica.codigo} - &quot;
+            f&quot;Func {funcionario.id} - Comp {competencia}: {erro}&quot;
+        )
+</pre>
+		<hr />
+		<h2>
+			5. Camada de Apresenta&ccedil;&atilde;o - Use Case</h2>
+		<pre>
+class ProcessarFolhaMensalUseCase:
+    &quot;&quot;&quot;
+    Caso de uso da camada de Aplica&ccedil;&atilde;o.
+    Orquestra o c&aacute;lculo da folha para todos os funcion&aacute;rios ativos.
+    &quot;&quot;&quot;
+    
+    def __init__(self, motor: MotorCalculoRubricas):
+        self.motor = motor
+    
+    def execute(self, competencia: str, empresa_id: int):
+        &quot;&quot;&quot;
+        Processa a folha mensal da empresa.
+        
+        Estrat&eacute;gia de performance:
+        - Usa queryset otimizado (select_related, prefetch_related)
+        - Processa em lotes (batch) para n&atilde;o estourar mem&oacute;ria
+        - Usa Celery para processamento ass&iacute;ncrono se &gt; 100 funcion&aacute;rios
+        &quot;&quot;&quot;
+        funcionarios = Funcionario.objects.filter(
+            empresa_id=empresa_id,
+            data_admissao__lte=self._fim_competencia(competencia)
+        ).filter(
+            models.Q(data_demissao__isnull=True) |
+            models.Q(data_demissao__gte=self._inicio_competencia(competencia))
+        ).prefetch_related(&#39;rubricas_vinculadas&#39;)
+        
+        resultados = []
+        for funcionario in funcionarios:
+            try:
+                dados_entrada = self._carregar_dados_entrada(
+                    funcionario, competencia
+                )
+                rendimentos = self.motor.calcular_folha(
+                    funcionario, competencia, dados_entrada
+                )
+                resultados.append({
+                    &#39;funcionario&#39;: funcionario.id,
+                    &#39;total_rendimentos&#39;: len(rendimentos),
+                    &#39;status&#39;: &#39;sucesso&#39;
+                })
+            except Exception as e:
+                resultados.append({
+                    &#39;funcionario&#39;: funcionario.id,
+                    &#39;status&#39;: &#39;erro&#39;,
+                    &#39;erro&#39;: str(e)
+                })
+        
+        return resultados
+</pre>
+		<hr />
+		<h2>
+			6. Exemplo Pr&aacute;tico de Uso</h2>
+		<h3>
+			6.1. Cadastro de Rubricas (via Admin Django ou Import)</h3>
+		<pre>
+# Exemplos de f&oacute;rmulas armazenadas no campo &#39;formula&#39; da Rubrica:
+
+Rubrica.objects.create(
+    codigo=&#39;SAL_BASE&#39;,
+    descricao=&#39;Sal&aacute;rio Base&#39;,
+    formula=&#39;[@24]==1 ? ([@1]*([@3]+([@89]==1?[@93]:0))) : ([@1]*([@3]+([@89]==1?[@93]:0))/([@89]==1?[@76]:[@2]))&#39;,
+    ordem_processamento=10,
+    natureza_esocial=&#39;1000&#39;,
+    tipo_rubrica=&#39;1&#39;,
+    cod_inc_cp=&#39;11&#39;,
+    cod_inc_fgts=&#39;11&#39;,
+    cod_inc_irrf=&#39;11&#39;,
+    compoe_base_dsr=True,
+    acumula_ferias=True,
+    acumula_decimo_terceiro=True,
+)
+
+Rubrica.objects.create(
+    codigo=&#39;HE50&#39;,
+    descricao=&#39;Hora Extra 50%&#39;,
+    formula=&#39;[SAL_BASE] / [@2] * [HORAS_EXTRAS_50] * 1.5&#39;,
+    ordem_processamento=20,
+    natureza_esocial=&#39;1005&#39;,
+    tipo_rubrica=&#39;1&#39;,
+    cod_inc_cp=&#39;11&#39;,
+    cod_inc_fgts=&#39;11&#39;,
+    cod_inc_irrf=&#39;11&#39;,
+    compoe_base_dsr=True,
+    acumula_ferias=True,
+    acumula_decimo_terceiro=True,
+)
+
+Rubrica.objects.create(
+    codigo=&#39;INSS&#39;,
+    descricao=&#39;INSS Segurado&#39;,
+    formula=&#39;[BASE_INSS] * 0.11&#39;,  # Simplificado - na realidade usa faixas
+    ordem_processamento=100,
+    natureza_esocial=&#39;9201&#39;,
+    tipo_rubrica=&#39;2&#39;,
+    cod_inc_cp=&#39;00&#39;,
+    cod_inc_fgts=&#39;00&#39;,
+    cod_inc_irrf=&#39;41&#39;,
+)
+</pre>
+		<h3>
+			6.2. Execu&ccedil;&atilde;o do C&aacute;lculo</h3>
+		<pre>
+# View ou Command Django
+from django.core.management.base import BaseCommand
+
+class Command(BaseCommand):
+    help = &#39;Processa a folha mensal&#39;
+    
+    def add_arguments(self, parser):
+        parser.add_argument(&#39;competencia&#39;, type=str)  # &#39;2026-07&#39;
+        parser.add_argument(&#39;empresa_id&#39;, type=int)
+    
+    def handle(self, *args, **options):
+        motor = MotorCalculoRubricas()
+        use_case = ProcessarFolhaMensalUseCase(motor)
+        
+        resultados = use_case.execute(
+            competencia=options[&#39;competencia&#39;],
+            empresa_id=options[&#39;empresa_id&#39;]
+        )
+        
+        self.stdout.write(self.style.SUCCESS(
+            f&quot;Processados {len(resultados)} funcion&aacute;rios&quot;
+        ))
+</pre>
+		<hr />
+		<h2>
+			7. Vantagens desta Arquitetura</h2>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Vantagem</th>
+					<th>
+						Benef&iacute;cio</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Regra como Dado</strong></td>
+					<td>
+						Adicionar nova rubrica = INSERT no banco, sem deploy. Contadores podem cadastrar rubricas via interface.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>DAG + Lazy Evaluation</strong></td>
+					<td>
+						Calcula apenas o necess&aacute;rio. Se o funcion&aacute;rio n&atilde;o tem HE, n&atilde;o calcula HE. Performance O(N) onde N = rubricas vinculadas.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Contexto Compartilhado</strong></td>
+					<td>
+						Dados do funcion&aacute;rio carregados UMA VEZ. Todas as rubricas usam o mesmo contexto.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Cache de Resultados</strong></td>
+					<td>
+						Resultado de SALARIO_BASE &eacute; calculado uma vez e reutilizado por HE50, HE100, INSS, IRRF, etc.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Auditabilidade</strong></td>
+					<td>
+						Cada RENDIMENTO grava a f&oacute;rmula usada e o snapshot do contexto. Rastreabilidade total.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Testabilidade</strong></td>
+					<td>
+						Cada rubrica pode ser testada isoladamente com um contexto mockado.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Compatibilidade eSocial</strong></td>
+					<td>
+						Mapeamento direto para Tabela 03, Tabela 21, Tabela 29. Gera&ccedil;&atilde;o do S-1010 autom&aacute;tica.</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			8. Recomenda&ccedil;&otilde;es de Performance</h2>
+		<ol>
+			<li>
+				<strong>Bulk Create:</strong> Use <code>Rendimento.objects.bulk_create()</code> para persistir todos os rendimentos de uma vez.</li>
+			<li>
+				<strong>Queryset Otimizado:</strong> <code>prefetch_related(&#39;rubricas_vinculadas&#39;)</code> para evitar N+1 queries.</li>
+			<li>
+				<strong>Processamento Ass&iacute;ncrono:</strong> Para empresas com muitos funcion&aacute;rios, use Celery + Redis para processar em background.</li>
+			<li>
+				<strong>Cache de Contexto:</strong> Se o c&aacute;lculo for re-executado (ex: ajuste de ponto), cacheie o contexto em Redis.</li>
+			<li>
+				<strong>&Iacute;ndices:</strong> Crie &iacute;ndices compostos em <code>(competencia, funcionario)</code> e <code>(funcionario, competencia)</code>.</li>
+			<li>
+				<strong>Particionamento:</strong> Para volumes muito altos, particione a tabela <code>RENDIMENTOS</code> por ano.</li>
+		</ol>
+		<hr />
+		<h2>
+			9. Bibliotecas Python Recomendadas</h2>
+		<ul>
+			<li>
+				<strong>simpleeval:</strong> Avalia&ccedil;&atilde;o segura de express&otilde;es matem&aacute;ticas (evita <code>eval()</code> inseguro).</li>
+			<li>
+				<strong>asteval:</strong> Alternativa ao simpleeval com mais recursos matem&aacute;ticos.</li>
+			<li>
+				<strong>networkx:</strong> Para manipula&ccedil;&atilde;o de grafos (opcional - o algoritmo de Kahn acima &eacute; simples o suficiente).</li>
+			<li>
+				<strong>pydantic:</strong> Para valida&ccedil;&atilde;o de DTOs de entrada (dados_entrada).</li>
+			<li>
+				<strong>Celery + Redis:</strong> Para processamento ass&iacute;ncrono em larga escala.</li>
+		</ul>
+		<hr />
+		<h2>
+			10. Pr&oacute;ximos Passos Sugeridos</h2>
+		<ol>
+			<li>
+				Implementar os models Django acima e rodar <code>makemigrations</code>.</li>
+			<li>
+				Criar um script de importa&ccedil;&atilde;o das 450 rubricas do seu arquivo <code>Rendimentos.xlsx</code> para o model <code>Rubrica</code>.</li>
+			<li>
+				Implementar o <code>MotorCalculoRubricas</code> com testes unit&aacute;rios para cada tipo de f&oacute;rmula.</li>
+			<li>
+				Criar uma interface Django Admin para cadastro de rubricas (contadores poder&atilde;o adicionar novas rubricas sem deploy).</li>
+			<li>
+				Implementar uma View de &quot;Espelho de C&aacute;lculo&quot; que mostra, para cada funcion&aacute;rio, todas as rubricas calculadas com suas f&oacute;rmulas e valores (auditabilidade).</li>
+		</ol>
+		<p>
+			Esta &eacute; a arquitetura utilizada por ERPs corporativos de folha de pagamento no Brasil. Ela resolve seu problema de escalabilidade (450+ rubricas), manutenibilidade (regras como dados) e performance (DAG + lazy evaluation).</p>
+
+
+</div>
+
+{% endblock titudos %}

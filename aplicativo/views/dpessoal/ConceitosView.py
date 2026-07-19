@@ -9,31 +9,87 @@ from datetime import datetime
 from django.http import HttpResponse
 from django.http import Http404
 
-class ConceitosDP_1(TemplateView):
-    template_name = 'dpessoal/inicio/conceitos/conceitosdp_1.html'
+#... direitos trabalhistas
+class ConceitosDP_1i(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_1i.html'
+class ConceitosDP_1ii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_1ii.html'
+class ConceitosDP_1iii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_1iii.html'
+class ConceitosDP_1iv(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_1iv.html'
 
-class ConceitosDP_1_1(TemplateView):
-    template_name = 'dpessoal/inicio/conceitos/conceitosdp_1_1.html'
+#... Contrato
+class ConceitosDP_1_1i(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_1_1i.html'
+class ConceitosDP_1_1ii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_1_1ii.html'
+class ConceitosDP_1_1iii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_1_1iii.html'
+class ConceitosDP_1_1iv(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_1_1iv.html'
+class ConceitosDP_1_2i(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_1_2i.html'
+
+#...jornada
+class ConceitosDP_2_1i(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_1i.html'
+class ConceitosDP_2_1ii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_1ii.html'
+class ConceitosDP_2_1iii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_1iii.html'
+class ConceitosDP_2_1iv(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_1iv.html'
+
+class ConceitosDP_2_2i(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_2i.html'
+class ConceitosDP_2_2ii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_2ii.html'
+class ConceitosDP_2_2iii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_2iii.html'
+class ConceitosDP_2_2iv(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_2iv.html'
+
+#...Intervalos de Jornada
+class ConceitosDP_2_1i(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_1i.html'
+class ConceitosDP_2_1ii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_1ii.html'
+class ConceitosDP_2_1iii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_1iii.html'
+class ConceitosDP_2_1iv(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_1iv.html'
 
 
-class ConceitosDP_2(TemplateView):
-    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2.html'
+#...DSR
+class ConceitosDP_3i(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_3i.html'
+class ConceitosDP_3ii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_3ii.html'
+class ConceitosDP_3iii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_3iii.html'
+class ConceitosDP_3iv(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_3iv.html'
 
+#...Remuneração
+class ConceitosDP_4i(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_4i.html'
+class ConceitosDP_4ii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_4ii.html'
+class ConceitosDP_4iii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_4iii.html'
+class ConceitosDP_4iv(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_4iv.html'
 
-
-class ConceitosDP_2_1(TemplateView):
-    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_1.html'
-
-
-class ConceitosDP_2_2(TemplateView):
-    template_name = 'dpessoal/inicio/conceitos/conceitosdp_2_2.html'
-
-
-class ConceitosDP_3(TemplateView):
-    template_name = 'dpessoal/inicio/conceitos/conceitosdp_3.html'
-
-class ConceitosDP_4(TemplateView):
-    template_name = 'dpessoal/inicio/conceitos/conceitosdp_4.html'
+#...Adicional Noturno
+class ConceitosDP_4_1i(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_4_1i.html'
+class ConceitosDP_4_1ii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_4_1ii.html'
+class ConceitosDP_4_1iii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_4_1iii.html'
+class ConceitosDP_4_1iv(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_4_1iv.html'
 
 class ConceitosDP_5(TemplateView):
     template_name = 'dpessoal/inicio/conceitos/conceitosdp_5.html'
@@ -53,8 +109,14 @@ class ConceitosDP_8(TemplateView):
 class ConceitosDP_9(TemplateView):
     template_name = 'dpessoal/inicio/conceitos/conceitosdp_9.html'
 
-class ConceitosDP_10(TemplateView):
-    template_name = 'dpessoal/inicio/conceitos/conceitosdp_10.html'
+class ConceitosDP_10_1i(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_10_1i.html'
+class ConceitosDP_10_1ii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_10_1ii.html'
+class ConceitosDP_10_1iii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_10_1iii.html'
+class ConceitosDP_10_1iv(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_10_1iv.html'
 
 class ConceitosDP_11(TemplateView):
     template_name = 'dpessoal/inicio/conceitos/conceitosdp_11.html'
@@ -107,5 +169,22 @@ class ConceitosDP_18_7(TemplateView):
 class ConceitosDP_19(TemplateView):
     template_name = 'dpessoal/inicio/conceitos/conceitosdp_19.html'
     
-class ConceitosDP_20(TemplateView):
-    template_name = 'dpessoal/inicio/conceitos/conceitosdp_20.html'
+class ConceitosDP_20_1i(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_20_1i.html'
+
+#FÉRIAS    
+class ConceitosDP_20_1ii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_20_1ii.html'
+class ConceitosDP_20_1iii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_20_1iii.html'    
+class ConceitosDP_20_1iv(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_20_1iv.html'
+
+class ConceitosDP_21_1i(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_21_1i.html'
+class ConceitosDP_21_1ii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_21_1ii.html'
+class ConceitosDP_21_1iii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_21_1iii.html'
+class ConceitosDP_21_1iv(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_21_1iv.html'

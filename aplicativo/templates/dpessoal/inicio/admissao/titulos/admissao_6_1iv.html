@@ -1,0 +1,672 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_6_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_6_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_6_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_6_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			Exame M&eacute;dico Admissional (NR-07 + CLT Art. 168):</h1>
+		<h4>
+			ASO, Exames Complementares, Proibi&ccedil;&otilde;es Discriminat&oacute;rias, eSocial S-2220 e Motor de Compliance para ERP SaaS</h4>
+		<p>
+			Para um ERP SaaS, o motor deve:</p>
+		<ul>
+			<li>
+				(i) bloquear admiss&otilde;es sem ASO v&aacute;lido;</li>
+			<li>
+				(ii) parametrizar exames complementares conforme o grau de risco da fun&ccedil;&atilde;o e os agentes de risco do PGR;</li>
+			<li>
+				(iii) validar proibi&ccedil;&otilde;es discriminat&oacute;rias (gravidez, HIV, etc.); e</li>
+			<li>
+				(iv) transmitir o evento S-2220 ao eSocial com os dados do ASO.</li>
+		</ul>
+		<p>
+			Um erro aqui pode gerar multas de at&eacute; R$ 6.813,18 por trabalhador, al&eacute;m de a&ccedil;&otilde;es regressivas do INSS e condena&ccedil;&otilde;es por danos morais coletivos.</p>
+		<p>
+			Para o ERP SaaS, recomenda-se:</p>
+		<ol>
+			<li>
+				<strong>Trava absoluta:</strong> Bloquear qualquer admiss&atilde;o sem ASO APTO v&aacute;lido.</li>
+			<li>
+				<strong>Parametriza&ccedil;&atilde;o autom&aacute;tica:</strong> Cruzar PGR (agentes de risco) com tabela NR-07 para gerar checklist de exames complementares.</li>
+			<li>
+				<strong>Lista negra de exames:</strong> Bloquear automaticamente exames discriminat&oacute;rios (gravidez, HIV, etc.).</li>
+			<li>
+				<strong>Valida&ccedil;&atilde;o de prazos:</strong> Aplicar a Reforma Trabalhista (135/90 dias) para dispensa do admissional.</li>
+			<li>
+				<strong>Integra&ccedil;&atilde;o com eSocial:</strong> Transmitir automaticamente o evento S-2220 ap&oacute;s cada ASO.</li>
+			<li>
+				<strong>Arquivamento de longo prazo:</strong> Manter ASOs por 20 anos ap&oacute;s o desligamento (prescri&ccedil;&atilde;o vinten&aacute;ria do STF).</li>
+			<li>
+				<strong>Dashboard de compliance SST:</strong> Alertar sobre ASOs vencidos, exames complementares pendentes e trabalhadores sem exame peri&oacute;dico.</li>
+			<li>
+				<strong>Evitar multas administrativas</strong> (R$ 2.134 a R$ 6.813 por trabalhador)</li>
+			<li>
+				<strong>Evitar a&ccedil;&otilde;es regressivas do INSS</strong> (que podem chegar a milh&otilde;es)</li>
+			<li>
+				<strong>Evitar a&ccedil;&otilde;es do MPT</strong> por dano moral coletivo</li>
+			<li>
+				<strong>Garantir conformidade com o eSocial</strong> (evento S-2220)</li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ol>
+		<p>
+			O escrit&oacute;rio que domina a gest&atilde;o de exames admissionais entrega ao cliente n&atilde;o apenas conformidade legal, mas tamb&eacute;m <strong>prote&ccedil;&atilde;o contra passivos milion&aacute;rios</strong> e <strong>redu&ccedil;&atilde;o de riscos c&iacute;veis, trabalhistas e previdenci&aacute;rios</strong>. Esse &eacute; um dos servi&ccedil;os de maior valor agregado que um ERP SaaS pode oferecer.</p>
+		<p>
+			Um sistema que</p>
+		<ul>
+			<li>
+				(i) bloqueia admiss&otilde;es sem ASO,</li>
+			<li>
+				(ii) parametriza exames complementares conforme o PGR,</li>
+			<li>
+				(iii) detecta exames discriminat&oacute;rios,</li>
+			<li>
+				(iv) aplica as regras da Reforma Trabalhista para dispensa do admissional,</li>
+			<li>
+				(v) transmite automaticamente o S-2220 ao eSocial, e</li>
+			<li>
+				(vi) arquiva os ASOs por 20 anos, transforma o contador em um verdadeiro <strong>guardi&atilde;o da sa&uacute;de ocupacional e da conformidade legal</strong>.</li>
+		</ul>
+		<h2>
+			8. Motor de Gest&atilde;o de Exames Admissionais para ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor completo que valida prazos, parametriza exames complementares, bloqueia admiss&otilde;es sem ASO e detecta pr&aacute;ticas discriminat&oacute;rias.</p>
+		<pre>
+<code># Motor de Gest&atilde;o de Exames Admissionais e Compliance SST para ERP SaaS
+from decimal import Decimal
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+from typing import List, Optional, Dict
+from enum import Enum
+import math
+
+class GrauRisco(Enum):
+    GRAU_1 = 1  # Risco leve
+    GRAU_2 = 2  # Risco leve
+    GRAU_3 = 3  # Risco m&eacute;dio
+    GRAU_4 = 4  # Risco grave
+
+class TipoExame(Enum):
+    ADMISSIONAL = &quot;admissional&quot;
+    PERIODICO = &quot;periodico&quot;
+    RETORNO_TRABALHO = &quot;retorno_trabalho&quot;
+    MUDANCA_FUNCAO = &quot;mudanca_funcao&quot;
+    DEMISSIONAL = &quot;demissional&quot;
+
+class ResultadoASO(Enum):
+    APTO = &quot;apto&quot;
+    INAPTO = &quot;inapto&quot;
+    APTO_COM_RESTRICOES = &quot;apto_com_restricoes&quot;
+
+@dataclass
+class AgenteRisco:
+    &quot;&quot;&quot;Representa um agente de risco ocupacional do PGR.&quot;&quot;&quot;
+    nome: str
+    tipo: str  # f&iacute;sico, qu&iacute;mico, biol&oacute;gico, ergon&ocirc;mico, acidente
+    nivel_exposicao: str  # baixo, m&eacute;dio, alto
+    limite_tolerance: Optional[float] = None
+    unidade_medida: str = &quot;&quot;
+
+@dataclass
+class ExameComplementar:
+    &quot;&quot;&quot;Exame complementar obrigat&oacute;rio conforme NR-07.&quot;&quot;&quot;
+    nome: str
+    codigo_tabela_30: str  # C&oacute;digo do eSocial
+    agentes_risco_associados: List[str]  # Nomes dos agentes de risco
+    periodicidade_meses: int  # Para exame peri&oacute;dico
+    obrigatorio_admissional: bool = True
+
+@dataclass
+class ASO:
+    &quot;&quot;&quot;Atestado de Sa&uacute;de Ocupacional.&quot;&quot;&quot;
+    cpf_trabalhador: str
+    nome_trabalhador: str
+    tipo_exame: TipoExame
+    data_exame: date
+    medico_nome: str
+    medico_crm: str
+    medico_uf_crm: str
+    resultado: ResultadoASO
+    exames_realizados: List[str]  # Nomes dos exames
+    exames_complementares: List[ExameComplementar] = field(default_factory=list)
+    restricoes: str = &quot;&quot;
+    validade: Optional[date] = None
+    numero_aso: str = &quot;&quot;
+
+
+class MotorExameAdmissional_2026:
+    &quot;&quot;&quot;Motor completo de gest&atilde;o de exames admissionais e compliance SST.&quot;&quot;&quot;
+    
+    def __init__(self):
+        # Tabela de exames complementares por agente de risco (NR-07, Anexo I)
+        self.exames_por_agente = {
+            &quot;ru&iacute;do_cont&iacute;nuo&quot;: ExameComplementar(
+                nome=&quot;Audiometria Tonal&quot;,
+                codigo_tabela_30=&quot;013&quot;,
+                agentes_risco_associados=[&quot;ru&iacute;do_cont&iacute;nuo&quot;, &quot;ru&iacute;do_impactivo&quot;],
+                periodicidade_meses=12,
+                obrigatorio_admissional=True
+            ),
+            &quot;poeiras_minerais&quot;: ExameComplementar(
+                nome=&quot;Espirometria&quot;,
+                codigo_tabela_30=&quot;014&quot;,
+                agentes_risco_associados=[&quot;poeiras_minerais&quot;, &quot;fumos_metalicos&quot;, &quot;nevoas&quot;],
+                periodicidade_meses=12,
+                obrigatorio_admissional=True
+            ),
+            &quot;chumbo_inorganico&quot;: ExameComplementar(
+                nome=&quot;Hemograma + Protoporfirina + Plombemia&quot;,
+                codigo_tabela_30=&quot;015&quot;,
+                agentes_risco_associados=[&quot;chumbo_inorganico&quot;],
+                periodicidade_meses=6,
+                obrigatorio_admissional=True
+            ),
+            &quot;benzina&quot;: ExameComplementar(
+                nome=&quot;Mielograma + Hemograma&quot;,
+                codigo_tabela_30=&quot;016&quot;,
+                agentes_risco_associados=[&quot;benzina&quot;],
+                periodicidade_meses=3,
+                obrigatorio_admissional=True
+            ),
+            &quot;silica_livre&quot;: ExameComplementar(
+                nome=&quot;Raio-X T&oacute;rax PA + Espirometria&quot;,
+                codigo_tabela_30=&quot;017&quot;,
+                agentes_risco_associados=[&quot;silica_livre&quot;, &quot;silica_cristalizada&quot;],
+                periodicidade_meses=24,
+                obrigatorio_admissional=True
+            ),
+            &quot;amianto&quot;: ExameComplementar(
+                nome=&quot;Raio-X T&oacute;rax PA + Espirometria&quot;,
+                codigo_tabela_30=&quot;018&quot;,
+                agentes_risco_associados=[&quot;amianto&quot;],
+                periodicidade_meses=12,
+                obrigatorio_admissional=True
+            ),
+            &quot;trabalho_altura&quot;: ExameComplementar(
+                nome=&quot;Avalia&ccedil;&atilde;o Cl&iacute;nica + Equil&iacute;brio + ECG&quot;,
+                codigo_tabela_30=&quot;019&quot;,
+                agentes_risco_associados=[&quot;trabalho_altura&quot;],
+                periodicidade_meses=12,
+                obrigatorio_admissional=True
+            ),
+            &quot;espaco_confinado&quot;: ExameComplementar(
+                nome=&quot;Avalia&ccedil;&atilde;o Cardiorrespirat&oacute;ria&quot;,
+                codigo_tabela_30=&quot;020&quot;,
+                agentes_risco_associados=[&quot;espaco_confinado&quot;],
+                periodicidade_meses=12,
+                obrigatorio_admissional=True
+            ),
+            &quot;radiacao_ionizante&quot;: ExameComplementar(
+                nome=&quot;Hemograma + Dosimetria Biol&oacute;gica&quot;,
+                codigo_tabela_30=&quot;021&quot;,
+                agentes_risco_associados=[&quot;radiacao_ionizante&quot;],
+                periodicidade_meses=12,
+                obrigatorio_admissional=True
+            ),
+            &quot;motorista_profissional&quot;: ExameComplementar(
+                nome=&quot;Avalia&ccedil;&atilde;o Cl&iacute;nica + Acuidade Visual + Audiometria + Toxicol&oacute;gico&quot;,
+                codigo_tabela_30=&quot;022&quot;,
+                agentes_risco_associados=[&quot;direcao_veiculos&quot;],
+                periodicidade_meses=60,  # Motoristas: a cada 5 anos (ou conforme CONTRAN)
+                obrigatorio_admissional=True
+            )
+        }
+        
+        # Exames PROIBIDOS (discriminat&oacute;rios)
+        self.exames_proibidos = [
+            &quot;teste_gravidez&quot;,
+            &quot;teste_esterilizacao&quot;,
+            &quot;teste_hiv&quot;,
+            &quot;teste_dna_paternidade&quot;,
+            &quot;teste_tipagem_sanguinea_sem_justificativa&quot;,
+            &quot;toxicologico_sem_previsao_legal&quot;
+        ]
+        
+        # Prazos de dispensa do admissional (Reforma Trabalhista)
+        self.prazos_dispensa_dias = {
+            GrauRisco.GRAU_1: 135,
+            GrauRisco.GRAU_2: 135,
+            GrauRisco.GRAU_3: 90,
+            GrauRisco.GRAU_4: 90
+        }
+        
+        # Multa por exame admissional em atraso (NR-07 + Lei 8.213/91)
+        self.multa_individual_minima = Decimal(&#39;2134.31&#39;)  # Valor aproximado atualizado
+        self.multa_individual_maxima = Decimal(&#39;6813.18&#39;)
+    
+    # ============================================================
+    # 1. VALIDA&Ccedil;&Atilde;O DE OBRIGATORIEDADE DO EXAME ADMISSIONAL
+    # ============================================================
+    
+    def validar_obrigatoriedade_admissional(self, data_ultimo_exame: Optional[date],
+                                             grau_risco: GrauRisco,
+                                             data_admissao: date) -&gt; dict:
+        &quot;&quot;&quot;
+        Verifica se o trabalhador precisa fazer exame admissional ou se pode ser dispensado
+        (exame peri&oacute;dico recente).
+        &quot;&quot;&quot;
+        if data_ultimo_exame is None:
+            return {
+                &quot;exame_obrigatorio&quot;: True,
+                &quot;motivo&quot;: &quot;Trabalhador sem exame anterior. Admissional OBRIGAT&Oacute;RIO.&quot;,
+                &quot;prazo_limite&quot;: data_admissao,
+                &quot;fundamento&quot;: &quot;Art. 168, I, CLT&quot;
+            }
+        
+        dias_desde_ultimo = (data_admissao - data_ultimo_exame).days
+        prazo_dispensa = self.prazos_dispensa_dias[grau_risco]
+        
+        if dias_desde_ultimo &lt;= prazo_dispensa:
+            return {
+                &quot;exame_obrigatorio&quot;: False,
+                &quot;motivo&quot;: f&quot;Exame peri&oacute;dico realizado h&aacute; {dias_desde_ultimo} dias (&le; {prazo_dispensa} dias para Grau {grau_risco.value}).&quot;,
+                &quot;data_ultimo_exame&quot;: data_ultimo_exame.isoformat(),
+                &quot;prazo_dispensa_dias&quot;: prazo_dispensa,
+                &quot;fundamento&quot;: &quot;Art. 168, &sect;4&ordm;, CLT (Reda&ccedil;&atilde;o Lei 13.467/2017)&quot;
+            }
+        else:
+            return {
+                &quot;exame_obrigatorio&quot;: True,
+                &quot;motivo&quot;: f&quot;Exame peri&oacute;dico realizado h&aacute; {dias_desde_ultimo} dias (&gt; {prazo_dispensa} dias para Grau {grau_risco.value}).&quot;,
+                &quot;data_ultimo_exame&quot;: data_ultimo_exame.isoformat(),
+                &quot;prazo_dispensa_dias&quot;: prazo_dispensa,
+                &quot;fundamento&quot;: &quot;Art. 168, &sect;4&ordm;, CLT&quot;
+            }
+    
+    # ============================================================
+    # 2. PARAMETRIZA&Ccedil;&Atilde;O DE EXAMES COMPLEMENTARES
+    # ============================================================
+    
+    def gerar_checklist_exames_complementares(self, agentes_risco: List[AgenteRisco],
+                                                idade_trabalhador: int) -&gt; dict:
+        &quot;&quot;&quot;
+        Gera o checklist de exames complementares obrigat&oacute;rios com base nos agentes de risco
+        do PGR e na idade do trabalhador.
+        &quot;&quot;&quot;
+        exames_obrigatorios = []
+        agentes_mapeados = set()
+        
+        for agente in agentes_risco:
+            # Buscar exame associado ao agente
+            for chave_agente, exame in self.exames_por_agente.items():
+                if agente.nome in exame.agentes_risco_associados or chave_agente in agente.nome.lower():
+                    if exame.nome not in [e.nome for e in exames_obrigatorios]:
+                        exames_obrigatorios.append(exame)
+                        agentes_mapeados.add(agente.nome)
+        
+        # Exame obrigat&oacute;rio para trabalhadores acima de 45 anos (NR-07, item 7.4.3.1)
+        if idade_trabalhador &gt;= 45:
+            exame_idade = ExameComplementar(
+                nome=&quot;Eletrocardiograma (ECG) + Exames Cl&iacute;nicos Complementares&quot;,
+                codigo_tabela_30=&quot;023&quot;,
+                agentes_risco_associados=[&quot;idade_superior_45&quot;],
+                periodicidade_meses=12,
+                obrigatorio_admissional=True
+            )
+            exames_obrigatorios.append(exame_idade)
+        
+        # Exame para mulheres em idade f&eacute;rtil expostas a agentes teratog&ecirc;nicos
+        # (n&atilde;o pode ser teste de gravidez, mas pode ser avalia&ccedil;&atilde;o ginecol&oacute;gica preventiva)
+        
+        return {
+            &quot;total_exames_obrigatorios&quot;: len(exames_obrigatorios),
+            &quot;exames&quot;: [
+                {
+                    &quot;nome&quot;: exame.nome,
+                    &quot;codigo_esocial_t30&quot;: exame.codigo_tabela_30,
+                    &quot;agentes_associados&quot;: exame.agentes_risco_associados,
+                    &quot;periodicidade_meses&quot;: exame.periodicidade_meses,
+                    &quot;obrigatorio_admissional&quot;: exame.obrigatorio_admissional
+                }
+                for exame in exames_obrigatorios
+            ],
+            &quot;agentes_mapeados&quot;: list(agentes_mapeados),
+            &quot;idade_trabalhador&quot;: idade_trabalhador,
+            &quot;observacao&quot;: &quot;Exames devem ser realizados ANTES do in&iacute;cio das atividades.&quot;
+        }
+    
+    # ============================================================
+    # 3. DETEC&Ccedil;&Atilde;O DE EXAMES PROIBIDOS (DISCRIMINAT&Oacute;RIOS)
+    # ============================================================
+    
+    def validar_exames_nao_discriminatorios(self, exames_solicitados: List[str]) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se os exames solicitados n&atilde;o est&atilde;o na lista de exames proibidos (discriminat&oacute;rios).
+        &quot;&quot;&quot;
+        exames_proibidos_identificados = []
+        exames_permitidos = []
+        
+        for exame in exames_solicitados:
+            exame_lower = exame.lower().replace(&quot; &quot;, &quot;_&quot;)
+            
+            # Verifica se est&aacute; na lista de proibidos
+            if exame_lower in self.exames_proibidos:
+                exames_proibidos_identificados.append(exame)
+            elif &quot;gravidez&quot; in exame_lower or &quot;hcg&quot; in exame_lower:
+                exames_proibidos_identificados.append(exame)
+            elif &quot;hiv&quot; in exame_lower or &quot;aids&quot; in exame_lower:
+                exames_proibidos_identificados.append(exame)
+            elif &quot;esterilizacao&quot; in exame_lower:
+                exames_proibidos_identificados.append(exame)
+            elif &quot;dna&quot; in exame_lower and &quot;paternidade&quot; in exame_lower:
+                exames_proibidos_identificados.append(exame)
+            else:
+                exames_permitidos.append(exame)
+        
+        status = &quot;BLOQUEADO&quot; if exames_proibidos_identificados else &quot;LIBERADO&quot;
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;exames_permitidos&quot;: exames_permitidos,
+            &quot;exames_proibidos_identificados&quot;: exames_proibidos_identificados,
+            &quot;total_proibidos&quot;: len(exames_proibidos_identificados),
+            &quot;risco_juridico&quot;: &quot;ALTO - Pr&aacute;tica discriminat&oacute;ria configurada&quot; if exames_proibidos_identificados else &quot;Baixo - Exames conformes &agrave; legisla&ccedil;&atilde;o&quot;,
+            &quot;fundamento&quot;: &quot;Art. 373-A, IV, CLT + Lei 9.029/1995 + Lei 9.799/1999&quot;,
+            &quot;acoes&quot;: [
+                &quot;IMEDIATA: Suspender os exames proibidos&quot;,
+                &quot;Orientar a cl&iacute;nica sobre as veda&ccedil;&otilde;es legais&quot;,
+                &quot;Documentar a corre&ccedil;&atilde;o para fins de defesa administrativa&quot;,
+                &quot;Treinar RH sobre pr&aacute;ticas discriminat&oacute;rias&quot;
+            ] if exames_proibidos_identificados else [&quot;Prosseguir com a admiss&atilde;o normalmente.&quot;]
+        }
+    
+    # ============================================================
+    # 4. GEST&Atilde;O DE ASO E VALIDADE
+    # ============================================================
+    
+    def validar_aso(self, aso: ASO, data_inicio_atividades: date) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se o ASO est&aacute; correto e se foi realizado antes do in&iacute;cio das atividades.
+        &quot;&quot;&quot;
+        erros = []
+        alertas = []
+        
+        # 1. ASO deve ser anterior ou igual &agrave; data de in&iacute;cio
+        if aso.data_exame &gt; data_inicio_atividades:
+            erros.append(f&quot;CR&Iacute;TICO: ASO realizado em {aso.data_exame} AP&Oacute;S o in&iacute;cio das atividades ({data_inicio_atividades}).&quot;)
+        
+        # 2. ASO n&atilde;o pode ter mais de 1 ano (para fins de validade geral)
+        dias_desde_aso = (date.today() - aso.data_exame).days
+        if dias_desde_aso &gt; 365:
+            alertas.append(f&quot;ASO tem {dias_desde_aso} dias. Considerar novo exame peri&oacute;dico.&quot;)
+        
+        # 3. Resultado deve ser APTO
+        if aso.resultado == ResultadoASO.INAPTO:
+            erros.append(&quot;CR&Iacute;TICO: Trabalhador considerado INAPTO. Admiss&atilde;o n&atilde;o pode prosseguir.&quot;)
+        
+        # 4. Dados obrigat&oacute;rios do ASO
+        if not aso.medico_crm:
+            erros.append(&quot;CR&Iacute;TICO: CRM do m&eacute;dico n&atilde;o informado no ASO.&quot;)
+        if not aso.numero_aso:
+            erros.append(&quot;CR&Iacute;TICO: N&uacute;mero do ASO n&atilde;o informado.&quot;)
+        
+        status = &quot;V&Aacute;LIDO&quot; if not erros else &quot;INV&Aacute;LIDO&quot;
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;cpf_trabalhador&quot;: aso.cpf_trabalhador,
+            &quot;data_exame&quot;: aso.data_exame.isoformat(),
+            &quot;resultado&quot;: aso.resultado.value,
+            &quot;medico&quot;: f&quot;{aso.medico_nome} - CRM/{aso.medico_uf_crm} {aso.medico_crm}&quot;,
+            &quot;dias_desde_exame&quot;: dias_desde_aso,
+            &quot;erros&quot;: erros,
+            &quot;alertas&quot;: alertas,
+            &quot;fundamento&quot;: &quot;NR-07, item 7.5.6 + Art. 168, &sect;5&ordm;, CLT&quot;
+        }
+    
+    # ============================================================
+    # 5. PROJE&Ccedil;&Atilde;O DE MULTAS E RISCOS
+    # ============================================================
+    
+    def projetar_risco_fiscal(self, total_empregados_sem_aso: int,
+                                dias_atraso_medio: int) -&gt; dict:
+        &quot;&quot;&quot;
+        Projeta o risco fiscal e trabalhista de empregados sem ASO admissional.
+        &quot;&quot;&quot;
+        if total_empregados_sem_aso &lt;= 0:
+            return {
+                &quot;status&quot;: &quot;SEM RISCO&quot;,
+                &quot;total_empregados&quot;: 0,
+                &quot;multa_potencial&quot;: 0.0,
+                &quot;observacao&quot;: &quot;Todos os empregados possuem ASO v&aacute;lido.&quot;
+            }
+        
+        # Multa por trabalhador sem ASO
+        multa_minima = self.multa_individual_minima * Decimal(str(total_empregados_sem_aso))
+        multa_maxima = self.multa_individual_maxima * Decimal(str(total_empregados_sem_aso))
+        
+        # Risco de a&ccedil;&atilde;o regressiva do INSS (em caso de doen&ccedil;a ocupacional)
+        risco_regressiva = &quot;ALTO&quot; if dias_atraso_medio &gt; 30 else &quot;M&Eacute;DIO&quot; if dias_atraso_medio &gt; 7 else &quot;BAIXO&quot;
+        
+        # Risco de dano moral coletivo (MPT)
+        risco_mpt = &quot;ALTO&quot; if total_empregados_sem_aso &gt; 10 else &quot;M&Eacute;DIO&quot; if total_empregados_sem_aso &gt; 3 else &quot;BAIXO&quot;
+        
+        return {
+            &quot;status&quot;: &quot;RISCO IDENTIFICADO&quot;,
+            &quot;total_empregados_sem_aso&quot;: total_empregados_sem_aso,
+            &quot;dias_atraso_medio&quot;: dias_atraso_medio,
+            &quot;multa_potencial_minima&quot;: float(multa_minima.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;multa_potencial_maxima&quot;: float(multa_maxima.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;risco_acao_regressiva_inss&quot;: risco_regressiva,
+            &quot;risco_dano_moral_coletivo_mpt&quot;: risco_mpt,
+            &quot;acoes_recomendadas&quot;: [
+                f&quot;Realizar ASO admissional de {total_empregados_sem_aso} trabalhador(es) imediatamente&quot;,
+                &quot;Documentar todos os exames no eSocial (S-2220)&quot;,
+                &quot;Implementar trava no ERP: bloquear admiss&atilde;o sem ASO&quot;,
+                &quot;Auditar PCMSO e PGR para garantir conformidade&quot;
+            ],
+            &quot;fundamento&quot;: &quot;Art. 168, CLT + NR-07 + Lei 8.213/91 (Art. 120)&quot;
+        }
+    
+    # ============================================================
+    # 6. INTEGRA&Ccedil;&Atilde;O COM eSOCIAL (S-2220)
+    # ============================================================
+    
+    def gerar_evento_s2220(self, aso: ASO, cpf_empregador: str) -&gt; dict:
+        &quot;&quot;&quot;
+        Gera a estrutura do evento S-2220 do eSocial para transmiss&atilde;o.
+        &quot;&quot;&quot;
+        # Mapear resultado para c&oacute;digo do eSocial
+        ind_result_map = {
+            ResultadoASO.APTO: &quot;0&quot;,
+            ResultadoASO.INAPTO: &quot;2&quot;,
+            ResultadoASO.APTO_COM_RESTRICOES: &quot;1&quot;
+        }
+        
+        return {
+            &quot;evento&quot;: &quot;S-2220&quot;,
+            &quot;descricao&quot;: &quot;Monitoramento da Sa&uacute;de do Trabalhador&quot;,
+            &quot;ideEmpregador&quot;: {
+                &quot;tpInsc&quot;: &quot;1&quot;,  # CNPJ
+                &quot;nrInsc&quot;: cpf_empregador
+            },
+            &quot;ideTrabalhador&quot;: {
+                &quot;cpfTrab&quot;: aso.cpf_trabalhador
+            },
+            &quot;exMedOcup&quot;: {
+                &quot;dtAtendimento&quot;: aso.data_exame.isoformat(),
+                &quot;indResult&quot;: ind_result_map.get(aso.resultado, &quot;0&quot;),
+                &quot;indAfast&quot;: &quot;N&quot; if aso.resultado != ResultadoASO.INAPTO else &quot;S&quot;,
+                &quot;respReg&quot;: {
+                    &quot;nisMed&quot;: &quot;&quot;,  # NIS do m&eacute;dico (preencher)
+                    &quot;nrCRM&quot;: aso.medico_crm,
+                    &quot;ufCRM&quot;: aso.medico_uf_crm
+                },
+                &quot;exames&quot;: [
+                    {
+                        &quot;dtExame&quot;: aso.data_exame.isoformat(),
+                        &quot;procRealizado&quot;: exame.codigo_tabela_30,
+                        &quot;indResultExame&quot;: &quot;0&quot;  # Normal
+                    }
+                    for exame in aso.exames_complementares
+                ]
+            },
+            &quot;prazo_transmissao&quot;: &quot;At&eacute; 15 do m&ecirc;s subsequente ao exame&quot;,
+            &quot;fundamento&quot;: &quot;Manual do eSocial - Evento S-2220&quot;
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorExameAdmissional_2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;TESTE 1: VALIDA&Ccedil;&Atilde;O DE OBRIGATORIEDADE DO EXAME ADMISSIONAL&quot;)
+print(&quot;=&quot; * 80)
+
+# Cen&aacute;rio 1: Trabalhador novo (sem exame anterior)
+val1 = motor.validar_obrigatoriedade_admissional(
+    data_ultimo_exame=None,
+    grau_risco=GrauRisco.GRAU_2,
+    data_admissao=date(2026, 7, 2)
+)
+print(f&quot;Cen&aacute;rio 1: Trabalhador novo&quot;)
+print(f&quot;  Exame obrigat&oacute;rio: {val1[&#39;exame_obrigatorio&#39;]}&quot;)
+print(f&quot;  Motivo: {val1[&#39;motivo&#39;]}&quot;)
+
+# Cen&aacute;rio 2: Trabalhador com exame peri&oacute;dico recente (Grau 2, 90 dias atr&aacute;s)
+val2 = motor.validar_obrigatoriedade_admissional(
+    data_ultimo_exame=date(2026, 4, 3),  # 90 dias antes
+    grau_risco=GrauRisco.GRAU_2,
+    data_admissao=date(2026, 7, 2)
+)
+print(f&quot;\nCen&aacute;rio 2: Exame peri&oacute;dico recente (Grau 2)&quot;)
+print(f&quot;  Exame obrigat&oacute;rio: {val2[&#39;exame_obrigatorio&#39;]}&quot;)
+print(f&quot;  Motivo: {val2[&#39;motivo&#39;]}&quot;)
+
+# Cen&aacute;rio 3: Trabalhador com exame peri&oacute;dico antigo (Grau 3, 120 dias atr&aacute;s)
+val3 = motor.validar_obrigatoriedade_admissional(
+    data_ultimo_exame=date(2026, 3, 4),  # 120 dias antes
+    grau_risco=GrauRisco.GRAU_3,
+    data_admissao=date(2026, 7, 2)
+)
+print(f&quot;\nCen&aacute;rio 3: Exame peri&oacute;dico antigo (Grau 3, 120 dias)&quot;)
+print(f&quot;  Exame obrigat&oacute;rio: {val3[&#39;exame_obrigatorio&#39;]}&quot;)
+print(f&quot;  Motivo: {val3[&#39;motivo&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 2: CHECKLIST DE EXAMES COMPLEMENTARES&quot;)
+print(&quot;=&quot; * 80)
+
+# Fun&ccedil;&atilde;o de soldador com m&uacute;ltiplos riscos
+agentes_soldador = [
+    AgenteRisco(nome=&quot;fumos_metalicos&quot;, tipo=&quot;qu&iacute;mico&quot;, nivel_exposicao=&quot;alto&quot;),
+    AgenteRisco(nome=&quot;ruido_cont&iacute;nuo&quot;, tipo=&quot;f&iacute;sico&quot;, nivel_exposicao=&quot;m&eacute;dio&quot;),
+    AgenteRisco(nome=&quot;radiacao_nao_ionizante&quot;, tipo=&quot;f&iacute;sico&quot;, nivel_exposicao=&quot;m&eacute;dio&quot;)
+]
+checklist = motor.gerar_checklist_exames_complementares(agentes_soldador, idade_trabalhador=50)
+print(f&quot;Fun&ccedil;&atilde;o: Soldador | Idade: 50 anos&quot;)
+print(f&quot;Total de exames obrigat&oacute;rios: {checklist[&#39;total_exames_obrigatorios&#39;]}&quot;)
+for exame in checklist[&#39;exames&#39;]:
+    print(f&quot;  &rarr; {exame[&#39;nome&#39;]} (C&oacute;digo eSocial T30: {exame[&#39;codigo_esocial_t30&#39;]})&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 3: DETEC&Ccedil;&Atilde;O DE EXAMES PROIBIDOS (DISCRIMINAT&Oacute;RIOS)&quot;)
+print(&quot;=&quot; * 80)
+
+# Cen&aacute;rio com exames proibidos
+exames_solicitados = [
+    &quot;hemograma_completo&quot;,
+    &quot;teste_gravidez&quot;,  # PROIBIDO!
+    &quot;audiometria&quot;,
+    &quot;teste_hiv&quot;,  # PROIBIDO!
+    &quot;raio_x_torax&quot;
+]
+val_disc = motor.validar_exames_nao_discriminatorios(exames_solicitados)
+print(f&quot;Status: {val_disc[&#39;status&#39;]}&quot;)
+print(f&quot;Exames permitidos: {val_disc[&#39;exames_permitidos&#39;]}&quot;)
+print(f&quot;Exames PROIBIDOS identificados: {val_disc[&#39;exames_proibidos_identificados&#39;]}&quot;)
+print(f&quot;Risco jur&iacute;dico: {val_disc[&#39;risco_juridico&#39;]}&quot;)
+for acao in val_disc[&#39;acoes&#39;]:
+    print(f&quot;  &rarr; {acao}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 4: VALIDA&Ccedil;&Atilde;O DE ASO&quot;)
+print(&quot;=&quot; * 80)
+
+aso_valido = ASO(
+    cpf_trabalhador=&quot;12345678900&quot;,
+    nome_trabalhador=&quot;Jo&atilde;o Silva&quot;,
+    tipo_exame=TipoExame.ADMISSIONAL,
+    data_exame=date(2026, 6, 30),
+    medico_nome=&quot;Dr. Carlos Santos&quot;,
+    medico_crm=&quot;123456&quot;,
+    medico_uf_crm=&quot;SP&quot;,
+    resultado=ResultadoASO.APTO,
+    exames_realizados=[&quot;hemograma&quot;, &quot;audiometria&quot;],
+    numero_aso=&quot;ASO-2026-001&quot;
+)
+val_aso = motor.validar_aso(aso_valido, data_inicio_atividades=date(2026, 7, 2))
+print(f&quot;Status: {val_aso[&#39;status&#39;]}&quot;)
+print(f&quot;Trabalhador: {val_aso[&#39;cpf_trabalhador&#39;]}&quot;)
+print(f&quot;Data do exame: {val_aso[&#39;data_exame&#39;]}&quot;)
+print(f&quot;Resultado: {val_aso[&#39;resultado&#39;]}&quot;)
+print(f&quot;M&eacute;dico: {val_aso[&#39;medico&#39;]}&quot;)
+if val_aso[&#39;erros&#39;]:
+    for e in val_aso[&#39;erros&#39;]: print(f&quot;  ⚠️ {e}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 5: PROJE&Ccedil;&Atilde;O DE RISCO FISCAL&quot;)
+print(&quot;=&quot; * 80)
+
+# 15 empregados sem ASO, atraso m&eacute;dio de 45 dias
+risco = motor.projetar_risco_fiscal(total_empregados_sem_aso=15, dias_atraso_medio=45)
+print(f&quot;Status: {risco[&#39;status&#39;]}&quot;)
+print(f&quot;Empregados sem ASO: {risco[&#39;total_empregados_sem_aso&#39;]}&quot;)
+print(f&quot;Dias de atraso m&eacute;dio: {risco[&#39;dias_atraso_medio&#39;]}&quot;)
+print(f&quot;Multa potencial m&iacute;nima: R$ {risco[&#39;multa_potencial_minima&#39;]:,.2f}&quot;)
+print(f&quot;Multa potencial m&aacute;xima: R$ {risco[&#39;multa_potencial_maxima&#39;]:,.2f}&quot;)
+print(f&quot;Risco de a&ccedil;&atilde;o regressiva INSS: {risco[&#39;risco_acao_regressiva_inss&#39;]}&quot;)
+print(f&quot;Risco de dano moral coletivo (MPT): {risco[&#39;risco_dano_moral_coletivo_mpt&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 6: GERA&Ccedil;&Atilde;O DO EVENTO S-2220 (eSocial)&quot;)
+print(&quot;=&quot; * 80)
+
+aso_com_exames = ASO(
+    cpf_trabalhador=&quot;12345678900&quot;,
+    nome_trabalhador=&quot;Jo&atilde;o Silva&quot;,
+    tipo_exame=TipoExame.ADMISSIONAL,
+    data_exame=date(2026, 6, 30),
+    medico_nome=&quot;Dr. Carlos Santos&quot;,
+    medico_crm=&quot;123456&quot;,
+    medico_uf_crm=&quot;SP&quot;,
+    resultado=ResultadoASO.APTO,
+    exames_realizados=[&quot;hemograma&quot;, &quot;audiometria&quot;],
+    exames_complementares=[
+        ExameComplementar(
+            nome=&quot;Audiometria Tonal&quot;,
+            codigo_tabela_30=&quot;013&quot;,
+            agentes_risco_associados=[&quot;ruido&quot;],
+            periodicidade_meses=12,
+            obrigatorio_admissional=True
+        )
+    ],
+    numero_aso=&quot;ASO-2026-001&quot;
+)
+evento = motor.gerar_evento_s2220(aso_com_exames, cpf_empregador=&quot;12345678000195&quot;)
+print(f&quot;Evento: {evento[&#39;evento&#39;]} - {evento[&#39;descricao&#39;]}&quot;)
+print(f&quot;CPF Trabalhador: {evento[&#39;ideTrabalhador&#39;][&#39;cpfTrab&#39;]}&quot;)
+print(f&quot;Data Atendimento: {evento[&#39;exMedOcup&#39;][&#39;dtAtendimento&#39;]}&quot;)
+print(f&quot;Resultado: {evento[&#39;exMedOcup&#39;][&#39;indResult&#39;]}&quot;)
+print(f&quot;M&eacute;dico: CRM/{evento[&#39;exMedOcup&#39;][&#39;respReg&#39;][&#39;ufCRM&#39;]} {evento[&#39;exMedOcup&#39;][&#39;respReg&#39;][&#39;nrCRM&#39;]}&quot;)
+print(f&quot;Prazo de transmiss&atilde;o: {evento[&#39;prazo_transmissao&#39;]}&quot;)</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

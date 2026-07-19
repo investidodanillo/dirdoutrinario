@@ -1,0 +1,360 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<p>
+			O RSR/DSR</p>
+		<p>
+			O RSR/DSR &eacute; muito mais do que um simples &quot;domingo remunerado&quot;. &Eacute; um direito constitucional com tr&ecirc;s motores de c&aacute;lculo distintos que, se mal implementados, geram passivos trabalhistas, fiscais e previdenci&aacute;rios em cascata. A perda progressiva por faltas, o DSR sobre verbas vari&aacute;veis e o DSR em dobro s&atilde;o os tr&ecirc;s pilares que sustentam a conformidade legal.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar esses tr&ecirc;s motores significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar passivos trabalhistas milion&aacute;rios</strong> (S&uacute;mulas 27 e 146 do TST)</li>
+			<li>
+				<strong>Garantir conformidade com o eSocial e DCTFWeb</strong></li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ul>
+		<p>
+			<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas do Simples Nacional, a parametriza&ccedil;&atilde;o dos tr&ecirc;s motores do RSR/DSR no ERP SaaS &eacute; um dos investimentos de maior retorno. Um sistema que</p>
+		<ul>
+			<li>
+				(i) calcula a perda progressiva por faltas,</li>
+			<li>
+				(ii) aplica o DSR sobre verbas vari&aacute;veis com precis&atilde;o decimal, e</li>
+			<li>
+				(iii) gera o DSR em dobro quando necess&aacute;rio, transforma o contador em um verdadeiro guardi&atilde;o da conformidade trabalhista. Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</li>
+		</ul>
+		<h3>
+			7.5 Regras de Neg&oacute;cio para o ERP (Python/Django)</h3>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o dos tr&ecirc;s motores de c&aacute;lculo do RSR/DSR com precis&atilde;o decimal absoluta.</p>
+		<pre>
+<code># Motor Completo de C&aacute;lculo do RSR/DSR para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from datetime import date
+import calendar
+
+class CalculadoraRSR:
+    def __init__(self):
+        self.divisor_44h = Decimal(&#39;220&#39;)
+        self.divisor_40h = Decimal(&#39;200&#39;)
+        self.divisor_36h = Decimal(&#39;180&#39;)
+        self.fator_perda_rsr = Decimal(&#39;1&#39;) / Decimal(&#39;6&#39;)  # 1/6 por falta
+    
+    def contar_dias_mes(self, ano, mes, lista_feriados=None):
+        &quot;&quot;&quot;
+        Conta dias &uacute;teis, domingos e feriados do m&ecirc;s.
+        &quot;&quot;&quot;
+        if lista_feriados is None:
+            lista_feriados = []
+            
+        num_dias = calendar.monthrange(ano, mes)[1]
+        domingos = 0
+        feriados_nao_domingo = 0
+        
+        for dia in range(1, num_dias + 1):
+            data_atual = date(ano, mes, dia)
+            if data_atual.weekday() == 6:  # Domingo
+                domingos += 1
+            elif data_atual in lista_feriados:
+                feriados_nao_domingo += 1
+        
+        total_descanso = domingos + feriados_nao_domingo
+        dias_uteis = num_dias - total_descanso
+        
+        return {
+            &quot;total_dias&quot;: num_dias,
+            &quot;dias_uteis&quot;: dias_uteis,
+            &quot;domingos&quot;: domingos,
+            &quot;feriados&quot;: feriados_nao_domingo,
+            &quot;total_descanso&quot;: total_descanso
+        }
+    
+    def calcular_perda_rsr_por_faltas(self, salario_base, faltas_injustificadas, ano, mes, divisor=None):
+        &quot;&quot;&quot;
+        Motor 1: Calcula a perda progressiva do RSR por faltas injustificadas.
+        &quot;&quot;&quot;
+        dias_info = self.contar_dias_mes(ano, mes)
+        salario = Decimal(str(salario_base))
+        
+        if divisor is None:
+            divisor = self.divisor_44h
+        
+        # Valor do dia (considerando que o sal&aacute;rio j&aacute; inclui o RSR)
+        # Para regime seg-sex: divisor = dias_uteis + domingos (ex: 26 + 4 = 30)
+        # O valor do RSR de 1 domingo = sal&aacute;rio / (dias_uteis + domingos)
+        valor_dia = salario / Decimal(str(dias_info[&quot;total_dias&quot;]))
+        
+        # Perda por falta (1/6 do RSR por falta)
+        faltas = min(int(faltas_injustificadas), 6)  # M&aacute;ximo 6 faltas
+        
+        if faltas == 0:
+            perda = Decimal(&#39;0&#39;)
+            percentual_receber = Decimal(&#39;1&#39;)
+        else:
+            perda = valor_dia * (Decimal(str(faltas)) * self.fator_perda_rsr)
+            percentual_receber = Decimal(&#39;1&#39;) - (Decimal(str(faltas)) * self.fator_perda_rsr)
+        
+        rsr_integral = valor_dia
+        rsr_liquido = rsr_integral - perda
+        
+        return {
+            &quot;salario_base&quot;: float(salario),
+            &quot;faltas_injustificadas&quot;: faltas,
+            &quot;valor_dia&quot;: float(valor_dia.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;rsr_integral&quot;: float(rsr_integral.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;perda_rsr&quot;: float(perda.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;percentual_receber&quot;: float(percentual_receber * 100),
+            &quot;rsr_liquido&quot;: float(rsr_liquido.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;formula&quot;: f&quot;RSR = {valor_dia:.2f} - ({valor_dia:.2f} &times; {faltas}/6)&quot;
+        }
+    
+    def calcular_dsr_sobre_verba_variavel(self, valor_verba_mes, ano, mes, lista_feriados=None):
+        &quot;&quot;&quot;
+        Motor 2: Calcula o DSR sobre verbas vari&aacute;veis (HE, comiss&otilde;es, adicionais).
+        &quot;&quot;&quot;
+        dias_info = self.contar_dias_mes(ano, mes, lista_feriados)
+        verba = Decimal(str(valor_verba_mes))
+        
+        dias_uteis = dias_info[&quot;dias_uteis&quot;]
+        domingos_feriados = dias_info[&quot;total_descanso&quot;]
+        
+        if dias_uteis == 0:
+            return {&quot;erro&quot;: &quot;M&ecirc;s sem dias &uacute;teis.&quot;}
+        
+        # F&oacute;rmula: (Verba / Dias &Uacute;teis) &times; Domingos/Feriados
+        media_diaria = verba / Decimal(str(dias_uteis))
+        dsr_valor = media_diaria * Decimal(str(domingos_feriados))
+        
+        return {
+            &quot;valor_verba&quot;: float(verba),
+            &quot;dias_uteis&quot;: dias_uteis,
+            &quot;domingos_feriados&quot;: domingos_feriados,
+            &quot;media_diaria&quot;: float(media_diaria.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;dsr_valor&quot;: float(dsr_valor.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)),
+            &quot;formula&quot;: f&quot;({verba} / {dias_uteis}) &times; {domingos_feriados}&quot;
+        }
+    
+    def calcular_dsr_em_dobro(self, salario_base, horas_trabalhadas_descanso, divisor=None):
+        &quot;&quot;&quot;
+        Motor 3: Calcula o DSR em dobro (S&uacute;mula 146 TST) quando o empregado
+        trabalha no descanso sem folga compensat&oacute;ria.
+        &quot;&quot;&quot;
+        salario = Decimal(str(salario_base))
+        horas = Decimal(str(horas_trabalhadas_descanso))
+        
+        if divisor is None:
+            divisor = self.divisor_44h
+        
+        valor_hora = salario / Decimal(str(divisor))
+        valor_hora_dobro = valor_hora * Decimal(&#39;2&#39;)
+        dsr_dobro = valor_hora_dobro * horas
+        
+        return {
+            &quot;salario_base&quot;: float(salario),
+            &quot;horas_trabalhadas&quot;: float(horas),
+            &quot;valor_hora_normal&quot;: float(valor_hora.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;valor_hora_dobro&quot;: float(valor_hora_dobro.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;dsr_em_dobro&quot;: float(dsr_dobro.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)),
+            &quot;rubrica_sugerida&quot;: &quot;DSR_EM_DOBRO_S&Uacute;MULA_146_TST&quot;,
+            &quot;fundamento&quot;: &quot;S&uacute;mula 146 TST + Art. 9&ordm;, Lei 605/49&quot;
+        }
+    
+    def processar_folha_completa_rsr(self, salario_base, faltas_injustificadas, 
+                                     valor_he_mes, valor_comissao_mes, 
+                                     horas_trabalhadas_domingo, ano, mes, 
+                                     lista_feriados=None, divisor=None):
+        &quot;&quot;&quot;
+        Processa todos os c&aacute;lculos de RSR/DSR em uma &uacute;nica chamada.
+        &quot;&quot;&quot;
+        resultados = {}
+        
+        # 1. Perda do RSR por faltas
+        resultados[&quot;perda_rsr&quot;] = self.calcular_perda_rsr_por_faltas(
+            salario_base, faltas_injustificadas, ano, mes, divisor
+        )
+        
+        # 2. DSR sobre HE
+        if valor_he_mes &gt; 0:
+            resultados[&quot;dsr_he&quot;] = self.calcular_dsr_sobre_verba_variavel(
+                valor_he_mes, ano, mes, lista_feriados
+            )
+        
+        # 3. DSR sobre comiss&otilde;es
+        if valor_comissao_mes &gt; 0:
+            resultados[&quot;dsr_comissao&quot;] = self.calcular_dsr_sobre_verba_variavel(
+                valor_comissao_mes, ano, mes, lista_feriados
+            )
+        
+        # 4. DSR em dobro (se trabalhou no domingo)
+        if horas_trabalhadas_domingo &gt; 0:
+            resultados[&quot;dsr_dobro&quot;] = self.calcular_dsr_em_dobro(
+                salario_base, horas_trabalhadas_domingo, divisor
+            )
+        
+        # 5. Consolidar totais
+        total_dsr_adicional = Decimal(&#39;0&#39;)
+        if &quot;dsr_he&quot; in resultados:
+            total_dsr_adicional += Decimal(str(resultados[&quot;dsr_he&quot;][&quot;dsr_valor&quot;]))
+        if &quot;dsr_comissao&quot; in resultados:
+            total_dsr_adicional += Decimal(str(resultados[&quot;dsr_comissao&quot;][&quot;dsr_valor&quot;]))
+        if &quot;dsr_dobro&quot; in resultados:
+            total_dsr_adicional += Decimal(str(resultados[&quot;dsr_dobro&quot;][&quot;dsr_em_dobro&quot;]))
+        
+        resultados[&quot;resumo&quot;] = {
+            &quot;total_dsr_adicional&quot;: float(total_dsr_adicional.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;desconto_rsr&quot;: float(Decimal(str(resultados[&quot;perda_rsr&quot;][&quot;perda_rsr&quot;]))),
+            &quot;saldo_liquido_rsr&quot;: float((total_dsr_adicional - Decimal(str(resultados[&quot;perda_rsr&quot;][&quot;perda_rsr&quot;]))).quantize(Decimal(&#39;0.01&#39;)))
+        }
+        
+        return resultados
+
+# --- TESTES DO MOTOR COMPLETO ---
+calc = CalculadoraRSR()
+
+print(&quot;=&quot; * 70)
+print(&quot;EXEMPLO COMPLETO: FOLHA DE PAGAMENTO COM RSR/DSR&quot;)
+print(&quot;=&quot; * 70)
+
+resultado = calc.processar_folha_completa_rsr(
+    salario_base=2200.00,
+    faltas_injustificadas=2,
+    valor_he_mes=300.00,
+    valor_comissao_mes=500.00,
+    horas_trabalhadas_domingo=8,
+    ano=2026,
+    mes=6
+)
+
+print(&quot;\n1. PERDA DO RSR POR FALTAS:&quot;)
+p = resultado[&quot;perda_rsr&quot;]
+print(f&quot;   Faltas: {p[&#39;faltas_injustificadas&#39;]}&quot;)
+print(f&quot;   Perda: R$ {p[&#39;perda_rsr&#39;]:.2f} ({100 - p[&#39;percentual_receber&#39;]:.1f}% do RSR)&quot;)
+print(f&quot;   RSR L&iacute;quido: R$ {p[&#39;rsr_liquido&#39;]:.2f}&quot;)
+
+if &quot;dsr_he&quot; in resultado:
+    print(&quot;\n2. DSR SOBRE HORAS EXTRAS:&quot;)
+    h = resultado[&quot;dsr_he&quot;]
+    print(f&quot;   Total HE: R$ {h[&#39;valor_verba&#39;]:.2f}&quot;)
+    print(f&quot;   DSR sobre HE: R$ {h[&#39;dsr_valor&#39;]:.2f}&quot;)
+    print(f&quot;   F&oacute;rmula: {h[&#39;formula&#39;]}&quot;)
+
+if &quot;dsr_comissao&quot; in resultado:
+    print(&quot;\n3. DSR SOBRE COMISS&Otilde;ES:&quot;)
+    c = resultado[&quot;dsr_comissao&quot;]
+    print(f&quot;   Total Comiss&otilde;es: R$ {c[&#39;valor_verba&#39;]:.2f}&quot;)
+    print(f&quot;   DSR sobre Comiss&otilde;es: R$ {c[&#39;dsr_valor&#39;]:.2f}&quot;)
+    print(f&quot;   F&oacute;rmula: {c[&#39;formula&#39;]}&quot;)
+
+if &quot;dsr_dobro&quot; in resultado:
+    print(&quot;\n4. DSR EM DOBRO (Trabalho em Domingo):&quot;)
+    d = resultado[&quot;dsr_dobro&quot;]
+    print(f&quot;   Horas trabalhadas no domingo: {d[&#39;horas_trabalhadas&#39;]}h&quot;)
+    print(f&quot;   DSR em dobro: R$ {d[&#39;dsr_em_dobro&#39;]:.2f}&quot;)
+    print(f&quot;   Fundamento: {d[&#39;fundamento&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 70)
+print(&quot;RESUMO CONSOLIDADO:&quot;)
+print(&quot;=&quot; * 70)
+r = resultado[&quot;resumo&quot;]
+print(f&quot;Total de DSR Adicional (HE + Comiss&otilde;es + Dobro): R$ {r[&#39;total_dsr_adicional&#39;]:.2f}&quot;)
+print(f&quot;Desconto de RSR por Faltas: R$ {r[&#39;desconto_rsr&#39;]:.2f}&quot;)
+print(f&quot;SALDO L&Iacute;QUIDO DE RSR/DSR NA FOLHA: R$ {r[&#39;saldo_liquido_rsr&#39;]:.2f}&quot;)</code></pre>
+		<h3>
+			&nbsp;</h3>
+		<p>
+			sssss</p>
+		<p>
+			Para que o seu ERP seja robusto e conquiste os escrit&oacute;rios de contabilidade, o motor de c&aacute;lculo do DSR deve contemplar as seguintes regras de neg&oacute;cio inegoci&aacute;veis:</p>
+		<ol>
+			<li>
+				<strong>Calend&aacute;rio Din&acirc;mico:</strong> O sistema deve permitir o cadastro de feriados municipais e estaduais, pois eles impactam diretamente o divisor do DSR (n&uacute;mero de dias &uacute;teis) e o multiplicador (n&uacute;mero de repousos).</li>
+			<li>
+				<strong>Motor de Reflexos Autom&aacute;ticos:</strong> Ao lan&ccedil;ar uma Hora Extra, o sistema deve automaticamente calcular o DSR sobre essa HE, o reflexo dessa HE nas F&eacute;rias, no 13&ordm; e no FGTS. O &quot;efeito cascata&quot; deve ser invis&iacute;vel para o usu&aacute;rio, mas matematicamente perfeito.</li>
+			<li>
+				<strong>Trava de Valida&ccedil;&atilde;o de Escala:</strong> O sistema n&atilde;o deve permitir o fechamento da folha se o empregado trabalhou em um domingo/feriado e n&atilde;o houver registro de &quot;Folga Compensat&oacute;ria&quot; em outra data ou o c&aacute;lculo do &quot;Pagamento em Dobro&quot; (S&uacute;mula 146 TST).</li>
+			<li>
+				<strong>Concilia&ccedil;&atilde;o de Adiantamentos:</strong> Se a empresa paga o &quot;vale&quot; (adiantamento quinzenal), o sistema deve calcular o DSR proporcional &agrave;s vari&aacute;veis da primeira quinzena, garantindo que o adiantamento n&atilde;o seja inferior ao DSR devido sobre as horas extras j&aacute; realizadas.</li>
+		</ol>
+		<p>
+			&nbsp;</p>
+		<h3>
+			2.1 A Pol&ecirc;mica do Mensalista vs. Horista</h3>
+		<p>
+			Para o Departamento Pessoal, este &eacute; um dos pontos de maior diverg&ecirc;ncia doutrin&aacute;ria e jurisprudencial:</p>
+		<ul>
+			<li>
+				<strong>Horistas, Diaristas e Tarefeiros:</strong> A perda do DSR &eacute; pac&iacute;fica e autom&aacute;tica. Se faltar um dia, perde o repouso da semana.</li>
+			<li>
+				<strong>Mensalistas e Quinzenalistas:</strong> Existem duas correntes. A primeira entende que o sal&aacute;rio mensal j&aacute; remunera o m&ecirc;s inteiro (incluindo os repousos), logo, desconta-se apenas o dia da falta. A segunda (mais rigorosa e adotada por muitos escrit&oacute;rios de contabilidade para evitar passivo) entende que a assiduidade &eacute; requisito para todos, devendo-se descontar o dia da falta <strong>e</strong> o DSR correspondente.</li>
+		</ul>
+		<blockquote>
+			<strong>Recomenda&ccedil;&atilde;o para o ERP SaaS:</strong> O sistema deve possuir um par&acirc;metro de &quot;Pol&iacute;tica de Desconto de DSR para Mensalistas&quot;</blockquote>
+		<ul style="margin-left: 40px;">
+			<li>
+				Op&ccedil;&atilde;o A: Desconto apenas do dia;</li>
+			<li>
+				Op&ccedil;&atilde;o B: Desconto do dia + DSR;</li>
+		</ul>
+		<blockquote>
+			O contador deve configurar isso com base na Conven&ccedil;&atilde;o Coletiva da categoria (CCT) ou no entendimento jur&iacute;dico do escrit&oacute;rio, mitigando o risco de &quot;altera&ccedil;&atilde;o contratual lesiva&quot; (Art. 468 da CLT) caso a empresa mude a regra unilateralmente.</blockquote>
+		<blockquote>
+			&nbsp;</blockquote>
+		<blockquote style="margin-left: 160px;">
+			&nbsp;</blockquote>
+		<h3>
+			7.4 F&oacute;rmula de Integra&ccedil;&atilde;o (S&uacute;mula 172, TST)</h3>
+		<p>
+			O RSR deve ser calculado sobre as horas extras habituais, integrando a base de c&aacute;lculo de f&eacute;rias, 13&ordm; sal&aacute;rio, FGTS e aviso pr&eacute;vio.</p>
+		<pre>
+<code># Exemplo conceitual de c&aacute;lculo do RSR sobre horas extras
+
+def calcular_rsr_horas_extras(salario_base, dias_trabalhados, horas_extras_mes, divisor_mensal=220):
+    &quot;&quot;&quot;
+    Calcula o valor do RSR incidente sobre horas extras habituais.
+    F&oacute;rmula: (valor das horas extras / dias &uacute;teis do m&ecirc;s) x dias de descanso
+    &quot;&quot;&quot;
+    # Valor da hora normal
+    hora_normal = salario_base / divisor_mensal
+    # Valor das horas extras (considerando adicional de 50%)
+    valor_horas_extras = horas_extras_mes * hora_normal * 1.5
+    # Dias &uacute;teis m&eacute;dios no m&ecirc;s (considerando 6 dias/semana)
+    dias_uteis_medios = 26
+    # Valor do RSR sobre horas extras
+    rsr_sobre_he = (valor_horas_extras / dias_uteis_medios) * 4  # 4 domingos m&eacute;dios por m&ecirc;s
+    return rsr_sobre_he</code></pre>
+		<h2>
+			7. Requisitos para o Motor de C&aacute;lculo do ERP Cont&aacute;bil SaaS</h2>
+		<p>
+			Para que o seu ERP seja robusto e conquiste os escrit&oacute;rios de contabilidade, o motor de c&aacute;lculo do DSR deve contemplar as seguintes regras de neg&oacute;cio inegoci&aacute;veis:</p>
+		<ol>
+			<li>
+				<strong>Calend&aacute;rio Din&acirc;mico:</strong> O sistema deve permitir o cadastro de feriados municipais e estaduais, pois eles impactam diretamente o divisor do DSR (n&uacute;mero de dias &uacute;teis) e o multiplicador (n&uacute;mero de repousos).</li>
+			<li>
+				<strong>Motor de Reflexos Autom&aacute;ticos:</strong> Ao lan&ccedil;ar uma Hora Extra, o sistema deve automaticamente calcular o DSR sobre essa HE, o reflexo dessa HE nas F&eacute;rias, no 13&ordm; e no FGTS. O &quot;efeito cascata&quot; deve ser invis&iacute;vel para o usu&aacute;rio, mas matematicamente perfeito.</li>
+			<li>
+				<strong>Trava de Valida&ccedil;&atilde;o de Escala:</strong> O sistema n&atilde;o deve permitir o fechamento da folha se o empregado trabalhou em um domingo/feriado e n&atilde;o houver registro de &quot;Folga Compensat&oacute;ria&quot; em outra data ou o c&aacute;lculo do &quot;Pagamento em Dobro&quot; (S&uacute;mula 146 TST).</li>
+			<li>
+				<strong>Concilia&ccedil;&atilde;o de Adiantamentos:</strong> Se a empresa paga o &quot;vale&quot; (adiantamento quinzenal), o sistema deve calcular o DSR proporcional &agrave;s vari&aacute;veis da primeira quinzena, garantindo que o adiantamento n&atilde;o seja inferior ao DSR devido sobre as horas extras j&aacute; realizadas.</li>
+		</ol>
+	
+
+</div>
+
+{% endblock titudos %}

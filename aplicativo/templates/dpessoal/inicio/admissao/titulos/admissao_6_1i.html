@@ -1,0 +1,645 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_6_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_6_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_6_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_6_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+	<body>
+		<h1>
+			Exame M&eacute;dico Admissional (NR-07 + CLT Art. 168):</h1>
+		<h4>
+			ASO, Exames Complementares, Proibi&ccedil;&otilde;es Discriminat&oacute;rias, eSocial S-2220 e Motor de Compliance para ERP SaaS</h4>
+		
+			<p>
+				O exame m&eacute;dico admissional &eacute; a <strong>primeira linha de defesa</strong> contra passivos trabalhistas e previdenci&aacute;rios. A aus&ecirc;ncia ou irregularidade do Atestado de Sa&uacute;de Ocupacional (ASO) admissional gera presun&ccedil;&atilde;o de que o trabalhador ingressou saud&aacute;vel na empresa, transferindo para o empregador o &ocirc;nus de provar que doen&ccedil;as futuras n&atilde;o foram ocupacionais.</p>
+			<p>
+				Um erro aqui pode gerar multas de at&eacute; R$ 6.813,18 por trabalhador, al&eacute;m de a&ccedil;&otilde;es regressivas do INSS e condena&ccedil;&otilde;es por danos morais coletivos.</p>
+		
+		<h2>
+			1. Conceito e Base Legal</h2>
+		<h3>
+			1.1. O que &eacute; o Exame M&eacute;dico Admissional?</h3>
+		<p>
+			O exame m&eacute;dico admissional &eacute; uma avalia&ccedil;&atilde;o cl&iacute;nica obrigat&oacute;ria realizada <strong>antes do in&iacute;cio das atividades</strong> do trabalhador, com o objetivo de verificar sua aptid&atilde;o para exercer a fun&ccedil;&atilde;o pretendida, sem riscos &agrave; sua pr&oacute;pria sa&uacute;de ou &agrave; de terceiros. &Eacute; parte integrante do <strong>PCMSO (Programa de Controle M&eacute;dico de Sa&uacute;de Ocupacional)</strong>, previsto na <strong>NR-07</strong>.</p>
+		<h3>
+			1.2. Fundamenta&ccedil;&atilde;o Legal Consolidada</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Art. 168, I e &sect;1&ordm; a &sect;5&ordm;</td>
+					<td>
+						Obrigatoriedade do exame admissional; emiss&atilde;o do ASO; responsabilidade do empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>NR-07 (atualizada pela Portaria SEPRT n&ordm; 6.734/2020)</strong></td>
+					<td>
+						Item 7.5 (exame admissional) e 7.5.6 (prazo)</td>
+					<td>
+						Regulamenta o PCMSO; define exames cl&iacute;nicos e complementares obrigat&oacute;rios.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 9.799/1999</strong></td>
+					<td>
+						Art. 373-A, IV, CLT</td>
+					<td>
+						Pro&iacute;be exame de gravidez para fins admissionais.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 9.029/1995</strong></td>
+					<td>
+						Art. 2&ordm;</td>
+					<td>
+						Pro&iacute;be exames discriminat&oacute;rios (HIV, esteriliza&ccedil;&atilde;o, etc.).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria n&ordm; 1.246/2010 (MS)</strong></td>
+					<td>
+						Art. 2&ordm;</td>
+					<td>
+						Pro&iacute;be exig&ecirc;ncia de teste de HIV em exames admissionais.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 13.467/2017 (Reforma Trabalhista)</strong></td>
+					<td>
+						Art. 168, &sect;4&ordm;, CLT</td>
+					<td>
+						Dispensa de exame admissional se o &uacute;ltimo exame peri&oacute;dico foi realizado h&aacute; menos de 135 dias (risco 1-2) ou 90 dias (risco 3-4).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Decreto n&ordm; 3.048/1999</strong></td>
+					<td>
+						Art. 298-A</td>
+					<td>
+						Comunica&ccedil;&atilde;o de Acidente de Trabalho (CAT) e nexos causais.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 8.213/1991</strong></td>
+					<td>
+						Art. 21 e 120</td>
+					<td>
+						A&ccedil;&atilde;o regressiva do INSS em caso de acidente/doen&ccedil;a ocupacional.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Finalidade do Exame Admissional</h2>
+		<h3>
+			2.1. Para o Trabalhador</h3>
+		<ul>
+			<li>
+				<strong>Aptid&atilde;o funcional:</strong> Garante que est&aacute; clinicamente apto para as atividades da fun&ccedil;&atilde;o.</li>
+			<li>
+				<strong>Preven&ccedil;&atilde;o:</strong> Evita agravamento de condi&ccedil;&otilde;es pr&eacute;-existentes incompat&iacute;veis com os riscos ocupacionais.</li>
+			<li>
+				<strong>Linha de base:</strong> Estabelece o estado de sa&uacute;de no momento da admiss&atilde;o, protegendo o trabalhador em caso de futuras doen&ccedil;as ocupacionais (prova de que a doen&ccedil;a foi adquirida na empresa).</li>
+		</ul>
+		<h3>
+			2.2. Para o Empregador</h3>
+		<ul>
+			<li>
+				<strong>Seguran&ccedil;a jur&iacute;dica:</strong> Documenta o estado de sa&uacute;de do trabalhador no ingresso, protegendo contra reclama&ccedil;&otilde;es por doen&ccedil;as pr&eacute;-existentes.</li>
+			<li>
+				<strong>Conformidade legal:</strong> Evita multas administrativas do MTE (hoje MTP).</li>
+			<li>
+				<strong>Preven&ccedil;&atilde;o de a&ccedil;&otilde;es regressivas:</strong> O INSS pode acionar a empresa regressivamente se houver doen&ccedil;a ocupacional sem ASO admissional v&aacute;lido.</li>
+			<li>
+				<strong>Redu&ccedil;&atilde;o de absente&iacute;smo:</strong> Identifica trabalhadores com condi&ccedil;&otilde;es incompat&iacute;veis com a fun&ccedil;&atilde;o.</li>
+		</ul>
+		<h2>
+			3. Realiza&ccedil;&atilde;o do Exame e o ASO</h2>
+		<h3>
+			3.1. Quem pode realizar o exame?</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Perfil da Empresa</th>
+					<th>
+						Quem pode realizar o exame admissional?</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Empresa com m&eacute;dico do trabalho pr&oacute;prio</strong></td>
+					<td>
+						M&eacute;dico do trabalho registrado no CRM com especializa&ccedil;&atilde;o em Medicina do Trabalho ou resid&ecirc;ncia na &aacute;rea</td>
+					<td>
+						Art. 168, &sect;2&ordm;, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empresa sem m&eacute;dico pr&oacute;prio (maioria)</strong></td>
+					<td>
+						M&eacute;dico coordenador de PCMSO de empresa contratada (cl&iacute;nica de medicina ocupacional)</td>
+					<td>
+						NR-07, item 7.5.1</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>ME/EPP grau de risco 1-2</strong></td>
+					<td>
+						M&eacute;dico de qualquer especialidade, desde que conhe&ccedil;a os riscos ocupacionais</td>
+					<td>
+						NR-07, item 7.5.1.1 (exce&ccedil;&atilde;o)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empresas desobrigadas de PCMSO organizado</strong></td>
+					<td>
+						M&eacute;dico do trabalho ou m&eacute;dico ocupacional de empresa contratada</td>
+					<td>
+						NR-07, item 7.5.1.2</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			3.2. O Atestado de Sa&uacute;de Ocupacional (ASO)</h3>
+		<p>
+			O ASO &eacute; o documento que formaliza o resultado do exame admissional. Deve conter, obrigatoriamente (NR-07, item 7.5.6):</p>
+		<ul>
+			<li>
+				<strong>Dados do trabalhador:</strong> Nome, RG, CPF, fun&ccedil;&atilde;o, riscos ocupacionais espec&iacute;ficos.</li>
+			<li>
+				<strong>Dados do m&eacute;dico:</strong> Nome, CRM, n&uacute;mero de inscri&ccedil;&atilde;o no CRM e sede.</li>
+			<li>
+				<strong>Exames realizados:</strong> Cl&iacute;nicos e complementares, com datas.</li>
+			<li>
+				<strong>Conclus&atilde;o:</strong> <strong>APTO</strong> ou <strong>INAPTO</strong>.</li>
+			<li>
+				<strong>Data do exame.</strong></li>
+		</ul>
+		
+			<p>
+				<strong>Aten&ccedil;&atilde;o Cr&iacute;tica:</strong> O ASO deve ficar arquivado na empresa (f&iacute;sica ou digitalmente) por, no m&iacute;nimo, <strong>20 anos</strong> ap&oacute;s o desligamento do trabalhador, para fins de comprova&ccedil;&atilde;o em a&ccedil;&otilde;es trabalhistas ou previdenci&aacute;rias (prescri&ccedil;&atilde;o vinten&aacute;ria para acidentes de trabalho - STF, RE 589.998).</p>
+		
+		<h3>
+			3.3. Prazo de Realiza&ccedil;&atilde;o do Exame Admissional</h3>
+		<p>
+			A NR-07 (item 7.5.6.1) estabelece que o exame admissional deve ser realizado <strong>antes do in&iacute;cio das atividades</strong> do trabalhador. Contudo, a Reforma Trabalhista (Lei 13.467/2017) trouxe uma exce&ccedil;&atilde;o importante:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Situa&ccedil;&atilde;o</th>
+					<th>
+						Dispensa do Exame Admissional?</th>
+					<th>
+						Condi&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Trabalhador com exame peri&oacute;dico recente</strong></td>
+					<td>
+						<strong>SIM</strong>, se o &uacute;ltimo exame peri&oacute;dico foi realizado h&aacute;:</td>
+					<td>
+						&bull; At&eacute; <strong>135 dias</strong> (grau de risco 1 e 2)<br />
+						&bull; At&eacute; <strong>90 dias</strong> (grau de risco 3 e 4)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Trabalhador que retorna ap&oacute;s afastamento &gt; 135 dias</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong> - deve fazer exame de retorno ao trabalho</td>
+					<td>
+						Art. 168, II, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Trabalhador novo (sem v&iacute;nculo anterior)</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong> - exame admissional obrigat&oacute;rio</td>
+					<td>
+						Art. 168, I, CLT</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			4. Exames Cl&iacute;nicos e Complementares Obrigat&oacute;rios</h2>
+		<h3>
+			4.1. Exame Cl&iacute;nico (Obrigat&oacute;rio para Todos)</h3>
+		<p>
+			O exame cl&iacute;nico &eacute; a base do ASO e inclui:</p>
+		<ul>
+			<li>
+				<strong>Anamnese ocupacional:</strong> Hist&oacute;rico de doen&ccedil;as, h&aacute;bitos, uso de medicamentos.</li>
+			<li>
+				<strong>Exame f&iacute;sico:</strong> Press&atilde;o arterial, frequ&ecirc;ncia card&iacute;aca, avalia&ccedil;&atilde;o postural, acuidade visual, etc.</li>
+			<li>
+				<strong>Avalia&ccedil;&atilde;o psicol&oacute;gica:</strong> Obrigat&oacute;ria para fun&ccedil;&otilde;es de risco ou que exijam aten&ccedil;&atilde;o constante (ex: operadores de m&aacute;quinas, motoristas, trabalho em altura).</li>
+		</ul>
+		<h3>
+			4.2. Exames Complementares (Conforme Riscos Ocupacionais)</h3>
+		<p>
+			Os exames complementares s&atilde;o definidos com base nos <strong>riscos ocupacionais identificados no PGR (Programa de Gerenciamento de Riscos - NR-01)</strong> e no <strong>grau de risco da atividade (CNAE)</strong>:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Agente de Risco (PGR)</th>
+					<th>
+						Exame Complementar Obrigat&oacute;rio</th>
+					<th>
+						Periodicidade (Admissional)</th>
+					<th>
+						Base Legal (NR-07)</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Ru&iacute;do cont&iacute;nuo ou impactivo</strong></td>
+					<td>
+						Audiometria tonal (via a&eacute;rea e &oacute;ssea)</td>
+					<td>
+						Admissional + a cada 6 meses (ru&iacute;do &gt; 85 dB) ou 12 meses (ru&iacute;do &le; 85 dB)</td>
+					<td>
+						Anexo I, item 2</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Poeiras, fumos, n&eacute;voas</strong></td>
+					<td>
+						Espirometria (prova de fun&ccedil;&atilde;o pulmonar)</td>
+					<td>
+						Admissional + conforme periodicidade do PCMSO</td>
+					<td>
+						Anexo I, item 3</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Chumbo inorg&acirc;nico</strong></td>
+					<td>
+						Hemograma, protoporfirina eritrocit&aacute;ria, plombemia</td>
+					<td>
+						Admissional + semestral</td>
+					<td>
+						Anexo I, item 4</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Benzina</strong></td>
+					<td>
+						Mielograma, hemograma</td>
+					<td>
+						Admissional + trimestral (6 meses ap&oacute;s 3 anos)</td>
+					<td>
+						Anexo I, item 5</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S&iacute;lica livre e cristalizada</strong></td>
+					<td>
+						Raio-X de t&oacute;rax PA + espirometria</td>
+					<td>
+						Admissional + bienal (at&eacute; 45 anos) ou anual (&gt; 45 anos)</td>
+					<td>
+						Anexo I, item 6</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Amianto</strong></td>
+					<td>
+						Raio-X de t&oacute;rax PA + espirometria</td>
+					<td>
+						Admissional + anual</td>
+					<td>
+						Anexo I, item 7</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Trabalho em altura (&gt; 2m)</strong></td>
+					<td>
+						Avalia&ccedil;&atilde;o cl&iacute;nica + exames espec&iacute;ficos (eletrocardiograma, equil&iacute;brio, etc.)</td>
+					<td>
+						Admissional + conforme PCMSO</td>
+					<td>
+						NR-35 + NR-07</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Espa&ccedil;o confinado</strong></td>
+					<td>
+						Avalia&ccedil;&atilde;o cl&iacute;nica + exames espec&iacute;ficos (cardiorrespirat&oacute;rios)</td>
+					<td>
+						Admissional + conforme PCMSO</td>
+					<td>
+						NR-33 + NR-07</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Radia&ccedil;&otilde;es ionizantes</strong></td>
+					<td>
+						Hemograma completo, dosimetria biol&oacute;gica</td>
+					<td>
+						Admissional + anual</td>
+					<td>
+						NR-32 + NR-07</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dirigir ve&iacute;culos</strong></td>
+					<td>
+						Avalia&ccedil;&atilde;o cl&iacute;nica + acuidade visual + audiometria + EEG (se aplic&aacute;vel)</td>
+					<td>
+						Admissional + conforme PCMSO</td>
+					<td>
+						NR-07 + Resolu&ccedil;&atilde;o CONTRAN</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Acima de 45 anos</strong></td>
+					<td>
+						Eletrocardiograma (ECG) + exames cl&iacute;nicos complementares</td>
+					<td>
+						Admissional + anual</td>
+					<td>
+						NR-07, item 7.4.3.1</td>
+				</tr>
+			</tbody>
+		</table>
+		
+			<p>
+				<strong>Aten&ccedil;&atilde;o para o ERP:</strong> O sistema deve cruzar automaticamente os riscos ocupacionais da fun&ccedil;&atilde;o (cadastrados no PGR/eSocial S-2240) com a tabela de exames complementares da NR-07, gerando um checklist autom&aacute;tico de exames obrigat&oacute;rios para cada admiss&atilde;o.</p>
+		
+		<h2>
+			5. Exames Proibidos (Discriminat&oacute;rios)</h2>
+		<h3>
+			5.1. A Lista Negra dos Exames Admissionais</h3>
+		<p>
+			A legisla&ccedil;&atilde;o brasileira pro&iacute;be expressamente a realiza&ccedil;&atilde;o de certos exames no contexto admissional, sob pena de caracteriza&ccedil;&atilde;o de pr&aacute;tica discriminat&oacute;ria:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Exame Proibido</th>
+					<th>
+						Base Legal</th>
+					<th>
+						Consequ&ecirc;ncia Jur&iacute;dica</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Teste de gravidez</strong></td>
+					<td>
+						Art. 373-A, IV, CLT (Lei 9.799/1999)</td>
+					<td>
+						Multa de 10x o maior sal&aacute;rio do servi&ccedil;o, dobrada em reincid&ecirc;ncia; nulidade do ato; dano moral</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Teste de esteriliza&ccedil;&atilde;o</strong></td>
+					<td>
+						Art. 373-A, IV, CLT</td>
+					<td>
+						Mesmas penalidades do teste de gravidez</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Teste de HIV</strong></td>
+					<td>
+						Lei 9.029/1995, Art. 2&ordm; + Portaria MS 1.246/2010</td>
+					<td>
+						Nulidade do ato; dano moral; indeniza&ccedil;&atilde;o; multa administrativa</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Exame de DNA (paternidade)</strong></td>
+					<td>
+						Lei 9.029/1995 (analogia)</td>
+					<td>
+						Dano moral; nulidade da admiss&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Teste de tipagem sangu&iacute;nea (sem justificativa ocupacional)</strong></td>
+					<td>
+						Lei 9.029/1995 (analogia)</td>
+					<td>
+						Dano moral se n&atilde;o houver justificativa t&eacute;cnica</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Exame toxicol&oacute;gico (sem previs&atilde;o legal ou norma coletiva)</strong></td>
+					<td>
+						Lei 9.029/1995 (analogia)</td>
+					<td>
+						Dano moral; salvo fun&ccedil;&otilde;es regulamentadas (motoristas profissionais - Lei 13.103/2015)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.2. Exce&ccedil;&otilde;es Leg&iacute;timas (Quando o Exame &eacute; Permitido)</h3>
+		<ul>
+			<li>
+				<strong>Teste toxicol&oacute;gico:</strong> Obrigat&oacute;rio para motoristas profissionais (caminhoneiros, motoristas de &ocirc;nibus, taxistas) conforme Lei 13.103/2015.</li>
+			<li>
+				<strong>Tipagem sangu&iacute;nea:</strong> Permitida para profissionais de sa&uacute;de que atuam em bancos de sangue ou servi&ccedil;os hemoter&aacute;picos.</li>
+			<li>
+				<strong>Exames ginecol&oacute;gicos:</strong> Permitidos quando h&aacute; justificativa t&eacute;cnica (exposi&ccedil;&atilde;o a agentes teratog&ecirc;nicos comprovados no PGR), mas NUNCA para verificar gravidez.</li>
+		</ul>
+		<h2>
+			6. Custos e Responsabilidades</h2>
+		<h3>
+			6.1. Quem paga o exame?</h3>
+		<p>
+			O <strong>custo do exame admissional &eacute; integralmente do empregador</strong> (Art. 168, &sect;1&ordm;, CLT), incluindo:</p>
+		<ul>
+			<li>
+				<strong>Honor&aacute;rios m&eacute;dicos:</strong> Valor da consulta com o m&eacute;dico do trabalho.</li>
+			<li>
+				<strong>Exames complementares:</strong> Audiometria, espirometria, hemograma, raio-X, etc.</li>
+			<li>
+				<strong>Deslocamento:</strong> Se o exame for realizado em local diverso do trabalho, o custo do transporte &eacute; do empregador.</li>
+			<li>
+				<strong>Tempo despendido:</strong> O tempo de realiza&ccedil;&atilde;o do exame &eacute; considerado tempo &agrave; disposi&ccedil;&atilde;o do empregador (Art. 4&ordm;, CLT).</li>
+		</ul>
+		<h3>
+			6.2. Veda&ccedil;&otilde;es</h3>
+		<ul>
+			<li>
+				<strong>N&atilde;o pode descontar do sal&aacute;rio</strong> do trabalhador qualquer valor referente ao exame.</li>
+			<li>
+				<strong>N&atilde;o pode exigir que o trabalhador pague diretamente</strong> &agrave; cl&iacute;nica e depois solicite reembolso (salvo pol&iacute;tica interna de reembolso, que deve ser clara e documentada).</li>
+			<li>
+				<strong>N&atilde;o pode transferir o custo</strong> para o trabalhador sob qualquer pretexto.</li>
+		</ul>
+		<h2>
+			11. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CLT (Art. 168 e &sect;&sect;):</strong> Obrigatoriedade dos exames m&eacute;dicos ocupacionais.</li>
+			<li>
+				<strong>NR-07 (Portaria SEPRT 6.734/2020):</strong> Programa de Controle M&eacute;dico de Sa&uacute;de Ocupacional (PCMSO).</li>
+			<li>
+				<strong>NR-01 (Portaria 6.734/2020):</strong> Programa de Gerenciamento de Riscos (PGR).</li>
+			<li>
+				<strong>Lei n&ordm; 9.799/1999:</strong> Pro&iacute;be exame de gravidez para fins admissionais.</li>
+			<li>
+				<strong>Lei n&ordm; 9.029/1995:</strong> Pro&iacute;be pr&aacute;ticas discriminat&oacute;rias para admiss&atilde;o.</li>
+			<li>
+				<strong>Portaria MS n&ordm; 1.246/2010:</strong> Pro&iacute;be teste de HIV em exames admissionais.</li>
+			<li>
+				<strong>Lei n&ordm; 13.467/2017 (Reforma Trabalhista):</strong> Dispensa do admissional se peri&oacute;dico recente.</li>
+			<li>
+				<strong>Lei n&ordm; 13.103/2015:</strong> Exame toxicol&oacute;gico para motoristas profissionais.</li>
+			<li>
+				<strong>Lei n&ordm; 8.213/1991 (Art. 120):</strong> A&ccedil;&atilde;o regressiva do INSS em caso de doen&ccedil;a ocupacional.</li>
+			<li>
+				<strong>STF - RE 589.998:</strong> Prescri&ccedil;&atilde;o vinten&aacute;ria para a&ccedil;&otilde;es de acidente de trabalho.</li>
+		</ul>
+		<h2>
+			12. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						CLT (Art. 168)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+				<tr>
+					<td>
+						NR-07 (Atualizada 2020)</td>
+					<td>
+						https://enit.trabalho.gov.br/portal/index.php/legislacao/item/1334-nr-07-pcsmo</td>
+				</tr>
+				<tr>
+					<td>
+						NR-01 (PGR)</td>
+					<td>
+						https://enit.trabalho.gov.br/portal/index.php/legislacao/item/1333-nr-01-disposicoes-gerais</td>
+				</tr>
+				<tr>
+					<td>
+						Lei 9.799/1999 (Direitos da Mulher)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/LEIS/L9799.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Lei 9.029/1995 (Pr&aacute;ticas Discriminat&oacute;rias)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/LEIS/L9029.htm</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Evento S-2220</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			13. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		
+			<p>
+				O exame m&eacute;dico admissional &eacute; muito mais do que uma formalidade burocr&aacute;tica: &eacute; a <strong>pedra fundamental da gest&atilde;o de SST</strong> e a principal defesa contra passivos trabalhistas, previdenci&aacute;rios e c&iacute;veis. A aus&ecirc;ncia ou irregularidade do ASO admissional exp&otilde;e a empresa a um triplo risco:</p>
+			<ol>
+				<li>
+					<strong>Multas administrativas</strong> do Minist&eacute;rio do Trabalho (R$ 2.134 a R$ 6.813 por trabalhador)</li>
+				<li>
+					<strong>A&ccedil;&atilde;o regressiva do INSS</strong> em caso de doen&ccedil;a ocupacional (a empresa paga tudo de volta)</li>
+				<li>
+					<strong>A&ccedil;&atilde;o civil p&uacute;blica do MPT</strong> por dano moral coletivo (valores milion&aacute;rios)</li>
+			</ol>
+		
+		<h2>
+			14. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>ASO (Atestado de Sa&uacute;de Ocupacional):&nbsp;</strong>Documento que formaliza o resultado do exame m&eacute;dico ocupacional, indicando se o trabalhador est&aacute; APTO ou INAPTO para a fun&ccedil;&atilde;o.</dt>
+			<dt>
+				<strong>PCMSO (Programa de Controle M&eacute;dico de Sa&uacute;de Ocupacional):</strong>Programa obrigat&oacute;rio que define os exames m&eacute;dicos a serem realizados (admissional, peri&oacute;dico, retorno, mudan&ccedil;a de fun&ccedil;&atilde;o e demissional).</dt>
+			<dt>
+				<strong>PGR (Programa de Gerenciamento de Riscos):&nbsp;</strong>Programa que identifica os riscos ocupacionais (NR-01), servindo de base para o PCMSO.</dt>
+			<dt>
+				<strong>Exame Admissional:&nbsp;</strong>Exame realizado antes do in&iacute;cio das atividades do trabalhador, para verificar sua aptid&atilde;o.</dt>
+			<dt>
+				<strong>Exame Peri&oacute;dico:&nbsp;</strong>Exame realizado em intervalos regulares (geralmente anuais) para monitorar a sa&uacute;de do trabalhador.</dt>
+			<dt>
+				<strong>Exame de Retorno ao Trabalho:&nbsp;</strong>Exame realizado ap&oacute;s afastamento superior a 30 dias (INSS, licen&ccedil;a-maternidade, etc.).</dt>
+			<dt>
+				<strong>Exame de Mudan&ccedil;a de Fun&ccedil;&atilde;o:&nbsp;</strong>Exame realizado quando o trabalhador muda de fun&ccedil;&atilde;o e h&aacute; altera&ccedil;&atilde;o de riscos ocupacionais.</dt>
+			<dt>
+				<strong>Exame Demissional:&nbsp;</strong>Exame realizado no desligamento do trabalhador, para verificar seu estado de sa&uacute;de ao sair da empresa.</dt>
+			<dt>
+				<strong>M&eacute;dico do Trabalho:&nbsp;</strong>M&eacute;dico com especializa&ccedil;&atilde;o em Medicina do Trabalho (resid&ecirc;ncia ou prova de t&iacute;tulo), respons&aacute;vel pelos exames ocupacionais.</dt>
+			<dt>
+				<strong>CRM (Conselho Regional de Medicina):&nbsp;</strong>&Oacute;rg&atilde;o que regulamenta e fiscaliza o exerc&iacute;cio da medicina. Todo m&eacute;dico deve ter registro ativo no CRM.</dt>
+			<dt>
+				<strong>RQE (Registro de Qualifica&ccedil;&atilde;o de Especialista):&nbsp;</strong>Registro que comprova a especializa&ccedil;&atilde;o do m&eacute;dico em uma &aacute;rea (ex: Medicina do Trabalho).</dt>
+			<dt>
+				<strong>A&ccedil;&atilde;o Regressiva do INSS:&nbsp;</strong>A&ccedil;&atilde;o judicial em que o INSS busca reembolsar os benef&iacute;cios pagos ao trabalhador acidentado/doente, cobrando da empresa respons&aacute;vel.</dt>
+			<dt>
+				<strong>Dano Moral Coletivo:&nbsp;</strong>Indeniza&ccedil;&atilde;o devida a toda uma categoria de trabalhadores quando a empresa pratica viola&ccedil;&otilde;es sistem&aacute;ticas de direitos (ex: aus&ecirc;ncia generalizada de ASOs).</dt>
+			<dt>
+				<strong>Evento S-2220 (eSocial):&nbsp;</strong>Evento do eSocial que transmite informa&ccedil;&otilde;es sobre o monitoramento da sa&uacute;de do trabalhador (ASOs e exames).</dt>
+			<dt>
+				<strong>Prescri&ccedil;&atilde;o Vinten&aacute;ria:&nbsp;</strong>Prazo de 20 anos para ajuizamento de a&ccedil;&otilde;es relacionadas a acidente de trabalho (STF - RE 589.998).</dt>
+			<dt>
+				<strong>CAT (Comunica&ccedil;&atilde;o de Acidente de Trabalho):&nbsp;</strong>Documento que comunica ao INSS a ocorr&ecirc;ncia de acidente de trabalho ou doen&ccedil;a ocupacional.</dt>
+			<dt>
+				<strong>Nexo Causal/T&eacute;cnico Epidemiol&oacute;gico (NTEP):&nbsp;</strong>V&iacute;nculo entre a doen&ccedil;a do trabalhador e a atividade exercida na empresa. O NTEP &eacute; presumido com base no CNAE.</dt>
+		</dl>
+		<h2>
+			15. Conclus&atilde;o</h2>
+		<p>
+			O exame m&eacute;dico admissional &eacute; a primeira e mais importante barreira contra passivos trabalhistas, previdenci&aacute;rios e c&iacute;veis relacionados &agrave; sa&uacute;de do trabalhador. Sua correta implementa&ccedil;&atilde;o n&atilde;o &eacute; apenas uma obriga&ccedil;&atilde;o legal, mas uma estrat&eacute;gia de gest&atilde;o de riscos que protege a empresa, o trabalhador e a sociedade.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar a gest&atilde;o de exames admissionais significa:</p>
+		
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas de qualquer porte, a parametriza&ccedil;&atilde;o do motor de exames admissionais no ERP SaaS &eacute; um dos investimentos de maior retorno.</p>
+			<p>
+				Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</p>
+		
+	
+
+</div>
+
+{% endblock titudos %}

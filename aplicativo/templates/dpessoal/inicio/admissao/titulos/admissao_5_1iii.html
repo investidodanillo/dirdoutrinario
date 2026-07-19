@@ -1,0 +1,257 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>Solicita&ccedil;&atilde;o de Vale-Transporte (Lei n&ordm; 7.418/85):</h1>
+		<h4>Regras de Desconto (6%), Ren&uacute;ncia Formal, Veda&ccedil;&atilde;o de Substitui&ccedil;&atilde;o em Dinheiro e Motor de Gest&atilde;o para ERP SaaSs</h4>
+	<hr />
+	  <li><a class="nav-link" href="{% url 'dp:admissao_5_1doc1' %}">Opção E Autorização De Desconto De Vale-Transporte</a></li>
+	<li><a class="nav-link" href="{% url 'dp:admissao_5_1doc2' %}">RECIBO DE ENTREGA E TERMO DE RESPONSABILIDADE - CARTÃO VALE-TRANSPORTE</a></li>
+
+      <hr />
+			O escrit&oacute;rio que domina a gest&atilde;o do VT no ERP entrega ao cliente n&atilde;o apenas conformidade legal, mas tamb&eacute;m <strong>otimiza&ccedil;&atilde;o financeira</strong> (evitando pagamentos indevidos) e <strong>prote&ccedil;&atilde;o contra autua&ccedil;&otilde;es trabalhistas e previdenci&aacute;rias</strong>.</p>
+		<h2>
+			Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Aus&ecirc;ncia de formul&aacute;rio de solicita&ccedil;&atilde;o/ren&uacute;ncia</strong></td>
+					<td>
+						Exigir upload do formul&aacute;rio assinado antes de cadastrar o empregado na folha.</td>
+					<td>
+						Presun&ccedil;&atilde;o de n&atilde;o oferta; condena&ccedil;&atilde;o ao pagamento retroativo.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desconto superior a 6%</strong></td>
+					<td>
+						Trava sist&ecirc;mica: desconto m&aacute;ximo = sal&aacute;rio b&aacute;sico &times; 6%.</td>
+					<td>
+						Devolu&ccedil;&atilde;o em dobro do valor excedente (Art. 462, CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desconto sobre remunera&ccedil;&atilde;o total (n&atilde;o sal&aacute;rio b&aacute;sico)</strong></td>
+					<td>
+						Parametrizar c&aacute;lculo: aplicar 6% <strong>apenas sobre o sal&aacute;rio-base</strong>, excluindo HE, adicionais, comiss&otilde;es.</td>
+					<td>
+						Desconto ilegal; a&ccedil;&atilde;o trabalhista por diferen&ccedil;as.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Substitui&ccedil;&atilde;o por vale-combust&iacute;vel ou dinheiro</strong></td>
+					<td>
+						Bloquear qualquer rubrica de &quot;VT em dinheiro&quot; ou &quot;VT combust&iacute;vel&quot; na folha.</td>
+					<td>
+						Nulidade; integra&ccedil;&atilde;o salarial; reflexos em f&eacute;rias, 13&ordm;, FGTS, IRRF.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desconto maior que o custo real</strong></td>
+					<td>
+						Se custo &lt; 6%, limitar desconto ao custo real das passagens.</td>
+					<td>
+						Desconto indevido; devolu&ccedil;&atilde;o ao empregado.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Renova&ccedil;&atilde;o anual n&atilde;o realizada</strong></td>
+					<td>
+						Alerta autom&aacute;tico 30 dias antes do vencimento (anual).</td>
+					<td>
+						Perda da validade da declara&ccedil;&atilde;o; risco de questionamento judicial.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Mudan&ccedil;a de endere&ccedil;o n&atilde;o comunicada</strong></td>
+					<td>
+						Obrigat&oacute;rio novo formul&aacute;rio quando o empregado alterar endere&ccedil;o no cadastro.</td>
+					<td>
+						Fornecimento incorreto; autua&ccedil;&atilde;o do MTE.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Teletrabalho recebendo VT</strong></td>
+					<td>
+						Suspender VT nos dias de teletrabalho (n&atilde;o h&aacute; deslocamento).</td>
+					<td>
+						Pagamento indevido; poss&iacute;vel justa causa por uso indevido.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aus&ecirc;ncia de arquivamento (5 anos)</strong></td>
+					<td>
+						Armazenar formul&aacute;rio digital com log de auditoria e backup por 5 anos.</td>
+					<td>
+						Invers&atilde;o do &ocirc;nus da prova; perda da a&ccedil;&atilde;o trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>eSocial com rubrica incorreta</strong></td>
+					<td>
+						Usar rubrica espec&iacute;fica de VT no S-1200 (c&oacute;digo 1601 ou similar).</td>
+					<td>
+						Rejei&ccedil;&atilde;o do evento; inconsist&ecirc;ncia na DCTFWeb.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			Para o ERP SaaS, recomenda-se:</h2>
+		<ol>
+			<li>
+				<strong>C&aacute;lculo preciso:</strong> Aplicar 6% <strong>apenas sobre o sal&aacute;rio-base</strong>, limitando o desconto ao custo real quando este for menor.</li>
+			<li>
+				<strong>Obrigatoriedade do formul&aacute;rio:</strong> Exigir upload da solicita&ccedil;&atilde;o/ren&uacute;ncia assinada antes de cadastrar o empregado na folha.</li>
+			<li>
+				<strong>Renova&ccedil;&atilde;o anual autom&aacute;tica:</strong> Alerta em janeiro para revalida&ccedil;&atilde;o das solicita&ccedil;&otilde;es.</li>
+			<li>
+				<strong>Bloqueio de substitui&ccedil;&atilde;o ilegal:</strong> Nunca permitir VT em dinheiro ou vale-combust&iacute;vel.</li>
+			<li>
+				<strong>Integra&ccedil;&atilde;o com operadoras:</strong> API com RioCard, Bilhete &Uacute;nico, SPTrans, etc. para cr&eacute;dito autom&aacute;tico nos cart&otilde;es.</li>
+			<li>
+				<strong>Controle de teletrabalho:</strong> Suspender VT nos dias remotos.</li>
+			<li>
+				<strong>Gest&atilde;o de irregularidades:</strong> Workflow de advert&ecirc;ncia &rarr; suspens&atilde;o &rarr; justa causa em caso de uso indevido.</li>
+			<li>
+				<strong>Arquivamento digital:</strong> Manter documentos por 5 anos com log de auditoria.</li>
+			<li>
+				<strong>Evitar autua&ccedil;&otilde;es trabalhistas</strong> (pagamento retroativo + reflexos)</li>
+			<li>
+				<strong>Evitar glosas previdenci&aacute;rias</strong> (INSS sobre verba indevida)</li>
+			<li>
+				<strong>Garantir conformidade com o eSocial</strong></li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnologicamente avan&ccedil;ado</li>
+		</ol>
+		<h2>
+			Integra&ccedil;&atilde;o com o eSocial</h2>
+		<h3>
+			1 Eventos Envolvidos</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Evento</th>
+					<th>
+						Informa&ccedil;&atilde;o Relevante</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>S-2200 (Admiss&atilde;o)</strong></td>
+					<td>
+						Campo <code>optanteVT</code> (S/N) &mdash; informa se o empregado optou pelo VT.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2206 (Altera&ccedil;&atilde;o)</strong></td>
+					<td>
+						Atualiza&ccedil;&atilde;o da op&ccedil;&atilde;o pelo VT (ex: empregado que antes renunciou agora opta por receber).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-1200 (Remunera&ccedil;&atilde;o)</strong></td>
+					<td>
+						Rubrica espec&iacute;fica de VT (c&oacute;digo 1601 na tabela 3) e rubrica de desconto.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-1210 (Pagamentos)</strong></td>
+					<td>
+						Informa&ccedil;&atilde;o do pagamento do VT ao empregado (cr&eacute;dito em cart&atilde;o).</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. Fluxograma Decis&oacute;rio: Gest&atilde;o do Vale-Transporte no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Admiss&atilde;o de Novo Empregado ou Renova&ccedil;&atilde;o Anual
+│
+├─► 1. Oferta Obrigat&oacute;ria do VT:
+│   ├─► ERP apresenta formul&aacute;rio de solicita&ccedil;&atilde;o ao empregado.
+│   └─► Empregado deve optar por RECEBER ou RENUNCIAR.
+│
+├─► 2. Se EMPREGADO OPTA POR RECEBER:
+│   │
+│   ├─► Coleta de dados:
+│   │   ├─► Endere&ccedil;o residencial e de trabalho.
+│   │   ├─► Linhas de transporte utilizadas (empresa, n&uacute;mero, tarifa).
+│   │   ├─► N&uacute;mero de passagens di&aacute;rias (ida + volta + eventuais integra&ccedil;&otilde;es).
+│   │   └─► Assinatura do formul&aacute;rio.
+│   │
+│   ├─► C&aacute;lculo autom&aacute;tico:
+│   │   ├─► Desconto m&aacute;ximo = Sal&aacute;rio B&aacute;sico &times; 6%.
+│   │   ├─► Custo real = (Passagens &times; Tarifa) &times; Dias Trabalhados.
+│   │   ├─► Se custo &lt; 6%: desconto = custo.
+│   │   └─► Se custo &gt; 6%: desconto = 6%; empresa paga excedente.
+│   │
+│   ├─► Cadastro no ERP:
+│   │   ├─► Rubrica &quot;Vale-Transporte&quot; (natureza indenizat&oacute;ria).
+│   │   ├─► Rubrica &quot;Desconto VT&quot; (limitada a 6% do sal&aacute;rio-base).
+│   │   ├─► Trava: n&atilde;o incide INSS, FGTS, IRRF.
+│   │   └─► Integra&ccedil;&atilde;o com operadora de VT (ex: RioCard, Bilhete &Uacute;nico, etc.).
+│   │
+│   └─► Processamento da folha:
+│       ├─► Antecipa&ccedil;&atilde;o do cr&eacute;dito no cart&atilde;o do empregado.
+│       ├─► Desconto na folha de pagamento.
+│       └─► Transmiss&atilde;o ao eSocial (S-1200).
+│
+├─► 3. Se EMPREGADO RENUNCIA AO VT:
+│   │
+│   ├─► Formul&aacute;rio de ren&uacute;ncia assinado (obrigat&oacute;rio).
+│   ├─► Declara&ccedil;&atilde;o de que possui meio pr&oacute;prio de transporte.
+│   ├─► Arquivamento do documento (f&iacute;sico ou digital).
+│   └─► Alerta: &quot;Sem VT na folha. Renova&ccedil;&atilde;o anual obrigat&oacute;ria.&quot;
+│
+├─► 4. Monitoramento Cont&iacute;nuo:
+│   │
+│   ├─► Alerta anual (janeiro): &quot;Renova&ccedil;&atilde;o da solicita&ccedil;&atilde;o de VT pendente.&quot;
+│   ├─► Alerta de mudan&ccedil;a de endere&ccedil;o: &quot;Solicitar novo formul&aacute;rio.&quot;
+│   ├─► Alerta de mudan&ccedil;a de turno: &quot;Recalcular trajeto e passagens.&quot;
+│   ├─► Alerta de teletrabalho: &quot;Suspender VT nos dias remotos.&quot;
+│   └─► Dashboard de custo por empregado e por linha.
+│
+├─► 5. Tratamento de Irregularidades:
+│   │
+│   ├─► Uso indevido comprovado (venda de cr&eacute;ditos, uso por terceiros)?
+│   │   ├─► SIM &rarr; Aplicar grada&ccedil;&atilde;o: advert&ecirc;ncia &rarr; suspens&atilde;o &rarr; justa causa.
+│   │   └─► N&Atilde;O &rarr; Manter benef&iacute;cio.
+│   │
+│   ├─► Empregado falta ao trabalho?
+│   │   └─► Pode descontar o valor correspondente ao dia da falta.
+│   │
+│   └─► Empregado &eacute; demitido?
+│       └─► Recolher cr&eacute;ditos n&atilde;o utilizados (se poss&iacute;vel) ou descontar proporcionalmente.
+│
+└─► FIM: VT gerido com conformidade legal e efici&ecirc;ncia operacional.</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

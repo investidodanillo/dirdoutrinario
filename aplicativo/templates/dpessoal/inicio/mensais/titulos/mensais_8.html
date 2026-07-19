@@ -1,0 +1,780 @@
+{% extends 'dpessoal/inicio/mensais/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+    <h1>Desconto de Faltas e DSR: Códigos [78] Faltas, [269] DSR sobre HE, [270] DSR sobre Dias, Valor Dia [244]/[246], Motor de Cálculo Completo e Integração com Planilha "Relação de Eventos.xlsx" para ERP SaaS</h1>
+
+    <blockquote>
+        <p><strong>⚠️ NOTA TÉCNICA CRÍTICA (Correção de Imprecisão da Apostila Original):</strong> A apostila original contém uma <strong>imprecisão jurídica grave</strong> ao afirmar que "a falta em qualquer dia da semana pode acarretar a perda do DSR daquela semana". <strong>Isso não é correto.</strong> A perda do DSR por faltas segue regras específicas definidas na planilha "Relação de Eventos.xlsx" (códigos [269] e [270]):</p>
+        <ul>
+            <li><strong>Código [269] - DSR sobre Horas Extras:</strong> Desconta o DSR <strong>proporcional às horas extras</strong> quando há falta. Fórmula: <code>(Soma HE / Dias Úteis) × Dias de Falta</code></li>
+            <li><strong>Código [270] - DSR sobre Dias:</strong> Desconta o DSR <strong>proporcional aos dias trabalhados</strong>. Fórmula: <code>Valor Dia × Dias de Falta</code></li>
+        </ul>
+        <p>A perda <strong>total</strong> do DSR da semana ocorre apenas em situações específicas (faltas não justificadas que caracterizam abandono ou acordo coletivo específico). Para o ERP SaaS, o motor deve implementar rigorosamente os códigos [78], [269] e [270] da planilha de eventos, respeitando a diferença entre horista e mensalista.</p>
+    </blockquote>
+
+    <h2>1. Conceito e Base Legal</h2>
+    
+    <h3>1.1. O que é o DSR?</h3>
+    <p>O <strong>Descanso Semanal Remunerado (DSR)</strong> é o direito do trabalhador a um período de descanso de 24 horas consecutivas por semana, preferencialmente aos domingos, sem prejuízo do salário (Art. 7º, XV, CF/88 e Lei 605/1949).</p>
+
+    <h3>1.2. Fundamentação Legal</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Norma</th>
+                <th>Dispositivo</th>
+                <th>Conteúdo Principal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>CF/88</strong></td>
+                <td>Art. 7º, XV</td>
+                <td>Direito ao repouso semanal remunerado</td>
+            </tr>
+            <tr>
+                <td><strong>Lei 605/1949</strong></td>
+                <td>Arts. 1º, 6º e 7º</td>
+                <td>Regulamenta o DSR e condições de perda</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Art. 473</td>
+                <td>Faltas justificadas (rol taxativo)</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Art. 462</td>
+                <td>Limites de desconto em folha</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Correção Técnica: Quando Ocorre Perda do DSR?</h2>
+    
+    <h3>2.1. A Regra Correta (Conforme Planilha de Eventos)</h3>
+    <p>A planilha "Relação de Eventos.xlsx" define <strong>dois tipos de desconto de DSR por falta</strong>, cada um com lógica específica:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Descrição</th>
+                <th>Fórmula (da Planilha)</th>
+                <th>Quando Aplica</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>[269]</strong></td>
+                <td>Desconto D.S.R por falta sobre horas extras</td>
+                <td><code>(Soma HE / Dias Úteis) × Dias de Falta</code></td>
+                <td>Quando há HE no mês e o empregado falta. Desconta o DSR <strong>proporcional às HE</strong>.</td>
+            </tr>
+            <tr>
+                <td><strong>[270]</strong></td>
+                <td>D.S.R. descontado por falta sobre dias</td>
+                <td><code>Valor Dia × Dias de Falta</code></td>
+                <td>Desconta o DSR <strong>proporcional aos dias trabalhados</strong> (valor de 1 dia de trabalho).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.2. Detalhamento das Fórmulas (da Planilha)</h3>
+    
+    <h4>Código [269] - DSR sobre Horas Extras:</h4>
+    <pre><code>Fórmula da Planilha:
+([@24]==1?([4]+[5]+[6]+[8]+[9])/6:([4]+[5]+[6]+[8]+[9])/[@42])*<Dias>
+
+Interpretação:
+- Se horista ([@24]==1): Soma das HE (20%+50%+60%+75%+100%) / 6 × Dias de Falta
+- Se mensalista: Soma das HE / Dias Úteis do Mês × Dias de Falta
+
+Exemplo (Mensalista):
+- HE 50%: 10h = R$ 150,00
+- HE 100%: 4h = R$ 80,00
+- Total HE: R$ 230,00
+- Dias Úteis: 26
+- Dias de Falta: 2
+- DSR sobre HE = (230,00 / 26) × 2 = R$ 17,69</code></pre>
+
+    <h4>Código [270] - DSR sobre Dias:</h4>
+    <pre><code>Fórmula da Planilha:
+[244]*<Dias>
+
+Onde [244] = Valor Dia (considera mês 30 dias)
+Fórmula do [244]: ([@24]==1 ? [@1]*[@4] : [@1]/30)
+
+Interpretação:
+- Se horista: Valor Hora × Horas do Dia
+- Se mensalista: Salário / 30
+
+Exemplo (Mensalista):
+- Salário: R$ 1.500,00
+- Valor Dia [244]: 1.500 / 30 = R$ 50,00
+- Dias de Falta: 2
+- DSR sobre Dias = 50,00 × 2 = R$ 100,00</code></pre>
+
+    <h3>2.3. Diferença entre Horista e Mensalista</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspecto</th>
+                <th>Horista</th>
+                <th>Mensalista</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Código [78] - Faltas</strong></td>
+                <td>Valor Hora × Horas do Dia × Dias de Falta</td>
+                <td>(Salário / Dias do Mês) × Dias de Falta</td>
+            </tr>
+            <tr>
+                <td><strong>Código [269] - DSR sobre HE</strong></td>
+                <td>Soma HE / 6 × Dias de Falta</td>
+                <td>Soma HE / Dias Úteis × Dias de Falta</td>
+            </tr>
+            <tr>
+                <td><strong>Código [270] - DSR sobre Dias</strong></td>
+                <td>Valor Hora × Horas do Dia × Dias de Falta</td>
+                <td>(Salário / 30) × Dias de Falta</td>
+            </tr>
+            <tr>
+                <td><strong>Valor Dia Base</strong></td>
+                <td>Valor Hora × Jornada Diária</td>
+                <td>Salário / 30 (sempre 30, independente do mês)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Código [78] - Desconto de Faltas</h2>
+    
+    <h3>3.1. Fórmula da Planilha</h3>
+    <pre><code>Fórmula:
+[@186]==1&&[@24]==0?[1]:([@24]==1?[@1]*[@4]:([@180]>0?[@180]:[@1])/[@2])*<Dias>
+
+Interpretação:
+- Se faltou o mês inteiro ([@186]==1) e é mensalista ([@24]==0): Desconta salário integral [1]
+- Se horista ([@24]==1): Valor Hora [@1] × Horas do Dia [@4] × Dias de Falta
+- Se mensalista: (Salário [@1] / Dias do Mês [@2]) × Dias de Falta
+
+Exemplo (Mensalista):
+- Salário: R$ 1.500,00
+- Dias do Mês: 31
+- Dias de Falta: 3
+- Desconto = (1.500 / 31) × 3 = R$ 145,16</code></pre>
+
+    <h3>3.2. Exemplo Prático (Mensalista)</h3>
+    <ul>
+        <li>Salário: R$ 1.500,00</li>
+        <li>Mês com 31 dias</li>
+        <li>Faltas: 3 dias (dias 03/10, 10/10 e 15/10)</li>
+    </ul>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Valor do dia</td>
+                <td>1.500 ÷ 31</td>
+                <td>R$ 48,39</td>
+            </tr>
+            <tr>
+                <td>2. Desconto de faltas [78]</td>
+                <td>48,39 × 3</td>
+                <td>R$ 145,16</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Código [269] - DSR sobre Horas Extras (Detalhado)</h2>
+    
+    <h3>4.1. Lógica do Cálculo</h3>
+    <p>O código [269] calcula o DSR <strong>proporcional às horas extras</strong> quando há falta. A lógica é: se o empregado faltou, ele não trabalhou as HE daquele dia, portanto não faz jus ao DSR proporcional àquelas HE.</p>
+
+    <h3>4.2. Exemplo Prático (Mensalista)</h3>
+    <ul>
+        <li>Salário: R$ 2.000,00</li>
+        <li>HE 50% no mês: 10 horas = R$ 152,27 (valor hora R$ 9,09 × 10 × 1,5)</li>
+        <li>HE 100% no mês: 4 horas = R$ 72,72 (valor hora R$ 9,09 × 4 × 2)</li>
+        <li>Total HE no mês: R$ 224,99</li>
+        <li>Dias úteis do mês: 26</li>
+        <li>Dias de falta: 2</li>
+    </ul>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Média diária de HE</td>
+                <td>224,99 ÷ 26</td>
+                <td>R$ 8,65</td>
+            </tr>
+            <tr>
+                <td>2. DSR sobre HE [269]</td>
+                <td>8,65 × 2</td>
+                <td>R$ 17,30</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.3. Exemplo Prático (Horista)</h3>
+    <ul>
+        <li>Valor hora: R$ 10,00</li>
+        <li>Jornada diária: 8 horas</li>
+        <li>HE 50% no mês: 8 horas = R$ 120,00 (10 × 8 × 1,5)</li>
+        <li>HE 100% no mês: 4 horas = R$ 80,00 (10 × 4 × 2)</li>
+        <li>Total HE no mês: R$ 200,00</li>
+        <li>Dias de falta: 2</li>
+    </ul>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Soma HE / 6 (horista)</td>
+                <td>200,00 ÷ 6</td>
+                <td>R$ 33,33</td>
+            </tr>
+            <tr>
+                <td>2. DSR sobre HE [269]</td>
+                <td>33,33 × 2</td>
+                <td>R$ 66,67</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>5. Código [270] - DSR sobre Dias (Detalhado)</h2>
+    
+    <h3>5.1. Lógica do Cálculo</h3>
+    <p>O código [270] calcula o DSR <strong>proporcional aos dias trabalhados</strong>, usando o valor de 1 dia de trabalho como base.</p>
+
+    <h3>5.2. Exemplo Prático (Mensalista)</h3>
+    <ul>
+        <li>Salário: R$ 1.500,00</li>
+        <li>Dias de falta: 2</li>
+    </ul>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Valor dia [244]</td>
+                <td>1.500 ÷ 30</td>
+                <td>R$ 50,00</td>
+            </tr>
+            <tr>
+                <td>2. DSR sobre dias [270]</td>
+                <td>50,00 × 2</td>
+                <td>R$ 100,00</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>6. Consolidação dos Descontos por Falta</h2>
+    
+    <h3>6.1. Exemplo Completo de Folha com Faltas</h3>
+    <p><strong>Cenário:</strong></p>
+    <ul>
+        <li>Empregado mensalista</li>
+        <li>Salário: R$ 2.000,00</li>
+        <li>Mês com 31 dias, 26 dias úteis, 5 domingos/feriados</li>
+        <li>Faltas: 2 dias (dias 03/10 e 10/10)</li>
+        <li>HE 50% no mês: 10 horas = R$ 137,61</li>
+        <li>HE 100% no mês: 4 horas = R$ 72,73</li>
+        <li>Total HE: R$ 210,34</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Descrição</th>
+                <th>Cálculo</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>[1]</td>
+                <td>Salário base</td>
+                <td>(2.000 / 31) × 29</td>
+                <td>R$ 1.870,97</td>
+            </tr>
+            <tr>
+                <td>[5]</td>
+                <td>HE 50%</td>
+                <td>10h × 9,09 × 1,5</td>
+                <td>R$ 136,35</td>
+            </tr>
+            <tr>
+                <td>[9]</td>
+                <td>HE 100%</td>
+                <td>4h × 9,09 × 2</td>
+                <td>R$ 72,72</td>
+            </tr>
+            <tr>
+                <td>[10]</td>
+                <td>DSR padrão</td>
+                <td>(209,07 / 26) × 5</td>
+                <td>R$ 40,21</td>
+            </tr>
+            <tr>
+                <td colspan="3"><strong>Total de Proventos</strong></td>
+                <td><strong>R$ 2.120,25</strong></td>
+            </tr>
+            <tr>
+                <td>[78]</td>
+                <td>Faltas</td>
+                <td>(2.000 / 31) × 2</td>
+                <td>R$ 129,03</td>
+            </tr>
+            <tr>
+                <td>[269]</td>
+                <td>DSR sobre HE</td>
+                <td>(209,07 / 26) × 2</td>
+                <td>R$ 16,08</td>
+            </tr>
+            <tr>
+                <td>[270]</td>
+                <td>DSR sobre dias</td>
+                <td>(2.000 / 30) × 2</td>
+                <td>R$ 133,33</td>
+            </tr>
+            <tr>
+                <td colspan="3"><strong>Total de Descontos por Falta</strong></td>
+                <td><strong>R$ 278,44</strong></td>
+            </tr>
+            <tr>
+                <td colspan="3"><strong>Salário Líquido (antes de INSS/IRRF)</strong></td>
+                <td><strong>R$ 1.841,81</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>7. Motor de Cálculo Completo (Python/Django)</h2>
+    
+    <p>Abaixo, a implementação de um motor que respeita rigorosamente os códigos [78], [269] e [270] da planilha de eventos, diferenciando horista e mensalista.</p>
+
+    <pre><code># Motor Completo de Desconto de Faltas e DSR para ERP SaaS
+# Respeita os códigos [78], [269] e [270] da planilha "Relação de Eventos.xlsx"
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import List, Dict
+
+@dataclass
+class Empregado:
+    """Estrutura de dados do empregado."""
+    nome: str
+    salario_contratual: Decimal
+    valor_hora: Decimal
+    eh_horista: bool
+    dias_mes: int  # 28, 29, 30 ou 31
+    dias_trabalhados: int
+    dias_falta: int
+    dias_uteis_mes: int
+    domingos_mes: int
+    feriados_mes: int
+    horas_extras: Dict[str, Decimal]  # {'50': 10, '100': 4}
+
+class MotorDescontoFaltasDSR:
+    """
+    Motor completo de desconto de faltas e DSR.
+    Implementa os códigos [78], [269] e [270] da planilha de eventos.
+    """
+    
+    def calcular_valor_dia_244(self, emp: Empregado) -> Decimal:
+        """
+        Código [244] - Valor dia (considera mês 30 dias)
+        Fórmula: ([@24]==1 ? [@1]*[@4] : [@1]/30)
+        """
+        if emp.eh_horista:
+            # Horista: Valor Hora × Horas do Dia (considerando 8h padrão)
+            valor_dia = emp.valor_hora * Decimal('8')
+        else:
+            # Mensalista: Salário / 30 (sempre 30, independente do mês)
+            valor_dia = emp.salario_contratual / Decimal('30')
+        
+        return valor_dia.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    
+    def calcular_faltas_78(self, emp: Empregado) -> Decimal:
+        """
+        Código [78] - Faltas
+        Fórmula: [@186]==1&&[@24]==0?[1]:([@24]==1?[@1]*[@4]:([@180]>0?[@180]:[@1])/[@2])*<Dias>
+        
+        Simplificado:
+        - Horista: Valor Hora × Horas do Dia × Dias de Falta
+        - Mensalista: (Salário / Dias do Mês) × Dias de Falta
+        """
+        if emp.eh_horista:
+            # Horista: Valor Hora × Horas do Dia × Dias de Falta
+            valor_falta = emp.valor_hora * Decimal('8') * Decimal(str(emp.dias_falta))
+        else:
+            # Mensalista: (Salário / Dias do Mês) × Dias de Falta
+            valor_dia_real = emp.salario_contratual / Decimal(str(emp.dias_mes))
+            valor_falta = valor_dia_real * Decimal(str(emp.dias_falta))
+        
+        return valor_falta.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    
+    def calcular_soma_he(self, emp: Empregado) -> Decimal:
+        """
+        Calcula o valor total das horas extras do mês.
+        """
+        total_he = Decimal('0')
+        
+        for percentual, horas in emp.horas_extras.items():
+            fator = Decimal('1') + Decimal(percentual) / Decimal('100')
+            valor_he = emp.valor_hora * Decimal(str(horas)) * fator
+            total_he += valor_he
+        
+        return total_he.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    
+    def calcular_dsr_sobre_he_269(self, emp: Empregado) -> Decimal:
+        """
+        Código [269] - Desconto D.S.R por falta sobre horas extras
+        Fórmula: ([@24]==1?([4]+[5]+[6]+[8]+[9])/6:([4]+[5]+[6]+[8]+[9])/[@42])*<Dias>
+        
+        Simplificado:
+        - Horista: Soma HE / 6 × Dias de Falta
+        - Mensalista: Soma HE / Dias Úteis × Dias de Falta
+        """
+        soma_he = self.calcular_soma_he(emp)
+        
+        if emp.eh_horista:
+            # Horista: Soma HE / 6 × Dias de Falta
+            dsr_he = (soma_he / Decimal('6')) * Decimal(str(emp.dias_falta))
+        else:
+            # Mensalista: Soma HE / Dias Úteis × Dias de Falta
+            dsr_he = (soma_he / Decimal(str(emp.dias_uteis_mes))) * Decimal(str(emp.dias_falta))
+        
+        return dsr_he.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    
+    def calcular_dsr_sobre_dias_270(self, emp: Empregado) -> Decimal:
+        """
+        Código [270] - D.S.R. descontado por falta sobre dias
+        Fórmula: [244]*<Dias>
+        
+        Simplificado:
+        - Valor Dia [244] × Dias de Falta
+        """
+        valor_dia = self.calcular_valor_dia_244(emp)
+        dsr_dias = valor_dia * Decimal(str(emp.dias_falta))
+        
+        return dsr_dias.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    
+    def calcular_desconto_total_faltas(self, emp: Empregado) -> Dict:
+        """
+        Motor completo: calcula todos os descontos por falta.
+        """
+        # Código [78] - Faltas
+        faltas_78 = self.calcular_faltas_78(emp)
+        
+        # Código [269] - DSR sobre HE
+        dsr_he_269 = self.calcular_dsr_sobre_he_269(emp)
+        
+        # Código [270] - DSR sobre dias
+        dsr_dias_270 = self.calcular_dsr_sobre_dias_270(emp)
+        
+        # Total de descontos por falta
+        total_descontos = faltas_78 + dsr_he_269 + dsr_dias_270
+        
+        return {
+            "empregado": emp.nome,
+            "tipo": "HORISTA" if emp.eh_horista else "MENSLISTA",
+            "salario_contratual": float(emp.salario_contratual),
+            "dias_falta": emp.dias_falta,
+            "codigo_78_faltas": float(faltas_78),
+            "codigo_269_dsr_sobre_he": float(dsr_he_269),
+            "codigo_270_dsr_sobre_dias": float(dsr_dias_270),
+            "total_descontos_falta": float(total_descontos.quantize(Decimal('0.01'))),
+            "valor_dia_244": float(self.calcular_valor_dia_244(emp)),
+            "soma_he": float(self.calcular_soma_he(emp))
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorDescontoFaltasDSR()
+
+print("=" * 80)
+print("CENÁRIO 1: MENSLISTA COM FALTAS E HE")
+print("=" * 80)
+emp1 = Empregado(
+    nome="João Silva",
+    salario_contratual=Decimal('2000.00'),
+    valor_hora=Decimal('9.09'),  # 2000/220
+    eh_horista=False,
+    dias_mes=31,
+    dias_trabalhados=29,
+    dias_falta=2,
+    dias_uteis_mes=26,
+    domingos_mes=4,
+    feriados_mes=1,
+    horas_extras={'50': Decimal('10'), '100': Decimal('4')}
+)
+r1 = motor.calcular_desconto_total_faltas(emp1)
+print(f"Empregado: {r1['empregado']} ({r1['tipo']})")
+print(f"Salário: R$ {r1['salario_contratual']:.2f}")
+print(f"Dias de Falta: {r1['dias_falta']}")
+print(f"\nCódigo [78] - Faltas: R$ {r1['codigo_78_faltas']:.2f}")
+print(f"Código [269] - DSR sobre HE: R$ {r1['codigo_269_dsr_sobre_he']:.2f}")
+print(f"Código [270] - DSR sobre dias: R$ {r1['codigo_270_dsr_sobre_dias']:.2f}")
+print(f"\nTOTAL DE DESCONTOS POR FALTA: R$ {r1['total_descontos_falta']:.2f}")
+print(f"Valor Dia [244]: R$ {r1['valor_dia_244']:.2f}")
+print(f"Soma HE: R$ {r1['soma_he']:.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 2: HORISTA COM FALTAS E HE")
+print("=" * 80)
+emp2 = Empregado(
+    nome="Maria Santos",
+    salario_contratual=Decimal('1760.00'),  # 10 × 8 × 22
+    valor_hora=Decimal('10.00'),
+    eh_horista=True,
+    dias_mes=22,
+    dias_trabalhados=20,
+    dias_falta=2,
+    dias_uteis_mes=20,
+    domingos_mes=4,
+    feriados_mes=0,
+    horas_extras={'50': Decimal('8'), '100': Decimal('4')}
+)
+r2 = motor.calcular_desconto_total_faltas(emp2)
+print(f"Empregado: {r2['empregado']} ({r2['tipo']})")
+print(f"Valor Hora: R$ {r2['salario_contratual']:.2f}")
+print(f"Dias de Falta: {r2['dias_falta']}")
+print(f"\nCódigo [78] - Faltas: R$ {r2['codigo_78_faltas']:.2f}")
+print(f"Código [269] - DSR sobre HE: R$ {r2['codigo_269_dsr_sobre_he']:.2f}")
+print(f"Código [270] - DSR sobre dias: R$ {r2['codigo_270_dsr_sobre_dias']:.2f}")
+print(f"\nTOTAL DE DESCONTOS POR FALTA: R$ {r2['total_descontos_falta']:.2f}")
+print(f"Valor Dia [244]: R$ {r2['valor_dia_244']:.2f}")
+print(f"Soma HE: R$ {r2['soma_he']:.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 3: MENSLISTA SEM HE (APENAS FALTAS)")
+print("=" * 80)
+emp3 = Empregado(
+    nome="Pedro Costa",
+    salario_contratual=Decimal('1500.00'),
+    valor_hora=Decimal('6.82'),  # 1500/220
+    eh_horista=False,
+    dias_mes=30,
+    dias_trabalhados=27,
+    dias_falta=3,
+    dias_uteis_mes=25,
+    domingos_mes=4,
+    feriados_mes=1,
+    horas_extras={}  # Sem HE
+)
+r3 = motor.calcular_desconto_total_faltas(emp3)
+print(f"Empregado: {r3['empregado']} ({r3['tipo']})")
+print(f"Salário: R$ {r3['salario_contratual']:.2f}")
+print(f"Dias de Falta: {r3['dias_falta']}")
+print(f"\nCódigo [78] - Faltas: R$ {r3['codigo_78_faltas']:.2f}")
+print(f"Código [269] - DSR sobre HE: R$ {r3['codigo_269_dsr_sobre_he']:.2f} (sem HE)")
+print(f"Código [270] - DSR sobre dias: R$ {r3['codigo_270_dsr_sobre_dias']:.2f}")
+print(f"\nTOTAL DE DESCONTOS POR FALTA: R$ {r3['total_descontos_falta']:.2f}")</code></pre>
+
+    <h2>8. Checklist de Conformidade para ERP/Compliance</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Código [78] calculado incorretamente</strong></td>
+                <td>Motor deve diferenciar horista (Valor Hora × Horas Dia × Dias Falta) de mensalista (Salário / Dias Mês × Dias Falta).</td>
+                <td>Desconto a maior ou menor; ação trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>Código [269] não calculado</strong></td>
+                <td>Motor deve calcular DSR sobre HE quando há faltas. Fórmula: (Soma HE / Dias Úteis) × Dias Falta.</td>
+                <td>Desconto a menor; passivo trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>Código [270] não calculado</strong></td>
+                <td>Motor deve calcular DSR sobre dias. Fórmula: Valor Dia [244] × Dias Falta.</td>
+                <td>Desconto a menor; passivo trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>Valor Dia [244] usando dias reais do mês</strong></td>
+                <td>Código [244] usa sempre 30 dias para mensalista, independente do mês ter 28, 29, 30 ou 31 dias.</td>
+                <td>Desconto incorreto; divergência em folha.</td>
+            </tr>
+            <tr>
+                <td><strong>Horista com divisor errado no [269]</strong></td>
+                <td>Para horista, código [269] divide HE por 6 (não por dias úteis).</td>
+                <td>Desconto incorreto; passivo trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>Faltas justificadas sendo descontadas</strong></td>
+                <td>Motor deve validar se falta é justificada (atestado médico, Art. 473 CLT) antes de aplicar desconto.</td>
+                <td>Desconto indevido; ação trabalhista; devolução em dobro.</td>
+            </tr>
+            <tr>
+                <td><strong>DSR total da semana sendo descontado por 1 falta</strong></td>
+                <td>Motor deve calcular DSR <strong>proporcional</strong> às faltas, não o DSR total da semana (salvo acordo coletivo específico).</td>
+                <td>Desconto excessivo; ação trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de float em vez de Decimal</strong></td>
+                <td>Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+                <td>Erros de centavos acumulados; divergência na folha.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>9. Fluxograma Decisório: Desconto de Faltas e DSR</h2>
+    <pre><code>INÍCIO: Processamento da Folha com Faltas
+│
+├─► 1. Validar Justificativa da Falta:
+│   │
+│   ├─► Falta justificada (atestado, Art. 473 CLT)?
+│   │   ├─► SIM → NÃO aplicar descontos [78], [269], [270]
+│   │   └─► NÃO → Prosseguir para cálculos
+│   │
+│   └─► Contabilizar dias de falta
+│
+├─► 2. Identificar Tipo de Empregado:
+│   │
+│   ├─► Horista ([@24]==1)?
+│   │   └─► Aplicar fórmulas de horista
+│   │
+│   └─► Mensalista ([@24]==0)?
+│       └─► Aplicar fórmulas de mensalista
+│
+├─► 3. Calcular Código [78] - Faltas:
+│   │
+│   ├─► Horista: Valor Hora × Horas do Dia × Dias de Falta
+│   └─► Mensalista: (Salário / Dias do Mês) × Dias de Falta
+│
+├─► 4. Calcular Soma das Horas Extras:
+│   │
+│   └─► Soma HE = Σ(Valor Hora × Horas × (1 + Adicional/100))
+│
+├─► 5. Calcular Código [269] - DSR sobre HE:
+│   │
+│   ├─► Horista: (Soma HE / 6) × Dias de Falta
+│   └─► Mensalista: (Soma HE / Dias Úteis) × Dias de Falta
+│
+├─► 6. Calcular Código [270] - DSR sobre Dias:
+│   │
+│   ├─► Calcular Valor Dia [244]:
+│   │   ├─► Horista: Valor Hora × Horas do Dia
+│   │   └─► Mensalista: Salário / 30 (sempre 30)
+│   │
+│   └─► DSR sobre Dias = Valor Dia [244] × Dias de Falta
+│
+├─► 7. Consolidar Descontos:
+│   │
+│   └─► Total Descontos Falta = [78] + [269] + [270]
+│
+├─► 8. Aplicar Descontos na Folha:
+│   │
+│   ├─► Rubrica [78]: Desconto de Faltas
+│   ├─► Rubrica [269]: DSR sobre HE
+│   ├─► Rubrica [270]: DSR sobre Dias
+│   └─► Atualizar valor líquido
+│
+└─► FIM: Descontos aplicados com conformidade</code></pre>
+
+    <h2>10. Base Legal Consolidada</h2>
+    <ul>
+        <li><strong>CF/88 (Art. 7º, XV):</strong> Direito ao repouso semanal remunerado</li>
+        <li><strong>Lei 605/1949 (Arts. 1º, 6º e 7º):</strong> Regulamenta o DSR e condições de perda</li>
+        <li><strong>CLT (Art. 473):</strong> Faltas justificadas (rol taxativo)</li>
+        <li><strong>CLT (Art. 462):</strong> Limites de desconto em folha</li>
+        <li><strong>Planilha "Relação de Eventos.xlsx":</strong> Códigos [78], [244], [269], [270]</li>
+    </ul>
+
+    <h2>11. Síntese Operacional para Escritórios de Contabilidade</h2>
+    <blockquote>
+        <p>O desconto de faltas e DSR é uma das operações mais sensíveis da folha de pagamento. A apostila original continha uma imprecisão grave ao afirmar que "a falta em qualquer dia da semana pode acarretar a perda do DSR daquela semana". Na realidade, a planilha "Relação de Eventos.xlsx" define cálculos específicos e proporcionais (códigos [269] e [270]), não a perda total do DSR da semana.</p>
+        <p>Para o ERP SaaS, recomenda-se:</p>
+        <ol>
+            <li><strong>Implementar os códigos [78], [269] e [270]</strong> exatamente conforme as fórmulas da planilha.</li>
+            <li><strong>Diferenciar horista e mensalista</strong> em cada cálculo.</li>
+            <li><strong>Usar sempre 30 dias</strong> para o código [244] (Valor Dia) no mensalista, independente do mês.</li>
+            <li><strong>Para horista no [269]</strong>, dividir HE por 6 (não por dias úteis).</li>
+            <li><strong>Validar justificativas de falta</strong> antes de aplicar descontos.</li>
+            <li><strong>Calcular DSR proporcional</strong>, não o DSR total da semana (salvo acordo coletivo).</li>
+            <li><strong>Usar precisão decimal absoluta</strong> (<code>Decimal</code> do Python).</li>
+        </ol>
+        <p>O escritório que domina essa engenharia entrega ao cliente não apenas uma folha correta, mas uma blindagem contra ações trabalhistas por descontos indevidos.</p>
+    </blockquote>
+
+    <h2>12. Glossário Técnico</h2>
+    <dl>
+        <dt><strong>Código [78] - Faltas</strong></dt>
+        <dd>Desconto do dia de trabalho por falta injustificada. Fórmula: (Salário / Dias Mês) × Dias Falta (mensalista) ou Valor Hora × Horas Dia × Dias Falta (horista).</dd>
+        
+        <dt><strong>Código [269] - DSR sobre HE</strong></dt>
+        <dd>Desconto do DSR proporcional às horas extras quando há falta. Fórmula: (Soma HE / Dias Úteis) × Dias Falta (mensalista) ou (Soma HE / 6) × Dias Falta (horista).</dd>
+        
+        <dt><strong>Código [270] - DSR sobre Dias</strong></dt>
+        <dd>Desconto do DSR proporcional aos dias trabalhados. Fórmula: Valor Dia [244] × Dias Falta.</dd>
+        
+        <dt><strong>Código [244] - Valor Dia</strong></dt>
+        <dd>Valor de 1 dia de trabalho. Para mensalista: Salário / 30 (sempre 30). Para horista: Valor Hora × Horas do Dia.</dd>
+        
+        <dt><strong>DSR Proporcional</strong></dt>
+        <dd>Cálculo do DSR proporcional às faltas, não o DSR total da semana. Evita descontos excessivos.</dd>
+        
+        <dt><strong>Falta Justificada (Art. 473 CLT)</strong></dt>
+        <dd>Ausência por motivo legal (casamento, falecimento, nascimento, doação de sangue, etc.) que não gera desconto.</dd>
+        
+        <dt><strong>Horista vs. Mensalista</strong></dt>
+        <dd>Horista recebe por hora trabalhada; mensalista recebe salário fixo mensal. As fórmulas de desconto são diferentes para cada tipo.</dd>
+    </dl>
+
+    <h2>13. Conclusão</h2>
+    <p>O desconto de faltas e DSR é uma operação complexa que exige precisão técnica e conhecimento das fórmulas específicas da planilha "Relação de Eventos.xlsx". A correção da imprecisão da apostila original (perda total do DSR da semana) é fundamental para evitar descontos indevidos e ações trabalhistas.</p>
+    
+    <p>Para escritórios de contabilidade e ERPs SaaS, dominar essa engenharia significa:</p>
+    <ul>
+        <li><strong>Evitar ações trabalhistas</strong> por descontos indevidos</li>
+        <li><strong>Garantir conformidade</strong> com a planilha de eventos</li>
+        <li><strong>Diferenciar horista e mensalista</strong> em cada cálculo</li>
+        <li><strong>Calcular DSR proporcional</strong>, não total</li>
+        <li><strong>Usar precisão decimal absoluta</strong></li>
+    </ul>
+    
+    <blockquote>
+        <p><strong>Recomendação final:</strong> Para escritórios que atendem empresas de todos os portes, a parametrização do motor de desconto de faltas e DSR no ERP SaaS é um dos investimentos de maior retorno. Um sistema que (i) implementa os códigos [78], [269] e [270] conforme a planilha, (ii) diferencia horista e mensalista, (iii) usa 30 dias para o código [244] no mensalista, (iv) divide HE por 6 para horista no [269], e (v) usa precisão decimal absoluta, transforma o contador em um verdadeiro guardião da conformidade trabalhista. Isso fideliza o cliente, reduz o risco de ações trabalhistas e posiciona o escritório como líder técnico no mercado.</p>
+    </blockquote>
+
+
+</div>
+
+{% endblock titudos %}

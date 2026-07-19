@@ -1,0 +1,499 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_10_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_10_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_10_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_10_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+			<h1>
+				Horas Extras:</h1>
+			<div class="container">
+				<h4>
+					Divisores Mensais, Adicionais (50% a 200%), DSR sobre HE (S&uacute;mula 27 TST), HE em Descanso/Feriado (S&uacute;mula 146 TST) e Motor de C&aacute;lculo Completo para ERP SaaS</h4>
+				<h2>
+					11. S&Iacute;NTESE OPERACIONAL PARA ESCRIT&Oacute;RIOS DE CONTABILIDADE E ERP SAAS</h2>
+				<p>
+					O c&aacute;lculo de horas extras &eacute; uma das rotinas mais sens&iacute;veis do Departamento Pessoal. Erros comuns incluem: <strong>uso de divisor incorreto</strong>, <strong>omiss&atilde;o do DSR sobre HE</strong>, <strong>c&aacute;lculo errado de HE noturna</strong> e <strong>desconsidera&ccedil;&atilde;o de percentuais da CCT</strong>.</p>
+				<p>
+					<strong>Para o ERP SaaS, recomenda-se:</strong></p>
+				<ol>
+					<li>
+						<strong>Parametriza&ccedil;&atilde;o inteligente de divisor:</strong> Associar divisor mensal ao cargo/categoria, com valida&ccedil;&atilde;o contra CCT.</li>
+					<li>
+						<strong>Motor de c&aacute;lculo em cascata:</strong> Aplicar adicionais sequencialmente (noturno &rarr; HE) com precis&atilde;o decimal.</li>
+					<li>
+						<strong>C&aacute;lculo autom&aacute;tico de DSR sobre HE:</strong> Rubrica separada, com fator configur&aacute;vel (1/6 ou dias &uacute;teis/descanso).</li>
+					<li>
+						<strong>Integra&ccedil;&atilde;o com CCTs:</strong> Base de dados de conven&ccedil;&otilde;es coletivas para validar percentuais m&iacute;nimos de adicional.</li>
+					<li>
+						<strong>Controle de banco de horas:</strong> M&oacute;dulo com saldo, alerta de vencimento e bloqueio de pagamento se houver compensa&ccedil;&atilde;o pendente.</li>
+					<li>
+						<strong>Valida&ccedil;&atilde;o pr&eacute;-eSocial:</strong> Checker de consist&ecirc;ncia de rubricas antes da transmiss&atilde;o do evento S-1200.</li>
+					<li>
+						<strong>Registro de toler&acirc;ncia aplicada:</strong> Log de cada aplica&ccedil;&atilde;o de toler&acirc;ncia de ponto para auditoria futura.</li>
+					<li>
+						<strong>Relat&oacute;rios de conformidade:</strong> Dashboard com alertas de HE n&atilde;o compensadas, adicionais abaixo do m&iacute;nimo e inconsist&ecirc;ncias de c&aacute;lculo.</li>
+				</ol>
+				<h2>
+					7. Checklist de Conformidade para ERP/Compliance</h2>
+				<table border="0" cellpadding="0" cellspacing="0" style="width:1248px;" width="1248">
+					<colgroup>
+						<col span="3" />
+					</colgroup>
+					<tbody>
+						<tr height="19">
+							<td height="19" style="height:19px;width:416px;">
+								PONTO DE VERIFICA&Ccedil;&Atilde;O</td>
+							<td style="width:416px;">
+								A&Ccedil;&Atilde;O PREVENTIVA NO SISTEMA</td>
+							<td style="width:416px;">
+								RISCO DE N&Atilde;O CONFORMIDADE</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								Divisor mensal incorreto</td>
+							<td>
+								Parametrizar divisor (220, 200, 180, 150) conforme jornada semanal contratual. Bloquear c&aacute;lculo se houver diverg&ecirc;ncia.</td>
+							<td>
+								&quot;Hora extra estrutural&quot;; passivo trabalhista massivo.</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								DSR sobre HE omitido</td>
+							<td>
+								Motor deve calcular automaticamente o DSR sobre HE de dias &uacute;teis (S&uacute;mula 27 TST).</td>
+							<td>
+								Condena&ccedil;&atilde;o certa em a&ccedil;&atilde;o trabalhista; autua&ccedil;&atilde;o do MTE.</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								HE em domingo/feriado com adicional &lt; 100%</td>
+							<td>
+								Trava l&oacute;gica: se tipo_dia == &#39;DOMINGO&#39; ou &#39;FERIADO&#39;, for&ccedil;ar adicional m&iacute;nimo de 100% (S&uacute;mula 146 TST), salvo compensa&ccedil;&atilde;o v&aacute;lida.</td>
+							<td>
+								Diferen&ccedil;as salariais; autua&ccedil;&atilde;o trabalhista.</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								DSR calculado sobre HE de domingo/feriado</td>
+							<td>
+								Segregar HE: o DSR s&oacute; incide sobre o valor das HE de dias &uacute;teis. HE de domingo j&aacute; remunera o descanso.</td>
+							<td>
+								Pagamento indevido (bitributa&ccedil;&atilde;o); preju&iacute;zo financeiro.</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								Adicional noturno e HE n&atilde;o cumulativos</td>
+							<td>
+								Aplicar a regra da S&uacute;mula 60 TST: HE noturna deve somar adicional HE + adicional noturno.</td>
+							<td>
+								Diferen&ccedil;as salariais; passivo trabalhista.</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								Uso de float em vez de Decimal</td>
+							<td>
+								Utilizar Decimal do Python com arredondamento ROUND_HALF_UP apenas no final.</td>
+							<td>
+								Erros de centavos acumulados; diverg&ecirc;ncia na DCTFWeb/eSocial.</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								CCT com percentual superior ignorado</td>
+							<td>
+								Permitir parametriza&ccedil;&atilde;o do percentual de HE por c&oacute;digo de evento (ex: 60%, 70%) conforme a CCT do cliente.</td>
+							<td>
+								Diferen&ccedil;as salariais; multas sindicais.</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								Adicional de HE abaixo do m&iacute;nimo legal ou da CCT</td>
+							<td>
+								Integrar base de CCTs; alertar se percentual configurado for inferior ao obrigat&oacute;rio.</td>
+							<td>
+								Reclama&ccedil;&atilde;o trabalhista; pagamento retroativo da diferen&ccedil;a + multas.</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								Toler&acirc;ncia de ponto aplicada incorretamente</td>
+							<td>
+								Configurar toler&acirc;ncia por empregado; registrar aplica&ccedil;&atilde;o no espelho de ponto.</td>
+							<td>
+								Desconto indevido ou pagamento a maior; autua&ccedil;&atilde;o por inconsist&ecirc;ncia.</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								HE noturna calculada sem adicional em cascata</td>
+							<td>
+								Motor deve aplicar: hora normal &rarr; +20% noturno &rarr; +50% HE.</td>
+							<td>
+								Subpagamento de HE noturna; passivo com juros e corre&ccedil;&atilde;o.</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								Banco de horas sem controle de saldo/vencimento</td>
+							<td>
+								M&oacute;dulo de banco com alerta de compensa&ccedil;&atilde;o pendente; bloquear pagamento se saldo positivo.</td>
+							<td>
+								Pagamento em duplicidade (HE + compensa&ccedil;&atilde;o); autua&ccedil;&atilde;o por inconsist&ecirc;ncia.</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								eSocial com rubricas incorretas</td>
+							<td>
+								Mapear HE (0201), DSR sobre HE (0202), HE noturna (0203); validar antes de transmitir.</td>
+							<td>
+								Rejei&ccedil;&atilde;o do evento; inconsist&ecirc;ncia na fiscaliza&ccedil;&atilde;o; multa por informa&ccedil;&atilde;o err&ocirc;nea.</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					s</h2>
+				<p>
+					s</p>
+				<h2>
+					11. Checklist de Conformidade para ERP/Compliance</h2>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Ponto de Verifica&ccedil;&atilde;o</th>
+							<th>
+								A&ccedil;&atilde;o Preventiva no Sistema</th>
+							<th>
+								Risco de N&atilde;o Conformidade</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>HE sem c&aacute;lculo de DSR</strong></td>
+							<td>
+								Implementar c&aacute;lculo autom&aacute;tico do DSR sobre HE (S&uacute;mula 27, TST) no fechamento da folha</td>
+							<td>
+								Autua&ccedil;&atilde;o do MTE + pagamento retroativo de DSR + reflexos em f&eacute;rias/13&ordm;/FGTS</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Ultrapassagem do limite de 2h extras/dia</strong></td>
+							<td>
+								Trava sist&ecirc;mica: bloquear marca&ccedil;&atilde;o de ponto que ultrapasse 10h di&aacute;rias (8h + 2h HE)</td>
+							<td>
+								Multa administrativa + pagamento de HE com adicional superior (se CCT exigir)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>HE em domingo/feriado com adicional de 50%</strong></td>
+							<td>
+								Parametrizar calend&aacute;rio de feriados municipais/estaduais; aplicar automaticamente 100%</td>
+							<td>
+								Diferen&ccedil;as salariais + reflexos + multa por descumprimento da Lei 605/49</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Banco de horas sem acordo formalizado</strong></td>
+							<td>
+								Exigir upload de acordo individual (6 meses) ou CCT/ACT (12 meses) antes de ativar banco</td>
+							<td>
+								Nulidade da compensa&ccedil;&atilde;o + pagamento de todas as HE como extras</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Banco de horas com prazo vencido</strong></td>
+							<td>
+								Alertas autom&aacute;ticos 60/30/15 dias antes do vencimento; converter em pagamento se n&atilde;o compensado</td>
+							<td>
+								Convers&atilde;o autom&aacute;tica em HE com adicional + reflexos</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>HE n&atilde;o integrada &agrave; m&eacute;dia de f&eacute;rias/13&ordm;</strong></td>
+							<td>
+								Integrar HE dos &uacute;ltimos 12 meses ao c&aacute;lculo autom&aacute;tico de f&eacute;rias, 13&ordm; e aviso pr&eacute;vio</td>
+							<td>
+								Passivo oculto em rescis&atilde;o + condena&ccedil;&atilde;o em diferen&ccedil;as</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>HE noturna sem adicional noturno</strong></td>
+							<td>
+								Aplicar adicional noturno (20%) + adicional de HE (50%) cumulativamente; hora noturna = 52min30s</td>
+							<td>
+								Diferen&ccedil;as salariais + reflexos</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>CCT com adicional superior a 50% n&atilde;o parametrizada</strong></td>
+							<td>
+								Mapear CCTs por categoria; aplicar percentual superior automaticamente</td>
+							<td>
+								Multa sindical + diferen&ccedil;as salariais retroativas</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					7. Checklist de Conformidade para ERP/Compliance</h2>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Ponto de Verifica&ccedil;&atilde;o</th>
+							<th>
+								A&ccedil;&atilde;o Preventiva no Sistema</th>
+							<th>
+								Risco de N&atilde;o Conformidade</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Divisor mensal incorreto</strong></td>
+							<td>
+								Parametrizar divisor por jornada semanal (220 para 44h, 200 para 40h). Bloquear cadastro de HE se divisor n&atilde;o bater com a jornada do contrato.</td>
+							<td>
+								HE paga a menor (divisor 220 usado para jornada 40h) ou a maior. Passivo trabalhista massivo.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Adicional de CCT n&atilde;o parametrizado</strong></td>
+							<td>
+								Vincular a rubrica de HE &agrave; CCT da categoria. Se a CCT exigir 70%, o sistema n&atilde;o pode pagar 50%.</td>
+							<td>
+								Diferen&ccedil;as salariais retroativas + multas sindicais.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>HE em Domingo/Feriado paga a 50%</strong></td>
+							<td>
+								Trava l&oacute;gica: se o apontamento de ponto for em domingo ou feriado, o sistema deve aplicar automaticamente o adicional de 100% (ou o da CCT se for maior).</td>
+							<td>
+								Viola&ccedil;&atilde;o da S&uacute;mula 146 TST e Lei 605/49. Passivo certo em reclamat&oacute;ria.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>DSR sobre HE omitido</strong></td>
+							<td>
+								Motor de folha deve calcular e gerar rubrica de DSR sobre HE automaticamente (S&uacute;mula 27 TST).</td>
+							<td>
+								Maior gerador de passivo oculto. Condena&ccedil;&atilde;o certa em auditoria ou a&ccedil;&atilde;o trabalhista.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>DSR calculado sobre HE de Domingo</strong></td>
+							<td>
+								Trava: O DSR s&oacute; incide sobre HE de <strong>dias &uacute;teis</strong>. HE de domingo/feriado j&aacute; &eacute; paga em dobro e n&atilde;o gera DSR adicional.</td>
+							<td>
+								Pagamento indevido (preju&iacute;zo financeiro &agrave; empresa).</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>HE em feriado sem compensa&ccedil;&atilde;o</strong></td>
+							<td>
+								Se houver acordo de compensa&ccedil;&atilde;o (banco de horas), o sistema deve abater do saldo em vez de pagar em dinheiro.</td>
+							<td>
+								Pagamento indevido se o empregado j&aacute; folgou.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Uso de float em vez de Decimal</strong></td>
+							<td>
+								Utilizar <code>Decimal</code> do Python ou <code>Numeric</code> no PostgreSQL. Arredondar apenas no final.</td>
+							<td>
+								Erros de centavos acumulados; diverg&ecirc;ncia na DCTFWeb.</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					&nbsp;</h2>
+				<h2>
+					s</h2>
+				<h2>
+					7. INTEGRA&Ccedil;&Atilde;O COM ESOCIAL E ROTINAS DE FOLHA</h2>
+				<h3>
+					7.1. Mapeamento de Rubricas para eSocial</h3>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								Rubrica</th>
+							<th>
+								C&oacute;digo eSocial</th>
+							<th>
+								Descri&ccedil;&atilde;o</th>
+							<th>
+								Incid&ecirc;ncia</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Hora Extra Diurna</td>
+							<td>
+								0201</td>
+							<td>
+								Remunera&ccedil;&atilde;o de servi&ccedil;o extraordin&aacute;rio (dias &uacute;teis)</td>
+							<td>
+								INSS: Sim | FGTS: Sim | IRRF: Sim</td>
+						</tr>
+						<tr>
+							<td>
+								DSR sobre Hora Extra</td>
+							<td>
+								0202</td>
+							<td>
+								Descanso semanal remunerado sobre horas extras</td>
+							<td>
+								INSS: Sim | FGTS: Sim | IRRF: Sim</td>
+						</tr>
+						<tr>
+							<td>
+								Hora Extra Noturna</td>
+							<td>
+								0203</td>
+							<td>
+								HE com adicional noturno (c&aacute;lculo em cascata)</td>
+							<td>
+								INSS: Sim | FGTS: Sim | IRRF: Sim</td>
+						</tr>
+						<tr>
+							<td>
+								HE em Domingo/Feriado</td>
+							<td>
+								0204</td>
+							<td>
+								Trabalho em dia de descanso sem folga compensat&oacute;ria</td>
+							<td>
+								INSS: Sim | FGTS: Sim | IRRF: Sim</td>
+						</tr>
+						<tr>
+							<td>
+								Banco de Horas - Compensa&ccedil;&atilde;o</td>
+							<td>
+								0205</td>
+							<td>
+								Compensa&ccedil;&atilde;o de horas em banco (n&atilde;o gera pagamento)</td>
+							<td>
+								INSS: N&atilde;o | FGTS: N&atilde;o | IRRF: N&atilde;o<br />
+								&nbsp;</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					s</h2>
+				<h2>
+					10. Integra&ccedil;&atilde;o com eSocial</h2>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Evento eSocial</th>
+							<th>
+								Informa&ccedil;&atilde;o Transmitida</th>
+							<th>
+								Campo Espec&iacute;fico</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>S-1200 (Remunera&ccedil;&atilde;o)</strong></td>
+							<td>
+								Horas extras pagas no m&ecirc;s</td>
+							<td>
+								infoPerAnt (rubricas de HE 50%, 100%, DSR)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>S-1210 (Pagamentos)</strong></td>
+							<td>
+								Detalhamento do pagamento</td>
+							<td>
+								Rubricas espec&iacute;ficas de HE</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>S-2299 (Rescis&atilde;o)</strong></td>
+							<td>
+								HE n&atilde;o compensadas no banco de horas</td>
+							<td>
+								Pagamento de saldo positivo na rescis&atilde;o</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>S-1010 (Tabela de Rubricas)</strong></td>
+							<td>
+								Cadastro das rubricas de HE</td>
+							<td>
+								C&oacute;digos, incid&ecirc;ncias e naturezas</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					8. Fluxograma Decis&oacute;rio: Processamento de Horas Extras no ERP</h2>
+				<pre>
+<code>IN&Iacute;CIO: Importa&ccedil;&atilde;o do Registro de Ponto
+│
+├─► 1. Identificar Jornada Contratual:
+│   │
+│   ├─► Jornada semanal = 44h? &rarr; Divisor = 220
+│   ├─► Jornada semanal = 40h? &rarr; Divisor = 200
+│   ├─► Jornada semanal = 36h? &rarr; Divisor = 180
+│   └─► Jornada semanal = 30h? &rarr; Divisor = 150
+│
+├─► 2. Calcular Valor da Hora Normal:
+│   │
+│   └─► Valor_Hora = Sal&aacute;rio_Contratual / Divisor
+│
+├─► 3. Processar Cada Registro de Hora Extra:
+│   │
+│   ├─► Dia &eacute; Domingo ou Feriado?
+│   │   ├─► SIM &rarr; Existe folga compensat&oacute;ria v&aacute;lida?
+│   │   │   ├─► SIM &rarr; Compensar no banco de horas (sem pagamento)
+│   │   │   └─► N&Atilde;O &rarr; Aplicar adicional m&iacute;nimo de 100% (S&uacute;mula 146 TST)
+│   │   └─► N&Atilde;O (Dia &Uacute;til) &rarr; Aplicar adicional da CCT (m&iacute;nimo 50%)
+│   │
+│   ├─► Hora foi realizada no per&iacute;odo noturno?
+│   │   └─► SIM &rarr; Aplicar cumulatividade (Adic. HE + Adic. Noturno) - S&uacute;mula 60 TST
+│   │
+│   └─► Calcular: Valor_Hora &times; Horas &times; (1 + Adicional)
+│
+├─► 4. Segregar Valores para C&aacute;lculo do DSR:
+│   │
+│   ├─► Somar valor das HE realizadas em DIAS &Uacute;TEIS
+│   └─► Ignorar valor das HE realizadas em DOMINGOS/FERIADOS (j&aacute; pagas em dobro)
+│
+├─► 5. Calcular DSR sobre Horas Extras (S&uacute;mula 27 TST):
+│   │
+│   └─► DSR_HE = (Total_HE_Dias_Uteis / Dias_Uteis_M&ecirc;s) &times; (Domingos + Feriados)
+│
+├─► 6. Consolidar Totais:
+│   │
+│   ├─► Total HE = Soma de todas as HE calculadas
+│   ├─► Total com DSR = Total HE + DSR_HE
+│   └─► Gerar rubricas: [4] a [9], [257], [258] e [10] (DSR)
+│
+├─► 7. Aplicar Encargos:
+│   │
+│   ├─► INSS: Incide sobre Total com DSR
+│   ├─► FGTS: Incide sobre Total com DSR
+│   ├─► IRRF: Incide sobre Total com DSR
+│   └─► Atualizar m&eacute;dias para F&eacute;rias, 13&ordm; e Rescis&atilde;o
+│
+└─► FIM: Horas extras processadas com conformidade total</code></pre>
+				<p>
+					16. Fluxograma Decis&oacute;rio: Processamento de Horas Extras IN&Iacute;CIO: Processamento do controle de ponto │ ├─► Identificar horas trabalhadas al&eacute;m da jornada contratual: │ │ │ ├─► Jornada normal: 8h di&aacute;rias / 44h semanais │ ├─► HE = Horas trabalhadas - Jornada normal │ │ │ └─► Validar limite di&aacute;rio: │ ├─► HE &le; 2h/dia? &rarr; Conforme (regra geral) │ └─► HE &gt; 2h/dia? &rarr; Verificar CCT para limite superior │ ├─► CCT autoriza? &rarr; Permitir com alerta │ └─► CCT n&atilde;o autoriza? &rarr; Bloquear; risco de autua&ccedil;&atilde;o │ ├─► Classificar tipo de hora extra: │ │ │ ├─► HE em DIA &Uacute;TIL? │ │ ├─► Adicional padr&atilde;o: 50% │ │ ├─► Verificar CCT: adicional superior? (ex: 60%, 70%, 80%) │ │ └─► Aplicar adicional vigente │ │ │ ├─► HE em S&Aacute;BADO (ap&oacute;s jornada)? │ │ ├─► Verificar CCT: 50% ou 100%? │ │ └─► Aplicar adicional conforme norma coletiva │ │ │ ├─► HE em DOMINGO? │ │ ├─► Adicional: 100% (Lei 605/49) │ │ └─► Verificar CCT: adicional superior? │ │ │ ├─► HE em FERIADO? │ │ ├─► Identificar tipo: nacional, estadual ou municipal │ │ ├─► Adicional: 100% (Lei 605/49) │ │ ├─► Verificar CCT: adicional superior? │ │ └─► Verificar se h&aacute; folga compensat&oacute;ria (n&atilde;o paga HE) │ │ │ └─► HE NOTURNA (22h &agrave;s 5h)? │ ├─► Adicional noturno: 20% (hora = 52min30s) │ ├─► Adicional de HE: 50% ou 100% │ └─► Cumular adicionais: hora noturna &times; (1 + 0,20 + adicional HE) │ ├─► Calcular valor da hora extra: │ │ │ ├─► Valor da hora normal = Sal&aacute;rio-base &divide; Divisor (220/200/180) │ ├─► Valor HE = Valor hora normal &times; (1 + adicional) │ └─► Total HE = Valor HE &times; Quantidade de horas │ ├─► Calcular DSR sobre horas extras (S&uacute;mula 27, TST): │ │ │ ├─► DSR = (Total HE do m&ecirc;s &divide; Dias &uacute;teis) &times; Domingos/Feriados │ ├─► DSR em valor = DSR em horas &times; Valor da HE unit&aacute;ria │ └─► Integrar DSR ao total de HE no m&ecirc;s │ ├─► Verificar modalidade de compensa&ccedil;&atilde;o: │ │ │ ├─► Banco de horas individual (6 meses)? │ │ ├─► Existe acordo individual escrito? │ │ │ ├─► SIM &rarr; Creditar horas no banco; n&atilde;o pagar │ │ │ └─► N&Atilde;O &rarr; Pagar como HE com adicional │ │ └─► Alertas: 60/30/15 dias antes do vencimento │ │ │ ├─► Banco de horas coletivo (12 meses)? │ │ ├─► Existe CCT/ACT vigente autorizando? │ │ │ ├─► SIM &rarr; Creditar horas no banco; n&atilde;o pagar │ │ │ └─► N&Atilde;O &rarr; Pagar como HE com adicional │ │ └─► Alertas: 90/60/30 dias antes do vencimento │ │ │ └─► Compensa&ccedil;&atilde;o na mesma semana? │ ├─► Empregado compensou em at&eacute; 7 dias? │ │ ├─► SIM &rarr; N&atilde;o pagar; n&atilde;o creditar no banco │ │ └─► N&Atilde;O &rarr; Pagar como HE com adicional │ └─► Sem formaliza&ccedil;&atilde;o exigida │ ├─► Integrar HE &agrave;s m&eacute;dias para reflexos: │ │ │ ├─► Atualizar m&eacute;dia dos &uacute;ltimos 12 meses │ ├─► Integrar ao c&aacute;lculo de f&eacute;rias + 1/3 │ ├─► Integrar ao c&aacute;lculo de 13&ordm; sal&aacute;rio │ ├─► Integrar ao c&aacute;lculo de aviso pr&eacute;vio │ └─► Integrar &agrave; base de FGTS e INSS │ ├─► Gerar rubricas na folha de pagamento: │ ├─► HE50: Hora Extra 50% (dias &uacute;teis) │ ├─► HE100: Hora Extra 100% (domingos/feriados) │ ├─► DSR_HE: DSR sobre Horas Extras │ ├─► HE_NOTURNA: Hora Extra Noturna (se aplic&aacute;vel) │ └─► Todas com incid&ecirc;ncia de INSS, FGTS e IRRF │ └─► Gerar evento S-1200 do eSocial: ├─► Informar rubricas de HE com valores ├─► Validar consist&ecirc;ncia com folha de pagamento ├─► Transmitir at&eacute; dia 15 do m&ecirc;s subsequente └─► Arquivar comprovante de transmiss&atilde;o │ └─► Gerar relat&oacute;rio de conformidade: ├─► Total de HE pagas no m&ecirc;s (por tipo) ├─► Total de DSR calculado ├─► Saldo do banco de horas por empregado ├─► Alertas de vencimento de banco de horas ├─► M&eacute;dias atualizadas para rescis&atilde;o/f&eacute;rias └─► Economia com compensa&ccedil;&atilde;o vs pagamento │ └─► Disponibilizar dashboard para auditoria</p>
+			</div>
+
+
+</div>
+
+{% endblock titudos %}

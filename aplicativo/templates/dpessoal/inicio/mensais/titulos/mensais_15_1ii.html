@@ -1,0 +1,769 @@
+{% extends 'dpessoal/inicio/mensais/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<p>
+			&nbsp;</p>
+		<p>
+			&nbsp;</p>
+		<h2>
+			2. Ordem Topol&oacute;gica de C&aacute;lculo (Engine da Folha)</h2>
+		<h3>
+			2.1. As 7 Camadas de Processamento</h3>
+		<p>
+			O motor da folha deve processar as rubricas em <strong>7 camadas sequenciais</strong>, respeitando as depend&ecirc;ncias:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Camada</th>
+					<th>
+						Tipo</th>
+					<th>
+						Rubricas (C&oacute;digos)</th>
+					<th>
+						Depende de</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>1</strong></td>
+					<td>
+						Base Salarial</td>
+					<td>
+						[1] Sal&aacute;rio base, [3] Pr&oacute;-labore, [42] Saldo de sal&aacute;rio, [312] Aux. doen&ccedil;a 15 dias</td>
+					<td>
+						Dados cadastrais (sal&aacute;rio, dias trabalhados)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>2</strong></td>
+					<td>
+						Vari&aacute;veis</td>
+					<td>
+						[4]-[9] HE (20%-100%), [15] Adic. noturno, [27] Insalubridade, [28] Periculosidade, [31] Comiss&otilde;es, [35] Gratifica&ccedil;&otilde;es, [199]-[202] Anu&ecirc;nio/Bi&ecirc;nio/Tri&ecirc;nio/Quinqu&ecirc;nio, [257]-[258] HE 150%/200%</td>
+					<td>
+						Camada 1 (valor da hora)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>3</strong></td>
+					<td>
+						DSR</td>
+					<td>
+						[10] DSR padr&atilde;o, [297] DSR horista, [337] DSR garantia m&iacute;nima, [341] DSR comiss&otilde;es</td>
+					<td>
+						Camada 2 (soma das vari&aacute;veis)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>4</strong></td>
+					<td>
+						Benef&iacute;cios</td>
+					<td>
+						[11] Sal&aacute;rio fam&iacute;lia, [87] Vale transporte, [77] Pens&atilde;o aliment&iacute;cia, [101] Plano de sa&uacute;de, [344]-[346] Plano sa&uacute;de dependentes/coparticipa&ccedil;&atilde;o</td>
+					<td>
+						Camadas 1-3 (renda total)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>5</strong></td>
+					<td>
+						Descontos Legais (Vari&aacute;veis)</td>
+					<td>
+						[78] Faltas, [79] Atrasos, [269] DSR sobre faltas em HE, [270] DSR sobre faltas em dias</td>
+					<td>
+						Camadas 1-4</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>6</strong></td>
+					<td>
+						Bases de C&aacute;lculo</td>
+					<td>
+						[50] Base INSS folha, [51] Base FGTS, [52] Base IRRF folha, [251] Base INSS f&eacute;rias, [248] Base IRRF f&eacute;rias, [261] Base INSS 13&ordm; rescis&atilde;o, [262] Base IRRF 13&ordm; rescis&atilde;o</td>
+					<td>
+						Camadas 1-5 (soma de proventos - descontos)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>7</strong></td>
+					<td>
+						Encargos e L&iacute;quido</td>
+					<td>
+						[71] INSS, [72] IRRF, [55] FGTS, [203] Valor l&iacute;quido</td>
+					<td>
+						Camada 6 (bases consolidadas)</td>
+				</tr>
+			</tbody>
+		</table>
+		<blockquote>
+			<p>
+				<strong>⚠️ ALERTA CR&Iacute;TICO:</strong> A f&oacute;rmula do c&oacute;digo [72] (IRRF) &eacute; <code>([@16]/100 * [52]) - [@19]</code>, onde <code>[52]</code> (Base IRRF) &eacute; <code>(([@9] - [@10]) - dedu&ccedil;&otilde;es dependentes) - INSS + [210]</code>. Se o motor calcular o IRRF antes do INSS, o resultado ser&aacute; <strong>completamente errado</strong>. A ordem topol&oacute;gica &eacute; obrigat&oacute;ria.</p>
+		</blockquote>
+		<h2>
+			4. C&Aacute;LCULOS IMPORTANTES: F&Oacute;RMULAS E IMPLEMENTA&Ccedil;&Atilde;O</h2>
+		<h3>
+			4.1. Sal&aacute;rio Proporcional (Admiss&atilde;o/Rescis&atilde;o)</h3>
+		<pre>
+<code># F&oacute;rmula Geral
+Salario_Proporcional = (Salario_Mensal / Dias_Do_Mes_Civil) * Dias_Trabalhados
+
+# Exemplo: Sal&aacute;rio R$ 2.200,00 | M&ecirc;s: 30 dias | Trabalhou: 20 dias
+Salario_Proporcional = (2200 / 30) * 20 = R$ 1.466,67
+
+# Implementa&ccedil;&atilde;o Python com Decimal para precis&atilde;o monet&aacute;ria
+from decimal import Decimal, ROUND_HALF_UP
+
+def calcular_salario_proporcional(salario_mensal: Decimal, dias_mes: int, dias_trabalhados: int) -&gt; Decimal:
+    if dias_mes &lt;= 0 or dias_trabalhados &lt; 0 or dias_trabalhados &gt; dias_mes:
+        raise ValueError(&quot;Par&acirc;metros inv&aacute;lidos para c&aacute;lculo proporcional&quot;)
+    
+    valor_diario = (salario_mensal / Decimal(str(dias_mes))).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+    return (valor_diario * Decimal(str(dias_trabalhados))).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)</code></pre>
+		<h3>
+			4.2. Valor da Hora Extra</h3>
+		<pre>
+<code># F&oacute;rmula Geral
+Valor_Hora_Normal = Salario_Mensal / Divisor_Mensal
+Valor_Hora_Extra = Valor_Hora_Normal * (1 + Percentual_Adicional/100)
+
+# Divisores comuns conforme jornada semanal:
+# 44h/semana &rarr; divisor 220
+# 40h/semana &rarr; divisor 200
+# 36h/semana &rarr; divisor 180
+# 30h/semana &rarr; divisor 150
+
+# Exemplo: Sal&aacute;rio R$ 2.200,00 | Divisor 220 | Adicional 50%
+Hora_Normal = 2200 / 220 = R$ 10,00
+Hora_Extra = 10,00 * 1,50 = R$ 15,00
+
+# Implementa&ccedil;&atilde;o Python
+def calcular_hora_extra(salario: Decimal, divisor: int, adicional_percentual: Decimal) -&gt; Decimal:
+    hora_normal = (salario / Decimal(str(divisor))).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+    fator_adicional = Decimal(&#39;1&#39;) + (adicional_percentual / Decimal(&#39;100&#39;))
+    return (hora_normal * fator_adicional).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)</code></pre>
+		<h3>
+			4.3. DSR sobre Horas Extras (S&uacute;mula 101 do TST)</h3>
+		<pre>
+<code># F&oacute;rmula Simplificada (mais usada em ERPs)
+DSR_sobre_HE = Total_HE * (Dias_Uteis / Dias_Descanso)
+
+# Fator pr&aacute;tico comum: 1/6 &asymp; 16,67% (para m&ecirc;s com 26 dias &uacute;teis e 4 domingos)
+DSR_sobre_HE = Total_HE * Decimal(&#39;0.1667&#39;)
+
+# Exemplo: Total de HE no m&ecirc;s = R$ 300,00
+DSR = 300,00 * 0,1667 = R$ 50,01
+
+# Implementa&ccedil;&atilde;o Python
+def calcular_dsr_sobre_he(total_he: Decimal, dias_uteis: int, dias_descanso: int) -&gt; Decimal:
+    if dias_descanso == 0:
+        return Decimal(&#39;0&#39;)
+    fator = Decimal(str(dias_uteis)) / Decimal(str(dias_descanso))
+    return (total_he * fator).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)</code></pre>
+		<h3>
+			4.4. INSS (Tabela Progressiva 2026)</h3>
+		<pre>
+<code># Tabela INSS vigente em 2026 (exemplo - consultar valor atualizado)
+TABELA_INSS_2026 = [
+    (Decimal(&#39;0&#39;), Decimal(&#39;1412.00&#39;), Decimal(&#39;0.075&#39;)),
+    (Decimal(&#39;1412.01&#39;), Decimal(&#39;2666.68&#39;), Decimal(&#39;0.09&#39;)),
+    (Decimal(&#39;2666.69&#39;), Decimal(&#39;4000.03&#39;), Decimal(&#39;0.12&#39;)),
+    (Decimal(&#39;4000.04&#39;), Decimal(&#39;7786.02&#39;), Decimal(&#39;0.14&#39;)),
+]
+TETO_INSS = Decimal(&#39;7786.02&#39;)
+
+def calcular_inss(base_calculo: Decimal) -&gt; Decimal:
+    if base_calculo &lt;= 0:
+        return Decimal(&#39;0&#39;)
+    if base_calculo &gt; TETO_INSS:
+        base_calculo = TETO_INSS
+    
+    desconto = Decimal(&#39;0&#39;)
+    faixa_anterior = Decimal(&#39;0&#39;)
+    
+    for limite_inferior, limite_superior, aliquota in TABELA_INSS_2026:
+        if base_calculo &gt; limite_inferior:
+            base_faixa = min(base_calculo, limite_superior) - max(faixa_anterior, limite_inferior)
+            if base_faixa &gt; 0:
+                desconto += base_faixa * Decimal(str(aliquota))
+            faixa_anterior = limite_superior
+        else:
+            break
+    
+    return desconto.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)</code></pre>
+		<h3>
+			4.5. IRRF (Tabela Progressiva com Dedu&ccedil;&otilde;es)</h3>
+		<pre>
+<code># Tabela IRRF 2026 (exemplo - consultar valor atualizado)
+TABELA_IRRF_2026 = [
+    (Decimal(&#39;0&#39;), Decimal(&#39;2259.20&#39;), Decimal(&#39;0&#39;), Decimal(&#39;0&#39;)),
+    (Decimal(&#39;2259.21&#39;), Decimal(&#39;2826.65&#39;), Decimal(&#39;0.075&#39;), Decimal(&#39;169.44&#39;)),
+    (Decimal(&#39;2826.66&#39;), Decimal(&#39;3751.05&#39;), Decimal(&#39;0.15&#39;), Decimal(&#39;381.44&#39;)),
+    (Decimal(&#39;3751.06&#39;), Decimal(&#39;4664.68&#39;), Decimal(&#39;0.225&#39;), Decimal(&#39;662.77&#39;)),
+    (Decimal(&#39;4664.69&#39;), None, Decimal(&#39;0.275&#39;), Decimal(&#39;896.00&#39;)),
+]
+
+DEDUCAO_POR_DEPENDENTE = Decimal(&#39;189.59&#39;)
+
+def calcular_irrf(base_calculo: Decimal, num_dependentes: int, deducao_simplificada: bool = False) -&gt; Decimal:
+    # Base l&iacute;quida ap&oacute;s dedu&ccedil;&atilde;o de INSS e dependentes
+    base_liquida = base_calculo - (Decimal(str(num_dependentes)) * DEDUCAO_POR_DEPENDENTE)
+    
+    if base_liquida &lt;= 0:
+        return Decimal(&#39;0&#39;)
+    
+    # Aplicar tabela progressiva
+    for limite_inferior, limite_superior, aliquota, parcela_deduzir in TABELA_IRRF_2026:
+        if limite_superior is None or base_liquida &lt;= limite_superior:
+            if base_liquida &gt;= limite_inferior:
+                irrf = (base_liquida * Decimal(str(aliquota))) - Decimal(str(parcela_deduzir))
+                return max(Decimal(&#39;0&#39;), irrf).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+    
+    return Decimal(&#39;0&#39;)</code></pre>
+		<h3>
+			4.6. FGTS</h3>
+		<pre>
+<code># F&oacute;rmula Simples
+FGTS = Base_FGTS * Decimal(&#39;0.08&#39;)  # 8% para empregado CLT padr&atilde;o
+
+# Implementa&ccedil;&atilde;o Python
+def calcular_fgts(base_fgts: Decimal, aliquota: Decimal = Decimal(&#39;0.08&#39;)) -&gt; Decimal:
+    return (base_fgts * aliquota).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)</code></pre>
+		<h2>
+			5. Exemplo Pr&aacute;tico de Holerite Completo</h2>
+		<h3>
+			5.1. Holerite Processado pelo Motor</h3>
+		<table>
+			<thead>
+				<tr>
+					<th colspan="4">
+						HOLERITE - JO&Atilde;O SILVA - CPF: 123.456.789-00 - Compet&ecirc;ncia: 06/2026</th>
+				</tr>
+				<tr>
+					<th>
+						C&oacute;digo</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Proventos</th>
+					<th>
+						Descontos</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						[1]</td>
+					<td>
+						Sal&aacute;rio base (26/30)</td>
+					<td>
+						R$ 2.600,00</td>
+					<td>
+						&nbsp;</td>
+				</tr>
+				<tr>
+					<td>
+						[5]</td>
+					<td>
+						Hora extra 50% (10h)</td>
+					<td>
+						R$ 204,60</td>
+					<td>
+						&nbsp;</td>
+				</tr>
+				<tr>
+					<td>
+						[9]</td>
+					<td>
+						Hora extra 100% (4h)</td>
+					<td>
+						R$ 109,12</td>
+					<td>
+						&nbsp;</td>
+				</tr>
+				<tr>
+					<td>
+						[10]</td>
+					<td>
+						DSR sobre vari&aacute;veis</td>
+					<td>
+						R$ 47,91</td>
+					<td>
+						&nbsp;</td>
+				</tr>
+				<tr>
+					<td>
+						[31]</td>
+					<td>
+						Comiss&otilde;es</td>
+					<td>
+						R$ 500,00</td>
+					<td>
+						&nbsp;</td>
+				</tr>
+				<tr>
+					<td>
+						[11]</td>
+					<td>
+						Sal&aacute;rio fam&iacute;lia (1 dep.)</td>
+					<td>
+						R$ 67,54</td>
+					<td>
+						&nbsp;</td>
+				</tr>
+				<tr>
+					<td colspan="2">
+						<strong>TOTAL DE PROVENTOS</strong></td>
+					<td>
+						<strong>R$ 3.529,17</strong></td>
+					<td>
+						&nbsp;</td>
+				</tr>
+				<tr>
+					<td>
+						[78]</td>
+					<td>
+						Faltas (1 dia)</td>
+					<td>
+						&nbsp;</td>
+					<td>
+						R$ 100,00</td>
+				</tr>
+				<tr>
+					<td>
+						[87]</td>
+					<td>
+						Vale transporte</td>
+					<td>
+						&nbsp;</td>
+					<td>
+						R$ 180,00</td>
+				</tr>
+				<tr>
+					<td>
+						[101]</td>
+					<td>
+						Plano de sa&uacute;de</td>
+					<td>
+						&nbsp;</td>
+					<td>
+						R$ 300,00</td>
+				</tr>
+				<tr>
+					<td>
+						[71]</td>
+					<td>
+						INSS</td>
+					<td>
+						&nbsp;</td>
+					<td>
+						R$ 278,32</td>
+				</tr>
+				<tr>
+					<td>
+						[72]</td>
+					<td>
+						IRRF</td>
+					<td>
+						&nbsp;</td>
+					<td>
+						R$ 42,15</td>
+				</tr>
+				<tr>
+					<td colspan="2">
+						<strong>TOTAL DE DESCONTOS</strong></td>
+					<td>
+						&nbsp;</td>
+					<td>
+						<strong>R$ 900,47</strong></td>
+				</tr>
+				<tr>
+					<td colspan="2">
+						<strong>VALOR L&Iacute;QUIDO</strong></td>
+					<td colspan="2">
+						<strong>R$ 2.628,70</strong></td>
+				</tr>
+				<tr>
+					<td colspan="2">
+						<strong>FGTS DO M&Ecirc;S (8%)</strong></td>
+					<td colspan="2">
+						<strong>R$ 274,30</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. Resumo da Folha (Folha Consolidada)</h2>
+		<h3>
+			6.1. Estrutura do Resumo</h3>
+		<p>
+			O <strong>resumo da folha</strong> consolida todas as informa&ccedil;&otilde;es de todos os empregados em um &uacute;nico documento, servindo como base para:</p>
+		<ul>
+			<li>
+				Contabilidade (lan&ccedil;amentos no DRE)</li>
+			<li>
+				eSocial (evento S-1299 - fechamento)</li>
+			<li>
+				DCTFWeb (apura&ccedil;&atilde;o de INSS patronal)</li>
+			<li>
+				FGTS Digital (dep&oacute;sitos mensais)</li>
+		</ul>
+		<h3>
+			6.2. Exemplo de Resumo da Folha</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Valor Total</th>
+					<th>
+						N&ordm; Empregados</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Total de Proventos</td>
+					<td>
+						R$ 185.420,00</td>
+					<td>
+						45</td>
+				</tr>
+				<tr>
+					<td>
+						Total de Sal&aacute;rios Base</td>
+					<td>
+						R$ 135.000,00</td>
+					<td>
+						45</td>
+				</tr>
+				<tr>
+					<td>
+						Total de Horas Extras</td>
+					<td>
+						R$ 12.500,00</td>
+					<td>
+						28</td>
+				</tr>
+				<tr>
+					<td>
+						Total de DSR</td>
+					<td>
+						R$ 2.150,00</td>
+					<td>
+						28</td>
+				</tr>
+				<tr>
+					<td>
+						Total de Comiss&otilde;es</td>
+					<td>
+						R$ 18.700,00</td>
+					<td>
+						12</td>
+				</tr>
+				<tr>
+					<td>
+						Total de Adicionais (Noturno/Insal/Peric)</td>
+					<td>
+						R$ 8.450,00</td>
+					<td>
+						15</td>
+				</tr>
+				<tr>
+					<td>
+						Total de Sal&aacute;rio Fam&iacute;lia</td>
+					<td>
+						R$ 1.350,00</td>
+					<td>
+						20</td>
+				</tr>
+				<tr>
+					<td>
+						Outros Proventos</td>
+					<td>
+						R$ 7.270,00</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<strong>DESCONTOS</strong></td>
+				</tr>
+				<tr>
+					<td>
+						Total de INSS Retido</td>
+					<td>
+						R$ 14.850,00</td>
+					<td>
+						45</td>
+				</tr>
+				<tr>
+					<td>
+						Total de IRRF Retido</td>
+					<td>
+						R$ 6.320,00</td>
+					<td>
+						32</td>
+				</tr>
+				<tr>
+					<td>
+						Total de VT Descontado</td>
+					<td>
+						R$ 4.500,00</td>
+					<td>
+						38</td>
+				</tr>
+				<tr>
+					<td>
+						Total de Pens&atilde;o Aliment&iacute;cia</td>
+					<td>
+						R$ 2.100,00</td>
+					<td>
+						5</td>
+				</tr>
+				<tr>
+					<td>
+						Total de Faltas/Atrasos</td>
+					<td>
+						R$ 850,00</td>
+					<td>
+						8</td>
+				</tr>
+				<tr>
+					<td>
+						Total de Planos de Sa&uacute;de</td>
+					<td>
+						R$ 13.500,00</td>
+					<td>
+						40</td>
+				</tr>
+				<tr>
+					<td>
+						Outros Descontos</td>
+					<td>
+						R$ 1.200,00</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<strong>BASES DE C&Aacute;LCULO</strong></td>
+				</tr>
+				<tr>
+					<td>
+						Base INSS</td>
+					<td>
+						R$ 178.500,00</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td>
+						Base FGTS</td>
+					<td>
+						R$ 175.200,00</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td>
+						Base IRRF</td>
+					<td>
+						R$ 160.350,00</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<strong>ENCARGOS PATRONAIS</strong></td>
+				</tr>
+				<tr>
+					<td>
+						FGTS (8%)</td>
+					<td>
+						R$ 14.016,00</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td>
+						INSS Patronal (20%)</td>
+					<td>
+						R$ 35.700,00</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td>
+						RAT (1% a 3%)</td>
+					<td>
+						R$ 3.500,00</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td>
+						Terceiros (5,8%)</td>
+					<td>
+						R$ 10.350,00</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<strong>TOTAL GERAL DA FOLHA</strong></td>
+				</tr>
+				<tr>
+					<td>
+						L&iacute;quido a Pagar aos Empregados</td>
+					<td>
+						R$ 142.100,00</td>
+					<td>
+						45</td>
+				</tr>
+				<tr>
+					<td>
+						Total de Encargos Patronais</td>
+					<td>
+						R$ 63.566,00</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Custo Total da Folha</strong></td>
+					<td>
+						<strong>R$ 205.666,00</strong></td>
+					<td>
+						-</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			7. Extrato Mensal (Consolida&ccedil;&atilde;o para eSocial e DCTFWeb)</h2>
+		<h3>
+			7.1. Estrutura do Extrato Mensal</h3>
+		<p>
+			O <strong>extrato mensal</strong> &eacute; o documento que consolida as informa&ccedil;&otilde;es para transmiss&atilde;o ao eSocial e apura&ccedil;&atilde;o na DCTFWeb:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Informa&ccedil;&atilde;o</th>
+					<th>
+						Valor</th>
+					<th>
+						Evento eSocial</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						N&uacute;mero de empregados ativos</td>
+					<td>
+						45</td>
+					<td>
+						S-1200</td>
+				</tr>
+				<tr>
+					<td>
+						Total de remunera&ccedil;&otilde;es (bruto)</td>
+					<td>
+						R$ 185.420,00</td>
+					<td>
+						S-1200</td>
+				</tr>
+				<tr>
+					<td>
+						Base de contribui&ccedil;&atilde;o INSS</td>
+					<td>
+						R$ 178.500,00</td>
+					<td>
+						S-1200</td>
+				</tr>
+				<tr>
+					<td>
+						INSS retido dos empregados</td>
+					<td>
+						R$ 14.850,00</td>
+					<td>
+						S-1210</td>
+				</tr>
+				<tr>
+					<td>
+						Base FGTS</td>
+					<td>
+						R$ 175.200,00</td>
+					<td>
+						S-1200</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS devido (8%)</td>
+					<td>
+						R$ 14.016,00</td>
+					<td>
+						FGTS Digital</td>
+				</tr>
+				<tr>
+					<td>
+						INSS Patronal (20%)</td>
+					<td>
+						R$ 35.700,00</td>
+					<td>
+						DCTFWeb</td>
+				</tr>
+				<tr>
+					<td>
+						RAT (2% - exemplo)</td>
+					<td>
+						R$ 3.500,00</td>
+					<td>
+						DCTFWeb</td>
+				</tr>
+				<tr>
+					<td>
+						Terceiros (5,8%)</td>
+					<td>
+						R$ 10.350,00</td>
+					<td>
+						DCTFWeb</td>
+				</tr>
+				<tr>
+					<td>
+						Total a recolher (INSS + RAT + Terceiros)</td>
+					<td>
+						R$ 49.550,00</td>
+					<td>
+						DCTFWeb</td>
+				</tr>
+				<tr>
+					<td>
+						IRRF retido</td>
+					<td>
+						R$ 6.320,00</td>
+					<td>
+						DCTFWeb</td>
+				</tr>
+			</tbody>
+		</table>
+
+
+</div>
+
+{% endblock titudos %}

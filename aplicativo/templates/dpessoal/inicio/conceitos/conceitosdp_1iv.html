@@ -1,0 +1,42 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+
+<div class="container">
+
+		<h1>
+			Regras de Neg&oacute;cio para Valida&ccedil;&atilde;o Automatizada</h1>
+		<pre>
+<code># Exemplo conceitual de valida&ccedil;&atilde;o de tipo de rela&ccedil;&atilde;o de trabalho
+def classificar_relacao_trabalho(dados_prestador):
+    if dados_prestador[&#39;finalidade&#39;] == &#39;economica&#39; and dados_prestador[&#39;subordinacao&#39;]:
+        return &#39;EMPREGADO_CLT&#39;
+    elif dados_prestador[&#39;ambito&#39;] == &#39;residencial&#39; and dados_prestador[&#39;frequencia_semanal&#39;] &gt;= 2:
+        return &#39;EMPREGADO_DOMESTICO&#39;
+    elif dados_prestador[&#39;intermediacao&#39;] in [&#39;sindicato&#39;, &#39;OGMO&#39;]:
+        return &#39;TRABALHADOR_AVULSO&#39;
+    elif not dados_prestador[&#39;subordinacao&#39;] and dados_prestador[&#39;assuncao_riscos&#39;]:
+        return &#39;AUTONOMO&#39;
+    elif dados_prestador[&#39;frequencia_semanal&#39;] &lt; 2 and not dados_prestador[&#39;habitualidade&#39;]:
+        return &#39;EVENTUAL&#39;
+    else:
+        return &#39;ANALISE_MANUAL_NECESSARIA&#39;</code></pre>
+		
+
+
+</div>
+
+{% endblock titudos %}

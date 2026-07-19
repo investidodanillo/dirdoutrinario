@@ -1,0 +1,232 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_5i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_5ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_5iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_5iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			Lei do Est&aacute;gio (Lei n&ordm; 11.788/2008)</h1>
+                  <hr />
+	  <li><a class="nav-link" href="{% url 'dp:admissao_1_5doc1' %}">Lei do Estágio (Lei nº 11.788/2008)</a></li>
+	  <hr />
+		<h2>
+			Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Seguro contra acidentes vencido</strong></td>
+					<td>
+						Dashboard com alerta autom&aacute;tico 30 dias antes do vencimento da ap&oacute;lice. Bloquear folha se vencido.</td>
+					<td>
+						Reconhecimento autom&aacute;tico de v&iacute;nculo empregat&iacute;cio pela Justi&ccedil;a do Trabalho.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Est&aacute;gio excedendo 2 anos</strong></td>
+					<td>
+						Trava no sistema: bloquear prorroga&ccedil;&atilde;o do TCE ap&oacute;s 730 dias (exceto PCD).</td>
+					<td>
+						V&iacute;nculo empregat&iacute;cio autom&aacute;tico; recolhimento retroativo de todos os encargos CLT.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Horas extras ou sobrejornada</strong></td>
+					<td>
+						Bloqueio total de registro de horas extras no apontamento de ponto do estagi&aacute;rio.</td>
+					<td>
+						Descaracteriza&ccedil;&atilde;o do est&aacute;gio; pagamento de HE + reflexos + v&iacute;nculo.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Falta de matr&iacute;cula escolar</strong></td>
+					<td>
+						Exigir upload do comprovante de matr&iacute;cula semestral. Alerta se n&atilde;o houver renova&ccedil;&atilde;o.</td>
+					<td>
+						Nulidade do TCE; reconhecimento de v&iacute;nculo.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Bolsa e VT em est&aacute;gio n&atilde;o obrigat&oacute;rio</strong></td>
+					<td>
+						Trava: se tipo = &quot;N&atilde;o Obrigat&oacute;rio&quot;, o sistema exige preenchimento dos valores de bolsa e VT.</td>
+					<td>
+						Viola&ccedil;&atilde;o do Art. 12 da Lei 11.788/2008; nulidade do termo.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Jornada em &eacute;poca de provas</strong></td>
+					<td>
+						Integra&ccedil;&atilde;o com calend&aacute;rio acad&ecirc;mico da institui&ccedil;&atilde;o de ensino para reduzir jornada automaticamente.</td>
+					<td>
+						Viola&ccedil;&atilde;o do Art. 10, &sect;2&ordm;; passivo trabalhista.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desvio de fun&ccedil;&atilde;o</strong></td>
+					<td>
+						Alerta se o n&uacute;mero de estagi&aacute;rios for desproporcional ao quadro de empregados e supervisores.</td>
+					<td>
+						Multa do MTE; a&ccedil;&atilde;o civil p&uacute;blica do MPT; reconhecimento de v&iacute;nculo em massa.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>eSocial com c&oacute;digo errado</strong></td>
+					<td>
+						Usar c&oacute;digo de categoria 901 (Estagi&aacute;rio) no S-2200 e S-1200. N&atilde;o transmitir como empregado.</td>
+					<td>
+						Rejei&ccedil;&atilde;o do evento; inconsist&ecirc;ncia na DCTFWeb; autua&ccedil;&atilde;o previdenci&aacute;ria.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			Fluxograma Decis&oacute;rio: Gest&atilde;o do Est&aacute;gio no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Solicita&ccedil;&atilde;o de Contrata&ccedil;&atilde;o de Estagi&aacute;rio
+│
+├─► 1. Valida&ccedil;&atilde;o de Pr&eacute;-requisitos:
+│   ├─► Estudante possui matr&iacute;cula ativa e comprovada?
+│   ├─► A empresa possui ap&oacute;lice de seguro v&aacute;lida?
+│   ├─► A institui&ccedil;&atilde;o de ensino &eacute; reconhecida pelo MEC?
+│   └─► SE N&Atilde;O &rarr; Bloquear contrata&ccedil;&atilde;o.
+│
+├─► 2. Defini&ccedil;&atilde;o do Tipo de Est&aacute;gio:
+│   ├─► &Eacute; requisito para diploma&ccedil;&atilde;o (Obrigat&oacute;rio)?
+│   │   └─► SIM &rarr; Bolsa e VT s&atilde;o facultativos.
+│   └─► &Eacute; atividade opcional (N&atilde;o Obrigat&oacute;rio)?
+│       └─► SIM &rarr; Bolsa e VT s&atilde;o COMPULS&Oacute;RIOS.
+│
+├─► 3. Cadastro no ERP:
+│   ├─► Categoria eSocial: 901 (Estagi&aacute;rio)
+│   ├─► Prazo do TCE: Data de In&iacute;cio + 2 anos (730 dias)
+│   ├─► Jornada: Parametrizada conforme n&iacute;vel de ensino
+│   ├─► Trava de HE: Bloqueada
+│   ├─► Trava de 13&ordm;/F&eacute;rias/FGTS: Bloqueadas
+│   └─► Alerta de vencimento do seguro: 30 dias antes
+│
+├─► 4. Processamento da Bolsa Mensal:
+│   ├─► Natureza: Indenizat&oacute;ria (sem INSS, sem FGTS, sem IRRF)
+│   ├─► N&atilde;o calcular DSR, n&atilde;o calcular reflexos
+│   ├─► Pagar recesso proporcional se gozado
+│   └─► Transmitir S-1200 ao eSocial (apenas para fins informativos/previdenci&aacute;rios se aplic&aacute;vel)
+│
+├─► 5. Monitoramento Cont&iacute;nuo (Compliance):
+│   ├─► Controle de frequ&ecirc;ncia escolar (renova&ccedil;&atilde;o semestral)
+│   ├─► Controle de relat&oacute;rios de atividades (trimestral/semestral)
+│   ├─► Alerta de &eacute;poca de provas (redu&ccedil;&atilde;o de jornada)
+│   ├─► Alerta de proximidade do limite de 2 anos
+│   └─► Valida&ccedil;&atilde;o de proporcionalidade (n&ordm; estagi&aacute;rios vs. empregados)
+│
+├─► 6. T&eacute;rmino do Est&aacute;gio:
+│   ├─► T&eacute;rmino do prazo (2 anos)
+│   ├─► Conclus&atilde;o do curso (formatura)
+│   ├─► Desligamento a pedido
+│   ├─► Trancamento de matr&iacute;cula
+│   └─► N&Atilde;O h&aacute; aviso pr&eacute;vio, N&Atilde;O h&aacute; multa de 40% FGTS, N&Atilde;O h&aacute; seguro-desemprego.
+│
+└─► FIM: Est&aacute;gio regularizado sem risco de v&iacute;nculo</code></pre>
+		<h2>
+			Integra&ccedil;&atilde;o com o eSocial</h2>
+		<h3>
+			10.1. Eventos Envolvidos</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Evento</th>
+					<th>
+						Finalidade</th>
+					<th>
+						C&oacute;digo de Categoria</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>S-2200</strong></td>
+					<td>
+						Cadastro do estagi&aacute;rio (In&iacute;cio do est&aacute;gio)</td>
+					<td>
+						901 (Estagi&aacute;rio)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2206</strong></td>
+					<td>
+						Altera&ccedil;&atilde;o de dados cadastrais (ex: mudan&ccedil;a de curso)</td>
+					<td>
+						901</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-1200</strong></td>
+					<td>
+						Remunera&ccedil;&atilde;o (Bolsa-aux&iacute;lio)</td>
+					<td>
+						901</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2299</strong></td>
+					<td>
+						Desligamento (T&eacute;rmino do est&aacute;gio)</td>
+					<td>
+						901</td>
+				</tr>
+			</tbody>
+		</table>
+		<blockquote>
+			<p>
+				<strong>Aten&ccedil;&atilde;o:</strong> Embora o est&aacute;gio n&atilde;o gere v&iacute;nculo empregat&iacute;cio, o eSocial exige o cadastro do estagi&aacute;rio (S-2200) e o envio da remunera&ccedil;&atilde;o (S-1200) para fins de controle estat&iacute;stico e de fiscaliza&ccedil;&atilde;o pelo MTE. A categoria 901 possui regras de preenchimento espec&iacute;ficas e n&atilde;o gera encargos previdenci&aacute;rios na DCTFWeb.</p>
+		</blockquote>
+		<h2>
+			S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<blockquote>
+			<p>
+				O est&aacute;gio &eacute; uma ferramenta poderosa de forma&ccedil;&atilde;o e redu&ccedil;&atilde;o de custos, mas &eacute; cercado por <strong>riscos jur&iacute;dicos severos</strong>. A jurisprud&ecirc;ncia do TST &eacute; implac&aacute;vel: qualquer falha formal (falta de seguro, excesso de jornada, prazo excedido) transforma o est&aacute;gio em contrato de trabalho, gerando um passivo trabalhista e previdenci&aacute;rio colossal.</p>
+			<p>
+				Para o ERP SaaS, recomenda-se:</p>
+			<ol>
+				<li>
+					<strong>Implementar valida&ccedil;&otilde;es de compliance:</strong> O sistema deve bloquear a folha se o seguro estiver vencido ou se o prazo de 2 anos for ultrapassado.</li>
+				<li>
+					<strong>Parametrizar limites de jornada:</strong> O sistema deve conhecer o n&iacute;vel de ensino do estagi&aacute;rio e bloquear apontamentos de horas extras ou sobrejornada.</li>
+				<li>
+					<strong>Alertar sobre &eacute;poca de provas:</strong> Integrar o calend&aacute;rio acad&ecirc;mico para reduzir a jornada automaticamente.</li>
+				<li>
+					<strong>Monitorar proporcionalidade:</strong> Alertar se o n&uacute;mero de estagi&aacute;rios for desproporcional ao quadro de empregados, evitando autua&ccedil;&otilde;es por desvio de fun&ccedil;&atilde;o.</li>
+				<li>
+					<strong>Segregar naturezas jur&iacute;dicas:</strong> O motor de folha deve tratar a bolsa-aux&iacute;lio como indenizat&oacute;ria, sem calcular INSS, FGTS, IRRF, 13&ordm; ou f&eacute;rias.</li>
+				<li>
+					<strong>Transmitir corretamente ao eSocial:</strong> Usar a categoria 901 para evitar inconsist&ecirc;ncias na DCTFWeb.</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina a Lei do Est&aacute;gio e a implementa com rigor no ERP entrega ao cliente n&atilde;o apenas conformidade legal, mas tamb&eacute;m <strong>prote&ccedil;&atilde;o contra passivos milion&aacute;rios</strong> e <strong>otimiza&ccedil;&atilde;o financeira</strong> (ao evitar o reconhecimento de v&iacute;nculo).</p>
+		</blockquote>
+
+
+
+</div>
+
+{% endblock titudos %}

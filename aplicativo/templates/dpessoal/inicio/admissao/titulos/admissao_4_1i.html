@@ -1,0 +1,347 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_4_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_4_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_4_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_4_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			Declara&ccedil;&atilde;o de Dependentes para IRRF (Lei n&ordm; 9.250/1995):</h1>
+		<h4>
+			Regras de Elegibilidade, Dedu&ccedil;&atilde;o Legal vs. Simplificada e Motor de Valida&ccedil;&atilde;o para ERP SaaS</h4>
+		<p>
+			A Declara&ccedil;&atilde;o de Dependentes &eacute; o documento que instrui a fonte pagadora (empresa) a aplicar as dedu&ccedil;&otilde;es legais na base de c&aacute;lculo do Imposto de Renda Retido na Fonte (IRRF). O risco fiscal aqui &eacute; severo: se a empresa aceitar um dependente ineleg&iacute;vel (ex: filho de 25 anos n&atilde;o universit&aacute;rio), a Receita Federal glosar&aacute; a dedu&ccedil;&atilde;o na Declara&ccedil;&atilde;o de Ajuste Anual (DAA) do empregado, gerando multa de of&iacute;cio e cobran&ccedil;a de imposto com juros.</p>
+		<h2>
+			1. Conceito e Base Legal</h2>
+		<h3>
+			1.1. O que &eacute; a Declara&ccedil;&atilde;o de Dependentes?</h3>
+		<p>
+			&Eacute; o documento (f&iacute;sico ou digital) pelo qual o empregado informa &agrave; fonte pagadora os dados de seus dependentes, autorizando a aplica&ccedil;&atilde;o das dedu&ccedil;&otilde;es legais na base de c&aacute;lculo do IRRF mensal. &Eacute; a base para a reten&ccedil;&atilde;o correta do imposto e para a concilia&ccedil;&atilde;o com a Declara&ccedil;&atilde;o de Ajuste Anual (DIRPF) do trabalhador.</p>
+		<h3>
+			1.2. Fundamenta&ccedil;&atilde;o Legal Consolidada</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 9.250/1995</strong></td>
+					<td>
+						Art. 35</td>
+					<td>
+						Define quem pode ser considerado dependente para fins de IRRF.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IN RFB n&ordm; 1.500/2014</strong></td>
+					<td>
+						Arts. 58 a 65</td>
+					<td>
+						Regulamenta as dedu&ccedil;&otilde;es na fonte e na declara&ccedil;&atilde;o anual; regras de guarda.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 15.270/2025</strong></td>
+					<td>
+						Art. 3&ordm;-A</td>
+					<td>
+						Institui a <strong>Dedu&ccedil;&atilde;o Simplificada</strong> de R$ 607,20 (que substitui dependentes, INSS, etc. se mais vantajosa).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 8.069/1990 (ECA)</strong></td>
+					<td>
+						Arts. 33 e 34</td>
+					<td>
+						Define guarda judicial e tutela para fins de depend&ecirc;ncia.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Regras de Elegibilidade: Quem pode ser Dependente?</h2>
+		<p>
+			A legisla&ccedil;&atilde;o &eacute; r&iacute;gida quanto aos crit&eacute;rios. O ERP deve possuir um motor de valida&ccedil;&atilde;o que impe&ccedil;a o cadastro de dependentes fora das regras.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Grau de Parentesco / Condi&ccedil;&atilde;o</th>
+					<th>
+						Limite de Idade</th>
+					<th>
+						Condi&ccedil;&otilde;es Espec&iacute;ficas</th>
+					<th>
+						Documenta&ccedil;&atilde;o Comprobat&oacute;ria</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>C&ocirc;njuge / Companheiro(a)</strong></td>
+					<td>
+						Sem limite</td>
+					<td>
+						Casamento civil ou uni&atilde;o est&aacute;vel (com filho em comum, ou &gt;5 anos de uni&atilde;o, ou Declara&ccedil;&atilde;o de Uni&atilde;o Est&aacute;vel).</td>
+					<td>
+						Certid&atilde;o de Casamento ou Declara&ccedil;&atilde;o de Uni&atilde;o Est&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Filho(a) / Enteado(a)</strong></td>
+					<td>
+						<strong>At&eacute; 21 anos</strong></td>
+					<td>
+						Regra geral. (Nota: A apostila original menciona 18 anos, mas a Lei 9.250/95 permite at&eacute; 21 anos. Para fins de IRRF, o limite &eacute; 21 anos).</td>
+					<td>
+						Certid&atilde;o de Nascimento.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Filho(a) / Enteado(a) Universit&aacute;rio ou T&eacute;cnico</strong></td>
+					<td>
+						<strong>At&eacute; 24 anos</strong></td>
+					<td>
+						Matriculado em universidade ou escola t&eacute;cnica de 2&ordm; grau.</td>
+					<td>
+						Declara&ccedil;&atilde;o de Matr&iacute;cula da Institui&ccedil;&atilde;o de Ensino.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Irm&atilde;o(&atilde;), Neto(a), Bisneto(a)</strong></td>
+					<td>
+						<strong>At&eacute; 21 anos</strong> (ou 24 se estudante)</td>
+					<td>
+						Sem arrimo dos pais e sob guarda judicial do contribuinte.</td>
+					<td>
+						Termo de Guarda Judicial + Certid&atilde;o de Nascimento.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Pais, Av&oacute;s, Bisav&oacute;s</strong></td>
+					<td>
+						Sem limite</td>
+					<td>
+						Devem estar sob depend&ecirc;ncia econ&ocirc;mica (comprovada).</td>
+					<td>
+						Certid&atilde;o de Nascimento/Casamento + Comprovantes de despesas.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Menor pobre</strong></td>
+					<td>
+						<strong>At&eacute; 21 anos</strong></td>
+					<td>
+						Sob guarda judicial do contribuinte.</td>
+					<td>
+						Termo de Guarda Judicial.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Absolutamente incapaz</strong></td>
+					<td>
+						Sem limite</td>
+					<td>
+						Sob tutela ou curatela do contribuinte.</td>
+					<td>
+						Termo de Tutela/Curatela + Laudo M&eacute;dico.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Ex-c&ocirc;njuge</strong></td>
+					<td>
+						Sem limite</td>
+					<td>
+						Se o contribuinte paga pens&atilde;o aliment&iacute;cia (apenas a pens&atilde;o &eacute; dedut&iacute;vel, o ex-c&ocirc;njuge <strong>n&atilde;o</strong> &eacute; dependente, mas a pens&atilde;o entra como dedu&ccedil;&atilde;o).</td>
+					<td>
+						Senten&ccedil;a Judicial ou Escritura P&uacute;blica de Div&oacute;rcio.</td>
+				</tr>
+			</tbody>
+		</table>
+		<blockquote>
+			<p>
+				<strong>Aten&ccedil;&atilde;o Cr&iacute;tica para o ERP:</strong> A regra da <strong>exclusividade</strong> &eacute; fundamental. Um dependente s&oacute; pode ser declarado por <strong>uma &uacute;nica pessoa</strong> no ano-calend&aacute;rio. Se o casal optar por declara&ccedil;&otilde;es em separado, apenas um dos c&ocirc;njuges pode declarar os filhos. O ERP deve alertar o empregado sobre essa regra para evitar a &quot;Malha Fina&quot; da Receita Federal.</p>
+		</blockquote>
+		<h2>
+			3. O Impacto da Lei 15.270/2025: Dedu&ccedil;&atilde;o Legal vs. Simplificada</h2>
+		<h3>
+			3.1. A Nova Realidade do IRRF (2026)</h3>
+		<p>
+			A partir de 2026, o contribuinte possui duas op&ccedil;&otilde;es de dedu&ccedil;&atilde;o na base de c&aacute;lculo do IRRF. Deve calcular <strong>automaticamente</strong> qual op&ccedil;&atilde;o &eacute; mais vantajosa para o empregado:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Dedu&ccedil;&atilde;o</th>
+					<th>
+						Valor</th>
+					<th>
+						Como Funciona</th>
+					<th>
+						Quando &eacute; Mais Vantajosa</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Dedu&ccedil;&atilde;o Legal (Tradicional)</strong></td>
+					<td>
+						R$ 189,59 por dependente + INSS + Pens&atilde;o Aliment&iacute;cia</td>
+					<td>
+						Soma-se o valor de cada dependente e as dedu&ccedil;&otilde;es efetivas.</td>
+					<td>
+						Quando o empregado possui <strong>4 ou mais dependentes</strong> ou possui pens&atilde;o aliment&iacute;cia elevada.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dedu&ccedil;&atilde;o Simplificada</strong></td>
+					<td>
+						<strong>R$ 607,20 fixos</strong></td>
+					<td>
+						Substitui <strong>todas</strong> as dedu&ccedil;&otilde;es legais (dependentes, INSS, pens&atilde;o).</td>
+					<td>
+						Quando o empregado possui <strong>0 a 3 dependentes</strong> e o INSS retido &eacute; baixo.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			3.2. Exemplo Pr&aacute;tico de Compara&ccedil;&atilde;o</h3>
+		<p>
+			<strong>Cen&aacute;rio:</strong> Empregado com sal&aacute;rio de R$ 5.000,00 e 2 filhos.</p>
+		<ul>
+			<li>
+				<strong>Dedu&ccedil;&atilde;o Legal:</strong> INSS (aprox. R$ 450) + 2 dependentes (2 &times; R$ 189,59 = R$ 379,18) = <strong>R$ 829,18</strong></li>
+			<li>
+				<strong>Dedu&ccedil;&atilde;o Simplificada:</strong> <strong>R$ 607,20</strong></li>
+			<li>
+				<strong>Conclus&atilde;o:</strong> Neste caso, a <strong>Dedu&ccedil;&atilde;o Legal</strong> &eacute; mais vantajosa (R$ 829,18 &gt; R$ 607,20).</li>
+		</ul>
+		<p>
+			<strong>Cen&aacute;rio 2:</strong> Empregado com sal&aacute;rio de R$ 3.000,00 e 1 filho.</p>
+		<ul>
+			<li>
+				<strong>Dedu&ccedil;&atilde;o Legal:</strong> INSS (aprox. R$ 250) + 1 dependente (R$ 189,59) = <strong>R$ 439,59</strong></li>
+			<li>
+				<strong>Dedu&ccedil;&atilde;o Simplificada:</strong> <strong>R$ 607,20</strong></li>
+			<li>
+				<strong>Conclus&atilde;o:</strong> Neste caso, a <strong>Dedu&ccedil;&atilde;o Simplificada</strong> &eacute; mais vantajosa (R$ 607,20 &gt; R$ 439,59).</li>
+		</ul>
+		<h2>
+			7. Modelo de Declara&ccedil;&atilde;o de Dependentes (Para o ERP)</h2>
+		<p>
+			O ERP deve gerar automaticamente um documento para assinatura do empregado, contendo:</p>
+		<ul>
+			<li>
+				<strong>Dados da Empresa:</strong> Raz&atilde;o Social, CNPJ, Endere&ccedil;o.</li>
+			<li>
+				<strong>Dados do Empregado:</strong> Nome, CPF, CTPS, Cargo, Sal&aacute;rio.</li>
+			<li>
+				<strong>Rela&ccedil;&atilde;o de Dependentes:</strong> Nome completo, CPF, Data de Nascimento, Grau de Parentesco.</li>
+			<li>
+				<strong>Declara&ccedil;&atilde;o de Ci&ecirc;ncia:</strong> &quot;Declaro, sob as penas da lei, que as informa&ccedil;&otilde;es acima s&atilde;o verdadeiras e que os dependentes aqui listados n&atilde;o est&atilde;o sendo declarados por outra pessoa f&iacute;sica. Estou ciente de que a falsidade desta declara&ccedil;&atilde;o pode implicar na apura&ccedil;&atilde;o de crime previsto na legisla&ccedil;&atilde;o penal.&quot;</li>
+			<li>
+				<strong>Data e Assinatura</strong> (f&iacute;sica ou digital via Gov.br).</li>
+		</ul>
+		<h2>
+			8. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>Lei n&ordm; 9.250/1995 (Art. 35):</strong> Define os dependentes para fins de IRRF.</li>
+			<li>
+				<strong>IN RFB n&ordm; 1.500/2014 (Arts. 58 a 65):</strong> Regulamenta as dedu&ccedil;&otilde;es na fonte e na DAA.</li>
+			<li>
+				<strong>Lei n&ordm; 15.270/2025:</strong> Institui a Dedu&ccedil;&atilde;o Simplificada de R$ 607,20.</li>
+			<li>
+				<strong>Lei n&ordm; 8.069/1990 (ECA):</strong> Regula a guarda judicial e tutela.</li>
+			<li>
+				<strong>C&oacute;digo Civil (Arts. 1.634 e seguintes):</strong> Poder familiar e tutela.</li>
+		</ul>
+		<h2>
+			9. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Lei 9.250/1995 (Planalto)</td>
+					<td>
+						http://www.planalto.gov.br/ccivil_03/leis/L9250.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Receita Federal - Dependentes</td>
+					<td>
+						https://www.gov.br/receitafederal/pt-br/assuntos/irpf</td>
+				</tr>
+				<tr>
+					<td>
+						IN RFB 1.500/2014</td>
+					<td>
+						https://www.gov.br/receitafederal/pt-br/assuntos/legislacao/instrucoes-normativas/2014/in-rfb-1500-2014</td>
+				</tr>
+				<tr>
+					<td>
+						Portal Gov.br (Declara&ccedil;&atilde;o de Dependentes)</td>
+					<td>
+						https://www.gov.br/pt-br/servicos/declarar-imposto-de-renda</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			10. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade e ERP SaaS</h2>
+		<blockquote>
+			<p>
+				A Declara&ccedil;&atilde;o de Dependentes &eacute; a pe&ccedil;a-chave para a reten&ccedil;&atilde;o correta do IRRF. O erro mais comum &eacute; a aceita&ccedil;&atilde;o de dependentes inelig&iacute;veis (ex: filho maior de 21 anos n&atilde;o universit&aacute;rio), o que gera malha fiscal para o empregado e responsabilidade solid&aacute;ria para a fonte pagadora. Al&eacute;m disso, a partir de 2026, o ERP deve possuir um motor inteligente que compara a Dedu&ccedil;&atilde;o Legal (R$ 189,59 por dependente) com a Dedu&ccedil;&atilde;o Simplificada (R$ 607,20 fixos), aplicando automaticamente a op&ccedil;&atilde;o mais vantajosa para o trabalhador.</p>
+		</blockquote>
+		<h2>
+			11. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>Declara&ccedil;&atilde;o de Dependentes:&nbsp;</strong>Documento que instrui a fonte pagadora a aplicar dedu&ccedil;&otilde;es legais na base de c&aacute;lculo do IRRF.</dt>
+			<dt>
+				<strong>Dedu&ccedil;&atilde;o Legal:&nbsp;</strong>Regime que permite deduzir R$ 189,59 por dependente, al&eacute;m de INSS e pens&atilde;o aliment&iacute;cia.</dt>
+			<dt>
+				<strong>Dedu&ccedil;&atilde;o Simplificada:&nbsp;</strong>Regime institu&iacute;do pela Lei 15.270/2025 que permite deduzir R$ 607,20 fixos, substituindo as dedu&ccedil;&otilde;es legais.</dt>
+			<dt>
+				<strong>Guarda Judicial:&nbsp;</strong>Instrumento legal que atribui a um terceiro a responsabilidade por menor, permitindo sua inclus&atilde;o como dependente.</dt>
+			<dt>
+				<strong>Malha Fina:&nbsp;</strong>Procedimento da Receita Federal que ret&eacute;m declara&ccedil;&otilde;es com inconsist&ecirc;ncias (ex: dependente declarado por duas pessoas) para an&aacute;lise manual.</dt>
+			<dt>
+				<strong>Exclusividade do Dependente:&nbsp;</strong>Regra que impede que um mesmo dependente seja declarado por mais de uma pessoa f&iacute;sica no mesmo ano-calend&aacute;rio.</dt>
+			<dt>
+				<strong>DIRPF:&nbsp;</strong>Declara&ccedil;&atilde;o de Imposto de Renda Pessoa F&iacute;sica. Declara&ccedil;&atilde;o anual onde o contribuinte ajusta o IRRF retido na fonte.</dt>
+			<dt>
+				<strong>Arrimo de Fam&iacute;lia:&nbsp;</strong>Condi&ccedil;&atilde;o de depend&ecirc;ncia econ&ocirc;mica. Para irm&atilde;os/netos, exige-se que n&atilde;o tenham o sustento garantido pelos pais.</dt>
+		</dl>
+		<h2>
+			12. Conclus&atilde;o</h2>
+		<p>
+			A gest&atilde;o de dependentes para fins de IRRF &eacute; uma das rotinas mais sens&iacute;veis do Departamento Pessoal. A combina&ccedil;&atilde;o das regras r&iacute;gidas da Lei 9.250/95 com a nova Dedu&ccedil;&atilde;o Simplificada da Lei 15.270/2025 exige um ERP SaaS que v&aacute; al&eacute;m do cadastro b&aacute;sico: &eacute; necess&aacute;rio um <strong>motor de valida&ccedil;&atilde;o e otimiza&ccedil;&atilde;o tribut&aacute;ria</strong>.</p>
+
+
+</div>
+
+{% endblock titudos %}

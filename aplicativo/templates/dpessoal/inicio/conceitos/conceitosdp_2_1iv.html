@@ -1,0 +1,39 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+<h2>JORNADA DE TRABALHO</h2>
+
+<h2>HE C&aacute;lculo e Limites</h2>
+
+<h3>6.1. Conceito e Remunera&ccedil;&atilde;o</h3>
+
+<p>&Eacute; a presta&ccedil;&atilde;o de servi&ccedil;o al&eacute;m da jornada contratual/legal. Deve ser remunerada com acr&eacute;scimo m&iacute;nimo de <strong>50%</strong> sobre a hora normal (Art. 7&ordm;, XVI, CF/88 e Art. 59, CLT), podendo ser superior por norma coletiva.</p>
+
+<h3>6.2. F&oacute;rmula de C&aacute;lculo</h3>
+
+<pre>
+<code># C&aacute;lculo do valor da hora extra (exemplo conceitual)
+def calcular_hora_extra(salario_mensal, horas_extras, percentual_adicional=0.50):
+    # Sal&aacute;rio-hora normal (divisor 220 para 44h semanais)
+    hora_normal = salario_mensal / 220
+    # Valor da hora extra com adicional
+    valor_hora_extra = hora_normal * (1 + percentual_adicional)
+    # Total devido
+    return valor_hora_extra * horas_extras</code></pre>
+
+</div>
+
+{% endblock titudos %}

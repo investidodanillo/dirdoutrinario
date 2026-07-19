@@ -1,0 +1,502 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2_2i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2_2ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2_2iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2_2iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+<h1>
+				<strong>INTERVALOS DE JORNADA: </strong></h1>
+			<p>
+				<strong>INTRAJORNADA E INTERJORNADA - GEST&Atilde;O, CONFORMIDADE E IMPACTOS NO ERP</strong></p>
+			<div class="container">
+				<p>
+					A correta gest&atilde;o dos intervalos de jornada &eacute; um dos maiores geradores de passivo trabalhista no Brasil. A Reforma Trabalhista (Lei 13.467/2017) alterou significativamente a natureza jur&iacute;dica do pagamento por supress&atilde;o de intervalo, impactando diretamente o c&aacute;lculo de folha, encargos e reflexos. Este guia aborda os aspectos conceituais, legais, operacionais e de automa&ccedil;&atilde;o para ERPs cont&aacute;beis.</p>
+				<h2>
+					1. Conceitos Fundamentais</h2>
+				<p>
+					Os intervalos de jornada s&atilde;o per&iacute;odos de interrup&ccedil;&atilde;o ou suspens&atilde;o da presta&ccedil;&atilde;o de servi&ccedil;os, inseridos na din&acirc;mica laboral para garantir a recupera&ccedil;&atilde;o fisiol&oacute;gica e ps&iacute;quica do trabalhador. Doutrinariamente, n&atilde;o se confundem com a jornada efetiva de trabalho, pois neles o empregado recupera sua&nbsp;<em>disponibilidade</em>.</p>
+				<h3>
+					1.1. Distin&ccedil;&atilde;o entre Intervalo Intrajornada e Interjornada</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Aspecto</th>
+							<th>
+								Intervalo Intrajornada</th>
+							<th>
+								Intervalo Interjornada</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Conceito</strong></td>
+							<td>
+								Pausa realizada <strong>durante</strong> a jornada de trabalho</td>
+							<td>
+								Per&iacute;odo de descanso <strong>entre</strong> o fim de uma jornada e o in&iacute;cio da outra</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Finalidade</strong></td>
+							<td>
+								Descanso e alimenta&ccedil;&atilde;o no decorrer do expediente</td>
+							<td>
+								Recupera&ccedil;&atilde;o f&iacute;sica e mental completa antes de novo expediente</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Base Legal</strong></td>
+							<td>
+								Art. 71, CLT</td>
+							<td>
+								Art. 66, CLT</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Flexibiliza&ccedil;&atilde;o</strong></td>
+							<td>
+								Pode ser reduzido por acordo/conven&ccedil;&atilde;o coletiva (m&iacute;nimo 30 min)</td>
+							<td>
+								<strong>N&atilde;o pode</strong> ser reduzido por negocia&ccedil;&atilde;o coletiva (inviol&aacute;vel)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Contagem na jornada</strong></td>
+							<td>
+								N&atilde;o computado como tempo de trabalho (salvo supress&atilde;o)</td>
+							<td>
+								Separador entre jornadas; n&atilde;o integra nenhuma delas</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Exemplo pr&aacute;tico</strong></td>
+							<td>
+								Almo&ccedil;o das 12h &agrave;s 13h em jornada das 8h &agrave;s 17h</td>
+							<td>
+								Encerramento &agrave;s 20h &rarr; in&iacute;cio permitido apenas ap&oacute;s 7h do dia seguinte</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					2. Intervalo Intrajornada: Regras e Dura&ccedil;&otilde;es (Art. 71, CLT)</h2>
+				<h3>
+					2.1. Tabela de Dura&ccedil;&atilde;o M&iacute;nima por Jornada</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Jornada Di&aacute;ria</th>
+							<th>
+								Intervalo M&iacute;nimo Obrigat&oacute;rio</th>
+							<th>
+								Intervalo M&aacute;ximo</th>
+							<th>
+								Base Legal</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>At&eacute; 4 horas</strong></td>
+							<td>
+								N&atilde;o h&aacute; obrigatoriedade</td>
+							<td>
+								-</td>
+							<td>
+								Art. 71, caput, CLT</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Superior a 4 horas e at&eacute; 6 horas</strong></td>
+							<td>
+								15 minutos</td>
+							<td>
+								-</td>
+							<td>
+								Art. 71, caput, CLT</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Superior a 6 horas</strong></td>
+							<td>
+								1 hora</td>
+							<td>
+								2 horas (salvo acordo em contr&aacute;rio)</td>
+							<td>
+								Art. 71, caput, CLT</td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					2.2. Redu&ccedil;&atilde;o por Negocia&ccedil;&atilde;o Coletiva (P&oacute;s-Reforma 2017)</h3>
+				<p>
+					<strong>Art. 71, &sect;4&ordm;, CLT (alterado pela Lei 13.467/2017):</strong> O intervalo intrajornada para jornadas superiores a 6 horas pode ser reduzido para <strong>m&iacute;nimo de 30 minutos</strong>, desde que previsto em <strong>acordo individual escrito</strong>, conven&ccedil;&atilde;o coletiva ou acordo coletivo de trabalho, e haja condi&ccedil;&otilde;es adequadas de repouso e alimenta&ccedil;&atilde;o.</p>
+				<p>
+					<strong>Requisitos para validade da redu&ccedil;&atilde;o:</strong></p>
+				<ul>
+					<li>
+						Previs&atilde;o em acordo individual escrito, CCT ou ACT</li>
+					<li>
+						Intervalo m&iacute;nimo de 30 minutos (n&atilde;o pode ser inferior)</li>
+					<li>
+						Condi&ccedil;&otilde;es adequadas de repouso e alimenta&ccedil;&atilde;o no local de trabalho</li>
+					<li>
+						N&atilde;o se aplica a atividades insalubres ou perigosas sem previs&atilde;o espec&iacute;fica</li>
+				</ul>
+				<h3>
+					2.3. Natureza Jur&iacute;dica do Pagamento por Supress&atilde;o (Art. 71, &sect;4&ordm;, CLT)</h3>
+				<p>
+					<strong>Aten&ccedil;&atilde;o cr&iacute;tica para o ERP:</strong> A Reforma Trabalhista alterou a natureza do pagamento por supress&atilde;o parcial ou total do intervalo intrajornada.</p>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Aspecto</th>
+							<th>
+								Regra Atual (p&oacute;s-2017)</th>
+							<th>
+								Impacto no C&aacute;lculo</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Natureza da verba</strong></td>
+							<td>
+								<strong>Indenizat&oacute;ria</strong> (n&atilde;o salarial)</td>
+							<td>
+								N&atilde;o integra sal&aacute;rio para nenhum efeito</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Incid&ecirc;ncia de INSS</strong></td>
+							<td>
+								N&atilde;o incide</td>
+							<td>
+								N&atilde;o comp&otilde;e base de c&aacute;lculo previdenci&aacute;ria</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Incid&ecirc;ncia de FGTS</strong></td>
+							<td>
+								N&atilde;o incide</td>
+							<td>
+								N&atilde;o comp&otilde;e base de c&aacute;lculo do FGTS</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Reflexos em outras verbas</strong></td>
+							<td>
+								N&atilde;o gera reflexos</td>
+							<td>
+								N&atilde;o impacta f&eacute;rias, 13&ordm;, aviso pr&eacute;vio, horas extras</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Valor do pagamento</strong></td>
+							<td>
+								Per&iacute;odo suprimido + 50% sobre hora normal</td>
+							<td>
+								C&aacute;lculo: (valor hora normal &times; minutos suprimidos &divide; 60) &times; 1,5</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					<strong>Exce&ccedil;&atilde;o importante:</strong> Se conven&ccedil;&atilde;o ou acordo coletivo estabelecer tratamento mais favor&aacute;vel (ex: natureza salarial com reflexos), prevalece a norma coletiva (Art. 611-A, CLT). O ERP deve validar CCT/ACT aplic&aacute;vel antes de aplicar a regra geral.</p>
+				<h3>
+					2.4 Princ&iacute;pios Norteadores:</h3>
+				<ul>
+					<li>
+						<strong>Princ&iacute;pio da Dignidade da Pessoa Humana (Art. 1&ordm;, III, CF/88):</strong>&nbsp;O trabalhador n&atilde;o &eacute; uma m&aacute;quina; a pausa &eacute; essencial para a preserva&ccedil;&atilde;o da sa&uacute;de f&iacute;sica e mental.</li>
+					<li>
+						<strong>Princ&iacute;pio da Prote&ccedil;&atilde;o &agrave; Sa&uacute;de e Seguran&ccedil;a do Trabalho:</strong>&nbsp;Fundamenta as Normas Regulamentadoras (como a NR-17, que trata da ergonomia e pausas cognitivas).</li>
+					<li>
+						<strong>Princ&iacute;pio da Irrenunciabilidade de Direitos (Art. 9&ordm;, CLT):</strong>&nbsp;O empregado n&atilde;o pode, validamente, abrir m&atilde;o de seus intervalos em prol de &quot;maior produtividade&quot; ou &quot;b&ocirc;nus&quot;, sob pena de nulidade da cl&aacute;usula.</li>
+				</ul>
+				<h2>
+					3. Esp&eacute;cies de Intervalos e Regimes Jur&iacute;dicos</h2>
+				<h3>
+					3.1. Intervalo Interjornada: Regra Inviol&aacute;vel (Art. 66, CLT)</h3>
+				<h3>
+					&Eacute; o per&iacute;odo de descanso&nbsp;<em>entre</em>&nbsp;duas jornadas consecutivas de trabalho. A lei estabelece um m&iacute;nimo de&nbsp;<strong>11 horas consecutivas</strong>&nbsp;de descanso. Este intervalo visa garantir a recupera&ccedil;&atilde;o biol&oacute;gica completa do trabalhador antes do rein&iacute;cio das atividades.</h3>
+				<h4>
+					3.1.1. Caracter&iacute;sticas Essenciais</h4>
+				<ul>
+					<li>
+						<h4>
+							<strong>Dura&ccedil;&atilde;o m&iacute;nima:</strong> 11 (onze) horas consecutivas entre o fim de uma jornada e o in&iacute;cio da outra</h4>
+					</li>
+					<li>
+						<strong>Inviolabilidade:</strong> N&atilde;o pode ser reduzido por acordo individual, conven&ccedil;&atilde;o ou acordo coletivo</li>
+					<li>
+						<strong>Finalidade:</strong> Garantia de recupera&ccedil;&atilde;o f&iacute;sica e mental completa do trabalhador</li>
+					<li>
+						<strong>Aplica&ccedil;&atilde;o:</strong> Todas as jornadas, inclusive para empregados em regime de compensa&ccedil;&atilde;o ou banco de horas</li>
+				</ul>
+				<h4>
+					3.1.2. Exemplo Pr&aacute;tico de C&aacute;lculo</h4>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Situa&ccedil;&atilde;o</th>
+							<th>
+								C&aacute;lculo</th>
+							<th>
+								Resultado</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Encerramento &agrave;s 20h</td>
+							<td>
+								20h + 11 horas = 7h do dia seguinte</td>
+							<td>
+								In&iacute;cio permitido apenas ap&oacute;s 7h</td>
+						</tr>
+						<tr>
+							<td>
+								Encerramento &agrave;s 22h</td>
+							<td>
+								22h + 11 horas = 9h do dia seguinte</td>
+							<td>
+								In&iacute;cio permitido apenas ap&oacute;s 9h</td>
+						</tr>
+						<tr>
+							<td>
+								Encerramento &agrave; 1h da manh&atilde;</td>
+							<td>
+								1h + 11 horas = 12h (meio-dia) do mesmo dia</td>
+							<td>
+								In&iacute;cio permitido apenas ap&oacute;s 12h</td>
+						</tr>
+					</tbody>
+				</table>
+				<h4>
+					3.1.3. Penalidades por Supress&atilde;o do Intervalo Interjornada</h4>
+				<h4>
+					A n&atilde;o concess&atilde;o das 11 horas m&iacute;nimas implica:</h4>
+				<ul>
+					<li>
+						<strong>Pagamento das horas suprimidas:</strong> Com acr&eacute;scimo m&iacute;nimo de 50% sobre o valor da hora normal</li>
+					<li>
+						<strong>Natureza:</strong> A jurisprud&ecirc;ncia ainda debate se &eacute; salarial ou indenizat&oacute;ria; na d&uacute;vida, o ERP deve tratar como salarial com reflexos (precau&ccedil;&atilde;o conservadora)</li>
+					<li>
+						<strong>Danos morais:</strong> Descumprimento cont&iacute;nuo pode gerar indeniza&ccedil;&atilde;o por preju&iacute;zo &agrave; sa&uacute;de e bem-estar do trabalhador</li>
+					<li>
+						<strong>Multa administrativa:</strong> Autua&ccedil;&atilde;o do MTE por descumprimento da NR-1 e Art. 66, CLT</li>
+				</ul>
+				<h3>
+					3.2. Intervalo Intrajornada (Art. 71 da CLT)</h3>
+				<h3>
+					&Eacute; a pausa concedida&nbsp;<em>durante</em>&nbsp;a jornada de trabalho, destinada a repouso e alimenta&ccedil;&atilde;o. A dura&ccedil;&atilde;o &eacute; escalonada conforme a dura&ccedil;&atilde;o da jornada:</h3>
+				<ul>
+					<li>
+						<strong>Jornada superior a 6 horas:</strong>&nbsp;Intervalo m&iacute;nimo de 1 hora e m&aacute;ximo de 2 horas.</li>
+					<li>
+						<strong>Jornada entre 4 e 6 horas:</strong>&nbsp;Intervalo de 15 minutos.</li>
+					<li>
+						<strong>Jornada de at&eacute; 4 horas:</strong>&nbsp;N&atilde;o h&aacute; obriga&ccedil;&atilde;o legal de intervalo intrajornada.</li>
+				</ul>
+				<p>
+					<strong>Redu&ccedil;&atilde;o do Intervalo (Art. 71, &sect;3&ordm;, CLT):</strong>&nbsp;Mediante acordo escrito individual ou negocia&ccedil;&atilde;o coletiva, o intervalo pode ser reduzido para, no m&iacute;nimo, 30 minutos, desde que o empregador forne&ccedil;a alimenta&ccedil;&atilde;o adequada no local de trabalho (requisito material e formal cumulativo).</p>
+				<h3>
+					3.3 Intervalo Semanal (Repouso Semanal Remunerado - RSR)</h3>
+				<p>
+					Previsto no Art. 67 da CLT e na Lei 605/49, consiste em&nbsp;<strong>24 horas consecutivas</strong>&nbsp;de descanso, preferencialmente aos domingos. Diferencia-se dos intervalos di&aacute;rios por sua dura&ccedil;&atilde;o e fun&ccedil;&atilde;o social de conv&iacute;vio familiar e comunit&aacute;rio.</p>
+				<h3>
+					2.4 Intervalos Especiais e Normativos</h3>
+				<ul>
+					<li>
+						<strong>Amamenta&ccedil;&atilde;o (Art. 396, CLT):</strong>&nbsp;Dois descansos de meia hora cada, ou um de uma hora, at&eacute; o filho completar 6 meses.&nbsp;<em>Nota Doutrin&aacute;ria:</em>&nbsp;A licen&ccedil;a-maternidade estendida (180 dias) posterga o gozo desse direito, mas n&atilde;o o extingue; ele deve ser concedido ao retorno ao trabalho.</li>
+					<li>
+						<strong>Digitadores (Art. 72, CLT):</strong>&nbsp;10 minutos de descanso a cada 90 minutos de trabalho cont&iacute;nuo.</li>
+					<li>
+						<strong>Telegrafistas e Telefonistas (Art. 227, CLT):</strong>&nbsp;Intervalos espec&iacute;ficos de 15 minutos a cada 2 ou 3 horas de trabalho cont&iacute;nuo.</li>
+					<li>
+						<strong>NR-17 (Ergonomia):</strong>&nbsp;Exige pausas para recupera&ccedil;&atilde;o psicofisiol&oacute;gica em atividades de digita&ccedil;&atilde;o, atendimento ao p&uacute;blico (telemarketing) e levantamento manual de peso.</li>
+				</ul>
+				<h2>
+					4. Exce&ccedil;&otilde;es e Regulamenta&ccedil;&otilde;es Espec&iacute;ficas por Categoria</h2>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Categoria Profissional</th>
+							<th>
+								Regra Espec&iacute;fica de Intervalo</th>
+							<th>
+								Base Legal</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Trabalhadores em Minas e Subsolos</strong></td>
+							<td>
+								15 minutos de descanso a cada 3 horas trabalhadas consecutivas</td>
+							<td>
+								Art. 71, &sect;1&ordm;, CLT</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Trabalhadores em Frigor&iacute;ficos</strong></td>
+							<td>
+								20 minutos de descanso a cada 1 hora e 40 minutos de trabalho cont&iacute;nuo</td>
+							<td>
+								Art. 71, &sect;2&ordm;, CLT + NR-36</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Mulheres Lactantes</strong></td>
+							<td>
+								Dois intervalos de 30 minutos cada para amamenta&ccedil;&atilde;o (at&eacute; 6 meses de idade do beb&ecirc;)</td>
+							<td>
+								Art. 396, CLT</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Atividades Manuais Repetitivas (Digitadores, Escritur&aacute;rios)</strong></td>
+							<td>
+								Descanso de 10 minutos a cada 90 minutos trabalhados (recomenda&ccedil;&atilde;o ergon&ocirc;mica)</td>
+							<td>
+								NR-17 (Ergonomia)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Telefonistas e Operadores de Telemarketing</strong></td>
+							<td>
+								Duas pausas de 10 minutos cada, al&eacute;m do intervalo intrajornada regular</td>
+							<td>
+								Art. 227, CLT + S&uacute;mula 377, TST</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Motoristas Profissionais (Lei 13.103/2015)</strong></td>
+							<td>
+								1 hora de intervalo a cada 5h30 de dire&ccedil;&atilde;o; descanso de 11h entre jornadas</td>
+							<td>
+								Lei 13.103/2015 (Lei do Motorista)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Banc&aacute;rios</strong></td>
+							<td>
+								Intervalo de 1h30 (geralmente previsto em CCT da categoria)</td>
+							<td>
+								CCT dos Banc&aacute;rios</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Operadores de Telemarketing (Lei 12.545/2011)</strong></td>
+							<td>
+								Intervalo de 10 minutos a cada 60 minutos de opera&ccedil;&atilde;o efetiva</td>
+							<td>
+								Lei 12.545/2011 + CCT</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					<strong>Aten&ccedil;&atilde;o para o ERP:</strong> O sistema deve parametrizar regras espec&iacute;ficas por categoria profissional (CBO) e validar automaticamente contra CCT/ACT aplic&aacute;vel. A omiss&atilde;o de intervalos espec&iacute;ficos gera passivo oculto de alta magnitude.</p>
+				<h2>
+					5. Integra&ccedil;&atilde;o com Controle de Ponto Eletr&ocirc;nico</h2>
+				<h3>
+					5.1. Requisitos T&eacute;cnicos (Portaria 671/2021 - REP e RAA)</h3>
+				<ul>
+					<li>
+						<strong>Registro obrigat&oacute;rio:</strong> Entrada, sa&iacute;da, in&iacute;cio e fim de intervalo intrajornada</li>
+					<li>
+						<strong>Imutabilidade:</strong> Registros n&atilde;o podem ser alterados ou exclu&iacute;dos; apenas retificados com justificativa</li>
+					<li>
+						<strong>Trilha de auditoria:</strong> Log completo de todas as altera&ccedil;&otilde;es com usu&aacute;rio, data/hora e motivo</li>
+					<li>
+						<strong>Pr&eacute;-assinala&ccedil;&atilde;o:</strong> Permitida apenas para empregados em regime especial (externos, teletrabalho), com valida&ccedil;&atilde;o posterior</li>
+					<li>
+						<strong>Assinatura digital:</strong> Obrigat&oacute;ria para valida&ccedil;&atilde;o dos registros pelo empregado (ICP-Brasil ou biometria)</li>
+				</ul>
+				<h2>
+					6. Natureza Jur&iacute;dica e Consequ&ecirc;ncias da Supress&atilde;o ou Concess&atilde;o Parcial</h2>
+				<p>
+					Este &eacute; um dos pontos de maior diverg&ecirc;ncia e evolu&ccedil;&atilde;o jurisprudencial, exigindo aten&ccedil;&atilde;o redobrada da Contabilidade e do DP.</p>
+				<h3>
+					6.1 Supress&atilde;o do Intervalo Intrajornada (Art. 71, &sect;4&ordm;, CLT)</h3>
+				<p>
+					A Reforma Trabalhista (Lei 13.467/2017) alterou a natureza jur&iacute;dica da penalidade. A n&atilde;o concess&atilde;o ou concess&atilde;o parcial do intervalo gera o pagamento de uma verba de&nbsp;<strong>natureza estritamente indenizat&oacute;ria</strong>, no valor de 50% sobre a hora normal de trabalho,&nbsp;<strong>apenas pelo per&iacute;odo suprimido</strong>.</p>
+				<p>
+					<strong>Diverg&ecirc;ncia Doutrin&aacute;ria e Jurisprudencial (Cen&aacute;rio 2025):</strong></p>
+				<ul>
+					<li>
+						<em>Corrente Majorit&aacute;ria (TST):</em>&nbsp;A natureza &eacute; indenizat&oacute;ria. Portanto,&nbsp;<strong>n&atilde;o reflete</strong>&nbsp;em f&eacute;rias, 13&ordm; sal&aacute;rio, FGTS, aviso pr&eacute;vio ou INSS (Orienta&ccedil;&atilde;o Jurisprudencial 354 da SDI-1 do TST).</li>
+					<li>
+						<em>Corrente Minorit&aacute;ria/Cr&iacute;tica:</em>&nbsp;Alguns doutrinadores e magistrados de primeira inst&acirc;ncia argumentam que, se a supress&atilde;o for&nbsp;<em>habitual e total</em>, a verba perde sua natureza indenizat&oacute;ria e se torna salarial, devendo refletir em todos os encargos, aplicando-se analogicamente a S&uacute;mula 437 do TST (que trata de intervalos para asseio corporal em ambientes insalubres).</li>
+				</ul>
+				<h3>
+					6.2 Supress&atilde;o do Intervalo Interjornada</h3>
+				<p>
+					A redu&ccedil;&atilde;o do intervalo interjornada n&atilde;o possui previs&atilde;o de penalidade espec&iacute;fica na CLT como a do intrajornada. Contudo, a&nbsp;<strong>S&uacute;mula 110 do TST</strong>&nbsp;estabelece que o empregado que trabalha durante o per&iacute;odo de intervalo interjornada tem direito ao pagamento, como hora extra, do per&iacute;odo correspondente &agrave; supress&atilde;o, com os devidos reflexos salariais e encargos. ssss</p>
+				<h2>
+					7. Impactos Pr&aacute;ticos Multidisciplinares</h2>
+				<h3>
+					7.1 Departamento Pessoal e Obriga&ccedil;&otilde;es Acess&oacute;rias (eSocial e DCTFWeb)</h3>
+				<ul>
+					<li>
+						<strong>Registro de Ponto:</strong>&nbsp;O DP deve auditar mensalmente os espelhos de ponto. Registros de intervalos de 5 ou 10 minutos em jornadas superiores a 6 horas s&atilde;o &quot;bandeiras vermelhas&quot; (red flags) que geram presun&ccedil;&atilde;o de supress&atilde;o.</li>
+					<li>
+						<strong>eSocial (Evento S-1210):</strong>&nbsp;A verba indenizat&oacute;ria do Art. 71, &sect;4&ordm;, n&atilde;o deve ser informada como rubrica salarial. Deve ser segregada como verba indenizat&oacute;ria para n&atilde;o compor a base de c&aacute;lculo do INSS e do FGTS, evitando autua&ccedil;&otilde;es autom&aacute;ticas na DCTFWeb por diverg&ecirc;ncia de bases.</li>
+					<li>
+						<strong>Jornada 12x36:</strong>&nbsp;O intervalo intrajornada nesta modalidade deve ser, no m&iacute;nimo, de 1 hora. A concess&atilde;o de apenas 30 minutos, sem acordo de redu&ccedil;&atilde;o formalizado e sem contrapartida de alimenta&ccedil;&atilde;o no local, gera passivo certo.</li>
+				</ul>
+				<h3>
+					7.2 Contabilidade Aplicada (CPC 25 e CPC 33)</h3>
+				<ul>
+					<li>
+						<strong>Provis&atilde;o de Passivos:</strong>&nbsp;Se a empresa possui uma cultura operacional que sistematicamente suprime intervalos (ex: call centers, linhas de produ&ccedil;&atilde;o), o Contador S&ecirc;nior deve constituir&nbsp;<strong>Provis&atilde;o para Passivos Trabalhistas</strong>&nbsp;(CPC 25), mesmo que a natureza seja indenizat&oacute;ria, pois o risco de perda &eacute; prov&aacute;vel e mensur&aacute;vel.</li>
+					<li>
+						<strong>Tributa&ccedil;&atilde;o:</strong>&nbsp;Embora a lei diga que &eacute; indenizat&oacute;ria, a Receita Federal do Brasil (RFB) historicamente tende a questionar a n&atilde;o incid&ecirc;ncia de INSS/FGTS sobre verbas pagas habitualmente. A documenta&ccedil;&atilde;o cont&aacute;bil deve estar blindada com laudos e pol&iacute;ticas que comprovem a natureza eventual ou estritamente indenizat&oacute;ria da verba.</li>
+				</ul>
+				<h3>
+					7.3 Gest&atilde;o de Pessoas e Compliance Trabalhista</h3>
+				<ul>
+					<li>
+						<strong>Cultura Organizacional:</strong>&nbsp;A press&atilde;o por metas que impede o empregado de parar para almo&ccedil;ar configura ass&eacute;dio moral organizacional e gera passivo por danos morais coletivos e individuais, al&eacute;m da verba do Art. 71, &sect;4&ordm;.</li>
+					<li>
+						<strong>Teletrabalho (Lei 14.442/2022):</strong>&nbsp;O controle do intervalo no home office &eacute; um desafio. A empresa deve estabelecer, em pol&iacute;tica formal, a obrigatoriedade de registro do intervalo ou a ado&ccedil;&atilde;o de regime de trabalho por tarefa/produ&ccedil;&atilde;o (Art. 62, III, CLT) para mitigar o risco de alega&ccedil;&atilde;o de supress&atilde;o de intervalo.</li>
+					<li>
+						<strong>Programas de Integridade:</strong>&nbsp;Incluir a fiscaliza&ccedil;&atilde;o dos intervalos como KPI de compliance. Auditorias internas de ponto devem ser realizadas trimestralmente. xxxxx</li>
+				</ul>
+				<h2>
+					8. S&iacute;ntese e Recomenda&ccedil;&otilde;es Estrat&eacute;gicas</h2>
+				<p>
+					A gest&atilde;o dos intervalos de jornada transcende o mero cumprimento de uma formalidade legal. &Eacute; um indicador de sa&uacute;de organizacional e um ponto cr&iacute;tico de exposi&ccedil;&atilde;o a passivos.</p>
+				<p>
+					<strong>Checklist de A&ccedil;&atilde;o Imediata para a Empresa:</strong></p>
+				<ol>
+					<li>
+						Revisar os Acordos Individuais de Redu&ccedil;&atilde;o de Intervalo: Garantir que haja a cl&aacute;usula expressa de fornecimento de alimenta&ccedil;&atilde;o no local de trabalho.</li>
+					<li>
+						Auditar o sistema de ponto: Configurar alertas no software de RH para intervalos inferiores a 50 minutos em jornadas &gt; 6h.</li>
+					<li>
+						Capacitar gestores: Proibir expressamente a solicita&ccedil;&atilde;o de que colaboradores &quot;pulem o almo&ccedil;o&quot; para finalizar demandas, documentando essa diretriz em manuais de conduta.</li>
+					<li>
+						Contabiliza&ccedil;&atilde;o correta: Segregar contabilmente as verbas de natureza salarial das indeniz&oacute;rias, fundamentando a n&atilde;o incid&ecirc;ncia tribut&aacute;ria com base na OJ 354 da SDI-1 do TST.</li>
+				</ol>
+				<p>
+					Estou &agrave; disposi&ccedil;&atilde;o para aprofundar qualquer um destes t&oacute;picos, seja na elabora&ccedil;&atilde;o de uma pol&iacute;tica interna de intervalos, no c&aacute;lculo de uma provis&atilde;o cont&aacute;bil espec&iacute;fica ou na an&aacute;lise de um caso concreto de supress&atilde;o de intervalo.</p>
+			</div>
+		
+</div>
+
+{% endblock titudos %}

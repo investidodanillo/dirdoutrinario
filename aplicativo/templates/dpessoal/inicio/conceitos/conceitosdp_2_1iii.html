@@ -1,0 +1,101 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_2iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+<h2>JORNADA DE TRABALHO</h2>
+
+<h2>7. Checklist de Conformidade para ERP/Compliance</h2>
+
+<table>
+	<thead>
+		<tr>
+			<th>Ponto de Verifica&ccedil;&atilde;o</th>
+			<th>A&ccedil;&atilde;o Preventiva</th>
+			<th>Risco de N&atilde;o Conformidade</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>Jornada superior a 44h sem controle</strong></td>
+			<td>Implementar m&oacute;dulo de registro eletr&ocirc;nico integrado ao ponto</td>
+			<td>Multa administrativa + pagamento de horas extras n&atilde;o registradas</td>
+		</tr>
+		<tr>
+			<td><strong>Intervalo intrajornada suprimido</strong></td>
+			<td>Configurar travas sist&ecirc;micas que impe&ccedil;am registro cont&iacute;nuo &gt;6h sem pausa</td>
+			<td>Pagamento do intervalo + multa de 50% sobre o valor (Art. 71, &sect;4&ordm;, CLT)</td>
+		</tr>
+		<tr>
+			<td><strong>Horas in itinere n&atilde;o computadas</strong></td>
+			<td>Criar campo para registro de transporte fornecido e local de dif&iacute;cil acesso</td>
+			<td>Reconhecimento judicial de horas extras retroativas + reflexos</td>
+		</tr>
+		<tr>
+			<td><strong>Banco de horas sem acordo coletivo</strong></td>
+			<td>Vincular compensa&ccedil;&atilde;o &agrave; exist&ecirc;ncia de instrumento coletivo v&aacute;lido no sistema</td>
+			<td>Nulidade da compensa&ccedil;&atilde;o + pagamento como hora extra com adicional</td>
+		</tr>
+		<tr>
+			<td><strong>Registro de ponto alterado</strong></td>
+			<td>Implementar log de auditoria com impossibilidade de exclus&atilde;o de registros</td>
+			<td>Presun&ccedil;&atilde;o de veracidade da jornada alegada pelo empregado (S&uacute;mula 338, TST)</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<h2>12. Preven&ccedil;&atilde;o de Passivos Trabalhistas: Boas Pr&aacute;ticas</h2>
+
+<p>Para mitigar os riscos jur&iacute;dicos e cont&aacute;beis decorrentes da jornada de trabalho, recomenda-se:</p>
+
+<ol>
+	<li><strong>Implementar sistemas robustos de controle de jornada:</strong>&nbsp;Rel&oacute;gio de ponto eletr&ocirc;nico com biometria, aplicativo de ponto com geolocaliza&ccedil;&atilde;o, ou sistema de registro online;</li>
+	<li><strong>Auditar periodicamente os registros de ponto:</strong>&nbsp;Identificar inconsist&ecirc;ncias (ex: registros de entrada e sa&iacute;da em intervalos muito curtos, registros em dias de folga, etc.);</li>
+	<li><strong>Estruturar pol&iacute;ticas claras de teletrabalho:</strong>&nbsp;Definir se haver&aacute; controle de jornada, quais s&atilde;o os hor&aacute;rios de trabalho, como ser&aacute; feito o registro de ponto, etc.;</li>
+	<li><strong>Capacitar gestores e l&iacute;deres:</strong>&nbsp;Orientar sobre os limites da jornada, os riscos de enviar mensagens de trabalho fora do hor&aacute;rio, a import&acirc;ncia de respeitar os intervalos, etc.;</li>
+	<li><strong>Conciliar mensalmente as horas extras pagas com as provisionadas:</strong>&nbsp;Garantir que o passivo cont&aacute;bil reflita a realidade das horas extras trabalhadas;</li>
+	<li><strong>Monitorar as conven&ccedil;&otilde;es e acordos coletivos:</strong>&nbsp;Verificar se h&aacute; previs&atilde;o de adicionais de horas extras superiores ao m&iacute;nimo legal, regimes especiais de jornada, etc.;</li>
+	<li><strong>Implementar programas de sa&uacute;de e seguran&ccedil;a do trabalho:</strong>&nbsp;NR-17 (Ergonomia), NR-7 (Exames M&eacute;dicos), com foco na preven&ccedil;&atilde;o de doen&ccedil;as ocupacionais decorrentes de jornadas exaustivas.</li>
+</ol>
+
+<h2>10. Impactos no eSocial e DCTFWeb</h2>
+
+<p>A gest&atilde;o da jornada de trabalho tem impactos diretos nas obriga&ccedil;&otilde;es acess&oacute;rias:</p>
+
+<h3>10.1 eSocial</h3>
+
+<ul>
+	<li><strong>Evento S-1210 (Remunera&ccedil;&atilde;o):</strong>&nbsp;Deve informar as horas extras pagas, os adicionais (noturno, de periculosidade, de insalubridade) e os reflexos sobre outras verbas;</li>
+	<li><strong>Evento S-2231 (Afastamento):</strong>&nbsp;Deve informar os afastamentos que interrompem ou suspendem a contagem da jornada;</li>
+	<li><strong>Evento S-2240 (Condi&ccedil;&otilde;es Ambientais):</strong>&nbsp;Deve informar se o trabalhador est&aacute; exposto a agentes nocivos (insalubridade, periculosidade), o que afeta a jornada (ex: adicional de insalubridade n&atilde;o reduz a jornada, mas o adicional de periculosidade sim, em alguns casos).</li>
+</ul>
+
+<h3>10.2 DCTFWeb</h3>
+
+<p>A DCTFWeb &eacute; a declara&ccedil;&atilde;o que confessa as d&iacute;vidas tribut&aacute;rias apuradas no eSocial. As horas extras impactam a DCTFWeb porque:</p>
+
+<ul>
+	<li>Integram a base de c&aacute;lculo do&nbsp;<strong>INSS patronal</strong>;</li>
+	<li>Integram a base de c&aacute;lculo do&nbsp;<strong>FGTS</strong>;</li>
+	<li>Integram a base de c&aacute;lculo do&nbsp;<strong>Sistema S</strong>&nbsp;(SESI, SENAI, SEBRAE, etc.);</li>
+	<li>Integram a base de c&aacute;lculo do&nbsp;<strong>Sal&aacute;rio-Educa&ccedil;&atilde;o</strong>.</li>
+</ul>
+
+<blockquote><strong>Impacto Cont&aacute;bil:</strong>&nbsp;A inconsist&ecirc;ncia entre as horas extras pagas (informadas no eSocial) e as horas extras provisionadas na contabilidade gera malha fiscal na DCTFWeb, com autua&ccedil;&atilde;o e cobran&ccedil;a de tributos com multa e juros. O Contador deve conciliar mensalmente os valores pagos com os provisionados.</blockquote>
+
+</div>
+
+{% endblock titudos %}

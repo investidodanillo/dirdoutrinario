@@ -3,18 +3,603 @@
 {% block titudos %}
 <!-- Link para o arquivo CSS externo -->
 <link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
 
 <div class="container">
-    <h1>Título</h1>
-    <p>
-        esta área não está legal. Ela ocupa apenas uma parte da tela. veja ================================================================================================>
-    </p>
-    <pre>
-    <u>models.py</u>
-    <code>
-        código
-    </code>
-    </pre>
+
+
+    <h1>Cálculo de Horas Extras: Divisores Mensais, Adicionais (50% a 200%), DSR sobre HE (Súmula 27 TST), HE em Descanso/Feriado (Súmula 146 TST) e Motor de Cálculo Completo para ERP SaaS</h1>
+
+   
+        <strong>Nota Técnica Crítica (Auditoria Trabalhista e Engenharia de Software):</strong> O cálculo de horas extras é o maior gerador de passivo trabalhista oculto no Brasil. Erros comuns incluem: (i) uso de divisor mensal incorreto (gerando "hora extra estrutural"); (ii) omissão do DSR sobre horas extras (Súmula 27 TST); (iii) não aplicação da cumulatividade com adicional noturno (Súmula 60 TST); e (iv) pagamento de HE em domingos/feriados com percentual inferior a 100% (Súmula 146 TST). Para o ERP SaaS, o motor deve respeitar rigorosamente as fórmulas da planilha "Relação de Eventos.xlsx" (códigos [4] a [9], [10], [257], [258]), utilizando precisão decimal absoluta para evitar divergências de centavos que, em massa, geram autuações fiscais e trabalhistas.
+   
+
+    <h2>1. Conceito e Base Legal</h2>
+    
+    <h3>1.1. O que são Horas Extras?</h3>
+    Horas extras são o tempo de trabalho que excede a jornada normal contratual ou legal. A <strong>CLT (Art. 58)</strong> estabelece que a duração normal do trabalho não deve ser superior a 8 horas diárias e 44 horas semanais. Qualquer tempo trabalhado além desses limites, ou além da jornada contratual (se inferior a 44h), é considerado hora extra e deve ser remunerado com acréscimo.
+
+    <h3>1.2. Fundamentação Legal Consolidada</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Norma</th>
+                <th>Dispositivo</th>
+                <th>Conteúdo Principal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>CF/88</strong></td>
+                <td>Art. 7º, XIII e XVI</td>
+                <td>Jornada máxima de 8h/44h e adicional mínimo de 50%</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Arts. 58 e 59</td>
+                <td>Limites de jornada, registro de ponto e acordo de prorrogação</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Art. 70</td>
+                <td>Trabalho em domingos e feriados (pagamento em dobro)</td>
+            </tr>
+            <tr>
+                <td><strong>Súmula 146, TST</strong></td>
+                <td>Enunciado</td>
+                <td>Trabalho em domingo/feriado sem folga compensatória = adicional de 100%</td>
+            </tr>
+            <tr>
+                <td><strong>Súmula 60, TST</strong></td>
+                <td>Enunciado</td>
+                <td>Adicional noturno e hora extra são cumulativos</td>
+            </tr>
+            <tr>
+                <td><strong>Súmula 27, TST</strong></td>
+                <td>Enunciado</td>
+                <td>O DSR incide sobre as horas extras habituais</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Divisores Mensais e Valor da Hora Normal</h2>
+    
+    <h3>2.1. A Importância do Divisor Correto</h3>
+    O divisor mensal é o número de horas utilizado para calcular o valor da hora normal. <strong>Usar o divisor errado gera "hora extra estrutural"</strong>, passível de condenação em massa. O divisor deve corresponder exatamente à jornada semanal contratual.
+
+    <table>
+        <thead>
+            <tr>
+                <th>Jornada Semanal</th>
+                <th>Divisor Mensal Legal</th>
+                <th>Base Legal / Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>44 horas</strong></td>
+                <td><strong>220</strong></td>
+                <td>Regra geral da CLT (Art. 58, §1º)</td>
+            </tr>
+            <tr>
+                <td><strong>40 horas</strong></td>
+                <td><strong>200</strong></td>
+                <td>Comum em bancários (CF/88, Art. 7º, XIII) ou CCT específica</td>
+            </tr>
+            <tr>
+                <td><strong>36 horas</strong></td>
+                <td><strong>180</strong></td>
+                <td>Turnos ininterruptos de revezamento (CF/88, Art. 7º, XIV)</td>
+            </tr>
+            <tr>
+                <td><strong>30 horas</strong></td>
+                <td><strong>150</strong></td>
+                <td>Professores (Lei 11.738/2008)</td>
+            </tr>
+            <tr>
+                <td><strong>25 horas</strong></td>
+                <td><strong>150</strong></td>
+                <td>Psicólogos, Assistentes Sociais (Leis 4.119/62 e 12.317/2010)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.2. Fórmula do Valor da Hora Normal</h3>
+    <pre><code>Valor_Hora_Normal = Salário_Mensal_Contratual / Divisor_Mensal
+
+Exemplo (Jornada 44h):
+Salário: R$ 2.200,00
+Divisor: 220
+Valor_Hora_Normal = 2.200 / 220 = R$ 10,00</code></pre>
+
+    <h2>3. Cálculo da Hora Extra e Adicionais</h2>
+    
+    <h3>3.1. Fórmula Geral</h3>
+    <pre><code>Valor_HE = Valor_Hora_Normal × (1 + Percentual_Adicional/100) × Quantidade_Horas_Extras
+
+Onde:
+- Percentual_Adicional: Mínimo 50% (CF/88), mas a CCT pode estabelecer 60%, 70%, 100%, etc.
+- Quantidade_Horas_Extras: Total de horas excedentes apuradas no ponto.</code></pre>
+
+    <h3>3.2. Mapeamento com a Planilha "Relação de Eventos.xlsx"</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Descrição</th>
+                <th>Fórmula da Planilha</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>[4]</strong></td>
+                <td>Hora extra 20%</td>
+                <td><code>&lt;Horas&gt; * [Valor da hora] * 1.2</code></td>
+            </tr>
+            <tr>
+                <td><strong>[5]</strong></td>
+                <td>Hora extra 50%</td>
+                <td><code>&lt;Horas&gt; * [Valor da hora] * 1.5</code></td>
+            </tr>
+            <tr>
+                <td><strong>[6]</strong></td>
+                <td>Hora extra 60%</td>
+                <td><code>&lt;Horas&gt; * [Valor da hora] * 1.6</code></td>
+            </tr>
+            <tr>
+                <td><strong>[7]</strong></td>
+                <td>Hora extra 70%</td>
+                <td><code>&lt;Horas&gt; * [Valor da hora] * 1.7</code></td>
+            </tr>
+            <tr>
+                <td><strong>[8]</strong></td>
+                <td>Hora extra 75%</td>
+                <td><code>&lt;Horas&gt; * [Valor da hora] * 1.75</code></td>
+            </tr>
+            <tr>
+                <td><strong>[9]</strong></td>
+                <td>Hora extra 100%</td>
+                <td><code>&lt;Horas&gt; * [Valor da hora] * 2</code></td>
+            </tr>
+            <tr>
+                <td><strong>[257]</strong></td>
+                <td>Hora extra 150%</td>
+                <td><code>&lt;Horas&gt; * [Valor da hora] * 2.5</code></td>
+            </tr>
+            <tr>
+                <td><strong>[258]</strong></td>
+                <td>Hora extra 200%</td>
+                <td><code>&lt;Horas&gt; * [Valor da hora] * 3</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>3.3. Exemplos Práticos</h3>
+    <strong>Exemplo 1 (Adicional 50%):</strong>
+    <ul>
+        <li>Salário: R$ 2.000,00 | Divisor: 200 (jornada 40h)</li>
+        <li>Valor da hora: R$ 2.000,00 / 200 = R$ 10,00</li>
+        <li>HE realizadas: 3 horas</li>
+        <li>Cálculo: 3 × R$ 10,00 × 1,50 = <strong>R$ 45,00</strong></li>
+            </ul>
+
+    <strong>Exemplo 2 (Adicional 60%):</strong>
+    <ul>
+        <li>Salário: R$ 3.000,00 | Divisor: 200</li>
+        <li>Valor da hora: R$ 3.000,00 / 200 = R$ 15,00</li>
+        <li>HE realizadas: 42 horas</li>
+        <li>Cálculo: 42 × R$ 15,00 × 1,60 = <strong>R$ 1.008,00</strong></li>
+    </ul>
+
+    <h2>4. Hora Extra em Dias de Descanso ou Feriados (Súmula 146 TST)</h2>
+    
+    <h3>4.1. A Regra dos 100%</h3>
+    Quando o empregado trabalha em <strong>domingos e feriados</strong> e <strong>não recebe folga compensatória</strong> dentro da semana, a hora extra deve ser paga com <strong>adicional mínimo de 100%</strong> (ou seja, o valor da hora em dobro), conforme a Súmula 146 do TST.
+
+    <h3>4.2. Exceção: Banco de Horas ou Folga Compensatória</h3>
+    Se a empresa possui acordo de compensação (banco de horas) válido e a folga é concedida dentro do prazo legal (semana, para domingos; ou conforme acordo para feriados), a hora é compensada e <strong>não gera pagamento de adicional</strong>. Caso a compensação não ocorra no prazo, o pagamento com adicional de 100% torna-se obrigatório.
+
+    <h2>5. DSR sobre Horas Extras (Súmula 27 TST)</h2>
+    
+   
+        <strong>⚠️ PONTO CRÍTICO DE COMPLIANCE:</strong> A apostila original menciona que o DSR sobre HE será abordado em outra aula. No entanto, para um ERP SaaS, <strong>isso é obrigatório no mesmo motor de cálculo</strong>. A Súmula 27 do TST determina que o DSR incide sobre as horas extras habituais.
+   
+
+    <h3>5.1. Fórmula do DSR sobre HE</h3>
+    <pre><code>DSR_sobre_HE = (Valor_Total_HE_Dias_Uteis / Dias_Uteis_Mês) × (Domingos + Feriados)
+
+Nota: HE realizadas em domingos/feriados (já pagas com 100%) NÃO geram novo DSR, pois já remuneram o descanso.</code></pre>
+
+    <h3>5.2. Mapeamento com a Planilha "Relação de Eventos.xlsx"</h3>
+    <ul>
+        <li><strong>Código [10] (DSR Padrão):</strong> <code>([4]+[5]+[6]+[8]+[9]+[15]+[339]) / [@42] * ([@37] + [@22])</code> <br><em>(Soma das HE + Adic. Noturno) / Dias Úteis × (Domingos + Feriados)</em></li>
+        <li><strong>Código [269] (DSR sobre HE por falta):</strong> Desconta o DSR proporcionalmente se houver faltas injustificadas.</li>
+    </ul>
+
+    <h3>5.3. Exemplo Prático de DSR sobre HE</h3>
+    <ul>
+        <li>Total de HE em dias úteis no mês: R$ 500,00</li>
+        <li>Dias úteis do mês: 26</li>
+        <li>Domingos e feriados do mês: 4</li>
+    </ul>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Média diária de HE</td>
+                <td>R$ 500,00 ÷ 26</td>
+                <td>R$ 19,23</td>
+            </tr>
+            <tr>
+                <td>2. DSR sobre HE</td>
+                <td>R$ 19,23 × 4</td>
+                <td><strong>R$ 76,92</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>6. Regras de Negócio para o ERP (Python/Django)</h2>
+    
+    Abaixo, a implementação de um motor robusto que calcula HE com múltiplos percentuais, DSR sobre HE e valida o divisor mensal, utilizando precisão decimal absoluta.
+
+    <pre><code># Motor Completo de Cálculo de Horas Extras para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import List, Dict
+
+@dataclass
+class RegistroHE:
+    """Estrutura para representar um registro de hora extra."""
+    quantidade_horas: Decimal
+    percentual_adicional: Decimal  # Ex: 50, 60, 100
+    tipo_dia: str  # 'DIA_UTIL', 'DOMINGO', 'FERIADO'
+
+class MotorHorasExtras:
+    """Motor completo para cálculo de horas extras e DSR sobre HE."""
+    
+    def __init__(self):
+        # Divisores legais por jornada semanal
+        self.divisores = {
+            44: Decimal('220'),
+            40: Decimal('200'),
+            36: Decimal('180'),
+            30: Decimal('150'),
+            25: Decimal('150')
+        }
+    
+    def calcular_valor_hora_normal(self, salario_mensal: Decimal, jornada_semanal: int) -> Decimal:
+        """
+        Calcula o valor da hora normal com base no divisor legal da jornada.
+        """
+        if jornada_semanal not in self.divisores:
+            raise ValueError(f"Jornada semanal {jornada_semanal}h não possui divisor legal padrão.")
+        
+        divisor = self.divisores[jornada_semanal]
+        salario = Decimal(str(salario_mensal))
+        
+        return (salario / divisor).quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)
+    
+    def calcular_he_individual(self, valor_hora: Decimal, registro: RegistroHE) -> Dict:
+        """
+        Calcula o valor de um registro específico de hora extra.
+        """
+        horas = Decimal(str(registro.quantidade_horas))
+        adicional = Decimal(str(registro.percentual_adicional)) / Decimal('100')
+        valor_hora_dec = Decimal(str(valor_hora))
+        
+        # Fórmula: Horas * Valor Hora * (1 + Adicional)
+        # Se for domingo/feriado sem compensação, força adicional mínimo de 100% (Súmula 146 TST)
+        if registro.tipo_dia in ['DOMINGO', 'FERIADO']:
+            adicional = max(adicional, Decimal('1.00'))
+        
+        fator = Decimal('1') + adicional
+        valor_total = (valor_hora_dec * horas * fator).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        
+        return {
+            "quantidade_horas": float(horas),
+            "percentual_aplicado": float(adicional * 100),
+            "tipo_dia": registro.tipo_dia,
+            "valor_total": float(valor_total)
+        }
+    
+    def calcular_dsr_sobre_he(self, total_he_dias_uteis: Decimal, dias_uteis_mes: int, 
+                               domingos_feriados_mes: int) -> Decimal:
+        """
+        Calcula o DSR sobre horas extras (Súmula 27 TST).
+        Fórmula: (Total HE Dias Úteis / Dias Úteis) * Domingos e Feriados
+        """
+        if dias_uteis_mes == 0:
+            return Decimal('0')
+        
+        he_uteis = Decimal(str(total_he_dias_uteis))
+        du = Decimal(str(dias_uteis_mes))
+        df = Decimal(str(domingos_feriados_mes))
+        
+        dsr = ((he_uteis / du) * df).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        return dsr
+    
+    def processar_folha_he(self, salario_mensal: Decimal, jornada_semanal: int,
+                            registros_he: List[RegistroHE], dias_uteis_mes: int, 
+                            domingos_feriados_mes: int) -> Dict:
+        """
+        Motor completo: processa todos os registros de HE e calcula o DSR sobre HE.
+        """
+        valor_hora = self.calcular_valor_hora_normal(salario_mensal, jornada_semanal)
+        
+        total_he_geral = Decimal('0')
+        total_he_dias_uteis = Decimal('0')
+        detalhamento = []
+        
+        for registro in registros_he:
+            calculo = self.calcular_he_individual(valor_hora, registro)
+            detalhamento.append(calculo)
+            
+            valor_registro = Decimal(str(calculo['valor_total']))
+            total_he_geral += valor_registro
+            
+            # HE em dias úteis gera DSR. HE em domingo/feriado (já com 100%) não gera DSR adicional.
+            if registro.tipo_dia == 'DIA_UTIL':
+                total_he_dias_uteis += valor_registro
+        
+        # Calcular DSR sobre HE (apenas sobre as HE de dias úteis)
+        dsr_sobre_he = self.calcular_dsr_sobre_he(
+            total_he_dias_uteis, dias_uteis_mes, domingos_feriados_mes
+        )
+        
+        total_com_dsr = total_he_geral + dsr_sobre_he
+        
+        return {
+            "salario_mensal": float(salario_mensal),
+            "jornada_semanal": jornada_semanal,
+            "divisor_utilizado": float(self.divisores[jornada_semanal]),
+            "valor_hora_normal": float(valor_hora),
+            "detalhamento_he": detalhamento,
+            "total_he_geral": float(total_he_geral.quantize(Decimal('0.01'))),
+            "total_he_dias_uteis": float(total_he_dias_uteis.quantize(Decimal('0.01'))),
+            "dsr_sobre_he": float(dsr_sobre_he),
+            "total_final_he_com_dsr": float(total_com_dsr.quantize(Decimal('0.01'))),
+            "rubricas_geradas": [
+                {"codigo": "HE_GERAL", "valor": float(total_he_geral.quantize(Decimal('0.01')))},
+                {"codigo": "[10] DSR_SOBRE_HE", "valor": float(dsr_sobre_he)}
+            ]
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorHorasExtras()
+
+print("=" * 80)
+print("CENÁRIO 1: HE EM DIA ÚTIL (50%) E FERIADO (100%)")
+print("=" * 80)
+registros = [
+    RegistroHE(quantidade_horas=Decimal('10'), percentual_adicional=Decimal('50'), tipo_dia='DIA_UTIL'),
+    RegistroHE(quantidade_horas=Decimal('4'), percentual_adicional=Decimal('50'), tipo_dia='FERIADO'), # Será forçado a 100%
+]
+
+r1 = motor.processar_folha_he(
+    salario_mensal=Decimal('2200.00'),
+    jornada_semanal=44,  # Divisor 220
+    registros_he=registros,
+    dias_uteis_mes=26,
+    domingos_feriados_mes=4
+)
+
+print(f"Salário: R$ {r1['salario_mensal']:.2f} | Jornada: {r1['jornada_semanal']}h | Divisor: {r1['divisor_utilizado']}")
+print(f"Valor da Hora Normal: R$ {r1['valor_hora_normal']:.4f}")
+print("\nDetalhamento das HE:")
+for item in r1['detalhamento_he']:
+    print(f"  - {item['quantidade_horas']}h ({item['tipo_dia']}) a {item['percentual_aplicado']}% = R$ {item['valor_total']:.2f}")
+
+print(f"\nTotal HE Geral: R$ {r1['total_he_geral']:.2f}")
+print(f"Total HE Dias Úteis (base para DSR): R$ {r1['total_he_dias_uteis']:.2f}")
+print(f"DSR sobre HE (Súmula 27 TST): R$ {r1['dsr_sobre_he']:.2f}")
+print(f"TOTAL FINAL (HE + DSR): R$ {r1['total_final_he_com_dsr']:.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 2: JORNADA 40H (DIVISOR 200) COM HE 60%")
+print("=" * 80)
+registros2 = [
+    RegistroHE(quantidade_horas=Decimal('42'), percentual_adicional=Decimal('60'), tipo_dia='DIA_UTIL'),
+]
+
+r2 = motor.processar_folha_he(
+    salario_mensal=Decimal('3000.00'),
+    jornada_semanal=40,  # Divisor 200
+    registros_he=registros2,
+    dias_uteis_mes=22,
+    domingos_feriados_mes=4
+)
+
+print(f"Salário: R$ {r2['salario_mensal']:.2f} | Jornada: {r2['jornada_semanal']}h | Divisor: {r2['divisor_utilizado']}")
+print(f"Valor da Hora Normal: R$ {r2['valor_hora_normal']:.4f}")
+print(f"Total HE: R$ {r2['total_he_geral']:.2f}")
+print(f"DSR sobre HE: R$ {r2['dsr_sobre_he']:.2f}")
+print(f"TOTAL FINAL: R$ {r2['total_final_he_com_dsr']:.2f}")</code></pre>
+
+    <h2>7. Checklist de Conformidade para ERP/Compliance</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Divisor mensal incorreto</strong></td>
+                <td>Parametrizar divisor (220, 200, 180, 150) conforme jornada semanal contratual. Bloquear cálculo se houver divergência.</td>
+                <td>"Hora extra estrutural"; passivo trabalhista massivo.</td>
+            </tr>
+            <tr>
+                <td><strong>DSR sobre HE omitido</strong></td>
+                <td>Motor deve calcular automaticamente o DSR sobre HE de dias úteis (Súmula 27 TST).</td>
+                <td>Condenação certa em ação trabalhista; autuação do MTE.</td>
+            </tr>
+            <tr>
+                <td><strong>HE em domingo/feriado com adicional &lt; 100%</strong></td>
+                <td>Trava lógica: se tipo_dia == 'DOMINGO' ou 'FERIADO', forçar adicional mínimo de 100% (Súmula 146 TST), salvo compensação válida.</td>
+                <td>Diferenças salariais; autuação trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>DSR calculado sobre HE de domingo/feriado</strong></td>
+                <td>Segregar HE: o DSR só incide sobre o valor das HE de <strong>dias úteis</strong>. HE de domingo já remunera o descanso.</td>
+                <td>Pagamento indevido (bitributação); prejuízo financeiro.</td>
+            </tr>
+            <tr>
+                <td><strong>Adicional noturno e HE não cumulativos</strong></td>
+                <td>Aplicar a regra da Súmula 60 TST: HE noturna deve somar adicional HE + adicional noturno.</td>
+                <td>Diferenças salariais; passivo trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de float em vez de Decimal</strong></td>
+                <td>Utilizar <code>Decimal</code> do Python com arredondamento <code>ROUND_HALF_UP</code> apenas no final.</td>
+                <td>Erros de centavos acumulados; divergência na DCTFWeb/eSocial.</td>
+            </tr>
+            <tr>
+                <td><strong>CCT com percentual superior ignorado</strong></td>
+                <td>Permitir parametrização do percentual de HE por código de evento (ex: 60%, 70%) conforme a CCT do cliente.</td>
+                <td>Diferenças salariais; multas sindicais.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>8. Fluxograma Decisório: Processamento de Horas Extras no ERP</h2>
+    <pre><code>INÍCIO: Importação do Registro de Ponto
+│
+├─► 1. Identificar Jornada Contratual:
+│   │
+│   ├─► Jornada semanal = 44h? → Divisor = 220
+│   ├─► Jornada semanal = 40h? → Divisor = 200
+│   ├─► Jornada semanal = 36h? → Divisor = 180
+│   └─► Jornada semanal = 30h? → Divisor = 150
+│
+├─► 2. Calcular Valor da Hora Normal:
+│   │
+│   └─► Valor_Hora = Salário_Contratual / Divisor
+│
+├─► 3. Processar Cada Registro de Hora Extra:
+│   │
+│   ├─► Dia é Domingo ou Feriado?
+│   │   ├─► SIM → Existe folga compensatória válida?
+│   │   │   ├─► SIM → Compensar no banco de horas (sem pagamento)
+│   │   │   └─► NÃO → Aplicar adicional mínimo de 100% (Súmula 146 TST)
+│   │   └─► NÃO (Dia Útil) → Aplicar adicional da CCT (mínimo 50%)
+│   │
+│   ├─► Hora foi realizada no período noturno?
+│   │   └─► SIM → Aplicar cumulatividade (Adic. HE + Adic. Noturno) - Súmula 60 TST
+│   │
+│   └─► Calcular: Valor_Hora × Horas × (1 + Adicional)
+│
+├─► 4. Segregar Valores para Cálculo do DSR:
+│   │
+│   ├─► Somar valor das HE realizadas em DIAS ÚTEIS
+│   └─► Ignorar valor das HE realizadas em DOMINGOS/FERIADOS (já pagas em dobro)
+│
+├─► 5. Calcular DSR sobre Horas Extras (Súmula 27 TST):
+│   │
+│   └─► DSR_HE = (Total_HE_Dias_Uteis / Dias_Uteis_Mês) × (Domingos + Feriados)
+│
+├─► 6. Consolidar Totais:
+│   │
+│   ├─► Total HE = Soma de todas as HE calculadas
+│   ├─► Total com DSR = Total HE + DSR_HE
+│   └─► Gerar rubricas: [4] a [9], [257], [258] e [10] (DSR)
+│
+├─► 7. Aplicar Encargos:
+│   │
+│   ├─► INSS: Incide sobre Total com DSR
+│   ├─► FGTS: Incide sobre Total com DSR
+│   ├─► IRRF: Incide sobre Total com DSR
+│   └─► Atualizar médias para Férias, 13º e Rescisão
+│
+└─► FIM: Horas extras processadas com conformidade total</code></pre>
+
+    <h2>9. Base Legal Consolidada</h2>
+    <ul>
+        <li><strong>CF/88 (Art. 7º, XIII e XVI):</strong> Jornada de 8h/44h e adicional mínimo de 50%</li>
+        <li><strong>CLT (Arts. 58 e 59):</strong> Limites de jornada e acordo de prorrogação</li>
+        <li><strong>CLT (Art. 70):</strong> Trabalho em domingos e feriados</li>
+        <li><strong>Súmula 146, TST:</strong> Trabalho em domingo/feriado sem folga = adicional de 100%</li>
+        <li><strong>Súmula 60, TST:</strong> Cumulatividade do adicional noturno e hora extra</li>
+        <li><strong>Súmula 27, TST:</strong> O DSR incide sobre as horas extras habituais</li>
+        <li><strong>OJ 394, SDI-1, TST:</strong> DSR sobre comissões e variáveis</li>
+    </ul>
+
+    <h2>10. Links Oficiais para Consulta</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>CLT Consolidada</td>
+                <td>http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+            </tr>
+            <tr>
+                <td>Súmulas e OJs do TST</td>
+                <td>https://www.tst.jus.br/sumulas</td>
+            </tr>
+            <tr>
+                <td>Constituição Federal</td>
+                <td>http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>11. Síntese Operacional para Escritórios de Contabilidade</h2>
+   
+        O cálculo de horas extras é um dos pilares da conformidade trabalhista. A omissão do DSR sobre HE (Súmula 27 TST) ou o uso de divisor incorreto são os erros mais frequentes em auditorias trabalhistas. Para o ERP SaaS, é imperativo que o motor de cálculo: (i) valide o divisor conforme a jornada contratual; (ii) aplique a cumulatividade com o adicional noturno; (iii) force o adicional de 100% em domingos/feriados sem compensação; e (iv) calcule o DSR segregando HE de dias úteis das HE de descanso.
+        O escritório que domina essa engenharia entrega ao cliente não apenas uma folha correta, mas uma blindagem contra passivos trabalhistas que podem chegar a milhões de reais em empresas de médio e grande porte.
+   
+
+    <h2>12. Glossário Técnico</h2>
+    <dl>
+        <dt><strong>Divisor Mensal</strong></dt>
+        <dd>Número de horas mensais utilizado para calcular o valor da hora normal (ex: 220 para jornada de 44h semanais).</dd>
+        
+        <dt><strong>Hora Extra Estrutural</strong></td>
+        <dd>Quando a jornada contratual é sistematicamente superior à registrada, gerando passivo por uso de divisor incorreto.</dd>
+        
+        <dt><strong>Súmula 146, TST</strong></dt>
+        <dd>Trabalho em domingo e feriado, sem compensação, deve ser pago com adicional de 100%, independentemente de previsão em CCT.</dd>
+        
+        <dt><strong>Súmula 60, TST</strong></dt>
+        <dd>O adicional noturno e o adicional de hora extra são cumulativos. A hora extra noturna deve receber ambos os adicionais.</dd>
+        
+        <dt><strong>Súmula 27, TST</strong></dt>
+        <dd>O Descanso Semanal Remunerado (DSR) incide sobre as horas extras habituais.</dd>
+        
+        <dt><strong>Banco de Horas</strong></dt>
+        <dd>Sistema de compensação de jornada que permite trocar horas extras por folgas, dentro de prazos legais (semana ou até 12 meses, conforme acordo).</dd>
+    </dl>
+
+    <h2>13. Conclusão</h2>
+    O cálculo de horas extras exige precisão matemática e conhecimento profundo da legislação trabalhista e das súmulas do TST. A simples multiplicação "horas × valor × percentual" é insuficiente para um ERP SaaS de alto nível. É necessário integrar a lógica dos divisores mensais, a cumulatividade com o adicional noturno, a regra dos 100% para domingos/feriados e, crucialmente, o cálculo do DSR sobre as horas extras de dias úteis.
+    
+    Dominar essas regras transforma o sistema de folha de pagamento em uma ferramenta de blindagem jurídica, protegendo o empregador de autuações e o empregado de supressão de direitos, elevando o padrão técnico do escritório de contabilidade ou do departamento de RH.
+
+
 </div>
 
 {% endblock titudos %}

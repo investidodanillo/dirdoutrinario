@@ -1,0 +1,512 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			Contrata&ccedil;&atilde;o de PCD (Lei n&ordm; 8.213/91, Art. 93 + Lei 13.146/2015 - LBI):</h1>
+		<div>
+			<strong>O sistema deve:</strong></div>
+		<ul>
+			<li>
+				(i) calcular automaticamente a cota obrigat&oacute;ria com base no total de empregados;</li>
+			<li>
+				(ii) validar a documenta&ccedil;&atilde;o (laudo m&eacute;dico com CID + CRAS/CATE do INSS para reabilitados); e</li>
+			<li>
+				(iii) controlar a <strong>regra da substitui&ccedil;&atilde;o pr&eacute;via</strong> na rescis&atilde;o (Art. 93, &sect;1&ordm; da Lei 8.213/91, com reda&ccedil;&atilde;o da Reforma Trabalhista 2017).</li>
+		</ul>
+		<p>
+			Um erro na parametriza&ccedil;&atilde;o dessas regras exp&otilde;e o cliente a autua&ccedil;&otilde;es fiscais, trabalhistas e administrativas simult&acirc;neas.</p>
+		<h2>
+			7. Motor de C&aacute;lculo e Gest&atilde;o de PCD para ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor completo que calcula a cota obrigat&oacute;ria, valida documenta&ccedil;&atilde;o, gerencia a regra da substitui&ccedil;&atilde;o e projeta multas potenciais.</p>
+		<pre>
+<code># Motor Completo de Gest&atilde;o de PCD para ERP SaaS
+from decimal import Decimal
+from dataclasses import dataclass
+from datetime import date
+from typing import List, Optional
+from enum import Enum
+import math
+
+class TipoDeficiencia(Enum):
+    FISICA = &quot;fisica&quot;
+    AUDITIVA = &quot;auditiva&quot;
+    VISUAL = &quot;visual&quot;
+    MENTAL = &quot;mental&quot;
+    TEA = &quot;tea&quot;
+    MULTIPLA = &quot;multipla&quot;
+    REABILITADO_INSS = &quot;reabilitado&quot;
+
+class TipoRescisao(Enum):
+    SEM_JUSTA_CAUSA = &quot;sem_justa_causa&quot;
+    COM_JUSTA_CAUSA = &quot;com_justa_causa&quot;
+    PEDIDO_DEMISSAO = &quot;pedido_demissao&quot;
+    TERMINO_PRAZO_DETERMINADO = &quot;termino_prazo&quot;
+    EXPERIENCIA = &quot;experiencia&quot;
+
+@dataclass
+class EmpregadoPCD:
+    &quot;&quot;&quot;Estrutura de dados do empregado PCD ou reabilitado.&quot;&quot;&quot;
+    cpf: str
+    nome: str
+    data_admissao: date
+    tipo_deficiencia: TipoDeficiencia
+    cid: str = &quot;&quot;
+    laudo_medico_numero: str = &quot;&quot;
+    laudo_medico_vencimento: Optional[date] = None
+    certificado_reabilitacao: str = &quot;&quot;  # Para reabilitados INSS
+    funcao: str = &quot;&quot;
+    salario: Decimal = Decimal(&#39;0&#39;)
+
+
+class MotorPCD_2026:
+    &quot;&quot;&quot;Motor completo para gest&atilde;o da cota de PCD.&quot;&quot;&quot;
+    
+    def __init__(self):
+        # Cotas obrigat&oacute;rias (Art. 93, Lei 8.213/91)
+        self.faixas_cota = [
+            {&quot;min&quot;: 100, &quot;max&quot;: 200, &quot;percentual&quot;: Decimal(&#39;0.02&#39;)},
+            {&quot;min&quot;: 201, &quot;max&quot;: 500, &quot;percentual&quot;: Decimal(&#39;0.03&#39;)},
+            {&quot;min&quot;: 501, &quot;max&quot;: 1000, &quot;percentual&quot;: Decimal(&#39;0.04&#39;)},
+            {&quot;min&quot;: 1001, &quot;max&quot;: 999999999, &quot;percentual&quot;: Decimal(&#39;0.05&#39;)}
+        ]
+        
+        # Multas (Portaria MTP 3.659/2020 - valores base 2020, atualizar conforme IPCA)
+        self.multa_minima_por_pcd = Decimal(&#39;2519.31&#39;)
+        self.multa_maxima_por_pcd = Decimal(&#39;251929.36&#39;)
+        self.fator_reincidencia = Decimal(&#39;2.0&#39;)
+    
+    # ============================================================
+    # 1. C&Aacute;LCULO DA COTA OBRIGAT&Oacute;RIA
+    # ============================================================
+    
+    def calcular_cota_obrigatoria(self, total_empregados: int) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula a cota obrigat&oacute;ria de PCD com base no total de empregados.
+        &quot;&quot;&quot;
+        if total_empregados &lt; 100:
+            return {
+                &quot;status&quot;: &quot;ISENTO&quot;,
+                &quot;total_empregados&quot;: total_empregados,
+                &quot;cota_obrigatoria&quot;: 0,
+                &quot;percentual&quot;: &quot;0%&quot;,
+                &quot;observacao&quot;: &quot;Empresa com menos de 100 empregados n&atilde;o est&aacute; obrigada a contratar PCD (facultativo).&quot;
+            }
+        
+        # Identificar faixa
+        percentual = Decimal(&#39;0&#39;)
+        for faixa in self.faixas_cota:
+            if faixa[&quot;min&quot;] &lt;= total_empregados &lt;= faixa[&quot;max&quot;]:
+                percentual = faixa[&quot;percentual&quot;]
+                break
+        
+        # Cota = CEIL(total &times; percentual)
+        cota = math.ceil(total_empregados * float(percentual))
+        
+        return {
+            &quot;status&quot;: &quot;OBRIGAT&Oacute;RIO&quot;,
+            &quot;total_empregados&quot;: total_empregados,
+            &quot;percentual&quot;: f&quot;{float(percentual) * 100:.0f}%&quot;,
+            &quot;cota_obrigatoria&quot;: cota,
+            &quot;fundamento&quot;: &quot;Art. 93, Lei 8.213/91&quot;
+        }
+    
+    # ============================================================
+    # 2. VALIDA&Ccedil;&Atilde;O DE DOCUMENTA&Ccedil;&Atilde;O
+    # ============================================================
+    
+    def validar_documentacao_pcd(self, empregado: EmpregadoPCD, 
+                                   data_referencia: date = None) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se a documenta&ccedil;&atilde;o do PCD est&aacute; em conformidade.
+        &quot;&quot;&quot;
+        if data_referencia is None:
+            data_referencia = date.today()
+        
+        erros = []
+        alertas = []
+        
+        # 1. Laudo m&eacute;dico (para PCDs n&atilde;o reabilitados)
+        if empregado.tipo_deficiencia != TipoDeficiencia.REABILITADO_INSS:
+            if not empregado.laudo_medico_numero:
+                erros.append(&quot;CR&Iacute;TICO: Falta laudo m&eacute;dico com CID. N&atilde;o conta para a cota.&quot;)
+            
+            if empregado.laudo_medico_vencimento:
+                dias_para_vencer = (empregado.laudo_medico_vencimento - data_referencia).days
+                if dias_para_vencer &lt; 0:
+                    erros.append(f&quot;CR&Iacute;TICO: Laudo m&eacute;dico vencido em {empregado.laudo_medico_vencimento}.&quot;)
+                elif dias_para_vencer &lt; 30:
+                    alertas.append(f&quot;ALERTA: Laudo m&eacute;dico vence em {dias_para_vencer} dias.&quot;)
+            
+            if not empregado.cid:
+                erros.append(&quot;CR&Iacute;TICO: CID n&atilde;o informado no laudo m&eacute;dico.&quot;)
+        
+        # 2. Certificado de reabilita&ccedil;&atilde;o (para reabilitados INSS)
+        if empregado.tipo_deficiencia == TipoDeficiencia.REABILITADO_INSS:
+            if not empregado.certificado_reabilitacao:
+                erros.append(&quot;CR&Iacute;TICO: Falta certificado de reabilita&ccedil;&atilde;o profissional do INSS.&quot;)
+        
+        # 3. Fun&ccedil;&atilde;o compat&iacute;vel
+        if not empregado.funcao:
+            alertas.append(&quot;ALERTA: Fun&ccedil;&atilde;o n&atilde;o especificada. Deve ser compat&iacute;vel com a defici&ecirc;ncia.&quot;)
+        
+        status = &quot;CONFORME&quot; if not erros else &quot;IRREGULAR&quot;
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;cpf&quot;: empregado.cpf,
+            &quot;nome&quot;: empregado.nome,
+            &quot;tipo_deficiencia&quot;: empregado.tipo_deficiencia.value,
+            &quot;conta_para_cota&quot;: len(erros) == 0,
+            &quot;erros&quot;: erros,
+            &quot;alertas&quot;: alertas
+        }
+    
+    # ============================================================
+    # 3. GEST&Atilde;O DA COTA (D&Eacute;FICIT/SUPER&Aacute;VIT)
+    # ============================================================
+    
+    def calcular_situacao_cota(self, total_empregados: int, 
+                                 pcds_ativos: List[EmpregadoPCD],
+                                 data_referencia: date = None) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula a situa&ccedil;&atilde;o atual da cota: d&eacute;ficit ou super&aacute;vit.
+        &quot;&quot;&quot;
+        if data_referencia is None:
+            data_referencia = date.today()
+        
+        # Calcular cota obrigat&oacute;ria
+        cota_info = self.calcular_cota_obrigatoria(total_empregados)
+        
+        if cota_info[&quot;status&quot;] == &quot;ISENTO&quot;:
+            return {
+                &quot;status&quot;: &quot;ISENTO&quot;,
+                &quot;observacao&quot;: &quot;Empresa n&atilde;o obrigada a contratar PCD.&quot;
+            }
+        
+        # Validar documenta&ccedil;&atilde;o de cada PCD
+        pcds_validos = []
+        pcds_invalidos = []
+        validacoes = []
+        
+        for pcd in pcds_ativos:
+            validacao = self.validar_documentacao_pcd(pcd, data_referencia)
+            validacoes.append(validacao)
+            
+            if validacao[&quot;conta_para_cota&quot;]:
+                pcds_validos.append(pcd)
+            else:
+                pcds_invalidos.append(pcd)
+        
+        cota_obrigatoria = cota_info[&quot;cota_obrigatoria&quot;]
+        pcds_efetivos = len(pcds_validos)
+        
+        if pcds_efetivos &gt;= cota_obrigatoria:
+            status = &quot;CONFORME&quot;
+            deficit = 0
+            superavit = pcds_efetivos - cota_obrigatoria
+        else:
+            status = &quot;EM D&Eacute;FICIT&quot;
+            deficit = cota_obrigatoria - pcds_efetivos
+            superavit = 0
+        
+        # Calcular multa potencial
+        multa_potencial = Decimal(&#39;0&#39;)
+        if deficit &gt; 0:
+            multa_potencial = self.multa_minima_por_pcd * Decimal(str(deficit))
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;total_empregados&quot;: total_empregados,
+            &quot;cota_obrigatoria&quot;: cota_obrigatoria,
+            &quot;percentual_cota&quot;: cota_info[&quot;percentual&quot;],
+            &quot;pcds_ativos_total&quot;: len(pcds_ativos),
+            &quot;pcds_validos&quot;: pcds_efetivos,
+            &quot;pcds_invalidos&quot;: len(pcds_invalidos),
+            &quot;deficit&quot;: deficit,
+            &quot;superavit&quot;: superavit,
+            &quot;multa_potencial_minima&quot;: float(multa_potencial.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;multa_potencial_maxima&quot;: float((self.multa_maxima_por_pcd * Decimal(str(deficit))).quantize(Decimal(&#39;0.01&#39;))) if deficit &gt; 0 else 0.0,
+            &quot;validacoes&quot;: validacoes,
+            &quot;acao_recomendada&quot;: f&quot;Contratar {deficit} PCD(s) imediatamente para evitar autua&ccedil;&atilde;o.&quot; if deficit &gt; 0 else &quot;Cota cumprida. Manter documenta&ccedil;&atilde;o atualizada.&quot;
+        }
+    
+    # ============================================================
+    # 4. REGRA DA SUBSTITUI&Ccedil;&Atilde;O PR&Eacute;VIA (Art. 93, &sect;1&ordm;)
+    # ============================================================
+    
+    def validar_rescisao_pcd(self, pcd_a_demitir: EmpregadoPCD,
+                               total_empregados: int,
+                               pcds_ativos: List[EmpregadoPCD],
+                               tipo_rescisao: TipoRescisao) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se a rescis&atilde;o de um PCD est&aacute; em conformidade com a regra da substitui&ccedil;&atilde;o pr&eacute;via.
+        &quot;&quot;&quot;
+        # Calcular cota obrigat&oacute;ria
+        cota_info = self.calcular_cota_obrigatoria(total_empregados)
+        
+        if cota_info[&quot;status&quot;] == &quot;ISENTO&quot;:
+            return {
+                &quot;status&quot;: &quot;PERMITIDO&quot;,
+                &quot;observacao&quot;: &quot;Empresa n&atilde;o obrigada a contratar PCD. Substitui&ccedil;&atilde;o n&atilde;o exigida.&quot;
+            }
+        
+        cota_obrigatoria = cota_info[&quot;cota_obrigatoria&quot;]
+        pcds_atuais = len(pcds_ativos)
+        
+        # Cen&aacute;rio p&oacute;s-rescis&atilde;o
+        pcds_pos_rescisao = pcds_atuais - 1
+        
+        # Analisar tipo de rescis&atilde;o
+        exige_substituicao = False
+        motivo = &quot;&quot;
+        
+        if tipo_rescisao == TipoRescisao.COM_JUSTA_CAUSA:
+            motivo = &quot;Dispensa por justa causa N&Atilde;O exige substitui&ccedil;&atilde;o pr&eacute;via.&quot;
+            exige_substituicao = False
+        
+        elif tipo_rescisao == TipoRescisao.PEDIDO_DEMISSAO:
+            motivo = &quot;Pedido de demiss&atilde;o N&Atilde;O exige substitui&ccedil;&atilde;o pr&eacute;via.&quot;
+            exige_substituicao = False
+        
+        elif tipo_rescisao == TipoRescisao.EXPERIENCIA:
+            motivo = &quot;T&eacute;rmino de experi&ecirc;ncia (&lt; 90 dias) N&Atilde;O exige substitui&ccedil;&atilde;o pr&eacute;via.&quot;
+            exige_substituicao = False
+        
+        elif tipo_rescisao in [TipoRescisao.SEM_JUSTA_CAUSA, TipoRescisao.TERMINO_PRAZO_DETERMINADO]:
+            # Verificar se ficar&aacute; abaixo da cota
+            if pcds_pos_rescisao &lt; cota_obrigatoria:
+                exige_substituicao = True
+                motivo = f&quot;Rescis&atilde;o far&aacute; empresa ficar abaixo da cota ({pcds_pos_rescisao} &lt; {cota_obrigatoria}). SUBSTITUI&Ccedil;&Atilde;O PR&Eacute;VIA OBRIGAT&Oacute;RIA.&quot;
+            else:
+                motivo = f&quot;Empresa permanecer&aacute; acima da cota ({pcds_pos_rescisao} &gt;= {cota_obrigatoria}). Substitui&ccedil;&atilde;o N&Atilde;O exigida.&quot;
+                exige_substituicao = False
+        
+        status = &quot;BLOQUEADO&quot; if exige_substituicao else &quot;PERMITIDO&quot;
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;pcd_a_demitir&quot;: pcd_a_demitir.nome,
+            &quot;tipo_rescisao&quot;: tipo_rescisao.value,
+            &quot;cota_obrigatoria&quot;: cota_obrigatoria,
+            &quot;pcds_atuais&quot;: pcds_atuais,
+            &quot;pcds_pos_rescisao&quot;: pcds_pos_rescisao,
+            &quot;exige_substituicao_previa&quot;: exige_substituicao,
+            &quot;motivo&quot;: motivo,
+            &quot;fundamento&quot;: &quot;Art. 93, &sect;1&ordm;, Lei 8.213/91 (reda&ccedil;&atilde;o Lei 13.467/2017)&quot;,
+            &quot;acao_recomendada&quot;: &quot;Contratar PCD substituto ANTES de processar a rescis&atilde;o.&quot; if exige_substituicao else &quot;Rescis&atilde;o permitida sem substitui&ccedil;&atilde;o pr&eacute;via.&quot;
+        }
+    
+    # ============================================================
+    # 5. PROJE&Ccedil;&Atilde;O DE MULTA
+    # ============================================================
+    
+    def projetar_multa(self, deficit: int, reincidencia: bool = False) -&gt; dict:
+        &quot;&quot;&quot;
+        Projeta a multa por descumprimento da cota de PCD.
+        &quot;&quot;&quot;
+        if deficit &lt;= 0:
+            return {&quot;status&quot;: &quot;SEM D&Eacute;FICIT&quot;, &quot;multa&quot;: 0.0}
+        
+        multa_base = self.multa_minima_por_pcd * Decimal(str(deficit))
+        
+        if reincidencia:
+            multa_base = multa_base * self.fator_reincidencia
+        
+        multa_maxima = self.multa_maxima_por_pcd * Decimal(str(deficit))
+        if reincidencia:
+            multa_maxima = multa_maxima * self.fator_reincidencia
+        
+        return {
+            &quot;deficit&quot;: deficit,
+            &quot;reincidencia&quot;: reincidencia,
+            &quot;multa_minima&quot;: float(multa_base.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;multa_maxima&quot;: float(multa_maxima.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;fundamento&quot;: &quot;Portaria MTP 3.659/2020 (valores atualizados anualmente pelo IPCA-E)&quot;,
+            &quot;observacao&quot;: &quot;Multa aplicada por PCD n&atilde;o contratado. Reincid&ecirc;ncia dobra o valor.&quot;
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorPCD_2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;TESTE 1: C&Aacute;LCULO DA COTA OBRIGAT&Oacute;RIA&quot;)
+print(&quot;=&quot; * 80)
+
+# Empresa com 150 empregados
+cota1 = motor.calcular_cota_obrigatoria(150)
+print(f&quot;Empresa com 150 empregados:&quot;)
+print(f&quot;  Status: {cota1[&#39;status&#39;]}&quot;)
+print(f&quot;  Percentual: {cota1[&#39;percentual&#39;]}&quot;)
+print(f&quot;  Cota obrigat&oacute;ria: {cota1[&#39;cota_obrigatoria&#39;]} PCDs&quot;)
+
+# Empresa com 800 empregados
+cota2 = motor.calcular_cota_obrigatoria(800)
+print(f&quot;\nEmpresa com 800 empregados:&quot;)
+print(f&quot;  Status: {cota2[&#39;status&#39;]}&quot;)
+print(f&quot;  Percentual: {cota2[&#39;percentual&#39;]}&quot;)
+print(f&quot;  Cota obrigat&oacute;ria: {cota2[&#39;cota_obrigatoria&#39;]} PCDs&quot;)
+
+# Empresa com 50 empregados (isenta)
+cota3 = motor.calcular_cota_obrigatoria(50)
+print(f&quot;\nEmpresa com 50 empregados:&quot;)
+print(f&quot;  Status: {cota3[&#39;status&#39;]}&quot;)
+print(f&quot;  Observa&ccedil;&atilde;o: {cota3[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 2: VALIDA&Ccedil;&Atilde;O DE DOCUMENTA&Ccedil;&Atilde;O&quot;)
+print(&quot;=&quot; * 80)
+
+# PCD com laudo v&aacute;lido
+pcd_ok = EmpregadoPCD(
+    cpf=&quot;12345678900&quot;,
+    nome=&quot;Jo&atilde;o Silva (PCD Visual)&quot;,
+    data_admissao=date(2024, 3, 15),
+    tipo_deficiencia=TipoDeficiencia.VISUAL,
+    cid=&quot;H54.0&quot;,
+    laudo_medico_numero=&quot;LM-2024-001&quot;,
+    laudo_medico_vencimento=date(2027, 3, 15),
+    funcao=&quot;Analista de Sistemas&quot;
+)
+val1 = motor.validar_documentacao_pcd(pcd_ok, date(2026, 7, 2))
+print(f&quot;PCD: {val1[&#39;nome&#39;]}&quot;)
+print(f&quot;Status: {val1[&#39;status&#39;]}&quot;)
+print(f&quot;Conta para a cota: {val1[&#39;conta_para_cota&#39;]}&quot;)
+
+# PCD com laudo vencido
+pcd_risco = EmpregadoPCD(
+    cpf=&quot;98765432100&quot;,
+    nome=&quot;Maria Santos (PCD F&iacute;sica)&quot;,
+    data_admissao=date(2023, 1, 10),
+    tipo_deficiencia=TipoDeficiencia.FISICA,
+    cid=&quot;G82.0&quot;,
+    laudo_medico_numero=&quot;LM-2023-002&quot;,
+    laudo_medico_vencimento=date(2025, 12, 31),  # VENCIDO!
+    funcao=&quot;Auxiliar Administrativo&quot;
+)
+val2 = motor.validar_documentacao_pcd(pcd_risco, date(2026, 7, 2))
+print(f&quot;\nPCD: {val2[&#39;nome&#39;]}&quot;)
+print(f&quot;Status: {val2[&#39;status&#39;]}&quot;)
+print(f&quot;Conta para a cota: {val2[&#39;conta_para_cota&#39;]}&quot;)
+if val2[&#39;erros&#39;]:
+    for erro in val2[&#39;erros&#39;]:
+        print(f&quot;  ⚠️ {erro}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 3: GEST&Atilde;O DA COTA (D&Eacute;FICIT/SUPER&Aacute;VIT)&quot;)
+print(&quot;=&quot; * 80)
+
+# Empresa com 100 empregados e apenas 1 PCD v&aacute;lido (cota = 2, d&eacute;ficit = 1)
+pcds_empresa = [pcd_ok, pcd_risco]  # 1 v&aacute;lido, 1 inv&aacute;lido
+situacao = motor.calcular_situacao_cota(
+    total_empregados=100,
+    pcds_ativos=pcds_empresa,
+    data_referencia=date(2026, 7, 2)
+)
+print(f&quot;Status: {situacao[&#39;status&#39;]}&quot;)
+print(f&quot;Total empregados: {situacao[&#39;total_empregados&#39;]}&quot;)
+print(f&quot;Cota obrigat&oacute;ria: {situacao[&#39;cota_obrigatoria&#39;]}&quot;)
+print(f&quot;PCDs v&aacute;lidos: {situacao[&#39;pcds_validos&#39;]}&quot;)
+print(f&quot;PCDs inv&aacute;lidos: {situacao[&#39;pcds_invalidos&#39;]}&quot;)
+print(f&quot;D&eacute;ficit: {situacao[&#39;deficit&#39;]}&quot;)
+print(f&quot;Multa potencial m&iacute;nima: R$ {situacao[&#39;multa_potencial_minima&#39;]:.2f}&quot;)
+print(f&quot;Multa potencial m&aacute;xima: R$ {situacao[&#39;multa_potencial_maxima&#39;]:.2f}&quot;)
+print(f&quot;A&ccedil;&atilde;o recomendada: {situacao[&#39;acao_recomendada&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 4: REGRA DA SUBSTITUI&Ccedil;&Atilde;O PR&Eacute;VIA&quot;)
+print(&quot;=&quot; * 80)
+
+# Cen&aacute;rio: Empresa com 100 empregados, 2 PCDs, vai demitir 1 sem justa causa
+pcds_para_teste = [pcd_ok, EmpregadoPCD(
+    cpf=&quot;55555555555&quot;,
+    nome=&quot;Carlos PCD&quot;,
+    data_admissao=date(2024, 6, 1),
+    tipo_deficiencia=TipoDeficiencia.TEA,
+    cid=&quot;F84.0&quot;,
+    laudo_medico_numero=&quot;LM-2024-003&quot;,
+    funcao=&quot;Desenvolvedor&quot;
+)]
+
+rescisao1 = motor.validar_rescisao_pcd(
+    pcd_a_demitir=pcd_ok,
+    total_empregados=100,
+    pcds_ativos=pcds_para_teste,
+    tipo_rescisao=TipoRescisao.SEM_JUSTA_CAUSA
+)
+print(f&quot;PCD a demitir: {rescisao1[&#39;pcd_a_demitir&#39;]}&quot;)
+print(f&quot;Tipo de rescis&atilde;o: {rescisao1[&#39;tipo_rescisao&#39;]}&quot;)
+print(f&quot;Cota obrigat&oacute;ria: {rescisao1[&#39;cota_obrigatoria&#39;]}&quot;)
+print(f&quot;PCDs atuais: {rescisao1[&#39;pcds_atuais&#39;]}&quot;)
+print(f&quot;PCDs ap&oacute;s rescis&atilde;o: {rescisao1[&#39;pcds_pos_rescisao&#39;]}&quot;)
+print(f&quot;Exige substitui&ccedil;&atilde;o pr&eacute;via: {rescisao1[&#39;exige_substituicao_previa&#39;]}&quot;)
+print(f&quot;Status: {rescisao1[&#39;status&#39;]}&quot;)
+print(f&quot;Motivo: {rescisao1[&#39;motivo&#39;]}&quot;)
+
+# Cen&aacute;rio: PCD pede demiss&atilde;o (n&atilde;o exige substitui&ccedil;&atilde;o)
+rescisao2 = motor.validar_rescisao_pcd(
+    pcd_a_demitir=pcd_ok,
+    total_empregados=100,
+    pcds_ativos=pcds_para_teste,
+    tipo_rescisao=TipoRescisao.PEDIDO_DEMISSAO
+)
+print(f&quot;\nCen&aacute;rio: PCD pede demiss&atilde;o&quot;)
+print(f&quot;Exige substitui&ccedil;&atilde;o pr&eacute;via: {rescisao2[&#39;exige_substituicao_previa&#39;]}&quot;)
+print(f&quot;Motivo: {rescisao2[&#39;motivo&#39;]}&quot;)
+
+# Cen&aacute;rio: Empresa com 5 PCDs demite 1 (acima da cota)
+pcds_superavit = pcds_para_teste + [
+    EmpregadoPCD(cpf=&quot;11111111111&quot;, nome=&quot;PCD 3&quot;, data_admissao=date(2024, 1, 1), tipo_deficiencia=TipoDeficiencia.AUDITIVA, cid=&quot;H90.3&quot;, laudo_medico_numero=&quot;LM-001&quot;),
+    EmpregadoPCD(cpf=&quot;22222222222&quot;, nome=&quot;PCD 4&quot;, data_admissao=date(2024, 2, 1), tipo_deficiencia=TipoDeficiencia.MENTAL, cid=&quot;F70&quot;, laudo_medico_numero=&quot;LM-002&quot;),
+    EmpregadoPCD(cpf=&quot;33333333333&quot;, nome=&quot;PCD 5&quot;, data_admissao=date(2024, 3, 1), tipo_deficiencia=TipoDeficiencia.MULTIPLA, cid=&quot;G82.0+H54.0&quot;, laudo_medico_numero=&quot;LM-003&quot;)
+]
+rescisao3 = motor.validar_rescisao_pcd(
+    pcd_a_demitir=pcd_ok,
+    total_empregados=100,
+    pcds_ativos=pcds_superavit,
+    tipo_rescisao=TipoRescisao.SEM_JUSTA_CAUSA
+)
+print(f&quot;\nCen&aacute;rio: Empresa com 5 PCDs demite 1 (cota = 2)&quot;)
+print(f&quot;PCDs atuais: {rescisao3[&#39;pcds_atuais&#39;]}&quot;)
+print(f&quot;PCDs ap&oacute;s rescis&atilde;o: {rescisao3[&#39;pcds_pos_rescisao&#39;]}&quot;)
+print(f&quot;Exige substitui&ccedil;&atilde;o pr&eacute;via: {rescisao3[&#39;exige_substituicao_previa&#39;]}&quot;)
+print(f&quot;Motivo: {rescisao3[&#39;motivo&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 5: PROJE&Ccedil;&Atilde;O DE MULTA&quot;)
+print(&quot;=&quot; * 80)
+
+# D&eacute;ficit de 3 PCDs, primeira autua&ccedil;&atilde;o
+multa1 = motor.projetar_multa(deficit=3, reincidencia=False)
+print(f&quot;D&eacute;ficit: {multa1[&#39;deficit&#39;]} PCDs&quot;)
+print(f&quot;Reincid&ecirc;ncia: {multa1[&#39;reincidencia&#39;]}&quot;)
+print(f&quot;Multa m&iacute;nima: R$ {multa1[&#39;multa_minima&#39;]:,.2f}&quot;)
+print(f&quot;Multa m&aacute;xima: R$ {multa1[&#39;multa_maxima&#39;]:,.2f}&quot;)
+
+# D&eacute;ficit de 3 PCDs, reincid&ecirc;ncia (dobra)
+multa2 = motor.projetar_multa(deficit=3, reincidencia=True)
+print(f&quot;\nD&eacute;ficit: {multa2[&#39;deficit&#39;]} PCDs (REINCID&Ecirc;NCIA)&quot;)
+print(f&quot;Multa m&iacute;nima: R$ {multa2[&#39;multa_minima&#39;]:,.2f}&quot;)
+print(f&quot;Multa m&aacute;xima: R$ {multa2[&#39;multa_maxima&#39;]:,.2f}&quot;)</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

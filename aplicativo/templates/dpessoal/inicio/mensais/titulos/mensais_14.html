@@ -1,0 +1,1070 @@
+{% extends 'dpessoal/inicio/mensais/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+
+    <h1>Cálculo para Empregado Horista: Valor da Hora (Divisor 220), DSR Proporcional, HE com Adicional, DSR sobre HE, Faltas e Motor de Cálculo Completo para ERP SaaS</h1>
+
+    <blockquote>
+        <p><strong>Nota Técnica Multidisciplinar (Trabalhista, Previdenciária e Engenharia de Software):</strong> O empregado horista é aquele cuja remuneração varia mensalmente conforme as horas efetivamente trabalhadas. Diferente do mensalista (que tem salário fixo e sofre descontos por faltas), o horista <strong>recebe apenas pelo que trabalha</strong>, e o DSR é calculado proporcionalmente às horas efetivas. Para o ERP SaaS, o motor deve: (i) usar o divisor 220 (Art. 64, CLT); (ii) calcular o valor da hora com precisão decimal; (iii) calcular DSR pela fórmula <code>(Horas mensais ÷ Dias úteis) × Dias não úteis × Valor hora</code>; (iv) tratar HE com adicional e DSR sobre HE; (v) gerenciar faltas (perda do DSR); e (vi) integrar com os códigos de eventos do sistema ([1], [2], [3], [24], [297]). Um erro no divisor ou na fórmula do DSR gera passivo trabalhista massivo.</p>
+    </blockquote>
+
+    <h2>1. Conceito e Base Legal</h2>
+    
+    <h3>1.1. O que é Empregado Horista?</h3>
+    <p>O <strong>empregado horista</strong> é aquele cuja remuneração é calculada com base nas <strong>horas efetivamente trabalhadas</strong> no mês. Diferente do mensalista (que recebe salário fixo independente das faltas, desde que justificadas), o horista tem remuneração variável mês a mês.</p>
+
+    <h3>1.2. Diferença entre Horista e Mensalista</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspecto</th>
+                <th>Horista</th>
+                <th>Mensalista</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Remuneração base</strong></td>
+                <td>Valor da hora × horas trabalhadas</td>
+                <td>Salário fixo mensal</td>
+            </tr>
+            <tr>
+                <td><strong>Variação mensal</strong></td>
+                <td>SIM (depende das horas trabalhadas)</td>
+                <td>NÃO (salário fixo)</td>
+            </tr>
+            <tr>
+                <td><strong>Tratamento de faltas</strong></td>
+                <td>Não recebe pelas horas não trabalhadas</td>
+                <td>Desconto proporcional (se injustificada)</td>
+            </tr>
+            <tr>
+                <td><strong>DSR</strong></td>
+                <td>Calculado proporcionalmente às horas trabalhadas</td>
+                <td>Já embutido no salário mensal</td>
+            </tr>
+            <tr>
+                <td><strong>Divisor</strong></td>
+                <td>220 horas (Art. 64, CLT)</td>
+                <td>30 dias ou divisor da jornada</td>
+            </tr>
+            <tr>
+                <td><strong>Código eSocial</strong></td>
+                <td>Campo <code>[@24] = 1</code> (É horista?)</td>
+                <td>Campo <code>[@24] = 0</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>1.3. Fundamentação Legal Consolidada</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Norma</th>
+                <th>Dispositivo</th>
+                <th>Conteúdo Principal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Lei 8.542/1992</strong></td>
+                <td>Art. 6º, §1º</td>
+                <td>Salário mínimo horário = 1/220 avos do salário mínimo mensal</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Art. 64</td>
+                <td>Base de cálculo horista: 220 horas mensais</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Art. 58</td>
+                <td>Jornada normal: 8h diárias / 44h semanais</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Art. 59</td>
+                <td>Hora extra: mínimo 50% (ou CCT superior)</td>
+            </tr>
+            <tr>
+                <td><strong>Lei 605/1949</strong></td>
+                <td>Arts. 1º e 7º</td>
+                <td>DSR e cálculo proporcional</td>
+            </tr>
+            <tr>
+                <td><strong>Súmula 27 TST</strong></td>
+                <td>Enunciado</td>
+                <td>DSR incide sobre horas extras</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Cálculo do Valor da Hora</h2>
+    
+    <h3>2.1. Fórmula Legal (Lei 8.542/92 + Art. 64 CLT)</h3>
+    <pre><code>Valor_da_Hora = Piso_Salarial / 220
+
+Onde:
+- Piso_Salarial: Salário mínimo, piso da categoria ou salário contratual
+- 220: Divisor legal para horistas (44h semanais × 5 semanas)</code></pre>
+
+    <h3>2.2. Exemplo Prático</h3>
+    <ul>
+        <li>Piso salarial: R$ 1.500,00</li>
+        <li>Divisor: 220 horas</li>
+    </ul>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Valor da hora</td>
+                <td>1.500,00 ÷ 220</td>
+                <td>R$ 6,8181...</td>
+            </tr>
+            <tr>
+                <td><strong>Valor da hora (arredondado)</strong></td>
+                <td>Arredondamento para 2 casas</td>
+                <td><strong>R$ 6,82</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <blockquote>
+        <p><strong>⚠️ ATENÇÃO TÉCNICA:</strong> O ERP deve armazenar o valor da hora com <strong>precisão decimal total</strong> (4 ou mais casas decimais) e arredondar apenas no momento do cálculo final. Arredondar prematuramente para 2 casas (R$ 6,82) gera erros acumulados em folhas com muitas horas trabalhadas.</p>
+    </blockquote>
+
+    <h2>3. Cálculo da Jornada Mensal</h2>
+    
+    <h3>3.1. Fórmula</h3>
+    <pre><code>Jornada_Mensal = Jornada_Diária × Dias_Trabalhados_no_Mês</code></pre>
+
+    <h3>3.2. Exemplo Prático</h3>
+    <ul>
+        <li>Jornada diária: 5 horas</li>
+        <li>Dias trabalhados no mês: 27 dias</li>
+    </ul>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Jornada mensal</td>
+                <td>5 × 27</td>
+                <td><strong>135 horas</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>3.3. Tratamento de Faltas para Horista</h3>
+    <p>Diferente do mensalista, o horista <strong>não recebe pelas horas não trabalhadas</strong>. Se o horista falta um dia, simplesmente não são computadas as horas daquele dia na jornada mensal.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Situação</th>
+                <th>Horista</th>
+                <th>Mensalista</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Falta injustificada (1 dia)</td>
+                <td>Não recebe as 5h do dia</td>
+                <td>Desconto de 1/30 do salário</td>
+            </tr>
+            <tr>
+                <td>Falta justificada (Art. 473 CLT)</td>
+                <td>Recebe normalmente (horas são computadas)</td>
+                <td>Não há desconto</td>
+            </tr>
+            <tr>
+                <td>Afastamento INSS (>15 dias)</td>
+                <td>Não recebe pelo período (INSS assume)</td>
+                <td>Não recebe pelo período (INSS assume)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Cálculo do DSR para Horista</h2>
+    
+    <h3>4.1. Fórmula Correta (Lei 605/49)</h3>
+    <pre><code>DSR = (Horas_Mensais / Dias_Úteis) × Dias_Não_Úteis × Valor_da_Hora
+
+Onde:
+- Horas_Mensais: Total de horas efetivamente trabalhadas no mês
+- Dias_Úteis: Dias trabalhados no mês (exclui domingos e feriados)
+- Dias_Não_Úteis: Domingos e feriados do mês
+- Valor_da_Hora: Valor da hora normal</code></pre>
+
+    <h3>4.2. Exemplo Prático</h3>
+    <ul>
+        <li>Horas mensais trabalhadas: 135 horas</li>
+        <li>Dias úteis trabalhados: 27 dias</li>
+        <li>Dias não úteis (domingos/feriados): 4 dias</li>
+        <li>Valor da hora: R$ 6,82</li>
+    </ul>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Média diária de horas</td>
+                <td>135 ÷ 27</td>
+                <td>5 horas/dia</td>
+            </tr>
+            <tr>
+                <td>2. Horas de DSR</td>
+                <td>5 × 4</td>
+                <td>20 horas</td>
+            </tr>
+            <tr>
+                <td>3. Valor do DSR</td>
+                <td>20 × 6,82</td>
+                <td><strong>R$ 136,40</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.3. Lógica Simplificada</h3>
+    <p>A fórmula pode ser simplificada para:</p>
+    <pre><code>DSR = Horas_Mensais × (Dias_Não_Úteis / Dias_Úteis) × Valor_da_Hora
+
+Exemplo: 135 × (4/27) × 6,82 = 135 × 0,148148 × 6,82 = R$ 136,40</code></pre>
+
+    <h2>5. Cálculo da Hora Extra</h2>
+    
+    <h3>5.1. Fórmula</h3>
+    <pre><code>Valor_HE = Valor_da_Hora × (1 + Adicional/100)
+
+Onde:
+- Valor_da_Hora: Valor da hora normal
+- Adicional: Percentual de hora extra (50%, 60%, 100%, etc.)</code></pre>
+
+    <h3>5.2. Exemplo Prático (HE 60%)</h3>
+    <ul>
+        <li>Valor da hora normal: R$ 6,82</li>
+        <li>Adicional de HE: 60%</li>
+        <li>HE no mês: 25 horas</li>
+    </ul>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Valor do adicional</td>
+                <td>6,82 × 60%</td>
+                <td>R$ 4,092</td>
+            </tr>
+            <tr>
+                <td>2. Valor da HE</td>
+                <td>6,82 + 4,092</td>
+                <td>R$ 10,912</td>
+            </tr>
+            <tr>
+                <td>3. Valor da HE (arredondado)</td>
+                <td>Arredondamento</td>
+                <td>R$ 10,91</td>
+            </tr>
+            <tr>
+                <td>4. Total de HE</td>
+                <td>25 × 10,91</td>
+                <td><strong>R$ 272,75</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>5.3. Fórmula Direta</h3>
+    <pre><code>Valor_HE = Valor_da_Hora × (1 + Adicional/100)
+Total_HE = Valor_HE × Quantidade_HE
+
+Exemplo: 6,82 × 1,6 × 25 = R$ 272,80 (diferença de centavos pelo arredondamento)</code></pre>
+
+    <h2>6. Cálculo do DSR sobre Horas Extras (Súmula 27 TST)</h2>
+    
+    <h3>6.1. Fórmula</h3>
+    <pre><code>DSR_sobre_HE = (HE_Mensais / Dias_Úteis) × Dias_Não_Úteis × Valor_HE
+
+Onde:
+- HE_Mensais: Total de horas extras no mês
+- Dias_Úteis: Dias trabalhados no mês
+- Dias_Não_Úteis: Domingos e feriados do mês
+- Valor_HE: Valor da hora extra (com adicional)</code></pre>
+
+    <h3>6.2. Exemplo Prático</h3>
+    <ul>
+        <li>Valor da hora normal: R$ 6,82</li>
+        <li>Valor da HE (60%): R$ 10,91</li>
+        <li>HE no mês: 25 horas</li>
+        <li>Dias úteis: 27</li>
+        <li>Dias não úteis: 4</li>
+    </ul>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Média diária de HE</td>
+                <td>25 ÷ 27</td>
+                <td>0,9259 horas/dia</td>
+            </tr>
+            <tr>
+                <td>2. Horas de DSR sobre HE</td>
+                <td>0,9259 × 4</td>
+                <td>3,7037 horas</td>
+            </tr>
+            <tr>
+                <td>3. Valor do DSR sobre HE</td>
+                <td>3,7037 × 10,91</td>
+                <td>R$ 40,407</td>
+            </tr>
+            <tr>
+                <td>4. <strong>DSR sobre HE (arredondado)</strong></td>
+                <td>Arredondamento</td>
+                <td><strong>R$ 40,41</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>7. Holerite Completo do Empregado Horista</h2>
+    
+    <h3>7.1. Exemplo de Holerite</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Rubrica</th>
+                <th>Código</th>
+                <th>Referência</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>PROVENTOS</strong></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Salário (horas normais)</td>
+                <td>[1]</td>
+                <td>135h × R$ 6,82</td>
+                <td>R$ 920,70</td>
+            </tr>
+            <tr>
+                <td>DSR</td>
+                <td>[297]</td>
+                <td>20h × R$ 6,82</td>
+                <td>R$ 136,40</td>
+            </tr>
+            <tr>
+                <td>Hora extra 60%</td>
+                <td>[6]</td>
+                <td>25h × R$ 10,91</td>
+                <td>R$ 272,75</td>
+            </tr>
+            <tr>
+                <td>DSR sobre hora extra</td>
+                <td>[10]</td>
+                <td>3,70h × R$ 10,91</td>
+                <td>R$ 40,41</td>
+            </tr>
+            <tr>
+                <td><strong>Total de Proventos</strong></td>
+                <td></td>
+                <td></td>
+                <td><strong>R$ 1.370,26</strong></td>
+            </tr>
+            <tr>
+                <td><strong>DESCONTOS</strong></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>INSS</td>
+                <td>[71]</td>
+                <td>Tabela progressiva</td>
+                <td>R$ 110,24</td>
+            </tr>
+            <tr>
+                <td><strong>Total de Descontos</strong></td>
+                <td></td>
+                <td></td>
+                <td><strong>R$ 110,24</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Líquido</strong></td>
+                <td></td>
+                <td></td>
+                <td><strong>R$ 1.260,02</strong></td>
+            </tr>
+            <tr>
+                <td><strong>INFORMAÇÕES DE FGTS</strong></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Base FGTS</td>
+                <td>[51]</td>
+                <td></td>
+                <td>R$ 1.370,26</td>
+            </tr>
+            <tr>
+                <td>FGTS 8%</td>
+                <td>[55]</td>
+                <td></td>
+                <td>R$ 109,62</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>8. Incidências e Reflexos</h2>
+    
+    <h3>8.1. Matriz de Incidências para Horista</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Verba</th>
+                <th>INSS</th>
+                <th>FGTS</th>
+                <th>IRRF</th>
+                <th>Férias</th>
+                <th>13º</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Salário (horas normais)</strong></td>
+                <td>SIM</td>
+                <td>SIM</td>
+                <td>SIM</td>
+                <td>SIM (média)</td>
+                <td>SIM (média)</td>
+            </tr>
+            <tr>
+                <td><strong>DSR</strong></td>
+                <td>SIM</td>
+                <td>SIM</td>
+                <td>SIM</td>
+                <td>SIM (média)</td>
+                <td>SIM (média)</td>
+            </tr>
+            <tr>
+                <td><strong>Hora extra</strong></td>
+                <td>SIM</td>
+                <td>SIM</td>
+                <td>SIM</td>
+                <td>SIM (média)</td>
+                <td>SIM (média)</td>
+            </tr>
+            <tr>
+                <td><strong>DSR sobre HE</strong></td>
+                <td>SIM</td>
+                <td>SIM</td>
+                <td>SIM</td>
+                <td>SIM (média)</td>
+                <td>SIM (média)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>8.2. Médias para Férias e 13º</h3>
+    <p>Para o horista, as médias de férias e 13º são calculadas com base na <strong>média das remunerações dos últimos 12 meses</strong> (ou meses trabalhados no ano, para 13º proporcional).</p>
+
+    <h2>9. Regras de Negócio para o ERP (Python/Django)</h2>
+    
+    <p>Abaixo, a implementação de um motor completo que trata horista, valor da hora, jornada mensal, DSR, HE, DSR sobre HE, faltas e médias.</p>
+
+    <pre><code># Motor Completo de Cálculo para Empregado Horista - ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import List, Optional
+
+@dataclass
+class DiaTrabalhado:
+    """Estrutura para representar um dia trabalhado."""
+    data: str  # YYYY-MM-DD
+    horas_normais: Decimal
+    horas_extras: Decimal
+    adicional_he: Decimal  # Percentual (ex: 60 para 60%)
+    tipo: str  # 'NORMAL', 'DOMINGO', 'FERIADO', 'FALTA'
+
+class MotorHorista:
+    """Motor completo para cálculo de horista."""
+    
+    def __init__(self):
+        self.divisor_horista = Decimal('220')  # Art. 64 CLT
+        self.dias_semana = 7
+        self.aliquota_fgts = Decimal('0.08')
+    
+    def calcular_valor_hora(self, piso_salarial: Decimal) -> Decimal:
+        """
+        Calcula o valor da hora do horista (Lei 8.542/92 + Art. 64 CLT).
+        Armazena com precisão decimal total (4 casas).
+        """
+        piso = Decimal(str(piso_salarial))
+        valor_hora = (piso / self.divisor_horista).quantize(
+            Decimal('0.0001'), rounding=ROUND_HALF_UP
+        )
+        return valor_hora
+    
+    def processar_dias_trabalhados(self, dias: List[DiaTrabalhado]) -> dict:
+        """
+        Processa todos os dias trabalhados do mês.
+        Segrega horas normais, HE, dias úteis, domingos/feriados.
+        """
+        total_horas_normais = Decimal('0')
+        total_horas_extras = Decimal('0')
+        dias_uteis_trabalhados = 0
+        dias_nao_uteis = 0
+        horas_extras_dias_uteis = Decimal('0')
+        horas_extras_domingos_feriados = Decimal('0')
+        
+        for dia in dias:
+            if dia.tipo == 'FALTA':
+                continue  # Horista não recebe por faltas
+            
+            total_horas_normais += dia.horas_normais
+            total_horas_extras += dia.horas_extras
+            
+            if dia.tipo in ['DOMINGO', 'FERIADO']:
+                dias_nao_uteis += 1
+                horas_extras_domingos_feriados += dia.horas_extras
+            else:
+                dias_uteis_trabalhados += 1
+                horas_extras_dias_uteis += dia.horas_extras
+        
+        return {
+            "total_horas_normais": float(total_horas_normais),
+            "total_horas_extras": float(total_horas_extras),
+            "dias_uteis_trabalhados": dias_uteis_trabalhados,
+            "dias_nao_uteis": dias_nao_uteis,
+            "he_dias_uteis": float(horas_extras_dias_uteis),
+            "he_domingos_feriados": float(horas_extras_domingos_feriados)
+        }
+    
+    def calcular_dsr_horista(self, horas_mensais: Decimal, dias_uteis: int,
+                              dias_nao_uteis: int, valor_hora: Decimal) -> dict:
+        """
+        Calcula o DSR para horista.
+        Fórmula: (Horas_Mensais / Dias_Úteis) × Dias_Não_Úteis × Valor_da_Hora
+        """
+        if dias_uteis == 0:
+            return {"dsr_horas": 0.0, "dsr_valor": 0.0}
+        
+        horas = Decimal(str(horas_mensais))
+        du = Decimal(str(dias_uteis))
+        dnu = Decimal(str(dias_nao_uteis))
+        vh = Decimal(str(valor_hora))
+        
+        # Média diária de horas
+        media_diaria = horas / du
+        
+        # Horas de DSR
+        horas_dsr = media_diaria * dnu
+        
+        # Valor do DSR
+        valor_dsr = (horas_dsr * vh).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        
+        return {
+            "media_diaria_horas": float(media_diaria.quantize(Decimal('0.0001'))),
+            "horas_dsr": float(horas_dsr.quantize(Decimal('0.0001'))),
+            "dsr_valor": float(valor_dsr)
+        }
+    
+    def calcular_hora_extra(self, valor_hora: Decimal, adicional_percentual: Decimal,
+                             horas_extras: Decimal) -> dict:
+        """
+        Calcula hora extra com adicional.
+        """
+        vh = Decimal(str(valor_hora))
+        adicional = Decimal(str(adicional_percentual)) / Decimal('100')
+        he = Decimal(str(horas_extras))
+        
+        # Valor da HE
+        valor_he_unitaria = vh * (Decimal('1') + adicional)
+        valor_he_unitaria = valor_he_unitaria.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        
+        # Total de HE
+        total_he = (valor_he_unitaria * he).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        
+        return {
+            "valor_hora_normal": float(vh),
+            "adicional_percentual": float(adicional_percentual),
+            "valor_he_unitaria": float(valor_he_unitaria),
+            "horas_extras": float(he),
+            "total_he": float(total_he)
+        }
+    
+    def calcular_dsr_sobre_he(self, he_mensais: Decimal, dias_uteis: int,
+                                dias_nao_uteis: int, valor_he_unitaria: Decimal) -> dict:
+        """
+        Calcula DSR sobre horas extras (Súmula 27 TST).
+        """
+        if dias_uteis == 0:
+            return {"dsr_he_horas": 0.0, "dsr_he_valor": 0.0}
+        
+        he = Decimal(str(he_mensais))
+        du = Decimal(str(dias_uteis))
+        dnu = Decimal(str(dias_nao_uteis))
+        vhe = Decimal(str(valor_he_unitaria))
+        
+        # Média diária de HE
+        media_diaria_he = he / du
+        
+        # Horas de DSR sobre HE
+        horas_dsr_he = media_diaria_he * dnu
+        
+        # Valor do DSR sobre HE
+        valor_dsr_he = (horas_dsr_he * vhe).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        
+        return {
+            "media_diaria_he": float(media_diaria_he.quantize(Decimal('0.0001'))),
+            "horas_dsr_he": float(horas_dsr_he.quantize(Decimal('0.0001'))),
+            "dsr_he_valor": float(valor_dsr_he)
+        }
+    
+    def processar_folha_horista_completa(self, piso_salarial: Decimal,
+                                          dias_trabalhados: List[DiaTrabalhado]) -> dict:
+        """
+        Motor completo: processa folha de horista com todos os cálculos.
+        """
+        # 1. Calcular valor da hora
+        valor_hora = self.calcular_valor_hora(piso_salarial)
+        
+        # 2. Processar dias trabalhados
+        processamento = self.processar_dias_trabalhados(dias_trabalhados)
+        
+        # 3. Calcular salário (horas normais)
+        salario_horas_normais = (
+            Decimal(str(processamento['total_horas_normais'])) * valor_hora
+        ).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        
+        # 4. Calcular DSR
+        dsr = self.calcular_dsr_horista(
+            Decimal(str(processamento['total_horas_normais'])),
+            processamento['dias_uteis_trabalhados'],
+            processamento['dias_nao_uteis'],
+            valor_hora
+        )
+        
+        # 5. Calcular HE (considerando que todas têm o mesmo adicional - simplificação)
+        # Em produção, agrupar por adicional
+        he_info = None
+        dsr_he_info = None
+        total_he = Decimal('0')
+        total_dsr_he = Decimal('0')
+        
+        if processamento['total_horas_extras'] > 0:
+            # Simplificação: usar o adicional do primeiro dia com HE
+            adicional_he = Decimal('60')  # Exemplo
+            for dia in dias_trabalhados:
+                if dia.horas_extras > 0:
+                    adicional_he = dia.adicional_he
+                    break
+            
+            he_info = self.calcular_hora_extra(
+                valor_hora, adicional_he,
+                Decimal(str(processamento['total_horas_extras']))
+            )
+            total_he = Decimal(str(he_info['total_he']))
+            
+            # 6. Calcular DSR sobre HE
+            dsr_he_info = self.calcular_dsr_sobre_he(
+                Decimal(str(processamento['he_dias_uteis'])),
+                processamento['dias_uteis_trabalhados'],
+                processamento['dias_nao_uteis'],
+                he_info['valor_he_unitaria']
+            )
+            total_dsr_he = Decimal(str(dsr_he_info['dsr_he_valor']))
+        
+        # 7. Total de proventos
+        total_proventos = salario_horas_normais + Decimal(str(dsr['dsr_valor'])) + total_he + total_dsr_he
+        
+        # 8. Base FGTS
+        base_fgts = total_proventos
+        fgts = (base_fgts * self.aliquota_fgts).quantize(Decimal('0.01'))
+        
+        return {
+            "piso_salarial": float(piso_salarial),
+            "divisor": float(self.divisor_horista),
+            "valor_hora": float(valor_hora),
+            "processamento_dias": processamento,
+            "salario_horas_normais": float(salario_horas_normais),
+            "dsr": dsr,
+            "hora_extra": he_info,
+            "dsr_sobre_he": dsr_he_info,
+            "total_proventos": float(total_proventos.quantize(Decimal('0.01'))),
+            "base_fgts": float(base_fgts.quantize(Decimal('0.01'))),
+            "fgts_8_porc": float(fgts),
+            "rubricas_geradas": [
+                {"codigo": "[1]", "descricao": "Salário (horas normais)", 
+                 "ref": f"{processamento['total_horas_normais']}h × R$ {valor_hora}",
+                 "valor": float(salario_horas_normais)},
+                {"codigo": "[297]", "descricao": "DSR", 
+                 "ref": f"{dsr['horas_dsr']:.4f}h × R$ {valor_hora}",
+                 "valor": dsr['dsr_valor']},
+            ] + ([
+                {"codigo": "[6]", "descricao": f"Hora extra {he_info['adicional_percentual']}%", 
+                 "ref": f"{he_info['horas_extras']}h × R$ {he_info['valor_he_unitaria']}",
+                 "valor": he_info['total_he']}
+            ] if he_info else []) + ([
+                {"codigo": "[10]", "descricao": "DSR sobre hora extra", 
+                 "ref": f"{dsr_he_info['horas_dsr_he']:.4f}h × R$ {he_info['valor_he_unitaria']}",
+                 "valor": dsr_he_info['dsr_he_valor']}
+            ] if dsr_he_info else [])
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorHorista()
+
+print("=" * 80)
+print("CENÁRIO 1: HORISTA COM HE 60% (EXEMPLO DA APOSTILA)")
+print("=" * 80)
+
+dias_exemplo = [
+    # 27 dias úteis trabalhados (simplificação - todos com 5h normais)
+    *[DiaTrabalhado(f"2026-06-{i:02d}", Decimal('5'), Decimal('0'), Decimal('0'), 'NORMAL') 
+      for i in range(1, 28)],
+    # 25 horas extras distribuídas nos dias úteis (aproximadamente 1h/dia)
+    *[DiaTrabalhado(f"2026-06-{i:02d}", Decimal('0'), Decimal('1'), Decimal('60'), 'NORMAL') 
+      for i in range(1, 26)],
+    # 4 domingos (sem trabalho)
+    *[DiaTrabalhado(f"2026-06-{i:02d}", Decimal('0'), Decimal('0'), Decimal('0'), 'DOMINGO') 
+      for i in [7, 14, 21, 28]]
+]
+
+r1 = motor.processar_folha_horista_completa(
+    piso_salarial=Decimal('1500.00'),
+    dias_trabalhados=dias_exemplo
+)
+
+print(f"Piso Salarial: R$ {r1['piso_salarial']:.2f}")
+print(f"Divisor: {r1['divisor']}")
+print(f"Valor da Hora: R$ {r1['valor_hora']:.4f}")
+print(f"\nProcessamento dos Dias:")
+print(f"  Horas Normais: {r1['processamento_dias']['total_horas_normais']}h")
+print(f"  Horas Extras: {r1['processamento_dias']['total_horas_extras']}h")
+print(f"  Dias Úteis Trabalhados: {r1['processamento_dias']['dias_uteis_trabalhados']}")
+print(f"  Dias Não Úteis: {r1['processamento_dias']['dias_nao_uteis']}")
+print(f"\nSalário (Horas Normais): R$ {r1['salario_horas_normais']:.2f}")
+print(f"DSR: R$ {r1['dsr']['dsr_valor']:.2f} ({r1['dsr']['horas_dsr']:.4f}h)")
+if r1['hora_extra']:
+    print(f"Hora Extra 60%: R$ {r1['hora_extra']['total_he']:.2f} ({r1['hora_extra']['horas_extras']}h × R$ {r1['hora_extra']['valor_he_unitaria']:.2f})")
+if r1['dsr_sobre_he']:
+    print(f"DSR sobre HE: R$ {r1['dsr_sobre_he']['dsr_he_valor']:.2f} ({r1['dsr_sobre_he']['horas_dsr_he']:.4f}h)")
+print(f"\nTOTAL DE PROVENTOS: R$ {r1['total_proventos']:.2f}")
+print(f"Base FGTS: R$ {r1['base_fgts']:.2f}")
+print(f"FGTS 8%: R$ {r1['fgts_8_porc']:.2f}")
+print("\nRubricas Geradas:")
+for rub in r1['rubricas_geradas']:
+    print(f"  - {rub['codigo']} {rub['descricao']}: R$ {rub['valor']:.2f} ({rub['ref']})")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 2: HORISTA COM FALTAS")
+print("=" * 80)
+
+dias_com_faltas = [
+    # 25 dias úteis trabalhados (faltou 2 dias)
+    *[DiaTrabalhado(f"2026-06-{i:02d}", Decimal('5'), Decimal('0'), Decimal('0'), 'NORMAL') 
+      for i in range(1, 26)],
+    # 2 dias de falta
+    DiaTrabalhado("2026-06-26", Decimal('0'), Decimal('0'), Decimal('0'), 'FALTA'),
+    DiaTrabalhado("2026-06-27", Decimal('0'), Decimal('0'), Decimal('0'), 'FALTA'),
+    # 4 domingos
+    *[DiaTrabalhado(f"2026-06-{i:02d}", Decimal('0'), Decimal('0'), Decimal('0'), 'DOMINGO') 
+      for i in [7, 14, 21, 28]]
+]
+
+r2 = motor.processar_folha_horista_completa(
+    piso_salarial=Decimal('1500.00'),
+    dias_trabalhados=dias_com_faltas
+)
+
+print(f"Horas Normais (com 2 faltas): {r2['processamento_dias']['total_horas_normais']}h")
+print(f"Dias Úteis Trabalhados: {r2['processamento_dias']['dias_uteis_trabalhados']}")
+print(f"Salário: R$ {r2['salario_horas_normais']:.2f}")
+print(f"DSR: R$ {r2['dsr']['dsr_valor']:.2f}")
+print(f"TOTAL: R$ {r2['total_proventos']:.2f}")
+print("\n⚠️  Observação: Horista não recebe pelas horas não trabalhadas (faltas)")</code></pre>
+
+    <h2>10. Checklist de Conformidade para ERP/Compliance</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Divisor incorreto (não usar 220)</strong></td>
+                <td>Parametrizar divisor 220 para horistas (Art. 64 CLT). Bloquear outros divisores.</td>
+                <td>Valor da hora errado; passivo trabalhista massivo.</td>
+            </tr>
+            <tr>
+                <td><strong>Valor da hora arredondado prematuramente</strong></td>
+                <td>Armazenar valor da hora com 4+ casas decimais; arredondar apenas no cálculo final.</td>
+                <td>Erros acumulados; divergências em massa.</td>
+            </tr>
+            <tr>
+                <td><strong>DSR calculado com divisor fixo (30 dias)</strong></td>
+                <td>Usar fórmula: <code>(Horas / Dias Úteis) × Dias Não Úteis × Valor Hora</code>.</td>
+                <td>DSR a maior ou menor; autuação do MTE.</td>
+            </tr>
+            <tr>
+                <td><strong>DSR sobre HE omitido</strong></td>
+                <td>Motor deve calcular DSR sobre HE automaticamente (Súmula 27 TST).</td>
+                <td>Passivo trabalhista certo em reclamatória.</td>
+            </tr>
+            <tr>
+                <td><strong>Faltas não tratadas corretamente</strong></td>
+                <td>Horista não recebe por faltas; mensalista sofre desconto. Motor deve distinguir.</td>
+                <td>Pagamento indevido (horista) ou desconto indevido (mensalista).</td>
+            </tr>
+            <tr>
+                <td><strong>Médias de férias/13º não atualizadas</strong></td>
+                <td>Manter histórico mensal de remunerações; recalcular médias a cada folha.</td>
+                <td>Férias e 13º pagos a menor; passivo rescisório.</td>
+            </tr>
+            <tr>
+                <td><strong>HE com múltiplos adicionais não segregada</strong></td>
+                <td>Agrupar HE por percentual de adicional (50%, 60%, 100%, etc.).</td>
+                <td>Cálculo incorreto; passivo por diferenças.</td>
+            </tr>
+            <tr>
+                <td><strong>HE em domingos sem adicional de 100%</strong></td>
+                <td>Motor deve aplicar adicional de 100% (ou CCT) para HE em domingos/feriados.</td>
+                <td>Violação da Súmula 146 TST; autuação trabalhista.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de float em vez de Decimal</strong></td>
+                <td>Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+                <td>Erros de centavos acumulados; divergência na DCTFWeb.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>11. Fluxograma Decisório: Cálculo de Horista no ERP</h2>
+    <pre><code>INÍCIO: Processamento da Folha do Horista
+│
+├─► 1. Identificar Tipo de Empregado:
+│   │
+│   ├─► Campo [@24] = 1 (É horista?)?
+│   │   ├─► SIM → Aplicar lógica de horista
+│   │   └─► NÃO → Aplicar lógica de mensalista
+│   │
+│   └─► Verificar piso salarial / salário contratual
+│
+├─► 2. Calcular Valor da Hora:
+│   │
+│   └─► Valor_Hora = Piso / 220 (Art. 64 CLT)
+│       └─► Armazenar com 4+ casas decimais
+│
+├─► 3. Processar Dias Trabalhados:
+│   │
+│   ├─► Para cada dia do mês:
+│   │   ├─► Dia útil trabalhado → Contabilizar horas normais + HE
+│   │   ├─► Domingo/Feriado trabalhado → Contabilizar HE (adicional 100%)
+│   │   ├─► Falta injustificada → NÃO contabilizar (horista não recebe)
+│   │   └─► Falta justificada (Art. 473 CLT) → Contabilizar normalmente
+│   │
+│   └─► Consolidar:
+│       ├─► Total de horas normais
+│       ├─► Total de HE (segregado por adicional)
+│       ├─► Dias úteis trabalhados
+│       └─► Dias não úteis (domingos/feriados)
+│
+├─► 4. Calcular Salário (Horas Normais):
+│   │
+│   └─► Salário = Horas_Normais × Valor_Hora
+│
+├─► 5. Calcular DSR:
+│   │
+│   └─► DSR = (Horas_Normais / Dias_Úteis) × Dias_Não_Úteis × Valor_Hora
+│
+├─► 6. Calcular Horas Extras:
+│   │
+│   ├─► Para cada grupo de HE (por adicional):
+│   │   ├─► Valor_HE = Valor_Hora × (1 + Adicional/100)
+│   │   └─► Total_HE = Valor_HE × Quantidade_HE
+│   │
+│   └─► Consolidar total de HE
+│
+├─► 7. Calcular DSR sobre HE (Súmula 27 TST):
+│   │
+│   └─► DSR_HE = (HE_Dias_Úteis / Dias_Úteis) × Dias_Não_Úteis × Valor_HE
+│
+├─► 8. Consolidar Total de Proventos:
+│   │
+│   └─► Total = Salário + DSR + HE + DSR_HE
+│
+├─► 9. Aplicar Encargos:
+│   │
+│   ├─► INSS: sobre total (limitado ao teto)
+│   ├─► FGTS: 8% sobre total
+│   ├─► IRRF: tabela progressiva + redutor Lei 15.270/2025
+│   └─► Atualizar médias para férias e 13º
+│
+├─► 10. Gerar Holerite:
+│   │
+│   ├─► Rubrica [1]: Salário (horas normais)
+│   ├─► Rubrica [297]: DSR
+│   ├─► Rubrica [4] a [9], [257], [258]: HE (por adicional)
+│   ├─► Rubrica [10]: DSR sobre HE
+│   ├─► Rubrica [71]: INSS
+│   ├─► Rubrica [55]: FGTS
+│   └─► Rubrica [72]: IRRF
+│
+└─► FIM: Folha do horista processada com conformidade</code></pre>
+
+    <h2>12. Base Legal Consolidada</h2>
+    <ul>
+        <li><strong>Lei 8.542/1992 (Art. 6º, §1º):</strong> Salário mínimo horário = 1/220 avos do mensal</li>
+        <li><strong>CLT (Art. 64):</strong> Base de cálculo horista: 220 horas mensais</li>
+        <li><strong>CLT (Art. 58):</strong> Jornada normal: 8h diárias / 44h semanais</li>
+        <li><strong>CLT (Art. 59):</strong> Hora extra: mínimo 50%</li>
+        <li><strong>Lei 605/1949:</strong> DSR e cálculo proporcional</li>
+        <li><strong>Súmula 27 TST:</strong> DSR incide sobre horas extras</li>
+        <li><strong>Súmula 146 TST:</strong> Trabalho em domingo/feriado: pagamento em dobro</li>
+        <li><strong>CLT (Art. 473):</strong> Faltas justificadas (rol taxativo)</li>
+    </ul>
+
+    <h2>13. Links Oficiais para Consulta</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lei 8.542/1992</td>
+                <td>http://www.planalto.gov.br/ccivil_03/LEIS/L8542.htm</td>
+            </tr>
+            <tr>
+                <td>CLT Consolidada</td>
+                <td>http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+            </tr>
+            <tr>
+                <td>Lei 605/1949 (DSR)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/LEIS/L605.htm</td>
+            </tr>
+            <tr>
+                <td>Súmulas do TST</td>
+                <td>https://www.tst.jus.br/sumulas</td>
+            </tr>
+            <tr>
+                <td>eSocial - Manual Técnico</td>
+                <td>https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>14. Síntese Operacional para Escritórios de Contabilidade</h2>
+    <blockquote>
+        <p>O cálculo para empregado horista exige precisão em quatro frentes: (i) valor da hora (divisor 220 com precisão decimal); (ii) DSR proporcional às horas efetivas; (iii) HE com adicional e DSR sobre HE; (iv) tratamento correto de faltas (horista não recebe, mensalista sofre desconto). Um erro em qualquer dessas etapas gera passivo trabalhista massivo.</p>
+        <p>Para o ERP SaaS, recomenda-se:</p>
+        <ol>
+            <li><strong>Parametrizar divisor 220</strong> para horistas (Art. 64 CLT).</li>
+            <li><strong>Armazenar valor da hora com 4+ casas decimais</strong>; arredondar apenas no cálculo final.</li>
+            <li><strong>Usar fórmula correta de DSR</strong>: <code>(Horas / Dias Úteis) × Dias Não Úteis × Valor Hora</code>.</li>
+            <li><strong>Calcular DSR sobre HE automaticamente</strong> (Súmula 27 TST).</li>
+            <li><strong>Tratar faltas corretamente</strong>: horista não recebe; mensalista sofre desconto.</li>
+            <li><strong>Agrupar HE por adicional</strong> (50%, 60%, 100%, etc.).</li>
+            <li><strong>Aplicar adicional de 100%</strong> para HE em domingos/feriados (Súmula 146 TST).</li>
+            <li><strong>Atualizar médias</strong> de férias e 13º a cada folha.</li>
+            <li><strong>Usar precisão decimal absoluta</strong> (<code>Decimal</code> do Python).</li>
+        </ol>
+        <p>O escritório que domina a engenharia do cálculo de horista entrega ao cliente não apenas uma folha correta, mas uma blindagem contra passivos trabalhistas massivos.</p>
+    </blockquote>
+
+    <h2>15. Glossário Técnico</h2>
+    <dl>
+        <dt><strong>Horista</strong></dt>
+        <dd>Empregado cuja remuneração é calculada com base nas horas efetivamente trabalhadas, variando mês a mês.</dd>
+        
+        <dt><strong>Divisor 220</strong></dt>
+        <dd>Divisor legal para cálculo do valor da hora do horista (44h semanais × 5 semanas), conforme Art. 64 CLT.</dd>
+        
+        <dt><strong>Valor da Hora</strong></dt>
+        <dd>Piso salarial ou salário contratual dividido por 220. Deve ser armazenado com precisão decimal total.</dd>
+        
+        <dt><strong>DSR Proporcional</strong></dt>
+        <dd>Para horistas, o DSR é calculado proporcionalmente às horas efetivamente trabalhadas no mês.</dd>
+        
+        <dt><strong>DSR sobre HE (Súmula 27 TST)</strong></dt>
+        <dd>Reflexo do DSR sobre as horas extras, obrigatório pela Súmula 27 do TST.</dd>
+        
+        <dt><strong>HE com Adicional</strong></dt>
+        <dd>Hora extra com acréscimo mínimo de 50% (ou percentual superior da CCT).</dd>
+        
+        <dt><strong>HE em Domingo/Feriado</strong></dt>
+        <dd>Hora extra em dia de descanso, com adicional mínimo de 100% (Súmula 146 TST).</dd>
+        
+        <dt><strong>Falta Justificada (Art. 473 CLT)</strong></dt>
+        <dd>Ausência por motivo legal (casamento, falecimento, nascimento, etc.) que não gera desconto nem perda de DSR.</dd>
+        
+        <dt><strong>Média para Férias/13º</strong></dt>
+        <dd>Média das remunerações dos últimos 12 meses (ou meses trabalhados no ano) para cálculo de férias e 13º.</dd>
+        
+        <dt><strong>Código [@24] (eSocial)</strong></dt>
+        <dd>Campo que identifica se o empregado é horista (1) ou mensalista (0).</dd>
+    </dl>
+
+    <h2>16. Conclusão</h2>
+    <p>O cálculo para empregado horista é uma das operações mais sensíveis da folha de pagamento brasileira. A combinação de divisor 220, DSR proporcional, HE com adicional e DSR sobre HE exige um motor de cálculo robusto, preciso e auditável. A diferença entre horista e mensalista no tratamento de faltas é um ponto crítico que, se mal implementado, gera passivos trabalhistas significativos.</p>
+    
+    <p>Para escritórios de contabilidade e ERPs SaaS, dominar essa engenharia significa:</p>
+    <ul>
+        <li><strong>Evitar autuações do MTE</strong> por DSR incorreto ou HE mal calculada</li>
+        <li><strong>Prevenir passivos trabalhistas massivos</strong> (Súmulas 27 e 146 do TST)</li>
+        <li><strong>Garantir conformidade com eSocial e DCTFWeb</strong></li>
+        <li><strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+        <li><strong>Se diferenciar no mercado</strong> como um escritório tecnicamente impecável</li>
+    </ul>
+    
+    <blockquote>
+        <p><strong>Recomendação final:</strong> Para escritórios que atendem empresas com força de trabalho horista (construção civil, comércio, serviços, call centers), a parametrização do motor de horista no ERP SaaS é um dos investimentos de maior retorno. Um sistema que (i) usa divisor 220 com precisão decimal, (ii) calcula DSR proporcionalmente às horas efetivas, (iii) aplica DSR sobre HE automaticamente, (iv) trata faltas corretamente (horista não recebe, mensalista sofre desconto), e (v) atualiza médias de férias/13º a cada folha, transforma o contador em um verdadeiro guardião da conformidade trabalhista. Isso fideliza o cliente, reduz o risco de autuações e posiciona o escritório como líder técnico no mercado.</p>
+    </blockquote>
+
+
+</div>
+
+{% endblock titudos %}

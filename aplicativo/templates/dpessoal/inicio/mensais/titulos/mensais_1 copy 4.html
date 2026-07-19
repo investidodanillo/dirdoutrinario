@@ -5,16 +5,1061 @@
 <link rel="stylesheet" href="{% static 'css/geral.css' %}">
 
 <div class="container">
-    <h1>Título</h1>
-    <p>
-        esta área não está legal. Ela ocupa apenas uma parte da tela. veja ================================================================================================>
-    </p>
-    <pre>
-    <u>models.py</u>
-    <code>
-        código
-    </code>
-    </pre>
+
+
+    <h1>Adiantamento Salarial: Natureza Jurídica (Antecipação), CCT, Holerite Sem Encargos, Recusa Formalizada, Tratamento no eSocial e Motor de Cálculo Completo para ERP SaaS</h1>
+
+    <blockquote>
+        <p><strong>Nota Técnica Multidisciplinar (Trabalhista, Previdenciária e Engenharia de Software):</strong> O adiantamento salarial é uma <strong>antecipação de parcela do salário</strong>, não uma verba autônoma. Por essa natureza jurídica, <strong>NÃO incidem encargos isolados</strong> (INSS, FGTS, IRRF) sobre o adiantamento — esses encargos são calculados sobre o salário integral no fechamento do mês, com o adiantamento sendo abatido como "valor já pago". Para o ERP SaaS, o motor deve: (i) validar o percentual da CCT (geralmente 40%); (ii) calcular apenas sobre o salário base (excluir HE, adicionais); (iii) gerar holerite de adiantamento sem rubricas de encargos; (iv) registrar a recusa formal por escrito; (v) tratar o adiantamento como "crédito a compensar" no fechamento; e (vi) descontar do TRCT em caso de rescisão antes do fechamento. Um erro na parametrização gera retenção indevida de INSS/FGTS em duplicidade ou passivo trabalhista por não conceder o direito previsto em CCT.</p>
+    </blockquote>
+
+    <h2>1. Conceito e Natureza Jurídica</h2>
+    
+    <h3>1.1. O que é o Adiantamento Salarial?</h3>
+    <p>O <strong>adiantamento salarial</strong> é a antecipação de uma parcela do salário mensal, paga ao empregado antes da data regular de fechamento da folha. Não se trata de uma verba nova ou adicional, mas sim de uma <strong>antecipação de pagamento</strong> de valor que já seria devido no final do mês.</p>
+
+    <h3>1.2. Natureza Jurídica: Antecipação, Não Verba Autônoma</h3>
+    <blockquote>
+        <p><strong>⚠️ PONTO CRÍTICO:</strong> Por ser mera antecipação, o adiantamento salarial:</p>
+        <ul>
+            <li><strong>NÃO gera encargos isolados:</strong> INSS, FGTS e IRRF são calculados sobre o salário integral no fechamento, não sobre o adiantamento.</li>
+            <li><strong>NÃO gera reflexos adicionais:</strong> Férias, 13º, DSR e aviso prévio já estão embutidos no salário do mês.</li>
+            <li><strong>É compensado no fechamento:</strong> O valor adiantado é abatido do salário líquido no holerite do fechamento.</li>
+            <li><strong>É descontado na rescisão:</strong> Se o empregado for demitido antes do fechamento, o adiantamento é descontado das verbas rescisórias.</li>
+        </ul>
+    </blockquote>
+
+    <h3>1.3. Fundamentação Legal</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Norma</th>
+                <th>Dispositivo</th>
+                <th>Conteúdo Principal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Art. 459, parágrafo único</td>
+                <td>O pagamento do salário deve ser efetuado até o 5º dia útil do mês subsequente ao vencido</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Art. 462</td>
+                <td>Limites de desconto em folha (o adiantamento é antecipação, não desconto)</td>
+            </tr>
+            <tr>
+                <td><strong>CLT</strong></td>
+                <td>Art. 477, §3º</td>
+                <td>Verbas rescisórias devem ser pagas em 10 dias (adiantamento é descontado)</td>
+            </tr>
+            <tr>
+                <td><strong>CCT / Acordo Coletivo</strong></td>
+                <td>Cláusula específica</td>
+                <td>Estabelece obrigatoriedade, percentual (geralmente 40%) e data de pagamento</td>
+            </tr>
+            <tr>
+                <td><strong>Decreto 3.048/1999</strong></td>
+                <td>Art. 214</td>
+                <td>INSS incide sobre o salário integral do mês, não sobre o adiantamento isoladamente</td>
+            </tr>
+            <tr>
+                <td><strong>Lei 8.036/1990</strong></td>
+                <td>Art. 15</td>
+                <td>FGTS incide sobre o salário integral do mês, não sobre o adiantamento isoladamente</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Obrigatoriedade: Lei vs. Convenção Coletiva</h2>
+    
+    <h3>2.1. A Regra Geral: Não Há Obrigatoriedade Legal</h3>
+    <p>A CLT <strong>não obriga</strong> o empregador a conceder adiantamento salarial. O pagamento do salário deve ser efetuado até o 5º dia útil do mês subsequente ao vencido (Art. 459, parágrafo único, CLT), mas não há previsão de pagamento parcial durante o mês.</p>
+
+    <h3>2.2. A Exceção: Convenção Coletiva de Trabalho</h3>
+    <p>A maioria das CCTs estabelece a obrigatoriedade do adiantamento salarial, geralmente nos seguintes termos:</p>
+    <ul>
+        <li><strong>Percentual:</strong> 40% do salário base (padrão mais comum)</li>
+        <li><strong>Data de pagamento:</strong> Por volta do dia 15 de cada mês</li>
+        <li><strong>Base de cálculo:</strong> Apenas o salário base (exclui HE, adicionais, comissões)</li>
+        <li><strong>Recusa:</strong> O empregado pode optar por não receber, mediante declaração por escrito</li>
+    </ul>
+
+    <h3>2.3. Consequências do Descumprimento da CCT</h3>
+    <p>Se a CCT obriga o adiantamento e a empresa não concede:</p>
+    <ul>
+        <li><strong>Multa prevista na CCT:</strong> Geralmente valor fixo por empregado prejudicado</li>
+        <li><strong>Ação trabalhista:</strong> O empregado pode reclamar judicialmente o adiantamento não concedido</li>
+        <li><strong>Autuação sindical:</strong> O sindicato pode notificar a empresa e aplicar multas</li>
+    </ul>
+
+    <h2>3. Percentual e Base de Cálculo</h2>
+    
+    <h3>3.1. Percentual Padrão (40%)</h3>
+    <p>A maioria das CCTs estabelece o percentual de <strong>40% do salário base</strong>. Esse percentual é adotado porque:</p>
+    <ul>
+        <li>Garante ao empregado uma parcela significativa do salário para despesas do meio do mês</li>
+        <li>Deixa margem suficiente no salário do fechamento para suportar os descontos de INSS, IRRF, VT, etc.</li>
+        <li>Evita que o salário líquido do fechamento fique negativo ou muito reduzido</li>
+    </ul>
+
+    <h3>3.2. Base de Cálculo: Apenas Salário Base</h3>
+    <p>O adiantamento é calculado <strong>exclusivamente sobre o salário base</strong>, excluindo:</p>
+    <ul>
+        <li>Horas extras</li>
+        <li>Adicional noturno</li>
+        <li>Adicional de insalubridade/periculosidade</li>
+        <li>Comissões</li>
+        <li>DSR</li>
+        <li>Qualquer outra verba variável</li>
+    </ul>
+
+    <blockquote>
+        <p><strong>Razão Técnica:</strong> As verbas variáveis só são conhecidas no fechamento do mês. Como o adiantamento é pago no meio do mês (geralmente dia 15), não há como calcular com precisão o valor de HE, comissões, etc. Por isso, essas verbas são pagas integralmente no fechamento.</p>
+    </blockquote>
+
+    <h3>3.3. Exemplo Prático de Cálculo</h3>
+    <p><strong>Dados:</strong></p>
+    <ul>
+        <li>Salário base: R$ 3.000,00</li>
+        <li>HE no mês: R$ 400,00</li>
+        <li>Adicional noturno: R$ 200,00</li>
+        <li>Percentual da CCT: 40%</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Etapas</th>
+                <th>Cálculo</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Base do adiantamento</td>
+                <td>Apenas salário base</td>
+                <td>R$ 3.000,00</td>
+            </tr>
+            <tr>
+                <td>2. Percentual da CCT</td>
+                <td>3.000 × 40%</td>
+                <td>R$ 1.200,00</td>
+            </tr>
+            <tr>
+                <td>3. <strong>Valor do adiantamento</strong></td>
+                <td>-</td>
+                <td><strong>R$ 1.200,00</strong></td>
+            </tr>
+            <tr>
+                <td>4. Verbas pagas no fechamento</td>
+                <td>Salário restante (60%) + HE + Adic. noturno</td>
+                <td>R$ 1.800 + R$ 400 + R$ 200 = R$ 2.400,00</td>
+            </tr>
+            <tr>
+                <td>5. Salário bruto total do mês</td>
+                <td>3.000 + 400 + 200</td>
+                <td>R$ 3.600,00</td>
+            </tr>
+            <tr>
+                <td>6. (-) Adiantamento já pago</td>
+                <td>-</td>
+                <td>R$ 1.200,00</td>
+            </tr>
+            <tr>
+                <td>7. Salário a pagar no fechamento (antes de descontos)</td>
+                <td>3.600 - 1.200</td>
+                <td>R$ 2.400,00</td>
+            </tr>
+            <tr>
+                <td>8. (-) INSS (sobre 3.600)</td>
+                <td>Tabela progressiva 2026</td>
+                <td>R$ 330,24 (estimado)</td>
+            </tr>
+            <tr>
+                <td>9. (-) IRRF (sobre base após INSS)</td>
+                <td>Tabela progressiva + redutor Lei 15.270/2025</td>
+                <td>R$ 85,60 (estimado)</td>
+            </tr>
+            <tr>
+                <td>10. <strong>Salário líquido do fechamento</strong></td>
+                <td>2.400 - 330,24 - 85,60</td>
+                <td><strong>R$ 1.984,16</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Holerite de Adiantamento: Sem Encargos</h2>
+    
+    <h3>4.1. Estrutura do Holerite de Adiantamento</h3>
+    <p>O holerite de adiantamento deve conter <strong>apenas</strong> as informações referentes ao adiantamento, sem rubricas de encargos:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Componente</th>
+                <th>Conteúdo</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Cabeçalho</strong></td>
+                <td>Dados da empresa, empregado, competência</td>
+                <td>Mesmo formato do holerite normal</td>
+            </tr>
+            <tr>
+                <td><strong>Proventos</strong></td>
+                <td>Rubrica "ADIANTAMENTO SALARIAL" com valor</td>
+                <td>Ex: 40% do salário base = R$ 1.200,00</td>
+            </tr>
+            <tr>
+                <td><strong>Descontos</strong></td>
+                <td>NENHUM</td>
+                <td>Não há INSS, FGTS, IRRF, VT, etc.</td>
+            </tr>
+            <tr>
+                <td><strong>Líquido</strong></td>
+                <td>Igual ao valor do adiantamento</td>
+                <td>R$ 1.200,00</td>
+            </tr>
+            <tr>
+                <td><strong>Observação</strong></td>
+                <td>"Adiantamento salarial referente a [mês/ano]. Encargos serão calculados no fechamento."</td>
+                <td>Esclarece a natureza de antecipação</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.2. Holerite de Fechamento: Compensação do Adiantamento</h3>
+    <p>No holerite do fechamento, o adiantamento aparece como <strong>desconto</strong> (valor já pago):</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Componente</th>
+                <th>Conteúdo</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Proventos</strong></td>
+                <td>Salário base</td>
+                <td>R$ 3.000,00</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>Horas extras</td>
+                <td>R$ 400,00</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>Adicional noturno</td>
+                <td>R$ 200,00</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>DSR sobre variáveis</td>
+                <td>R$ 76,92</td>
+            </tr>
+            <tr>
+                <td><strong>Total de Proventos</strong></td>
+                <td></td>
+                <td><strong>R$ 3.676,92</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Descontos</strong></td>
+                <td>INSS</td>
+                <td>R$ 330,24</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>IRRF</td>
+                <td>R$ 85,60</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>Vale-transporte</td>
+                <td>R$ 180,00</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td><strong>ADIANTAMENTO SALARIAL</strong></td>
+                <td><strong>R$ 1.200,00</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Total de Descontos</strong></td>
+                <td></td>
+                <td><strong>R$ 1.795,84</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Líquido</strong></td>
+                <td></td>
+                <td><strong>R$ 1.881,08</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>5. Recusa do Adiantamento pelo Empregado</h2>
+    
+    <h3>5.1. Direito de Recusa</h3>
+    <p>Mesmo que a CCT obrigue a empresa a conceder o adiantamento, o empregado pode <strong>optar por não recebê-lo</strong>, preferindo receber o salário integral no final do mês.</p>
+
+    <h3>5.2. Formalização da Recusa</h3>
+    <p>A recusa deve ser formalizada por <strong>declaração escrita</strong> do empregado, contendo:</p>
+    <ul>
+        <li>Nome completo e CPF do empregado</li>
+        <li>Declaração expressa de que não deseja receber o adiantamento salarial</li>
+        <li>Declaração de que prefere receber o salário integral no final do mês</li>
+        <li>Data e assinatura do empregado</li>
+        <li>Testemunhas (recomendado)</li>
+    </ul>
+
+    <h3>5.3. Modelo de Declaração de Recusa</h3>
+    <pre><code>DECLARAÇÃO DE RECUSA DE ADIANTAMENTO SALARIAL
+
+Eu, [NOME COMPLETO DO EMPREGADO], CPF nº [CPF], empregado(a) desta empresa na função de [FUNÇÃO], declaro para os devidos fins que NÃO DESEJO receber o adiantamento salarial previsto na Convenção Coletiva de Trabalho da categoria, optando por receber o salário integral na data regular de pagamento (fechamento da folha).
+
+Declaro ainda que estou ciente de que esta declaração pode ser revogada a qualquer momento, mediante comunicação por escrito ao Departamento Pessoal.
+
+[CIDADE], [DATA].
+
+
+_________________________________
+[NOME DO EMPREGADO]
+CPF: [CPF]
+
+
+_________________________________
+Testemunha 1
+CPF: [CPF]
+
+
+_________________________________
+Testemunha 2
+CPF: [CPF]</code></pre>
+
+    <h3>5.4. Armazenamento e Gestão no ERP</h3>
+    <p>O ERP deve:</p>
+    <ul>
+        <li>Armazenar a declaração digitalizada no cadastro do empregado</li>
+        <li>Marcar o empregado como "NÃO_RECEBE_ADIANTAMENTO"</li>
+        <li>Bloquear o cálculo automático de adiantamento para esse empregado</li>
+        <li>Permitir revogação da recusa (com nova declaração)</li>
+        <li>Gerar relatório de empregados que recusam adiantamento</li>
+    </ul>
+
+    <h2>6. Tratamento Contábil e Fiscal</h2>
+    
+    <h3>6.1. Contabilização do Adiantamento</h3>
+    <p>O adiantamento salarial não é despesa adicional, mas sim antecipação de pagamento. Por isso:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Momento</th>
+                <th>Lançamento Contábil</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>No pagamento do adiantamento (dia 15)</strong></td>
+                <td>D - Adiantamento Salarial (Ativo Circulante)<br>C - Banco Contas (Ativo Circulante)</td>
+                <td>Não é despesa, é crédito contra o empregado</td>
+            </tr>
+            <tr>
+                <td><strong>No fechamento da folha (dia 30)</strong></td>
+                <td>D - Despesa com Salários (Resultado)<br>D - Despesa com INSS Patronal (Resultado)<br>D - Despesa com FGTS (Resultado)<br>C - Adiantamento Salarial (Ativo Circulante)<br>C - INSS a Recolher (Passivo Circulante)<br>C - FGTS a Recolher (Passivo Circulante)<br>C - Salários a Pagar (Passivo Circulante)</td>
+                <td>O adiantamento é compensado (baixado) contra o salário devido</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>6.2. Tratamento no eSocial</h3>
+    <p>O adiantamento salarial deve ser informado no eSocial da seguinte forma:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Evento</th>
+                <th>Informação</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>S-1210 (Pagamentos)</strong></td>
+                <td>Informar o adiantamento como pagamento realizado</td>
+                <td>Código de rubrica específico para adiantamento</td>
+            </tr>
+            <tr>
+                <td><strong>S-1200 (Remuneração)</strong></td>
+                <td>Informar o salário integral do mês (incluindo o valor adiantado)</td>
+                <td>O adiantamento já está incluído no total</td>
+            </tr>
+            <tr>
+                <td><strong>S-1299 (Fechamento)</strong></td>
+                <td>Consolidar a folha do mês</td>
+                <td>O adiantamento é compensado automaticamente</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>7. Adiantamento em Caso de Rescisão</h2>
+    
+    <h3>7.1. Rescisão Antes do Fechamento</h3>
+    <p>Se o empregado for demitido <strong>após receber o adiantamento</strong> mas <strong>antes do fechamento da folha</strong>, o valor adiantado deve ser <strong>descontado das verbas rescisórias</strong>.</p>
+
+    <h3>7.2. Exemplo Prático de Rescisão</h3>
+    <p><strong>Dados:</strong></p>
+    <ul>
+        <li>Salário base: R$ 3.000,00</li>
+        <li>Adiantamento recebido: R$ 1.200,00 (40%)</li>
+        <li>Data de admissão: 01/01/2025</li>
+        <li>Data de rescisão: 20/06/2026 (sem justa causa)</li>
+        <li>Dias trabalhados em junho: 20 dias</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Verbas Rescisórias</th>
+                <th>Cálculo</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Saldo de salário (20/30 avos)</td>
+                <td>3.000 × (20/30)</td>
+                <td>R$ 2.000,00</td>
+            </tr>
+            <tr>
+                <td>Férias vencidas + 1/3</td>
+                <td>3.000 + 1.000</td>
+                <td>R$ 4.000,00</td>
+            </tr>
+            <tr>
+                <td>Férias proporcionais (6/12) + 1/3</td>
+                <td>(3.000 × 6/12) + (1.000 × 6/12)</td>
+                <td>R$ 2.000,00</td>
+            </tr>
+            <tr>
+                <td>13º proporcional (6/12)</td>
+                <td>3.000 × 6/12</td>
+                <td>R$ 1.500,00</td>
+            </tr>
+            <tr>
+                <td>Aviso prévio indenizado (30 dias)</td>
+                <td>3.000</td>
+                <td>R$ 3.000,00</td>
+            </tr>
+            <tr>
+                <td>Multa 40% do FGTS</td>
+                <td>40% sobre saldo do FGTS</td>
+                <td>R$ 2.800,00 (estimado)</td>
+            </tr>
+            <tr>
+                <td><strong>Total de Proventos</strong></td>
+                <td></td>
+                <td><strong>R$ 15.300,00</strong></td>
+            </tr>
+            <tr>
+                <td>(-) INSS sobre saldo de salário</td>
+                <td>Tabela progressiva</td>
+                <td>R$ 164,84</td>
+            </tr>
+            <tr>
+                <td>(-) IRRF sobre saldo de salário</td>
+                <td>Tabela progressiva</td>
+                <td>R$ 12,40</td>
+            </tr>
+            <tr>
+                <td>(-) <strong>ADIANTAMENTO SALARIAL</strong></td>
+                <td>Valor já pago em junho</td>
+                <td><strong>R$ 1.200,00</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Total de Descontos</strong></td>
+                <td></td>
+                <td><strong>R$ 1.377,24</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Líquido da Rescisão</strong></td>
+                <td></td>
+                <td><strong>R$ 13.922,76</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>7.3. Adiantamento Superior às Verbas Rescisórias</h3>
+    <p>Se o valor do adiantamento for <strong>superior</strong> às verbas rescisórias líquidas, o empregado deve devolver a diferença. Porém, a CLT limita o desconto a <strong>1 salário mínimo</strong> (Art. 477, §5º), exceto se houver autorização expressa do empregado.</p>
+
+    <h2>8. Regras de Negócio para o ERP (Python/Django)</h2>
+    
+    <p>Abaixo, a implementação de um motor completo que trata adiantamento salarial, recusa, compensação no fechamento e desconto na rescisão.</p>
+
+    <pre><code># Motor Completo de Adiantamento Salarial para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from datetime import date
+from typing import Optional, List
+
+@dataclass
+class Empregado:
+    """Estrutura para representar um empregado."""
+    id: int
+    nome: str
+    salario_base: Decimal
+    data_admissao: date
+    recebe_adiantamento: bool = True  # Pode ser False se recusou
+    declaracao_recusa: Optional[str] = None  # Caminho do arquivo digitalizado
+
+@dataclass
+class FolhaMensal:
+    """Estrutura para representar a folha mensal."""
+    empregado_id: int
+    competencia: str  # MM/YYYY
+    salario_base: Decimal
+    horas_extras: Decimal
+    adicional_noturno: Decimal
+    comissoes: Decimal
+    dsr_variaveis: Decimal
+    adiantamento_pago: Decimal  # Valor já adiantado no meio do mês
+    inss: Decimal
+    irrf: Decimal
+    vale_transporte: Decimal
+    outros_descontos: Decimal
+
+class MotorAdiantamentoSalarial:
+    """Motor completo para cálculo e gestão de adiantamento salarial."""
+    
+    def __init__(self):
+        self.percentual_padrao_cct = Decimal('0.40')  # 40% padrão da CCT
+        self.dia_pagamento_adiantamento = 15  # Dia padrão de pagamento
+        self.dia_pagamento_fechamento = 30  # Dia padrão de fechamento
+    
+    def calcular_adiantamento(self, empregado: Empregado, percentual_cct: Decimal = None) -> dict:
+        """
+        Calcula o valor do adiantamento salarial.
+        Base: apenas salário base (exclui HE, adicionais, comissões).
+        """
+        if not empregado.recebe_adiantamento:
+            return {
+                "empregado_id": empregado.id,
+                "nome": empregado.nome,
+                "adiantamento_devido": False,
+                "valor": 0.0,
+                "motivo": "Empregado recusou adiantamento (declaração arquivada)",
+                "declaracao_recusa": empregado.declaracao_recusa
+            }
+        
+        salario = Decimal(str(empregado.salario_base))
+        percentual = Decimal(str(percentual_cct)) if percentual_cct else self.percentual_padrao_cct
+        
+        valor_adiantamento = (salario * percentual).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        
+        return {
+            "empregado_id": empregado.id,
+            "nome": empregado.nome,
+            "adiantamento_devido": True,
+            "salario_base": float(salario),
+            "percentual_aplicado": float(percentual * 100),
+            "valor": float(valor_adiantamento),
+            "data_pagamento": f"Dia {self.dia_pagamento_adiantamento}",
+            "observacao": "Adiantamento calculado apenas sobre salário base (exclui variáveis)",
+            "rubricas_holerite": [
+                {"codigo": "ADIANTAMENTO_SALARIAL", "descricao": "Adiantamento Salarial", "valor": float(valor_adiantamento)},
+                {"codigo": "INSS", "descricao": "INSS", "valor": 0.0},  # NÃO incide no adiantamento
+                {"codigo": "FGTS", "descricao": "FGTS", "valor": 0.0},  # NÃO incide no adiantamento
+                {"codigo": "IRRF", "descricao": "IRRF", "valor": 0.0}   # NÃO incide no adiantamento
+            ]
+        }
+    
+    def processar_folha_fechamento(self, folha: FolhaMensal) -> dict:
+        """
+        Processa a folha de fechamento, compensando o adiantamento já pago.
+        """
+        # 1. Calcular salário bruto total do mês
+        salario_base = Decimal(str(folha.salario_base))
+        he = Decimal(str(folha.horas_extras))
+        adic_noturno = Decimal(str(folha.adicional_noturno))
+        comissoes = Decimal(str(folha.comissoes))
+        dsr = Decimal(str(folha.dsr_variaveis))
+        
+        salario_bruto_total = salario_base + he + adic_noturno + comissoes + dsr
+        
+        # 2. Calcular encargos sobre o salário bruto TOTAL (não sobre o adiantamento)
+        inss = Decimal(str(folha.inss))  # Já calculado pelo motor de INSS
+        irrf = Decimal(str(folha.irrf))  # Já calculado pelo motor de IRRF
+        vt = Decimal(str(folha.vale_transporte))
+        outros = Decimal(str(folha.outros_descontos))
+        
+        total_descontos_encargos = inss + irrf + vt + outros
+        
+        # 3. Compensar o adiantamento já pago
+        adiantamento = Decimal(str(folha.adiantamento_pago))
+        
+        # 4. Calcular salário líquido do fechamento
+        salario_liquido_fechamento = salario_bruto_total - total_descontos_encargos - adiantamento
+        
+        return {
+            "empregado_id": folha.empregado_id,
+            "competencia": folha.competencia,
+            "salario_bruto_total": float(salario_bruto_total.quantize(Decimal('0.01'))),
+            "detalhamento_proventos": {
+                "salario_base": float(salario_base),
+                "horas_extras": float(he),
+                "adicional_noturno": float(adic_noturno),
+                "comissoes": float(comissoes),
+                "dsr_variaveis": float(dsr)
+            },
+            "descontos_encargos": {
+                "inss": float(inss),
+                "irrf": float(irrf),
+                "vale_transporte": float(vt),
+                "outros": float(outros),
+                "total": float(total_descontos_encargos.quantize(Decimal('0.01')))
+            },
+            "adiantamento_compensado": float(adiantamento),
+            "salario_liquido_fechamento": float(salario_liquido_fechamento.quantize(Decimal('0.01'))),
+            "rubricas_holerite_fechamento": [
+                {"codigo": "SALARIO_BASE", "valor": float(salario_base)},
+                {"codigo": "HORAS_EXTRAS", "valor": float(he)},
+                {"codigo": "ADICIONAL_NOTURNO", "valor": float(adic_noturno)},
+                {"codigo": "COMISSOES", "valor": float(comissoes)},
+                {"codigo": "DSR_VARIAVEIS", "valor": float(dsr)},
+                {"codigo": "INSS", "valor": -float(inss)},
+                {"codigo": "IRRF", "valor": -float(irrf)},
+                {"codigo": "VALE_TRANSPORTE", "valor": -float(vt)},
+                {"codigo": "OUTROS_DESCONTOS", "valor": -float(outros)},
+                {"codigo": "ADIANTAMENTO_SALARIAL", "valor": -float(adiantamento)}
+            ],
+            "observacao": "Adiantamento compensado como desconto (valor já pago no meio do mês)"
+        }
+    
+    def processar_rescisao_com_adiantamento(self, empregado: Empregado,
+                                             verbas_rescisorias_brutas: Decimal,
+                                             descontos_rescisorios: Decimal,
+                                             adiantamento_pago_mes: Decimal) -> dict:
+        """
+        Processa rescisão descontando o adiantamento já pago no mês.
+        """
+        brutas = Decimal(str(verbas_rescisorias_brutas))
+        descontos = Decimal(str(descontos_rescisorios))
+        adiantamento = Decimal(str(adiantamento_pago_mes))
+        
+        # Calcular líquido da rescisão
+        liquido_sem_adiantamento = brutas - descontos
+        
+        # Verificar se adiantamento é superior ao líquido
+        if adiantamento > liquido_sem_adiantamento:
+            # Empregado deve devolver a diferença
+            diferenca_devolver = adiantamento - liquido_sem_adiantamento
+            liquido_final = Decimal('0')
+            alerta = f"ATENÇÃO: Adiantamento (R$ {adiantamento:.2f}) superior às verbas rescisórias líquidas (R$ {liquido_sem_adiantamento:.2f}). Empregado deve devolver R$ {diferenca_devolver:.2f}."
+        else:
+            diferenca_devolver = Decimal('0')
+            liquido_final = liquido_sem_adiantamento - adiantamento
+            alerta = None
+        
+        return {
+            "empregado_id": empregado.id,
+            "nome": empregado.nome,
+            "verbas_rescisorias_brutas": float(brutas),
+            "descontos_rescisorios": float(descontos),
+            "liquido_sem_adiantamento": float(liquido_sem_adiantamento.quantize(Decimal('0.01'))),
+            "adiantamento_descontado": float(adiantamento),
+            "liquido_final_rescisao": float(liquido_final.quantize(Decimal('0.01'))),
+            "diferenca_a_devolver": float(diferenca_devolver.quantize(Decimal('0.01'))) if diferenca_devolver > 0 else 0.0,
+            "alerta": alerta,
+            "rubricas_trct": [
+                {"codigo": "VERBAS_RESISORIAS", "valor": float(brutas)},
+                {"codigo": "DESCONTOS_LEGAIS", "valor": -float(descontos)},
+                {"codigo": "ADIANTAMENTO_SALARIAL", "valor": -float(adiantamento)}
+            ]
+        }
+    
+    def validar_recusa_adiantamento(self, empregado: Empregado) -> dict:
+        """
+        Valida se a recusa do adiantamento está devidamente formalizada.
+        """
+        if empregado.recebe_adiantamento:
+            return {
+                "valido": True,
+                "recebe_adiantamento": True,
+                "observacao": "Empregado recebe adiantamento normalmente"
+            }
+        
+        if not empregado.declaracao_recusa:
+            return {
+                "valido": False,
+                "recebe_adiantamento": False,
+                "erro": "Empregado não recebe adiantamento, mas não há declaração de recusa arquivada",
+                "acao": "Solicitar declaração escrita de recusa e arquivar no cadastro"
+            }
+        
+        return {
+            "valido": True,
+            "recebe_adiantamento": False,
+            "declaracao_recusa": empregado.declaracao_recusa,
+            "observacao": "Recusa formalizada e arquivada conforme exigência legal"
+        }
+    
+    def gerar_lote_adiantamentos(self, empregados: List[Empregado], percentual_cct: Decimal = None) -> dict:
+        """
+        Gera lote de adiantamentos para todos os empregados elegíveis.
+        """
+        lote = []
+        total_lote = Decimal('0')
+        empregados_recusaram = []
+        
+        for empregado in empregados:
+            resultado = self.calcular_adiantamento(empregado, percentual_cct)
+            
+            if resultado["adiantamento_devido"]:
+                lote.append(resultado)
+                total_lote += Decimal(str(resultado["valor"]))
+            else:
+                empregados_recusaram.append({
+                    "empregado_id": empregado.id,
+                    "nome": empregado.nome,
+                    "motivo": resultado["motivo"]
+                })
+        
+        return {
+            "competencia": date.today().strftime('%m/%Y'),
+            "total_empregados": len(empregados),
+            "empregados_com_adiantamento": len(lote),
+            "empregados_recusaram": len(empregados_recusaram),
+            "valor_total_lote": float(total_lote.quantize(Decimal('0.01'))),
+            "detalhamento": lote,
+            "empregados_recusaram_detalhe": empregados_recusaram,
+            "data_pagamento": f"Dia {self.dia_pagamento_adiantamento}",
+            "observacao": "Lote gerado para pagamento via banco. Holerites individuais disponíveis para impressão."
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorAdiantamentoSalarial()
+
+print("=" * 80)
+print("CENÁRIO 1: CÁLCULO DE ADIANTAMENTO (40% DO SALÁRIO BASE)")
+print("=" * 80)
+emp1 = Empregado(id=1, nome="João Silva", salario_base=Decimal('3000.00'), data_admissao=date(2025, 1, 1))
+r1 = motor.calcular_adiantamento(emp1)
+print(f"Empregado: {r1['nome']}")
+print(f"Salário Base: R$ {r1['salario_base']:.2f}")
+print(f"Percentual CCT: {r1['percentual_aplicado']}%")
+print(f"Valor do Adiantamento: R$ {r1['valor']:.2f}")
+print(f"Data de Pagamento: {r1['data_pagamento']}")
+print(f"Observação: {r1['observacao']}")
+print("\nRubricas do Holerite de Adiantamento:")
+for rub in r1['rubricas_holerite']:
+    print(f"  - {rub['descricao']}: R$ {rub['valor']:.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 2: EMPREGADO QUE RECUSOU ADIANTAMENTO")
+print("=" * 80)
+emp2 = Empregado(
+    id=2, 
+    nome="Maria Santos", 
+    salario_base=Decimal('2500.00'), 
+    data_admissao=date(2024, 6, 15),
+    recebe_adiantamento=False,
+    declaracao_recusa="/documentos/recusas/maria_santos_2026.pdf"
+)
+r2 = motor.calcular_adiantamento(emp2)
+print(f"Empregado: {r2['nome']}")
+print(f"Adiantamento Devido: {r2['adiantamento_devido']}")
+print(f"Motivo: {r2['motivo']}")
+print(f"Declaração Arquivada: {r2['declaracao_recusa']}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 3: FOLHA DE FECHAMENTO COM COMPENSAÇÃO DO ADIANTAMENTO")
+print("=" * 80)
+folha = FolhaMensal(
+    empregado_id=1,
+    competencia="06/2026",
+    salario_base=Decimal('3000.00'),
+    horas_extras=Decimal('400.00'),
+    adicional_noturno=Decimal('200.00'),
+    comissoes=Decimal('500.00'),
+    dsr_variaveis=Decimal('76.92'),
+    adiantamento_pago=Decimal('1200.00'),
+    inss=Decimal('330.24'),
+    irrf=Decimal('85.60'),
+    vale_transporte=Decimal('180.00'),
+    outros_descontos=Decimal('0.00')
+)
+r3 = motor.processar_folha_fechamento(folha)
+print(f"Competência: {r3['competencia']}")
+print(f"Salário Bruto Total: R$ {r3['salario_bruto_total']:.2f}")
+print(f"Descontos de Encargos: R$ {r3['descontos_encargos']['total']:.2f}")
+print(f"Adiantamento Compensado: R$ {r3['adiantamento_compensado']:.2f}")
+print(f"SALÁRIO LÍQUIDO DO FECHAMENTO: R$ {r3['salario_liquido_fechamento']:.2f}")
+print("\nRubricas do Holerite de Fechamento:")
+for rub in r3['rubricas_holerite_fechamento']:
+    print(f"  - {rub['codigo']}: R$ {rub['valor']:.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 4: RESCISÃO COM DESCONTO DE ADIANTAMENTO")
+print("=" * 80)
+r4 = motor.processar_rescisao_com_adiantamento(
+    empregado=emp1,
+    verbas_rescisorias_brutas=Decimal('15300.00'),
+    descontos_rescisorios=Decimal('177.24'),
+    adiantamento_pago_mes=Decimal('1200.00')
+)
+print(f"Empregado: {r4['nome']}")
+print(f"Verbas Rescisórias Brutas: R$ {r4['verbas_rescisorias_brutas']:.2f}")
+print(f"Descontos Legais: R$ {r4['descontos_rescisorios']:.2f}")
+print(f"Líquido sem Adiantamento: R$ {r4['liquido_sem_adiantamento']:.2f}")
+print(f"Adiantamento Descontado: R$ {r4['adiantamento_descontado']:.2f}")
+print(f"LÍQUIDO FINAL DA RESCISÃO: R$ {r4['liquido_final_rescisao']:.2f}")
+if r4['alerta']:
+    print(f"\n⚠️  ALERTA: {r4['alerta']}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 5: LOTE DE ADIANTAMENTOS (MÚLTIPLOS EMPREGADOS)")
+print("=" * 80)
+empregados = [
+    Empregado(1, "João Silva", Decimal('3000.00'), date(2025, 1, 1)),
+    Empregado(2, "Maria Santos", Decimal('2500.00'), date(2024, 6, 15), False, "/recusas/maria.pdf"),
+    Empregado(3, "Pedro Costa", Decimal('4000.00'), date(2023, 3, 10)),
+    Empregado(4, "Ana Oliveira", Decimal('2200.00'), date(2026, 2, 1)),
+]
+r5 = motor.gerar_lote_adiantamentos(empregados)
+print(f"Competência: {r5['competencia']}")
+print(f"Total de Empregados: {r5['total_empregados']}")
+print(f"Empregados com Adiantamento: {r5['empregados_com_adiantamento']}")
+print(f"Empregados que Recusaram: {r5['empregados_recusaram']}")
+print(f"VALOR TOTAL DO LOTE: R$ {r5['valor_total_lote']:.2f}")
+print(f"Data de Pagamento: {r5['data_pagamento']}")
+print("\nDetalhamento do Lote:")
+for item in r5['detalhamento']:
+    print(f"  - {item['nome']}: R$ {item['valor']:.2f}")
+print("\nEmpregados que Recusaram:")
+for item in r5['empregados_recusaram_detalhe']:
+    print(f"  - {item['nome']}: {item['motivo']}")</code></pre>
+
+    <h2>9. Checklist de Conformidade para ERP/Compliance</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Adiantamento calculado sobre verbas variáveis</strong></td>
+                <td>Motor deve calcular adiantamento APENAS sobre salário base, excluindo HE, adicionais, comissões.</td>
+                <td>Adiantamento indevido; passivo por pagamento a maior.</td>
+            </tr>
+            <tr>
+                <td><strong>INSS/FGTS retidos no adiantamento</strong></td>
+                <td>Holerite de adiantamento NÃO deve ter rubricas de INSS, FGTS, IRRF. Encargos são calculados no fechamento.</td>
+                <td>Retenção indevida; recolhimento em duplicidade; glosa na compensação.</td>
+            </tr>
+            <tr>
+                <td><strong>Adiantamento não compensado no fechamento</strong></td>
+                <td>Motor de fechamento deve compensar automaticamente o adiantamento como desconto.</td>
+                <td>Pagamento em duplicidade; prejuízo financeiro.</td>
+            </tr>
+            <tr>
+                <td><strong>Adiantamento não descontado na rescisão</strong></td>
+                <td>Motor de TRCT deve descontar o adiantamento pago no mês das verbas rescisórias.</td>
+                <td>Pagamento indevido; prejuízo financeiro.</td>
+            </tr>
+            <tr>
+                <td><strong>Percentual da CCT não parametrizado</strong></td>
+                <td>Cadastrar percentual da CCT (geralmente 40%) por categoria. Atualizar anualmente.</td>
+                <td>Adiantamento a menor ou maior; multa sindical.</td>
+            </tr>
+            <tr>
+                <td><strong>Recusa do empregado não formalizada</strong></td>
+                <td>Exigir upload de declaração escrita de recusa. Bloquear adiantamento apenas com documento.</td>
+                <td>Questionamento trabalhista; alegação de desconto indevido.</td>
+            </tr>
+            <tr>
+                <td><strong>CCT obriga adiantamento e empresa não concede</strong></td>
+                <td>Monitorar CCTs de todos os clientes. Alertar se houver obrigação não cumprida.</td>
+                <td>Multa prevista na CCT; ação trabalhista; autuação sindical.</td>
+            </tr>
+            <tr>
+                <td><strong>Adiantamento superior às verbas rescisórias</strong></td>
+                <td>Motor de rescisão deve alertar se adiantamento > verbas líquidas. Limitar desconto a 1 salário mínimo (Art. 477, §5º CLT).</td>
+                <td>Desconto excessivo; ação trabalhista; devolução em dobro.</td>
+            </tr>
+            <tr>
+                <td><strong>eSocial sem informação do adiantamento</strong></td>
+                <td>Transmitir S-1210 informando o adiantamento como pagamento realizado.</td>
+                <td>Inconsistência fiscal; autuação da RFB.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de float em vez de Decimal</strong></td>
+                <td>Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+                <td>Erros de centavos acumulados; divergência na DCTFWeb.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>10. Fluxograma Decisório: Gestão do Adiantamento Salarial no ERP</h2>
+    <pre><code>INÍCIO: Fechamento do Mês (Dia 15 - Pagamento do Adiantamento)
+│
+├─► 1. Verificar CCT da Categoria:
+│   │
+│   ├─► CCT obriga adiantamento?
+│   │   ├─► SIM → Prosseguir
+│   │   └─► NÃO → Não calcular adiantamento (facultativo)
+│   │
+│   └─► Qual percentual da CCT? (geralmente 40%)
+│
+├─► 2. Verificar Recusa do Empregado:
+│   │
+│   ├─► Empregado recusou por escrito?
+│   │   ├─► SIM → NÃO calcular adiantamento
+│   │   │   └─► Arquivar declaração no cadastro
+│   │   └─► NÃO → Prosseguir
+│   │
+│   └─► Empregado tem declaração de recusa arquivada?
+│       ├─► SIM → NÃO calcular adiantamento
+│       └─► NÃO → Calcular adiantamento normalmente
+│
+├─► 3. Calcular Valor do Adiantamento:
+│   │
+│   ├─► Base = Salário Base (excluir HE, adicionais, comissões)
+│   ├─► Valor = Base × Percentual CCT (ex: 40%)
+│   └─► Gerar Holerite de Adiantamento (SEM rubricas de encargos)
+│
+├─► 4. Pagar Adiantamento:
+│   │
+│   ├─► Transferência bancária ou cheque
+│   ├─► Registrar pagamento no sistema
+│   └─► Transmitir S-1210 ao eSocial (adiantamento como pagamento)
+│
+├─► 5. Fechamento da Folha (Dia 30):
+│   │
+│   ├─► Calcular salário bruto TOTAL do mês (base + HE + adicionais + comissões + DSR)
+│   ├─► Calcular encargos sobre o TOTAL (INSS, FGTS, IRRF)
+│   ├─► Compensar adiantamento como desconto
+│   └─► Gerar Holerite de Fechamento (com rubrica "ADIANTAMENTO_SALARIAL" negativa)
+│
+├─► 6. Rescisão (se aplicável):
+│   │
+│   ├─► Empregado foi demitido após receber adiantamento?
+│   │   ├─► SIM → Descontar adiantamento das verbas rescisórias
+│   │   │   ├─► Adiantamento ≤ Verbas líquidas? → Descontar normalmente
+│   │   │   └─► Adiantamento > Verbas líquidas? → Alerta: limitar desconto a 1 salário mínimo
+│   │   └─► NÃO → Prosseguir normalmente
+│   │
+│   └─► Gerar TRCT com rubrica "ADIANTAMENTO_SALARIAL" negativa
+│
+└─► FIM: Adiantamento e fechamento processados corretamente</code></pre>
+
+    <h2>11. Base Legal Consolidada</h2>
+    <ul>
+        <li><strong>CLT (Art. 459, parágrafo único):</strong> Pagamento do salário até o 5º dia útil do mês subsequente</li>
+        <li><strong>CLT (Art. 462):</strong> Limites de desconto em folha</li>
+        <li><strong>CLT (Art. 477, §3º):</strong> Prazo de pagamento das verbas rescisórias (10 dias)</li>
+        <li><strong>CLT (Art. 477, §5º):</strong> Limite de desconto na rescisão (1 salário mínimo)</li>
+        <li><strong>Decreto 3.048/1999 (Art. 214):</strong> INSS incide sobre o salário integral do mês</li>
+        <li><strong>Lei 8.036/1990 (Art. 15):</strong> FGTS incide sobre o salário integral do mês</li>
+        <li><strong>CCT / Acordo Coletivo:</strong> Estabelece obrigatoriedade, percentual e data do adiantamento</li>
+    </ul>
+
+    <h2>12. Links Oficiais para Consulta</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>CLT Consolidada</td>
+                <td>http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+            </tr>
+            <tr>
+                <td>Sistema Mediador (Consulta de CCTs)</td>
+                <td>http://www3.mte.gov.br/sistemas/mediador/</td>
+            </tr>
+            <tr>
+                <td>eSocial - Manual Técnico</td>
+                <td>https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>13. Síntese Operacional para Escritórios de Contabilidade</h2>
+    <blockquote>
+        <p>O adiantamento salarial é uma operação aparentemente simples, mas que esconde armadilhas técnicas significativas. O erro mais comum é tratar o adiantamento como uma verba autônoma, retendo INSS e FGTS isoladamente — o que gera recolhimento em duplicidade e glosa na compensação. O correto é entender que o adiantamento é mera antecipação de salário, e os encargos devem ser calculados sobre o salário integral no fechamento, com o adiantamento sendo compensado como "valor já pago".</p>
+        <p>Para o ERP SaaS, recomenda-se:</p>
+        <ol>
+            <li><strong>Parametrizar percentual da CCT</strong> por categoria (geralmente 40%).</li>
+            <li><strong>Calcular adiantamento apenas sobre salário base</strong>, excluindo verbas variáveis.</li>
+            <li><strong>Gerar holerite de adiantamento sem rubricas de encargos</strong> (INSS, FGTS, IRRF).</li>
+            <li><strong>Compensar automaticamente o adiantamento no fechamento</strong> como desconto.</li>
+            <li><strong>Descontar o adiantamento na rescisão</strong> das verbas rescisórias.</li>
+            <li><strong>Exigir declaração escrita de recusa</strong> para empregados que não querem receber.</li>
+            <li><strong>Monitorar CCTs</strong> para garantir que empresas cumpram a obrigação de adiantamento.</li>
+            <li><strong>Transmitir S-1210 ao eSocial</strong> informando o adiantamento como pagamento realizado.</li>
+            <li><strong>Usar precisão decimal absoluta</strong> para evitar erros de centavos.</li>
+        </ol>
+        <p>O escritório que domina a engenharia do adiantamento salarial entrega ao cliente não apenas uma folha correta, mas uma blindagem contra recolhimentos em duplicidade, glosas fiscais e passivos trabalhistas.</p>
+    </blockquote>
+
+    <h2>14. Glossário Técnico</h2>
+    <dl>
+        <dt><strong>Adiantamento Salarial</strong></dt>
+        <dd>Antecipação de parcela do salário mensal, paga ao empregado antes da data regular de fechamento da folha.</dd>
+        
+        <dt><strong>Natureza de Antecipação</strong></dt>
+        <dd>Característica jurídica do adiantamento: não é verba autônoma, mas sim antecipação de valor que já seria devido no fechamento.</dd>
+        
+        <dt><strong>Compensação no Fechamento</strong></dt>
+        <dd>Processo de abatimento do valor adiantado no salário líquido do fechamento, evitando pagamento em duplicidade.</dd>
+        
+        <dt><strong>Holerite de Adiantamento</strong></dt>
+        <dd>Comprovante de pagamento do adiantamento, que deve conter apenas a rubrica de adiantamento, sem encargos (INSS, FGTS, IRRF).</dd>
+        
+        <dt><strong>Recusa Formalizada</strong></dt>
+        <dd>Declaração escrita do empregado informando que não deseja receber o adiantamento, preferindo receber o salário integral no fechamento.</dd>
+        
+        <dt><strong>Percentual da CCT</strong></dt>
+        <dd>Percentual estabelecido na Convenção Coletiva de Trabalho para cálculo do adiantamento (geralmente 40% do salário base).</dd>
+        
+        <dt><strong>Base de Cálculo do Adiantamento</strong></dt>
+        <dd>Apenas o salário base, excluindo horas extras, adicionais, comissões e outras verbas variáveis.</dd>
+        
+        <dt><strong>Desconto na Rescisão</strong></dt>
+        <dd>Abatimento do valor adiantado nas verbas rescisórias, caso o empregado seja demitido antes do fechamento da folha.</dd>
+    </dl>
+
+    <h2>15. Conclusão</h2>
+    <p>O adiantamento salarial é uma operação de rotina que exige precisão técnica e jurídica. A correta compreensão de sua natureza (antecipação, não verba autônoma) é fundamental para evitar recolhimentos em duplicidade de INSS e FGTS, glosas fiscais e passivos trabalhistas. A parametrização rigorosa do percentual da CCT, a exclusão de verbas variáveis da base de cálculo, a compensação automática no fechamento e o desconto na rescisão são os pilares da conformidade legal.</p>
+    
+    <p>Para escritórios de contabilidade e ERPs SaaS, dominar essa engenharia significa:</p>
+    <ul>
+        <li><strong>Evitar autuações da Receita Federal e Caixa Econômica</strong> por recolhimento em duplicidade</li>
+        <li><strong>Prevenir passivos trabalhistas</strong> por desconto indevido ou não concessão do adiantamento</li>
+        <li><strong>Garantir conformidade com o eSocial</strong> (S-1210)</li>
+        <li><strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+        <li><strong>Se diferenciar no mercado</strong> como um escritório tecnicamente impecável</li>
+    </ul>
+    
+    <blockquote>
+        <p><strong>Recomendação final:</strong> Para escritórios que atendem empresas com CCTs que obrigam adiantamento salarial, a parametrização do motor de adiantamento no ERP SaaS é um dos investimentos de maior retorno. Um sistema que (i) calcula adiantamento apenas sobre salário base, (ii) gera holerite sem encargos, (iii) compensa automaticamente no fechamento, (iv) desconta na rescisão, (v) exige declaração de recusa formalizada, e (vi) usa precisão decimal absoluta, transforma o contador em um verdadeiro guardião da conformidade trabalhista e fiscal. Isso fideliza o cliente, reduz o risco de autuações e posiciona o escritório como líder técnico no mercado.</p>
+    </blockquote>
+
 </div>
 
 {% endblock titudos %}

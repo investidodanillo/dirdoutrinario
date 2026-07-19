@@ -1,0 +1,129 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			CTPS Digital (Lei n&ordm; 13.874/2019):</h1>
+		<h4>
+			Integra&ccedil;&atilde;o com eSocial, Prazos de Anota&ccedil;&atilde;o, Multas e Motor de Valida&ccedil;&atilde;o para ERP SaaS</h4>
+		<h2>
+			Checklist de Conformidade para ERP/Compliance</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Atraso no envio do S-2200 (Admiss&atilde;o)</strong></td>
+					<td>
+						Implementar <em>cron job</em> (Celery) que alerta o DP diariamente sobre admiss&otilde;es pendentes de envio, calculando os 5 dias &uacute;teis.</td>
+					<td>
+						Multa de R$ 600,00 por empregado (Art. 55, &sect;2&ordm;, CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CPF/PIS inv&aacute;lidos no cadastro</strong></td>
+					<td>
+						Validar d&iacute;gitos verificadores (m&oacute;dulo 11) no momento do cadastro do empregado.</td>
+					<td>
+						Rejei&ccedil;&atilde;o do lote pelo eSocial; atraso na anota&ccedil;&atilde;o da CTPS Digital.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>N&uacute;mero e S&eacute;rie da CTPS digitados manualmente</strong></td>
+					<td>
+						Ocultar os campos &quot;N&uacute;mero CTPS&quot; e &quot;S&eacute;rie CTPS&quot; da tela de cadastro; preench&ecirc;-los automaticamente via c&oacute;digo com base no CPF.</td>
+					<td>
+						Erros de digita&ccedil;&atilde;o geram inconsist&ecirc;ncia no eSocial e bloqueio de benef&iacute;cios.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Atraso no S-2299 (Desligamento)</strong></td>
+					<td>
+						Alerta autom&aacute;tico se o desligamento ocorrer h&aacute; mais de 8 dias e o S-2299 n&atilde;o tiver sido transmitido.</td>
+					<td>
+						Trava o saque do FGTS e o seguro-desemprego do trabalhador; multa administrativa.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Falta de integra&ccedil;&atilde;o com o Gov.br</strong></td>
+					<td>
+						Oferecer no ERP um bot&atilde;o &quot;Ver na CTPS Digital&quot; que redireciona o empregado para o app do governo.</td>
+					<td>
+						Empregado n&atilde;o consegue acessar seus direitos; passivo por danos morais em casos extremos.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>LGPD e Exposi&ccedil;&atilde;o de Dados</strong></td>
+					<td>
+						Garantir que os logs de acesso aos dados do empregado no ERP sejam audit&aacute;veis e criptografados.</td>
+					<td>
+						Vazamento de dados sens&iacute;veis; multas da LGPD (at&eacute; 2% do faturamento).</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			Fluxograma Decis&oacute;rio: Admiss&atilde;o e CTPS Digital no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Contrata&ccedil;&atilde;o de Novo Empregado
+│
+├─► 1. Cadastro no ERP:
+│   ├─► Informar CPF, PIS, Nome, Data de Admiss&atilde;o, Cargo, Sal&aacute;rio.
+│   ├─► ERP valida CPF e PIS (m&oacute;dulo 11).
+│   ├─► ERP gera automaticamente: N&uacute;mero CTPS (7 d&iacute;gitos CPF) e S&eacute;rie (4 d&iacute;gitos CPF).
+│   └─► ERP armazena dados no PostgreSQL (campos criptografados se necess&aacute;rio).
+│
+├─► 2. In&iacute;cio da Presta&ccedil;&atilde;o de Servi&ccedil;o (Dia 0):
+│   └─► ERP inicia o &quot;Rel&oacute;gio dos 5 Dias &Uacute;teis&quot;.
+│
+├─► 3. Monitoramento Di&aacute;rio (Cron Job / Celery):
+│   ├─► ERP verifica admiss&otilde;es pendentes de envio ao eSocial.
+│   ├─► Se faltarem 2 dias &uacute;teis para o prazo &rarr; Alerta AMARELO ao DP.
+│   ├─► Se faltar 1 dia &uacute;til &rarr; Alerta VERMELHO ao DP e Gerente.
+│   └─► Se ultrapassar o prazo &rarr; Alerta de MULTA (R$ 600,00) e bloqueio de novas admiss&otilde;es at&eacute; regulariza&ccedil;&atilde;o.
+│
+├─► 4. Envio ao eSocial (S-2200):
+│   ├─► DP clica em &quot;Enviar Admiss&atilde;o&quot;.
+│   ├─► ERP monta o XML do S-2200 com os dados validados.
+│   ├─► ERP assina digitalmente (Certificado A1/A3).
+│   ├─► ERP transmite via WebService do eSocial.
+│   └─► ERP recebe o &quot;Recibo de Envio&quot; (protocolo).
+│
+├─► 5. Processamento pelo Governo:
+│   ├─► eSocial valida o XML contra o Schema XSD e regras de neg&oacute;cio.
+│   ├─► STATUS: Sucesso &rarr; ERP salva o &quot;Recibo de Processamento&quot;.
+│   │   └─► O Gov.br atualiza o app &quot;Carteira de Trabalho Digital&quot; do empregado em at&eacute; 48h.
+│   └─► STATUS: Erro &rarr; ERP l&ecirc; o c&oacute;digo de erro, alerta o DP e exige corre&ccedil;&atilde;o (Retifica&ccedil;&atilde;o S-3000).
+│
+├─► 6. Rotina P&oacute;s-Admiss&atilde;o:
+│   ├─► Exame Admissional (ASO) &rarr; Enviar S-2240 (SST).
+│   ├─► Vale-Transporte &rarr; Desconto em folha.
+│   └─► Fim do processo de Onboarding.
+│
+└─► FIM: Empregado com CTPS Digital atualizada e empresa em conformidade.</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,1043 @@
+{% extends 'dpessoal/inicio/mensais/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+    <h1>Pró-Labore: Natureza Jurídica, Incidências Tributárias por Regime (Simples/LP/LR/MEI), CPP, eSocial (Código 723) e Motor de Cálculo Completo para ERP SaaS</h1>
+
+    <blockquote>
+        <p><strong>Nota Técnica Multidisciplinar (Tributária, Previdenciária, Trabalhista e Engenharia de Software):</strong> O Pró-Labore é a remuneração do sócio-administrador pelo exercício da gestão da empresa, com natureza jurídica distinta do salário (CLT) e da distribuição de lucros (isenta). Para o ERP SaaS, o motor deve: (i) tratar o sócio como "Trabalhador Sem Vínculo" no eSocial (código de categoria 723); (ii) aplicar INSS de 11% (teto) ou alíquotas progressivas conforme a opção do contribuinte; (iii) calcular IRRF pela tabela progressiva; (iv) aplicar CPP de 20% apenas para empresas do Lucro Real/Presumido e Simples Anexo IV; (v) gerar a rubrica [3] da planilha de eventos; e (vi) segregar corretamente Pró-Labore de distribuição de lucros para evitar autuação da Receita Federal por sonegação. Um erro na classificação pode gerar autuação por distribuição disfarçada de lucros.</p>
+    </blockquote>
+
+    <h2>1. Conceito e Natureza Jurídica</h2>
+    
+    <h3>1.1. O que é Pró-Labore?</h3>
+    <p>O <strong>Pró-Labore</strong> é a remuneração devida ao sócio-administrador pelo exercício efetivo da administração da empresa. Diferente do salário (pago a empregados sob vínculo CLT) e da distribuição de lucros (remuneração do capital investido), o Pró-Labore remunera o <strong>trabalho de gestão</strong>.</p>
+
+    <h3>1.2. Natureza Jurídica</h3>
+    <ul>
+        <li><strong>Não é relação de emprego:</strong> O sócio-administrador não é empregado (não há subordinação jurídica, pois ele é o empregador)</li>
+        <li><strong>Não há vínculo CLT:</strong> Não há carteira assinada, férias, 13º salário, FGTS ou aviso prévio</li>
+        <li><strong>Remuneração de trabalho:</strong> É contraprestação pelo trabalho de gestão, não pelo capital</li>
+        <li><strong>Previsão contratual:</strong> O valor deve estar previsto no contrato social ou em alteração contratual</li>
+    </ul>
+
+    <h3>1.3. Fundamentação Legal</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Norma</th>
+                <th>Dispositivo</th>
+                <th>Conteúdo Principal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Código Civil</strong></td>
+                <td>Art. 1.071</td>
+                <td>Remuneração dos administradores pode ser estabelecida no contrato social</td>
+            </tr>
+            <tr>
+                <td><strong>Lei 8.212/1991</strong></td>
+                <td>Art. 12, V</td>
+                <td>Sócio-administrador é contribuinte individual do INSS</td>
+            </tr>
+            <tr>
+                <td><strong>Decreto 3.048/1999</strong></td>
+                <td>Arts. 9º e 10</td>
+                <td>Regulamenta a contribuição do contribuinte individual</td>
+            </tr>
+            <tr>
+                <td><strong>IN RFB 971/2009</strong></td>
+                <td>Arts. 45 a 52</td>
+                <td>Procedimentos de retenção e recolhimento do INSS sobre Pró-Labore</td>
+            </tr>
+            <tr>
+                <td><strong>LC 123/2006</strong></td>
+                <td>Arts. 13 e 18</td>
+                <td>Tratamento do Pró-Labore no Simples Nacional</td>
+            </tr>
+            <tr>
+                <td><strong>Solução de Consulta Cosit 120/2016</strong></td>
+                <td>EMENTA</td>
+                <td>Distribuição de lucros desproporcional ao Pró-Labore pode caracterizar sonegação</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Diferenças entre Pró-Labore, Salário e Distribuição de Lucros</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Aspecto</th>
+                <th>Pró-Labore</th>
+                <th>Salário (CLT)</th>
+                <th>Distribuição de Lucros</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Destinatário</strong></td>
+                <td>Sócio-administrador</td>
+                <td>Empregado (CLT)</td>
+                <td>Sócios/quotistas (proporcional às quotas)</td>
+            </tr>
+            <tr>
+                <td><strong>Natureza</strong></td>
+                <td>Remuneração pelo trabalho de gestão</td>
+                <td>Contraprestação pelo trabalho subordinado</td>
+                <td>Remuneração do capital investido</td>
+            </tr>
+            <tr>
+                <td><strong>Vínculo</strong></td>
+                <td>Sem vínculo empregatício</td>
+                <td>Vínculo CLT</td>
+                <td>Sem vínculo (relação societária)</td>
+            </tr>
+            <tr>
+                <td><strong>INSS</strong></td>
+                <td>11% (teto) ou alíquotas progressivas</td>
+                <td>7,5% a 14% (progressivo)</td>
+                <td>NÃO incide</td>
+            </tr>
+            <tr>
+                <td><strong>IRRF</strong></td>
+                <td>Tabela progressiva</td>
+                <td>Tabela progressiva</td>
+                <td>NÃO incide (se lucros apurados corretamente)</td>
+            </tr>
+            <tr>
+                <td><strong>FGTS</strong></td>
+                <td>NÃO</td>
+                <td>SIM (8%)</td>
+                <td>NÃO</td>
+            </tr>
+            <tr>
+                <td><strong>13º Salário</strong></td>
+                <td>NÃO (salvo previsão contratual)</td>
+                <td>SIM</td>
+                <td>NÃO</td>
+            </tr>
+            <tr>
+                <td><strong>Férias</strong></td>
+                <td>NÃO (salvo previsão contratual)</td>
+                <td>SIM</td>
+                <td>NÃO</td>
+            </tr>
+            <tr>
+                <td><strong>CPP (20%)</strong></td>
+                <td>SIM (exceto Simples Anexos I, II, III, V)</td>
+                <td>SIM (exceto Simples Anexos I, II, III, V)</td>
+                <td>NÃO</td>
+            </tr>
+            <tr>
+                <td><strong>Previsão Legal</strong></td>
+                <td>Contrato social</td>
+                <td>CLT + CCT</td>
+                <td>Lei 10.406/2002 (Código Civil)</td>
+            </tr>
+            <tr>
+                <td><strong>eSocial</strong></td>
+                <td>Categoria 723 (sem vínculo)</td>
+                <td>Categoria 101 (empregado CLT)</td>
+                <td>Não informado no eSocial (apenas contabilidade)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Valor do Pró-Labore: Mínimo e Recomendações</h2>
+    
+    <h3>3.1. Não Há Valor Mínimo Legal</h3>
+    <p>A legislação <strong>não estabelece valor mínimo obrigatório</strong> para o Pró-Labore. No entanto, a Receita Federal e a jurisprudência administrativa recomendam:</p>
+
+    <h3>3.2. Recomendações Práticas</h3>
+    <ul>
+        <li><strong>Pelo menos o salário mínimo:</strong> Evita questionamentos sobre a real atividade do sócio</li>
+        <li><strong>Piso da categoria:</strong> Se houver previsão em CCT para a função equivalente de administrador</li>
+        <li><strong>Proporcional ao faturamento:</strong> Pró-Labore muito baixo com distribuição de lucros alta pode caracterizar sonegação (SC Cosit 120/2016)</li>
+        <li><strong>Pesquisa de mercado:</strong> Valor compatível com funções semelhantes de gestão em empresas do mesmo porte</li>
+    </ul>
+
+    <h3>3.3. Risco da Distribuição de Lucros Desproporcional</h3>
+    <blockquote>
+        <p><strong>⚠️ ALERTA FISCAL:</strong> A Solução de Consulta Cosit nº 120/2016 estabelece que a distribuição de lucros desproporcional ao Pró-Labore (ex: sócio com Pró-Labore de R$ 1.500,00 e distribuição de lucros de R$ 50.000,00/mês) pode ser considerada <strong>distribuição disfarçada de lucros</strong>, caracterizando sonegação de INSS e IRRF. A Receita Federal pode autuar e cobrar os tributos não recolhidos sobre a diferença.</p>
+    </blockquote>
+
+    <h2>4. Incidências Tributárias por Regime</h2>
+    
+    <h3>4.1. Matriz de Incidências por Regime Tributário</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Regime</th>
+                <th>INSS (Retido do Sócio)</th>
+                <th>CPP (Patronal)</th>
+                <th>IRRF</th>
+                <th>FGTS</th>
+                <th>Terceiros</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Simples Nacional (Anexos I, II, III, V)</strong></td>
+                <td>11% sobre o Pró-Labore (limitado ao teto)</td>
+                <td><strong>NÃO</strong> (CPP inclusa no DAS)</td>
+                <td>Tabela progressiva</td>
+                <td>NÃO</td>
+                <td>NÃO</td>
+            </tr>
+            <tr>
+                <td><strong>Simples Nacional (Anexo IV)</strong></td>
+                <td>11% sobre o Pró-Labore (limitado ao teto)</td>
+                <td><strong>20%</strong> sobre o Pró-Labore</td>
+                <td>Tabela progressiva</td>
+                <td>NÃO</td>
+                <td>5,8% sobre o Pró-Labore</td>
+            </tr>
+            <tr>
+                <td><strong>Lucro Presumido</strong></td>
+                <td>11% sobre o Pró-Labore (limitado ao teto)</td>
+                <td><strong>20%</strong> sobre o Pró-Labore</td>
+                <td>Tabela progressiva</td>
+                <td>NÃO</td>
+                <td>5,8% sobre o Pró-Labore</td>
+            </tr>
+            <tr>
+                <td><strong>Lucro Real</strong></td>
+                <td>11% sobre o Pró-Labore (limitado ao teto)</td>
+                <td><strong>20%</strong> sobre o Pró-Labore</td>
+                <td>Tabela progressiva</td>
+                <td>NÃO</td>
+                <td>5,8% sobre o Pró-Labore</td>
+            </tr>
+            <tr>
+                <td><strong>MEI</strong></td>
+                <td><strong>NÃO há Pró-Labore</strong> (contribuição via DAS: 5% do SM)</td>
+                <td>NÃO</td>
+                <td>NÃO</td>
+                <td>NÃO</td>
+                <td>NÃO</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.2. Cálculo do INSS sobre Pró-Labore</h3>
+    <p>O sócio-administrador é <strong>contribuinte individual</strong> e pode optar por duas formas de contribuição:</p>
+
+    <h4>Opção 1: Plano Normal (11% sobre o teto)</h4>
+    <ul>
+        <li>Alíquota: 11%</li>
+        <li>Base: Pró-Labore (limitado ao teto do INSS - R$ 8.475,55 em 2026)</li>
+        <li>Desconto máximo: R$ 932,31 (teto do contribuinte individual)</li>
+        <li>Direito: Aposentadoria por tempo de contribuição (com teto) e demais benefícios</li>
+    </ul>
+
+    <h4>Opção 2: Plano Simplificado (5% sobre o salário mínimo)</h4>
+    <ul>
+        <li>Alíquota: 5%</li>
+        <li>Base: Salário mínimo (R$ 1.621,00 em 2026)</li>
+        <li>Contribuição: R$ 81,05</li>
+        <li>Direito: Apenas aposentadoria por idade (1 salário mínimo)</li>
+    </ul>
+
+    <blockquote>
+        <p><strong>⚠️ IMPORTANTE:</strong> O sócio-administrador <strong>não pode</strong> optar pelo plano simplificado se já contribui como contribuinte individual em outra atividade ou se a empresa for do Simples Nacional (nesse caso, a contribuição é de 11% sobre o Pró-Labore, limitada ao teto).</p>
+    </blockquote>
+
+    <h3>4.3. Cálculo do IRRF sobre Pró-Labore</h3>
+    <p>O IRRF é calculado pela <strong>tabela progressiva mensal</strong>, com aplicação do redutor da Lei 15.270/2025 (a partir de 2026):</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Base de Cálculo (R$)</th>
+                <th>Alíquota</th>
+                <th>Parcela a Deduzir (R$)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Até R$ 2.428,80</td>
+                <td>0%</td>
+                <td>R$ 0,00</td>
+            </tr>
+            <tr>
+                <td>De R$ 2.428,81 a R$ 2.826,65</td>
+                <td>7,5%</td>
+                <td>R$ 182,16</td>
+            </tr>
+            <tr>
+                <td>De R$ 2.826,66 a R$ 3.751,05</td>
+                <td>15%</td>
+                <td>R$ 394,16</td>
+            </tr>
+            <tr>
+                <td>De R$ 3.751,06 a R$ 4.664,68</td>
+                <td>22,5%</td>
+                <td>R$ 675,49</td>
+            </tr>
+            <tr>
+                <td>Acima de R$ 4.664,68</td>
+                <td>27,5%</td>
+                <td>R$ 908,73</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.4. Exemplo Prático: Pró-Labore de R$ 5.000,00</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Tributo</th>
+                <th>Cálculo</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Pró-Labore bruto</td>
+                <td>-</td>
+                <td>R$ 5.000,00</td>
+            </tr>
+            <tr>
+                <td>(-) INSS (11% sobre R$ 5.000,00)</td>
+                <td>5.000 × 11%</td>
+                <td>R$ 550,00</td>
+            </tr>
+            <tr>
+                <td>(-) IRRF (base: 5.000 - 550 = 4.450)</td>
+                <td>(4.450 × 22,5%) - 675,49</td>
+                <td>R$ 326,01</td>
+            </tr>
+            <tr>
+                <td><strong>Pró-Labore líquido</strong></td>
+                <td>5.000 - 550 - 326,01</td>
+                <td><strong>R$ 4.123,99</strong></td>
+            </tr>
+            <tr>
+                <td>CPP patronal (20% - LP/LR/Anexo IV)</td>
+                <td>5.000 × 20%</td>
+                <td>R$ 1.000,00</td>
+            </tr>
+            <tr>
+                <td>Terceiros (5,8% - LP/LR/Anexo IV)</td>
+                <td>5.000 × 5,8%</td>
+                <td>R$ 290,00</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>5. Tratamento no eSocial</h2>
+    
+    <h3>5.1. Categoria do Sócio-Administrador</h3>
+    <p>No eSocial, o sócio-administrador deve ser cadastrado como <strong>"Trabalhador Sem Vínculo"</strong>, utilizando o código de categoria <strong>723</strong> (Empresários, Sócios e Membros de conselho de administração ou fiscal).</p>
+
+    <h3>5.2. Eventos Aplicáveis</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Evento</th>
+                <th>Descrição</th>
+                <th>Aplicável ao Sócio?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>S-2200</strong></td>
+                <td>Cadastramento inicial do trabalhador</td>
+                <td>SIM (categoria 723)</td>
+            </tr>
+            <tr>
+                <td><strong>S-1200</strong></td>
+                <td>Remuneração de trabalhador vinculado</td>
+                <td>SIM (remuneração do Pró-Labore)</td>
+            </tr>
+            <tr>
+                <td><strong>S-1210</strong></td>
+                <td>Pagamentos diversos</td>
+                <td>SIM (pagamento líquido do Pró-Labore)</td>
+            </tr>
+            <tr>
+                <td><strong>S-2299</strong></td>
+                <td>Desligamento</td>
+                <td>SIM (se o sócio deixar a administração)</td>
+            </tr>
+            <tr>
+                <td><strong>S-1299</strong></td>
+                <td>Fechamento de eventos periódicos</td>
+                <td>SIM</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>5.3. Tratamento na Planilha de Eventos do ERP</h3>
+    <p>Na planilha "Relacao de Eventos.xlsx", o Pró-Labore é representado pelo <strong>código [3]</strong>:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Descrição</th>
+                <th>Tipo</th>
+                <th>FGTS</th>
+                <th>INSS</th>
+                <th>Acumulações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>[3]</strong></td>
+                <td>Pró-labore</td>
+                <td>Rendimento</td>
+                <td>SIM</td>
+                <td>Folha e rescisão</td>
+                <td>Férias e Rescisão, Informe</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h4>Fórmula do Código [3] (da planilha):</h4>
+    <pre><code>([@24]==1 ? [@1]*[@3] : [@1]/[@2]*[@3])
+
+Interpretação:
+- Se horista ([@24]==1): Valor da Hora × Número de Dias/Horas Trabalhados
+- Se mensalista: Salário Contratual / Número de Dias do Mês × Número de Dias Trabalhados
+
+Para o sócio-administrador (que normalmente é mensalista):
+Pró-Labore = Valor Contratual / Dias do Mês × Dias Trabalhados</code></pre>
+
+    <h2>6. MEI e o Pró-Labore</h2>
+    
+    <h3>6.1. Não Há Obrigatoriedade de Pró-Labore para MEI</h3>
+    <p>A legislação <strong>não prevê a obrigatoriedade</strong> de retirada de Pró-Labore para o Microempreendedor Individual (MEI). O entendimento é que:</p>
+    <ul>
+        <li>O faturamento do MEI (até R$ 81.000,00/ano em 2026) já é considerado a retirada do empreendedor</li>
+        <li>O MEI já contribui para o INSS com alíquota reduzida via DAS (5% do salário mínimo = R$ 81,05/mês em 2026)</li>
+        <li>Se o MEI tiver empregado, deve recolher 11% de INSS sobre o salário do empregado (limitado ao teto) + 20% de CPP + FGTS</li>
+    </ul>
+
+    <h3>6.2. MEI que Deseja Contribuir com 11%</h3>
+    <p>Se o MEI desejar se aposentar por tempo de contribuição (e não apenas por idade), pode complementar a contribuição:</p>
+    <ul>
+        <li>Contribuição básica: 5% do salário mínimo (R$ 81,05)</li>
+        <li>Complementação: 6% adicionais (totalizando 11%)</li>
+        <li>Forma: Via GPS ou DARF complementar (código 1910)</li>
+    </ul>
+
+    <h2>7. Empresas Sem Movimento</h2>
+    
+    <h3>7.1. Pró-Labore Opcional</h3>
+    <p>Em empresas sem faturamento, a retirada de Pró-Labore é <strong>opcional</strong>. No entanto, se o sócio-administrador deseja manter a qualidade de segurado do INSS, pode retirar um Pró-Labore mínimo (salário mínimo) e recolher o INSS.</p>
+
+    <h3>7.2. Obrigações Acessórias de Empresa Inativa</h3>
+    <ul>
+        <li><strong>SEFIP sem movimento:</strong> Na primeira competência de inatividade</li>
+        <li><strong>SEFIP competência 13:</strong> Todo mês de janeiro (declaração anual de inatividade)</li>
+        <li><strong>eSocial:</strong> Mesmo inativa, a empresa deve enviar eventos de fechamento (S-1299) informando ausência de movimento</li>
+    </ul>
+
+    <h2>8. Regras de Negócio para o ERP (Python/Django)</h2>
+    
+    <p>Abaixo, a implementação de um motor completo que trata Pró-Labore com incidências por regime tributário, cálculo de INSS/IRRF/CPP e integração com eSocial.</p>
+
+    <pre><code># Motor Completo de Cálculo de Pró-Labore para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import Optional
+
+@dataclass
+class SocioAdministrador:
+    """Estrutura para representar um sócio-administrador."""
+    nome: str
+    cpf: str
+    valor_pro_labora: Decimal
+    regime_tributario: str  # 'SIMPLES_I_II_III_V', 'SIMPLES_IV', 'LUCRO_PRESUMIDO', 'LUCRO_REAL', 'MEI'
+    opcao_inss: str = 'NORMAL'  # 'NORMAL' (11%) ou 'SIMPLIFICADO' (5%)
+    dias_trabalhados: int = 30
+    dias_mes: int = 30
+
+class MotorProLabor:
+    """Motor completo para cálculo de Pró-Labore."""
+    
+    def __init__(self):
+        self.teto_inss_2026 = Decimal('8475.55')
+        self.teto_inss_contribuinte_individual = Decimal('932.31')
+        self.salario_minimo_2026 = Decimal('1621.00')
+        self.aliquota_inss_normal = Decimal('0.11')
+        self.aliquota_inss_simplificado = Decimal('0.05')
+        self.aliquota_cpp = Decimal('0.20')
+        self.aliquota_terceiros = Decimal('0.058')
+        
+        # Tabela IRRF 2026
+        self.tabelas_irrf = [
+            {"limite": Decimal('2428.80'), "aliquota": Decimal('0'), "deducao": Decimal('0')},
+            {"limite": Decimal('2826.65'), "aliquota": Decimal('0.075'), "deducao": Decimal('182.16')},
+            {"limite": Decimal('3751.05'), "aliquota": Decimal('0.15'), "deducao": Decimal('394.16')},
+            {"limite": Decimal('4664.68'), "aliquota": Decimal('0.225'), "deducao": Decimal('675.49')},
+            {"limite": Decimal('999999999'), "aliquota": Decimal('0.275'), "deducao": Decimal('908.73')}
+        ]
+        
+        # Redutor Lei 15.270/2025
+        self.limite_isencao_efetiva = Decimal('5000.00')
+        self.limite_reducao_maxima = Decimal('7350.00')
+        self.fator_redutor_fixo = Decimal('978.62')
+        self.fator_redutor_coeficiente = Decimal('0.133145')
+    
+    def calcular_inss(self, socio: SocioAdministrador) -> dict:
+        """
+        Calcula o INSS sobre o Pró-Labore.
+        """
+        # Proporcionalizar Pró-Labore se não trabalhou o mês inteiro
+        pro_labora_proporcional = (
+            socio.valor_pro_labora / Decimal(str(socio.dias_mes))
+        ) * Decimal(str(socio.dias_trabalhados))
+        
+        if socio.opcao_inss == 'SIMPLIFICADO':
+            # Plano simplificado: 5% sobre salário mínimo
+            base = self.salario_minimo_2026
+            aliquota = self.aliquota_inss_simplificado
+            inss = (base * aliquota).quantize(Decimal('0.01'))
+        else:
+            # Plano normal: 11% sobre Pró-Labore (limitado ao teto)
+            base = min(pro_labora_proporcional, self.teto_inss_2026)
+            aliquota = self.aliquota_inss_normal
+            inss = (base * aliquota).quantize(Decimal('0.01'))
+            
+            # Limitar ao teto do contribuinte individual
+            inss = min(inss, self.teto_inss_contribuinte_individual)
+        
+        return {
+            "pro_labora_bruto": float(pro_labora_proporcional.quantize(Decimal('0.01'))),
+            "base_calculo": float(base.quantize(Decimal('0.01'))),
+            "aliquota": float(aliquota * 100),
+            "inss_retido": float(inss),
+            "opcao": socio.opcao_inss
+        }
+    
+    def calcular_irrf(self, base_calculo: Decimal, pro_labora_bruto: Decimal) -> dict:
+        """
+        Calcula o IRRF sobre o Pró-Labore com redutor da Lei 15.270/2025.
+        """
+        base = Decimal(str(base_calculo))
+        bruto = Decimal(str(pro_labora_bruto))
+        
+        # Identificar faixa
+        faixa_aplicavel = None
+        for faixa in self.tabelas_irrf:
+            if base <= faixa["limite"]:
+                faixa_aplicavel = faixa
+                break
+        
+        if not faixa_aplicavel:
+            return {"irrf": 0.0, "aliquota": 0.0}
+        
+        # Calcular IRRF bruto
+        irrf_bruto = (base * faixa_aplicavel["aliquota"]) - faixa_aplicavel["deducao"]
+        irrf_bruto = max(irrf_bruto, Decimal('0'))
+        
+        # Aplicar redutor Lei 15.270/2025
+        if bruto <= self.limite_isencao_efetiva:
+            reducao = irrf_bruto  # Isenção efetiva
+        elif bruto <= self.limite_reducao_maxima:
+            reducao = self.fator_redutor_fixo - (self.fator_redutor_coeficiente * bruto)
+            reducao = max(reducao, Decimal('0'))
+        else:
+            reducao = Decimal('0')
+        
+        irrf_final = max(irrf_bruto - reducao, Decimal('0'))
+        
+        return {
+            "base_calculo": float(base),
+            "aliquota_nominal": float(faixa_aplicavel["aliquota"] * 100),
+            "deducao_faixa": float(faixa_aplicavel["deducao"]),
+            "irrf_bruto": float(irrf_bruto.quantize(Decimal('0.01'))),
+            "reducao_lei_15270": float(reducao.quantize(Decimal('0.01'))),
+            "irrf_retido": float(irrf_final.quantize(Decimal('0.01')))
+        }
+    
+    def calcular_cpp_terceiros(self, socio: SocioAdministrador) -> dict:
+        """
+        Calcula CPP e Terceiros conforme regime tributário.
+        """
+        pro_labora = Decimal(str(socio.valor_pro_labora))
+        
+        # Regimes que NÃO têm CPP e Terceiros (inclusos no DAS)
+        if socio.regime_tributario in ['SIMPLES_I_II_III_V', 'MEI']:
+            return {
+                "cpp": 0.0,
+                "terceiros": 0.0,
+                "total_patronal": 0.0,
+                "observacao": "CPP e Terceiros inclusos no DAS (ou não aplicável para MEI)"
+            }
+        
+        # Regimes que têm CPP e Terceiros
+        cpp = (pro_labora * self.aliquota_cpp).quantize(Decimal('0.01'))
+        terceiros = (pro_labora * self.aliquota_terceiros).quantize(Decimal('0.01'))
+        
+        return {
+            "cpp": float(cpp),
+            "terceiros": float(terceiros),
+            "total_patronal": float(cpp + terceiros),
+            "observacao": f"CPP 20% + Terceiros 5,8% aplicáveis ao regime {socio.regime_tributario}"
+        }
+    
+    def calcular_pro_labora_completo(self, socio: SocioAdministrador) -> dict:
+        """
+        Motor completo: calcula Pró-Labore com todos os tributos.
+        """
+        # 1. Calcular INSS
+        inss_info = self.calcular_inss(socio)
+        
+        # 2. Calcular IRRF (base = Pró-Labore - INSS)
+        base_irrf = Decimal(str(inss_info["pro_labora_bruto"])) - Decimal(str(inss_info["inss_retido"]))
+        irrf_info = self.calcular_irrf(base_irrf, Decimal(str(inss_info["pro_labora_bruto"])))
+        
+        # 3. Calcular CPP e Terceiros
+        patronal_info = self.calcular_cpp_terceiros(socio)
+        
+        # 4. Pró-Labore líquido
+        pro_labora_liquido = (
+            Decimal(str(inss_info["pro_labora_bruto"])) 
+            - Decimal(str(inss_info["inss_retido"])) 
+            - Decimal(str(irrf_info["irrf_retido"]))
+        )
+        
+        # 5. Código eSocial
+        codigo_esocial = "723"  # Empresários, Sócios e Membros de conselho
+        
+        return {
+            "socio": socio.nome,
+            "cpf": socio.cpf,
+            "regime_tributario": socio.regime_tributario,
+            "pro_labora_bruto": inss_info["pro_labora_bruto"],
+            "inss": inss_info,
+            "irrf": irrf_info,
+            "patronal": patronal_info,
+            "pro_labora_liquido": float(pro_labora_liquido.quantize(Decimal('0.01'))),
+            "codigo_esocial": codigo_esocial,
+            "categoria_esocial": "Trabalhador Sem Vínculo",
+            "rubrica_evento": "[3] Pró-labore",
+            "total_encargos": float(
+                Decimal(str(inss_info["inss_retido"])) 
+                + Decimal(str(irrf_info["irrf_retido"])) 
+                + Decimal(str(patronal_info["total_patronal"]))
+            )
+        }
+    
+    def validar_proporcionalidade_lucros(self, pro_labora: Decimal, distribuicao_lucros: Decimal) -> dict:
+        """
+        Valida se a distribuição de lucros é proporcional ao Pró-Labore.
+        Alerta para risco de autuação da Receita Federal (SC Cosit 120/2016).
+        """
+        pro_lab = Decimal(str(pro_labora))
+        lucros = Decimal(str(distribuicao_lucros))
+        
+        if pro_lab == 0:
+            return {
+                "proporcional": False,
+                "risco": "ALTO",
+                "observacao": "Pró-Labore zero com distribuição de lucros. Alto risco de autuação por distribuição disfarçada de lucros (SC Cosit 120/2016)."
+            }
+        
+        # Razão lucros / Pró-Labore
+        razao = lucros / pro_lab
+        
+        # Recomendação: lucros não devem exceder 10x o Pró-Labore
+        if razao > 10:
+            return {
+                "proporcional": False,
+                "razao": float(razao),
+                "risco": "ALTO",
+                "observacao": f"Distribuição de lucros {razao:.1f}x superior ao Pró-Labore. Risco de autuação por distribuição disfarçada."
+            }
+        elif razao > 5:
+            return {
+                "proporcional": True,
+                "razao": float(razao),
+                "risco": "MEDIO",
+                "observacao": f"Distribuição de lucros {razao:.1f}x superior ao Pró-Labore. Recomenda-se aumentar o Pró-Labore."
+            }
+        else:
+            return {
+                "proporcional": True,
+                "razao": float(razao),
+                "risco": "BAIXO",
+                "observacao": f"Distribuição de lucros {razao:.1f}x superior ao Pró-Labore. Proporcionalidade aceitável."
+            }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorProLabor()
+
+print("=" * 80)
+print("CENÁRIO 1: SÓCIO EM EMPRESA DO LUCRO PRESUMIDO (Pró-Labore R$ 5.000)")
+print("=" * 80)
+socio1 = SocioAdministrador(
+    nome="João Silva",
+    cpf="123.456.789-00",
+    valor_pro_labora=Decimal('5000.00'),
+    regime_tributario='LUCRO_PRESUMIDO',
+    opcao_inss='NORMAL'
+)
+r1 = motor.calcular_pro_labora_completo(socio1)
+print(f"Sócio: {r1['socio']}")
+print(f"Regime: {r1['regime_tributario']}")
+print(f"Pró-Labore Bruto: R$ {r1['pro_labora_bruto']:.2f}")
+print(f"\nINSS Retido: R$ {r1['inss']['inss_retido']:.2f} ({r1['inss']['aliquota']}% sobre R$ {r1['inss']['base_calculo']:.2f})")
+print(f"IRRF Retido: R$ {r1['irrf']['irrf_retido']:.2f}")
+print(f"  - Base IRRF: R$ {r1['irrf']['base_calculo']:.2f}")
+print(f"  - Redutor Lei 15.270/2025: R$ {r1['irrf']['reducao_lei_15270']:.2f}")
+print(f"CPP Patronal (20%): R$ {r1['patronal']['cpp']:.2f}")
+print(f"Terceiros (5,8%): R$ {r1['patronal']['terceiros']:.2f}")
+print(f"\nPró-Labore Líquido: R$ {r1['pro_labora_liquido']:.2f}")
+print(f"Total de Encargos: R$ {r1['total_encargos']:.2f}")
+print(f"\neSocial: Categoria {r1['codigo_esocial']} - {r1['categoria_esocial']}")
+print(f"Rubrica: {r1['rubrica_evento']}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 2: SÓCIO EM EMPRESA DO SIMPLES NACIONAL (Anexo I)")
+print("=" * 80)
+socio2 = SocioAdministrador(
+    nome="Maria Santos",
+    cpf="987.654.321-00",
+    valor_pro_labora=Decimal('3000.00'),
+    regime_tributario='SIMPLES_I_II_III_V',
+    opcao_inss='NORMAL'
+)
+r2 = motor.calcular_pro_labora_completo(socio2)
+print(f"Sócio: {r2['socio']}")
+print(f"Regime: {r2['regime_tributario']}")
+print(f"Pró-Labore Bruto: R$ {r2['pro_labora_bruto']:.2f}")
+print(f"INSS Retido: R$ {r2['inss']['inss_retido']:.2f}")
+print(f"IRRF Retido: R$ {r2['irrf']['irrf_retido']:.2f}")
+print(f"CPP Patronal: R$ {r2['patronal']['cpp']:.2f} ({r2['patronal']['observacao']})")
+print(f"\nPró-Labore Líquido: R$ {r2['pro_labora_liquido']:.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 3: SÓCIO EM EMPRESA DO SIMPLES ANEXO IV")
+print("=" * 80)
+socio3 = SocioAdministrador(
+    nome="Pedro Costa",
+    cpf="456.789.123-00",
+    valor_pro_labora=Decimal('4000.00'),
+    regime_tributario='SIMPLES_IV',
+    opcao_inss='NORMAL'
+)
+r3 = motor.calcular_pro_labora_completo(socio3)
+print(f"Sócio: {r3['socio']}")
+print(f"Regime: {r3['regime_tributario']}")
+print(f"Pró-Labore Bruto: R$ {r3['pro_labora_bruto']:.2f}")
+print(f"INSS Retido: R$ {r3['inss']['inss_retido']:.2f}")
+print(f"IRRF Retido: R$ {r3['irrf']['irrf_retido']:.2f}")
+print(f"CPP Patronal (20%): R$ {r3['patronal']['cpp']:.2f}")
+print(f"Terceiros (5,8%): R$ {r3['patronal']['terceiros']:.2f}")
+print(f"\nPró-Labore Líquido: R$ {r3['pro_labora_liquido']:.2f}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 4: VALIDAÇÃO DE PROPORCIONALIDADE DE LUCROS")
+print("=" * 80)
+v1 = motor.validar_proporcionalidade_lucros(
+    pro_labora=Decimal('1500.00'),
+    distribuicao_lucros=Decimal('50000.00')
+)
+print(f"Pró-Labore: R$ 1.500,00")
+print(f"Distribuição de Lucros: R$ 50.000,00")
+print(f"Proporcional: {v1['proporcional']}")
+print(f"Risco: {v1['risco']}")
+print(f"Observação: {v1['observacao']}")
+
+print("\n" + "=" * 80)
+print("CENÁRIO 5: PRÓ-LABORE PROPORCIONAL (Sócio trabalhou 15 dias)")
+print("=" * 80)
+socio5 = SocioAdministrador(
+    nome="Ana Oliveira",
+    cpf="321.654.987-00",
+    valor_pro_labora=Decimal('6000.00'),
+    regime_tributario='LUCRO_REAL',
+    opcao_inss='NORMAL',
+    dias_trabalhados=15,
+    dias_mes=30
+)
+r5 = motor.calcular_pro_labora_completo(socio5)
+print(f"Sócio: {r5['socio']}")
+print(f"Pró-Labore Contratual: R$ 6.000,00")
+print(f"Dias Trabalhados: {socio5.dias_trabalhados}/{socio5.dias_mes}")
+print(f"Pró-Labore Proporcional: R$ {r5['pro_labora_bruto']:.2f}")
+print(f"INSS Retido: R$ {r5['inss']['inss_retido']:.2f}")
+print(f"IRRF Retido: R$ {r5['irrf']['irrf_retido']:.2f}")
+print(f"Pró-Labore Líquido: R$ {r5['pro_labora_liquido']:.2f}")</code></pre>
+
+    <h2>9. Checklist de Conformidade para ERP/Compliance</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Sócio não cadastrado no eSocial</strong></td>
+                <td>Exigir cadastro do sócio como categoria 723 (S-2200) antes de processar Pró-Labore.</td>
+                <td>Impossibilidade de transmitir S-1200; autuação do MTE.</td>
+            </tr>
+            <tr>
+                <td><strong>INSS não retido do Pró-Labore</strong></td>
+                <td>Motor deve calcular e reter 11% (ou 5% se plano simplificado) automaticamente.</td>
+                <td>Autuação da RFB; cobrança de INSS + multa de 75% a 150%.</td>
+            </tr>
+            <tr>
+                <td><strong>CPP não aplicada em Lucro Real/Presumido/Anexo IV</strong></td>
+                <td>Parametrizar CPP de 20% para regimes que a exigem; zerar para Simples Anexos I, II, III, V.</td>
+                <td>Sonegação previdenciária; autuação da RFB.</td>
+            </tr>
+            <tr>
+                <td><strong>IRRF não calculado</strong></td>
+                <td>Aplicar tabela progressiva + redutor Lei 15.270/2025 sobre base (Pró-Labore - INSS).</td>
+                <td>Sonegação fiscal; autuação da RFB.</td>
+            </tr>
+            <tr>
+                <td><strong>Distribuição de lucros desproporcional</strong></td>
+                <td>Alertar se lucros excederem 10x o Pró-Labore (SC Cosit 120/2016).</td>
+                <td>Autuação por distribuição disfarçada de lucros; cobrança de INSS sobre lucros.</td>
+            </tr>
+            <tr>
+                <td><strong>MEI com Pró-Labore cadastrado</strong></td>
+                <td>Bloquear cadastro de Pró-Labore para MEI (não é obrigatório nem recomendado).</td>
+                <td>Confusão contábil; questionamento da RFB.</td>
+            </tr>
+            <tr>
+                <td><strong>Pró-Labore classificado como salário (CLT)</strong></td>
+                <td>Sócio deve ser categoria 723 (sem vínculo), não 101 (empregado CLT).</td>
+                <td>Vínculo empregatício reconhecido judicialmente; FGTS, férias, 13º retroativos.</td>
+            </tr>
+            <tr>
+                <td><strong>Pró-Labore não previsto no contrato social</strong></td>
+                <td>Exigir upload de alteração contratual que preveja o valor do Pró-Labore.</td>
+                <td>Questionamento da RFB sobre a legalidade da retirada.</td>
+            </tr>
+            <tr>
+                <td><strong>Empresa inativa sem declaração</strong></td>
+                <td>Gerar automaticamente SEFIP sem movimento e eSocial S-1299 de inatividade.</td>
+                <td>Multa por falta de declaração; suspensão do CNPJ.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de float em vez de Decimal</strong></td>
+                <td>Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+                <td>Erros de centavos acumulados; divergência na DCTFWeb.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>10. Fluxograma Decisório: Processamento de Pró-Labore no ERP</h2>
+    <pre><code>INÍCIO: Processamento da Folha de Pagamento
+│
+├─► 1. Identificar Tipo de Trabalhador:
+│   │
+│   ├─► É sócio-administrador?
+│   │   ├─► SIM → Categoria eSocial 723 (sem vínculo)
+│   │   │   └─► Aplicar lógica de Pró-Labore
+│   │   └─► NÃO → Categoria 101 (empregado CLT)
+│   │       └─► Aplicar lógica de salário normal
+│   │
+│   └─► Verificar regime tributário da empresa
+│
+├─► 2. Verificar Previsão Contratual:
+│   │
+│   ├─► Valor do Pró-Labore previsto no contrato social?
+│   │   ├─► SIM → Prosseguir
+│   │   └─► NÃO → Alerta: "Pró-Labore sem previsão contratual"
+│   │
+│   └─► Empresa é MEI?
+│       ├─► SIM → Bloquear Pró-Labore (não aplicável)
+│       └─► NÃO → Prosseguir
+│
+├─► 3. Calcular INSS:
+│   │
+│   ├─► Opção do sócio: NORMAL ou SIMPLIFICADO?
+│   │   ├─► NORMAL → 11% sobre Pró-Labore (limitado ao teto R$ 932,31)
+│   │   └─► SIMPLIFICADO → 5% sobre salário mínimo (R$ 81,05)
+│   │
+│   └─► Retenção na fonte (empresa retém e recolhe)
+│
+├─► 4. Calcular IRRF:
+│   │
+│   ├─► Base = Pró-Labore - INSS
+│   ├─► Aplicar tabela progressiva
+│   ├─► Aplicar redutor Lei 15.270/2025 (se aplicável)
+│   └─► Retenção na fonte
+│
+├─► 5. Calcular CPP e Terceiros (conforme regime):
+│   │
+│   ├─► Simples Nacional (Anexos I, II, III, V)?
+│   │   └─► CPP = 0 (inclusa no DAS) | Terceiros = 0
+│   │
+│   ├─► Simples Nacional (Anexo IV)?
+│   │   └─► CPP = 20% | Terceiros = 5,8%
+│   │
+│   ├─► Lucro Presumido?
+│   │   └─► CPP = 20% | Terceiros = 5,8%
+│   │
+│   └─► Lucro Real?
+│       └─► CPP = 20% | Terceiros = 5,8%
+│
+├─► 6. Calcular Pró-Labore Líquido:
+│   │
+│   └─► Líquido = Bruto - INSS - IRRF
+│
+├─► 7. Validar Proporcionalidade de Lucros:
+│   │
+│   ├─► Calcular razão: Distribuição de Lucros / Pró-Labore
+│   ├─► Razão > 10? → Alerta de risco ALTO (SC Cosit 120/2016)
+│   ├─► Razão > 5? → Alerta de risco MEDIO
+│   └─► Razão ≤ 5? → Proporcionalidade aceitável
+│
+├─► 8. Gerar Rubrica no Holerite:
+│   │
+│   ├─► Rubrica [3]: Pró-Labore (bruto)
+│   ├─► Rubrica [71]: INSS retido
+│   ├─► Rubrica [72]: IRRF retido
+│   └─► Rubrica [55]: FGTS (NÃO aplicável ao sócio)
+│
+├─► 9. Transmitir ao eSocial:
+│   │
+│   ├─► S-2200: Cadastro do sócio (categoria 723)
+│   ├─► S-1200: Remuneração do Pró-Labore
+│   ├─► S-1210: Pagamento líquido
+│   └─► S-1299: Fechamento dos eventos periódicos
+│
+├─► 10. Gerar Guias de Recolhimento:
+│   │
+│   ├─► DCTFWeb: INSS retido + CPP + Terceiros
+│   └─► DARF: IRRF retido
+│
+└─► FIM: Pró-Labore processado com conformidade</code></pre>
+
+    <h2>11. Base Legal Consolidada</h2>
+    <ul>
+        <li><strong>Código Civil (Art. 1.071):</strong> Remuneração dos administradores pode ser estabelecida no contrato social</li>
+        <li><strong>Lei 8.212/1991 (Art. 12, V):</strong> Sócio-administrador é contribuinte individual do INSS</li>
+        <li><strong>Decreto 3.048/1999 (Arts. 9º e 10):</strong> Regulamenta a contribuição do contribuinte individual</li>
+        <li><strong>IN RFB 971/2009 (Arts. 45 a 52):</strong> Procedimentos de retenção e recolhimento</li>
+        <li><strong>LC 123/2006 (Arts. 13 e 18):</strong> Tratamento do Pró-Labore no Simples Nacional</li>
+        <li><strong>Solução de Consulta Cosit 120/2016:</strong> Distribuição de lucros desproporcional pode caracterizar sonegação</li>
+        <li><strong>Lei 15.270/2025:</strong> Redutor do IRRF (aplicável ao Pró-Labore)</li>
+    </ul>
+
+    <h2>12. Links Oficiais para Consulta</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lei 8.212/1991</td>
+                <td>http://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm</td>
+            </tr>
+            <tr>
+                <td>LC 123/2006 (Simples Nacional)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm</td>
+            </tr>
+            <tr>
+                <td>Decreto 3.048/1999 (RPS)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/decreto/d3048.htm</td>
+            </tr>
+            <tr>
+                <td>Código Civil/2002</td>
+                <td>http://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm</td>
+            </tr>
+            <tr>
+                <td>Solução de Consulta Cosit 120/2016</td>
+                <td>http://normas.receita.fazenda.gov.br/sijut2consulta/link.action?visao=anotado&idAto=76675</td>
+            </tr>
+            <tr>
+                <td>eSocial - Manual Técnico</td>
+                <td>https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+            </tr>
+            <tr>
+                <td>Receita Federal - Contribuinte Individual</td>
+                <td>https://www.gov.br/receitafederal/pt-br/assuntos/tributos/contribuicoes-sociais/contribuinte-individual</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>13. Síntese Operacional para Escritórios de Contabilidade</h2>
+    <blockquote>
+        <p>O Pró-Labore é uma verba de alta complexidade tributária, com incidências variando conforme o regime tributário da empresa. O erro mais comum é tratar o sócio como empregado CLT (gerando FGTS, férias e 13º indevidos) ou não reter INSS/IRRF (gerando autuação da RFB). Outro erro grave é permitir distribuição de lucros desproporcional ao Pró-Labore, caracterizando sonegação fiscal.</p>
+        <p>Para o ERP SaaS, recomenda-se:</p>
+        <ol>
+            <li><strong>Cadastrar sócio como categoria 723</strong> no eSocial (sem vínculo empregatício).</li>
+            <li><strong>Calcular INSS automaticamente</strong> (11% sobre teto ou 5% sobre SM, conforme opção).</li>
+            <li><strong>Aplicar IRRF pela tabela progressiva</strong> com redutor Lei 15.270/2025.</li>
+            <li><strong>Parametrizar CPP por regime</strong>: 20% para Lucro Real/Presumido/Anexo IV; 0% para Simples Anexos I, II, III, V.</li>
+            <li><strong>Validar proporcionalidade de lucros</strong>: alertar se lucros excederem 10x o Pró-Labore.</li>
+            <li><strong>Bloquear Pró-Labore para MEI</strong> (não aplicável).</li>
+            <li><strong>Exigir previsão contratual</strong> do valor do Pró-Labore.</li>
+            <li><strong>Gerar rubrica [3]</strong> conforme planilha de eventos do ERP.</li>
+            <li><strong>Usar precisão decimal absoluta</strong> (<code>Decimal</code> do Python).</li>
+        </ol>
+        <p>O escritório que domina a engenharia do Pró-Labore entrega ao cliente não apenas uma folha correta, mas uma blindagem contra autuações da Receita Federal e passivos trabalhistas.</p>
+    </blockquote>
+
+    <h2>14. Glossário Técnico</h2>
+    <dl>
+        <dt><strong>Pró-Labore</strong></dt>
+        <dd>Remuneração do sócio-administrador pelo exercício da gestão da empresa, com natureza jurídica distinta do salário e da distribuição de lucros.</dd>
+        
+        <dt><strong>Contribuinte Individual</strong></dt>
+        <dd>Classificação previdenciária do sócio-administrador, que contribui para o INSS sobre o Pró-Labore (11% ou 5%).</dd>
+        
+        <dt><strong>CPP (Contribuição Patronal Previdenciária)</strong></dt>
+        <dd>Contribuição de 20% de responsabilidade da empresa sobre o Pró-Labore (aplicável a Lucro Real/Presumido e Simples Anexo IV).</dd>
+        
+        <dt><strong>Categoria 723 (eSocial)</strong></dt>
+        <dd>Código de categoria para "Empresários, Sócios e Membros de conselho de administração ou fiscal" (trabalhador sem vínculo).</dd>
+        
+        <dt><strong>Plano Normal de INSS</strong></dt>
+        <dd>Opção de contribuição de 11% sobre o Pró-Labore (limitado ao teto), com direito a aposentadoria por tempo de contribuição.</dd>
+        
+        <dt><strong>Plano Simplificado de INSS</strong></dt>
+        <dd>Opção de contribuição de 5% sobre o salário mínimo, com direito apenas a aposentadoria por idade (1 salário mínimo).</dd>
+        
+        <dt><strong>Distribuição Disfarçada de Lucros</strong></dt>
+        <dd>Prática de distribuir lucros desproporcionalmente ao Pró-Labore, caracterizando sonegação de INSS e IRRF (SC Cosit 120/2016).</dd>
+        
+        <dt><strong>Contrato Social</strong></dt>
+        <dd>Documento que formaliza a constituição da empresa e deve prever o valor do Pró-Labore dos sócios-administradores.</dd>
+        
+        <dt><strong>MEI (Microempreendedor Individual)</strong></dt>
+        <dd>Regime especial para microempresas com faturamento até R$ 81.000,00/ano, para o qual não há obrigatoriedade de Pró-Labore.</dd>
+        
+        <dt><strong>Redutor Lei 15.270/2025</strong></dt>
+        <dd>Mecanismo de redução do IRRF para rendimentos até R$ 7.350,00, garantindo isenção efetiva até R$ 5.000,00 (aplicável ao Pró-Labore).</dd>
+    </dl>
+
+    <h2>15. Conclusão</h2>
+    <p>O Pró-Labore é uma verba de alta complexidade tributária, com incidências variando conforme o regime tributário da empresa (Simples, Lucro Presumido, Lucro Real). A correta classificação do sócio como "Trabalhador Sem Vínculo" (categoria 723 no eSocial), a retenção de INSS e IRRF, e a aplicação de CPP conforme o regime são os pilares da conformidade legal.</p>
+    
+    <p>Para escritórios de contabilidade e ERPs SaaS, dominar essa engenharia significa:</p>
+    <ul>
+        <li><strong>Evitar autuações da Receita Federal</strong> por sonegação de INSS/IRRF ou distribuição disfarçada de lucros</li>
+        <li><strong>Prevenir passivos trabalhistas</strong> por reconhecimento de vínculo empregatício indevido</li>
+        <li><strong>Garantir conformidade com eSocial e DCTFWeb</strong></li>
+        <li><strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+        <li><strong>Se diferenciar no mercado</strong> como um escritório tecnicamente impecável</li>
+    </ul>
+    
+    <blockquote>
+        <p><strong>Recomendação final:</strong> Para escritórios que atendem empresas de todos os portes e regimes, a parametrização do motor de Pró-Labore no ERP SaaS é um dos investimentos de maior retorno. Um sistema que (i) trata o sócio como categoria 723 (sem vínculo), (ii) calcula INSS/IRRF/CPP conforme o regime tributário, (iii) valida proporcionalidade de lucros, (iv) bloqueia Pró-Labore para MEI, e (v) usa precisão decimal absoluta, transforma o contador em um verdadeiro guardião da conformidade tributária e trabalhista. Isso fideliza o cliente, reduz o risco de autuações e posiciona o escritório como líder técnico no mercado.</p>
+    </blockquote>
+
+
+</div>
+
+{% endblock titudos %}

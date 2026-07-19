@@ -1,0 +1,263 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>Contrata&ccedil;&atilde;o de PCD (Lei n&ordm; 8.213/91, Art. 93 + Lei 13.146/2015 - LBI):</h1>
+      <hr />
+	  <li><a class="nav-link" href="{% url 'dp:admissao_1_6doc1' %}">Contratação de PCD (Lei nº 8.213/91, Art. 93 + Lei 13.146/2015 - LBI)</a></li>
+	  <hr />
+<h2>Checklist de Conformidade</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Cota obrigat&oacute;ria n&atilde;o atingida</strong></td>
+					<td>
+						Dashboard com c&aacute;lculo autom&aacute;tico da cota por empresa (soma de todos os estabelecimentos), com alerta de d&eacute;ficit.</td>
+					<td>
+						Multas do MTE (a partir de R$ 2.519,31 por PCD n&atilde;o contratado); TAC com MPT.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Laudo m&eacute;dico vencido ou ausente</strong></td>
+					<td>
+						Alerta autom&aacute;tico 60 dias antes do vencimento do laudo. Bloquear contagem para cota se vencido.</td>
+					<td>
+						PCD n&atilde;o conta para a cota; autua&ccedil;&atilde;o do MTE.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Reabilitado sem certificado INSS</strong></td>
+					<td>
+						Exigir upload do certificado de reabilita&ccedil;&atilde;o profissional emitido pelo INSS.</td>
+					<td>
+						Reabilitado n&atilde;o conta para a cota; autua&ccedil;&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Rescis&atilde;o de PCD sem substitui&ccedil;&atilde;o pr&eacute;via</strong></td>
+					<td>
+						Motor rescis&oacute;rio deve validar a regra do Art. 93, &sect;1&ordm; antes de processar rescis&atilde;o sem justa causa.</td>
+					<td>
+						Multa administrativa; a&ccedil;&atilde;o civil p&uacute;blica do MPT.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>C&aacute;lculo da cota por estabelecimento (errado)</strong></td>
+					<td>
+						Cota deve ser calculada sobre o TOTAL de empregados da empresa (matriz + filiais).</td>
+					<td>
+						Interpreta&ccedil;&atilde;o errada da lei; autua&ccedil;&atilde;o por descumprimento.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aprendizes e estagi&aacute;rios na base de c&aacute;lculo</strong></td>
+					<td>
+						Excluir aprendizes e estagi&aacute;rios do total de empregados para c&aacute;lculo da cota.</td>
+					<td>
+						Cota inflada artificialmente; autua&ccedil;&atilde;o por descumprimento.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Discrimina&ccedil;&atilde;o salarial</strong></td>
+					<td>
+						Auditoria de isonomia: comparar sal&aacute;rio do PCD com demais empregados na mesma fun&ccedil;&atilde;o.</td>
+					<td>
+						A&ccedil;&atilde;o trabalhista por discrimina&ccedil;&atilde;o; indeniza&ccedil;&atilde;o por danos morais.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Falta de adapta&ccedil;&otilde;es razo&aacute;veis</strong></td>
+					<td>
+						Campo obrigat&oacute;rio no cadastro do PCD: &quot;Adapta&ccedil;&otilde;es fornecidas&quot;.</td>
+					<td>
+						Viola&ccedil;&atilde;o da LBI (Lei 13.146/2015); a&ccedil;&atilde;o civil p&uacute;blica.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>eSocial com c&oacute;digo errado</strong></td>
+					<td>
+						Usar c&oacute;digo de defici&ecirc;ncia correto no S-2200 (campo <code>deficiencia</code>).</td>
+					<td>
+						Rejei&ccedil;&atilde;o do evento; inconsist&ecirc;ncia na fiscaliza&ccedil;&atilde;o.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			Fluxograma Decis&oacute;rio: Gest&atilde;o de PCD no ERP</h2>
+		<pre>
+<code>IN&Iacute;CIO: Gest&atilde;o da Cota de PCD
+│
+├─► 1. Calcular Cota Obrigat&oacute;ria:
+│   ├─► Somar total de empregados (matriz + filiais)
+│   ├─► Excluir aprendizes e estagi&aacute;rios
+│   ├─► Identificar faixa (100-200: 2% / 201-500: 3% / 501-1000: 4% / &gt;1000: 5%)
+│   ├─► Calcular cota = CEIL(total &times; percentual)
+│   └─► Alertar se empresa &lt; 100 empregados (isenta)
+│
+├─► 2. Contabilizar PCDs Ativos:
+│   ├─► Listar todos os empregados com tipo_deficiencia ou certificado_reabilitacao
+│   ├─► Validar documenta&ccedil;&atilde;o de cada PCD:
+│   │   ├─► PCD: Laudo m&eacute;dico com CID + data de vencimento
+│   │   └─► Reabilitado: Certificado de reabilita&ccedil;&atilde;o do INSS
+│   ├─► PCDs com documenta&ccedil;&atilde;o v&aacute;lida contam para a cota
+│   └─► PCDs com documenta&ccedil;&atilde;o vencida/ausente N&Atilde;O contam
+│
+├─► 3. Avaliar Situa&ccedil;&atilde;o da Cota:
+│   ├─► PCDs v&aacute;lidos &gt;= cota obrigat&oacute;ria?
+│   │   ├─► SIM &rarr; Status: CONFORME
+│   │   └─► N&Atilde;O &rarr; Status: D&Eacute;FICIT
+│   │       ├─► Calcular n&uacute;mero de PCDs faltantes
+│   │       ├─► Projetar multa potencial (R$ 2.519,31 a R$ 251.929,36 por PCD)
+│   │       └─► Alertar para contrata&ccedil;&atilde;o imediata
+│
+├─► 4. Processar Rescis&atilde;o de PCD (Regra da Substitui&ccedil;&atilde;o):
+│   │
+│   ├─► Tipo de rescis&atilde;o:
+│   │   ├─► Justa causa &rarr; SEM substitui&ccedil;&atilde;o pr&eacute;via
+│   │   ├─► Pedido de demiss&atilde;o &rarr; SEM substitui&ccedil;&atilde;o pr&eacute;via
+│   │   ├─► T&eacute;rmino de experi&ecirc;ncia (&lt; 90 dias) &rarr; SEM substitui&ccedil;&atilde;o pr&eacute;via
+│   │   └─► Sem justa causa ou t&eacute;rmino de prazo (&gt; 90 dias) &rarr; AVALIAR
+│   │
+│   ├─► Se rescis&atilde;o exigir avalia&ccedil;&atilde;o:
+│   │   ├─► PCDs ap&oacute;s rescis&atilde;o &gt;= cota obrigat&oacute;ria?
+│   │   │   ├─► SIM &rarr; Rescis&atilde;o permitida SEM substitui&ccedil;&atilde;o
+│   │   │   └─► N&Atilde;O &rarr; BLOQUEAR rescis&atilde;o at&eacute; contratar substituto
+│   │
+│   └─► Se exigir substitui&ccedil;&atilde;o:
+│       ├─► Contratar PCD substituto ANTES da rescis&atilde;o
+│       ├─► Validar documenta&ccedil;&atilde;o do substituto
+│       └─► Processar rescis&atilde;o ap&oacute;s substitui&ccedil;&atilde;o efetivada
+│
+├─► 5. Monitoramento Cont&iacute;nuo:
+│   ├─► Alertas de vencimento de laudos (60 dias antes)
+│   ├─► Alertas de proximidade de d&eacute;ficit (quando PCDs v&aacute;lidos = cota)
+│   ├─► Auditoria de isonomia salarial
+│   └─► Valida&ccedil;&atilde;o de adapta&ccedil;&otilde;es razo&aacute;veis fornecidas
+│
+├─► 6. Transmiss&atilde;o ao eSocial:
+│   ├─► S-2200 (Admiss&atilde;o) com campo <code>deficiencia</code> preenchido
+│   ├─► S-2206 (Altera&ccedil;&atilde;o) se houver mudan&ccedil;a de defici&ecirc;ncia
+│   └─► S-2299 (Desligamento) com observa&ccedil;&atilde;o da substitui&ccedil;&atilde;o (se aplic&aacute;vel)
+│
+└─► FIM: Cota de PCD regularizada</code></pre>
+		<h2>
+			Integra&ccedil;&atilde;o com o eSocial</h2>
+		<h3>
+			1. Eventos Envolvidos</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Evento</th>
+					<th>
+						Finalidade</th>
+					<th>
+						Campo Espec&iacute;fico</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>S-2200</strong></td>
+					<td>
+						Admiss&atilde;o do PCD</td>
+					<td>
+						<code>deficiencia</code> (S/N) + <code>tipoDeficiencia</code> + <code>cid</code></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2206</strong></td>
+					<td>
+						Altera&ccedil;&atilde;o de dados (mudan&ccedil;a de defici&ecirc;ncia)</td>
+					<td>
+						Mesmos campos do S-2200</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2240</strong></td>
+					<td>
+						Condi&ccedil;&otilde;es ambientais (se houver exposi&ccedil;&atilde;o)</td>
+					<td>
+						Compatibilidade com a defici&ecirc;ncia</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>S-2299</strong></td>
+					<td>
+						Desligamento</td>
+					<td>
+						Observa&ccedil;&atilde;o sobre substitui&ccedil;&atilde;o pr&eacute;via</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2. Tipos de Defici&ecirc;ncia no eSocial (Tabela 22)</h3>
+		<ul>
+			<li>
+				<strong>1</strong> - F&iacute;sica</li>
+			<li>
+				<strong>2</strong> - Auditiva</li>
+			<li>
+				<strong>3</strong> - Visual</li>
+			<li>
+				<strong>4</strong> - Intelectual/Cognitiva</li>
+			<li>
+				<strong>5</strong> - M&uacute;ltipla</li>
+			<li>
+				<strong>6</strong> - Reabilitado</li>
+			<li>
+				<strong>7</strong> - Transtorno do Espectro Autista (TEA)</li>
+		</ul>
+		<h2>
+			S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<blockquote>
+			<p>
+				A cota de PCD &eacute; uma das obriga&ccedil;&otilde;es mais fiscalizadas pelo MPT e pelo MTE. O n&atilde;o cumprimento pode gerar multas que variam de R$ 2.519,31 a R$ 251.929,36 por PCD n&atilde;o contratado, al&eacute;m de Termos de Ajustamento de Conduta (TACs) milion&aacute;rios. Para o ERP SaaS, o motor deve ser parametrizado para:</p>
+			<ol>
+				<li>
+					<strong>Calcular automaticamente a cota</strong> sobre o total de empregados da empresa (matriz + filiais), excluindo aprendizes e estagi&aacute;rios.</li>
+				<li>
+					<strong>Validar documenta&ccedil;&atilde;o</strong> de cada PCD: laudo m&eacute;dico com CID (para PCDs) ou certificado de reabilita&ccedil;&atilde;o (para reabilitados INSS).</li>
+				<li>
+					<strong>Controlar vencimento de laudos</strong> com alertas autom&aacute;ticos.</li>
+				<li>
+					<strong>Aplicar a regra da substitui&ccedil;&atilde;o pr&eacute;via</strong> (Art. 93, &sect;1&ordm;, Lei 8.213/91) na rescis&atilde;o de PCDs, bloqueando rescis&otilde;es que fa&ccedil;am a empresa ficar abaixo da cota (exceto justa causa, pedido de demiss&atilde;o e experi&ecirc;ncia).</li>
+				<li>
+					<strong>Projetar multas potenciais</strong> para alertar o cliente sobre o risco financeiro.</li>
+				<li>
+					<strong>Auditar isonomia salarial</strong> para evitar discrimina&ccedil;&atilde;o.</li>
+				<li>
+					<strong>Transmitir corretamente ao eSocial</strong> com os c&oacute;digos de defici&ecirc;ncia da Tabela 22.</li>
+			</ol>
+			<p>
+				O escrit&oacute;rio que domina a gest&atilde;o da cota de PCD entrega ao cliente n&atilde;o apenas conformidade legal, mas tamb&eacute;m <strong>prote&ccedil;&atilde;o contra autua&ccedil;&otilde;es milion&aacute;rias do MPT</strong>. Esse &eacute; um dos servi&ccedil;os de maior valor agregado que um ERP SaaS pode oferecer.</p>
+		</blockquote>
+
+
+</div>
+
+{% endblock titudos %}

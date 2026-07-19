@@ -1,0 +1,406 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %} <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_10_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_10_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_10_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_10_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+			<h1>
+				C&aacute;lculo de Horas Extras:</h1>
+			<h4>
+				Divisores Mensais, Adicionais (50% a 200%), DSR sobre HE (S&uacute;mula 27 TST), HE em Descanso/Feriado (S&uacute;mula 146 TST) e Motor de C&aacute;lculo Completo para ERP SaaS</h4>
+			<div class="container">
+				<p>
+					O c&aacute;lculo de horas extras &eacute; o maior gerador de passivo trabalhista oculto no Brasil. Erros comuns incluem:</p>
+				<ul>
+					<li>
+						(i) uso de divisor mensal incorreto (gerando &quot;hora extra estrutural&quot;);</li>
+					<li>
+						(ii) omiss&atilde;o do DSR sobre horas extras (S&uacute;mula 27 TST);</li>
+					<li>
+						(iii) n&atilde;o aplica&ccedil;&atilde;o da cumulatividade com adicional noturno (S&uacute;mula 60 TST); e</li>
+					<li>
+						(iv) pagamento de HE em domingos/feriados com percentual inferior a 100% (S&uacute;mula 146 TST).</li>
+				</ul>
+				<h1>
+					1. Conceito e Base Legal</h1>
+				<h3>
+					1.1. O que s&atilde;o Horas Extras?</h3>
+				Horas extras s&atilde;o o tempo de trabalho que excede a jornada normal contratual ou legal. A <strong>CLT (Art. 58)</strong> estabelece que a dura&ccedil;&atilde;o normal do trabalho n&atilde;o deve ser superior a 8 horas di&aacute;rias e 44 horas semanais. Qualquer tempo trabalhado al&eacute;m desses limites, ou al&eacute;m da jornada contratual (se inferior a 44h), &eacute; considerado hora extra e deve ser remunerado com acr&eacute;scimo.
+				<h3>
+					1.2. Fundamenta&ccedil;&atilde;o Legal Consolidada</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Norma</th>
+							<th>
+								Dispositivo</th>
+							<th>
+								Conte&uacute;do Principal</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>CF/88</strong></td>
+							<td>
+								Art. 7&ordm;, XIII e XVI</td>
+							<td>
+								Jornada m&aacute;xima de 8h/44h e adicional m&iacute;nimo de 50%</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>CLT</strong></td>
+							<td>
+								Arts. 58 e 59</td>
+							<td>
+								Limites de jornada, registro de ponto e acordo de prorroga&ccedil;&atilde;o</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>CLT</strong></td>
+							<td>
+								Art. 70</td>
+							<td>
+								Trabalho em domingos e feriados (pagamento em dobro)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>S&uacute;mula 146, TST</strong></td>
+							<td>
+								Enunciado</td>
+							<td>
+								Trabalho em domingo/feriado sem folga compensat&oacute;ria = adicional de 100%</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>S&uacute;mula 60, TST</strong></td>
+							<td>
+								Enunciado</td>
+							<td>
+								Adicional noturno e hora extra s&atilde;o cumulativos</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>S&uacute;mula 27, TST</strong></td>
+							<td>
+								Enunciado</td>
+							<td>
+								O DSR incide sobre as horas extras habituais</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					2. Divisores Mensais e Valor da Hora Normal</h2>
+				<h3>
+					2.1. A Import&acirc;ncia do Divisor Correto</h3>
+				O divisor mensal &eacute; o n&uacute;mero de horas utilizado para calcular o valor da hora normal. <strong>Usar o divisor errado gera &quot;hora extra estrutural&quot;</strong>, pass&iacute;vel de condena&ccedil;&atilde;o em massa. O divisor deve corresponder exatamente &agrave; jornada semanal contratual.
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Jornada Semanal</th>
+							<th>
+								Divisor Mensal Legal</th>
+							<th>
+								Base Legal / Observa&ccedil;&atilde;o</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>44 horas</strong></td>
+							<td>
+								<strong>220</strong></td>
+							<td>
+								Regra geral da CLT (Art. 58, &sect;1&ordm;)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>40 horas</strong></td>
+							<td>
+								<strong>200</strong></td>
+							<td>
+								Comum em banc&aacute;rios (CF/88, Art. 7&ordm;, XIII) ou CCT espec&iacute;fica</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>36 horas</strong></td>
+							<td>
+								<strong>180</strong></td>
+							<td>
+								Turnos ininterruptos de revezamento (CF/88, Art. 7&ordm;, XIV)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>30 horas</strong></td>
+							<td>
+								<strong>150</strong></td>
+							<td>
+								Professores (Lei 11.738/2008)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>25 horas</strong></td>
+							<td>
+								<strong>150</strong></td>
+							<td>
+								Psic&oacute;logos, Assistentes Sociais (Leis 4.119/62 e 12.317/2010)</td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					2.2. F&oacute;rmula do Valor da Hora Normal</h3>
+				<pre>
+<code>Valor_Hora_Normal = Sal&aacute;rio_Mensal_Contratual / Divisor_Mensal
+
+Exemplo (Jornada 44h):
+Sal&aacute;rio: R$ 2.200,00
+Divisor: 220
+Valor_Hora_Normal = 2.200 / 220 = R$ 10,00</code></pre>
+				<h2>
+					3. C&aacute;lculo da Hora Extra e Adicionais</h2>
+				<h3>
+					3.1. F&oacute;rmula Geral</h3>
+				<pre>
+<code>Valor_HE = Valor_Hora_Normal &times; (1 + Percentual_Adicional/100) &times; Quantidade_Horas_Extras
+
+Onde:
+- Percentual_Adicional: M&iacute;nimo 50% (CF/88), mas a CCT pode estabelecer 60%, 70%, 100%, etc.
+- Quantidade_Horas_Extras: Total de horas excedentes apuradas no ponto.</code></pre>
+				<h3>
+					3.2. Mapeamento com a Planilha &quot;Rela&ccedil;&atilde;o de Eventos.xlsx&quot;</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								C&oacute;digo</th>
+							<th>
+								Descri&ccedil;&atilde;o</th>
+							<th>
+								F&oacute;rmula da Planilha</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>[4]</strong></td>
+							<td>
+								Hora extra 20%</td>
+							<td>
+								<code>&lt;Horas&gt; * [Valor da hora] * 1.2</code></td>
+						</tr>
+						<tr>
+							<td>
+								<strong>[5]</strong></td>
+							<td>
+								Hora extra 50%</td>
+							<td>
+								<code>&lt;Horas&gt; * [Valor da hora] * 1.5</code></td>
+						</tr>
+						<tr>
+							<td>
+								<strong>[6]</strong></td>
+							<td>
+								Hora extra 60%</td>
+							<td>
+								<code>&lt;Horas&gt; * [Valor da hora] * 1.6</code></td>
+						</tr>
+						<tr>
+							<td>
+								<strong>[7]</strong></td>
+							<td>
+								Hora extra 70%</td>
+							<td>
+								<code>&lt;Horas&gt; * [Valor da hora] * 1.7</code></td>
+						</tr>
+						<tr>
+							<td>
+								<strong>[8]</strong></td>
+							<td>
+								Hora extra 75%</td>
+							<td>
+								<code>&lt;Horas&gt; * [Valor da hora] * 1.75</code></td>
+						</tr>
+						<tr>
+							<td>
+								<strong>[9]</strong></td>
+							<td>
+								Hora extra 100%</td>
+							<td>
+								<code>&lt;Horas&gt; * [Valor da hora] * 2</code></td>
+						</tr>
+						<tr>
+							<td>
+								<strong>[257]</strong></td>
+							<td>
+								Hora extra 150%</td>
+							<td>
+								<code>&lt;Horas&gt; * [Valor da hora] * 2.5</code></td>
+						</tr>
+						<tr>
+							<td>
+								<strong>[258]</strong></td>
+							<td>
+								Hora extra 200%</td>
+							<td>
+								<code>&lt;Horas&gt; * [Valor da hora] * 3</code></td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					4. Hora Extra em Dias de Descanso ou Feriados (S&uacute;mula 146 TST)</h3>
+				<h3>
+					4.1. A Regra dos 100%</h3>
+				Quando o empregado trabalha em <strong>domingos e feriados</strong> e <strong>n&atilde;o recebe folga compensat&oacute;ria</strong> dentro da semana, a hora extra deve ser paga com <strong>adicional m&iacute;nimo de 100%</strong> (ou seja, o valor da hora em dobro), conforme a S&uacute;mula 146 do TST.
+				<h3>
+					4.2. Exce&ccedil;&atilde;o: Banco de Horas ou Folga Compensat&oacute;ria</h3>
+				Se a empresa possui acordo de compensa&ccedil;&atilde;o (banco de horas) v&aacute;lido e a folga &eacute; concedida dentro do prazo legal (semana, para domingos; ou conforme acordo para feriados), a hora &eacute; compensada e <strong>n&atilde;o gera pagamento de adicional</strong>. Caso a compensa&ccedil;&atilde;o n&atilde;o ocorra no prazo, o pagamento com adicional de 100% torna-se obrigat&oacute;rio.
+				<h2>
+					5. DSR sobre Horas Extras (S&uacute;mula 27 TST)</h2>
+				<strong>⚠️ PONTO CR&Iacute;TICO DE COMPLIANCE:</strong> A apostila original menciona que o DSR sobre HE ser&aacute; abordado em outra aula. No entanto, para um ERP SaaS, <strong>isso &eacute; obrigat&oacute;rio no mesmo motor de c&aacute;lculo</strong>. A S&uacute;mula 27 do TST determina que o DSR incide sobre as horas extras habituais.
+				<h3>
+					5.1. F&oacute;rmula do DSR sobre HE</h3>
+				<pre>
+<code>DSR_sobre_HE = (Valor_Total_HE_Dias_Uteis / Dias_Uteis_M&ecirc;s) &times; (Domingos + Feriados)
+
+Nota: HE realizadas em domingos/feriados (j&aacute; pagas com 100%) N&Atilde;O geram novo DSR, pois j&aacute; remuneram o descanso.</code></pre>
+				<h3>
+					5.2. Mapeamento com a Planilha &quot;Rela&ccedil;&atilde;o de Eventos.xlsx&quot;</h3>
+				<ul>
+					<li>
+						<strong>C&oacute;digo [10] (DSR Padr&atilde;o):</strong> <code>([4]+[5]+[6]+[8]+[9]+[15]+[339]) / [@42] * ([@37] + [@22])</code><br />
+						<em>(Soma das HE + Adic. Noturno) / Dias &Uacute;teis &times; (Domingos + Feriados)</em></li>
+					<li>
+						<strong>C&oacute;digo [269] (DSR sobre HE por falta):</strong> Desconta o DSR proporcionalmente se houver faltas injustificadas.</li>
+				</ul>
+				<h3>
+					5.3. Exemplo Pr&aacute;tico de DSR sobre HE</h3>
+				<ul>
+					<li>
+						Total de HE em dias &uacute;teis no m&ecirc;s: R$ 500,00</li>
+					<li>
+						Dias &uacute;teis do m&ecirc;s: 26</li>
+					<li>
+						Domingos e feriados do m&ecirc;s: 4</li>
+				</ul>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Etapas</th>
+							<th>
+								C&aacute;lculo</th>
+							<th>
+								Resultado</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								1. M&eacute;dia di&aacute;ria de HE</td>
+							<td>
+								R$ 500,00 &divide; 26</td>
+							<td>
+								R$ 19,23</td>
+						</tr>
+						<tr>
+							<td>
+								2. DSR sobre HE</td>
+							<td>
+								R$ 19,23 &times; 4</td>
+							<td>
+								<strong>R$ 76,92</strong></td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					6. Base Legal Consolidada</h2>
+				<ul>
+					<li>
+						<strong>CF/88 (Art. 7&ordm;, XIII e XVI):</strong> Jornada de 8h/44h e adicional m&iacute;nimo de 50%</li>
+					<li>
+						<strong>CLT (Arts. 58 e 59):</strong> Limites de jornada e acordo de prorroga&ccedil;&atilde;o</li>
+					<li>
+						<strong>CLT (Art. 70):</strong> Trabalho em domingos e feriados</li>
+					<li>
+						<strong>S&uacute;mula 146, TST:</strong> Trabalho em domingo/feriado sem folga = adicional de 100%</li>
+					<li>
+						<strong>S&uacute;mula 60, TST:</strong> Cumulatividade do adicional noturno e hora extra</li>
+					<li>
+						<strong>S&uacute;mula 27, TST:</strong> O DSR incide sobre as horas extras habituais</li>
+					<li>
+						<strong>OJ 394, SDI-1, TST:</strong> DSR sobre comiss&otilde;es e vari&aacute;veis</li>
+				</ul>
+				<h2>
+					7. Links Oficiais para Consulta</h2>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Recurso</th>
+							<th>
+								Link</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								CLT Consolidada</td>
+							<td>
+								http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+						</tr>
+						<tr>
+							<td>
+								S&uacute;mulas e OJs do TST</td>
+							<td>
+								https://www.tst.jus.br/sumulas</td>
+						</tr>
+						<tr>
+							<td>
+								Constitui&ccedil;&atilde;o Federal</td>
+							<td>
+								http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					&nbsp;</h2>
+				<h2>
+					12. Gloss&aacute;rio T&eacute;cnico</h2>
+				<dl>
+					<dt>
+						<strong>Divisor Mensal:&nbsp;</strong>N&uacute;mero de horas mensais utilizado para calcular o valor da hora normal (ex: 220 para jornada de 44h semanais).</dt>
+					<dt>
+						<strong>Hora Extra Estrutural:&nbsp;</strong>Quando a jornada contratual &eacute; sistematicamente superior &agrave; registrada, gerando passivo por uso de divisor incorreto.</dt>
+					<dt>
+						<strong>S&uacute;mula 146, TST:&nbsp;</strong>Trabalho em domingo e feriado, sem compensa&ccedil;&atilde;o, deve ser pago com adicional de 100%, independentemente de previs&atilde;o em CCT.</dt>
+					<dt>
+						<strong>S&uacute;mula 60, TST:&nbsp;</strong>O adicional noturno e o adicional de hora extra s&atilde;o cumulativos. A hora extra noturna deve receber ambos os adicionais.</dt>
+					<dt>
+						<strong>S&uacute;mula 27, TST:&nbsp;</strong>O Descanso Semanal Remunerado (DSR) incide sobre as horas extras habituais.</dt>
+					<dt>
+						<strong>Banco de Horas:&nbsp;</strong>Sistema de compensa&ccedil;&atilde;o de jornada que permite trocar horas extras por folgas, dentro de prazos legais (semana ou at&eacute; 12 meses, conforme acordo).</dt>
+				</dl>
+				<h2>
+					13. Conclus&atilde;o</h2>
+				O c&aacute;lculo de horas extras exige precis&atilde;o matem&aacute;tica e conhecimento profundo da legisla&ccedil;&atilde;o trabalhista e das s&uacute;mulas do TST. A simples multiplica&ccedil;&atilde;o &quot;horas &times; valor &times; percentual&quot; &eacute; insuficiente para um ERP SaaS de alto n&iacute;vel. &Eacute; necess&aacute;rio integrar a l&oacute;gica dos divisores mensais, a cumulatividade com o adicional noturno, a regra dos 100% para domingos/feriados e, crucialmente, o c&aacute;lculo do DSR sobre as horas extras de dias &uacute;teis. Dominar essas regras transforma o sistema de folha de pagamento em uma ferramenta de blindagem jur&iacute;dica, protegendo o empregador de autua&ccedil;&otilde;es e o empregado de supress&atilde;o de direitos, elevando o padr&atilde;o t&eacute;cnico do escrit&oacute;rio de contabilidade ou do departamento de RH.</div>
+		
+
+
+
+</div>
+
+
+{% endblock titudos %}

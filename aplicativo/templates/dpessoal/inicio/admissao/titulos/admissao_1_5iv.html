@@ -1,0 +1,373 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_5i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_5ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_5iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_5iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+    <div class="container">
+</table>
+		<h1>
+			Lei do Est&aacute;gio (Lei n&ordm; 11.788/2008):</h1>
+		<p>
+			O sistema deve:</p>
+		<ul>
+			<li>
+				(i) valida os requisitos legais em tempo real,</li>
+			<li>
+				(ii) controla prazos e seguradoras,</li>
+			<li>
+				(iii) bloqueia horas extras,</li>
+			<li>
+				(iv) calcula recesso proporcional, e</li>
+			<li>
+				(v) alerta sobre riscos de desvio de fun&ccedil;&atilde;o, transforma o contador em um verdadeiro <strong>guardi&atilde;o da conformidade trabalhista</strong>.</li>
+		</ul>
+		<h2>
+			7. Motor de Valida&ccedil;&atilde;o e Gest&atilde;o de Est&aacute;gios para ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que valida os requisitos legais, calcula recesso proporcional e alerta sobre riscos de v&iacute;nculo empregat&iacute;cio.</p>
+		<pre>
+<code># Motor de Gest&atilde;o e Compliance da Lei do Est&aacute;gio para ERP SaaS
+from decimal import Decimal
+from dataclasses import dataclass
+from datetime import date, timedelta
+from typing import List, Optional
+from enum import Enum
+
+class NivelEnsino(Enum):
+    FUNDAMENTAL_EJA = &quot;fundamental_eja&quot;
+    MEDIO_REGULAR = &quot;medio_regular&quot;
+    SUPERIOR = &quot;superior&quot;
+    EDUCACAO_ESPECIAL = &quot;educacao_especial&quot;
+    ALTERNADO_TEORIA_PRATICA = &quot;alternado&quot;
+
+class TipoEstagio(Enum):
+    OBRIGATORIO = &quot;obrigatorio&quot;
+    NAO_OBRIGATORIO = &quot;nao_obrigatorio&quot;
+
+@dataclass
+class Estagiario:
+    &quot;&quot;&quot;Estrutura de dados do estagi&aacute;rio.&quot;&quot;&quot;
+    cpf: str
+    nome: str
+    data_inicio: date
+    nivel_ensino: NivelEnsino
+    tipo_estagio: TipoEstagio
+    bolsa_auxilio: Decimal = Decimal(&#39;0&#39;)
+    auxilio_transporte: Decimal = Decimal(&#39;0&#39;)
+    apolice_seguro_numero: str = &quot;&quot;
+    apolice_seguro_vencimento: date = None
+    matricula_ativa: bool = True
+    eh_pcd: bool = False
+    
+    def dias_de_estagio(self, data_referencia: date = None) -&gt; int:
+        if data_referencia is None:
+            data_referencia = date.today()
+        return (data_referencia - self.data_inicio).days
+
+
+class MotorLeiEstagio_2026:
+    &quot;&quot;&quot;Motor de valida&ccedil;&atilde;o e gest&atilde;o da Lei do Est&aacute;gio (11.788/2008).&quot;&quot;&quot;
+    
+    def __init__(self):
+        # Limites de carga hor&aacute;ria por n&iacute;vel de ensino
+        self.limites_jornada = {
+            NivelEnsino.FUNDAMENTAL_EJA: {&quot;diario&quot;: 4, &quot;semanal&quot;: 20},
+            NivelEnsino.MEDIO_REGULAR: {&quot;diario&quot;: 6, &quot;semanal&quot;: 30},
+            NivelEnsino.SUPERIOR: {&quot;diario&quot;: 6, &quot;semanal&quot;: 30},
+            NivelEnsino.EDUCACAO_ESPECIAL: {&quot;diario&quot;: 4, &quot;semanal&quot;: 20},
+            NivelEnsino.ALTERNADO_TEORIA_PRATICA: {&quot;diario&quot;: 8, &quot;semanal&quot;: 40}
+        }
+        self.prazo_maximo_anos = 2
+        self.dias_recesso_anual = 30
+    
+    # ============================================================
+    # 1. VALIDA&Ccedil;&Atilde;O DE REQUISITOS (BLINDAGEM CONTRA V&Iacute;NCULO)
+    # ============================================================
+    
+    def validar_requisitos_legais(self, estagiario: Estagiario, 
+                                   data_referencia: date = None) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se o est&aacute;gio est&aacute; em conformidade com a Lei 11.788/2008.
+        Retorna alertas cr&iacute;ticos de risco de v&iacute;nculo empregat&iacute;cio.
+        &quot;&quot;&quot;
+        if data_referencia is None:
+            data_referencia = date.today()
+            
+        erros_criticos = []
+        alertas = []
+        
+        # 1. Matr&iacute;cula e Frequ&ecirc;ncia
+        if not estagiario.matricula_ativa:
+            erros_criticos.append(&quot;CR&Iacute;TICO: Estagi&aacute;rio sem matr&iacute;cula ativa. Gera v&iacute;nculo empregat&iacute;cio imediato.&quot;)
+        
+        # 2. Seguro contra Acidentes Pessoais
+        if not estagiario.apolice_seguro_numero:
+            erros_criticos.append(&quot;CR&Iacute;TICO: Falta ap&oacute;lice de seguro contra acidentes pessoais. Gera v&iacute;nculo empregat&iacute;cio.&quot;)
+        elif estagiario.apolice_seguro_vencimento and estagiario.apolice_seguro_vencimento &lt; data_referencia:
+            erros_criticos.append(f&quot;CR&Iacute;TICO: Seguro vencido em {estagiario.apolice_seguro_vencimento}. Gera v&iacute;nculo empregat&iacute;cio.&quot;)
+        
+        # 3. Prazo M&aacute;ximo de 2 Anos (730 dias)
+        dias_estagio = estagiario.dias_de_estagio(data_referencia)
+        limite_dias = self.prazo_maximo_anos * 365
+        
+        if dias_estagio &gt; limite_dias and not estagiario.eh_pcd:
+            erros_criticos.append(f&quot;CR&Iacute;TICO: Est&aacute;gio excede 2 anos ({dias_estagio} dias). Gera v&iacute;nculo empregat&iacute;cio autom&aacute;tico.&quot;)
+        elif dias_estagio &gt; (limite_dias - 30) and not estagiario.eh_pcd:
+            alertas.append(f&quot;ALERTA: Est&aacute;gio pr&oacute;ximo do limite de 2 anos ({dias_estagio} dias). Planejar desligamento.&quot;)
+        
+        # 4. Obriga&ccedil;&otilde;es Financeiras (Bolsa e VT)
+        if estagiario.tipo_estagio == TipoEstagio.NAO_OBRIGATORIO:
+            if estagiario.bolsa_auxilio &lt;= 0:
+                erros_criticos.append(&quot;CR&Iacute;TICO: Est&aacute;gio n&atilde;o obrigat&oacute;rio sem bolsa-aux&iacute;lio. Viola&ccedil;&atilde;o do Art. 12.&quot;)
+            if estagiario.auxilio_transporte &lt;= 0:
+                erros_criticos.append(&quot;CR&Iacute;TICO: Est&aacute;gio n&atilde;o obrigat&oacute;rio sem aux&iacute;lio-transporte. Viola&ccedil;&atilde;o do Art. 12.&quot;)
+        
+        status = &quot;CONFORME&quot; if not erros_criticos else &quot;RISCO DE V&Iacute;NCULO EMPREGAT&Iacute;CIO&quot;
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;cpf&quot;: estagiario.cpf,
+            &quot;nome&quot;: estagiario.nome,
+            &quot;dias_de_estagio&quot;: dias_estagio,
+            &quot;erros_criticos&quot;: erros_criticos,
+            &quot;alertas&quot;: alertas,
+            &quot;fundamento&quot;: &quot;Lei 11.788/2008 (Art. 3&ordm; e Art. 15)&quot;
+        }
+    
+    # ============================================================
+    # 2. VALIDA&Ccedil;&Atilde;O DE CARGA HOR&Aacute;RIA
+    # ============================================================
+    
+    def validar_carga_horaria(self, nivel_ensino: NivelEnsino, 
+                               horas_diarias: int, 
+                               horas_semanais: int,
+                               epoca_de_provas: bool = False) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se a jornada est&aacute; dentro dos limites legais.
+        &quot;&quot;&quot;
+        limites = self.limites_jornada.get(nivel_ensino)
+        if not limites:
+            return {&quot;erro&quot;: &quot;N&iacute;vel de ensino n&atilde;o reconhecido.&quot;}
+        
+        # Em &eacute;poca de provas, a jornada &eacute; reduzida &agrave; metade
+        fator_reducao = Decimal(&#39;0.5&#39;) if epoca_de_provas else Decimal(&#39;1&#39;)
+        limite_diario_efetivo = int(limites[&quot;diario&quot;] * fator_reducao)
+        limite_semanal_efetivo = int(limites[&quot;semanal&quot;] * fator_reducao)
+        
+        erros = []
+        if horas_diarias &gt; limites[&quot;diario&quot;]:
+            erros.append(f&quot;Jornada di&aacute;ria ({horas_diarias}h) excede o limite legal ({limites[&#39;diario&#39;]}h).&quot;)
+        if horas_semanais &gt; limites[&quot;semanal&quot;]:
+            erros.append(f&quot;Jornada semanal ({horas_semanais}h) excede o limite legal ({limites[&#39;semanal&#39;]}h).&quot;)
+        
+        if epoca_de_provas:
+            if horas_diarias &gt; limite_diario_efetivo:
+                erros.append(f&quot;&Eacute;poca de provas: jornada di&aacute;ria deve ser reduzida para {limite_diario_efetivo}h.&quot;)
+            if horas_semanais &gt; limite_semanal_efetivo:
+                erros.append(f&quot;&Eacute;poca de provas: jornada semanal deve ser reduzida para {limite_semanal_efetivo}h.&quot;)
+        
+        return {
+            &quot;nivel_ensino&quot;: nivel_ensino.value,
+            &quot;epoca_de_provas&quot;: epoca_de_provas,
+            &quot;limite_diario_max&quot;: limites[&quot;diario&quot;],
+            &quot;limite_semanal_max&quot;: limites[&quot;semanal&quot;],
+            &quot;limite_diario_efetivo&quot;: limite_diario_efetivo,
+            &quot;limite_semanal_efetivo&quot;: limite_semanal_efetivo,
+            &quot;horas_diarias_informadas&quot;: horas_diarias,
+            &quot;horas_semanais_informadas&quot;: horas_semanais,
+            &quot;status&quot;: &quot;CONFORME&quot; if not erros else &quot;IRREGULAR&quot;,
+            &quot;erros&quot;: erros
+        }
+    
+    # ============================================================
+    # 3. C&Aacute;LCULO DE RECESSO PROPORCIONAL
+    # ============================================================
+    
+    def calcular_recesso_remunerado(self, estagiario: Estagiario, 
+                                     data_referencia: date = None) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula o direito a recesso remunerado (30 dias por ano ou proporcional).
+        &quot;&quot;&quot;
+        if data_referencia is None:
+            data_referencia = date.today()
+            
+        dias_estagio = estagiario.dias_de_estagio(data_referencia)
+        meses_estagio = dias_estagio / 30
+        
+        # Regra: 30 dias a cada 12 meses. Proporcional se &lt; 12 meses.
+        if meses_estagio &gt;= 12:
+            # A cada 12 meses, ganha mais 30 dias
+            anos_completos = int(meses_estagio / 12)
+            dias_recesso_devido = anos_completos * self.dias_recesso_anual
+            
+            # Meses restantes para o pr&oacute;ximo per&iacute;odo aquisitivo
+            meses_restantes = int(meses_estagio % 12)
+            dias_proporcionais_proximo = (meses_restantes / 12) * self.dias_recesso_anual
+            
+            total_recesso = dias_recesso_devido + dias_proporcionais_proximo
+        else:
+            # Menos de 1 ano: proporcional
+            total_recesso = (meses_estagio / 12) * self.dias_recesso_anual
+            dias_recesso_devido = 0
+            dias_proporcionais_proximo = total_recesso
+        
+        # Valor financeiro do recesso (se a bolsa for paga integralmente durante o recesso)
+        valor_financeiro_recesso = (estagiario.bolsa_auxilio / Decimal(&#39;30&#39;)) * Decimal(str(total_recesso))
+        
+        return {
+            &quot;cpf&quot;: estagiario.cpf,
+            &quot;meses_de_estagio&quot;: round(meses_estagio, 2),
+            &quot;dias_recesso_devido&quot;: round(dias_recesso_devido, 2),
+            &quot;dias_recesso_proporcional&quot;: round(dias_proporcionais_proximo, 2),
+            &quot;total_dias_recesso&quot;: round(total_recesso, 2),
+            &quot;valor_financeiro_estimado&quot;: float(valor_financeiro_recesso.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;observacao&quot;: &quot;O recesso deve ser preferencialmente concedido durante as f&eacute;rias escolares.&quot;
+        }
+    
+    # ============================================================
+    # 4. ALERTA DE PROPORCIONALIDADE (RISCO DE DESVIO DE FUN&Ccedil;&Atilde;O)
+    # ============================================================
+    
+    def validar_proporcionalidade_estagiarios(self, total_empregados_celetistas: int, 
+                                               total_estagiarios: int,
+                                               total_supervisores: int) -&gt; dict:
+        &quot;&quot;&quot;
+        Avalia se o n&uacute;mero de estagi&aacute;rios &eacute; compat&iacute;vel com o quadro de funcion&aacute;rios
+        e supervisores, evitando o risco de desvio de fun&ccedil;&atilde;o.
+        (Nota: A lei n&atilde;o fixa cotas r&iacute;gidas, mas o MTE e a jurisprud&ecirc;ncia avaliam a proporcionalidade).
+        &quot;&quot;&quot;
+        # Regra de mercado/recomenda&ccedil;&atilde;o (n&atilde;o &eacute; lei federal, mas boa pr&aacute;tica de compliance)
+        if total_empregados_celetistas &lt;= 5:
+            limite_recomendado = 1
+        elif total_empregados_celetistas &lt;= 10:
+            limite_recomendado = 2
+        elif total_empregados_celetistas &lt;= 25:
+            limite_recomendado = 5
+        else:
+            limite_recomendado = int(total_empregados_celetistas * 0.20)
+        
+        # Valida&ccedil;&atilde;o de supervisores (1 supervisor para cada 10 estagi&aacute;rios &eacute; uma boa pr&aacute;tica)
+        supervisores_necessarios = max(1, total_estagiarios // 10)
+        
+        alertas = []
+        if total_estagiarios &gt; limite_recomendado:
+            alertas.append(f&quot;ALERTA: N&uacute;mero de estagi&aacute;rios ({total_estagiarios}) excede a recomenda&ccedil;&atilde;o de mercado ({limite_recomendado}). Risco de desvio de fun&ccedil;&atilde;o.&quot;)
+        
+        if total_supervisores &lt; supervisores_necessarios:
+            alertas.append(f&quot;ALERTA: Insufici&ecirc;ncia de supervisores. Recomendado pelo menos {supervisores_necessarios} supervisor(es) para {total_estagiarios} estagi&aacute;rio(s).&quot;)
+        
+        return {
+            &quot;total_empregados&quot;: total_empregados_celetistas,
+            &quot;total_estagiarios&quot;: total_estagiarios,
+            &quot;total_supervisores&quot;: total_supervisores,
+            &quot;limite_recomendado&quot;: limite_recomendado,
+            &quot;supervisores_necessarios&quot;: supervisores_necessarios,
+            &quot;status&quot;: &quot;ATEN&Ccedil;&Atilde;O&quot; if alertas else &quot;CONFORME&quot;,
+            &quot;alertas&quot;: alertas,
+            &quot;observacao&quot;: &quot;A Lei 11.788/08 n&atilde;o fixa cotas r&iacute;gidas, mas exige compatibilidade com as atividades de supervis&atilde;o.&quot;
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorLeiEstagio_2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;TESTE 1: VALIDA&Ccedil;&Atilde;O DE REQUISITOS LEGAIS (ESTAGI&Aacute;RIO CONFORME)&quot;)
+print(&quot;=&quot; * 80)
+estagiario_ok = Estagiario(
+    cpf=&quot;12345678900&quot;,
+    nome=&quot;Ana Clara (Estagi&aacute;ria)&quot;,
+    data_inicio=date(2025, 1, 10),
+    nivel_ensino=NivelEnsino.SUPERIOR,
+    tipo_estagio=TipoEstagio.NAO_OBRIGATORIO,
+    bolsa_auxilio=Decimal(&#39;1500.00&#39;),
+    auxilio_transporte=Decimal(&#39;300.00&#39;),
+    apolice_seguro_numero=&quot;AP-998877&quot;,
+    apolice_seguro_vencimento=date(2027, 1, 10),
+    matricula_ativa=True
+)
+val1 = motor.validar_requisitos_legais(estagiario_ok, date(2026, 7, 2))
+print(f&quot;Status: {val1[&#39;status&#39;]}&quot;)
+print(f&quot;Dias de est&aacute;gio: {val1[&#39;dias_de_estagio&#39;]}&quot;)
+if val1[&#39;alertas&#39;]:
+    for a in val1[&#39;alertas&#39;]: print(f&quot;  &rarr; {a}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 2: VALIDA&Ccedil;&Atilde;O DE REQUISITOS (RISCO DE V&Iacute;NCULO - SEGURO VENCIDO)&quot;)
+print(&quot;=&quot; * 80)
+estagiario_risco = Estagiario(
+    cpf=&quot;98765432100&quot;,
+    nome=&quot;Pedro (Estagi&aacute;rio Irregular)&quot;,
+    data_inicio=date(2024, 1, 10),
+    nivel_ensino=NivelEnsino.SUPERIOR,
+    tipo_estagio=TipoEstagio.NAO_OBRIGATORIO,
+    bolsa_auxilio=Decimal(&#39;1500.00&#39;),
+    auxilio_transporte=Decimal(&#39;300.00&#39;),
+    apolice_seguro_numero=&quot;AP-112233&quot;,
+    apolice_seguro_vencimento=date(2025, 12, 31),  # VENCIDO!
+    matricula_ativa=True
+)
+val2 = motor.validar_requisitos_legais(estagiario_risco, date(2026, 7, 2))
+print(f&quot;Status: {val2[&#39;status&#39;]}&quot;)
+for erro in val2[&#39;erros_criticos&#39;]:
+    print(f&quot;  ⚠️ {erro}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 3: VALIDA&Ccedil;&Atilde;O DE CARGA HOR&Aacute;RIA (&Eacute;POCA DE PROVAS)&quot;)
+print(&quot;=&quot; * 80)
+ch = motor.validar_carga_horaria(
+    nivel_ensino=NivelEnsino.SUPERIOR,
+    horas_diarias=6,
+    horas_semanais=30,
+    epoca_de_provas=True
+)
+print(f&quot;Status: {ch[&#39;status&#39;]}&quot;)
+print(f&quot;Limite di&aacute;rio efetivo em provas: {ch[&#39;limite_diario_efetivo&#39;]}h&quot;)
+if ch[&#39;erros&#39;]:
+    for e in ch[&#39;erros&#39;]: print(f&quot;  ⚠️ {e}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 4: C&Aacute;LCULO DE RECESSO PROPORCIONAL (8 MESES DE EST&Aacute;GIO)&quot;)
+print(&quot;=&quot; * 80)
+estagiario_novo = Estagiario(
+    cpf=&quot;55555555555&quot;,
+    nome=&quot;Jo&atilde;o (Estagi&aacute;rio Novo)&quot;,
+    data_inicio=date(2025, 11, 2),  # 8 meses atr&aacute;s
+    nivel_ensino=NivelEnsino.MEDIO_REGULAR,
+    tipo_estagio=TipoEstagio.NAO_OBRIGATORIO,
+    bolsa_auxilio=Decimal(&#39;1000.00&#39;)
+)
+recesso = motor.calcular_recesso_remunerado(estagiario_novo, date(2026, 7, 2))
+print(f&quot;Meses de est&aacute;gio: {recesso[&#39;meses_de_estagio&#39;]}&quot;)
+print(f&quot;Dias de recesso proporcionais: {recesso[&#39;dias_recesso_proporcional&#39;]:.1f} dias&quot;)
+print(f&quot;Valor financeiro estimado do recesso: R$ {recesso[&#39;valor_financeiro_estimado&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 5: PROPORCIONALIDADE DE ESTAGI&Aacute;RIOS (EMPRESA COM 50 EMPREGADOS)&quot;)
+print(&quot;=&quot; * 80)
+prop = motor.validar_proporcionalidade_estagiarios(
+    total_empregados_celetistas=50,
+    total_estagiarios=12,  # 24% do quadro (acima dos 20% recomendados)
+    total_supervisores=1   # Apenas 1 supervisor para 12 estagi&aacute;rios
+)
+print(f&quot;Status: {prop[&#39;status&#39;]}&quot;)
+print(f&quot;Limite recomendado (20%): {prop[&#39;limite_recomendado&#39;]} estagi&aacute;rios&quot;)
+print(f&quot;Supervisores necess&aacute;rios: {prop[&#39;supervisores_necessarios&#39;]}&quot;)
+for a in prop[&#39;alertas&#39;]:
+    print(f&quot;  ⚠️ {a}&quot;)</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

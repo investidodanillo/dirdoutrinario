@@ -1,0 +1,672 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>DESCANSO SEMANAL REMUNERADO (DSR RSR)&nbsp;</h1>
+		<h2>
+			1. Conceito</h2>
+		<p>
+			<strong>Base constitucional:</strong> Art. 7&ordm;, XV, da CF/88: &quot;repouso semanal remunerado, preferencialmente aos domingos, sem preju&iacute;zo da sua remunera&ccedil;&atilde;o&quot;.</p>
+		<p>
+			Regulamentado pela Lei n&ordm; 605/1949 e Arts. 67 a 73 da CLT.</p>
+		<p>
+			O <strong>Repouso Semanal Remunerado (RSR)</strong> &eacute; o direito fundamental do trabalhador a um per&iacute;odo m&iacute;nimo de <strong>24 horas consecutivas de descanso</strong> por semana, sem preju&iacute;zo da remunera&ccedil;&atilde;o, visando &agrave; recupera&ccedil;&atilde;o f&iacute;sica e mental, ao conv&iacute;vio social e familiar e ao exerc&iacute;cio de atividades religiosas, culturais e de lazer.</p>
+		<p>
+			O RSR/DSR &eacute; um direito constitucional (Art. 7&ordm;, XV, CF/88) regulamentado pela Lei 605/1949 e Arts. 67 a 73 da CLT. Para o ERP SaaS, o desafio n&atilde;o &eacute; apenas pagar o domingo como remunerado, mas implementar tr&ecirc;s motores de c&aacute;lculo distintos:</p>
+		<ul>
+			<li>
+				(i) <strong>Perda progressiva do RSR</strong> por faltas injustificadas (Art. 6&ordm;, Lei 605/49);</li>
+			<li>
+				(ii) <strong>DSR sobre verbas vari&aacute;veis</strong> (HE, comiss&otilde;es, adicionais - S&uacute;mula 27 TST); e</li>
+			<li>
+				(iii) <strong>DSR em dobro</strong> quando o descanso &eacute; suprimido (S&uacute;mula 146 TST). Um erro em qualquer desses motores gera passivo trabalhista, fiscal e previdenci&aacute;rio em cascata.</li>
+		</ul>
+		<p>
+			A gest&atilde;o correta do RSR &eacute; cr&iacute;tica para evitar passivos trabalhistas de alta recorr&ecirc;ncia. Para escrit&oacute;rios que atendem empresas do Simples Nacional, recomenda-se:</p>
+		<ul>
+			<li>
+				(i) implementar question&aacute;rio de escala de trabalho no cadastro inicial do cliente;</li>
+			<li>
+				(ii) configurar regras autom&aacute;ticas de desconto proporcional do RSR por faltas injustificadas;</li>
+			<li>
+				(iii) criar cat&aacute;logo de faltas justificadas (Art. 473) que n&atilde;o afetam o RSR;</li>
+			<li>
+				(iv) integrar m&oacute;dulo de c&aacute;lculo de RSR sobre horas extras com reflexos autom&aacute;ticos em f&eacute;rias e 13&ordm;; e</li>
+			<li>
+				(v) manter documenta&ccedil;&atilde;o de acordos coletivos que autorizem trabalho aos domingos. A automa&ccedil;&atilde;o dessas rotinas reduz erros operacionais, agrega valor ao servi&ccedil;o cont&aacute;bil e fortalece a rela&ccedil;&atilde;o de confian&ccedil;a com o cliente.</li>
+		</ul>
+		<h3>
+			1.1 Aprofundamento Doutrin&aacute;rio: A Natureza Jur&iacute;dica e a S&uacute;mula 146 do TST</h3>
+		<p>
+			O DSR possui <strong>natureza jur&iacute;dica de sal&aacute;rio-utilidade</strong> (quando pago em repouso) ou <strong>remunera&ccedil;&atilde;o por tempo &agrave; disposi&ccedil;&atilde;o</strong>. Para o Direito do Trabalho, ele materializa o princ&iacute;pio da dignidade da pessoa humana, garantindo a higidez f&iacute;sica e mental do trabalhador.</p>
+		<h3>
+			1.1 O Mito do &quot;Pagamento em Dobro&quot; vs. A Realidade da S&uacute;mula 146 do TST</h3>
+		<p>
+			O Art. 9&ordm; da Lei 605/49 e a S&uacute;mula 146 do TST estabelecem que o trabalho em repouso semanal remunerado (ou feriado) n&atilde;o compensado deve ser pago em <strong>dobro</strong>.</p>
+		
+			<strong>S&uacute;mula 146 do TST:</strong> &quot;O trabalho prestado em domingos e feriados, n&atilde;o compensado, deve ser pago em dobro, sem preju&iacute;zo da remunera&ccedil;&atilde;o relativa ao repouso semanal.&quot;
+		<p>
+			<strong>Tradu&ccedil;&atilde;o Pr&aacute;tica (O &quot;Efeito Triplo&quot;):</strong> Se o empregado mensalista recebe R$ 3.300,00 (sal&aacute;rio que j&aacute; inclui o domingo de descanso) e trabalha em um domingo sem folga compensat&oacute;ria, ele n&atilde;o recebe apenas &quot;mais um dia&quot;. Ele recebe o valor do dia (que j&aacute; est&aacute; no sal&aacute;rio) + o dobro do dia (a penalidade). Na pr&aacute;tica, o impacto financeiro no bolso do trabalhador equivale a <strong>tr&ecirc;s dias de trabalho</strong> (o sal&aacute;rio normal + 2x o valor do dia trabalhado).</p>
+		<h2>
+			2. Princ&iacute;pios Norteadores do RSR</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Princ&iacute;pio</th>
+					<th>
+						Conceito</th>
+					<th>
+						Aplica&ccedil;&atilde;o Pr&aacute;tica</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Imperatividade</strong></td>
+					<td>
+						Norma de ordem p&uacute;blica; n&atilde;o pode ser suprimida por acordo individual</td>
+					<td>
+						Cl&aacute;usula contratual que elimine o RSR &eacute; nula de pleno direito (Art. 9&ordm;, CLT)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Semanabilidade</strong></td>
+					<td>
+						O descanso deve ser concedido a cada per&iacute;odo de 7 (sete) dias</td>
+					<td>
+						Contagem regressiva semanal; n&atilde;o &eacute; permitido acumular descansos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dominicabilidade</strong></td>
+					<td>
+						Prefer&ecirc;ncia legal pela concess&atilde;o do descanso aos domingos</td>
+					<td>
+						Trabalho aos domingos exige autoriza&ccedil;&atilde;o em conven&ccedil;&atilde;o coletiva e escala de revezamento</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Inconversibilidade</strong></td>
+					<td>
+						O RSR n&atilde;o pode ser convertido em pagamento em dinheiro</td>
+					<td>
+						Supress&atilde;o do descanso gera direito a pagamento como dia extra + multa administrativa</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Remunerabilidade</strong></td>
+					<td>
+						Os dias de descanso s&atilde;o remunerados de forma integral</td>
+					<td>
+						RSR integra a base de c&aacute;lculo de f&eacute;rias, 13&ordm;, FGTS e horas extras</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			3. Requisito para Aquisi&ccedil;&atilde;o do Direito: Assiduidade e Pontualidade</h2>
+		<h3>
+			3.1. Regra Geral (Art. 6&ordm;, Lei 605/49)</h3>
+		<p>
+			Todo empregado, seja ele rural, urbano ou dom&eacute;stico, tem direito ao DSR.</p>
+		<p>
+			Para fazer jus ao DSR integral na semana subsequente, o empregado deve cumprir integralmente a jornada de trabalho na semana anterior, <strong>sem faltas injustificadas</strong>. O Art. 6&ordm; da Lei 605/49 estabelece que o empregado perde o direito ao DSR se n&atilde;o tiver trabalhado integralmente na semana anterior.</p>
+		<p>
+			Para o Departamento Pessoal, este &eacute; um dos pontos de maior diverg&ecirc;ncia doutrin&aacute;ria e jurisprudencial:</p>
+<ul>
+			<li>
+				<strong>Horistas, Diaristas e Tarefeiros:</strong> A perda do DSR &eacute; pac&iacute;fica e autom&aacute;tica. Se faltar um dia, perde o repouso da semana.</li>
+			<li>
+				<strong>Mensalistas e Quinzenalistas:</strong> Existem duas correntes:
+				<ul>
+					<li>
+						A primeira entende que o sal&aacute;rio mensal j&aacute; remunera o m&ecirc;s inteiro (incluindo os repousos), logo, desconta-se apenas o dia da falta.</li>
+					<li>
+						A segunda (mais rigorosa e adotada por muitos escrit&oacute;rios de contabilidade para evitar passivo) entende que a assiduidade &eacute; requisito para todos, devendo-se descontar o dia da falta <strong>e</strong> o DSR correspondente.</li>
+				</ul>
+			</li>
+		</ul>
+		
+			<strong>Recomenda&ccedil;&atilde;o para o ERP SaaS:</strong> O sistema deve possuir um par&acirc;metro de &quot;Pol&iacute;tica de Desconto de DSR para Mensalistas&quot;
+		<ul style="margin-left: 40px;">
+			<li>
+				Op&ccedil;&atilde;o A: Desconto apenas do dia;</li>
+			<li>
+				Op&ccedil;&atilde;o B: Desconto do dia + DSR;</li>
+		</ul>
+		
+			O contador deve configurar isso com base na Conven&ccedil;&atilde;o Coletiva da categoria (CCT) ou no entendimento jur&iacute;dico do escrit&oacute;rio, mitigando o risco de &quot;altera&ccedil;&atilde;o contratual lesiva&quot; (Art. 468 da CLT) caso a empresa mude a regra unilateralmente.
+		<h3>
+			3.2. Efeito das Faltas no RSR (Tabela de Descontos)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						N&ordm; de Faltas Injustificadas na Semana</th>
+					<th>
+						Efeito sobre o RSR</th>
+					<th>
+						Impacto na Remunera&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>0 faltas</strong></td>
+					<td>
+						RSR integral (100%)</td>
+					<td>
+						Sem desconto</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>1 falta</strong></td>
+					<td>
+						RSR reduzido para 5/6 da remunera&ccedil;&atilde;o</td>
+					<td>
+						Desconto de 1/6 do sal&aacute;rio semanal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>2 faltas</strong></td>
+					<td>
+						RSR reduzido para 4/6 (2/3)</td>
+					<td>
+						Desconto de 2/6 do sal&aacute;rio semanal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>3 faltas</strong></td>
+					<td>
+						RSR reduzido para 3/6 (1/2)</td>
+					<td>
+						Desconto de 3/6 do sal&aacute;rio semanal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>4 faltas</strong></td>
+					<td>
+						RSR reduzido para 2/6 (1/3)</td>
+					<td>
+						Desconto de 4/6 do sal&aacute;rio semanal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>5 faltas</strong></td>
+					<td>
+						RSR reduzido para 1/6</td>
+					<td>
+						Desconto de 5/6 do sal&aacute;rio semanal</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>6 faltas</strong></td>
+					<td>
+						Perda total do RSR</td>
+					<td>
+						Desconto integral do dia de descanso</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			3.3. Faltas Justificadas que <strong>N&Atilde;O</strong> Descontam o RSR</h3>
+		<p>
+			Conforme Art. 473 da CLT e legisla&ccedil;&atilde;o correlata, as aus&ecirc;ncias abaixo s&atilde;o consideradas justificadas e <strong>n&atilde;o prejudicam</strong> a aquisi&ccedil;&atilde;o integral do RSR:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Inciso</th>
+					<th>
+						Motivo da Falta</th>
+					<th>
+						Dura&ccedil;&atilde;o M&aacute;xima</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>I</strong></td>
+					<td>
+						Falecimento de c&ocirc;njuge, ascendente, descendente, irm&atilde;o ou pessoa declarada em CTPS como dependente</td>
+					<td>
+						2 (dois) dias consecutivos</td>
+					<td>
+						Art. 473, I, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>II</strong></td>
+					<td>
+						Casamento do empregado</td>
+					<td>
+						3 (tr&ecirc;s) dias consecutivos</td>
+					<td>
+						Art. 473, II, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>III</strong></td>
+					<td>
+						Nascimento de filho</td>
+					<td>
+						1 (um) dia (licen&ccedil;a-paternidade ampliada pode chegar a 20 dias)</td>
+					<td>
+						Art. 473, III, CLT + Lei 13.257/2016</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IV</strong></td>
+					<td>
+						Doa&ccedil;&atilde;o de sangue volunt&aacute;ria</td>
+					<td>
+						1 (um) dia por ano, mediante comprovante</td>
+					<td>
+						Art. 473, IV, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>V</strong></td>
+					<td>
+						Alistamento eleitoral</td>
+					<td>
+						2 (dois) dias (consecutivos ou n&atilde;o)</td>
+					<td>
+						Art. 473, V, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>VI</strong></td>
+					<td>
+						Cumprimento de exig&ecirc;ncias militares (ex: exames, cerim&ocirc;nias)</td>
+					<td>
+						Conforme determina&ccedil;&atilde;o da autoridade competente</td>
+					<td>
+						Art. 473, VI, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>VII</strong></td>
+					<td>
+						Presta&ccedil;&atilde;o de exame vestibular para ingresso em estabelecimento de ensino superior</td>
+					<td>
+						Dias necess&aacute;rios para realiza&ccedil;&atilde;o das provas</td>
+					<td>
+						Art. 473, VII, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>VIII</strong></td>
+					<td>
+						Comparecimento em ju&iacute;zo como parte ou testemunha, quando obrigat&oacute;rio</td>
+					<td>
+						Tempo estritamente necess&aacute;rio</td>
+					<td>
+						Art. 473, VIII, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IX</strong></td>
+					<td>
+						Representante de entidade sindical em reuni&atilde;o oficial de organismo internacional do qual o Brasil seja membro</td>
+					<td>
+						Conforme convoca&ccedil;&atilde;o formal</td>
+					<td>
+						Art. 473, IX, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>X</strong></td>
+					<td>
+						Participa&ccedil;&atilde;o em curso de capacita&ccedil;&atilde;o profissional exigido por norma coletiva</td>
+					<td>
+						Conforme previsto em acordo/conven&ccedil;&atilde;o</td>
+					<td>
+						Art. 473, &sect;1&ordm;, CLT</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>XI</strong></td>
+					<td>
+						Realiza&ccedil;&atilde;o de exames preventivos de c&acirc;ncer (conforme Lei 13.802/2019)</td>
+					<td>
+						1 (um) dia por ano, mediante comprovante</td>
+					<td>
+						Lei 13.802/2019</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<strong>Aten&ccedil;&atilde;o:</strong> As faltas justificadas do Art. 473 da CLT n&atilde;o podem ser descontadas do sal&aacute;rio <strong>nem</strong> utilizadas para reduzir proporcionalmente o RSR. S&atilde;o aus&ecirc;ncias legais protegidas.</p>
+		<h3>
+			<strong>3.5 Reflexos do RSR</strong></h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Verba Trabalhista</th>
+					<th>
+						Incide RSR?</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>F&eacute;rias + 1/3</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						RSR integra a m&eacute;dia de remunera&ccedil;&atilde;o para c&aacute;lculo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>13&ordm; Sal&aacute;rio</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Proporcional aos meses de servi&ccedil;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Base de c&aacute;lculo inclui RSR sobre horas extras</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aviso Pr&eacute;vio</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Projeto do aviso integra RSR</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Multa de 40% do FGTS</strong></td>
+					<td>
+						Sim (indiretamente)</td>
+					<td>
+						Como o FGTS inclui RSR, a multa tamb&eacute;m reflete esse valor<br />
+						&nbsp;</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			4. Trabalho em Domingos e Feriados</h2>
+		<h3>
+			4.1. Regra de Dominicabilidade</h3>
+		<p>
+			O descanso semanal deve ser concedido, preferencialmente, aos domingos. O trabalho aos domingos &eacute; permitido apenas em atividades essenciais ou mediante escala de revezamento quinzenal, assegurando ao menos um domingo de descanso por m&ecirc;s (Art. 6&ordm;, Lei 605/49).</p>
+		<h3>
+			4.2. Remunera&ccedil;&atilde;o do Trabalho Dominicais</h3>
+		<ul>
+			<li>
+				<strong>Sem escala de revezamento:</strong> Trabalho aos domingos deve ser pago em dobro, salvo compensa&ccedil;&atilde;o em outro dia da semana</li>
+			<li>
+				<strong>Com escala aprovada:</strong> Domingo trabalhado integra a jornada normal, mas o empregado deve usufruir descanso em outro dia da semana</li>
+			<li>
+				<strong>Feriados:</strong> Trabalho em feriados civis e religiosos exige pagamento em dobro ou compensa&ccedil;&atilde;o, conforme norma coletiva</li>
+		</ul>
+		<h2>
+			5. Trabalho em Dia de Repouso</h2>
+		<div>
+			Em algumas atividades, o trabalho em dia de repouso &eacute; permitido.</div>
+		<ul>
+			<li>
+				&Eacute; permitido em car&aacute;ter permanente para as atividades listadas na Portaria n&ordm; 19.809/2020.</li>
+			<li>
+				Tamb&eacute;m &eacute; permitido, mediante autoriza&ccedil;&atilde;o do Minist&eacute;rio do Trabalho, em casos de for&ccedil;a maior ou para atender &agrave; realiza&ccedil;&atilde;o ou conclus&atilde;o de servi&ccedil;os inadi&aacute;veis ou cuja inexecu&ccedil;&atilde;o possa acarretar preju&iacute;zo manifesto.</li>
+		</ul>
+		<h3>
+			5.1. Pagamento em Dobro</h3>
+		<div>
+			Quando o empregado trabalha no dia de descanso, a remunera&ccedil;&atilde;o desse dia ser&aacute; paga em dobro, a menos que o empregador determine outro dia de folga compensat&oacute;ria.</div>
+		<div>
+			<h2>
+				6. Escala de Revezamento de Folga</h2>
+			<div>
+				Em atividades que exigem trabalho aos domingos, como supermercados e lojas de shopping, &eacute; obrigat&oacute;ria a ado&ccedil;&atilde;o de escala de revezamento de folga.</div>
+			<ul>
+				<li>
+					Na autoriza&ccedil;&atilde;o permanente, em um per&iacute;odo m&aacute;ximo de sete semanas de trabalho, cada empregado deve usufruir de pelo menos um domingo de folga.</li>
+				<li>
+					Na autoriza&ccedil;&atilde;o transit&oacute;ria e no caso de com&eacute;rcio varejista, o repouso semanal deve coincidir com o domingo pelo menos uma vez, no per&iacute;odo m&aacute;ximo de tr&ecirc;s semanas.</li>
+				<li>
+					O trabalho da mulher aos domingos exige a organiza&ccedil;&atilde;o de escala de revezamento quinzenal, que favore&ccedil;a o repouso dominical.</li>
+			</ul>
+		</div>
+		<h2>
+			7. Reflexos do RSR</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Verba Trabalhista</th>
+					<th>
+						Incide RSR?</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>F&eacute;rias + 1/3</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						RSR integra a m&eacute;dia de remunera&ccedil;&atilde;o para c&aacute;lculo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>13&ordm; Sal&aacute;rio</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Proporcional aos meses de servi&ccedil;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Base de c&aacute;lculo inclui RSR sobre horas extras</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aviso Pr&eacute;vio</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Projeto do aviso integra RSR</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Multa de 40% do FGTS</strong></td>
+					<td>
+						Sim (indiretamente)</td>
+					<td>
+						Como o FGTS inclui RSR, a multa tamb&eacute;m reflete esse valor</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. Perda do Direito ao DSR</h2>
+		<div>
+			O trabalhador perde o direito ao DSR se n&atilde;o cumprir integralmente sua jornada de trabalho na semana, ou seja, faltas ou atrasos injustificados acarretam a perda desse direito.</div>
+		<h2>
+			9. Penalidades</h2>
+		<div>
+			O descumprimento das regras relativas ao DSR, como o n&atilde;o pagamento em dobro ou a aus&ecirc;ncia de escala de revezamento, sujeita o empregador a multa, que varia de R$ 40,25 a R$ 4.025,33.</div>
+		<div>
+			O valor da multa &eacute; definido segundo a natureza da infra&ccedil;&atilde;o, sua extens&atilde;o e a inten&ccedil;&atilde;o de quem a praticou, podendo ser aplicada em dobro em caso de reincid&ecirc;ncia, oposi&ccedil;&atilde;o &agrave; fiscaliza&ccedil;&atilde;o ou desacato &agrave; autoridade.</div>
+		<h2>
+			11. Refer&ecirc;ncias Normativas</h2>
+		<ul>
+			<li>
+				<strong>CF/88:</strong> Art. 7&ordm;, XV (repouso semanal remunerado)</li>
+			<li>
+				<strong>Lei n&ordm; 605/1949:</strong> Regulamenta o repouso semanal remunerado e o trabalho aos domingos</li>
+			<li>
+				<strong>CLT:</strong> Arts. 67 a 73 (disposi&ccedil;&otilde;es sobre descanso semanal), Art. 473 (faltas justificadas)</li>
+			<li>
+				<strong>S&uacute;mula 172, TST:</strong> Integra&ccedil;&atilde;o do RSR no c&aacute;lculo das horas extras</li>
+			<li>
+				<strong>OJ 394, SDI-1, TST:</strong> Efeito das faltas injustificadas sobre o RSR</li>
+			<li>
+				<strong>Lei 13.257/2016:</strong> Licen&ccedil;a-paternidade ampliada</li>
+			<li>
+				<strong>Lei 13.802/2019:</strong> Falta justificada para exames preventivos de c&acirc;ncer</li>
+		</ul>
+		<h2>
+			11. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+		<p>
+			O RSR/DSR &eacute; um dos pilares da conformidade trabalhista, mas tamb&eacute;m um dos mais negligenciados. A maioria dos sistemas de folha trata o RSR como um conceito abstrato, ignorando os tr&ecirc;s motores de c&aacute;lculo que garantem a conformidade legal:</p>
+		<ul>
+			<li>
+				(i) perda progressiva por faltas;</li>
+			<li>
+				(ii) DSR sobre verbas vari&aacute;veis; e</li>
+			<li>
+				(iii) DSR em dobro.</li>
+		</ul>
+		<p>
+			Para o ERP SaaS, recomenda-se:</p>
+		<ul>
+			<li>
+				(i) Implementar os tr&ecirc;s motores de c&aacute;lculo com precis&atilde;o decimal absoluta;</li>
+			<li>
+				(ii) Cadastrar motivos de faltas justificadas (Art. 473 CLT) para n&atilde;o descontar o RSR indevidamente;</li>
+			<li>
+				(iii) Consultar o calend&aacute;rio real do m&ecirc;s para contar domingos e feriados;</li>
+			<li>
+				(iv) Excluir automaticamente verbas indenizat&oacute;rias (pr&ecirc;mios, PLR) do c&aacute;lculo do DSR;</li>
+			<li>
+				(v) Tratar casos especiais de HE em domingo/feriado para n&atilde;o duplicar o DSR;</li>
+			<li>
+				(vi) Gerar mem&oacute;ria de c&aacute;lculo detalhada para cada empregado, permitindo auditoria r&aacute;pida.</li>
+		</ul>
+		<p>
+			O escrit&oacute;rio que domina os tr&ecirc;s motores do RSR/DSR entrega ao cliente n&atilde;o apenas uma folha correta, mas uma blindagem contra passivos trabalhistas milion&aacute;rios. Esse &eacute; o diferencial competitivo definitivo para um ERP SaaS cont&aacute;bil de alta performance.</p>
+		<h2>
+			Base Legal</h2>
+		<div>
+			● CLT (Consolida&ccedil;&atilde;o das Leis do Trabalho): Art. 67, Arts. 68 e 69, Art 75</div>
+		<div>
+			○ http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</div>
+		<div>
+			● Constitui&ccedil;&atilde;o Federal/1988: Art. 7, Inciso XV e Par&aacute;grafo &Uacute;nico</div>
+		<div>
+			○ http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm</div>
+		<div>
+			● Lei n&ordm; 605/1949: Arts. 1 e 6</div>
+		<div>
+			○ http://www.planalto.gov.br/ccivil_03/leis/10605.htm</div>
+		<div>
+			● Lei n&ordm; 10.101/2000: Art 6 - Par&aacute;grafo &Uacute;nico</div>
+		<div>
+			○ http://www.planalto.gov.br/ccivil_03/leis/L10101compilado.htm</div>
+		<div>
+			● Lei n&ordm; 11.603/2007: Art 1 - Par&aacute;grafo &Uacute;nico</div>
+		<div>
+			○ http://www.planalto.gov.br/ccivil_03/_Ato2007-2010/2007/Lei/L11603.htm</div>
+		<div>
+			● Portaria n&ordm; 19.809/2020:</div>
+		<div>
+			○ https://www.in.gov.br/en/web/dou/-/portaria-n-19.809-de-24-de-agosto-de-2020-274641612</div>
+		<div>
+			● S&uacute;mula n&ordm; 146 do TST (Tribunal Superior do Trabalho):</div>
+		<div>
+			○ http://www3.tst.jus.br/jurisprudencia/Sumulas_com_indice/Sumulas_Ind_101_150.html#SUM-146</div>
+		<div>
+			&nbsp;</div>
+		<div>
+			<h2>
+				12. Gloss&aacute;rio T&eacute;cnico</h2>
+			<dl>
+				<dt>
+					<strong>RSR/DSR:&nbsp;</strong>Repouso/Descanso Semanal Remunerado. Direito constitucional a 24h de descanso por semana, preferencialmente aos domingos.</dt>
+				<dt>
+					<strong>S&uacute;mula 27 do TST:&nbsp;</strong>Enunciado que determina a incid&ecirc;ncia do DSR sobre horas extras, comiss&otilde;es e adicionais.</dt>
+				<dt>
+					<strong>S&uacute;mula 146 do TST:&nbsp;</strong>Enunciado que determina o pagamento em dobro do trabalho em descanso sem folga compensat&oacute;ria.</dt>
+				<dt>
+					<strong>Perda Progressiva do RSR:&nbsp;</strong>Mecanismo legal (Art. 6&ordm;, Lei 605/49) que reduz o RSR em 1/6 para cada falta injustificada na semana.</dt>
+				<dt>
+					<strong>Semanabilidade:&nbsp;</strong>Princ&iacute;pio que exige um descanso a cada per&iacute;odo de 7 dias consecutivos.</dt>
+				<dt>
+					<strong>Dominicabilidade:&nbsp;</strong>Princ&iacute;pio que estabelece a prefer&ecirc;ncia legal pelo domingo como dia de descanso.</dt>
+				<dt>
+					<strong>Inconversibilidade:&nbsp;</strong>Princ&iacute;pio que veda a convers&atilde;o do descanso em pagamento em dinheiro (trabalhado sem folga = pagamento em dobro).</dt>
+				<dt>
+					<strong>Verbas Vari&aacute;veis:&nbsp;</strong>Parcelas que oscilam m&ecirc;s a m&ecirc;s (HE, comiss&otilde;es, adicionais) e que geram reflexo no DSR.</dt>
+				<dt>
+					<strong>Faltas Justificadas (Art. 473 CLT):&nbsp;</strong>Aus&ecirc;ncias legais (falecimento, casamento, nascimento, etc.) que n&atilde;o prejudicam o direito ao RSR.</dt>
+			</dl>
+		</div>
+		<h2>
+			13. S&iacute;ntese Multidisciplinar</h2>
+		<p>
+			O Descanso Semanal Remunerado n&atilde;o &eacute; apenas um &quot;dia de folga&quot;. &Eacute; um instituto jur&iacute;dico complexo que exige a integra&ccedil;&atilde;o de:</p>
+		<ul>
+			<li>
+				<strong>Direito do Trabalho:</strong> Para garantir a higidez da escala de revezamento e a correta aplica&ccedil;&atilde;o da S&uacute;mula 146 do TST.</li>
+			<li>
+				<strong>Departamento Pessoal:</strong> Para o c&aacute;lculo preciso dos reflexos sobre vari&aacute;veis e a correta parametriza&ccedil;&atilde;o na Tabela 03 do eSocial (c&oacute;digos 1002, 9210, 9211, 9212).</li>
+			<li>
+				<strong>Contabilidade:</strong> Para o provisionamento adequado (CPC 33) e a concilia&ccedil;&atilde;o das bases de INSS/FGTS na DCTFWeb.</li>
+			<li>
+				<strong>Gest&atilde;o de Pessoas:</strong> Para estruturar escalas que respeitem a legisla&ccedil;&atilde;o (Portaria 19.809/2020) e promovam o bem-estar, mitigando riscos de passivos trabalhistas e danos morais coletivos.</li>
+		</ul>
+		<p>
+			Este comp&ecirc;ndio fornece a base te&oacute;rica e pr&aacute;tica para a constru&ccedil;&atilde;o de um m&oacute;dulo de DSR no seu ERP que n&atilde;o apenas processa folhas, mas atua como um verdadeiro escudo de compliance para os escrit&oacute;rios de contabilidade seus futuros clientes.</p>
+		<h2>
+			13. Conclus&atilde;o</h2>
+		<p>
+			O RSR/DSR &eacute; muito mais do que um simples &quot;domingo remunerado&quot;. &Eacute; um direito constitucional com tr&ecirc;s motores de c&aacute;lculo distintos que, se mal implementados, geram passivos trabalhistas, fiscais e previdenci&aacute;rios em cascata. A perda progressiva por faltas, o DSR sobre verbas vari&aacute;veis e o DSR em dobro s&atilde;o os tr&ecirc;s pilares que sustentam a conformidade legal.</p>
+		<p>
+			Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar esses tr&ecirc;s motores significa:</p>
+		<ul>
+			<li>
+				<strong>Evitar passivos trabalhistas milion&aacute;rios</strong> (S&uacute;mulas 27 e 146 do TST)</li>
+			<li>
+				<strong>Garantir conformidade com o eSocial e DCTFWeb</strong></li>
+			<li>
+				<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+			<li>
+				<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+		</ul>
+		<p>
+			<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas do Simples Nacional, a parametriza&ccedil;&atilde;o dos tr&ecirc;s motores do RSR/DSR no ERP SaaS &eacute; um dos investimentos de maior retorno. Um sistema que</p>
+		<ul>
+			<li>
+				(i) calcula a perda progressiva por faltas,</li>
+			<li>
+				(ii) aplica o DSR sobre verbas vari&aacute;veis com precis&atilde;o decimal, e</li>
+			<li>
+				(iii) gera o DSR em dobro quando necess&aacute;rio, transforma o contador em um verdadeiro guardi&atilde;o da conformidade trabalhista. Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</li>
+		</ul>
+
+
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,227 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_3i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_3ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_3iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_5_3iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			TERMO DE OP&Ccedil;&Atilde;O DE PLANO DE SA&Uacute;DE</h1>
+		<p>
+			&nbsp;</p>
+		<h2>
+			4. REGRAS DE NEG&Oacute;CIO PARA O ERP SAAS</h2>
+		<h3>
+			4.1. Valida&ccedil;&otilde;es Obrigat&oacute;rias no Sistema</h3>
+		<pre>
+<code># Regras de Neg&oacute;cio: Termo de Op&ccedil;&atilde;o - Plano de Sa&uacute;de
+regras_plano_saude = {
+    &quot;campos_obrigatorios&quot;: [
+        &quot;cpf_empregado&quot;,
+        &quot;opcao&quot;,  # &#39;ADESAO&#39;, &#39;RECUSA&#39;
+        &quot;modalidade_plano&quot;,  # Obrigat&oacute;rio se opcao == &#39;ADESAO&#39;
+        &quot;valor_contribuicao_empregado&quot;,  # Decimal
+        &quot;data_inicio_vigencia&quot;,
+        &quot;documento_anexo&quot;  # Termo assinado
+    ],
+    &quot;validacoes&quot;: {
+        &quot;nao_pode_incluir_dependente_sem_adesao&quot;: True,
+        &quot;valor_desconto_nao_pode_exceder_salario&quot;: True,
+        &quot;recusa_exige_justificativa_cct&quot;: False,  # Depende da CCT
+        &quot;reajuste_anual_exige_comunicacao_30_dias&quot;: True
+    },
+    &quot;impacto_folha&quot;: {
+        &quot;rubrica_desconto_titular&quot;: &quot;DESC_PLANO_TITULAR&quot;,
+        &quot;rubrica_desconto_dependente&quot;: &quot;DESC_PLANO_DEPENDENTE&quot;,
+        &quot;natureza&quot;: &quot;SALARIAL_PARCIAL&quot;,  # Se empresa custeia parte
+        &quot;incide_inss&quot;: True,  # Sobre a parte patronal
+        &quot;incide_fgts&quot;: True,  # Sobre a parte patronal
+        &quot;incide_irrf&quot;: True,  # Sobre a parte patronal (com possibilidade de exclus&atilde;o na DIRPF)
+        &quot;base_calculo&quot;: &quot;VALOR_CONTRIBUICAO_EMPREGADO&quot;
+    },
+    &quot;eventos_esocial&quot;: {
+        &quot;S-2200&quot;: &quot;Vincular benef&iacute;cio ao regime de trabalho&quot;,
+        &quot;S-1200&quot;: &quot;Informar rubrica de desconto com c&oacute;digo espec&iacute;fico&quot;,
+        &quot;S-2300&quot;: &quot;Aplic&aacute;vel a estagi&aacute;rios se CCT permitir&quot;
+    }
+}</code></pre>
+		<h3>
+			4.2. Motor de C&aacute;lculo e Gest&atilde;o de Benef&iacute;cios (Python/Django)</h3>
+		<pre>
+<code>from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+from typing import List, Optional
+from enum import Enum
+
+class OpcaoPlano(Enum):
+    ADESAO = &quot;ADESAO&quot;
+    RECUSA = &quot;RECUSA&quot;
+
+class ModalidadePlano(Enum):
+    BASICO = &quot;BASICO&quot;
+    COMPLETO = &quot;COMPLETO&quot;
+    FAMILIAR = &quot;FAMILIAR&quot;
+
+@dataclass
+class Dependente:
+    nome: str
+    parentesco: str
+    cpf: Optional[str] = None
+    data_nascimento: Optional[date] = None
+    custo_mensal: Decimal = Decimal(&#39;0.00&#39;)
+
+@dataclass
+class TermoOpcaoPlanoSaude:
+    cpf_empregado: str
+    opcao: OpcaoPlano
+    modalidade: Optional[ModalidadePlano] = None
+    custo_total_mensal: Decimal = Decimal(&#39;0.00&#39;)  # Valor cheio do plano
+    percentual_empresa: Decimal = Decimal(&#39;0.00&#39;)  # % custeada pela empresa
+    percentual_empregado: Decimal = Decimal(&#39;100.00&#39;)  # % custeada pelo empregado
+    dependentes: List[Dependente] = field(default_factory=list)
+    data_inicio: date = None
+    data_termino: Optional[date] = None
+    documento_assinado: bool = False
+
+class GestorPlanoSaude:
+    &quot;&quot;&quot;Motor de gest&atilde;o de plano de sa&uacute;de para ERP SaaS.&quot;&quot;&quot;
+    
+    def __init__(self, cct_obrigatorio: bool = False, limite_desconto_cct: Optional[Decimal] = None):
+        self.cct_obrigatorio = cct_obrigatorio
+        self.limite_desconto_cct = limite_desconto_cct
+        
+    def calcular_contribuicoes(self, termo: TermoOpcaoPlanoSaude) -&gt; dict:
+        &quot;&quot;&quot;Calcula as parcelas de custeio (empresa vs. empregado) e o desconto em folha.&quot;&quot;&quot;
+        
+        if termo.opcao != OpcaoPlano.ADESAO:
+            return {
+                &quot;status&quot;: &quot;RECUSA&quot;,
+                &quot;desconto_empregado&quot;: Decimal(&#39;0&#39;),
+                &quot;custo_empresa&quot;: Decimal(&#39;0&#39;),
+                &quot;observacao&quot;: &quot;Empregado optou por n&atilde;o aderir ao plano.&quot;
+            }
+        
+        # Valida&ccedil;&atilde;o: n&atilde;o pode ter dependente sem ades&atilde;o do titular
+        if termo.depedentes and termo.modalidade is None:
+            return {
+                &quot;erro&quot;: &quot;N&atilde;o &eacute; poss&iacute;vel incluir dependentes sem ades&atilde;o ao plano titular.&quot;,
+                &quot;desconto_empregado&quot;: Decimal(&#39;0&#39;)
+            }
+        
+        # C&aacute;lculo do custo total (titular + dependentes)
+        custo_titular = termo.custo_total_mensal * (termo.percentual_empregado / Decimal(&#39;100&#39;))
+        custo_dependentes = sum(d.custo_mensal for d in termo.depedentes)  # 100% empregado
+        desconto_total_empregado = custo_titular + custo_dependentes
+        
+        # Valida&ccedil;&atilde;o do limite da CCT (se aplic&aacute;vel)
+        if self.limite_desconto_cct and desconto_total_empregado &gt; self.limite_desconto_cct:
+            return {
+                &quot;erro&quot;: f&quot;Desconto calculado (R$ {desconto_total_empregado:.2f}) excede limite da CCT (R$ {self.limite_desconto_cct:.2f}).&quot;,
+                &quot;desconto_empregado&quot;: self.limite_desconto_cct,
+                &quot;ajuste_aplicado&quot;: True
+            }
+        
+        # C&aacute;lculo da parte patronal (para fins de INSS/FGTS)
+        custo_empresa = termo.custo_total_mensal * (termo.percentual_empresa / Decimal(&#39;100&#39;))
+        
+        # Arredondamento
+        desconto_final = desconto_total_empregado.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+        custo_empresa_final = custo_empresa.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+        
+        return {
+            &quot;status&quot;: &quot;ADESAO_CALCULADA&quot;,
+            &quot;custo_total_plano&quot;: float(termo.custo_total_mensal),
+            &quot;percentual_empresa&quot;: float(termo.percentual_empresa),
+            &quot;percentual_empregado&quot;: float(termo.percentual_empregado),
+            &quot;desconto_empregado&quot;: float(desconto_final),
+            &quot;custo_empresa&quot;: float(custo_empresa_final),
+            &quot;detalhe_dependentes&quot;: [
+                {&quot;nome&quot;: d.nome, &quot;custo&quot;: float(d.custo_mensal)} for d in termo.depedentes
+            ],
+            &quot;incide_inss_sobre&quot;: float(custo_empresa_final),  # Apenas parte patronal
+            &quot;incide_fgts_sobre&quot;: float(custo_empresa_final),
+            &quot;observacao&quot;: &quot;Parcela do empregado n&atilde;o incide encargos; parte patronal integra remunera&ccedil;&atilde;o.&quot;
+        }
+    
+    def validar_conformidade(self, termo: TermoOpcaoPlanoSaude, data_referencia: date = None) -&gt; dict:
+        &quot;&quot;&quot;Valida se o termo est&aacute; em conformidade com a legisla&ccedil;&atilde;o e CCT.&quot;&quot;&quot;
+        if data_referencia is None:
+            data_referencia = date.today()
+            
+        erros = []
+        alertas = []
+        
+        # 1. Documento assinado obrigat&oacute;rio para desconto
+        if termo.opcao == OpcaoPlano.ADESAO and not termo.documento_assinado:
+            erros.append(&quot;CR&Iacute;TICO: Termo de ades&atilde;o sem assinatura v&aacute;lida. Desconto n&atilde;o pode ser aplicado.&quot;)
+        
+        # 2. CCT obrigat&oacute;ria: verificar se recusa &eacute; permitida
+        if self.cct_obrigatorio and termo.opcao == OpcaoPlano.RECUSA:
+            alertas.append(&quot;ALERTA: CCT torna plano obrigat&oacute;rio. Recusa pode gerar passivo se n&atilde;o houver justificativa v&aacute;lida.&quot;)
+        
+        # 3. Validade do termo
+        if termo.data_termino and termo.data_termino &lt; data_referencia:
+            alertas.append(f&quot;ALERTA: Termo vencido em {termo.data_termino}. Solicitar renova&ccedil;&atilde;o.&quot;)
+        
+        # 4. Dependentes com dados incompletos
+        for dep in termo.depedentes:
+            if not dep.cpf and not dep.data_nascimento:
+                alertas.append(f&quot;ALERTA: Dependente {dep.nome} sem CPF ou data de nascimento. Pode impedir emiss&atilde;o de carteirinha.&quot;)
+        
+        status = &quot;CONFORME&quot; if not erros else &quot;RISCO_DE_AUTUA&Ccedil;&Atilde;O&quot;
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;cpf&quot;: termo.cpf_empregado,
+            &quot;opcao&quot;: termo.opcao.value,
+            &quot;erros&quot;: erros,
+            &quot;alertas&quot;: alertas,
+            &quot;fundamento&quot;: &quot;CLT Arts. 458/462 + CCT aplic&aacute;vel&quot;
+        }
+    
+    def gerar_rubricas_folha(self, termo: TermoOpcaoPlanoSaude, calculo: dict) -&gt; List[dict]:
+        &quot;&quot;&quot;Gera as rubricas a serem lan&ccedil;adas na folha de pagamento.&quot;&quot;&quot;
+        rubricas = []
+        
+        if termo.opcao == OpcaoPlano.ADESAO:
+            # Rubrica de desconto do empregado (titular + dependentes)
+            rubricas.append({
+                &quot;codigo&quot;: &quot;DESC_PLANO_SA&Uacute;DE&quot;,
+                &quot;descricao&quot;: &quot;Desconto Plano de Sa&uacute;de - Contribui&ccedil;&atilde;o Empregado&quot;,
+                &quot;valor&quot;: calculo[&quot;desconto_empregado&quot;],
+                &quot;tipo&quot;: &quot;DESCONTO&quot;,
+                &quot;incide_inss&quot;: False,
+                &quot;incide_fgts&quot;: False,
+                &quot;incide_irrf&quot;: False,
+                &quot;base_calculo&quot;: &quot;NAO_SE_APLICA&quot;
+            })
+            
+            # Rubrica de contrapartida patronal (integra remunera&ccedil;&atilde;o)
+            if calculo[&quot;custo_empresa&quot;] &gt; 0:
+                rubricas.append({
+                    &quot;codigo&quot;: &quot;BENEF_PLANO_SA&Uacute;DE&quot;,
+                    &quot;descricao&quot;: &quot;Contrapartida Patronal - Plano de Sa&uacute;de&quot;,
+                    &quot;valor&quot;: calculo[&quot;custo_empresa&quot;],
+                    &quot;tipo&quot;: &quot;PROVENTO_INTEGRAL&quot;,
+                    &quot;incide_inss&quot;: True,
+                    &quot;incide_fgts&quot;: True,
+                    &quot;incide_irrf&quot;: True,  # Com possibilidade de exclus&atilde;o na DIRPF
+                    &quot;base_calculo&quot;: &quot;SALARIO_CONTRIBUICAO&quot;
+                })
+        
+        return rubricas</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

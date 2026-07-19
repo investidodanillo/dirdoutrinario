@@ -1,0 +1,971 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_10_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_10_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_10_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_10_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+			<h1>
+				Horas Extras:</h1>
+			<div class="container">
+				<h4>
+					Divisores Mensais, Adicionais (50% a 200%), DSR sobre HE (S&uacute;mula 27 TST), HE em Descanso/Feriado (S&uacute;mula 146 TST) e Motor de C&aacute;lculo Completo para ERP SaaS</h4>
+				<h2>
+					1 Determina&ccedil;&atilde;o do Divisor Mensal</h2>
+				<p>
+					O divisor &eacute; o n&uacute;mero de horas utilizado para calcular o valor da hora normal. Depende da jornada contratual:</p>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								Jornada Semanal</th>
+							<th>
+								F&oacute;rmula</th>
+							<th>
+								Divisor Mensal</th>
+							<th>
+								Aplica&ccedil;&atilde;o T&iacute;pica</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								44 horas (segunda a s&aacute;bado)</td>
+							<td>
+								44 &times; 30 &divide; 6</td>
+							<td>
+								<strong>220</strong></td>
+							<td>
+								Com&eacute;rcio, servi&ccedil;os, ind&uacute;stria (mais comum)</td>
+						</tr>
+						<tr>
+							<td>
+								40 horas (segunda a sexta)</td>
+							<td>
+								40 &times; 30 &divide; 5</td>
+							<td>
+								<strong>200</strong></td>
+							<td>
+								Escrit&oacute;rios, bancos, administra&ccedil;&atilde;o</td>
+						</tr>
+						<tr>
+							<td>
+								36 horas (plant&otilde;es)</td>
+							<td>
+								36 &times; 30 &divide; 4,5</td>
+							<td>
+								<strong>180</strong></td>
+							<td>
+								Sa&uacute;de, seguran&ccedil;a, vigil&acirc;ncia</td>
+						</tr>
+						<tr>
+							<td>
+								30 horas (parcial)</td>
+							<td>
+								30 &times; 30 &divide; 5</td>
+							<td>
+								<strong>150</strong></td>
+							<td>
+								Estagi&aacute;rios, meio per&iacute;odo</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					<strong>Aten&ccedil;&atilde;o:</strong> O divisor deve ser parametrizado por categoria/cargo no ERP, pois conven&ccedil;&otilde;es coletivas podem estabelecer jornadas diferenciadas.s</p>
+				<h2>
+					2 F&oacute;rmula do Valor da Hora Normal</h2>
+				<pre>
+<code>Valor_Hora_Normal = Sal&aacute;rio_Mensal_Contratual / Divisor_Mensal
+
+Exemplo (Jornada 44h):
+Sal&aacute;rio: R$ 2.200,00
+Divisor: 220
+Valor_Hora_Normal = 2.200 / 220 = R$ 10,00</code></pre>
+				<h2>
+					3 Percentuais de Adicional</h2>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								Cen&aacute;rio</th>
+							<th>
+								Percentual M&iacute;nimo Legal</th>
+							<th>
+								Observa&ccedil;&atilde;o</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Hora extra diurna (dias &uacute;teis)</td>
+							<td>
+								50%</td>
+							<td>
+								Pode ser maior por CCT (60%, 70%, 100%)</td>
+						</tr>
+						<tr>
+							<td>
+								Hora extra noturna (22h-5h)</td>
+							<td>
+								50% + Adicional Noturno (20%)</td>
+							<td>
+								C&aacute;lculo em cascata: HE incide sobre hora noturna j&aacute; acrescida</td>
+						</tr>
+						<tr>
+							<td>
+								Trabalho em domingo/feriado (sem folga)</td>
+							<td>
+								100%</td>
+							<td>
+								Pode ser maior por CCT; se houver folga compensat&oacute;ria, n&atilde;o gera HE</td>
+						</tr>
+						<tr>
+							<td>
+								Hora extra em sobreaviso</td>
+							<td>
+								Conforme CCT ou acordo</td>
+							<td>
+								Regime especial; consultar norma aplic&aacute;vel</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					4 Base de C&aacute;lculo da Hora Extra</h2>
+				<h3>
+					4.1 F&oacute;rmula Geral</h3>
+				<pre>
+<code># F&oacute;rmula de c&aacute;lculo da hora extra
+# Valor da hora normal = Sal&aacute;rio mensal &divide; Divisor (220 para 44h semanais)
+# Valor da hora extra = Valor da hora normal &times; (1 + adicional)
+
+# Exemplo pr&aacute;tico:
+salario_mensal = 3000.00
+divisor = 220  # Para jornada de 44h semanais
+
+valor_hora_normal = salario_mensal / divisor
+# R$ 3.000,00 &divide; 220 = R$ 13,64
+
+# Hora extra em dia &uacute;til (adicional 50%)
+valor_he_dia_util = valor_hora_normal * 1.50
+# R$ 13,64 &times; 1,50 = R$ 20,46
+
+# Hora extra em domingo/feriado (adicional 100%)
+valor_he_domingo_feriado = valor_hora_normal * 2.00
+# R$ 13,64 &times; 2,00 = R$ 27,28
+
+print(f&quot;Sal&aacute;rio mensal: R$ {salario_mensal:.2f}&quot;)
+print(f&quot;Valor da hora normal: R$ {valor_hora_normal:.2f}&quot;)
+print(f&quot;Valor da HE em dia &uacute;til (50%): R$ {valor_he_dia_util:.2f}&quot;)
+print(f&quot;Valor da HE em domingo/feriado (100%): R$ {valor_he_domingo_feriado:.2f}&quot;)</code></pre>
+				<p>
+					<code># RESULTADO:&nbsp;</code></p>
+				<p>
+					<span style="background-color: rgb(255, 255, 255); color: rgba(0, 0, 0, 0.87); font-family: menlo, consolas, &quot;DejaVu Sans Mono&quot;, monospace; font-size: 13px; white-space: pre-wrap;">Sal&aacute;rio mensal: R$ 3000.00</span></p>
+				<pre style="font-family: menlo, consolas, &quot;DejaVu Sans Mono&quot;, monospace; font-size: 13px; line-height: 1.3077; color: rgba(0, 0, 0, 0.87); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; margin: 0px; padding: 0px; overflow: auto; word-break: break-all; overflow-wrap: break-word; white-space: pre-wrap; background-color: rgb(255, 255, 255);">
+Valor da hora normal: R$ 13.64
+Valor da HE em dia &uacute;til (50%): R$ 20.45
+Valor da HE em domingo/feriado (100%): R$ 27.27</pre>
+				<h2>
+					3. C&aacute;lculo da Hora Extra e Adicionais</h2>
+				<h3>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sal&aacute;rio<br />
+					VHE = -------------------------- &times; (FN) &times; (FHE) &times; (FDF) &times; Q<br />
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Divisor Mensal</h3>
+				<h3>
+					&nbsp;</h3>
+				<table border="1">
+					<tbody>
+						<tr>
+							<th>
+								S&iacute;mbolo</th>
+							<th>
+								Descri&ccedil;&atilde;o</th>
+						</tr>
+						<tr>
+							<td>
+								FN</td>
+							<td>
+								Fator do adicional noturno (1 ou 1,20)</td>
+						</tr>
+						<tr>
+							<td>
+								FHE</td>
+							<td>
+								Fator do adicional de hora extra (1,50; 1,60; 2,00; etc.)</td>
+						</tr>
+						<tr>
+							<td>
+								FDF</td>
+							<td>
+								Fator de domingo ou feriado (1 ou 2)</td>
+						</tr>
+						<tr>
+							<td>
+								Q</td>
+							<td>
+								Quantidade de horas</td>
+						</tr>
+					</tbody>
+				</table>
+				<pre>
+
+</pre>
+				<h3>
+					Exemplos Pr&aacute;ticos</h3>
+				<p>
+					<strong>Exemplo 1 (Adicional 50%):</strong></p>
+				<ul>
+					<li>
+						Sal&aacute;rio: R$ 2.000,00 | Divisor: 200 (jornada 40h)</li>
+					<li>
+						Valor da hora: R$ 2.000,00 / 200 = R$ 10,00</li>
+					<li>
+						HE realizadas: 3 horas</li>
+					<li>
+						C&aacute;lculo: 3 &times; R$ 10,00 &times; 1,50 = <strong>R$ 45,00</strong></li>
+				</ul>
+				<p>
+					<strong>Exemplo 2 (Adicional 60%):</strong></p>
+				<ul>
+					<li>
+						Sal&aacute;rio: R$ 3.000,00 | Divisor: 200</li>
+					<li>
+						Valor da hora: R$ 3.000,00 / 200 = R$ 15,00</li>
+					<li>
+						HE realizadas: 42 horas</li>
+					<li>
+						C&aacute;lculo: 42 &times; R$ 15,00 &times; 1,60 = <strong>R$ 1.008,00</strong></li>
+				</ul>
+				<h2>
+					4. CASOS ESPECIAIS E PARTICULARIDADES</h2>
+				<h3>
+					4.1. Hora Extra Noturna</h3>
+				<p>
+					A hora noturna (22h &agrave;s 5h para urbanos) possui adicional de 20% e dura&ccedil;&atilde;o reduzida (52m30s = 1 hora). O c&aacute;lculo de HE noturna &eacute; em cascata:</p>
+				<pre>
+<code># C&aacute;lculo em Cascata: HE Noturna
+# 1. Calcular hora noturna base
+Hora_Noturna_Base = (Salario / Divisor) &times; 1,20  # +20% adicional noturno
+
+# 2. Aplicar adicional de HE sobre a hora noturna
+HE_Noturna = Hora_Noturna_Base &times; 1,50  # +50% de HE
+
+# Exemplo: Sal&aacute;rio R$ 2.200, divisor 220
+Hora_Normal = 2200 / 220 = R$ 10,00
+Hora_Noturna_Base = 10,00 &times; 1,20 = R$ 12,00
+HE_Noturna = 12,00 &times; 1,50 = R$ 18,00 por hora</code></pre>
+				<h3>
+					5. DSR sobre Horas Extras (S&uacute;mula 27 TST)</h3>
+				<p>
+					<strong>⚠️ PONTO CR&Iacute;TICO DE COMPLIANCE:</strong> A apostila original menciona que o DSR sobre HE ser&aacute; abordado em outra aula. No entanto, para um ERP SaaS, <strong>isso &eacute; obrigat&oacute;rio no mesmo motor de c&aacute;lculo</strong>. A S&uacute;mula 27 do TST determina que o DSR incide sobre as horas extras habituais.</p>
+				<h3>
+					5.1. F&oacute;rmula do DSR sobre HE</h3>
+				<pre>
+<code>DSR_sobre_HE = (Valor_Total_HE_Dias_Uteis / Dias_Uteis_M&ecirc;s) &times; (Domingos + Feriados)
+
+Nota: HE realizadas em domingos/feriados (j&aacute; pagas com 100%) N&Atilde;O geram novo DSR, pois j&aacute; remuneram o descanso.</code></pre>
+				<h3>
+					5.2. Mapeamento com a Planilha &quot;Rela&ccedil;&atilde;o de Eventos.xlsx&quot;</h3>
+				<ul>
+					<li>
+						<strong>C&oacute;digo [10] (DSR Padr&atilde;o):</strong> <code>([4]+[5]+[6]+[8]+[9]+[15]+[339]) / [@42] * ([@37] + [@22])</code><br />
+						<em>(Soma das HE + Adic. Noturno) / Dias &Uacute;teis &times; (Domingos + Feriados)</em></li>
+					<li>
+						<strong>C&oacute;digo [269] (DSR sobre HE por falta):</strong> Desconta o DSR proporcionalmente se houver faltas injustificadas.</li>
+				</ul>
+				<h3>
+					5.3. Exemplo Pr&aacute;tico de DSR sobre HE</h3>
+				<ul>
+					<li>
+						Total de HE em dias &uacute;teis no m&ecirc;s: R$ 500,00</li>
+					<li>
+						Dias &uacute;teis do m&ecirc;s: 26</li>
+					<li>
+						Domingos e feriados do m&ecirc;s: 4</li>
+				</ul>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Etapas</th>
+							<th>
+								C&aacute;lculo</th>
+							<th>
+								Resultado</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								1. M&eacute;dia di&aacute;ria de HE</td>
+							<td>
+								R$ 500,00 &divide; 26</td>
+							<td>
+								R$ 19,23</td>
+						</tr>
+						<tr>
+							<td>
+								2. DSR sobre HE</td>
+							<td>
+								R$ 19,23 &times; 4</td>
+							<td>
+								<strong>R$ 76,92</strong><br />
+								&nbsp;</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					7. C&aacute;lculo: Exemplo Completo</h2>
+				<h3>
+					7.1. Cen&aacute;rio</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Dado</th>
+							<th>
+								Valor</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Sal&aacute;rio-base</td>
+							<td>
+								R$ 3.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								Jornada contratual</td>
+							<td>
+								8h &agrave;s 17h (com 1h de intervalo) = 8h di&aacute;rias</td>
+						</tr>
+						<tr>
+							<td>
+								Divisor</td>
+							<td>
+								220</td>
+						</tr>
+						<tr>
+							<td>
+								HE em dias &uacute;teis no m&ecirc;s</td>
+							<td>
+								30 horas</td>
+						</tr>
+						<tr>
+							<td>
+								HE em domingos</td>
+							<td>
+								8 horas</td>
+						</tr>
+						<tr>
+							<td>
+								HE em feriados</td>
+							<td>
+								4 horas</td>
+						</tr>
+						<tr>
+							<td>
+								Dias &uacute;teis no m&ecirc;s</td>
+							<td>
+								22</td>
+						</tr>
+						<tr>
+							<td>
+								Domingos e feriados no m&ecirc;s</td>
+							<td>
+								5</td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					7.2. C&aacute;lculo Passo a Passo</h3>
+				<pre>
+<code># Mem&oacute;ria de c&aacute;lculo completa de horas extras
+
+#Determinar a quantidade de horas trabalhadas no m&ecirc;s
+salario_base = 3000.00
+divisor = 220
+
+# 1. Valor da hora normal
+valor_hora_normal = salario_base / divisor
+# R$ 3.000,00 &divide; 220 = R$ 13,64
+
+# 2. Valores das horas extras por tipo
+valor_he_dia_util = valor_hora_normal * 1.50  # 50% adicional
+# R$ 13,64 &times; 1,50 = R$ 20,46
+
+valor_he_domingo = valor_hora_normal * 2.00  # 100% adicional
+# R$ 13,64 &times; 2,00 = R$ 27,28
+
+valor_he_feriado = valor_hora_normal * 2.00  # 100% adicional
+# R$ 13,64 &times; 2,00 = R$ 27,28
+
+# 3. Totais por tipo
+total_he_dia_util = 30 * valor_he_dia_util
+# 30 &times; R$ 20,46 = R$ 613,80
+
+total_he_domingo = 8 * valor_he_domingo
+# 8 &times; R$ 27,28 = R$ 218,24
+
+total_he_feriado = 4 * valor_he_feriado
+# 4 &times; R$ 27,28 = R$ 109,12
+
+total_he_mes = 30 + 8 + 4  # 42 horas no total
+
+# 4. DSR sobre horas extras
+dsr_horas = (total_he_mes / 22) * 5  # 9,55 horas
+# DSR proporcional: 30h dia &uacute;til (50%) + 12h domingo/feriado (100%)
+dsr_he_dia_util = (30 / 22) * 5 * valor_he_dia_util
+# 6,82h &times; R$ 20,46 = R$ 139,53
+
+dsr_he_domingo_feriado = (12 / 22) * 5 * valor_he_domingo
+# 2,73h &times; R$ 27,28 = R$ 74,47
+
+total_dsr_he = dsr_he_dia_util + dsr_he_domingo_feriado
+# R$ 139,53 + R$ 74,47 = R$ 214,00
+
+# 5. Total geral de horas extras
+total_geral_he = (total_he_dia_util + total_he_domingo + total_he_feriado) + total_dsr_he
+# (R$ 613,80 + R$ 218,24 + R$ 109,12) + R$ 214,00 = R$ 1.155,16
+
+print(&quot;=&quot; * 60)
+print(&quot;MEM&Oacute;RIA DE C&Aacute;LCULO - HORAS EXTRAS&quot;)
+print(&quot;=&quot; * 60)
+print(f&quot;Sal&aacute;rio-base: R$ {salario_base:.2f}&quot;)
+print(f&quot;Valor da hora normal: R$ {valor_hora_normal:.2f}&quot;)
+print(f&quot;\nHE Dia &Uacute;til (30h &times; R$ {valor_he_dia_util:.2f}): R$ {total_he_dia_util:.2f}&quot;)
+print(f&quot;HE Domingo (8h &times; R$ {valor_he_domingo:.2f}): R$ {total_he_domingo:.2f}&quot;)
+print(f&quot;HE Feriado (4h &times; R$ {valor_he_feriado:.2f}): R$ {total_he_feriado:.2f}&quot;)
+print(f&quot;DSR sobre HE: R$ {total_dsr_he:.2f}&quot;)
+print(f&quot;\nTOTAL DE HORAS EXTRAS NO M&Ecirc;S: R$ {total_geral_he:.2f}&quot;)
+print(&quot;=&quot; * 60)</code></pre>
+				<p>
+					&nbsp;</p>
+				<p>
+					<span style="background-color: rgb(255, 255, 255); color: rgba(0, 0, 0, 0.87); font-family: menlo, consolas, &quot;DejaVu Sans Mono&quot;, monospace; font-size: 13px; white-space: pre-wrap;">============================================================</span></p>
+				<pre style="font-family: menlo, consolas, &quot;DejaVu Sans Mono&quot;, monospace; font-size: 13px; line-height: 1.3077; color: rgba(0, 0, 0, 0.87); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; margin: 0px; padding: 0px; overflow: auto; word-break: break-all; overflow-wrap: break-word; white-space: pre-wrap; background-color: rgb(255, 255, 255);">
+MEM&Oacute;RIA DE C&Aacute;LCULO - HORAS EXTRAS
+============================================================
+Sal&aacute;rio-base: R$ 3000.00
+Valor da hora normal: R$ 13.64
+
+HE Dia &Uacute;til (30h &times; R$ 20.45): R$ 613.64
+HE Domingo (8h &times; R$ 27.27): R$ 218.18
+HE Feriado (4h &times; R$ 27.27): R$ 109.09
+DSR sobre HE: R$ 213.84
+
+TOTAL DE HORAS EXTRAS NO M&Ecirc;S: R$ 1154.75
+============================================================</pre>
+				<h3>
+					7.3. Resultado Consolidado</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Rubrica</th>
+							<th>
+								Quantidade</th>
+							<th>
+								Valor Unit&aacute;rio</th>
+							<th>
+								Valor Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Hora Extra 50% (dias &uacute;teis)</td>
+							<td>
+								30h</td>
+							<td>
+								R$ 20,46</td>
+							<td>
+								R$ 613,80</td>
+						</tr>
+						<tr>
+							<td>
+								Hora Extra 100% (domingos)</td>
+							<td>
+								8h</td>
+							<td>
+								R$ 27,28</td>
+							<td>
+								R$ 218,24</td>
+						</tr>
+						<tr>
+							<td>
+								Hora Extra 100% (feriados)</td>
+							<td>
+								4h</td>
+							<td>
+								R$ 27,28</td>
+							<td>
+								R$ 109,12</td>
+						</tr>
+						<tr>
+							<td>
+								DSR sobre HE 50%</td>
+							<td>
+								6,82h</td>
+							<td>
+								R$ 20,46</td>
+							<td>
+								R$ 139,53</td>
+						</tr>
+						<tr>
+							<td>
+								DSR sobre HE 100%</td>
+							<td>
+								2,73h</td>
+							<td>
+								R$ 27,28</td>
+							<td>
+								R$ 74,47</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>TOTAL</strong></td>
+							<td>
+								<strong>51,55h</strong></td>
+							<td>
+								-</td>
+							<td>
+								<strong>R$ 1.155,16</strong></td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					8. Exemplos Pr&aacute;ticos de C&aacute;lculo</h2>
+				<h3>
+					8.1. Exemplo 1: Jornada 40h (Divisor 200) - Banc&aacute;rio</h3>
+				<ul>
+					<li>
+						Sal&aacute;rio: R$ 4.000,00</li>
+					<li>
+						Divisor: 200h (jornada de 40h semanais)</li>
+					<li>
+						HE realizadas: 10h (dias &uacute;teis, adicional CCT de 80%)</li>
+				</ul>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Etapas</th>
+							<th>
+								C&aacute;lculo</th>
+							<th>
+								Resultado</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								1. Valor da hora normal</td>
+							<td>
+								4.000 &divide; 200</td>
+							<td>
+								R$ 20,00</td>
+						</tr>
+						<tr>
+							<td>
+								2. Valor da HE (80%)</td>
+							<td>
+								20,00 &times; 1,80</td>
+							<td>
+								R$ 36,00</td>
+						</tr>
+						<tr>
+							<td>
+								3. Total de HE</td>
+							<td>
+								10 &times; 36,00</td>
+							<td>
+								<strong>R$ 360,00</strong></td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					8.2. Exemplo 2: Jornada 44h (Divisor 220) - Com&eacute;rcio</h3>
+				<ul>
+					<li>
+						Sal&aacute;rio: R$ 2.200,00</li>
+					<li>
+						Divisor: 220h (jornada de 44h semanais)</li>
+					<li>
+						HE realizadas: 42h (dias &uacute;teis, adicional 50%)</li>
+				</ul>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Etapas</th>
+							<th>
+								C&aacute;lculo</th>
+							<th>
+								Resultado</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								1. Valor da hora normal</td>
+							<td>
+								2.200 &divide; 220</td>
+							<td>
+								R$ 10,00</td>
+						</tr>
+						<tr>
+							<td>
+								2. Valor da HE (50%)</td>
+							<td>
+								10,00 &times; 1,50</td>
+							<td>
+								R$ 15,00</td>
+						</tr>
+						<tr>
+							<td>
+								3. Total de HE</td>
+							<td>
+								42 &times; 15,00</td>
+							<td>
+								<strong>R$ 630,00</strong></td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					8.3. Exemplo 3: HE em Domingo (Adicional 100%)</h3>
+				<ul>
+					<li>
+						Sal&aacute;rio: R$ 2.200,00 (Divisor 220)</li>
+					<li>
+						HE realizadas: 8h em um domingo (sem folga compensat&oacute;ria)</li>
+				</ul>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Etapas</th>
+							<th>
+								C&aacute;lculo</th>
+							<th>
+								Resultado</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								1. Valor da hora normal</td>
+							<td>
+								2.200 &divide; 220</td>
+							<td>
+								R$ 10,00</td>
+						</tr>
+						<tr>
+							<td>
+								2. Valor da HE (100%)</td>
+							<td>
+								10,00 &times; 2,00</td>
+							<td>
+								R$ 20,00</td>
+						</tr>
+						<tr>
+							<td>
+								3. Total de HE (Domingo)</td>
+							<td>
+								8 &times; 20,00</td>
+							<td>
+								<strong>R$ 160,00</strong><br />
+								&nbsp;</td>
+						</tr>
+					</tbody>
+				</table>
+				<h1>
+					Modelagem Matem&aacute;tica Gen&eacute;rica para C&aacute;lculo de Horas Trabalhistas</h1>
+				<p>
+					Em vez de criar uma f&oacute;rmula espec&iacute;fica para cada tipo de hora (hora extra, adicional noturno, domingo, feriado, periculosidade, insalubridade etc.), &eacute; poss&iacute;vel utilizar uma &uacute;nica modelagem matem&aacute;tica baseada em fatores multiplicadores.</p>
+				<p>
+					Essa abordagem torna o c&aacute;lculo extremamente flex&iacute;vel, permitindo que praticamente qualquer situa&ccedil;&atilde;o prevista na legisla&ccedil;&atilde;o trabalhista ou em conven&ccedil;&otilde;es coletivas seja representada apenas alterando os fatores envolvidos, sem necessidade de modificar a f&oacute;rmula principal.</p>
+				<hr />
+				<h2>
+					Vari&aacute;veis do Modelo</h2>
+				<table border="1" cellpadding="6" cellspacing="0">
+					<tbody>
+						<tr>
+							<th>
+								Vari&aacute;vel</th>
+							<th>
+								Descri&ccedil;&atilde;o</th>
+						</tr>
+						<tr>
+							<td>
+								<strong>SB</strong></td>
+							<td>
+								Sal&aacute;rio-base do empregado.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>DIV</strong></td>
+							<td>
+								Divisor da jornada (220, 200, 180, 150, etc.).</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>VH</strong></td>
+							<td>
+								Valor da hora normal.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>FN</strong></td>
+							<td>
+								Fator do adicional noturno.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>FHE</strong></td>
+							<td>
+								Fator da hora extra.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>FDF</strong></td>
+							<td>
+								Fator de domingos e feriados.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>FPI</strong></td>
+							<td>
+								Fator de periculosidade.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>FINS</strong></td>
+							<td>
+								Fator de insalubridade.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>FSR</strong></td>
+							<td>
+								Fator de sobreaviso.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>FTD</strong></td>
+							<td>
+								Fator de tempo &agrave; disposi&ccedil;&atilde;o.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Q</strong></td>
+							<td>
+								Quantidade de horas.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>VHF</strong></td>
+							<td>
+								Valor final da hora calculada.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>TOTAL</strong></td>
+							<td>
+								Valor total devido.</td>
+						</tr>
+					</tbody>
+				</table>
+				<hr />
+				<h2>
+					Etapa 1 &mdash; Valor da Hora Normal</h2>
+				<p>
+					O primeiro passo consiste em determinar o valor da hora normal do empregado.</p>
+				<pre>
+VH = SB &divide; DIV
+    </pre>
+				<p>
+					Onde:</p>
+				<ul>
+					<li>
+						SB = Sal&aacute;rio-base.</li>
+					<li>
+						DIV = Divisor da jornada.</li>
+				</ul>
+				<p>
+					Exemplo:</p>
+				<pre>
+SB = R$ 3.000,00
+DIV = 220
+
+VH = 3000 &divide; 220
+
+VH = R$ 13,64
+    </pre>
+				<hr />
+				<h2>
+					Etapa 2 &mdash; Aplica&ccedil;&atilde;o dos Fatores</h2>
+				<p>
+					Depois de obtido o valor da hora normal, aplicam-se todos os fatores incidentes sobre aquela hora.</p>
+				<pre>
+VHF = VH &times; FN &times; FPI &times; FINS &times; FHE &times; FDF &times; FSR &times; FTD
+    </pre>
+				<p>
+					Cada fator representa um acr&eacute;scimo espec&iacute;fico.</p>
+				<table border="1" cellpadding="6" cellspacing="0">
+					<tbody>
+						<tr>
+							<th>
+								Fator</th>
+							<th>
+								Exemplo</th>
+						</tr>
+						<tr>
+							<td>
+								FN</td>
+							<td>
+								1,20 (20% adicional noturno)</td>
+						</tr>
+						<tr>
+							<td>
+								FHE</td>
+							<td>
+								1,50 (Hora extra 50%)</td>
+						</tr>
+						<tr>
+							<td>
+								FDF</td>
+							<td>
+								2,00 (Domingos/Feriados)</td>
+						</tr>
+						<tr>
+							<td>
+								FPI</td>
+							<td>
+								1,30 (30% Periculosidade)</td>
+						</tr>
+						<tr>
+							<td>
+								FINS</td>
+							<td>
+								1,20 (20% Insalubridade)</td>
+						</tr>
+						<tr>
+							<td>
+								FSR</td>
+							<td>
+								0,33 (Sobreaviso)</td>
+						</tr>
+						<tr>
+							<td>
+								FTD</td>
+							<td>
+								1,00 (Sem acr&eacute;scimo)</td>
+						</tr>
+					</tbody>
+				</table>
+				<hr />
+				<h2>
+					Etapa 3 &mdash; C&aacute;lculo do Valor Total</h2>
+				<p>
+					Ap&oacute;s determinar o valor final da hora, basta multiplic&aacute;-lo pela quantidade de horas trabalhadas.</p>
+				<pre>
+TOTAL = VHF &times; Q
+    </pre>
+				<p>
+					Onde:</p>
+				<ul>
+					<li>
+						VHF = Valor final da hora.</li>
+					<li>
+						Q = Quantidade de horas.</li>
+				</ul>
+				<hr />
+				<h2>
+					Modelo Matem&aacute;tico Completo</h2>
+				<pre>
+VH = SB &divide; DIV
+
+VHF = VH &times; FN &times; FPI &times; FINS &times; FHE &times; FDF &times; FSR &times; FTD
+
+TOTAL = VHF &times; Q
+    </pre>
+				<hr />
+				<h2>
+					Exemplo Completo</h2>
+				<pre>
+SB   = 3.000,00
+DIV  = 220
+
+FN   = 1,20
+FHE  = 1,50
+FDF  = 2,00
+FPI  = 1,00
+FINS = 1,00
+FSR  = 1,00
+FTD  = 1,00
+
+Q = 10 horas
+    </pre>
+				<h3>
+					Passo 1</h3>
+				<pre>
+VH = 3000 &divide; 220
+
+VH = 13,64
+    </pre>
+				<h3>
+					Passo 2</h3>
+				<pre>
+VHF = 13,64 &times; 1,20 &times; 1,50 &times; 2,00
+
+VHF = 49,10
+    </pre>
+				<h3>
+					Passo 3</h3>
+				<pre>
+TOTAL = 49,10 &times; 10
+
+TOTAL = R$ 491,00
+    </pre>
+				<hr />
+				<h2>
+					Vantagens da Modelagem</h2>
+				<ul>
+					<li>
+						Uma &uacute;nica f&oacute;rmula atende praticamente todas as verbas trabalhistas.</li>
+					<li>
+						N&atilde;o &eacute; necess&aacute;rio criar c&aacute;lculos espec&iacute;ficos para cada situa&ccedil;&atilde;o.</li>
+					<li>
+						Facilita a implementa&ccedil;&atilde;o em sistemas de folha de pagamento.</li>
+					<li>
+						Permite incluir novos adicionais apenas acrescentando novos fatores.</li>
+					<li>
+						Reduz duplica&ccedil;&atilde;o de c&oacute;digo.</li>
+					<li>
+						Melhora a manuten&ccedil;&atilde;o e evolu&ccedil;&atilde;o do sistema.</li>
+					<li>
+						Padroniza todos os c&aacute;lculos trabalhistas utilizando um &uacute;nico modelo matem&aacute;tico.</li>
+				</ul>
+				<hr />
+				<h2>
+					Conclus&atilde;o</h2>
+				<p>
+					A utiliza&ccedil;&atilde;o de fatores multiplicadores transforma o c&aacute;lculo de horas trabalhistas em um modelo matem&aacute;tico gen&eacute;rico, modular e altamente reutiliz&aacute;vel. Essa abordagem &eacute; compat&iacute;vel com sistemas profissionais de folha de pagamento, permitindo representar diferentes tipos de adicionais apenas alterando os fatores aplic&aacute;veis, sem modificar a estrutura da f&oacute;rmula principal.</p>
+			</div>
+			<p>
+
+</div>
+
+{% endblock titudos %}

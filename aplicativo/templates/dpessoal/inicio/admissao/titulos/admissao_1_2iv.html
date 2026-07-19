@@ -1,0 +1,292 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_2i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_2ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_2iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_2iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			Teletrabalho (Home Office): Lei 14.442/2022 (ex-MP 1.108/2022), Regime H&iacute;brido, Controle de Jornada, Ferramentas Digitais, SST Remoto e Motor de Gest&atilde;o Completo para ERP SaaS</h1>
+		<p>
+			O Sistema deve:&nbsp;</p>
+		<ul>
+			<li>
+				(i) exige aditivo contratual assinado digitalmente,</li>
+			<li>
+				(ii) segrega reembolso indenizat&oacute;rio de aux&iacute;lio-fixe salarial,</li>
+			<li>
+				(iii) prioriza automaticamente PCDs e pais de filhos &le;4 anos,</li>
+			<li>
+				(iv) integra SST adaptada ao ambiente remoto, e</li>
+			<li>
+				(v) transmite corretamente o indicador de teletrabalho ao eSocial, transforma o contador em um verdadeiro <strong>guardi&atilde;o da conformidade trabalhista do trabalho remoto</strong>. Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</li>
+		</ul>
+		<h2>
+			7. Regras de Neg&oacute;cio para o ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que gerencia o ciclo de vida do teletrabalho, desde a contrata&ccedil;&atilde;o at&eacute; a SST e o reembolso de despesas.</p>
+		<pre>
+<code># Motor de Gest&atilde;o de Teletrabalho para ERP SaaS
+from datetime import date, timedelta
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass, field
+from typing import List, Optional
+from enum import Enum
+
+class ModalidadeTrabalho(Enum):
+    PRESENCIAL = &quot;PRESENCIAL&quot;
+    TELETRABALHO = &quot;TELETRABALHO&quot;
+    REGIME_HIBRIDO = &quot;REGIME_HIBRIDO&quot;
+
+class ModalidadeJornada(Enum):
+    HORARIO = &quot;HORARIO&quot;  # Controle de jornada obrigat&oacute;rio
+    PRODUCAO = &quot;PRODUCAO&quot;  # Dispensado do controle
+    TAREFA = &quot;TAREFA&quot;  # Dispensado do controle
+
+@dataclass
+class EquipamentoTeletrabalho:
+    descricao: str
+    tipo: str  # &#39;COMODATO&#39; ou &#39;PROPRIEDADE_TRANSFERIDA&#39;
+    valor: Decimal
+    data_entrega: date
+
+@dataclass
+class ContratoTeletrabalho:
+    empregado_id: int
+    modalidade: ModalidadeTrabalho
+    jornada: ModalidadeJornada
+    endereco_trabalho: str
+    data_inicio: date
+    data_fim: date = None  # Para regime h&iacute;brido tempor&aacute;rio
+    equipamentos: List[EquipamentoTeletrabalho] = field(default_factory=list)
+    controle_jornada: bool = True
+    uso_ferramentas_fora_jornada: bool = False  # Se True, gera HE
+
+class GestorTeletrabalho:
+    def __init__(self):
+        self.idade_limite_filhos = 4
+        self.limite_reembolso_mensal = Decimal(&#39;300.00&#39;)  # Exemplo de limite razo&aacute;vel
+        
+    def validar_contrato_teletrabalho(self, contrato: ContratoTeletrabalho) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se o contrato de teletrabalho atende aos requisitos legais.
+        &quot;&quot;&quot;
+        erros = []
+        
+        # 1. Contrato expresso obrigat&oacute;rio
+        if not contrato.endereco_trabalho:
+            erros.append(&quot;Endere&ccedil;o de trabalho (domic&iacute;lio) &eacute; obrigat&oacute;rio no contrato.&quot;)
+        
+        # 2. Controle de jornada apenas para produ&ccedil;&atilde;o/tarefa pode ser dispensado
+        if contrato.jornada == ModalidadeJornada.HORARIO and not contrato.controle_jornada:
+            erros.append(&quot;Contrato por HOR&Aacute;RIO exige controle de jornada obrigat&oacute;rio.&quot;)
+        
+        # 3. Ferramentas fora da jornada exigem acordo expresso
+        if contrato.uso_ferramentas_fora_jornada:
+            erros.append(&quot;Uso de ferramentas fora da jornada deve ser formalizado em acordo individual ou CCT.&quot;)
+        
+        return {
+            &quot;valido&quot;: len(erros) == 0,
+            &quot;erros&quot;: erros,
+            &quot;indicador_esocial&quot;: &quot;S-2200 (campo indTeletrabalho = 1)&quot;,
+            &quot;acao_erp&quot;: &quot;Gerar aditivo contratual e termo de responsabilidade&quot;
+        }
+    
+    def calcular_reembolso_despesas(self, despesas_comprovadas: List[dict], 
+                                      contrato: ContratoTeletrabalho) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula o reembolso de despesas do teletrabalho, segregando:
+        - Despesas com comprovante (indenizat&oacute;rias, sem encargos)
+        - Aux&iacute;lio-fixe sem comprovante (salarial, com encargos)
+        &quot;&quot;&quot;
+        total_indenizatorio = Decimal(&#39;0&#39;)
+        total_salarial = Decimal(&#39;0&#39;)
+        detalhamento = []
+        
+        for despesa in despesas_comprovadas:
+            valor = Decimal(str(despesa[&#39;valor&#39;]))
+            tem_comprovante = despesa.get(&#39;tem_comprovante&#39;, False)
+            
+            if tem_comprovante:
+                total_indenizatorio += valor
+                detalhamento.append({
+                    &quot;descricao&quot;: despesa[&#39;descricao&#39;],
+                    &quot;valor&quot;: float(valor),
+                    &quot;natureza&quot;: &quot;INDENIZATORIA&quot;,
+                    &quot;incide_inss&quot;: False,
+                    &quot;incide_fgts&quot;: False,
+                    &quot;incide_irrf&quot;: False
+                })
+            else:
+                total_salarial += valor
+                detalhamento.append({
+                    &quot;descricao&quot;: despesa[&#39;descricao&#39;],
+                    &quot;valor&quot;: float(valor),
+                    &quot;natureza&quot;: &quot;SALARIAL&quot;,
+                    &quot;incide_inss&quot;: True,
+                    &quot;incide_fgts&quot;: True,
+                    &quot;incide_irrf&quot;: True
+                })
+        
+        # Alerta se ultrapassar limite razo&aacute;vel
+        alerta = None
+        if total_indenizatorio &gt; self.limite_reembolso_mensal:
+            alerta = f&quot;Reembolso indenizat&oacute;rio (R$ {total_indenizatorio:.2f}) ultrapassa limite razo&aacute;vel (R$ {self.limite_reembolso_mensal:.2f}). Risco de reclassifica&ccedil;&atilde;o como sal&aacute;rio-utilidade.&quot;
+        
+        return {
+            &quot;total_indenizatorio&quot;: float(total_indenizatorio.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_salarial&quot;: float(total_salarial.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;total_geral&quot;: float((total_indenizatorio + total_salarial).quantize(Decimal(&#39;0.01&#39;))),
+            &quot;detalhamento&quot;: detalhamento,
+            &quot;alerta&quot;: alerta,
+            &quot;rubricas_geradas&quot;: [
+                {&quot;codigo&quot;: &quot;REEMBOLSO_INTERNET&quot;, &quot;valor&quot;: total_indenizatorio, &quot;natureza&quot;: &quot;INDENIZATORIA&quot;},
+                {&quot;codigo&quot;: &quot;AUXILIO_TELETRABALHO&quot;, &quot;valor&quot;: total_salarial, &quot;natureza&quot;: &quot;SALARIAL&quot;}
+            ]
+        }
+    
+    def verificar_prioridade_teletrabalho(self, empregados: List[dict], vagas_remotas: int) -&gt; dict:
+        &quot;&quot;&quot;
+        Verifica se h&aacute; empregados PCDs ou pais de filhos &le;4 anos com prioridade para vagas remotas.
+        &quot;&quot;&quot;
+        prioritarios = []
+        demais = []
+        
+        for emp in empregados:
+            # Verificar PCD
+            eh_pcd = emp.get(&#39;deficiencia&#39;, None) is not None
+            
+            # Verificar filhos &le;4 anos
+            filhos = emp.get(&#39;filhos&#39;, [])
+            tem_filho_pequeno = any(
+                (date.today() - date.fromisoformat(f[&#39;data_nascimento&#39;])).days / 365 &lt;= self.idade_limite_filhos
+                for f in filhos
+            )
+            
+            if eh_pcd or tem_filho_pequeno:
+                prioritarios.append({
+                    &quot;empregado_id&quot;: emp[&#39;id&#39;],
+                    &quot;nome&quot;: emp[&#39;nome&#39;],
+                    &quot;motivo&quot;: &quot;PCD&quot; if eh_pcd else &quot;Filho(s) &le;4 anos&quot;,
+                    &quot;prioridade&quot;: &quot;ALTA&quot;
+                })
+            else:
+                demais.append(emp)
+        
+        # Ordenar priorit&aacute;rios (PCDs primeiro, depois pais)
+        prioritarios.sort(key=lambda x: x[&#39;motivo&#39;])
+        
+        return {
+            &quot;vagas_disponiveis&quot;: vagas_remotas,
+            &quot;total_prioritarios&quot;: len(prioritarios),
+            &quot;prioritarios&quot;: prioritarios[:vagas_remotas],  # Limitar ao n&uacute;mero de vagas
+            &quot;demais_empregados&quot;: demais,
+            &quot;alerta_compliance&quot;: &quot;A empresa deve respeitar a prioridade legal (Art. 75-C, &sect;3&ordm; e &sect;4&ordm;, CLT)&quot; if prioritarios else None
+        }
+    
+    def gerar_termo_responsabilidade(self, contrato: ContratoTeletrabalho) -&gt; dict:
+        &quot;&quot;&quot;
+        Gera o termo de responsabilidade que o empregado deve assinar.
+        &quot;&quot;&quot;
+        return {
+            &quot;titulo&quot;: &quot;TERMO DE RESPONSABILIDADE - TELETRABALHO&quot;,
+            &quot;conteudo&quot;: f&quot;&quot;&quot;
+Eu, [NOME DO EMPREGADO], CPF [CPF], declaro ter recebido do empregador [EMPREGADOR] 
+as instru&ccedil;&otilde;es necess&aacute;rias para o desempenho seguro de minhas fun&ccedil;&otilde;es em regime de 
+teletrabalho, incluindo orienta&ccedil;&otilde;es sobre:
+
+1. Ergonomia e postura adequada durante a jornada de trabalho;
+2. Ilumina&ccedil;&atilde;o e ventila&ccedil;&atilde;o adequadas do ambiente de trabalho;
+3. Pausas regulares para descanso visual e f&iacute;sico;
+4. Uso correto dos equipamentos fornecidos (quando aplic&aacute;vel);
+5. Precau&ccedil;&otilde;es contra acidentes de trabalho e doen&ccedil;as ocupacionais;
+6. Comunica&ccedil;&atilde;o imediata de qualquer acidente ou condi&ccedil;&atilde;o de risco.
+
+Declaro ainda estar ciente de que o uso de ferramentas digitais fora da jornada regular 
+de trabalho n&atilde;o configura tempo &agrave; disposi&ccedil;&atilde;o do empregador, salvo se expressamente 
+determinado pelo empregador.
+
+Local e Data: {contrato.endereco_trabalho}, {date.today().strftime(&#39;%d/%m/%Y&#39;)}
+
+Assinatura do Empregado: _________________________
+&quot;&quot;&quot;,
+            &quot;acao_erp&quot;: &quot;Gerar PDF, enviar para assinatura digital (ICP-Brasil) e arquivar no prontu&aacute;rio&quot;
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR DE TELETRABALHO
+# ============================================================
+gestor = GestorTeletrabalho()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: VALIDA&Ccedil;&Atilde;O DE CONTRATO DE TELETRABALHO&quot;)
+print(&quot;=&quot; * 80)
+contrato1 = ContratoTeletrabalho(
+    empregado_id=1001,
+    modalidade=ModalidadeTrabalho.TELETRABALHO,
+    jornada=ModalidadeJornada.HORARIO,
+    endereco_trabalho=&quot;Rua das Flores, 123 - S&atilde;o Paulo/SP&quot;,
+    data_inicio=date(2026, 1, 15),
+    controle_jornada=True,
+    uso_ferramentas_fora_jornada=False
+)
+r1 = gestor.validar_contrato_teletrabalho(contrato1)
+print(f&quot;V&aacute;lido: {r1[&#39;valido&#39;]}&quot;)
+print(f&quot;Erros: {r1[&#39;erros&#39;]}&quot;)
+print(f&quot;Indicador eSocial: {r1[&#39;indicador_esocial&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: REEMBOLSO DE DESPESAS (COM E SEM COMPROVANTE)&quot;)
+print(&quot;=&quot; * 80)
+despesas = [
+    {&quot;descricao&quot;: &quot;Internet banda larga&quot;, &quot;valor&quot;: 120.00, &quot;tem_comprovante&quot;: True},
+    {&quot;descricao&quot;: &quot;Energia el&eacute;trica (proporcional)&quot;, &quot;valor&quot;: 80.00, &quot;tem_comprovante&quot;: True},
+    {&quot;descricao&quot;: &quot;Aux&iacute;lio-fixe teletrabalho&quot;, &quot;valor&quot;: 150.00, &quot;tem_comprovante&quot;: False}
+]
+r2 = gestor.calcular_reembolso_despesas(despesas, contrato1)
+print(f&quot;Total Indenizat&oacute;rio (sem encargos): R$ {r2[&#39;total_indenizatorio&#39;]:.2f}&quot;)
+print(f&quot;Total Salarial (com encargos): R$ {r2[&#39;total_salarial&#39;]:.2f}&quot;)
+print(f&quot;Total Geral: R$ {r2[&#39;total_geral&#39;]:.2f}&quot;)
+print(f&quot;Alerta: {r2[&#39;alerta&#39;]}&quot;)
+print(&quot;\nRubricas geradas:&quot;)
+for rub in r2[&#39;rubricas_geradas&#39;]:
+    print(f&quot;  - {rub[&#39;codigo&#39;]}: R$ {rub[&#39;valor&#39;]:.2f} [{rub[&#39;natureza&#39;]}]&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: PRIORIZA&Ccedil;&Atilde;O DE VAGAS REMOTAS (PCD/FILHOS &le;4 ANOS)&quot;)
+print(&quot;=&quot; * 80)
+empregados = [
+    {&quot;id&quot;: 1, &quot;nome&quot;: &quot;Jo&atilde;o Silva&quot;, &quot;deficiencia&quot;: &quot;Auditiva&quot;, &quot;filhos&quot;: []},
+    {&quot;id&quot;: 2, &quot;nome&quot;: &quot;Maria Santos&quot;, &quot;deficiencia&quot;: None, &quot;filhos&quot;: [{&quot;data_nascimento&quot;: &quot;2023-05-10&quot;}]},
+    {&quot;id&quot;: 3, &quot;nome&quot;: &quot;Pedro Oliveira&quot;, &quot;deficiencia&quot;: None, &quot;filhos&quot;: [{&quot;data_nascimento&quot;: &quot;2018-03-22&quot;}]},
+    {&quot;id&quot;: 4, &quot;nome&quot;: &quot;Ana Costa&quot;, &quot;deficiencia&quot;: &quot;Visual&quot;, &quot;filhos&quot;: [{&quot;data_nascimento&quot;: &quot;2024-01-15&quot;}]}
+]
+r3 = gestor.verificar_prioridade_teletrabalho(empregados, vagas_remotas=2)
+print(f&quot;Vagas dispon&iacute;veis: {r3[&#39;vagas_disponiveis&#39;]}&quot;)
+print(f&quot;Total priorit&aacute;rios: {r3[&#39;total_prioritarios&#39;]}&quot;)
+print(&quot;\nEmpregados com prioridade:&quot;)
+for p in r3[&#39;prioritarios&#39;]:
+    print(f&quot;  - {p[&#39;nome&#39;]} ({p[&#39;motivo&#39;]})&quot;)
+print(f&quot;\nAlerta de compliance: {r3[&#39;alerta_compliance&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 4: GERA&Ccedil;&Atilde;O DE TERMO DE RESPONSABILIDADE&quot;)
+print(&quot;=&quot; * 80)
+r4 = gestor.gerar_termo_responsabilidade(contrato1)
+print(r4[&#39;titulo&#39;])
+print(r4[&#39;conteudo&#39;][:500] + &quot;...&quot;)  # Exibir apenas os primeiros 500 caracteres</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

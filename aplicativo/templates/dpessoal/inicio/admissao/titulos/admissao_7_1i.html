@@ -1,0 +1,646 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_6iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+    <h1>REGIMENTO INTERNO: GUIA TÉCNICO PARA ERP SAAS CONTÁBIL</h1>
+    
+    <h2>Introdução</h2>
+    <p>O regimento interno é um conjunto de regras estabelecidas pela empresa para regular o comportamento e as relações de trabalho entre empregador e empregados. Embora não seja obrigatório por lei, é uma ferramenta importante para a organização e o bom funcionamento do ambiente de trabalho.</p>
+    
+    <blockquote>
+        <p><strong>Nota Técnica:</strong> O Regimento Interno possui natureza jurídica de norma interna da empresa. Quando devidamente comunicado e aceito pelos empregados, integra o contrato de trabalho e pode fundamentar medidas disciplinares, inclusive justa causa, desde que não contrarie a legislação, a convenção coletiva ou os princípios constitucionais.</p>
+    </blockquote>
+
+    <h2>1. CONCEITO E NATUREZA JURÍDICA</h2>
+    
+    <h3>1.1. O que é Regimento Interno?</h3>
+    <p>É um documento que estabelece as normas de conduta, direitos e deveres de empregados e empregador dentro da empresa. Define o que é permitido e o que não é permitido no ambiente de trabalho. É utilizado por médias e grandes empresas para especificar as normas internas.</p>
+
+    <h3>1.2. Fundamentação Legal</h3>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Norma</th>
+                <th>Dispositivo</th>
+                <th>Conteúdo Relevante</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>CLT (Art. 2º)</strong></td>
+                <td>Conceito de empregador</td>
+                <td>Reconhece o poder diretivo do empregador para organizar e disciplinar a atividade.</td>
+            </tr>
+            <tr>
+                <td><strong>CLT (Art. 482)</strong></td>
+                <td>Justa causa</td>
+                <td>Violação de normas internas graves pode configurar falta grave passível de dispensa.</td>
+            </tr>
+            <tr>
+                <td><strong>CF/88 (Art. 5º, II)</strong></td>
+                <td>Princípio da legalidade</td>
+                <td>Nenhuma norma interna pode contrariar a lei ou direitos fundamentais.</td>
+            </tr>
+            <tr>
+                <td><strong>CLT (Art. 611-A)</strong></td>
+                <td>Prevalência do negociado</td>
+                <td>Normas coletivas prevalecem sobre regimento interno em caso de conflito.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>1.3. Hierarquia Normativa no Ambiente de Trabalho</h3>
+    <pre><code>Nível 1: Constituição Federal (Direitos Fundamentais)
+   ↓
+Nível 2: Leis Federais (CLT, Leis Especiais)
+   ↓
+Nível 3: Normas Coletivas (CCT/ACT)
+   ↓
+Nível 4: Regimento Interno da Empresa
+   ↓
+Nível 5: Ordens e Instruções Operacionais
+
+Regra de Ouro: Norma de nível inferior NÃO pode revogar, restringir ou contrariar norma de nível superior.</code></pre>
+
+    <h2>2. CONTEÚDO ESSENCIAL DO REGIMENTO INTERNO</h2>
+    
+    <h3>2.1. Estrutura Recomendada</h3>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Seção</th>
+                <th>Conteúdo Típico</th>
+                <th>Impacto no ERP</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Identificação da Empresa</strong></td>
+                <td>Razão social, CNPJ, endereço, missão, visão e valores.</td>
+                <td>Preenchimento automático a partir do cadastro da empresa.</td>
+            </tr>
+            <tr>
+                <td><strong>Disposições Gerais</strong></td>
+                <td>Objetivo do documento, público-alvo, vigência, procedimento de alteração.</td>
+                <td>Controle de versão; data de publicação; log de alterações.</td>
+            </tr>
+            <tr>
+                <td><strong>Regras de Conduta</strong></td>
+                <td>Uso de celular, vestimenta, horário, atestados, tratamento com clientes, convivência.</td>
+                <td>Parametrização de regras por departamento/cargo; alertas de violação.</td>
+            </tr>
+            <tr>
+                <td><strong>Política de Uso de Recursos</strong></td>
+                <td>Computadores, internet, e-mail corporativo, equipamentos, veículos.</td>
+                <td>Integração com logs de acesso; monitoramento de conformidade.</td>
+            </tr>
+            <tr>
+                <td><strong>Regime Disciplinar</strong></td>
+                <td>Tipificação de infrações (leve, grave, gravíssima); gradação de penalidades.</td>
+                <td>Workflow de advertência → suspensão → justa causa; registro de ocorrências.</td>
+            </tr>
+            <tr>
+                <td><strong>Canais de Denúncia e Ética</strong></td>
+                <td>Procedimento para reportar irregularidades; proteção ao denunciante.</td>
+                <td>Módulo de compliance com anonimato opcional; trilha de auditoria.</td>
+            </tr>
+            <tr>
+                <td><strong>Disposições Finais</strong></td>
+                <td>Forma de comunicação de alterações; ciência e aceitação pelos empregados.</td>
+                <td>Termo de ciência digital; notificação push para atualizações.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.2. Exemplos de Regras de Conduta Parametrizáveis</h3>
+    <pre><code># Exemplo de regras de conduta parametrizáveis no ERP
+regras_conduta = {
+    "uso_celular": {
+        "permitido": False,
+        "excecoes": ["emergencia_familiar", "uso_profissional_autorizado"],
+        "penalidade_primaria": "advertencia_verbal",
+        "penalidade_reincidencia": "advertencia_escrita"
+    },
+    "vestimenta": {
+        "codigo": "CASUAL_BUSINESS",  # ou "UNIFORME_OBRIGATORIO"
+        "dias_excecao": ["sexta_feira"],
+        "itens_proibidos": ["shorts", "chinelo", "regata"],
+        "penalidade": "orientacao_imediata"
+    },
+    "pontualidade": {
+        "tolerancia_minutos": 10,
+        "limite_mensal_atrasos": 3,
+        "penalidade_excesso": "desconto_dia",  # Art. 462, CLT
+        "justificativa_atestado": True
+    },
+    "atestados_medicos": {
+        "prazo_entrega_horas": 48,
+        "canais_aceitos": ["presencial", "email_rh", "portal_empregado"],
+        "validacao_obrigatoria": True,  # Conferir carimbo/CRM
+        "penalidade_atraso": "advertencia"
+    },
+    "uso_internet": {
+        "sites_bloqueados": ["redes_sociais", "streaming", "jogos"],
+        "monitoramento_log": True,
+        "uso_pessoal_permitido": "intervalo_almoço",
+        "penalidade_violacao": "advertencia_escrita"
+    }
+}</code></pre>
+
+    <h2>3. MODELO DE REGIMENTO INTERNO (ESTRUTURA BASE)</h2>
+    <p>O ERP deve permitir a geração automática deste documento com personalização por empresa:</p>
+    
+    <p><strong>REGIMENTO INTERNO</strong></p>
+    <p><strong>[RAZÃO SOCIAL DA EMPRESA]</strong></p>
+    <p><strong>CNPJ: [XX.XXX.XXX/XXXX-XX]</strong></p>
+    
+    <p><strong>CAPÍTULO I - DISPOSIÇÕES PRELIMINARES</strong></p>
+    <p><strong>Art. 1º</strong> O presente Regimento Interno estabelece as normas de conduta, direitos e deveres aplicáveis a todos os empregados da [RAZÃO SOCIAL], em conformidade com a legislação trabalhista vigente e as normas coletivas da categoria.</p>
+    <p><strong>Art. 2º</strong> Este documento integra o contrato de trabalho de todos os empregados, devendo ser observado a partir da data de sua ciência e aceitação.</p>
+    
+    <p><strong>CAPÍTULO II - PRINCÍPIOS INSTITUCIONAIS</strong></p>
+    <p><strong>Art. 3º</strong> São princípios que norteiam a atuação da empresa:</p>
+    <ul>
+        <li><strong>Missão:</strong> [Texto da missão]</li>
+        <li><strong>Visão:</strong> [Texto da visão]</li>
+        <li><strong>Valores:</strong> [Lista de valores: ética, respeito, excelência, etc.]</li>
+    </ul>
+    
+    <p><strong>CAPÍTULO III - REGRAS DE CONDUTA</strong></p>
+    <p><strong>Art. 4º - Jornada e Pontualidade:</strong></p>
+    <ul>
+        <li>O horário de trabalho é das [HH:MM] às [HH:MM], com intervalo de [X] minutos para refeição.</li>
+        <li>É tolerado atraso de até [10] minutos, limitado a [3] ocorrências mensais.</li>
+        <li>Atrasos superiores ou reincidência poderão acarretar desconto proporcional, nos termos do Art. 462 da CLT.</li>
+        <li>A ausência sem justificativa legal configura falta não abonada.</li>
+    </ul>
+    
+    <p><strong>Art. 5º - Atestados Médicos:</strong></p>
+    <ul>
+        <li>O empregado deverá apresentar atestado médico no prazo máximo de 48 (quarenta e oito) horas após o retorno ao trabalho.</li>
+        <li>O documento deve conter carimbo e assinatura do profissional, com número de registro no conselho de classe.</li>
+        <li>Atestados entregues fora do prazo poderão ser recusados, salvo motivo de força maior devidamente comprovado.</li>
+    </ul>
+    
+    <p><strong>Art. 6º - Uso de Equipamentos e Recursos Tecnológicos:</strong></p>
+    <ul>
+        <li>Computadores, notebooks e dispositivos móveis fornecidos pela empresa destinam-se exclusivamente a fins profissionais.</li>
+        <li>É vedado o acesso a sites de conteúdo impróprio, jogos online ou streaming durante o expediente.</li>
+        <li>A empresa reserva-se o direito de monitorar o uso de seus recursos tecnológicos, nos termos da Lei Geral de Proteção de Dados (LGPD).</li>
+        <li>O empregado é responsável pela guarda e conservação dos equipamentos sob sua posse.</li>
+    </ul>
+    
+    <p><strong>Art. 7º - Vestimenta e Apresentação Pessoal:</strong></p>
+    <ul>
+        <li>Adota-se o código de vestimenta [CASUAL BUSINESS / UNIFORME OBRIGATÓRIO / OUTRO].</li>
+        <li>É vedada a utilização de: shorts, chinelos, regatas, roupas rasgadas ou com mensagens ofensivas.</li>
+        <li>Em dias de reunião com clientes ou eventos externos, exige-se traje social.</li>
+    </ul>
+    
+    <p><strong>Art. 8º - Convivência e Respeito no Ambiente de Trabalho:</strong></p>
+    <ul>
+        <li>É dever de todos manter ambiente respeitoso, livre de discriminação, assédio moral ou sexual.</li>
+        <li>Conflitos devem ser reportados ao gestor imediato ou ao canal de ética, conforme Capítulo VI.</li>
+        <li>Retaliação contra denunciante de boa-fé é infração gravíssima, passível de justa causa.</li>
+    </ul>
+    
+    <p><strong>CAPÍTULO IV - REGIME DISCIPLINAR</strong></p>
+    <p><strong>Art. 9º</strong> As infrações às normas deste regimento serão apuradas em procedimento administrativo, assegurada ampla defesa e contraditório.</p>
+    
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Tipo de Infração</th>
+                <th>Exemplos</th>
+                <th>Penalidade Primária</th>
+                <th>Penalidade Reincidência</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Leve</strong></td>
+                <td>Atraso ocasional; uso indevido de celular; descumprimento de vestimenta.</td>
+                <td>Advertência verbal registrada</td>
+                <td>Advertência escrita</td>
+            </tr>
+            <tr>
+                <td><strong>Grave</strong></td>
+                <td>Reincidência em falta leve; ausência injustificada; desrespeito a colega.</td>
+                <td>Advertência escrita</td>
+                <td>Suspensão de 1 a 3 dias</td>
+            </tr>
+            <tr>
+                <td><strong>Gravíssima</strong></td>
+                <td>Assédio; fraude; dano proposital; revelação de segredo; reincidência em falta grave.</td>
+                <td>Suspensão de 3 a 10 dias</td>
+                <td>Dispensa por justa causa (Art. 482, CLT)</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <p><strong>CAPÍTULO V - CANAL DE ÉTICA E DENÚNCIAS</strong></p>
+    <p><strong>Art. 10º</strong> A empresa mantém canal exclusivo para recebimento de denúncias de irregularidades, acessível por [e-mail / portal / telefone], com opção de anonimato.</p>
+    <p><strong>Art. 11º</strong> Todas as denúncias serão apuradas por comissão independente, com prazo máximo de 30 (trinta) dias para conclusão.</p>
+    <p><strong>Art. 12º</strong> É vedada qualquer forma de retaliação contra denunciante de boa-fé, sob pena de sanção disciplinar ao retaliador.</p>
+    
+    <p><strong>CAPÍTULO VI - DISPOSIÇÕES FINAIS</strong></p>
+    <p><strong>Art. 13º</strong> Este regimento entra em vigor na data de sua publicação, aplicando-se a todos os empregados admitidos a partir desta data.</p>
+    <p><strong>Art. 14º</strong> Alterações neste documento serão comunicadas com antecedência mínima de 15 (quinze) dias, mediante publicação no mural da empresa e notificação pelo portal do empregado.</p>
+    <p><strong>Art. 15º</strong> O empregado declara, ao assinar o Termo de Ciência, que leu, compreendeu e concorda com as normas aqui estabelecidas.</p>
+    
+    <p><strong>TERMO DE CIÊNCIA E CONCORDÂNCIA</strong></p>
+    <p>Eu, [NOME DO EMPREGADO], CPF [XXX.XXX.XXX-XX], declaro ter recebido, lido e compreendido o Regimento Interno da [RAZÃO SOCIAL], comprometendo-me a observar suas normas no exercício de minhas funções.</p>
+    <p>Declaro ainda estar ciente de que o descumprimento das regras aqui estabelecidas pode acarretar aplicação de medidas disciplinares, nos termos da legislação trabalhista.</p>
+    <p>[CIDADE], ____ de _______________ de _______.</p>
+    <p>_________________________________________</p>
+    <p>Assinatura do Empregado</p>
+
+    <h2>4. REGRAS DE NEGÓCIO PARA O ERP SAAS</h2>
+    
+    <h3>4.1. Validações Obrigatórias no Sistema</h3>
+    <pre><code># Regras de Negócio: Regimento Interno
+regras_regimento = {
+    "campos_obrigatorios_documento": [
+        "razao_social_empresa",
+        "cnpj",
+        "data_publicacao",
+        "versao",
+        "conteudo_texto",  # HTML ou Markdown
+        "termo_ciencia_anexo"  # Modelo de termo para assinatura
+    ],
+    "validacoes_conteudo": {
+        "nao_pode_contrariar_legislacao": True,  # Checker automático contra base legal
+        "nao_pode_restringir_direitos_constitucionais": True,
+        "deve_respeitar_cct_categoria": True,  # Integração com base de CCTs
+        "penalidades_devem_seguir_gradacao": True  # Leve → Grave → Gravíssima
+    },
+    "fluxo_ciencia_empregado": {
+        "notificacao_obrigatoria": True,  # Push/email ao publicar/atualizar
+        "prazo_leitura_dias": 15,
+        "aceite_digital_obrigatorio": True,  # Timestamp + IP + hash
+        "bloqueio_acesso_se_nao_ciencia": False  # Opcional, conforme política
+    },
+    "integracao_modulos": {
+        "departamento_pessoal": "Vincular infrações a registros de advertência/suspensão",
+        "compliance": "Acionar canal de ética para denúncias relacionadas",
+        "esocial": "Registrar justa causa com fundamento em violação de regimento (S-2299)"
+    }
+}</code></pre>
+
+    <h3>4.2. Motor de Gestão de Regimento Interno (Python/Django)</h3>
+    <pre><code>from datetime import date, timedelta
+from dataclasses import dataclass, field
+from typing import List, Optional
+from enum import Enum
+import hashlib
+
+class NivelInfracao(Enum):
+    LEVE = "LEVE"
+    GRAVE = "GRAVE"
+    GRAVISSIMA = "GRAVISSIMA"
+
+class Penalidade(Enum):
+    ADVERTENCIA_VERBAL = "ADVERTENCIA_VERBAL"
+    ADVERTENCIA_ESCRITA = "ADVERTENCIA_ESCRITA"
+    SUSPENSAO = "SUSPENSAO"
+    JUSTA_CAUSA = "JUSTA_CAUSA"
+
+@dataclass
+class RegraConduta:
+    codigo: str
+    descricao: str
+    nivel_infracao: NivelInfracao
+    penalidade_primaria: Penalidade
+    penalidade_reincidencia: Penalidade
+    parametros: dict = field(default_factory=dict)  # Ex: {"tolerancia_minutos": 10}
+
+@dataclass
+class RegimentoInterno:
+    empresa_cnpj: str
+    versao: str
+    data_publicacao: date
+    conteudo: str  # HTML ou Markdown
+    regras_conduta: List[RegraConduta] = field(default_factory=list)
+    termo_ciencia_template: str = ""
+    ativo: bool = True
+
+class GestorRegimentoInterno:
+    """Motor de gestão de regimento interno para ERP SaaS."""
+    
+    def __init__(self):
+        self.base_legal_proibida = [
+            "proibir_sindicato",
+            "restringir_liberdade_expressao_legitima",
+            "exigir_exame_gravidez",
+            "discriminar_genero_raca_religiao"
+        ]
+    
+    def validar_conformidade_legal(self, regimento: RegimentoInterno) -> dict:
+        """Valida se o regimento está em conformidade com a legislação."""
+        erros = []
+        alertas = []
+        
+        conteudo_lower = regimento.conteudo.lower()
+        
+        # 1. Verificar cláusulas proibidas
+        for clause in self.base_legal_proibida:
+            if clause in conteudo_lower:
+                erros.append(f"CRÍTICO: Cláusula proibida identificada: '{clause}'. Viola direitos fundamentais.")
+        
+        # 2. Verificar gradação de penalidades
+        for regra in regimento.regras_conduta:
+            if regra.nivel_infracao == NivelInfracao.LEVE and regra.penalidade_primaria in [Penalidade.SUSPENSAO, Penalidade.JUSTA_CAUSA]:
+                alertas.append(f"ALERTA: Penalidade desproporcional para infração leve na regra '{regra.codigo}'.")
+        
+        # 3. Verificar prazo de ciência
+        if not regimento.termo_ciencia_template:
+            alertas.append("ALERTA: Termo de ciência não definido. Empregados não poderão formalizar aceitação.")
+        
+        status = "CONFORME" if not erros else "RISCO_DE_NULIDADE"
+        
+        return {
+            "status": status,
+            "cnpj_empresa": regimento.empresa_cnpj,
+            "versao": regimento.versao,
+            "erros": erros,
+            "alertas": alertas,
+            "fundamento": "CF/88 Art. 5º + CLT Arts. 2º e 482"
+        }
+    
+    def gerar_termo_ciencia(self, regimento: RegimentoInterno, empregado: dict) -> dict:
+        """Gera o termo de ciência personalizado para o empregado."""
+        termo_renderizado = regimento.termo_ciencia_template.format(
+            nome_empregado=empregado['nome'],
+            cpf_empregado=empregado['cpf'],
+            razao_social=empregado['empresa_razao_social'],
+            data_publicacao=regimento.data_publicacao.strftime('%d/%m/%Y'),
+            cidade=empregado.get('cidade', '[CIDADE]')
+        )
+        
+        # Hash do documento para integridade
+        hash_documento = hashlib.sha256(termo_renderizado.encode('utf-8')).hexdigest()
+        
+        return {
+            "conteudo": termo_renderizado,
+            "hash_documento": hash_documento,
+            "acao_erp": "Enviar para assinatura digital (ICP-Brasil) ou upload de assinatura manuscrita",
+            "armazenamento": "Prontuário eletrônico com log de auditoria (quem, quando, IP, hash)"
+        }
+    
+    def registrar_infracao(self, empregado_id: int, regra_violada: RegraConduta, 
+                          historico_infracoes: List[dict]) -> dict:
+        """Define a penalidade aplicável com base na reincidência."""
+        # Contar reincidências na mesma regra
+        reincidencias = sum(1 for h in historico_infracoes if h['regra_codigo'] == regra_violada.codigo)
+        
+        if reincidencias == 0:
+            penalidade_aplicavel = regra_violada.penalidade_primaria
+            observacao = "Primeira ocorrência. Aplicar penalidade primária."
+        else:
+            penalidade_aplicavel = regra_violada.penalidade_reincidencia
+            observacao = f"Reincidência ({reincidencias + 1}ª ocorrência). Aplicar penalidade agravada."
+        
+        # Para justa causa, exigir validação adicional
+        if penalidade_aplicavel == Penalidade.JUSTA_CAUSA:
+            observacao += " ATENÇÃO: Justa causa exige procedimento administrativo com ampla defesa. Consultar jurídico antes de aplicar."
+        
+        return {
+            "empregado_id": empregado_id,
+            "regra_violada": regra_violada.codigo,
+            "nivel_infracao": regra_violada.nivel_infracao.value,
+            "reincidencias": reincidencias,
+            "penalidade_aplicavel": penalidade_aplicavel.value,
+            "observacao": observacao,
+            "proximos_passos": [
+                "Registrar ocorrência no módulo de Departamento Pessoal",
+                "Notificar empregado por escrito com ciência de recebimento",
+                "Agendar prazo para defesa (se suspensão ou justa causa)",
+                "Integrar ao eSocial se resultar em desligamento (S-2299)"
+            ]
+        }</code></pre>
+
+    <h2>5. CHECKLIST DE CONFORMIDADE PARA ERP/COMPLIANCE</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Ponto de Verificação</th>
+                <th>Ação Preventiva no Sistema</th>
+                <th>Risco de Não Conformidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Regra contrariando legislação ou CCT</td>
+                <td>Checker automático de conformidade legal ao salvar regimento; alertar sobre cláusulas proibidas.</td>
+                <td>Nulidade da cláusula; condenação em danos morais; autuação do MTE.</td>
+            </tr>
+            <tr>
+                <td>Empregado não cientificado do regimento</td>
+                <td>Exigir termo de ciência assinado antes de aplicar penalidades; notificar atualizações com confirmação de leitura.</td>
+                <td>Penalidade aplicada considerada abusiva; reversão de justa causa; indenização.</td>
+            </tr>
+            <tr>
+                <td>Penalidade desproporcional à infração</td>
+                <td>Validar gradação: leve → verbal, grave → escrita, gravíssima → suspensão/justa causa; exigir aprovação de gestor para agravamento.</td>
+                <td>Reconhecimento de dispensa sem justa causa; pagamento de verbas rescisórias + multa do FGTS.</td>
+            </tr>
+            <tr>
+                <td>Procedimento disciplinar sem ampla defesa</td>
+                <td>Workflow obrigatório: notificação → prazo para defesa → decisão fundamentada → ciência; registrar todos os passos.</td>
+                <td>Nulidade do procedimento; reversão da penalidade; dano moral por cerceamento de defesa.</td>
+            </tr>
+            <tr>
+                <td>Ausência de registro de ocorrências</td>
+                <td>Integrar módulo de regimento com histórico de advertências/suspensões por empregado; gerar relatórios de reincidência.</td>
+                <td>Impossibilidade de comprovar reincidência; justa causa revertida por falta de prova.</td>
+            </tr>
+            <tr>
+                <td>Regimento não atualizado com mudanças legais</td>
+                <td>Alerta automático quando nova lei/CCT impactar regras existentes; sugerir revisão anual obrigatória.</td>
+                <td>Aplicação de norma revogada; passivo por conduta baseada em regra inválida.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>6. INTEGRAÇÃO COM ESOCIAL E ROTINAS DE FOLHA</h2>
+    
+    <h3>6.1. Mapeamento para o eSocial</h3>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Evento eSocial</th>
+                <th>Campo Relacionado</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>S-2200 (Cadastramento Inicial)</strong></td>
+                <td>infoRegimeTrab</td>
+                <td>Vincular empregado ao regimento interno vigente na data de admissão.</td>
+            </tr>
+            <tr>
+                <td><strong>S-2206 (Alteração Contratual)</strong></td>
+                <td>infoAlteracao</td>
+                <td>Registrar atualização de regimento que impacte condições de trabalho.</td>
+            </tr>
+            <tr>
+                <td><strong>S-2299 (Desligamento)</strong></td>
+                <td>infoDeslig / causaDesligamento</td>
+                <td>Se justa causa por violação de regimento, informar código 09 e fundamentar com artigo do regimento.</td>
+            </tr>
+            <tr>
+                <td><strong>S-1200 (Remuneração)</strong></td>
+                <td>rubricas / descontos</td>
+                <td>Desconto por atraso (Art. 462, CLT) deve ter rubrica específica e fundamento no regimento.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>6.2. Rubricas Sugeridas para a Folha de Pagamento</h3>
+    <pre><code># Exemplo de configuração de rubricas no ERP
+rubricas_regimento = {
+    "DESC_ATRASO": {
+        "codigo": "0901",
+        "descricao": "Desconto por Atraso - Regimento Interno",
+        "tipo": "DESCONTO",
+        "natureza": "DESCONTO_LEGAL",
+        "incide_inss": False,
+        "incide_fgts": False,
+        "incide_irrf": False,
+        "base_calculo": "HORAS_ATRASO * VALOR_HORA",
+        "requer_fundamento_regimento": True
+    },
+    "DESC_FALTA_NAO_ABONADA": {
+        "codigo": "0902",
+        "descricao": "Desconto por Falta Não Abonada",
+        "tipo": "DESCONTO",
+        "natureza": "DESCONTO_LEGAL",
+        "incide_inss": False,
+        "incide_fgts": False,
+        "incide_irrf": False,
+        "base_calculo": "DIAS_FALTA * SALARIO_DIA",
+        "requer_fundamento_regimento": True
+    },
+    "BONUS_CONFORMIDADE": {
+        "codigo": "0301",
+        "descricao": "Bônus por Conformidade com Regimento",
+        "tipo": "PROVENTO",
+        "natureza": "INDENIZATORIO",
+        "incide_inss": False,
+        "incide_fgts": False,
+        "incide_irrf": True,
+        "vinculo_regra": "Opcional: premiar empregados sem infrações no período"
+    }
+}</code></pre>
+
+    <h2>7. BASE LEGAL CONSOLIDADA</h2>
+    <ul>
+        <li><strong>CLT (Art. 2º):</strong> Reconhece o poder diretivo do empregador para organizar e disciplinar a atividade laboral.</li>
+        <li><strong>CLT (Art. 482):</strong> Tipifica as faltas graves passíveis de dispensa por justa causa; violação de norma interna grave pode se enquadrar.</li>
+        <li><strong>CLT (Art. 462):</strong> Permite descontos por atrasos e faltas, desde que previstos em norma interna ou coletiva.</li>
+        <li><strong>CF/88 (Art. 5º, II):</strong> Princípio da legalidade: ninguém será obrigado a fazer ou deixar de fazer algo senão em virtude de lei.</li>
+        <li><strong>CF/88 (Art. 7º):</strong> Direitos fundamentais do trabalhador que não podem ser suprimidos por norma interna.</li>
+        <li><strong>CLT (Art. 611-A):</strong> Prevalência do negociado sobre o legislado: normas coletivas prevalecem sobre regimento interno.</li>
+        <li><strong>LGPD (Lei 13.709/2018):</strong> Monitoramento de recursos tecnológicos deve observar princípios de finalidade e transparência.</li>
+    </ul>
+
+    <h2>8. LINKS OFICIAIS PARA CONSULTA</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>CLT Consolidada</td>
+                <td>http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+            </tr>
+            <tr>
+                <td>Constituição Federal (Art. 5º e 7º)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm</td>
+            </tr>
+            <tr>
+                <td>Lei Geral de Proteção de Dados (LGPD)</td>
+                <td>http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709.htm</td>
+            </tr>
+            <tr>
+                <td>eSocial - Manual Técnico</td>
+                <td>https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+            </tr>
+            <tr>
+                <td>Ministério do Trabalho - Orientações sobre Poder Diretivo</td>
+                <td>https://www.gov.br/trabalho-e-emprego/pt-br</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>9. GLOSSÁRIO TÉCNICO</h2>
+    <dl>
+        <dt><strong>Regimento Interno:</strong></dt>
+        <dd>Conjunto de normas internas da empresa que regulam conduta, direitos e deveres no ambiente de trabalho, integrando o contrato de trabalho quando devidamente comunicado.</dd>
+        
+        <dt><strong>Poder Diretivo:</strong></dt>
+        <td>Prerrogativa do empregador de organizar, fiscalizar e disciplinar a prestação de serviços, nos limites da lei e do contrato (Art. 2º, CLT).</dd>
+        
+        <dt><strong>Justa Causa (Art. 482, CLT):</strong></dt>
+        <dd>Dispensa sem aviso prévio nem verbas rescisórias, aplicável em casos de falta grave; violação de norma interna grave pode configurar justa causa se devidamente fundamentada.</dd>
+        
+        <dt><strong>Gradação de Penalidades:</strong></dt>
+        <dd>Princípio de proporcionalidade que exige aplicação progressiva de sanções: advertência verbal → escrita → suspensão → justa causa.</dd>
+        
+        <dt><strong>Ampla Defesa e Contraditório:</strong></dt>
+        <dd>Direito constitucional do empregado de se manifestar antes da aplicação de penalidade grave; exigido para suspensões e justa causa.</dd>
+        
+        <dt><strong>Termo de Ciência:</strong></dt>
+        <dd>Documento assinado pelo empregado declarando que leu, compreendeu e concorda com o regimento interno; essencial para validade das normas.</dd>
+        
+        <dt><strong>Checker de Conformidade Legal:</strong></dt>
+        <dd>Funcionalidade do ERP que valida automaticamente se cláusulas do regimento contrariam legislação, jurisprudência ou normas coletivas.</dd>
+        
+        <dt><strong>Rubrica 0901/0902 (eSocial):</strong></dt>
+        <dd>Códigos sugeridos para descontos por atraso e falta não abonada, com fundamento em norma interna, na tabela de rubricas do eSocial.</dd>
+    </dl>
+
+    <h2>10. SÍNTESE OPERACIONAL PARA ESCRITÓRIOS DE CONTABILIDADE E ERP SAAS</h2>
+    <p>O Regimento Interno é uma ferramenta estratégica de governança trabalhista, mas exige rigor técnico para evitar nulidades e passivos. Erros comuns incluem: <strong>cláusulas que contrariam a lei</strong>, <strong>aplicação de penalidades sem procedimento regular</strong> e <strong>falta de ciência formal dos empregados</strong>.</p>
+    
+    <p><strong>Para o ERP SaaS, recomenda-se:</strong></p>
+    <ol>
+        <li><strong>Checker de conformidade legal:</strong> Validar automaticamente cláusulas contra base de legislação e jurisprudência ao salvar o regimento.</li>
+        <li><strong>Workflow de ciência obrigatória:</strong> Exigir termo de ciência assinado (digital ou upload) antes de permitir aplicação de penalidades.</li>
+        <li><strong>Gradação automática de penalidades:</strong> Motor que sugere penalidade com base no nível da infração e histórico de reincidência do empregado.</li>
+        <li><strong>Integração com Departamento Pessoal:</strong> Vincular ocorrências de advertência/suspensão ao histórico do empregado; gerar relatórios de conformidade.</li>
+        <li><strong>Notificação de atualizações:</strong> Alertar empregados sobre mudanças no regimento com confirmação de leitura e novo termo de ciência.</li>
+        <li><strong>eSocial automatizado:</strong> Mapear rubricas de desconto por atraso/falta e fundamentar justa causa com artigo do regimento no evento S-2299.</li>
+        <li><strong>Arquivamento com auditoria:</strong> Manter versões do regimento e termos de ciência com hash de integridade, log de acesso e certificação de não-repúdio.</li>
+        <li><strong>Revisão anual obrigatória:</strong> Alertar RH/jurídico para revisão do regimento diante de mudanças legais ou coletivas.</li>
+    </ol>
+
+    <h2>11. CONCLUSÃO</h2>
+    <p>A gestão do Regimento Interno exige equilíbrio entre o poder diretivo do empregador e os direitos fundamentais do trabalhador. Quando bem estruturado, comunicado e aplicado com observância do devido processo legal, o regimento é instrumento de organização, prevenção de conflitos e segurança jurídica.</p>
+    
+    <p><strong>Recomendação final:</strong> Para o seu ERP SaaS Contábil, a implementação de um módulo de Regimento Interno com validação de conformidade legal, fluxo de ciência digital, motor de gradação de penalidades e integração com eSocial é um diferencial competitivo que reduz passivos trabalhistas, fideliza o cliente e posiciona o escritório como referência em compliance trabalhista.</p>
+    
+    <blockquote>
+        <p><strong>Nota do Especialista:</strong> Mais de 40% das reversões de justa causa em tribunais decorrem de vícios no procedimento disciplinar ou na fundamentação em norma interna inválida. Seu ERP deve tratar o Regimento Interno como <strong>documento vivo e auditável</strong>, com versionamento, checker de legalidade e trilha de aplicação de penalidades, sob pena de expor o cliente a riscos jurídicos evitáveis.</p>
+    </blockquote>
+
+
+</div>
+
+{% endblock titudos %}

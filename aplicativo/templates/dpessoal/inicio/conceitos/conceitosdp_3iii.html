@@ -1,0 +1,271 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_3iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<p>
+			Descanso Semanal Remunerado (DSR/RSR)</p>
+		<h2>
+			4. Tratamento no eSocial (Layout S-1.3) e Tabela 03</h2>
+		<p>
+			A correta parametriza&ccedil;&atilde;o das rubricas de DSR na Tabela 03 do eSocial (Anexo I) &eacute; vital para o cruzamento autom&aacute;tico da DCTFWeb.</p>
+		<table border="1" cellpadding="8" cellspacing="0">
+			<tbody>
+				<tr>
+					<th>
+						C&oacute;digo Tabela 03</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Natureza e Aplica&ccedil;&atilde;o no ERP</th>
+				</tr>
+				<tr>
+					<td>
+						<strong>1002</strong></td>
+					<td>
+						Descanso semanal remunerado - DSR</td>
+					<td>
+						Usado para o DSR calculado sobre vari&aacute;veis (HE, Comiss&otilde;es, Adic. Noturno). Incid&ecirc;ncia plena de INSS, FGTS e IRRF.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>9210</strong></td>
+					<td>
+						DSR s/faltas e atrasos</td>
+					<td>
+						Desconto global do DSR quando o empregado perde o direito na semana (usado para horistas).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>9211</strong></td>
+					<td>
+						DSR sobre faltas</td>
+					<td>
+						Desconto espec&iacute;fico do DSR em caso de falta injustificada.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>9212</strong></td>
+					<td>
+						DSR sobre atrasos</td>
+					<td>
+						Desconto do DSR proporcional a atrasos que descaracterizaram a jornada integral da semana.</td>
+				</tr>
+			</tbody>
+		</table>
+		<blockquote>
+			<strong>Alerta de Compliance (DCTFWeb):</strong> O eSocial exige que o DSR (c&oacute;digo 1002) seja lan&ccedil;ado na mesma compet&ecirc;ncia das vari&aacute;veis que o originaram. Se o ERP calcular o DSR de dezembro e lan&ccedil;ar em janeiro, gerar&aacute; diverg&ecirc;ncia de base de c&aacute;lculo de INSS e FGTS, resultando em autua&ccedil;&atilde;o imediata na DCTFWeb.</blockquote>
+		<p>
+			&nbsp;</p>
+		<h2>
+			10. Checklist de Conformidade para ERP/Compliance</h2>
+		<table border="0" cellpadding="0" cellspacing="0" style="width: 1000px;" width="1002">
+			<colgroup>
+				<col span="3" />
+			</colgroup>
+			<tbody>
+				<tr height="19">
+					<td height="19" style="height: 19px; width: 333px;">
+						Ponto de Verifica&ccedil;&atilde;o</td>
+					<td style="width: 333px;">
+						A&ccedil;&atilde;o Preventiva</td>
+					<td style="width: 333px;">
+						Risco de N&atilde;o Conformidade</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height: 38px; width: 333px;">
+						Faltas injustificadas n&atilde;o descontando RSR</td>
+					<td style="width: 333px;">
+						Implementar valida&ccedil;&atilde;o autom&aacute;tica: faltas injustificadas reduzem proporcionalmente o RSR</td>
+					<td style="width: 333px;">
+						Pagamento indevido de RSR integral + glosa em fiscaliza&ccedil;&atilde;o</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height: 38px; width: 333px;">
+						Faltas justificadas descontando RSR</td>
+					<td style="width: 333px;">
+						Cadastrar motivos do Art. 473 como &quot;n&atilde;o redutores de RSR&quot; no sistema</td>
+					<td style="width: 333px;">
+						Reclama&ccedil;&atilde;o trabalhista com condena&ccedil;&atilde;o em diferen&ccedil;as + danos morais</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height: 38px; width: 333px;">
+						Trabalho aos domingos sem escala de revezamento</td>
+					<td style="width: 333px;">
+						Exigir upload de acordo coletivo autorizando trabalho dominical</td>
+					<td style="width: 333px;">
+						Pagamento em dobro dos domingos trabalhados + multa administrativa</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height: 38px; width: 333px;">
+						RSR n&atilde;o integrado ao c&aacute;lculo de horas extras</td>
+					<td style="width: 333px;">
+						Configurar m&oacute;dulo de folha para aplicar S&uacute;mula 172/TST automaticamente</td>
+					<td style="width: 333px;">
+						Passivo retroativo com reflexos em f&eacute;rias, 13&ordm; e FGTS</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height: 38px; width: 333px;">
+						Convers&atilde;o de RSR em pagamento</td>
+					<td style="width: 333px;">
+						Bloquear op&ccedil;&atilde;o de &quot;venda de descanso&quot; no sistema de gest&atilde;o</td>
+					<td style="width: 333px;">
+						Nulidade da cl&aacute;usula + pagamento do dia como extra + san&ccedil;&otilde;es do MTE</td>
+				</tr>
+				<tr height="19">
+					<td height="19" style="height: 19px; width: 333px;">
+						Ponto de Verifica&ccedil;&atilde;o</td>
+					<td style="width: 333px;">
+						A&ccedil;&atilde;o Preventiva no Sistema</td>
+					<td style="width: 333px;">
+						Risco de N&atilde;o Conformidade</td>
+				</tr>
+				<tr height="58">
+					<td height="58" style="height: 58px; width: 333px;">
+						Perda do RSR n&atilde;o aplicada por faltas</td>
+					<td style="width: 333px;">
+						Implementar Motor 1: calcular automaticamente a perda progressiva (1/6 por falta) sempre que houver faltas injustificadas na semana.</td>
+					<td style="width: 333px;">
+						Pagamento indevido de RSR; autua&ccedil;&atilde;o do MTE; passivo trabalhista.</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height: 38px; width: 333px;">
+						Faltas justificadas descontando o RSR</td>
+					<td style="width: 333px;">
+						Cadastrar motivos do Art. 473 da CLT como &quot;n&atilde;o redutores de RSR&quot;.</td>
+					<td style="width: 333px;">
+						Desconto ilegal; a&ccedil;&atilde;o trabalhista por devolu&ccedil;&atilde;o em dobro.</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height: 38px; width: 333px;">
+						DSR sobre HE/comiss&otilde;es omitido</td>
+					<td style="width: 333px;">
+						Implementar Motor 2: calcular DSR sobre todas as verbas vari&aacute;veis (S&uacute;mula 27 TST).</td>
+					<td style="width: 333px;">
+						Passivo oculto massivo; condena&ccedil;&atilde;o em reclamat&oacute;rias trabalhistas.</td>
+				</tr>
+				<tr height="58">
+					<td height="58" style="height: 58px; width: 333px;">
+						DSR em dobro n&atilde;o calculado</td>
+					<td style="width: 333px;">
+						Implementar Motor 3: se empregado trabalhou no domingo/feriado sem folga, gerar rubrica &quot;DSR_EM_DOBRO&quot;.</td>
+					<td style="width: 333px;">
+						Viola&ccedil;&atilde;o da S&uacute;mula 146 TST; pagamento simples quando deveria ser em dobro.</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height: 38px; width: 333px;">
+						Empregado trabalhando 8+ dias seguidos</td>
+					<td style="width: 333px;">
+						Alerta sist&ecirc;mico: bloquear marca&ccedil;&atilde;o de ponto que viole o princ&iacute;pio da semanabilidade.</td>
+					<td style="width: 333px;">
+						Multa administrativa; risco de acidente de trabalho por fadiga.</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height: 38px; width: 333px;">
+						DSR sobre pr&ecirc;mios (Art. 457, &sect;4&ordm; CLT)</td>
+					<td style="width: 333px;">
+						Trava: se rubrica for &quot;PR&Ecirc;MIO&quot;, n&atilde;o calcular DSR (natureza indenizat&oacute;ria).</td>
+					<td style="width: 333px;">
+						Recolhimento indevido de encargos sobre verba n&atilde;o salarial.</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height: 38px; width: 333px;">
+						Feriados municipais n&atilde;o considerados</td>
+					<td style="width: 333px;">
+						Cadastrar calend&aacute;rio de feriados por munic&iacute;pio (base territorial da filial).</td>
+					<td style="width: 333px;">
+						DSR calculado a menor; autua&ccedil;&atilde;o do MTE.</td>
+				</tr>
+				<tr height="38">
+					<td height="38" style="height: 38px; width: 333px;">
+						Divisor fixo (sempre 26/4)</td>
+					<td style="width: 333px;">
+						Consultar calend&aacute;rio real do m&ecirc;s; contar domingos e feriados dinamicamente.</td>
+					<td style="width: 333px;">
+						Erros de centavos acumulados; diverg&ecirc;ncia na DCTFWeb.</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			d</p>
+		<h2>
+			7. Fluxograma Decis&oacute;rio: Processamento do RSR/DSR&nbsp;</h2>
+		<pre>
+<code>IN&Iacute;CIO: Fechamento da Folha de Pagamento
+│
+├─► MOTOR 1: Verificar Faltas Injustificadas na Semana
+│   │
+│   ├─► Contar faltas injustificadas (excluir Art. 473 CLT)
+│   ├─► Calcular perda progressiva (1/6 do RSR por falta)
+│   ├─► Gerar rubrica &quot;DESCONTO_RSR&quot; (se houver perda)
+│   └─► Atualizar RSR l&iacute;quido do empregado
+│
+├─► MOTOR 2: Verificar Verbas Vari&aacute;veis no M&ecirc;s
+│   │
+│   ├─► Identificar: HE, comiss&otilde;es, adicionais, DSR sobre HE
+│   ├─► Excluir: pr&ecirc;mios, PLR, ajuda de custo (indenizat&oacute;rias)
+│   ├─► Para cada verba vari&aacute;vel:
+│   │   ├─► Calcular: (Valor / Dias &Uacute;teis) &times; Domingos/Feriados
+│   │   └─► Gerar rubrica &quot;DSR_SOBRE_[VERBA]&quot;
+│   └─► Consolidar total de DSR adicional
+│
+├─► MOTOR 3: Verificar Trabalho em Descanso
+│   │
+│   ├─► Empregado trabalhou em domingo/feriado?
+│   │   ├─► SIM &rarr; Houve folga compensat&oacute;ria?
+│   │   │   ├─► SIM &rarr; N&atilde;o calcular DSR em dobro (apenas HE 100%)
+│   │   │   └─► N&Atilde;O &rarr; Calcular DSR em dobro (S&uacute;mula 146 TST)
+│   │   │       └─► Gerar rubrica &quot;DSR_EM_DOBRO&quot;
+│   │   └─► N&Atilde;O &rarr; Prosseguir
+│
+├─► Validar Princ&iacute;pios do RSR:
+│   │
+│   ├─► Semanabilidade: empregado trabalhou 8+ dias seguidos?
+│   │   ├─► SIM &rarr; Alerta cr&iacute;tico; exigir folga imediata
+│   │   └─► N&Atilde;O &rarr; Prosseguir
+│   │
+│   ├─► Dominicabilidade: domingos trabalhados est&atilde;o com adicional 100%?
+│   │   ├─► SIM &rarr; Conforme
+│   │   └─► N&Atilde;O &rarr; Alerta; verificar CCT
+│   │
+│   └─► Inconversibilidade: h&aacute; trabalho em descanso sem folga nem pagamento em dobro?
+│       ├─► SIM &rarr; Alerta cr&iacute;tico; gerar DSR em dobro
+│       └─► N&Atilde;O &rarr; Prosseguir
+│
+├─► Consolidar Rubricas na Folha:
+│   │
+│   ├─► Rubrica &quot;SALARIO_BASE&quot; (j&aacute; inclui RSR base)
+│   ├─► Rubrica &quot;DESCONTO_RSR&quot; (se houver perda por faltas)
+│   ├─► Rubrica &quot;DSR_SOBRE_HE&quot; (se houver HE)
+│   ├─► Rubrica &quot;DSR_SOBRE_COMISSAO&quot; (se houver comiss&otilde;es)
+│   ├─► Rubrica &quot;DSR_EM_DOBRO&quot; (se trabalhou no descanso)
+│   └─► Todas incidem INSS, FGTS, IRRF, F&eacute;rias, 13&ordm;
+│
+└─► Transmitir ao eSocial (S-1200):
+    ├─► Informar cada rubrica de DSR separadamente
+    ├─► Validar consist&ecirc;ncia com a DCTFWeb
+    └─► Arquivar mem&oacute;ria de c&aacute;lculo para auditoria
+    │
+    └─► FIM: Folha fechada com RSR/DSR correto</code></pre>
+		<p>
+			&nbsp;</p>
+		<p>
+			sdfsdfsdf</p>
+	</body>
+</html>
+
+</div>
+
+{% endblock titudos %}

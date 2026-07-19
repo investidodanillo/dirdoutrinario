@@ -1,0 +1,404 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			CHECKLIST ADMISSIONAL</h1>
+		<p>
+			<strong>Documento de Orienta&ccedil;&atilde;o ao Empregador / RH da Empresa</strong><br />
+			<em>Elaborado pela Entidade T&eacute;cnica Multidisciplinar de DP | Conformidade eSocial (Layout S-1.3) e Legisla&ccedil;&atilde;o 2026</em></p>
+		<hr />
+		<h2>
+			⚠️ ALERTA CR&Iacute;TICO DE COMPLIANCE (eSocial)</h2>
+		<p>
+			<strong>Aten&ccedil;&atilde;o:</strong> O Governo Federal exige, atrav&eacute;s do eSocial, que o registro do trabalhador seja transmitido at&eacute; o <strong>DIA ANTERIOR</strong> ao in&iacute;cio das atividades. A falta de documenta&ccedil;&atilde;o no prazo gera multas autom&aacute;ticas do Minist&eacute;rio do Trabalho, trava o FGTS Digital e configura a infra&ccedil;&atilde;o grav&iacute;ssima de &quot;manuten&ccedil;&atilde;o de empregado sem registro&quot;.</p>
+		<p>
+			<strong>A&ccedil;&atilde;o Requerida:</strong> Solicite ao candidato a entrega de 100% destes documentos com, no m&iacute;nimo, <strong>2 dias &uacute;teis de anteced&ecirc;ncia</strong> da data de in&iacute;cio.</p>
+		<hr />
+		<h2>
+			1. DADOS PESSOAIS E CADASTRAIS DO TRABALHADOR</h2>
+		<table border="1" cellpadding="5" cellspacing="0" width="100%">
+			<tbody>
+				<tr>
+					<th width="5%">
+						Coletar</th>
+					<th width="35%">
+						Documento / Informa&ccedil;&atilde;o</th>
+					<th width="60%">
+						Observa&ccedil;&otilde;es T&eacute;cnicas e Valida&ccedil;&atilde;o</th>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>CPF</strong></td>
+					<td>
+						&Eacute; o identificador universal no eSocial e FGTS Digital. Verificar se a situa&ccedil;&atilde;o cadastral na Receita Federal est&aacute; &quot;REGULAR&quot;.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>RG ou CNH</strong> (C&oacute;pia)</td>
+					<td>
+						Documento deve estar dentro da validade. Se estrangeiro, exigir RNM (Registro Nacional Migrat&oacute;rio) ou Protocolo da PF.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Certid&atilde;o de Nascimento ou Casamento</strong></td>
+					<td>
+						Recomendado que seja atualizada. Necess&aacute;ria para valida&ccedil;&atilde;o de nome civil e filia&ccedil;&atilde;o no eSocial.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Comprovante de Resid&ecirc;ncia</strong></td>
+					<td>
+						Atualizado (&uacute;ltimos 3 meses). Com CEP correto para valida&ccedil;&atilde;o de endere&ccedil;o no sistema.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Certificado de Reservista</strong></td>
+					<td>
+						Obrigat&oacute;rio para homens brasileiros maiores de 18 anos (at&eacute; 45 anos).</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>CTPS Digital</strong></td>
+					<td>
+						<strong>N&Atilde;O EXIJA A CARTEIRA F&Iacute;SICA.</strong> A Lei da Liberdade Econ&ocirc;mica e o eSocial tornaram a CTPS Digital obrigat&oacute;ria. O escrit&oacute;rio consultar&aacute; o v&iacute;nculo pelo CPF.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Comprovante de Escolaridade</strong></td>
+					<td>
+						Exigido apenas se houver previs&atilde;o em Conven&ccedil;&atilde;o Coletiva (CCT) ou para cargos que demandem registro em conselho de classe (ex: CREA, OAB, COREN).</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			2. DEPENDENTES (Para IRRF e Sal&aacute;rio-Fam&iacute;lia)</h2>
+		<p>
+			<strong>Regra da Receita Federal:</strong> O CPF &eacute; obrigat&oacute;rio para <strong>TODOS</strong> os dependentes, independentemente da idade (inclusive rec&eacute;m-nascidos).</p>
+		<table border="1" cellpadding="5" cellspacing="0" width="100%">
+			<tbody>
+				<tr>
+					<th width="5%">
+						Coletar</th>
+					<th width="35%">
+						Documento / Informa&ccedil;&atilde;o</th>
+					<th width="60%">
+						Observa&ccedil;&otilde;es T&eacute;cnicas</th>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>CPF de todos os dependentes</strong></td>
+					<td>
+						Item obrigat&oacute;rio. Sem CPF, o sistema do eSocial rejeita o desconto de IRRF e o pedido de Sal&aacute;rio-Fam&iacute;lia.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Certid&atilde;o de Nascimento dos filhos</strong></td>
+					<td>
+						Para comprova&ccedil;&atilde;o de parentesco e idade limite (21 anos, ou 24 se universit&aacute;rio).</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Declara&ccedil;&atilde;o de Escolaridade</strong></td>
+					<td>
+						Obrigat&oacute;ria para filhos de 6 a 14 anos (para fins de Sal&aacute;rio-Fam&iacute;lia).</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Laudo de Invalidez</strong></td>
+					<td>
+						Se houver filho inv&aacute;lido de qualquer idade, para manuten&ccedil;&atilde;o do Sal&aacute;rio-Fam&iacute;lia.</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			3. BENEF&Iacute;CIOS E DADOS FINANCEIROS</h2>
+		<table border="1" cellpadding="5" cellspacing="0" width="100%">
+			<tbody>
+				<tr>
+					<th width="5%">
+						Coletar</th>
+					<th width="35%">
+						Documento / Informa&ccedil;&atilde;o</th>
+					<th width="60%">
+						Observa&ccedil;&otilde;es T&eacute;cnicas</th>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Optante de Vale-Transporte</strong></td>
+					<td>
+						Declara&ccedil;&atilde;o formal informando: ( ) Sim ( ) N&atilde;o. Se SIM, detalhar trajeto (linhas, modais) e valor mensal estimado. Define o desconto legal de at&eacute; 6%.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Dados Banc&aacute;rios / Chave Pix</strong></td>
+					<td>
+						Conta deve ser de <strong>titularidade exclusiva do trabalhador</strong>. Banco, Ag&ecirc;ncia, Conta e Tipo (Corrente/Poupan&ccedil;a) ou Chave Pix vinculada ao CPF.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Optante de Plano de Sa&uacute;de/Odonto</strong></td>
+					<td>
+						Se a empresa oferece, colher a ades&atilde;o e os dados dos dependentes que ser&atilde;o inclu&iacute;dos na ap&oacute;lice.</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			4. SA&Uacute;DE E SEGURAN&Ccedil;A DO TRABALHO (SST) - BLOQUEANTE</h2>
+		<table border="1" cellpadding="5" cellspacing="0" width="100%">
+			<tbody>
+				<tr>
+					<th width="5%">
+						Coletar</th>
+					<th width="35%">
+						Documento / Informa&ccedil;&atilde;o</th>
+					<th width="60%">
+						Observa&ccedil;&otilde;es T&eacute;cnicas e Valida&ccedil;&atilde;o</th>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>ASO Admissional (Atestado de Sa&uacute;de Ocupacional)</strong></td>
+					<td>
+						<strong>BLOQUEANTE:</strong> O ASO deve ter a conclus&atilde;o <strong>&quot;APTO&quot;</strong> e data <strong>IMPRETERIVELMENTE ANTERIOR</strong> ao in&iacute;cio das atividades. O trabalhador n&atilde;o pode pisar na empresa sem o ASO. O escrit&oacute;rio enviar&aacute; este documento ao eSocial (Evento S-2220).</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Exame Toxicol&oacute;gico</strong></td>
+					<td>
+						Obrigat&oacute;rio para Motoristas Profissionais Empregados (CNH C, D, E). Deve ser enviado ao eSocial (Evento S-2221).</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			5. PAR&Acirc;METROS CONTRATUAIS (Preenchimento Exclusivo da Empresa/RH)</h2>
+		<p>
+			<em>Estas informa&ccedil;&otilde;es devem ser fornecidas pela empresa ao escrit&oacute;rio cont&aacute;bil no momento da solicita&ccedil;&atilde;o da admiss&atilde;o.</em></p>
+		<table border="1" cellpadding="5" cellspacing="0" width="100%">
+			<tbody>
+				<tr>
+					<th width="5%">
+						Info</th>
+					<th width="35%">
+						Campo Contratual (eSocial)</th>
+					<th width="60%">
+						Diretrizes de Preenchimento</th>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Cargo e CBO</strong></td>
+					<td>
+						Informar a descri&ccedil;&atilde;o do cargo e o c&oacute;digo CBO (6 d&iacute;gitos). <strong>Aten&ccedil;&atilde;o:</strong> O sal&aacute;rio deve respeitar o Piso Salarial da Conven&ccedil;&atilde;o Coletiva (CCT) para este CBO.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Data de Admiss&atilde;o (dtAdm)</strong></td>
+					<td>
+						Data do primeiro dia de trabalho. Lembre-se: O eSocial deve ser transmitido at&eacute; o dia anterior a esta data.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Sal&aacute;rio Base</strong></td>
+					<td>
+						Valor e Unidade (Por M&ecirc;s, Por Hora, Por Tarefa). Verificar se a CCT exige adicional de fun&ccedil;&atilde;o ou quebra de caixa.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Jornada de Trabalho</strong></td>
+					<td>
+						Hor&aacute;rio de entrada, intervalo intrajornada, hor&aacute;rio de sa&iacute;da e dias da semana. Define o c&aacute;lculo de horas extras, adicional noturno e DSR.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Tipo de Contrato</strong></td>
+					<td>
+						Indeterminado, Experi&ecirc;ncia (m&aacute;x. 90 dias), Tempo Determinado, Aprendiz, Intermitente. Cada tipo possui regras de rescis&atilde;o e FGTS espec&iacute;ficas.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Adicionais (SST)</strong></td>
+					<td>
+						Se o cargo gera Insalubridade (10, 20 ou 40%) ou Periculosidade (30%), a empresa deve fornecer o Laudo T&eacute;cnico (LTCAT) vinculado ao estabelecimento no eSocial.</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			6. TERMOS LEGAIS, LGPD E ASSINATURAS</h2>
+		<table border="1" cellpadding="5" cellspacing="0" width="100%">
+			<tbody>
+				<tr>
+					<th width="5%">
+						Coletar</th>
+					<th width="35%">
+						Documento / Informa&ccedil;&atilde;o</th>
+					<th width="60%">
+						Observa&ccedil;&otilde;es T&eacute;cnicas</th>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Termo de Consentimento LGPD</strong></td>
+					<td>
+						Obrigat&oacute;rio. O trabalhador deve autorizar o tratamento de seus dados pessoais e sens&iacute;veis (sa&uacute;de) para fins trabalhistas e de envio ao eSocial.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Declara&ccedil;&atilde;o de Acumula&ccedil;&atilde;o de Cargos</strong></td>
+					<td>
+						O trabalhador deve declarar se possui outro v&iacute;nculo empregat&iacute;cio (para fins de teto de contribui&ccedil;&atilde;o do INSS e compatibilidade de hor&aacute;rios).</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Contrato de Trabalho Assinado</strong></td>
+					<td>
+						Contrato padr&atilde;o ou Termos espec&iacute;ficos (Experi&ecirc;ncia, Teletrabalho, Compensa&ccedil;&atilde;o de Horas, Banco de Horas). Assinatura digital (ICP-Brasil ou Gov.br) &eacute; recomendada.</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			7. SITUA&Ccedil;&Otilde;ES ESPECIAIS (Verificar Aplicabilidade)</h2>
+		<table border="1" cellpadding="5" cellspacing="0" width="100%">
+			<tbody>
+				<tr>
+					<th width="5%">
+						Coletar</th>
+					<th width="35%">
+						Documento / Informa&ccedil;&atilde;o</th>
+					<th width="60%">
+						Observa&ccedil;&otilde;es T&eacute;cnicas</th>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Trabalhador com Defici&ecirc;ncia (PCD)</strong></td>
+					<td>
+						Exigir Laudo M&eacute;dico detalhando o CID e o tipo de defici&ecirc;ncia, para fins de cumprimento da Cota Legal (Lei 8.213/91)</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Menor Aprendiz</strong></td>
+					<td>
+						Exigir comprovante de matr&iacute;cula e frequ&ecirc;ncia escolar. Validar se a idade est&aacute; entre 14 e 24 anos. O FGTS ser&aacute; de 2%.</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Trabalhador Estrangeiro</strong></td>
+					<td>
+						Exigir RNM (Carteira de Registro Nacional Migrat&oacute;rio) v&aacute;lido ou Protocolo de Solicita&ccedil;&atilde;o do PF com visto de trabalho permanente ou tempor&aacute;rio.<br />
+						&nbsp;</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<input type="checkbox" /></td>
+					<td>
+						<strong>Readmiss&atilde;o</strong></td>
+					<td>
+						Verificar se o trabalhador j&aacute; foi registrado na empresa anteriormente. O eSocial exige o c&oacute;digo de admiss&atilde;o correto e o tratamento de f&eacute;rias/13&ordm; n&atilde;o prescritos.</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			FLUXO DE RESPONSABILIDADE</h2>
+		<ol>
+			<li>
+				<strong>Empresa/RH:</strong> Coleta os documentos, valida a documenta&ccedil;&atilde;o e envia para o Escrit&oacute;rio de Contabilidade com, no m&iacute;nimo, 2 dias &uacute;teis de anteced&ecirc;ncia.</li>
+			<li>
+				<strong>Escrit&oacute;rio de Contabilidade:</strong> Realiza a Qualifica&ccedil;&atilde;o Cadastral (consulta CPF/Nome/Data de Nascimento na Receita Federal), parametriza o contrato no ERP, gera os eventos S-2190 (se necess&aacute;rio) e S-2200.</li>
+			<li>
+				<strong>Escrit&oacute;rio de Contabilidade:</strong> Transmite o evento ao eSocial e gera o Comprovante de Registro Trabalhista para ser entregue ao empregado.</li>
+			<li>
+				<strong>Empresa/RH:</strong> Integra o trabalhador, entrega EPIs, fornece treinamento de seguran&ccedil;a e inicia o controle de jornada.</li>
+		</ol>
+		<hr />
+		<p>
+			&nbsp;</p>
+		<p>
+			&nbsp;</p>
+		<p>
+			<strong>Nome do Candidato:</strong> _____________________________________________________________</p>
+		<p>
+			<strong>Data de In&iacute;cio Prevista:</strong> ___/___/______</p>
+		<p>
+			<strong>Respons&aacute;vel pela Coleta (Empresa):</strong> _____________________________________________</p>
+		<p>
+			<strong>Data de Envio ao Contador:</strong> ___/___/______</p>
+		<hr />
+		<p>
+			<em>&quot;A conformidade legal deve prevalecer sobre a conveni&ecirc;ncia operacional. O eSocial n&atilde;o aceita &#39;jeitinhos&#39;; a documenta&ccedil;&atilde;o pr&eacute;via &eacute; a barreira intranspon&iacute;vel que impede o erro humano antes que ele chegue &agrave; Receita Federal e ao Minist&eacute;rio do Trabalho.&quot;</em></p>
+
+
+</div>
+
+{% endblock titudos %}

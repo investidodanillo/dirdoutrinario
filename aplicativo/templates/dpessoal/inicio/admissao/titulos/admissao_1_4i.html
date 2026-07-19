@@ -1,0 +1,707 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_4i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_4ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_4iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_4iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+
+<div class="container">
+
+		<h1>
+			Lei do Aprendiz (Decreto n&ordm; 5.598/2005 + CLT Arts. 428 a 433)</h1>
+		<h4>
+			Cota Obrigat&oacute;ria, Contrato Especial, FGTS Reduzido e Motor de C&aacute;lculo para ERP SaaS</h4>
+		
+			<p>
+				A Lei do Aprendiz &eacute; uma das obriga&ccedil;&otilde;es mais fiscalizadas pelo Minist&eacute;rio do Trabalho e pelo MPT (Minist&eacute;rio P&uacute;blico do Trabalho). O n&atilde;o cumprimento da cota de 5% a 15% gera multas que podem ultrapassar R$ 50.000,00 por estabelecimento, al&eacute;m de TACs (Termos de Ajustamento de Conduta) milion&aacute;rios.</p>
+			<p>
+				Para um ERP SaaS, o desafio t&eacute;cnico &eacute; triplo:</p>
+			<ul>
+				<li>
+					(i) calcular automaticamente a cota obrigat&oacute;ria com base no CNAE e no total de empregados;</li>
+				<li>
+					(ii) controlar o prazo m&aacute;ximo de 2 anos e a faixa et&aacute;ria (14-24 anos, PCD sem limite); e</li>
+				<li>
+					(iii) aplicar o FGTS reduzido de 2% (ao inv&eacute;s de 8%) de forma segregada. Um erro na parametriza&ccedil;&atilde;o dessas regras exp&otilde;e o cliente a autua&ccedil;&otilde;es fiscais, trabalhistas e administrativas simult&acirc;neas.</li>
+			</ul>
+		
+		<h2>
+			1. Conceito e Base Legal</h2>
+		<h3>
+			1.1. O que &eacute; Aprendizagem?</h3>
+		<p>
+			A <strong>Aprendizagem</strong> &eacute; uma forma&ccedil;&atilde;o t&eacute;cnico-profissional met&oacute;dica, combinando ensino te&oacute;rico (em entidades qualificadas) com pr&aacute;tica profissional (na empresa contratante). &Eacute; regida pela <strong>CLT (Arts. 428 a 433)</strong>, pelo <strong>Decreto n&ordm; 5.598/2005</strong> e pela <strong>Lei n&ordm; 10.097/2000</strong> (Lei da Aprendizagem).</p>
+		<h3>
+			1.2. Fundamenta&ccedil;&atilde;o Legal Consolidada</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Norma</th>
+					<th>
+						Dispositivo</th>
+					<th>
+						Conte&uacute;do Principal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>CF/88</strong></td>
+					<td>
+						Art. 7&ordm;, XXIII</td>
+					<td>
+						Prote&ccedil;&atilde;o do mercado de trabalho do adolescente; proibi&ccedil;&atilde;o de trabalho noturno, perigoso ou insalubre a menores de 18 anos.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>CLT</strong></td>
+					<td>
+						Arts. 428 a 433</td>
+					<td>
+						Contrato de aprendizagem: requisitos, jornada, remunera&ccedil;&atilde;o, rescis&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Lei n&ordm; 10.097/2000</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Institui a obrigatoriedade de contrata&ccedil;&atilde;o de aprendizes (cota de 5% a 15%).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Decreto n&ordm; 5.598/2005</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Regulamenta a Lei da Aprendizagem; define entidades qualificadas e c&aacute;lculo da cota.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Portaria MTE n&ordm; 723/2012</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Aprova o CNAAP (Cadastro Nacional de Aprendizagem).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Decreto n&ordm; 11.086/2022</strong></td>
+					<td>
+						Texto integral</td>
+					<td>
+						Consolida regras do eSocial aplic&aacute;veis &agrave; aprendizagem.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. Requisitos do Aprendiz</h2>
+		<h3>
+			2.1. Faixa Et&aacute;ria e Exce&ccedil;&otilde;es</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Perfil</th>
+					<th>
+						Faixa Et&aacute;ria</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Aprendiz regular</strong></td>
+					<td>
+						<strong><span style="color:#b22222;">14 a 24 anos</span></strong></td>
+					<td>
+						Limite superior de 24 anos vale at&eacute; o t&eacute;rmino do contrato.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aprendiz com defici&ecirc;ncia (PCD)</strong></td>
+					<td>
+						<strong>Sem limite m&aacute;ximo</strong></td>
+					<td>
+						Deve ser comprovada a defici&ecirc;ncia (laudo m&eacute;dico + CID).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aprendiz em cumprimento de medida socioeducativa</strong></td>
+					<td>
+						Sem limite m&aacute;ximo</td>
+					<td>
+						Conforme ECA e Lei 12.594/2012 (SINASE).</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.2. Requisitos Cumulativos</h3>
+		<ul>
+			<li>
+				Estar matriculado e frequentando regularmente a escola (se n&atilde;o tiver conclu&iacute;do o ensino m&eacute;dio).</li>
+			<li>
+				Estar matriculado em programa de aprendizagem oferecido por entidade qualificada (Sistema S, escolas t&eacute;cnicas, entidades sem fins lucrativos).</li>
+			<li>
+				N&atilde;o ter sido contratado anteriormente como aprendiz (salvo exce&ccedil;&otilde;es espec&iacute;ficas).</li>
+			<li>
+				N&atilde;o exercer atividades noturnas, perigosas, insalubres ou penosas (se menor de 18 anos).</li>
+		</ul>
+		<h2>
+			3. Cota Obrigat&oacute;ria de Aprendizes</h2>
+		<h3>
+			3.1. A Regra dos 5% a 15%</h3>
+		<p>
+			Todo estabelecimento de qualquer natureza &eacute; obrigado a empregar e matricular aprendizes em n&uacute;mero equivalente a <strong>5% (m&iacute;nimo) e 15% (m&aacute;ximo)</strong> dos trabalhadores existentes em cada estabelecimento, cujas fun&ccedil;&otilde;es demandem forma&ccedil;&atilde;o profissional.</p>
+		<h3>
+			3.2. F&oacute;rmula de C&aacute;lculo da Cota</h3>
+		<pre>
+<code>Cota_Minima = CEIL(Total_Empregados &times; 0,05)
+Cota_Maxima = FLOOR(Total_Empregados &times; 0,15)
+
+Onde:
+- CEIL = arredonda para cima (garante o m&iacute;nimo legal)
+- FLOOR = arredonda para baixo (respeita o m&aacute;ximo legal)
+- Total_Empregados = todos os v&iacute;nculos CLT ativos no estabelecimento</code></pre>
+		<h3>
+			3.3. Exce&ccedil;&otilde;es &agrave; Obrigatoriedade</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Tipo de Estabelecimento</th>
+					<th>
+						Obrigado a Contratar?</th>
+					<th>
+						Base Legal</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Microempresa (ME)</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong> (facultativo)</td>
+					<td>
+						Art. 14-A, Decreto 5.598/2005</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empresa de Pequeno Porte (EPP)</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong> (facultativo)</td>
+					<td>
+						Art. 14-A, Decreto 5.598/2005</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Entidades sem fins lucrativos com objetivo de educa&ccedil;&atilde;o profissional</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						Art. 14-A, Decreto 5.598/2005</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Servi&ccedil;os Nacional de Aprendizagem (SENAI, SENAC, etc.)</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong> (para fun&ccedil;&otilde;es de instrutor)</td>
+					<td>
+						Art. 14-A, Decreto 5.598/2005</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empresas com fun&ccedil;&otilde;es que exigem habita&ccedil;&atilde;o profissional t&eacute;cnica</strong></td>
+					<td>
+						<strong>N&Atilde;O</strong> (para essas fun&ccedil;&otilde;es espec&iacute;ficas)</td>
+					<td>
+						Art. 10, &sect;1&ordm;, Decreto 5.598/2005</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			4. Entidades Qualificadas em Forma&ccedil;&atilde;o T&eacute;cnico-Profissional</h2>
+		<p>
+			O aprendiz deve estar matriculado em uma das seguintes entidades:</p>
+		<ul>
+			<li>
+				<strong>Servi&ccedil;os Nacionais de Aprendizagem:</strong> SENAI, SENAC, SENAR, SENAT, SESCOOP.</li>
+			<li>
+				<strong>Escolas T&eacute;cnicas de Educa&ccedil;&atilde;o:</strong> institutos federais, escolas t&eacute;cnicas estaduais e municipais.</li>
+			<li>
+				<strong>Entidades sem fins lucrativos:</strong> inscritas no CNAAP (Cadastro Nacional de Aprendizagem) e registradas no CMDCA (Conselho Municipal dos Direitos da Crian&ccedil;a e do Adolescente).</li>
+			<li>
+				<strong>Entidades de pr&aacute;tica desportiva:</strong> filiadas ao Sistema Nacional do Desporto.</li>
+		</ul>
+		<h2>
+			5. Contrato de Aprendizagem: Caracter&iacute;sticas Especiais</h2>
+		<h3>
+			5.1. Comparativo: Aprendiz vs. Empregado CLT Regular</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Aspecto</th>
+					<th>
+						Aprendiz</th>
+					<th>
+						Empregado CLT Regular</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Tipo de contrato</strong></td>
+					<td>
+						Prazo determinado (especial)</td>
+					<td>
+						Prazo indeterminado (regra geral)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dura&ccedil;&atilde;o m&aacute;xima</strong></td>
+					<td>
+						<strong>2 anos</strong></td>
+					<td>
+						Sem limite</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS</strong></td>
+					<td>
+						<strong>2%</strong> (reduzido)</td>
+					<td>
+						8%</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Multa rescis&oacute;ria FGTS</strong></td>
+					<td>
+						<strong>N&Atilde;O INCIDE</strong> (salvo rescis&atilde;o antecipada sem justa causa)</td>
+					<td>
+						40% sobre o saldo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aviso pr&eacute;vio</strong></td>
+					<td>
+						N&Atilde;O h&aacute; (contrato por prazo determinado)</td>
+					<td>
+						30 a 90 dias</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Horas extras</strong></td>
+					<td>
+						<strong>VEDADAS</strong></td>
+					<td>
+						Permitidas (at&eacute; 2h/dia)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Banco de horas / compensa&ccedil;&atilde;o</strong></td>
+					<td>
+						<strong>VEDADOS</strong></td>
+					<td>
+						Permitidos</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Remunera&ccedil;&atilde;o</strong></td>
+					<td>
+						Sal&aacute;rio m&iacute;nimo hora (ou piso da categoria)</td>
+					<td>
+						Sal&aacute;rio mensal ou hora</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias</strong></td>
+					<td>
+						Preferencialmente coincidentes com f&eacute;rias escolares</td>
+					<td>
+						Qualquer per&iacute;odo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>13&ordm; sal&aacute;rio</strong></td>
+					<td>
+						Direito garantido</td>
+					<td>
+						Direito garantido</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Seguro-desemprego</strong></td>
+					<td>
+						N&Atilde;O tem direito (salvo exce&ccedil;&otilde;es)</td>
+					<td>
+						Direito garantido</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.2. Jornada de Trabalho</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Situa&ccedil;&atilde;o</th>
+					<th>
+						Jornada M&aacute;xima</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Aprendiz que N&Atilde;O concluiu o ensino fundamental</strong></td>
+					<td>
+						<strong>6 horas di&aacute;rias</strong></td>
+					<td>
+						Vedada prorroga&ccedil;&atilde;o e compensa&ccedil;&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aprendiz que J&Aacute; concluiu o ensino fundamental</strong></td>
+					<td>
+						<strong>8 horas di&aacute;rias</strong></td>
+					<td>
+						Inclui horas de aprendizagem te&oacute;rica. Vedada prorroga&ccedil;&atilde;o.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.3. Atividades Proibidas para Menores de 18 Anos</h3>
+		<ul>
+			<li>
+				<strong>Trabalho noturno:</strong> entre 22h de um dia e 5h do dia seguinte.</li>
+			<li>
+				<strong>Atividades perigosas:</strong> explosivos, inflam&aacute;veis, energia el&eacute;trica (NR-10, NR-35, etc.).</li>
+			<li>
+				<strong>Atividades insalubres:</strong> exposi&ccedil;&atilde;o a agentes qu&iacute;micos, biol&oacute;gicos, f&iacute;sicos acima dos limites de toler&acirc;ncia.</li>
+			<li>
+				<strong>Atividades penosas:</strong> conforme lista do MTE.</li>
+		</ul>
+		<h2>
+			6. Remunera&ccedil;&atilde;o e Direitos do Aprendiz</h2>
+		<h3>
+			6.1. C&aacute;lculo do Sal&aacute;rio-Hora</h3>
+		<pre>
+<code>Sal&aacute;rio_Hora_Aprendiz = Sal&aacute;rio_M&iacute;nimo_Vigente / 220 horas
+
+Exemplo (SM 2026 = R$ 1.550,00):
+Sal&aacute;rio_Hora = 1.550 / 220 = R$ 7,045454... &asymp; R$ 7,05/hora
+
+Sal&aacute;rio Mensal (jornada 6h/dia &times; 30 dias) = R$ 7,05 &times; 180h = R$ 1.269,00
+Sal&aacute;rio Mensal (jornada 8h/dia &times; 30 dias) = R$ 7,05 &times; 220h = R$ 1.551,00</code></pre>
+		<h3>
+			6.2. Direitos Trabalhistas e Previdenci&aacute;rios</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Direito</th>
+					<th>
+						Incid&ecirc;ncia</th>
+					<th>
+						Observa&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>INSS (parte empregado)</strong></td>
+					<td>
+						7,5% a 14% (tabela progressiva 2026)</td>
+					<td>
+						Retido na fonte.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>INSS (parte patronal)</strong></td>
+					<td>
+						20% + RAT + Terceiros</td>
+					<td>
+						Recolhido pela empresa.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>FGTS</strong></td>
+					<td>
+						<strong>2%</strong> (reduzido)</td>
+					<td>
+						Art. 428, &sect;6&ordm;, CLT. Recolhimento mensal obrigat&oacute;rio.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>F&eacute;rias + 1/3</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Preferencialmente coincidentes com f&eacute;rias escolares.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>13&ordm; sal&aacute;rio</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Proporcional aos meses trabalhados.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>DSR</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Remunerado e j&aacute; embutido no sal&aacute;rio.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Vale-transporte</strong></td>
+					<td>
+						Sim</td>
+					<td>
+						Desconto de at&eacute; 6% do sal&aacute;rio.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>IRRF</strong></td>
+					<td>
+						Conforme tabela 2026</td>
+					<td>
+						Com redutor Lei 15.270/2025.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Horas extras</strong></td>
+					<td>
+						<strong>VEDADAS</strong></td>
+					<td>
+						Qualquer HE gera nulidade e passivo.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Adicional noturno</strong></td>
+					<td>
+						<strong>VEDADO</strong></td>
+					<td>
+						Menor de 18 anos n&atilde;o pode trabalhar &agrave; noite.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			7. Extin&ccedil;&atilde;o e Rescis&atilde;o do Contrato de Aprendizagem</h2>
+		<h3>
+			7.1. Hip&oacute;teses de T&eacute;rmino Antecipado (Art. 433, CLT)</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Hip&oacute;tese</th>
+					<th>
+						Verbas Rescis&oacute;rias</th>
+					<th>
+						Multa FGTS 40%</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>T&eacute;rmino normal do prazo (2 anos)</strong></td>
+					<td>
+						Saldo de sal&aacute;rio + f&eacute;rias proporcionais + 13&ordm; proporcional</td>
+					<td>
+						N&Atilde;O</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desempenho insuficiente</strong></td>
+					<td>
+						Saldo de sal&aacute;rio + f&eacute;rias + 13&ordm;</td>
+					<td>
+						N&Atilde;O</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Inadapta&ccedil;&atilde;o do aprendiz</strong></td>
+					<td>
+						Saldo de sal&aacute;rio + f&eacute;rias + 13&ordm;</td>
+					<td>
+						N&Atilde;O</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Falta disciplinar grave</strong></td>
+					<td>
+						Saldo de sal&aacute;rio + f&eacute;rias vencidas</td>
+					<td>
+						N&Atilde;O</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Aus&ecirc;ncia injustificada &agrave; escola (perda do ano letivo)</strong></td>
+					<td>
+						Saldo de sal&aacute;rio + f&eacute;rias vencidas</td>
+					<td>
+						N&Atilde;O</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>A pedido do aprendiz</strong></td>
+					<td>
+						Saldo de sal&aacute;rio + f&eacute;rias + 13&ordm;</td>
+					<td>
+						N&Atilde;O</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Rescis&atilde;o ANTECIPADA pela empresa (sem justa causa)</strong></td>
+					<td>
+						Saldo + f&eacute;rias + 13&ordm; + <strong>indeniza&ccedil;&atilde;o</strong> (art. 479/480 CLT)</td>
+					<td>
+						<strong>SIM (40%)</strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Falecimento do empregador individual</strong></td>
+					<td>
+						Saldo + f&eacute;rias + 13&ordm;</td>
+					<td>
+						N&Atilde;O</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Fechamento do estabelecimento</strong></td>
+					<td>
+						Saldo + f&eacute;rias + 13&ordm; + multa 40% FGTS</td>
+					<td>
+						<strong>SIM</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			7.2. Indeniza&ccedil;&atilde;o em Caso de Rescis&atilde;o Antecipada pela Empresa</h3>
+		<p>
+			Se a empresa rescindir o contrato antes do prazo sem justa causa, o aprendiz tem direito a indeniza&ccedil;&atilde;o correspondente &agrave; remunera&ccedil;&atilde;o que receberia at&eacute; o t&eacute;rmino do contrato (Art. 479, CLT).</p>
+		<pre>
+<code>Indenizacao = (Salario_Mensal &times; Meses_Restantes) + (13&ordm;_Proporcional_Meses_Restantes)</code></pre>
+		<h3>
+			7.3. Servi&ccedil;o Militar</h3>
+		<p>
+			A convoca&ccedil;&atilde;o para o servi&ccedil;o militar &eacute; causa de <strong>suspens&atilde;o</strong> do contrato de aprendizagem. O aprendiz pode retornar ao t&eacute;rmino do servi&ccedil;o, desde que dentro do prazo m&aacute;ximo de 2 anos.</p>
+		<h2>
+			8. Base Legal Consolidada</h2>
+		<ul>
+			<li>
+				<strong>CF/88 (Art. 7&ordm;, XXIII):</strong> Prote&ccedil;&atilde;o do mercado de trabalho do adolescente.</li>
+			<li>
+				<strong>CLT (Arts. 428 a 433):</strong> Contrato de aprendizagem.</li>
+			<li>
+				<strong>Lei n&ordm; 10.097/2000:</strong> Lei da Aprendizagem (cota de 5% a 15%).</li>
+			<li>
+				<strong>Decreto n&ordm; 5.598/2005:</strong> Regulamenta&ccedil;&atilde;o da Lei da Aprendizagem.</li>
+			<li>
+				<strong>Decreto n&ordm; 6.481/2008:</strong> Lista TIP (Trabalhos Insalubres, Perigosos ou Penosos proibidos a menores).</li>
+			<li>
+				<strong>Portaria MTE n&ordm; 723/2012:</strong> CNAAP (Cadastro Nacional de Aprendizagem).</li>
+			<li>
+				<strong>Portaria MTE n&ordm; 1.015/2021:</strong> Atualiza valores de multas.</li>
+			<li>
+				<strong>Lei n&ordm; 12.594/2012 (SINASE):</strong> Aprendizagem para adolescentes em medida socioeducativa.</li>
+		</ul>
+		<h2>
+			9. Links Oficiais para Consulta</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Recurso</th>
+					<th>
+						Link</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						CLT (Arts. 428 a 433)</td>
+					<td>
+						https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Lei 10.097/2000 (Lei da Aprendizagem)</td>
+					<td>
+						https://www.planalto.gov.br/ccivil_03/leis/l10097.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Decreto 5.598/2005</td>
+					<td>
+						https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/decreto/d5598.htm</td>
+				</tr>
+				<tr>
+					<td>
+						Decreto 6.481/2008 (Lista TIP)</td>
+					<td>
+						https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6481.htm</td>
+				</tr>
+				<tr>
+					<td>
+						CNAAP (Cadastro Nacional de Aprendizagem)</td>
+					<td>
+						https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/aprendizagem</td>
+				</tr>
+				<tr>
+					<td>
+						eSocial - Manual T&eacute;cnico</td>
+					<td>
+						https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			15. Gloss&aacute;rio T&eacute;cnico</h2>
+		<dl>
+			<dt>
+				<strong>Aprendizagem:&nbsp;</strong>Forma&ccedil;&atilde;o t&eacute;cnico-profissional met&oacute;dica que combina ensino te&oacute;rico e pr&aacute;tica profissional.</dt>
+			<dt>
+				<strong>Cota Obrigat&oacute;ria:&nbsp;</strong>Percentual de 5% a 15% dos empregados do estabelecimento que devem ser aprendizes.</dt>
+			<dt>
+				<strong>Sistema S:&nbsp;</strong>Conjunto de entidades de aprendizagem: SENAI, SENAC, SENAR, SENAT, SESCOOP.</dt>
+			<dt>
+				<strong>CNAAP:&nbsp;</strong>Cadastro Nacional de Aprendizagem. Registro obrigat&oacute;rio de entidades qualificadas.</dt>
+			<dt>
+				<strong>CMDCA:&nbsp;</strong>Conselho Municipal dos Direitos da Crian&ccedil;a e do Adolescente. Registro obrigat&oacute;rio de entidades sem fins lucrativos.</dt>
+			<dt>
+				<strong>Lista TIP:&nbsp;</strong>Lista dos Piores Formas de Trabalho Infantil e Trabalhos Proibidos a Adolescentes (Decreto 6.481/2008).</dt>
+			<dt>
+				<strong>FGTS Reduzido:&nbsp;</strong>Al&iacute;quota de 2% (ao inv&eacute;s de 8%) aplic&aacute;vel ao contrato de aprendizagem.</dt>
+			<dt>
+				<strong>Indeniza&ccedil;&atilde;o Art. 479 CLT:&nbsp;</strong>Indeniza&ccedil;&atilde;o devida ao aprendiz quando a empresa rescinde o contrato antecipadamente sem justa causa.</dt>
+			<dt>
+				<strong>C&oacute;digo de Categoria 701:&nbsp;</strong>C&oacute;digo eSocial para identifica&ccedil;&atilde;o do aprendiz nos eventos S-2200, S-1200, S-2299.</dt>
+			<dt>
+				<strong>TAC:&nbsp;</strong>Termo de Ajustamento de Conduta. Acordo firmado com o MPT para regularizar a cota de aprendizes.</dt>
+			<dt>
+				<strong>PCD:&nbsp;</strong>Pessoa com Defici&ecirc;ncia. Para aprendizes PCD, n&atilde;o h&aacute; limite m&aacute;ximo de idade.</dt>
+			<dt>
+				<strong>SINASE:&nbsp;</strong>Sistema Nacional de Atendimento Socioeducativo. Permite contrata&ccedil;&atilde;o de adolescentes em medida socioeducativa como aprendizes.</dt>
+		</dl>
+
+
+</div>
+
+{% endblock titudos %}

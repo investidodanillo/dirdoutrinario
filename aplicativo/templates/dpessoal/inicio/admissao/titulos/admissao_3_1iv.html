@@ -1,0 +1,272 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_2_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			CTPS Digital (Lei n&ordm; 13.874/2019):</h1>
+		<h4>
+			Integra&ccedil;&atilde;o com eSocial, Prazos de Anota&ccedil;&atilde;o, Multas e Motor de Valida&ccedil;&atilde;o para ERP SaaS</h4>
+		<p>
+			<strong>Aten&ccedil;&atilde;o para o ERP:</strong> Ao cadastrar um empregado no sistema, o ERP deve preencher automaticamente os campos &quot;N&uacute;mero CTPS&quot; e &quot;S&eacute;rie CTPS&quot; com base no CPF informado, evitando erros de digita&ccedil;&atilde;o e rejei&ccedil;&otilde;es no eSocial.</p>
+		<p>
+			Para o ERP SaaS, recomenda-se:</p>
+		<ol>
+			<li>
+				<strong>Automa&ccedil;&atilde;o do N&uacute;mero/S&eacute;rie:</strong> Nunca exigir que o usu&aacute;rio digite o n&uacute;mero da CTPS. Derivar do CPF.</li>
+			<li>
+				<strong>Motor de Prazos (Rel&oacute;gio):</strong> Implementar alertas progressivos (amarelo, vermelho) para os 5 dias &uacute;teis de admiss&atilde;o e 10 dias de desligamento.</li>
+			<li>
+				<strong>Dashboard de Pend&ecirc;ncias:</strong> Tela &uacute;nica onde o DP v&ecirc; todos os eventos pendentes de envio ou com erro de processamento.</li>
+			<li>
+				<strong>Integra&ccedil;&atilde;o com o Gov.br:</strong> Facilitar o acesso do empregado ao app, reduzindo a demanda de &quot;2&ordf; via&quot; no RH.</li>
+			<li>
+				<strong>Conformidade com o XSD:</strong> Validar os dados localmente antes de enviar ao eSocial, evitando rejei&ccedil;&otilde;es por erro de schema.</li>
+		</ol>
+		<p>
+			O sistema deve:&nbsp;</p>
+		<ul>
+			<li>
+				(i) gera automaticamente o n&uacute;mero/s&eacute;rie da CTPS a partir do CPF,</li>
+			<li>
+				(ii) possui um &quot;rel&oacute;gio&quot; que alerta sobre os 5 dias &uacute;teis de admiss&atilde;o,</li>
+			<li>
+				(iii) valida dados localmente antes do envio ao eSocial, e</li>
+			<li>
+				(iv) possui um dashboard de pend&ecirc;ncias, transforma o contador em um verdadeiro <strong>arquiteto de conformidade digital</strong>.</li>
+		</ul>
+		<h2>
+			4. Motor de Valida&ccedil;&atilde;o e Gest&atilde;o de Prazos para ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que valida os dados para o S-2200, calcula automaticamente o n&uacute;mero/s&eacute;rie da CTPS e monitora o prazo de 5 dias &uacute;teis para evitar multas.</p>
+		<pre>
+<code># Motor de Gest&atilde;o de CTPS Digital e eSocial para ERP SaaS
+from datetime import date, timedelta
+from decimal import Decimal
+from dataclasses import dataclass
+from typing import List, Optional
+import holidays # Biblioteca para feriados nacionais (ex: workalendar ou holidays-br)
+
+@dataclass
+class Empregado:
+    &quot;&quot;&quot;Estrutura de dados para admiss&atilde;o.&quot;&quot;&quot;
+    cpf: str
+    pis_pasep: str
+    nome: str
+    data_admissao: date
+    cargo: str
+    salario: Decimal
+    data_envio_esocial: Optional[date] = None
+
+class MotorCTPSDigital_2026:
+    &quot;&quot;&quot;Motor de valida&ccedil;&atilde;o, c&aacute;lculo de prazos e multas da CTPS Digital.&quot;&quot;&quot;
+    
+    def __init__(self):
+        self.multa_atraso_admissao = Decimal(&#39;600.00&#39;) # Art. 55, &sect;2&ordm;, CLT
+        self.prazo_dias_uteis_admissao = 5
+        # Simula&ccedil;&atilde;o de calend&aacute;rio (em produ&ccedil;&atilde;o, usar workalendar.brazil.Brazil)
+        self.feriados = holidays.BR() 
+        
+    # ============================================================
+    # 1. GERA&Ccedil;&Atilde;O AUTOM&Aacute;TICA DO N&Uacute;MERO E S&Eacute;RIE DA CTPS
+    # ============================================================
+    
+    def gerar_numero_serie_ctps(self, cpf: str) -&gt; dict:
+        &quot;&quot;&quot;
+        Gera o n&uacute;mero e a s&eacute;rie da CTPS Digital a partir do CPF.
+        Regra: N&uacute;mero = 7 primeiros d&iacute;gitos; S&eacute;rie = 4 &uacute;ltimos d&iacute;gitos.
+        &quot;&quot;&quot;
+        cpf_limpo = &#39;&#39;.join(filter(str.isdigit, cpf))
+        if len(cpf_limpo) != 11:
+            return {&quot;erro&quot;: &quot;CPF inv&aacute;lido. Deve conter 11 d&iacute;gitos.&quot;}
+        
+        numero_ctps = cpf_limpo[:7]
+        serie_ctps = cpf_limpo[7:]
+        
+        return {
+            &quot;cpf&quot;: cpf_limpo,
+            &quot;numero_ctps_digital&quot;: numero_ctps,
+            &quot;serie_ctps_digital&quot;: serie_ctps,
+            &quot;observacao&quot;: &quot;Preenchimento autom&aacute;tico para o evento S-2200 do eSocial.&quot;
+        }
+    
+    # ============================================================
+    # 2. C&Aacute;LCULO DE PRAZO E MULTA (RELOGIO DO ERP)
+    # ============================================================
+    
+    def _calcular_dias_uteis(self, data_inicio: date, data_fim: date) -&gt; int:
+        &quot;&quot;&quot;Calcula o n&uacute;mero de dias &uacute;teis entre duas datas, excluindo feriados.&quot;&quot;&quot;
+        dias_uteis = 0
+        data_atual = data_inicio
+        while data_atual &lt;= data_fim:
+            if data_atual.weekday() &lt; 5 and data_atual not in self.feriados:
+                dias_uteis += 1
+            data_atual += timedelta(days=1)
+        return dias_uteis
+
+    def validar_prazo_admissao(self, empregado: Empregado, data_atual: date = None) -&gt; dict:
+        &quot;&quot;&quot;
+        Verifica se o evento S-2200 foi enviado dentro do prazo de 5 dias &uacute;teis.
+        &quot;&quot;&quot;
+        if data_atual is None:
+            data_atual = date.today()
+            
+        data_admissao = empregado.data_admissao
+        
+        # O prazo conta a partir do dia seguinte &agrave; admiss&atilde;o
+        data_inicio_contagem = data_admissao + timedelta(days=1)
+        
+        # Se ainda n&atilde;o foi enviado ao eSocial
+        if empregado.data_envio_esocial is None:
+            dias_uteis_decorridos = self._calcular_dias_uteis(data_inicio_contagem, data_atual)
+            dias_restantes = self.prazo_dias_uteis_admissao - dias_uteis_decorridos
+            
+            if dias_restantes &lt; 0:
+                dias_atraso = abs(dias_restantes)
+                multa = self.multa_atraso_admissao * Decimal(str(dias_atraso)) # Multa por dia de atraso ou por empregado? A lei diz R$ 600 por empregado prejudicado.
+                # Corre&ccedil;&atilde;o: A multa &eacute; R$ 600,00 por empregado, independentemente do n&uacute;mero de dias de atraso (embora a fiscaliza&ccedil;&atilde;o possa agravar).
+                multa = self.multa_atraso_admissao 
+                return {
+                    &quot;status&quot;: &quot;ATRASADO - MULTA APLIC&Aacute;VEL&quot;,
+                    &quot;dias_uteis_decorridos&quot;: dias_uteis_decorridos,
+                    &quot;dias_restantes&quot;: dias_restantes,
+                    &quot;multa_potencial&quot;: float(multa),
+                    &quot;acao&quot;: &quot;Enviar S-2200 com retifica&ccedil;&atilde;o (indRetif=2) imediatamente e preparar defesa administrativa.&quot;
+                }
+            else:
+                return {
+                    &quot;status&quot;: &quot;DENTRO_DO_PRAZO&quot;,
+                    &quot;dias_uteis_decorridos&quot;: dias_uteis_decorridos,
+                    &quot;dias_restantes&quot;: dias_restantes,
+                    &quot;multa_potencial&quot;: 0.0,
+                    &quot;acao&quot;: &quot;Aguardar envio do S-2200.&quot;
+                }
+        
+        # Se j&aacute; foi enviado
+        else:
+            dias_uteis_envio = self._calcular_dias_uteis(data_inicio_contagem, empregado.data_envio_esocial)
+            if dias_uteis_envio &lt;= self.prazo_dias_uteis_admissao:
+                return {
+                    &quot;status&quot;: &quot;REGULAR&quot;,
+                    &quot;dias_uteis_envio&quot;: dias_uteis_envio,
+                    &quot;multa_potencial&quot;: 0.0,
+                    &quot;acao&quot;: &quot;Anota&ccedil;&atilde;o realizada tempestivamente.&quot;
+                }
+            else:
+                return {
+                    &quot;status&quot;: &quot;ENVIADO_FORA_DO_PRAZO&quot;,
+                    &quot;dias_uteis_envio&quot;: dias_uteis_envio,
+                    &quot;multa_potencial&quot;: float(self.multa_atraso_admissao),
+                    &quot;acao&quot;: &quot;Enviar S-2200. A multa de R$ 600,00 &eacute; devida, mas o envio extingue a obriga&ccedil;&atilde;o acess&oacute;ria.&quot;
+                }
+
+    # ============================================================
+    # 3. VALIDA&Ccedil;&Atilde;O DE DADOS PARA O eSocial (S-2200)
+    # ============================================================
+    
+    def validar_dados_para_esocial(self, empregado: Empregado) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida os dados cr&iacute;ticos antes de montar o XML do S-2200.
+        &quot;&quot;&quot;
+        erros = []
+        
+        # 1. Valida&ccedil;&atilde;o de CPF
+        cpf_info = self.gerar_numero_serie_ctps(empregado.cpf)
+        if &quot;erro&quot; in cpf_info:
+            erros.append(cpf_info[&quot;erro&quot;])
+            
+        # 2. Valida&ccedil;&atilde;o de PIS/PASEP (11 d&iacute;gitos)
+        pis_limpo = &#39;&#39;.join(filter(str.isdigit, empregado.pis_pasep))
+        if len(pis_limpo) != 11:
+            erros.append(&quot;PIS/PASEP inv&aacute;lido. Deve conter 11 d&iacute;gitos.&quot;)
+            
+        # 3. Valida&ccedil;&atilde;o de Data de Admiss&atilde;o
+        if empregado.data_admissao &gt; date.today():
+            erros.append(&quot;Data de admiss&atilde;o n&atilde;o pode ser futura.&quot;)
+            
+        # 4. Valida&ccedil;&atilde;o de Sal&aacute;rio
+        if empregado.salario &lt;= 0:
+            erros.append(&quot;Sal&aacute;rio deve ser maior que zero.&quot;)
+            
+        status = &quot;APTO_PARA_ENVIO&quot; if not erros else &quot;BLOQUEADO&quot;
+        
+        return {
+            &quot;status&quot;: status,
+            &quot;cpf&quot;: empregado.cpf,
+            &quot;nome&quot;: empregado.nome,
+            &quot;numero_ctps&quot;: cpf_info.get(&quot;numero_ctps_digital&quot;),
+            &quot;serie_ctps&quot;: cpf_info.get(&quot;serie_ctps_digital&quot;),
+            &quot;erros&quot;: erros,
+            &quot;evento_esocial&quot;: &quot;S-2200 (Cadastramento Inicial, V&iacute;nculo e Admiss&atilde;o)&quot;
+        }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorCTPSDigital_2026()
+
+print(&quot;=&quot; * 80)
+print(&quot;TESTE 1: GERA&Ccedil;&Atilde;O AUTOM&Aacute;TICA DE N&Uacute;MERO E S&Eacute;RIE DA CTPS&quot;)
+print(&quot;=&quot; * 80)
+ctps_info = motor.gerar_numero_serie_ctps(&quot;12345678909&quot;)
+print(f&quot;CPF: {ctps_info[&#39;cpf&#39;]}&quot;)
+print(f&quot;N&uacute;mero CTPS Digital: {ctps_info[&#39;numero_ctps_digital&#39;]}&quot;)
+print(f&quot;S&eacute;rie CTPS Digital: {ctps_info[&#39;serie_ctps_digital&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 2: VALIDA&Ccedil;&Atilde;O DE DADOS PARA O eSocial (S-2200)&quot;)
+print(&quot;=&quot; * 80)
+empregado_ok = Empregado(
+    cpf=&quot;12345678909&quot;,
+    pis_pasep=&quot;12345678901&quot;,
+    nome=&quot;Jo&atilde;o da Silva&quot;,
+    data_admissao=date(2026, 6, 25),
+    cargo=&quot;Analista Cont&aacute;bil&quot;,
+    salario=Decimal(&#39;3500.00&#39;)
+)
+validacao = motor.validar_dados_para_esocial(empregado_ok)
+print(f&quot;Status: {validacao[&#39;status&#39;]}&quot;)
+print(f&quot;Evento: {validacao[&#39;evento_esocial&#39;]}&quot;)
+if validacao[&#39;erros&#39;]:
+    for e in validacao[&#39;erros&#39;]: print(f&quot;  ⚠️ {e}&quot;)
+else:
+    print(&quot;  ✓ Dados validados com sucesso. Pronto para transmiss&atilde;o ao eSocial.&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;TESTE 3: MONITORAMENTO DE PRAZO (Admiss&atilde;o em 25/06/2026, Hoje &eacute; 02/07/2026)&quot;)
+print(&quot;=&quot; * 80)
+# 26/06 (sex), 27/06 (s&aacute;b), 28/06 (dom), 29/06 (seg), 30/06 (ter), 01/07 (qua), 02/07 (qui)
+# Dias &uacute;teis contados a partir de 26/06 at&eacute; 02/07: 26(sex), 29(seg), 30(ter), 01(qua), 02(qui) = 5 dias &uacute;teis
+empregado_pendente = Empregado(
+    cpf=&quot;98765432100&quot;,
+    pis_pasep=&quot;98765432100&quot;,
+    nome=&quot;Maria Santos&quot;,
+    data_admissao=date(2026, 6, 25),
+    cargo=&quot;Auxiliar&quot;,
+    salario=Decimal(&#39;2000.00&#39;),
+    data_envio_esocial=None # Ainda n&atilde;o enviou
+)
+prazo = motor.validar_prazo_admissao(empregado_pendente, date(2026, 7, 2))
+print(f&quot;Status: {prazo[&#39;status&#39;]}&quot;)
+print(f&quot;Dias &uacute;teis decorridos: {prazo[&#39;dias_uteis_decorridos&#39;]}&quot;)
+print(f&quot;Dias restantes: {prazo[&#39;dias_restantes&#39;]}&quot;)
+print(f&quot;Multa potencial: R$ {prazo[&#39;multa_potencial&#39;]:.2f}&quot;)
+print(f&quot;A&ccedil;&atilde;o recomendada: {prazo[&#39;acao&#39;]}&quot;)</code></pre>
+
+
+</div>
+
+{% endblock titudos %}

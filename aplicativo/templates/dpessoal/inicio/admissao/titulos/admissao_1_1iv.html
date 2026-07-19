@@ -1,0 +1,190 @@
+{% extends 'dpessoal/inicio/admissao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:admissao_1_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<p>
+			&nbsp;</p>
+		<p>
+			&nbsp;</p>
+		<h2>
+			3. Regras de Neg&oacute;cio para o ERP (Python/Django)</h2>
+		<p>
+			Abaixo, a implementa&ccedil;&atilde;o de um motor que valida prazos, calcula multas rescis&oacute;rias e gerencia convers&otilde;es autom&aacute;ticas.</p>
+		<pre>
+<code># Motor de Gest&atilde;o de Contratos de Trabalho para ERP SaaS
+from datetime import date, timedelta
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from enum import Enum
+
+class TipoContrato(Enum):
+    INDETERMINADO = &quot;INDETERMINADO&quot;
+    EXPERIENCIA = &quot;EXPERIENCIA&quot;
+    DETERMINADO = &quot;DETERMINADO&quot;
+    TEMPORARIO = &quot;TEMPORARIO&quot;
+    INTERMITENTE = &quot;INTERMITENTE&quot;
+
+@dataclass
+class Contrato:
+    tipo: TipoContrato
+    data_inicio: date
+    data_fim: date = None
+    remuneracao_total: Decimal = Decimal(&#39;0&#39;)
+    horas_trabalhadas_mes: Decimal = Decimal(&#39;0&#39;)
+
+class GestorContratosTrabalhistas:
+    def __init__(self):
+        self.limite_experiencia_dias = 90
+        self.limite_determinado_anos = 2
+        self.limite_temporario_dias = 270  # 180 + 90 de prorroga&ccedil;&atilde;o
+        
+    def validar_contrato_experiencia(self, data_inicio: date, data_fim: date) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se o contrato de experi&ecirc;ncia respeita o limite legal de 90 dias.
+        &quot;&quot;&quot;
+        dias_contrato = (data_fim - data_inicio).days
+        
+        if dias_contrato &gt; self.limite_experiencia_dias:
+            return {
+                &quot;valido&quot;: False,
+                &quot;erro&quot;: f&quot;Contrato de experi&ecirc;ncia n&atilde;o pode ultrapassar {self.limite_experiencia_dias} dias.&quot;,
+                &quot;acao&quot;: &quot;O sistema converter&aacute; automaticamente para Prazo Indeterminado no dia seguinte.&quot;
+            }
+        
+        return {
+            &quot;valido&quot;: True,
+            &quot;dias_contrato&quot;: dias_contrato,
+            &quot;alerta_conversao&quot;: data_fim + timedelta(days=1)
+        }
+
+    def calcular_multa_rescisao_antecipada(self, contrato: Contrato, data_rescisao: date, 
+                                            quem_rompeu: str) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula a multa do Art. 479/480 da CLT para contratos de experi&ecirc;ncia ou prazo determinado
+        rompidos antes do prazo final.
+        Regra: Metade da remunera&ccedil;&atilde;o que caberia at&eacute; o t&eacute;rmino do contrato.
+        &quot;&quot;&quot;
+        if contrato.tipo not in [TipoContrato.EXPERIENCIA, TipoContrato.DETERMINADO]:
+            return {&quot;multa&quot;: 0.0, &quot;observacao&quot;: &quot;Contrato indeterminado n&atilde;o gera multa do Art. 479/480.&quot;}
+            
+        if data_rescisao &gt;= contrato.data_fim:
+            return {&quot;multa&quot;: 0.0, &quot;observacao&quot;: &quot;Contrato encerrado no prazo normal. Sem multa.&quot;}
+            
+        # Dias restantes at&eacute; o fim do contrato
+        dias_restantes = (contrato.data_fim - data_rescisao).days
+        
+        # C&aacute;lculo proporcional da remunera&ccedil;&atilde;o restante
+        # Considerando m&ecirc;s comercial de 30 dias para simplifica&ccedil;&atilde;o (ou usar o divisor real do ERP)
+        salario_diario = contrato.remuneracao_total / Decimal(&#39;30&#39;)
+        remuneracao_restante = salario_diario * dias_restantes
+        
+        # Multa = 50% da remunera&ccedil;&atilde;o restante
+        multa = (remuneracao_restante * Decimal(&#39;0.50&#39;)).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+        
+        return {
+            &quot;dias_restantes&quot;: dias_restantes,
+            &quot;remuneracao_restante&quot;: float(remuneracao_restante.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;multa_devida&quot;: float(multa),
+            &quot;quem_paga&quot;: quem_rompeu,
+            &quot;base_legal&quot;: &quot;Art. 479 CLT (se empregado pedir demiss&atilde;o) ou Art. 480 CLT (se empregador dispensar)&quot;
+        }
+
+    def calcular_multa_intermitente(self, remuneracao_convocada: Decimal, quem_descumpriu: str) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula a multa de 50% para descumprimento de convoca&ccedil;&atilde;o no contrato intermitente.
+        &quot;&quot;&quot;
+        multa = (remuneracao_convocada * Decimal(&#39;0.50&#39;)).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+        
+        return {
+            &quot;remuneracao_base&quot;: float(remuneracao_convocada),
+            &quot;multa_50_porc&quot;: float(multa),
+            &quot;quem_paga&quot;: quem_descumpriu,
+            &quot;base_legal&quot;: &quot;Art. 452-A, &sect;3&ordm;, CLT&quot;
+        }
+
+    def verificar_conversao_automatica(self, contrato: Contrato, data_atual: date) -&gt; dict:
+        &quot;&quot;&quot;
+        Verifica se o contrato deve ser convertido automaticamente para indeterminado.
+        &quot;&quot;&quot;
+        if contrato.tipo == TipoContrato.EXPERIENCIA:
+            if data_atual &gt; contrato.data_fim:
+                return {
+                    &quot;status&quot;: &quot;CONVERTIDO&quot;,
+                    &quot;novo_tipo&quot;: TipoContrato.INDETERMINADO,
+                    &quot;motivo&quot;: &quot;Ultrapassou o prazo de 90 dias sem rescis&atilde;o formal.&quot;,
+                    &quot;acao_erp&quot;: &quot;Atualizar cadastro no eSocial (S-2205/S-2206) e remover data de fim.&quot;
+                }
+        
+        if contrato.tipo == TipoContrato.DETERMINADO:
+            limite_2_anos = contrato.data_inicio.replace(year=contrato.data_inicio.year + self.limite_determinado_anos)
+            if data_atual &gt; limite_2_anos:
+                return {
+                    &quot;status&quot;: &quot;CONVERTIDO&quot;,
+                    &quot;novo_tipo&quot;: TipoContrato.INDETERMINADO,
+                    &quot;motivo&quot;: &quot;Ultrapassou o limite legal de 2 anos.&quot;,
+                    &quot;acao_erp&quot;: &quot;Atualizar cadastro no eSocial e remover data de fim.&quot;
+                }
+                
+        return {&quot;status&quot;: &quot;VALIDO&quot;, &quot;tipo_atual&quot;: contrato.tipo.value}
+
+
+# ============================================================
+# TESTES DO MOTOR DE CONTRATOS
+# ============================================================
+gestor = GestorContratosTrabalhistas()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: VALIDA&Ccedil;&Atilde;O DE CONTRATO DE EXPERI&Ecirc;NCIA&quot;)
+print(&quot;=&quot; * 80)
+r1 = gestor.validar_contrato_experiencia(date(2026, 1, 10), date(2026, 4, 15)) # 95 dias
+print(f&quot;V&aacute;lido: {r1[&#39;valido&#39;]}&quot;)
+print(f&quot;Erro/Alerta: {r1.get(&#39;erro&#39;) or r1.get(&#39;alerta_conversao&#39;)}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: MULTA DE RESCIS&Atilde;O ANTECIPADA (EXPERI&Ecirc;NCIA)&quot;)
+print(&quot;=&quot; * 80)
+contrato_exp = Contrato(
+    tipo=TipoContrato.EXPERIENCIA,
+    data_inicio=date(2026, 1, 1),
+    data_fim=date(2026, 4, 1), # 90 dias
+    remuneracao_total=Decimal(&#39;3000.00&#39;)
+)
+r2 = gestor.calcular_multa_rescisao_antecipada(contrato_exp, date(2026, 2, 15), &quot;EMPREGADO&quot;)
+print(f&quot;Dias restantes: {r2[&#39;dias_restantes&#39;]}&quot;)
+print(f&quot;Remunera&ccedil;&atilde;o restante: R$ {r2[&#39;remuneracao_restante&#39;]:.2f}&quot;)
+print(f&quot;MULTA DEVIDA (50%): R$ {r2[&#39;multa_devida&#39;]:.2f}&quot;)
+print(f&quot;Base Legal: {r2[&#39;base_legal&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: MULTA DO CONTRATO INTERMITENTE&quot;)
+print(&quot;=&quot; * 80)
+r3 = gestor.calcular_multa_intermitente(Decimal(&#39;800.00&#39;), &quot;EMPREGADO&quot;)
+print(f&quot;Remunera&ccedil;&atilde;o da convoca&ccedil;&atilde;o: R$ {r3[&#39;remuneracao_base&#39;]:.2f}&quot;)
+print(f&quot;MULTA (50%): R$ {r3[&#39;multa_50_porc&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 4: CONVERS&Atilde;O AUTOM&Aacute;TICA DE EXPERI&Ecirc;NCIA&quot;)
+print(&quot;=&quot; * 80)
+r4 = gestor.verificar_conversao_automatica(contrato_exp, date(2026, 4, 5)) # Dia 95
+print(f&quot;Status: {r4[&#39;status&#39;]}&quot;)
+print(f&quot;Novo Tipo: {r4.get(&#39;novo_tipo&#39;)}&quot;)
+print(f&quot;A&ccedil;&atilde;o no ERP: {r4.get(&#39;acao_erp&#39;)}&quot;)</code></pre>
+
+
+
+</div>
+
+{% endblock titudos %}

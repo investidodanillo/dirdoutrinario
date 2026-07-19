@@ -3,20 +3,42 @@ from django.urls import path
 from aplicativo.views.dpessoal.InicioView import DpessoalIndexView
 
 from aplicativo.views.dpessoal.ConceitosView import ( 
-    ConceitosDP_1,
-    ConceitosDP_1_1, 
-    ConceitosDP_2,
-    ConceitosDP_2_1,
-    ConceitosDP_2_2,
-    ConceitosDP_3, 
-    ConceitosDP_4, 
+    ConceitosDP_1i,
+    ConceitosDP_1ii,
+    ConceitosDP_1iii,
+    ConceitosDP_1iv,   
+
+    ConceitosDP_1_1i,
+    ConceitosDP_1_1ii,
+    ConceitosDP_1_1iii,
+    ConceitosDP_1_1iv,
+    ConceitosDP_1_2i,
+
+    ConceitosDP_2_1i, ConceitosDP_2_1ii, ConceitosDP_2_1iii, ConceitosDP_2_1iv,
+    ConceitosDP_2_2i, ConceitosDP_2_2ii, ConceitosDP_2_2iii, ConceitosDP_2_2iv,
+
+    ConceitosDP_3i, 
+    ConceitosDP_3ii,
+    ConceitosDP_3iii,
+    ConceitosDP_3iv,
+
+    ConceitosDP_4i,
+    ConceitosDP_4ii,
+    ConceitosDP_4iii,
+    ConceitosDP_4iv,
+    ConceitosDP_4_1i,
+    ConceitosDP_4_1ii,
+    ConceitosDP_4_1iii,
+    ConceitosDP_4_1iv,
+
+
     ConceitosDP_5, 
     ConceitosDP_5_1, 
     ConceitosDP_6, 
     ConceitosDP_7,
     ConceitosDP_8,
     ConceitosDP_9,
-    ConceitosDP_10,
+    ConceitosDP_10_1i, ConceitosDP_10_1ii, ConceitosDP_10_1iii, ConceitosDP_10_1iv,
     ConceitosDP_11,
     ConceitosDP_12,
     ConceitosDP_13,
@@ -35,12 +57,33 @@ from aplicativo.views.dpessoal.ConceitosView import (
     ConceitosDP_18_7,
 
     ConceitosDP_19,
-    ConceitosDP_20,
+
+    ConceitosDP_20_1i, ConceitosDP_20_1ii, ConceitosDP_20_1iii, ConceitosDP_20_1iv,
+    ConceitosDP_21_1i, ConceitosDP_21_1ii, ConceitosDP_21_1iii, ConceitosDP_21_1iv,
     
 
 )
 from aplicativo.views.dpessoal.MensaisView import (
-    Mensais_I,
+    Mensais_1,
+    Mensais_2,
+    Mensais_3,
+    Mensais_4,
+    Mensais_5,
+    Mensais_6,
+    Mensais_7,
+    Mensais_8,
+    Mensais_9,
+    Mensais_10,
+    Mensais_11,
+    Mensais_12,
+    Mensais_13,
+    Mensais_14,
+    Mensais_15_1i, Mensais_15_1ii, Mensais_15_1iii, Mensais_15_1iv,
+    Mensais_16,
+)
+
+from aplicativo.views.dpessoal.AcessoriasView import (
+    Acessorias_1,
 )
 
 from aplicativo.views.dpessoal.SegurancaMedicinaView import (
@@ -71,8 +114,69 @@ from aplicativo.views.dpessoal.SegurancaMedicinaView import (
 )
 
 from aplicativo.views.dpessoal.AdmissaoView import (
-    Admissao_1,
-)
+    Admissao_1i,
+    Admissao_1ii,
+    Admissao_1iii,
+    Admissao_1iv,
+    Admissao_1doc1,
+    Admissao_1doc2,
+
+    Admissao_1_1i,
+    Admissao_1_1ii,
+    Admissao_1_1iii,
+    Admissao_1_1iv,
+    Admissao_1_1doc1,
+    Admissao_1_1doc2,
+    Admissao_1_1doc3,
+    Admissao_1_1doc4,
+    Admissao_1_1doc5,
+    Admissao_1_1doc6,
+
+    Admissao_1_2i,
+    Admissao_1_2ii,
+    Admissao_1_2iii,
+    Admissao_1_2iv,    
+    Admissao_1_2doc1,
+    Admissao_1_2doc2,
+    Admissao_1_2doc3,
+
+    Admissao_1_3i, Admissao_1_3ii, Admissao_1_3iii, Admissao_1_3iv, 
+    Admissao_1_3doc1,
+
+    Admissao_1_4i, Admissao_1_4ii, Admissao_1_4iii, Admissao_1_4iv, 
+    Admissao_1_4doc1,
+    
+    Admissao_1_5i, Admissao_1_5ii, Admissao_1_5iii, Admissao_1_5iv,
+    Admissao_1_5doc1,
+
+    Admissao_1_6i, Admissao_1_6ii, Admissao_1_6iii, Admissao_1_6iv,
+    Admissao_1_6doc1,
+
+    Admissao_2_1i, Admissao_2_1ii, Admissao_2_1iii, Admissao_2_1iv, 
+    Admissao_2_1doc1, Admissao_2_1doc2,
+
+    Admissao_3_1i, Admissao_3_1ii, Admissao_3_1iii, Admissao_3_1iv,
+
+    Admissao_4_1i, Admissao_4_1ii, Admissao_4_1iii, Admissao_4_1iv,
+    Admissao_4_1doc1, Admissao_4_1doc2,
+
+
+    Admissao_5_1i, Admissao_5_1ii, Admissao_5_1iii, Admissao_5_1iv,
+    Admissao_5_1doc1, Admissao_5_1doc2,
+
+    Admissao_5_2i, Admissao_5_2ii, Admissao_5_2iii, Admissao_5_2iv,
+    Admissao_5_2doc1, Admissao_5_2doc2, 
+
+    Admissao_5_3i, Admissao_5_3ii, Admissao_5_3iii, Admissao_5_3iv,
+    Admissao_5_3doc1, 
+
+    Admissao_6_1i, Admissao_6_1ii, Admissao_6_1iii, Admissao_6_1iv,
+    Admissao_6_1doc1,
+
+    Admissao_7_1i, Admissao_7_1ii, Admissao_7_1iii, Admissao_7_1iv,
+    
+    
+    )
 
 from aplicativo.views.dpessoal.eSocialView import (
     eSocial_1,
@@ -82,26 +186,72 @@ from aplicativo.views.dpessoal.eSocialView import (
 from aplicativo.views.dpessoal.eSocialIIView import (
     eSocialII_1,
 )
+from aplicativo.views.dpessoal.ArquiteturaView import (
+    Arquitetura_1,
+    Arquitetura_2,
+)
 
 app_name = 'dp'
 
 urlpatterns = [
     path('dp_index/', DpessoalIndexView.as_view(), name='dp_index'),
     #CONCEITOS
-    path('conceitosdp_1/', ConceitosDP_1.as_view(), name='conceitosdp_1'),
-    path('conceitosdp_1_1/', ConceitosDP_1_1.as_view(), name='conceitosdp_1_1'),
-    path('conceitosdp_2/', ConceitosDP_2.as_view(), name='conceitosdp_2'),
-    path('conceitosdp_2_1/', ConceitosDP_2_1.as_view(), name='conceitosdp_2_1'),
-    path('conceitosdp_2_2/', ConceitosDP_2_2.as_view(), name='conceitosdp_2_2'),
-    path('conceitosdp_3/', ConceitosDP_3.as_view(), name='conceitosdp_3'),
-    path('conceitosdp_4/', ConceitosDP_4.as_view(), name='conceitosdp_4'),
+    #... Direito
+    path('conceitosdp_1i/', ConceitosDP_1i.as_view(), name='conceitosdp_1i'),
+    path('conceitosdp_1ii/', ConceitosDP_1ii.as_view(), name='conceitosdp_1ii'),
+    path('conceitosdp_1iii/', ConceitosDP_1iii.as_view(), name='conceitosdp_1iii'),
+    path('conceitosdp_1iv/', ConceitosDP_1iv.as_view(), name='conceitosdp_1iv'),
+
+
+#... Contrato
+    path('conceitosdp_1_1i/', ConceitosDP_1_1i.as_view(), name='conceitosdp_1_1i'),
+    path('conceitosdp_1_1ii/', ConceitosDP_1_1ii.as_view(), name='conceitosdp_1_1ii'),
+    path('conceitosdp_1_1iii/', ConceitosDP_1_1iii.as_view(), name='conceitosdp_1_1iii'),
+    path('conceitosdp_1_1iv/', ConceitosDP_1_1iv.as_view(), name='conceitosdp_1_1iv'),
+    path('conceitosdp_1_2i/', ConceitosDP_1_2i.as_view(), name='conceitosdp_1_2i'),
+
+
+    #...jornada
+    path('conceitosdp_2_1i/', ConceitosDP_2_1i.as_view(), name='conceitosdp_2_1i'),
+    path('conceitosdp_2_1ii/', ConceitosDP_2_1ii.as_view(), name='conceitosdp_2_1ii'),
+    path('conceitosdp_2_1iii/', ConceitosDP_2_1iii.as_view(), name='conceitosdp_2_1iii'),
+    path('conceitosdp_2_1iv/', ConceitosDP_2_1iv.as_view(), name='conceitosdp_2_1iv'),
+
+    #...Intervalos de Jornada
+    path('conceitosdp_2_2i/', ConceitosDP_2_2i.as_view(), name='conceitosdp_2_2i'),
+    path('conceitosdp_2_2ii/', ConceitosDP_2_2ii.as_view(), name='conceitosdp_2_2ii'),
+    path('conceitosdp_2_2iii/', ConceitosDP_2_2iii.as_view(), name='conceitosdp_2_2iii'),
+    path('conceitosdp_2_2iv/', ConceitosDP_2_2iv.as_view(), name='conceitosdp_2_2iv'),  
+ 
+
+    #...DSR
+    path('conceitosdp_3i/', ConceitosDP_3i.as_view(), name='conceitosdp_3i'),
+    path('conceitosdp_3ii/', ConceitosDP_3ii.as_view(), name='conceitosdp_3ii'),
+    path('conceitosdp_3iii/', ConceitosDP_3iii.as_view(), name='conceitosdp_3iii'),
+    path('conceitosdp_3iv/', ConceitosDP_3iv.as_view(), name='conceitosdp_3iv'),
+
+
+    path('conceitosdp_4i/', ConceitosDP_4i.as_view(), name='conceitosdp_4i'),
+    path('conceitosdp_4ii/', ConceitosDP_4ii.as_view(), name='conceitosdp_4ii'),
+    path('conceitosdp_4iii/', ConceitosDP_4iii.as_view(), name='conceitosdp_4iii'),
+    path('conceitosdp_4iv/', ConceitosDP_4iv.as_view(), name='conceitosdp_4iv'),
+
+    #...Remuneração - Cálculo
+    path('conceitosdp_4_1i/', ConceitosDP_4_1i.as_view(), name='conceitosdp_4_1i'),
+    path('conceitosdp_4_1ii/', ConceitosDP_4_1ii.as_view(), name='conceitosdp_4_1ii'),
+    path('conceitosdp_4_1iii/', ConceitosDP_4_1iii.as_view(), name='conceitosdp_4_1iii'),
+    path('conceitosdp_4_1iv/', ConceitosDP_4_1iv.as_view(), name='conceitosdp_4_1iv'),
+
     path('conceitosdp_5/', ConceitosDP_5.as_view(), name='conceitosdp_5'),
     path('conceitosdp_5_1/', ConceitosDP_5_1.as_view(), name='conceitosdp_5_1'),
     path('conceitosdp_6/', ConceitosDP_6.as_view(), name='conceitosdp_6'),
     path('conceitosdp_7/', ConceitosDP_7.as_view(), name='conceitosdp_7'),
     path('conceitosdp_8/', ConceitosDP_8.as_view(), name='conceitosdp_8'),
     path('conceitosdp_9/', ConceitosDP_9.as_view(), name='conceitosdp_9'),
-    path('conceitosdp_10/', ConceitosDP_10.as_view(), name='conceitosdp_10'),
+    path('conceitosdp_10_1i/', ConceitosDP_10_1i.as_view(), name='conceitosdp_10_1i'),
+    path('conceitosdp_10_1ii/', ConceitosDP_10_1ii.as_view(), name='conceitosdp_10_1ii'),
+    path('conceitosdp_10_1iii/', ConceitosDP_10_1iii.as_view(), name='conceitosdp_10_1iii'),
+    path('conceitosdp_10_1iv/', ConceitosDP_10_1iv.as_view(), name='conceitosdp_10_1iv'),
     path('conceitosdp_11/', ConceitosDP_11.as_view(), name='conceitosdp_11'),
     path('conceitosdp_12/', ConceitosDP_12.as_view(), name='conceitosdp_12'),
     path('conceitosdp_13/', ConceitosDP_13.as_view(), name='conceitosdp_13'),
@@ -118,7 +268,16 @@ urlpatterns = [
     path('conceitosdp_18_6/', ConceitosDP_18_6.as_view(), name='conceitosdp_18_6'),
     path('conceitosdp_18_7/', ConceitosDP_18_7.as_view(), name='conceitosdp_18_7'),
     path('conceitosdp_19/', ConceitosDP_19.as_view(), name='conceitosdp_19'),
-    path('conceitosdp_20/', ConceitosDP_20.as_view(), name='conceitosdp_20'),
+    #FÉRIAS
+    path('conceitosdp_20_1i/', ConceitosDP_20_1i.as_view(), name='conceitosdp_20_1i'),
+    path('conceitosdp_20_1ii/', ConceitosDP_20_1ii.as_view(), name='conceitosdp_20_1ii'),
+    path('conceitosdp_20_1iii/', ConceitosDP_20_1iii.as_view(), name='conceitosdp_20_1iii'),
+    path('conceitosdp_20_1iv/', ConceitosDP_20_1iv.as_view(), name='conceitosdp_20_1iv'),
+    path('conceitosdp_21_1i/', ConceitosDP_21_1i.as_view(), name='conceitosdp_21_1i'),
+    path('conceitosdp_21_1ii/', ConceitosDP_21_1ii.as_view(), name='conceitosdp_21_1ii'),   
+    path('conceitosdp_21_1iii/', ConceitosDP_21_1iii.as_view(), name='conceitosdp_21_1iii'),
+    path('conceitosdp_21_1iv/', ConceitosDP_21_1iv.as_view(), name='conceitosdp_21_1iv'),
+
 # SegurancaMedicina 
 
     path('segurancamedicina_0/', SegurancaMedicina_0.as_view(), name='segurancamedicina_0'),
@@ -142,10 +301,135 @@ urlpatterns = [
     
 
     #ADMISSÃO
-    path('admissao_1/', Admissao_1.as_view(), name='admissao_1'),
+    path('admissao_1i/', Admissao_1i.as_view(), name='admissao_1i'),     
+    path('admissao_1ii/', Admissao_1ii.as_view(), name='admissao_1ii'),
+    path('admissao_1iii/', Admissao_1iii.as_view(), name='admissao_1iii'),
+    path('admissao_1iv/', Admissao_1iv.as_view(), name='admissao_1iv'),
+    path('admissao_1doc1/', Admissao_1doc1.as_view(), name='admissao_1doc1'),
+    path('admissao_1doc2/', Admissao_1doc2.as_view(), name='admissao_1doc2'),
+
+    path('admissao_1_1i/', Admissao_1_1i.as_view(), name='admissao_1_1i'),
+    path('admissao_1_1ii/', Admissao_1_1ii.as_view(), name='admissao_1_1ii'),
+    path('admissao_1_1iii/', Admissao_1_1iii.as_view(), name='admissao_1_1iii'),
+    path('admissao_1_1iv/', Admissao_1_1iv.as_view(), name='admissao_1_1iv'),
+    
+    path('admissao_1_1doc1/', Admissao_1_1doc1.as_view(), name='admissao_1_1doc1'),
+    path('admissao_1_1doc2/', Admissao_1_1doc2.as_view(), name='admissao_1_1doc2'),
+    path('admissao_1_1doc3/', Admissao_1_1doc3.as_view(), name='admissao_1_1doc3'),
+    path('admissao_1_1doc4/', Admissao_1_1doc4.as_view(), name='admissao_1_1doc4'),
+    path('admissao_1_1doc5/', Admissao_1_1doc5.as_view(), name='admissao_1_1doc5'),
+    path('admissao_1_1doc6/', Admissao_1_1doc6.as_view(), name='admissao_1_1doc6'), 
+
+    path('admissao_1_2i/', Admissao_1_2i.as_view(), name='admissao_1_2i'),
+    path('admissao_1_2ii/', Admissao_1_2ii.as_view(), name='admissao_1_2ii'),
+    path('admissao_1_2iii/', Admissao_1_2iii.as_view(), name='admissao_1_2iii'),
+    path('admissao_1_2iv/', Admissao_1_2iv.as_view(), name='admissao_1_2iv'),
+    path('admissao_1_2doc1/', Admissao_1_2doc1.as_view(), name='admissao_1_2doc1'),
+    path('admissao_1_2doc2/', Admissao_1_2doc2.as_view(), name='admissao_1_2doc2'),
+    path('admissao_1_2doc3/', Admissao_1_2doc3.as_view(), name='admissao_1_2doc3'),
+    path('admissao_1_3i/', Admissao_1_3i.as_view(), name='admissao_1_3i'),
+    path('admissao_1_3ii/', Admissao_1_3ii.as_view(), name='admissao_1_3ii'),
+    path('admissao_1_3iii/', Admissao_1_3iii.as_view(), name='admissao_1_3iii'),
+    path('admissao_1_3iv/', Admissao_1_3iv.as_view(), name='admissao_1_3iv'),
+    path('admissao_1_3doc1/', Admissao_1_3doc1.as_view(), name='admissao_1_3doc1'),
+    path('admissao_1_4i/', Admissao_1_4i.as_view(), name='admissao_1_4i'),
+    path('admissao_1_4ii/', Admissao_1_4ii.as_view(), name='admissao_1_4ii'),
+    path('admissao_1_4iii/', Admissao_1_4iii.as_view(), name='admissao_1_4iii'),
+    path('admissao_1_4iv/', Admissao_1_4iv.as_view(), name='admissao_1_4iv'),
+    path('admissao_1_4doc1/', Admissao_1_4doc1.as_view(), name='admissao_1_4doc1'),
+    
+    path('admissao_1_5i/', Admissao_1_5i.as_view(), name='admissao_1_5i'),
+    path('admissao_1_5ii/', Admissao_1_5ii.as_view(), name='admissao_1_5ii'),
+    path('admissao_1_5iii/', Admissao_1_5iii.as_view(), name='admissao_1_5iii'),
+    path('admissao_1_5iv/', Admissao_1_5iv.as_view(), name='admissao_1_5iv'),
+    path('admissao_1_5doc1/', Admissao_1_5doc1.as_view(), name='admissao_1_5doc1'),
+    path('admissao_1_6i/', Admissao_1_6i.as_view(), name='admissao_1_6i'),
+    path('admissao_1_6ii/', Admissao_1_6ii.as_view(), name='admissao_1_6ii'),
+    path('admissao_1_6iii/', Admissao_1_6iii.as_view(), name='admissao_1_6iii'),
+    path('admissao_1_6iv/', Admissao_1_6iv.as_view(), name='admissao_1_6iv'),
+    path('admissao_1_6doc1/', Admissao_1_6doc1.as_view(), name='admissao_1_6doc1'),
+
+    path('admissao_2_1i/', Admissao_2_1i.as_view(), name='admissao_2_1i'),
+    path('admissao_2_1ii/', Admissao_2_1ii.as_view(), name='admissao_2_1ii'),
+    path('admissao_2_1iii/', Admissao_2_1iii.as_view(), name='admissao_2_1iii'),
+    path('admissao_2_1iv/', Admissao_2_1iv.as_view(), name='admissao_2_1iv'),
+    path('admissao_2_1doc1/', Admissao_2_1doc1.as_view(), name='admissao_2_1doc1'),
+    path('admissao_2_1doc2/', Admissao_2_1doc2.as_view(), name='admissao_2_1doc2'),
+
+    path('admissao_3_1i/', Admissao_3_1i.as_view(), name='admissao_3_1i'),
+    path('admissao_3_1ii/', Admissao_3_1ii.as_view(), name='admissao_3_1ii'),
+    path('admissao_3_1iii/', Admissao_3_1iii.as_view(), name='admissao_3_1iii'),
+    path('admissao_3_1iv/', Admissao_3_1iv.as_view(), name='admissao_3_1iv'),
+
+    path('admissao_4_1i/', Admissao_4_1i.as_view(), name='admissao_4_1i'),
+    path('admissao_4_1ii/', Admissao_4_1ii.as_view(), name='admissao_4_1ii'),
+    path('admissao_4_1iii/', Admissao_4_1iii.as_view(), name='admissao_4_1iii'),
+    path('admissao_4_1iv/', Admissao_4_1iv.as_view(), name='admissao_4_1iv'),
+    path('admissao_4_1doc1/', Admissao_4_1doc1.as_view(), name='admissao_4_1doc1'),
+    path('admissao_4_1doc2/', Admissao_4_1doc2.as_view(), name='admissao_4_1doc2'),
+
+
+
+    path('admissao_5_1i/', Admissao_5_1i.as_view(), name='admissao_5_1i'),
+    path('admissao_5_1ii/', Admissao_5_1ii.as_view(), name='admissao_5_1ii'),
+    path('admissao_5_1iii/', Admissao_5_1iii.as_view(), name='admissao_5_1iii'),
+    path('admissao_5_1iv/', Admissao_5_1iv.as_view(), name='admissao_5_1iv'),
+    path('admissao_5_1doc1/', Admissao_5_1doc1.as_view(), name='admissao_5_1doc1'),
+    path('admissao_5_1doc2/', Admissao_5_1doc2.as_view(), name='admissao_5_1doc2'),
+    path('admissao_5_2i/', Admissao_5_2i.as_view(), name='admissao_5_2i'),
+    path('admissao_5_2ii/', Admissao_5_2ii.as_view(), name='admissao_5_2ii'),
+    path('admissao_5_2iii/', Admissao_5_2iii.as_view(), name='admissao_5_2iii'),
+    path('admissao_5_2iv/', Admissao_5_2iv.as_view(), name='admissao_5_2iv'),
+    path('admissao_5_2doc1/', Admissao_5_2doc1.as_view(), name='admissao_5_2doc1'),
+    path('admissao_5_2doc2/', Admissao_5_2doc2.as_view(), name='admissao_5_2doc2'),
+
+
+    path('admissao_5_3i/', Admissao_5_3i.as_view(), name='admissao_5_3i'),
+    path('admissao_5_3ii/', Admissao_5_3ii.as_view(), name='admissao_5_3ii'),
+    path('admissao_5_3iii/', Admissao_5_3iii.as_view(), name='admissao_5_3iii'),
+    path('admissao_5_3iv/', Admissao_5_3iv.as_view(), name='admissao_5_3iv'),
+    path('admissao_5_3doc1/', Admissao_5_3doc1.as_view(), name='admissao_5_3doc1'),
+
+
+
+
+    path('admissao_6_1i/', Admissao_6_1i.as_view(), name='admissao_6_1i'),
+    path('admissao_6_1ii/', Admissao_6_1ii.as_view(), name='admissao_6_1ii'),
+    path('admissao_6_1iii/', Admissao_6_1iii.as_view(), name='admissao_6_1iii'),
+    path('admissao_6_1iv/', Admissao_6_1iv.as_view(), name='admissao_6_1iv'),
+    path('admissao_6_1doc1/', Admissao_6_1doc1.as_view(), name='admissao_6_1doc1'),
+
+    path('admissao_7_1i/', Admissao_7_1i.as_view(), name='admissao_7_1i'),
+    path('admissao_7_1ii/', Admissao_7_1ii.as_view(), name='admissao_7_1ii'),
+    path('admissao_7_1iii/', Admissao_7_1iii.as_view(), name='admissao_7_1iii'),
+    path('admissao_7_1iv/', Admissao_7_1iv.as_view(), name='admissao_7_1iv'),
+
+
+
 
     #Rotinas Mensais
-    path('mensais_1/', Mensais_I.as_view(), name='mensais_1'),
+    path('mensais_1/', Mensais_1.as_view(), name='mensais_1'),
+    path('mensais_2/', Mensais_2.as_view(), name='mensais_2'),
+    path('mensais_3/', Mensais_3.as_view(), name='mensais_3'),
+    path('mensais_4/', Mensais_4.as_view(), name='mensais_4'),
+    path('mensais_5/', Mensais_5.as_view(), name='mensais_5'),
+    path('mensais_6/', Mensais_6.as_view(), name='mensais_6'),
+    path('mensais_7/', Mensais_7.as_view(), name='mensais_7'),
+    path('mensais_8/', Mensais_8.as_view(), name='mensais_8'),
+    path('mensais_9/', Mensais_9.as_view(), name='mensais_9'),
+    path('mensais_10/', Mensais_10.as_view(), name='mensais_10'),
+    path('mensais_11/', Mensais_11.as_view(), name='mensais_11'),
+    path('mensais_12/', Mensais_12.as_view(), name='mensais_12'),
+    path('mensais_13/', Mensais_13.as_view(), name='mensais_13'),
+    path('mensais_14/', Mensais_14.as_view(), name='mensais_14'),
+    path('mensais_15_1i/', Mensais_15_1i.as_view(), name='mensais_15_1i'),
+    path('mensais_15_1ii/', Mensais_15_1ii.as_view(), name='mensais_15_1ii'),
+    path('mensais_15_1iii/', Mensais_15_1iii.as_view(), name='mensais_15_1iii'),
+    path('mensais_15_1iv/', Mensais_15_1iv.as_view(), name='mensais_15_1iv'),
+    path('mensais_16/', Mensais_16.as_view(), name='mensais_16'),
+
+    #Acessorias
+    path('acessorias_1/', Acessorias_1.as_view(), name='acessorias_1'),
 
     #e-SOCIAL
     path('esocial_1/', eSocial_1.as_view(), name='esocial_1'),
@@ -154,6 +438,13 @@ urlpatterns = [
 
     #e-SOCIAL II
     path('esocialII_1/', eSocialII_1.as_view(), name='esocialII_1'),
+
+
+    
+
+    #ARQUITETURA
+    path('arquitetura_1/', Arquitetura_1.as_view(), name='arquitetura_1'),
+    path('arquitetura_2/', Arquitetura_2.as_view(), name='arquitetura_2'),
 
 ]
 
