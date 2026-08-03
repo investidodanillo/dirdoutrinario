@@ -1,0 +1,2329 @@
+{% extends 'dpessoal/inicio/mensais/titulos/base.html' %}
+{% load static %} <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_16_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_16_2ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_16_2iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_16_2iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+<h1>
+	<strong>PR&Oacute;-LABORE</strong></h1>
+
+	<h4>
+		Natureza Jur&iacute;dica, Incid&ecirc;ncias Tribut&aacute;rias por Regime (Simples/LP/LR/MEI), CPP, eSocial (C&oacute;digo 723) e Motor de C&aacute;lculo Completo para ERP SaaS</h4>
+	<p>
+		O Pr&oacute;-Labore &eacute; a remunera&ccedil;&atilde;o do s&oacute;cio-administrador pelo exerc&iacute;cio da gest&atilde;o da empresa, com natureza jur&iacute;dica distinta do sal&aacute;rio (CLT) e da distribui&ccedil;&atilde;o de lucros (isenta).</p>
+	<p>
+		Para o ERP SaaS, o motor deve:</p>
+	<ul>
+		<li>
+			(i) tratar o s&oacute;cio como &quot;<strong>Trabalhador Sem V&iacute;nculo</strong>&quot; no eSocial (c&oacute;digo de categoria 723);</li>
+		<li>
+			(ii) aplicar <strong>INSS de 11% (teto)</strong> ou al&iacute;quotas progressivas conforme a op&ccedil;&atilde;o do contribuinte;</li>
+		<li>
+			(iii) calcular <strong>IRRF</strong> pela tabela progressiva;</li>
+		<li>
+			(iv) aplicar <strong>CPP de 20%</strong> apenas para empresas do Lucro Real/Presumido e Simples Anexo IV;</li>
+		<li>
+			(v) gerar a rubrica [3] da planilha de eventos; e</li>
+		<li>
+			(vi) segregar corretamente Pr&oacute;-Labore de distribui&ccedil;&atilde;o de lucros para evitar autua&ccedil;&atilde;o da Receita Federal por sonega&ccedil;&atilde;o.Um erro na classifica&ccedil;&atilde;o pode gerar autua&ccedil;&atilde;o por distribui&ccedil;&atilde;o disfar&ccedil;ada de lucros.</li>
+	</ul>
+	<h2>
+		1. Conceito e Natureza Jur&iacute;dica</h2>
+	<h3>
+		1.1. O que &eacute; Pr&oacute;-Labore?</h3>
+	<p>
+		O <strong>Pr&oacute;-Labore</strong> &eacute; a remunera&ccedil;&atilde;o devida ao s&oacute;cio-administrador pelo exerc&iacute;cio efetivo da administra&ccedil;&atilde;o da empresa. Diferente do sal&aacute;rio (pago a empregados sob v&iacute;nculo CLT) e da distribui&ccedil;&atilde;o de lucros (remunera&ccedil;&atilde;o do capital investido), o <strong>Pr&oacute;-Labore remunera o trabalho de gest&atilde;o</strong>.&nbsp;O pagamento de pr&oacute;-labore &eacute; obrigat&oacute;rio para todos os s&oacute;cios que exercem atividade em uma empresa e sobre esse montante incide contribui&ccedil;&atilde;o previdenci&aacute;ria.&nbsp;Isso quer dizer que os valores pagos s&atilde;o rendimentos gerados pelo trabalho e, portanto, o s&oacute;cio deve ser considerado um contribuinte obrigat&oacute;rio do INSS. Na pr&aacute;tica significa que o chamado s&oacute;cio de servi&ccedil;o ter&aacute;, necessariamente, que receber pr&oacute;-labore, independentemente do lucro. A situa&ccedil;&atilde;o &eacute; diferente da dos s&oacute;cios de capital (investidores), que n&atilde;o t&ecirc;m o desconto e recebem somente a participa&ccedil;&atilde;o nos lucros.</p>
+	<h3>
+		1.2. Natureza Jur&iacute;dica</h3>
+	<ul>
+		<li>
+			<strong>N&atilde;o &eacute; rela&ccedil;&atilde;o de emprego:</strong> O s&oacute;cio-administrador n&atilde;o &eacute; empregado (n&atilde;o h&aacute; subordina&ccedil;&atilde;o jur&iacute;dica, pois ele &eacute; o empregador)</li>
+		<li>
+			<strong>N&atilde;o h&aacute; v&iacute;nculo CLT:</strong> N&atilde;o h&aacute; carteira assinada, f&eacute;rias, 13&ordm; sal&aacute;rio, FGTS ou aviso pr&eacute;vio</li>
+		<li>
+			<strong>Remunera&ccedil;&atilde;o de trabalho:</strong> &Eacute; contrapresta&ccedil;&atilde;o pelo trabalho de gest&atilde;o, n&atilde;o pelo capital</li>
+		<li>
+			<strong>Previs&atilde;o contratual:</strong> O valor deve estar previsto no contrato social ou em altera&ccedil;&atilde;o contratual</li>
+	</ul>
+	<h3>
+		1.3. Fundamenta&ccedil;&atilde;o Legal</h3>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Norma</th>
+				<th>
+					Dispositivo</th>
+				<th>
+					Conte&uacute;do Principal</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>C&oacute;digo Civil</strong></td>
+				<td>
+					Art. 1.071</td>
+				<td>
+					Remunera&ccedil;&atilde;o dos administradores pode ser estabelecida no contrato social</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Lei 8.212/1991</strong></td>
+				<td>
+					Art. 12, V</td>
+				<td>
+					S&oacute;cio-administrador &eacute; contribuinte individual do INSS</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Decreto 3.048/1999</strong></td>
+				<td>
+					Arts. 9&ordm; e 10</td>
+				<td>
+					Regulamenta a contribui&ccedil;&atilde;o do contribuinte individual</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>IN RFB 971/2009</strong></td>
+				<td>
+					Arts. 45 a 52</td>
+				<td>
+					Procedimentos de reten&ccedil;&atilde;o e recolhimento do INSS sobre Pr&oacute;-Labore</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>LC 123/2006</strong></td>
+				<td>
+					Arts. 13 e 18</td>
+				<td>
+					Tratamento do Pr&oacute;-Labore no Simples Nacional</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Solu&ccedil;&atilde;o de Consulta Cosit 120/2016</strong></td>
+				<td>
+					EMENTA</td>
+				<td>
+					Distribui&ccedil;&atilde;o de lucros desproporcional ao Pr&oacute;-Labore pode caracterizar sonega&ccedil;&atilde;o</td>
+			</tr>
+		</tbody>
+	</table>
+	<h2>
+		2. Diferen&ccedil;as entre Pr&oacute;-Labore, Sal&aacute;rio e Distribui&ccedil;&atilde;o de Lucros</h2>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Aspecto</th>
+				<th>
+					Pr&oacute;-Labore</th>
+				<th>
+					Sal&aacute;rio (CLT)</th>
+				<th>
+					Distribui&ccedil;&atilde;o de Lucros</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>Destinat&aacute;rio</strong></td>
+				<td>
+					S&oacute;cio-administrador</td>
+				<td>
+					Empregado (CLT)</td>
+				<td>
+					S&oacute;cios/quotistas (proporcional &agrave;s quotas)</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Natureza</strong></td>
+				<td>
+					Remunera&ccedil;&atilde;o pelo trabalho de gest&atilde;o</td>
+				<td>
+					Contrapresta&ccedil;&atilde;o pelo trabalho subordinado</td>
+				<td>
+					Remunera&ccedil;&atilde;o do capital investido</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>V&iacute;nculo</strong></td>
+				<td>
+					Sem v&iacute;nculo empregat&iacute;cio</td>
+				<td>
+					V&iacute;nculo CLT</td>
+				<td>
+					Sem v&iacute;nculo (rela&ccedil;&atilde;o societ&aacute;ria)</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>INSS</strong></td>
+				<td>
+					11% (teto) ou al&iacute;quotas progressivas</td>
+				<td>
+					7,5% a 14% (progressivo)</td>
+				<td>
+					N&Atilde;O incide</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>IRRF</strong></td>
+				<td>
+					Tabela progressiva</td>
+				<td>
+					Tabela progressiva</td>
+				<td>
+					N&Atilde;O incide (se lucros apurados corretamente)</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>FGTS</strong></td>
+				<td>
+					N&Atilde;O</td>
+				<td>
+					SIM (8%)</td>
+				<td>
+					N&Atilde;O</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>13&ordm; Sal&aacute;rio</strong></td>
+				<td>
+					N&Atilde;O (salvo previs&atilde;o contratual)</td>
+				<td>
+					SIM</td>
+				<td>
+					N&Atilde;O</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>F&eacute;rias</strong></td>
+				<td>
+					N&Atilde;O (salvo previs&atilde;o contratual)</td>
+				<td>
+					SIM</td>
+				<td>
+					N&Atilde;O</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>CPP (20%)</strong></td>
+				<td>
+					SIM (exceto Simples Anexos I, II, III, V)</td>
+				<td>
+					SIM (exceto Simples Anexos I, II, III, V)</td>
+				<td>
+					N&Atilde;O</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Previs&atilde;o Legal</strong></td>
+				<td>
+					Contrato social</td>
+				<td>
+					CLT + CCT</td>
+				<td>
+					Lei 10.406/2002 (C&oacute;digo Civil)</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>eSocial</strong></td>
+				<td>
+					Categoria 723 (sem v&iacute;nculo)</td>
+				<td>
+					Categoria 101 (empregado CLT)</td>
+				<td>
+					N&atilde;o informado no eSocial (apenas contabilidade)</td>
+			</tr>
+		</tbody>
+	</table>
+	<h2>
+		Tabela Comparativa Expandida: Dimens&otilde;es Jur&iacute;dicas, Tribut&aacute;rias e Societ&aacute;rias</h2>
+	<table border="1" cellpadding="8" cellspacing="0" width="100%">
+		<tbody>
+			<tr>
+				<th width="22%">
+					Aspecto / Dimens&atilde;o</th>
+				<th width="26%">
+					Pr&oacute;-Labore</th>
+				<th width="26%">
+					Sal&aacute;rio (CLT)</th>
+				<th width="26%">
+					Distribui&ccedil;&atilde;o de Lucros</th>
+			</tr>
+			<tr bgcolor="#EEEEEE">
+				<th align="center" colspan="4">
+					1. NATUREZA JUR&Iacute;DICA E SOCIET&Aacute;RIA</th>
+			</tr>
+			<tr>
+				<td>
+					<strong>Conceito Doutrin&aacute;rio</strong></td>
+				<td>
+					Retribui&ccedil;&atilde;o pelo exerc&iacute;cio efetivo da administra&ccedil;&atilde;o da sociedade (trabalho de gest&atilde;o). Natureza h&iacute;brida: remunera&ccedil;&atilde;o pelo labor + express&atilde;o do poder de controle.</td>
+				<td>
+					Contrapresta&ccedil;&atilde;o pelo trabalho subordinado (Art. 457, CLT). Natureza eminentemente alimentar e retributiva.</td>
+				<td>
+					Remunera&ccedil;&atilde;o do capital investido (fruto do empreendimento). Natureza patrimonial e societ&aacute;ria (Art. 1.096, CC).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Destinat&aacute;rio</strong></td>
+				<td>
+					S&oacute;cio-administrador, diretor empregado, membro de conselho de administra&ccedil;&atilde;o/fiscal (quando remunerado).</td>
+				<td>
+					Empregado (pessoa f&iacute;sica com v&iacute;nculo CLT).</td>
+				<td>
+					S&oacute;cios, quotistas, acionistas (proporcional &agrave;s quotas/a&ccedil;&otilde;es, salvo pacto diverso).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>V&iacute;nculo Jur&iacute;dico</strong></td>
+				<td>
+					Societ&aacute;rio (C&oacute;digo Civil). <strong>Sem v&iacute;nculo empregat&iacute;cio</strong> com a sociedade (salvo diretor empregado com CLT).</td>
+				<td>
+					Empregat&iacute;cio (CLT). Presen&ccedil;a dos 5 requisitos do Art. 3&ordm;: pessoalidade, onerosidade, n&atilde;o-eventualidade, subordina&ccedil;&atilde;o e alteridade.</td>
+				<td>
+					Societ&aacute;rio. Sem v&iacute;nculo de qualquer natureza trabalhista.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Previs&atilde;o Legal Prim&aacute;ria</strong></td>
+				<td>
+					Art. 1.078 e 1.080 do C&oacute;digo Civil (LTDA); Art. 152 da Lei 6.404/76 (S.A.); Art. 50 do CC (desconsidera&ccedil;&atilde;o).</td>
+				<td>
+					CLT (DL 5.452/43), CF/88 (Art. 7&ordm;), Leis esparsas.</td>
+				<td>
+					Art. 1.096 e 1.099 do C&oacute;digo Civil; Lei 10.406/2002; Lei 9.249/95 (Art. 14, isen&ccedil;&atilde;o IRRF).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Instrumento Formal</strong></td>
+				<td>
+					Contrato Social ou Estatuto Social (cl&aacute;usula expressa de fixa&ccedil;&atilde;o do pr&oacute;-labore).</td>
+				<td>
+					Contrato Individual de Trabalho (verbal ou escrito), CTPS.</td>
+				<td>
+					Contrato Social, Estatuto, Ata de Reuni&atilde;o/Assembleia, Balan&ccedil;o Patrimonial aprovado.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Fixa&ccedil;&atilde;o do Valor</strong></td>
+				<td>
+					Livre pactua&ccedil;&atilde;o no Contrato Social (princ&iacute;pio da autonomia privada societ&aacute;ria). Pode ser alterado por aditivo.</td>
+				<td>
+					Pactua&ccedil;&atilde;o entre empregador e empregado, respeitando piso da categoria (CCT/ACT) e sal&aacute;rio m&iacute;nimo.</td>
+				<td>
+					Proporcional &agrave;s quotas (regra geral) ou conforme previs&atilde;o no Contrato Social (pode ser desproporcional, se houver cl&aacute;usula expressa).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Periodicidade de Pagamento</strong></td>
+				<td>
+					Mensal (pr&aacute;tica de mercado), mas pode ser quinzenal, trimestral ou sob demanda (conforme contrato).</td>
+				<td>
+					Mensal, at&eacute; o 5&ordm; dia &uacute;til do m&ecirc;s subsequente (Art. 459, CLT).</td>
+				<td>
+					Conforme delibera&ccedil;&atilde;o societ&aacute;ria (mensal, trimestral, semestral ou anual). Depende de apura&ccedil;&atilde;o de lucros reais.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Depend&ecirc;ncia de Lucro</strong></td>
+				<td>
+					<strong>N&Atilde;O</strong>. &Eacute; devido mesmo em caso de preju&iacute;zo da sociedade (pois remunera o trabalho de gest&atilde;o).</td>
+				<td>
+					<strong>N&Atilde;O</strong>. Devido independentemente do resultado econ&ocirc;mico da empresa.</td>
+				<td>
+					<strong>SIM</strong>. S&oacute; &eacute; poss&iacute;vel se houver lucro real, presumido ou arbitrado apurado contabilmente.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Limita&ccedil;&atilde;o Legal do Valor</strong></td>
+				<td>
+					N&atilde;o h&aacute; limite m&aacute;ximo legal (salvo empresas p&uacute;blicas e sociedades de economia mista, conforme legisla&ccedil;&atilde;o espec&iacute;fica).</td>
+				<td>
+					Limitado ao teto do RGPS para fins de contribui&ccedil;&atilde;o, mas sem limite para o valor bruto.</td>
+				<td>
+					Limitado ao lucro apurado. N&atilde;o pode ser distribu&iacute;do com base em balan&ccedil;o fict&iacute;cio (crime falimentar e fiscal).</td>
+			</tr>
+			<tr bgcolor="#EEEEEE">
+				<th align="center" colspan="4">
+					2. TRIBUTA&Ccedil;&Atilde;O PREVIDENCI&Aacute;RIA &mdash; CONTRIBUI&Ccedil;&Atilde;O DO SEGURADO (INSS)</th>
+			</tr>
+			<tr>
+				<td>
+					<strong>Incid&ecirc;ncia de INSS do Segurado</strong></td>
+				<td>
+					<strong>SIM</strong>. O s&oacute;cio-administrador &eacute; contribuinte individual (Art. 12, V, &#39;f&#39;, Lei 8.212/91).</td>
+				<td>
+					<strong>SIM</strong>. Empregado segurado obrigat&oacute;rio do RGPS.</td>
+				<td>
+					<strong>N&Atilde;O</strong>. Lucros n&atilde;o integram sal&aacute;rio-de-contribui&ccedil;&atilde;o (Art. 28, &sect; 9&ordm;, Lei 8.212/91).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Al&iacute;quota do Segurado</strong></td>
+				<td>
+					<strong>11%</strong> sobre o valor do pr&oacute;-labore, limitado ao <strong>teto do RGPS</strong> (R$ 7.786,02 em 2024 / R$ 8.157,41 em 2025 &mdash; valores sujeitos a atualiza&ccedil;&atilde;o por Portaria Interministerial).</td>
+				<td>
+					<strong>Progressiva</strong>: 7,5% / 9% / 12% / 14% sobre as faixas do sal&aacute;rio-de-contribui&ccedil;&atilde;o (Portaria MTP n&ordm; 1.557/2024 e atualiza&ccedil;&otilde;es).</td>
+				<td>
+					N/A.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Base de C&aacute;lculo</strong></td>
+				<td>
+					Valor do pr&oacute;-labore efetivamente pago, limitado ao teto do RGPS.</td>
+				<td>
+					Remunera&ccedil;&atilde;o mensal (Art. 28, Lei 8.212/91), limitada ao teto.</td>
+				<td>
+					N/A.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Teto do RGPS (2025 &mdash; estimado)</strong></td>
+				<td>
+					Aplica-se o teto. Contribui&ccedil;&atilde;o m&aacute;xima &asymp; R$ 900,00/m&ecirc;s (11% &times; teto).</td>
+				<td>
+					Aplica-se o teto.</td>
+				<td>
+					N/A.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Faculdade de Contribui&ccedil;&atilde;o Acima do Teto</strong></td>
+				<td>
+					N&atilde;o h&aacute; como contribuir acima do teto pelo pr&oacute;-labore. Pode complementar via previd&ecirc;ncia privada (PGBL/PRP).</td>
+				<td>
+					Mesma regra. Contribui&ccedil;&atilde;o complementar via previd&ecirc;ncia privada.</td>
+				<td>
+					N/A.</td>
+			</tr>
+			<tr bgcolor="#EEEEEE">
+				<th align="center" colspan="4">
+					3. CONTRIBUI&Ccedil;&Atilde;O PATRONAL (CPP) E TERCEIROS</th>
+			</tr>
+			<tr>
+				<td>
+					<strong>CPP &mdash; Contribui&ccedil;&atilde;o Patronal Previdenci&aacute;ria (20%)</strong></td>
+				<td>
+					<strong>SIM</strong>. Incide 20% sobre o pr&oacute;-labore (Art. 22, I, Lei 8.212/91). <strong>Exce&ccedil;&atilde;o</strong>: empresas optantes pelo Simples Nacional (Anexos I, II, III e V) s&atilde;o desoneradas da CPP patronal sobre a folha (incluindo pr&oacute;-labore), nos termos da LC 123/2006.</td>
+				<td>
+					<strong>SIM</strong>. Incide 20% sobre a folha salarial. Mesma exce&ccedil;&atilde;o do Simples Nacional.</td>
+				<td>
+					<strong>N&Atilde;O</strong>. Lucros n&atilde;o comp&otilde;em folha de pagamento.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>GILRAT / RAT (1%, 2% ou 3%)</strong></td>
+				<td>
+					<strong>SIM</strong>. Incide sobre o pr&oacute;-labore, conforme grau de risco da atividade principal da empresa.</td>
+				<td>
+					<strong>SIM</strong>. Incide sobre a folha.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</strong></td>
+				<td>
+					<strong>SIM</strong>. Multiplicador (0,5 a 2,0) aplicado sobre o RAT.</td>
+				<td>
+					<strong>SIM</strong>.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Contribui&ccedil;&atilde;o a Terceiros (Sistema S)</strong></td>
+				<td>
+					<strong>SIM</strong>. Incide sobre o pr&oacute;-labore: SESI (1,5%), SENAI (1%), INCRA (0,2%), Sal&aacute;rio-Educa&ccedil;&atilde;o (2,5%), SEBRAE (0,6%) &mdash; total &asymp; 5,8% (exceto Simples Nacional).</td>
+				<td>
+					<strong>SIM</strong>. Mesmas al&iacute;quotas sobre a folha.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Simples Nacional &mdash; Anexo I, II, III, V</strong></td>
+				<td>
+					CPP patronal <strong>N&Atilde;O incide</strong> (desonerada). INSS do segurado (11%) e IRRF incidem normalmente. Terceiros tamb&eacute;m desonerados.</td>
+				<td>
+					Mesma regra: CPP e Terceiros desonerados sobre a folha.</td>
+				<td>
+					N/A.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Simples Nacional &mdash; Anexo IV</strong></td>
+				<td>
+					CPP patronal <strong>INCIDE</strong> integralmente (20% + RAT/FAP + Terceiros). Anexo IV n&atilde;o permite desonera&ccedil;&atilde;o.</td>
+				<td>
+					Mesma regra: incid&ecirc;ncia integral.</td>
+				<td>
+					N/A.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Lei 12.545/2011 (Desonera&ccedil;&atilde;o da Folha)</strong></td>
+				<td>
+					Empresas que optam pela desonera&ccedil;&atilde;o (substituem a CPP de 20% pela contribui&ccedil;&atilde;o sobre a receita bruta) <strong>N&Atilde;O</strong> pagam CPP sobre o pr&oacute;-labore, mas mant&ecirc;m RAT/FAP e Terceiros.</td>
+				<td>
+					Mesma regra para a folha salarial.</td>
+				<td>
+					N/A.</td>
+			</tr>
+			<tr bgcolor="#EEEEEE">
+				<th align="center" colspan="4">
+					4. IMPOSTO DE RENDA (IRRF E IRPF)</th>
+			</tr>
+			<tr>
+				<td>
+					<strong>Incid&ecirc;ncia de IRRF na Fonte</strong></td>
+				<td>
+					<strong>SIM</strong>. O pr&oacute;-labore &eacute; rendimento tribut&aacute;vel do trabalho n&atilde;o-assalariado (Art. 42, Lei 8.541/92; RIR/2018, Art. 692).</td>
+				<td>
+					<strong>SIM</strong>. Rendimento do trabalho assalariado (Art. 680 a 691, RIR/2018).</td>
+				<td>
+					<strong>N&Atilde;O</strong>, desde que observados os requisitos da Lei 9.249/95 (Art. 14) e IN RFB 93/97.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Tabela de C&aacute;lculo do IRRF</strong></td>
+				<td>
+					<strong>Tabela Progressiva Mensal</strong> do trabalho n&atilde;o-assalariado (mesmas faixas do assalariado, mas com regras pr&oacute;prias de reten&ccedil;&atilde;o).</td>
+				<td>
+					<strong>Tabela Progressiva Mensal</strong> do trabalho assalariado.</td>
+				<td>
+					<strong>Isento</strong> na fonte (para pessoas f&iacute;sicas). Se distribu&iacute;do a PJ, pode haver tributa&ccedil;&atilde;o na fonte se a PJ benefici&aacute;ria for optante pelo Lucro Presumido/Arbitrado.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Declara&ccedil;&atilde;o de Ajuste Anual (IRPF)</strong></td>
+				<td>
+					Informado como &quot;Rendimentos Tribut&aacute;veis Recebidos de PJ&quot; (Ficha espec&iacute;fica).</td>
+				<td>
+					Informado como &quot;Rendimentos Tribut&aacute;veis Recebidos de PJ&quot; (Ficha espec&iacute;fica).</td>
+				<td>
+					Informado como &quot;Rendimentos Isentos e N&atilde;o Tribut&aacute;veis&quot; (c&oacute;digo 09 &mdash; Lucros e dividendos recebidos).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Dedu&ccedil;&otilde;es Permitidas no IRRF</strong></td>
+				<td>
+					Dependentes, pens&atilde;o aliment&iacute;cia, previd&ecirc;ncia oficial, previd&ecirc;ncia complementar (PGBL at&eacute; 12%).</td>
+				<td>
+					Mesmas dedu&ccedil;&otilde;es.</td>
+				<td>
+					N/A (isento).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Previs&atilde;o de Retribui&ccedil;&atilde;o (PL 233/2024 e discuss&otilde;es 2025)</strong></td>
+				<td>
+					Tributado normalmente.</td>
+				<td>
+					Tributado normalmente.</td>
+				<td>
+					<strong>Aten&ccedil;&atilde;o 2025/2026:</strong> Em discuss&atilde;o no Congresso (PL 233/2024 e apensados) a possibilidade de tributa&ccedil;&atilde;o de dividendos acima de determinado patamar. At&eacute; o presente momento (julho/2026), <strong>mant&eacute;m-se a isen&ccedil;&atilde;o</strong> da Lei 9.249/95, mas o tema &eacute; sens&iacute;vel e deve ser monitorado.</td>
+			</tr>
+			<tr bgcolor="#EEEEEE">
+				<th align="center" colspan="4">
+					5. FUNDO DE GARANTIA DO TEMPO DE SERVI&Ccedil;O (FGTS)</th>
+			</tr>
+			<tr>
+				<td>
+					<strong>Incid&ecirc;ncia de FGTS (8%)</strong></td>
+				<td>
+					<strong>Regra geral: N&Atilde;O</strong>. S&oacute;cio-administrador n&atilde;o &eacute; empregado, logo n&atilde;o h&aacute; dep&oacute;sito de FGTS.</td>
+				<td>
+					<strong>SIM</strong>. 8% sobre a remunera&ccedil;&atilde;o mensal (Art. 15, Lei 8.036/90).</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Facultatividade para Diretor N&atilde;o-Empregado</strong></td>
+				<td>
+					O diretor n&atilde;o-empregado (S.A.) <strong>pode</strong> optar pelo FGTS (Lei 6.919/81, Art. 16; Lei 8.036/90). Se optante, incide 8%.</td>
+				<td>
+					Obrigat&oacute;rio.</td>
+				<td>
+					N/A.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Facultatividade para S&oacute;cio de LTDA</strong></td>
+				<td>
+					A jurisprud&ecirc;ncia e o manual do FGTS admitem a facultatividade, desde que haja previs&atilde;o no Contrato Social e o s&oacute;cio n&atilde;o seja empregado.</td>
+				<td>
+					Obrigat&oacute;rio.</td>
+				<td>
+					N/A.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Multa Rescis&oacute;ria de 40% (ou 50%)</strong></td>
+				<td>
+					<strong>N&Atilde;O</strong> se aplica (salvo se o s&oacute;cio for tamb&eacute;m empregado com CLT).</td>
+				<td>
+					<strong>SIM</strong>. 40% em dispensa sem justa causa; 50% se descumprido prazo do Art. 477, CLT.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr bgcolor="#EEEEEE">
+				<th align="center" colspan="4">
+					6. DIREITOS TRABALHISTAS E VERBAS RESCIS&Oacute;RIAS</th>
+			</tr>
+			<tr>
+				<td>
+					<strong>13&ordm; Sal&aacute;rio (Gratifica&ccedil;&atilde;o Natalina)</strong></td>
+				<td>
+					<strong>N&Atilde;O</strong> &eacute; obrigat&oacute;rio. Pode ser previsto no Contrato Social como liberalidade, mas n&atilde;o h&aacute; imposi&ccedil;&atilde;o legal.</td>
+				<td>
+					<strong>SIM</strong>. Obrigat&oacute;rio (Lei 4.090/62 e Lei 4.749/65).</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>F&eacute;rias Remuneradas</strong></td>
+				<td>
+					<strong>N&Atilde;O</strong> h&aacute; direito legal. Pode ser previsto no Contrato Social como liberalidade (pr&aacute;tica comum).</td>
+				<td>
+					<strong>SIM</strong>. Obrigat&oacute;rio (Art. 7&ordm;, XVII, CF/88 e Arts. 129 a 153, CLT).</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Aviso Pr&eacute;vio</strong></td>
+				<td>
+					<strong>N&Atilde;O</strong> se aplica (rela&ccedil;&atilde;o societ&aacute;ria, n&atilde;o empregat&iacute;cia). A retirada do s&oacute;cio-administrador segue o Art. 1.077 do CC (notifica&ccedil;&atilde;o com 60 dias para LTDA).</td>
+				<td>
+					<strong>SIM</strong>. Proporcional ao tempo de servi&ccedil;o (Lei 12.506/11).</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Horas Extras</strong></td>
+				<td>
+					<strong>N&Atilde;O</strong>. O s&oacute;cio-administrador n&atilde;o est&aacute; sujeito a controle de jornada (Art. 62, CLT, por analogia). N&atilde;o h&aacute; direito a horas extras, salvo previs&atilde;o contratual expressa.</td>
+				<td>
+					<strong>SIM</strong>. Adicional m&iacute;nimo de 50% (Art. 7&ordm;, XVI, CF/88).</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Adicional Noturno</strong></td>
+				<td>
+					<strong>N&Atilde;O</strong> h&aacute; previs&atilde;o legal.</td>
+				<td>
+					<strong>SIM</strong>. 20% sobre a hora diurna (Art. 73, CLT).</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Adicional de Insalubridade/Periculosidade</strong></td>
+				<td>
+					<strong>N&Atilde;O</strong> h&aacute; previs&atilde;o legal. O s&oacute;cio-administrador, por n&atilde;o ser empregado, n&atilde;o se beneficia dos Arts. 189 a 197 da CLT.</td>
+				<td>
+					<strong>SIM</strong>. 10%, 20% ou 40% (insalubridade); 30% (periculosidade).</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>DSR (Descanso Semanal Remunerado)</strong></td>
+				<td>
+					<strong>N&Atilde;O</strong> se aplica.</td>
+				<td>
+					<strong>SIM</strong>. Lei 605/49.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Verbas Rescis&oacute;rias (Dispensa sem Justa Causa)</strong></td>
+				<td>
+					<strong>N&Atilde;O</strong> h&aacute; verbas rescis&oacute;rias trabalhistas. O s&oacute;cio que se retira tem direito ao recebimento de haveres (Art. 1.077, CC), apurados em balan&ccedil;o especial.</td>
+				<td>
+					<strong>SIM</strong>: saldo de sal&aacute;rio, aviso pr&eacute;vio, f&eacute;rias + 1/3, 13&ordm; proporcional, multa 40% FGTS, guias do seguro-desemprego.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Seguro-Desemprego</strong></td>
+				<td>
+					<strong>N&Atilde;O</strong>. O s&oacute;cio-administrador n&atilde;o &eacute; segurado desempregado (Lei 7.998/90).</td>
+				<td>
+					<strong>SIM</strong>, se preenchidos os requisitos legais.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Sal&aacute;rio-Fam&iacute;lia</strong></td>
+				<td>
+					<strong>N&Atilde;O</strong>. Benef&iacute;cio exclusivo do empregado segurado do RGPS.</td>
+				<td>
+					<strong>SIM</strong>, se preenchidos os requisitos de renda.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr bgcolor="#EEEEEE">
+				<th align="center" colspan="4">
+					7. BENEF&Iacute;CIOS PREVIDENCI&Aacute;RIOS (RGPS)</th>
+			</tr>
+			<tr>
+				<td>
+					<strong>Qualidade de Segurado</strong></td>
+				<td>
+					<strong>SIM</strong>, como contribuinte individual (Art. 12, V, &#39;f&#39;, Lei 8.212/91).</td>
+				<td>
+					<strong>SIM</strong>, como empregado.</td>
+				<td>
+					<strong>N&Atilde;O</strong>, se n&atilde;o houver outra fonte de remunera&ccedil;&atilde;o.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Aposentadoria por Idade</strong></td>
+				<td>
+					<strong>SIM</strong>, desde que contribua e atinja a idade m&iacute;nima (regra de transi&ccedil;&atilde;o EC 103/2019).</td>
+				<td>
+					<strong>SIM</strong>.</td>
+				<td>
+					<strong>N&Atilde;O</strong> diretamente (precisa contribuir como facultativo ou por outra fonte).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Aposentadoria por Tempo de Contribui&ccedil;&atilde;o</strong></td>
+				<td>
+					<strong>SIM</strong>, pelas regras de transi&ccedil;&atilde;o da EC 103/2019.</td>
+				<td>
+					<strong>SIM</strong>.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Aux&iacute;lio por Incapacidade Tempor&aacute;ria (antigo aux&iacute;lio-doen&ccedil;a)</strong></td>
+				<td>
+					<strong>SIM</strong>, mediante comprova&ccedil;&atilde;o da qualidade de segurado e car&ecirc;ncia.</td>
+				<td>
+					<strong>SIM</strong>. Os primeiros 15 dias s&atilde;o pagos pelo empregador.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Sal&aacute;rio-Maternidade</strong></td>
+				<td>
+					<strong>SIM</strong>, para a s&oacute;cia-administradora contribuinte individual, mediante car&ecirc;ncia.</td>
+				<td>
+					<strong>SIM</strong>. Pago pelo empregador e compensado na DCTFWeb.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Pens&atilde;o por Morte</strong></td>
+				<td>
+					<strong>SIM</strong>, aos dependentes habilitados no INSS.</td>
+				<td>
+					<strong>SIM</strong>.</td>
+				<td>
+					<strong>N&Atilde;O</strong> (mas os herdeiros recebem os haveres societ&aacute;rios).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Aux&iacute;lio-Acidente</strong></td>
+				<td>
+					<strong>SIM</strong>, se decorrente de acidente de qualquer natureza.</td>
+				<td>
+					<strong>SIM</strong>.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Aposentadoria Especial</strong></td>
+				<td>
+					<strong>SIM</strong>, se comprovada exposi&ccedil;&atilde;o a agentes nocivos (mesmo como contribuinte individual).</td>
+				<td>
+					<strong>SIM</strong>.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr bgcolor="#EEEEEE">
+				<th align="center" colspan="4">
+					8. eSOCIAL &mdash; OBRIGA&Ccedil;&Otilde;ES ACESS&Oacute;RIAS</th>
+			</tr>
+			<tr>
+				<td>
+					<strong>Categoria no eSocial (Tabela 01)</strong></td>
+				<td>
+					<strong>723</strong> &mdash; Contribuinte individual &mdash; Empres&aacute;rio, s&oacute;cio e membro de conselho de administra&ccedil;&atilde;o ou fiscal.<br />
+					<strong>701</strong> &mdash; Contribuinte individual &mdash; Transportador aut&ocirc;nomo (se for o caso).<br />
+					<strong>711</strong> &mdash; Contribuinte individual &mdash; Microempreendedor Individual (MEI) (se for o caso).<br />
+					<strong>721</strong> &mdash; Diretor n&atilde;o empregado com FGTS (se optante).</td>
+				<td>
+					<strong>101</strong> &mdash; Empregado &mdash; Geral (CLT).<br />
+					<strong>103</strong> &mdash; Aprendiz.<br />
+					<strong>104</strong> &mdash; Dom&eacute;stico.<br />
+					<strong>105</strong> &mdash; Contrato Lei 9.601/98.<br />
+					<strong>106</strong> &mdash; Trabalhador tempor&aacute;rio.<br />
+					<strong>111</strong> &mdash; Contrato intermitente.</td>
+				<td>
+					<strong>N&Atilde;O informado no eSocial</strong>. A distribui&ccedil;&atilde;o de lucros &eacute; tratada exclusivamente pela contabilidade societ&aacute;ria e fiscal (ECF, ECD, DIRF).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Eventos do eSocial</strong></td>
+				<td>
+					<strong>S-1200</strong> (Remunera&ccedil;&atilde;o de trabalhador vinculado ao RGPS) &mdash; com <code>indGuia=1</code>.<br />
+					<strong>S-1210</strong> (Pagamentos diversos).<br />
+					<strong>S-2200</strong> (Cadastramento inicial) &mdash; <strong>N&Atilde;O</strong> se aplica ao s&oacute;cio sem v&iacute;nculo. Apenas S-1200 para informar a remunera&ccedil;&atilde;o.</td>
+				<td>
+					<strong>S-2190</strong> (Admiss&atilde;o preliminar), <strong>S-2200</strong> (Cadastramento inicial), <strong>S-2206</strong> (Altera&ccedil;&atilde;o contratual), <strong>S-1200</strong> (Remunera&ccedil;&atilde;o), <strong>S-1210</strong> (Pagamentos), <strong>S-2231</strong> (Afastamentos), <strong>S-2299</strong> (Desligamento).</td>
+				<td>
+					Nenhum evento do eSocial. Tratado na <strong>ECF</strong> (Escritura&ccedil;&atilde;o Cont&aacute;bil Fiscal), <strong>ECD</strong> (Escritura&ccedil;&atilde;o Cont&aacute;bil Digital) e <strong>DIRF</strong> (quando aplic&aacute;vel).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Evento S-1200 &mdash; C&oacute;digo de Categoria</strong></td>
+				<td>
+					<code>codCateg = 723</code> (ou 721, 722, 731, etc., conforme o caso).</td>
+				<td>
+					<code>codCateg = 101</code> (ou 102, 103, 104, etc.).</td>
+				<td>
+					N/A.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Natureza da Rubrica (Tabela 03 do eSocial)</strong></td>
+				<td>
+					<strong>3505</strong> &mdash; Retiradas (pr&oacute;-labore) de diretores empregados.<br />
+					<strong>3506</strong> &mdash; Retiradas (pr&oacute;-labore) de diretores n&atilde;o empregados.<br />
+					<strong>3508</strong> &mdash; Retiradas (pr&oacute;-labore) de propriet&aacute;rios ou s&oacute;cios.</td>
+				<td>
+					<strong>1000</strong> &mdash; Sal&aacute;rio, vencimento, soldo.<br />
+					<strong>1001</strong> &mdash; Subs&iacute;dio.<br />
+					E demais c&oacute;digos conforme a verba (1002, 1003, 1205, etc.).</td>
+				<td>
+					N/A (n&atilde;o h&aacute; rubrica de folha).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Incid&ecirc;ncias no S-1010 (Tabela de Rubricas)</strong></td>
+				<td>
+					<code>codIncCP = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 91, 92, 93, 94]</code> (INSS patronal e segurado).<br />
+					<code>codIncFGTS = 0</code> (sem incid&ecirc;ncia).<br />
+					<code>codIncIRRF = [31, 36, 37, 38, 46, 47, 51, 52]</code>.</td>
+				<td>
+					Incid&ecirc;ncias plenas de INSS, FGTS e IRRF, conforme a rubrica.</td>
+				<td>
+					N/A.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>DIRF (Declara&ccedil;&atilde;o do Imposto de Renda Retido na Fonte)</strong></td>
+				<td>
+					Informado na ficha &quot;Rendimentos de Trabalho N&atilde;o-Assalariado&quot; (c&oacute;digo 10001 &mdash; Pr&oacute;-labore).</td>
+				<td>
+					Informado na ficha &quot;Rendimentos de Trabalho Assalariado&quot;.</td>
+				<td>
+					<strong>N&Atilde;O</strong> informado na DIRF (pois n&atilde;o h&aacute; reten&ccedil;&atilde;o na fonte).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>DCTFWeb</strong></td>
+				<td>
+					<strong>SIM</strong>. Consolida as contribui&ccedil;&otilde;es previdenci&aacute;rias (INSS patronal + segurado + RAT/FAP + Terceiros) apuradas no eSocial.</td>
+				<td>
+					<strong>SIM</strong>. Mesma l&oacute;gica.</td>
+				<td>
+					<strong>N&Atilde;O</strong>. Lucros n&atilde;o geram contribui&ccedil;&otilde;es previdenci&aacute;rias.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>FGTS Digital</strong></td>
+				<td>
+					<strong>N&Atilde;O</strong> (salvo diretor n&atilde;o-empregado optante).</td>
+				<td>
+					<strong>SIM</strong>. Guia mensal gerada com base no S-1200.</td>
+				<td>
+					<strong>N&Atilde;O</strong>.</td>
+			</tr>
+			<tr bgcolor="#EEEEEE">
+				<th align="center" colspan="4">
+					9. TRATAMENTO CONT&Aacute;BIL (CPCs)</th>
+			</tr>
+			<tr>
+				<td>
+					<strong>Classifica&ccedil;&atilde;o na DRE</strong></td>
+				<td>
+					Despesa Operacional &mdash; &quot;Despesas com Administra&ccedil;&atilde;o&quot; ou &quot;Pr&oacute;-Labore da Diretoria&quot;. <strong>Reduz o Lucro L&iacute;quido</strong>.</td>
+				<td>
+					Despesa Operacional &mdash; &quot;Despesas com Pessoal&quot; (sal&aacute;rios, encargos, benef&iacute;cios).</td>
+				<td>
+					<strong>Distribui&ccedil;&atilde;o de Resultado</strong>. Aparece <strong>ap&oacute;s</strong> o Lucro L&iacute;quido, na DLPA (Demonstra&ccedil;&atilde;o de Lucros ou Preju&iacute;zos Acumulados) ou na DMPL. <strong>N&Atilde;O reduz o Lucro L&iacute;quido</strong>.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>CPC Aplic&aacute;vel</strong></td>
+				<td>
+					<strong>CPC 33</strong> &mdash; Remunera&ccedil;&atilde;o a Empregados (por analogia, para diretor empregado). Para s&oacute;cio n&atilde;o-empregado, tratamento societ&aacute;rio.</td>
+				<td>
+					<strong>CPC 33</strong> &mdash; Remunera&ccedil;&atilde;o a Empregados (provis&atilde;o de f&eacute;rias, 13&ordm;, benef&iacute;cios).</td>
+				<td>
+					<strong>CPC 26</strong> &mdash; Pol&iacute;ticas Cont&aacute;beis, Mudan&ccedil;a de Estimativa e Retifica&ccedil;&atilde;o de Erro; <strong>CPC 00</strong> &mdash; Estrutura Conceitual (distribui&ccedil;&atilde;o a propriet&aacute;rios).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Deductibilidade no IRPJ/CSLL (Lucro Real)</strong></td>
+				<td>
+					<strong>SIM</strong>, desde que o pr&oacute;-labore seja: (a) previsto no Contrato Social; (b) pago com habitualidade; (c) compat&iacute;vel com o mercado; (d) escriturado corretamente (Art. 310 do RIR/2018).</td>
+				<td>
+					<strong>SIM</strong>. Dedut&iacute;vel integralmente, desde que pago efetivamente e escriturado.</td>
+				<td>
+					<strong>N&Atilde;O</strong> se aplica (pois &eacute; distribui&ccedil;&atilde;o de lucro, n&atilde;o despesa).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Deductibilidade no Lucro Presumido</strong></td>
+				<td>
+					N&atilde;o h&aacute; an&aacute;lise de deductibilidade (pois o IRPJ &eacute; calculado sobre a receita bruta presumida). O pr&oacute;-labore apenas impacta a contabilidade societ&aacute;ria.</td>
+				<td>
+					Mesma regra.</td>
+				<td>
+					Mesma regra.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Impacto no Balan&ccedil;o Patrimonial</strong></td>
+				<td>
+					Reduz o Patrim&ocirc;nio L&iacute;quido (via resultado do exerc&iacute;cio) quando pago. Se n&atilde;o pago, constitui passivo (obriga&ccedil;&atilde;o a pagar).</td>
+				<td>
+					Mesma l&oacute;gica.</td>
+				<td>
+					Reduz diretamente o Patrim&ocirc;nio L&iacute;quido (conta &quot;Lucros Acumulados&quot; ou &quot;Lucros Distribu&iacute;dos&quot;).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Escritura&ccedil;&atilde;o na ECD (Livro Di&aacute;rio)</strong></td>
+				<td>
+					D&eacute;bito: Despesa com Pr&oacute;-Labore / Cr&eacute;dito: Pr&oacute;-Labore a Pagar (Passivo Circulante).</td>
+				<td>
+					D&eacute;bito: Despesa com Sal&aacute;rios / Cr&eacute;dito: Sal&aacute;rios a Pagar.</td>
+				<td>
+					D&eacute;bito: Lucros Acumulados (PL) / Cr&eacute;dito: Lucros Distribu&iacute;dos a Pagar (Passivo Circulante &mdash; se deliberado e n&atilde;o pago).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Escritura&ccedil;&atilde;o na ECF</strong></td>
+				<td>
+					Informado no Bloco M (e-Lalur) como despesa dedut&iacute;vel (no Lucro Real).</td>
+				<td>
+					Mesma l&oacute;gica.</td>
+				<td>
+					Informado no Bloco F (Lucro Real) ou no Bloco K (Lucro Presumido) como distribui&ccedil;&atilde;o.</td>
+			</tr>
+			<tr bgcolor="#EEEEEE">
+				<th align="center" colspan="4">
+					10. RESPONSABILIDADE, COMPLIANCE E RISCOS</th>
+			</tr>
+			<tr>
+				<td>
+					<strong>Responsabilidade Tribut&aacute;ria (CTN, Art. 135)</strong></td>
+				<td>
+					O s&oacute;cio-administrador responde <strong>solidariamente</strong> pelas obriga&ccedil;&otilde;es tribut&aacute;rias da sociedade quando agir com excesso de poderes ou infra&ccedil;&atilde;o &agrave; lei/contrato.</td>
+				<td>
+					O empregado n&atilde;o responde pelas obriga&ccedil;&otilde;es tribut&aacute;rias da empresa.</td>
+				<td>
+					O s&oacute;cio-quotista responde at&eacute; o limite de suas quotas (LTDA) ou a&ccedil;&otilde;es (S.A.), salvo desconsidera&ccedil;&atilde;o da personalidade jur&iacute;dica.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Desconsidera&ccedil;&atilde;o da Personalidade Jur&iacute;dica (Art. 50, CC)</strong></td>
+				<td>
+					O s&oacute;cio-administrador pode ter seu patrim&ocirc;nio pessoal atingido em caso de confus&atilde;o patrimonial, abuso de finalidade ou fal&ecirc;ncia trabalhista/tribut&aacute;ria.</td>
+				<td>
+					O empregado n&atilde;o sofre desconsidera&ccedil;&atilde;o (&eacute; credor, n&atilde;o devedor).</td>
+				<td>
+					O s&oacute;cio-quotista pode sofrer desconsidera&ccedil;&atilde;o nos mesmos casos do item anterior.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Risco de Caracteriza&ccedil;&atilde;o de V&iacute;nculo Empregat&iacute;cio (S&oacute;cio-Empregado)</strong></td>
+				<td>
+					<strong>ALTO</strong>. Se o s&oacute;cio receber pr&oacute;-labore mas cumprir os 5 requisitos do Art. 3&ordm; da CLT (pessoalidade, subordina&ccedil;&atilde;o, onerosidade, habitualidade e alteridade), a Justi&ccedil;a do Trabalho pode reconhecer o v&iacute;nculo empregat&iacute;cio cumulativo. O s&oacute;cio teria direito a sal&aacute;rio + pr&oacute;-labore + todos os direitos trabalhistas.</td>
+				<td>
+					V&iacute;nculo presumido pela CTPS assinada.</td>
+				<td>
+					<strong>BAIXO</strong>, desde que o s&oacute;cio n&atilde;o exer&ccedil;a atividade subordinada. Se exercer, risco de caracteriza&ccedil;&atilde;o de v&iacute;nculo.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Crime de Sonega&ccedil;&atilde;o Fiscal</strong></td>
+				<td>
+					Se o pr&oacute;-labore for fixado em valor irris&oacute;rio (para reduzir INSS) e o s&oacute;cio retirar lucros acima do pr&oacute;-labore, a Receita Federal pode caracterizar simula&ccedil;&atilde;o e autuar por sonega&ccedil;&atilde;o de contribui&ccedil;&atilde;o previdenci&aacute;ria.</td>
+				<td>
+					Se o sal&aacute;rio for pago &quot;por fora&quot;, caracteriza sonega&ccedil;&atilde;o (INSS, FGTS, IRRF).</td>
+				<td>
+					Se a distribui&ccedil;&atilde;o de lucros for feita sem apura&ccedil;&atilde;o cont&aacute;bil (com base em &quot;caixa&quot;), caracteriza sonega&ccedil;&atilde;o e crime contra a ordem tribut&aacute;ria (Lei 8.137/90).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Crime Falimentar (Lei 11.101/2005)</strong></td>
+				<td>
+					O s&oacute;cio-administrador responde por crimes falimentares (Art. 178 da Lei 11.101/2005) em caso de fal&ecirc;ncia fraudulenta.</td>
+				<td>
+					O empregado n&atilde;o responde por crimes falimentares.</td>
+				<td>
+					O s&oacute;cio-quotista pode responder se concorrer para a fal&ecirc;ncia fraudulenta.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>LGPD (Lei 13.709/2018)</strong></td>
+				<td>
+					O s&oacute;cio-administrador &eacute; <strong>controlador</strong> dos dados pessoais dos empregados. Deve observar a LGPD no tratamento de dados.</td>
+				<td>
+					O empregado &eacute; <strong>titular</strong> de dados pessoais. A empresa deve observar a LGPD.</td>
+				<td>
+					O s&oacute;cio-quotista, se controlador da empresa, responde pelas obriga&ccedil;&otilde;es da LGPD.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Compliance Trabalhista (Lei 14.611/2023 &mdash; Isonomia)</strong></td>
+				<td>
+					N&atilde;o se aplica diretamente (s&oacute;cio n&atilde;o &eacute; empregado). Mas se houver s&oacute;cia-administradora recebendo pr&oacute;-labore inferior ao de s&oacute;cio-administrador homem em situa&ccedil;&atilde;o equivalente, pode haver questionamento societ&aacute;rio (n&atilde;o trabalhista).</td>
+				<td>
+					<strong>APLIC&Aacute;VEL</strong>. Empresas com 100+ empregados devem publicar relat&oacute;rios de transpar&ecirc;ncia salarial semestralmente.</td>
+				<td>
+					N&atilde;o se aplica.</td>
+			</tr>
+			<tr bgcolor="#EEEEEE">
+				<th align="center" colspan="4">
+					11. ESTRAT&Eacute;GIA, PLANEJAMENTO E BOAS PR&Aacute;TICAS</th>
+			</tr>
+			<tr>
+				<td>
+					<strong>Planejamento Tribut&aacute;rio L&iacute;cito</strong></td>
+				<td>
+					Fixar o pr&oacute;-labore no valor de <strong>1 sal&aacute;rio m&iacute;nimo</strong> (se o s&oacute;cio n&atilde;o precisar de aposentadoria por teto) ou no <strong>teto do RGPS</strong> (se quiser se aposentar pelo teto), distribuindo o excedente como lucros (isentos de IRRF e INSS). <strong>Aten&ccedil;&atilde;o</strong>: a RFB tem autuado empresas com pr&oacute;-labore irris&oacute;rio e lucros elevados, caracterizando simula&ccedil;&atilde;o. Recomenda-se pr&oacute;-labore compat&iacute;vel com o mercado.</td>
+				<td>
+					N&atilde;o h&aacute; planejamento tribut&aacute;rio l&iacute;cito para reduzir sal&aacute;rio abaixo do piso da categoria (nulo de pleno direito &mdash; Art. 9&ordm;, CLT).</td>
+				<td>
+					Antecipa&ccedil;&atilde;o de lucros mensais com base em balan&ccedil;os intermedi&aacute;rios (Art. 204 da Lei 6.404/76), desde que o Contrato Social permita e haja lucro real apurado.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Previd&ecirc;ncia Complementar</strong></td>
+				<td>
+					O s&oacute;cio-administrador pode aderir a PGBL (dedut&iacute;vel at&eacute; 12% da renda bruta no IRPF) ou PRP (plano da empresa, se houver).</td>
+				<td>
+					O empregado pode aderir ao plano de previd&ecirc;ncia da empresa (PRP) ou PGBL individual.</td>
+				<td>
+					O s&oacute;cio-quotista pode aplicar os lucros distribu&iacute;dos em previd&ecirc;ncia privada.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Seguro de Vida em Grupo</strong></td>
+				<td>
+					Pode ser contratado como benef&iacute;cio ao s&oacute;cio-administrador (natureza indenizat&oacute;ria, sem incid&ecirc;ncia de INSS/IRRF, conforme Art. 457, &sect; 2&ordm;, CLT, por analogia).</td>
+				<td>
+					Pode ser contratado como benef&iacute;cio ao empregado (sem incid&ecirc;ncia de INSS/FGTS/IRRF, se observados os requisitos).</td>
+				<td>
+					N/A.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Participa&ccedil;&atilde;o nos Lucros ou Resultados (PLR)</strong></td>
+				<td>
+					O s&oacute;cio-administrador <strong>N&Atilde;O</strong> pode receber PLR (pois n&atilde;o &eacute; empregado). A PLR &eacute; benef&iacute;cio exclusivo de empregados (Lei 10.101/2000).</td>
+				<td>
+					<strong>SIM</strong>. A PLR &eacute; tributada em separado (al&iacute;quota progressiva de 0% a 27,5%), n&atilde;o integra sal&aacute;rio e n&atilde;o incide INSS/FGTS.</td>
+				<td>
+					N/A (o s&oacute;cio j&aacute; recebe lucros).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Stock Options e Planos de A&ccedil;&otilde;es</strong></td>
+				<td>
+					O s&oacute;cio-administrador j&aacute; &eacute; s&oacute;cio. Pode haver altera&ccedil;&atilde;o de quotas, mas n&atilde;o se configura stock option.</td>
+				<td>
+					O empregado pode receber stock options (natureza indenizat&oacute;ria, sem incid&ecirc;ncia de INSS/FGTS/IRRF no momento da outorga, conforme Parecer CGC/TE n&ordm; 1/2019).</td>
+				<td>
+					N/A.</td>
+			</tr>
+			<tr bgcolor="#EEEEEE">
+				<th align="center" colspan="4">
+					12. JURISPRUD&Ecirc;NCIA RELEVANTE</th>
+			</tr>
+			<tr>
+				<td>
+					<strong>TST &mdash; V&iacute;nculo Empregat&iacute;cio de S&oacute;cio</strong></td>
+				<td>
+					<strong>S&uacute;mula 269 do TST</strong>: &quot;O empregado que &eacute; tamb&eacute;m s&oacute;cio da empresa n&atilde;o faz jus a horas extras, salvo se provar que cumpria jornada extraordin&aacute;ria&quot;.<br />
+					<strong>OJ 151 da SDI-1 do TST</strong>: &quot;O s&oacute;cio-administrador n&atilde;o &eacute; empregado para fins trabalhistas, salvo se comprovado o v&iacute;nculo empregat&iacute;cio aut&ocirc;nomo&quot;.</td>
+				<td>
+					V&iacute;nculo presumido pela CTPS.</td>
+				<td>
+					N&atilde;o se aplica.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>STJ &mdash; Responsabilidade do S&oacute;cio</strong></td>
+				<td>
+					<strong>REsp 1.168.409/MG</strong>: A desconsidera&ccedil;&atilde;o da personalidade jur&iacute;dica em mat&eacute;ria tribut&aacute;ria exige demonstra&ccedil;&atilde;o de abuso, fraude ou confus&atilde;o patrimonial.</td>
+				<td>
+					N&atilde;o se aplica.</td>
+				<td>
+					Mesma jurisprud&ecirc;ncia do STJ.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>STF &mdash; Tributa&ccedil;&atilde;o de Lucros</strong></td>
+				<td>
+					N&atilde;o se aplica diretamente.</td>
+				<td>
+					N&atilde;o se aplica.</td>
+				<td>
+					<strong>ADI 5.941</strong> e discuss&otilde;es sobre a (in)constitucionalidade da tributa&ccedil;&atilde;o de dividendos. At&eacute; 2026, <strong>mant&eacute;m-se a isen&ccedil;&atilde;o</strong> da Lei 9.249/95.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>RFB &mdash; Fiscaliza&ccedil;&atilde;o de Pr&oacute;-Labore Irrelevante</strong></td>
+				<td>
+					A Receita Federal tem autuado empresas que fixam pr&oacute;-labore em 1 sal&aacute;rio m&iacute;nimo e distribuem lucros elevados, entendendo que h&aacute; <strong>simula&ccedil;&atilde;o</strong> (Art. 116, par&aacute;grafo &uacute;nico, CTN). Recomenda-se pr&oacute;-labore compat&iacute;vel com o mercado e com a fun&ccedil;&atilde;o exercida.</td>
+				<td>
+					A RFB fiscaliza pagamentos &quot;por fora&quot; e omiss&atilde;o de remunera&ccedil;&atilde;o vari&aacute;vel.</td>
+				<td>
+					A RFB fiscaliza distribui&ccedil;&atilde;o de lucros sem apura&ccedil;&atilde;o cont&aacute;bil (com base em &quot;caixa 2&quot;).</td>
+			</tr>
+			<tr bgcolor="#EEEEEE">
+				<th align="center" colspan="4">
+					13. RESUMO EXECUTIVO &mdash; &quot;QUADRO COMPARATIVO R&Aacute;PIDO&quot;</th>
+			</tr>
+			<tr>
+				<td>
+					<strong>Regime Jur&iacute;dico</strong></td>
+				<td>
+					Societ&aacute;rio (C&oacute;digo Civil)</td>
+				<td>
+					Trabalhista (CLT)</td>
+				<td>
+					Societ&aacute;rio (C&oacute;digo Civil)</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>INSS Segurado</strong></td>
+				<td>
+					11% (teto)</td>
+				<td>
+					7,5% a 14% (progressivo)</td>
+				<td>
+					N&atilde;o incide</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>INSS Patronal (20%)</strong></td>
+				<td>
+					Incide (exceto Simples Anexos I, II, III, V)</td>
+				<td>
+					Incide (exceto Simples Anexos I, II, III, V)</td>
+				<td>
+					N&atilde;o incide</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>IRRF</strong></td>
+				<td>
+					Tabela progressiva</td>
+				<td>
+					Tabela progressiva</td>
+				<td>
+					Isento (Lei 9.249/95)</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>FGTS</strong></td>
+				<td>
+					N&atilde;o (salvo diretor optante)</td>
+				<td>
+					Sim (8%)</td>
+				<td>
+					N&atilde;o</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>13&ordm;, F&eacute;rias, Aviso Pr&eacute;vio</strong></td>
+				<td>
+					N&atilde;o (salvo previs&atilde;o contratual)</td>
+				<td>
+					Sim (obrigat&oacute;rios)</td>
+				<td>
+					N&atilde;o</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>eSocial</strong></td>
+				<td>
+					Categoria 723 (S-1200)</td>
+				<td>
+					Categoria 101 (S-2200, S-1200, S-1210)</td>
+				<td>
+					N&atilde;o informado</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>DRE</strong></td>
+				<td>
+					Despesa operacional</td>
+				<td>
+					Despesa operacional</td>
+				<td>
+					Distribui&ccedil;&atilde;o de resultado (ap&oacute;s lucro)</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Depend&ecirc;ncia de Lucro</strong></td>
+				<td>
+					N&atilde;o</td>
+				<td>
+					N&atilde;o</td>
+				<td>
+					Sim</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Principal Risco</strong></td>
+				<td>
+					Caracteriza&ccedil;&atilde;o de v&iacute;nculo empregat&iacute;cio cumulativo; autua&ccedil;&atilde;o da RFB por pr&oacute;-labore irris&oacute;rio</td>
+				<td>
+					Pagamento &quot;por fora&quot;; descumprimento de CCT</td>
+				<td>
+					Distribui&ccedil;&atilde;o sem apura&ccedil;&atilde;o cont&aacute;bil; crime contra a ordem tribut&aacute;ria</td>
+			</tr>
+		</tbody>
+	</table>
+	<h2>
+		3. Valor do Pr&oacute;-Labore: M&iacute;nimo e Recomenda&ccedil;&otilde;es</h2>
+	<h3>
+		3.1. N&atilde;o H&aacute; Valor M&iacute;nimo Legal</h3>
+	<p>
+		A legisla&ccedil;&atilde;o <strong>n&atilde;o estabelece valor m&iacute;nimo obrigat&oacute;rio</strong> para o Pr&oacute;-Labore. No entanto, a Receita Federal e a jurisprud&ecirc;ncia administrativa recomendam:</p>
+	<h3>
+		3.2. Recomenda&ccedil;&otilde;es Pr&aacute;ticas</h3>
+	<ul>
+		<li>
+			<strong>Pelo menos o sal&aacute;rio m&iacute;nimo:</strong> Evita questionamentos sobre a real atividade do s&oacute;cio;</li>
+		<li>
+			<strong>Piso da categoria:</strong> Se houver previs&atilde;o em CCT para a fun&ccedil;&atilde;o equivalente de administrador;</li>
+		<li>
+			<strong>Proporcional ao faturamento:</strong> Pr&oacute;-Labore muito baixo com distribui&ccedil;&atilde;o de lucros alta pode caracterizar sonega&ccedil;&atilde;o (SC Cosit 120/2016);</li>
+		<li>
+			<strong>Pesquisa de mercado:</strong> Valor compat&iacute;vel com fun&ccedil;&otilde;es semelhantes de gest&atilde;o em empresas do mesmo porte;</li>
+	</ul>
+	<h3>
+		3.3. Risco da Distribui&ccedil;&atilde;o de Lucros Desproporcional</h3>
+	<p>
+		<strong>⚠️ ALERTA FISCAL:</strong> A Solu&ccedil;&atilde;o de Consulta Cosit n&ordm; 120/2016 estabelece que a distribui&ccedil;&atilde;o de lucros desproporcional ao Pr&oacute;-Labore (ex: s&oacute;cio com Pr&oacute;-Labore de R$ 1.500,00 e distribui&ccedil;&atilde;o de lucros de R$ 50.000,00/m&ecirc;s) pode ser considerada <strong>distribui&ccedil;&atilde;o disfar&ccedil;ada de lucros</strong>, caracterizando sonega&ccedil;&atilde;o de INSS e IRRF. A Receita Federal pode autuar e cobrar os tributos n&atilde;o recolhidos sobre a diferen&ccedil;a.</p>
+	<h2>
+		4. Incid&ecirc;ncias Tribut&aacute;rias por Regime</h2>
+	<h3>
+		4.1. Matriz de Incid&ecirc;ncias por Regime Tribut&aacute;rio</h3>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Regime</th>
+				<th>
+					INSS (Retido do S&oacute;cio)</th>
+				<th>
+					CPP (Patronal)</th>
+				<th>
+					IRRF</th>
+				<th>
+					FGTS</th>
+				<th>
+					Terceiros</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>Simples Nacional (Anexos I, II, III, V)</strong></td>
+				<td>
+					11% sobre o Pr&oacute;-Labore (limitado ao teto)</td>
+				<td>
+					<strong>N&Atilde;O</strong> (CPP inclusa no DAS)</td>
+				<td>
+					Tabela progressiva</td>
+				<td>
+					N&Atilde;O</td>
+				<td>
+					N&Atilde;O</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Simples Nacional (Anexo IV)</strong></td>
+				<td>
+					11% sobre o Pr&oacute;-Labore (limitado ao teto)</td>
+				<td>
+					<strong>20%</strong> sobre o Pr&oacute;-Labore</td>
+				<td>
+					Tabela progressiva</td>
+				<td>
+					N&Atilde;O</td>
+				<td>
+					5,8% sobre o Pr&oacute;-Labore</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Lucro Presumido</strong></td>
+				<td>
+					11% sobre o Pr&oacute;-Labore (limitado ao teto)</td>
+				<td>
+					<strong>20%</strong> sobre o Pr&oacute;-Labore</td>
+				<td>
+					Tabela progressiva</td>
+				<td>
+					N&Atilde;O</td>
+				<td>
+					5,8% sobre o Pr&oacute;-Labore</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Lucro Real</strong></td>
+				<td>
+					11% sobre o Pr&oacute;-Labore (limitado ao teto)</td>
+				<td>
+					<strong>20%</strong> sobre o Pr&oacute;-Labore</td>
+				<td>
+					Tabela progressiva</td>
+				<td>
+					N&Atilde;O</td>
+				<td>
+					5,8% sobre o Pr&oacute;-Labore</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>MEI</strong></td>
+				<td>
+					<strong>N&Atilde;O h&aacute; Pr&oacute;-Labore</strong> (contribui&ccedil;&atilde;o via DAS: 5% do SM)</td>
+				<td>
+					N&Atilde;O</td>
+				<td>
+					N&Atilde;O</td>
+				<td>
+					N&Atilde;O</td>
+				<td>
+					N&Atilde;O</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>
+		4.2. C&aacute;lculo do INSS sobre Pr&oacute;-Labore</h3>
+	<p>
+		O s&oacute;cio-administrador &eacute; <strong>contribuinte individual</strong> e pode optar por duas formas de contribui&ccedil;&atilde;o:</p>
+	<h4>
+		Op&ccedil;&atilde;o 1: Plano Normal (11% sobre o teto)</h4>
+	<ul>
+		<li>
+			Al&iacute;quota: 11%</li>
+		<li>
+			Base: Pr&oacute;-Labore (limitado ao teto do INSS - R$ 8.475,55 em 2026)</li>
+		<li>
+			Desconto m&aacute;ximo: R$ 932,31 (teto do contribuinte individual)</li>
+		<li>
+			Direito: Aposentadoria por tempo de contribui&ccedil;&atilde;o (com teto) e demais benef&iacute;cios</li>
+	</ul>
+	<h4>
+		Op&ccedil;&atilde;o 2: Plano Simplificado (5% sobre o sal&aacute;rio m&iacute;nimo)</h4>
+	<ul>
+		<li>
+			Al&iacute;quota: 5%</li>
+		<li>
+			Base: Sal&aacute;rio m&iacute;nimo (R$ 1.621,00 em 2026)</li>
+		<li>
+			Contribui&ccedil;&atilde;o: R$ 81,05</li>
+		<li>
+			Direito: Apenas aposentadoria por idade (1 sal&aacute;rio m&iacute;nimo)</li>
+	</ul>
+	<p>
+		<strong>⚠️ IMPORTANTE:</strong> O s&oacute;cio-administrador <strong>n&atilde;o pode</strong> optar pelo plano simplificado se j&aacute; contribui como contribuinte individual em outra atividade ou se a empresa for do Simples Nacional (nesse caso, a contribui&ccedil;&atilde;o &eacute; de 11% sobre o Pr&oacute;-Labore, limitada ao teto).</p>
+	<h3>
+		4.3. C&aacute;lculo do IRRF sobre Pr&oacute;-Labore</h3>
+	<p>
+		O IRRF &eacute; calculado pela <strong>tabela progressiva mensal</strong>, com aplica&ccedil;&atilde;o do redutor da Lei 15.270/2025 (a partir de 2026):</p>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Base de C&aacute;lculo (R$)</th>
+				<th>
+					Al&iacute;quota</th>
+				<th>
+					Parcela a Deduzir (R$)</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					At&eacute; R$ 2.428,80</td>
+				<td>
+					0%</td>
+				<td>
+					R$ 0,00</td>
+			</tr>
+			<tr>
+				<td>
+					De R$ 2.428,81 a R$ 2.826,65</td>
+				<td>
+					7,5%</td>
+				<td>
+					R$ 182,16</td>
+			</tr>
+			<tr>
+				<td>
+					De R$ 2.826,66 a R$ 3.751,05</td>
+				<td>
+					15%</td>
+				<td>
+					R$ 394,16</td>
+			</tr>
+			<tr>
+				<td>
+					De R$ 3.751,06 a R$ 4.664,68</td>
+				<td>
+					22,5%</td>
+				<td>
+					R$ 675,49</td>
+			</tr>
+			<tr>
+				<td>
+					Acima de R$ 4.664,68</td>
+				<td>
+					27,5%</td>
+				<td>
+					R$ 908,73</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>
+		4.4. Exemplo Pr&aacute;tico: Pr&oacute;-Labore de R$ 5.000,00</h3>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Tributo</th>
+				<th>
+					C&aacute;lculo</th>
+				<th>
+					Valor</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					Pr&oacute;-Labore bruto</td>
+				<td>
+					-</td>
+				<td>
+					R$ 5.000,00</td>
+			</tr>
+			<tr>
+				<td>
+					(-) INSS (11% sobre R$ 5.000,00)</td>
+				<td>
+					5.000 &times; 11%</td>
+				<td>
+					R$ 550,00</td>
+			</tr>
+			<tr>
+				<td>
+					(-) IRRF (base: 5.000 - 550 = 4.450)</td>
+				<td>
+					(4.450 &times; 22,5%) - 675,49</td>
+				<td>
+					R$ 326,01</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Pr&oacute;-Labore l&iacute;quido</strong></td>
+				<td>
+					5.000 - 550 - 326,01</td>
+				<td>
+					<strong>R$ 4.123,99</strong></td>
+			</tr>
+			<tr>
+				<td>
+					CPP patronal (20% - LP/LR/Anexo IV)</td>
+				<td>
+					5.000 &times; 20%</td>
+				<td>
+					R$ 1.000,00</td>
+			</tr>
+			<tr>
+				<td>
+					Terceiros (5,8% - LP/LR/Anexo IV)</td>
+				<td>
+					5.000 &times; 5,8%</td>
+				<td>
+					R$ 290,00</td>
+			</tr>
+		</tbody>
+	</table>
+	<h2>
+		5. Tratamento no eSocial</h2>
+	<h3>
+		5.1. Categoria do S&oacute;cio-Administrador</h3>
+	<p>
+		No eSocial, o s&oacute;cio-administrador deve ser cadastrado como <strong>&quot;Trabalhador Sem V&iacute;nculo&quot;</strong>, utilizando o c&oacute;digo de categoria <strong>723</strong> (Empres&aacute;rios, S&oacute;cios e Membros de conselho de administra&ccedil;&atilde;o ou fiscal).</p>
+	<h3>
+		5.2. Eventos Aplic&aacute;veis</h3>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Evento</th>
+				<th>
+					Descri&ccedil;&atilde;o</th>
+				<th>
+					Aplic&aacute;vel ao S&oacute;cio?</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>S-2200</strong></td>
+				<td>
+					Cadastramento inicial do trabalhador</td>
+				<td>
+					SIM (categoria 723)</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>S-1200</strong></td>
+				<td>
+					Remunera&ccedil;&atilde;o de trabalhador vinculado</td>
+				<td>
+					SIM (remunera&ccedil;&atilde;o do Pr&oacute;-Labore)</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>S-1210</strong></td>
+				<td>
+					Pagamentos diversos</td>
+				<td>
+					SIM (pagamento l&iacute;quido do Pr&oacute;-Labore)</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>S-2299</strong></td>
+				<td>
+					Desligamento</td>
+				<td>
+					SIM (se o s&oacute;cio deixar a administra&ccedil;&atilde;o)</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>S-1299</strong></td>
+				<td>
+					Fechamento de eventos peri&oacute;dicos</td>
+				<td>
+					SIM</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>
+		5.3. Tratamento na Planilha de Eventos do ERP</h3>
+	<p>
+		Na planilha &quot;Relacao de Eventos.xlsx&quot;, o Pr&oacute;-Labore &eacute; representado pelo <strong>c&oacute;digo [3]</strong>:</p>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					C&oacute;digo</th>
+				<th>
+					Descri&ccedil;&atilde;o</th>
+				<th>
+					Tipo</th>
+				<th>
+					FGTS</th>
+				<th>
+					INSS</th>
+				<th>
+					Acumula&ccedil;&otilde;es</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>[3]</strong></td>
+				<td>
+					Pr&oacute;-labore</td>
+				<td>
+					Rendimento</td>
+				<td>
+					SIM</td>
+				<td>
+					Folha e rescis&atilde;o</td>
+				<td>
+					F&eacute;rias e Rescis&atilde;o, Informe</td>
+			</tr>
+		</tbody>
+	</table>
+	<h4>
+		F&oacute;rmula do C&oacute;digo [3] (da planilha):</h4>
+	<pre>
+<code>([@24]==1 ? [@1]*[@3] : [@1]/[@2]*[@3])
+
+Interpreta&ccedil;&atilde;o:
+- Se horista ([@24]==1): Valor da Hora &times; N&uacute;mero de Dias/Horas Trabalhados
+- Se mensalista: Sal&aacute;rio Contratual / N&uacute;mero de Dias do M&ecirc;s &times; N&uacute;mero de Dias Trabalhados
+
+Para o s&oacute;cio-administrador (que normalmente &eacute; mensalista):
+Pr&oacute;-Labore = Valor Contratual / Dias do M&ecirc;s &times; Dias Trabalhados</code></pre>
+	<h2>
+		6. MEI e o Pr&oacute;-Labore</h2>
+	<h3>
+		6.1. N&atilde;o H&aacute; Obrigatoriedade de Pr&oacute;-Labore para MEI</h3>
+	<p>
+		A legisla&ccedil;&atilde;o <strong>n&atilde;o prev&ecirc; a obrigatoriedade</strong> de retirada de Pr&oacute;-Labore para o Microempreendedor Individual (MEI). O entendimento &eacute; que:</p>
+	<ul>
+		<li>
+			O faturamento do MEI (at&eacute; R$ 81.000,00/ano em 2026) j&aacute; &eacute; considerado a retirada do empreendedor</li>
+		<li>
+			O MEI j&aacute; contribui para o INSS com al&iacute;quota reduzida via DAS (5% do sal&aacute;rio m&iacute;nimo = R$ 81,05/m&ecirc;s em 2026)</li>
+		<li>
+			Se o MEI tiver empregado, deve recolher 11% de INSS sobre o sal&aacute;rio do empregado (limitado ao teto) + 20% de CPP + FGTS</li>
+	</ul>
+	<h3>
+		6.2. MEI que Deseja Contribuir com 11%</h3>
+	<p>
+		Se o MEI desejar se aposentar por tempo de contribui&ccedil;&atilde;o (e n&atilde;o apenas por idade), pode complementar a contribui&ccedil;&atilde;o:</p>
+	<ul>
+		<li>
+			Contribui&ccedil;&atilde;o b&aacute;sica: 5% do sal&aacute;rio m&iacute;nimo (R$ 81,05)</li>
+		<li>
+			Complementa&ccedil;&atilde;o: 6% adicionais (totalizando 11%)</li>
+		<li>
+			Forma: Via GPS ou DARF complementar (c&oacute;digo 1910)</li>
+	</ul>
+	<h2>
+		7. Empresas Sem Movimento</h2>
+	<h3>
+		7.1. Pr&oacute;-Labore Opcional</h3>
+	<p>
+		Em empresas sem faturamento, a retirada de Pr&oacute;-Labore &eacute; <strong>opcional</strong>. No entanto, se o s&oacute;cio-administrador deseja manter a qualidade de segurado do INSS, pode retirar um Pr&oacute;-Labore m&iacute;nimo (sal&aacute;rio m&iacute;nimo) e recolher o INSS.</p>
+	<h3>
+		7.2. Obriga&ccedil;&otilde;es Acess&oacute;rias de Empresa Inativa</h3>
+	<ul>
+		<li>
+			<strong>SEFIP sem movimento:</strong> Na primeira compet&ecirc;ncia de inatividade</li>
+		<li>
+			<strong>SEFIP compet&ecirc;ncia 13:</strong> Todo m&ecirc;s de janeiro (declara&ccedil;&atilde;o anual de inatividade)</li>
+		<li>
+			<strong>eSocial:</strong> Mesmo inativa, a empresa deve enviar eventos de fechamento (S-1299) informando aus&ecirc;ncia de movimento</li>
+	</ul>
+	<h2>
+		8. Regras de Neg&oacute;cio para o ERP (Python/Django)</h2>
+	<p>
+		Abaixo, a implementa&ccedil;&atilde;o de um motor completo que trata Pr&oacute;-Labore com incid&ecirc;ncias por regime tribut&aacute;rio, c&aacute;lculo de INSS/IRRF/CPP e integra&ccedil;&atilde;o com eSocial.</p>
+	<pre>
+<code># Motor Completo de C&aacute;lculo de Pr&oacute;-Labore para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+from dataclasses import dataclass
+from typing import Optional
+
+@dataclass
+class SocioAdministrador:
+    &quot;&quot;&quot;Estrutura para representar um s&oacute;cio-administrador.&quot;&quot;&quot;
+    nome: str
+    cpf: str
+    valor_pro_labora: Decimal
+    regime_tributario: str  # &#39;SIMPLES_I_II_III_V&#39;, &#39;SIMPLES_IV&#39;, &#39;LUCRO_PRESUMIDO&#39;, &#39;LUCRO_REAL&#39;, &#39;MEI&#39;
+    opcao_inss: str = &#39;NORMAL&#39;  # &#39;NORMAL&#39; (11%) ou &#39;SIMPLIFICADO&#39; (5%)
+    dias_trabalhados: int = 30
+    dias_mes: int = 30
+
+class MotorProLabor:
+    &quot;&quot;&quot;Motor completo para c&aacute;lculo de Pr&oacute;-Labore.&quot;&quot;&quot;
+    
+    def __init__(self):
+        self.teto_inss_2026 = Decimal(&#39;8475.55&#39;)
+        self.teto_inss_contribuinte_individual = Decimal(&#39;932.31&#39;)
+        self.salario_minimo_2026 = Decimal(&#39;1621.00&#39;)
+        self.aliquota_inss_normal = Decimal(&#39;0.11&#39;)
+        self.aliquota_inss_simplificado = Decimal(&#39;0.05&#39;)
+        self.aliquota_cpp = Decimal(&#39;0.20&#39;)
+        self.aliquota_terceiros = Decimal(&#39;0.058&#39;)
+        
+        # Tabela IRRF 2026
+        self.tabelas_irrf = [
+            {&quot;limite&quot;: Decimal(&#39;2428.80&#39;), &quot;aliquota&quot;: Decimal(&#39;0&#39;), &quot;deducao&quot;: Decimal(&#39;0&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;2826.65&#39;), &quot;aliquota&quot;: Decimal(&#39;0.075&#39;), &quot;deducao&quot;: Decimal(&#39;182.16&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;3751.05&#39;), &quot;aliquota&quot;: Decimal(&#39;0.15&#39;), &quot;deducao&quot;: Decimal(&#39;394.16&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;4664.68&#39;), &quot;aliquota&quot;: Decimal(&#39;0.225&#39;), &quot;deducao&quot;: Decimal(&#39;675.49&#39;)},
+            {&quot;limite&quot;: Decimal(&#39;999999999&#39;), &quot;aliquota&quot;: Decimal(&#39;0.275&#39;), &quot;deducao&quot;: Decimal(&#39;908.73&#39;)}
+        ]
+        
+        # Redutor Lei 15.270/2025
+        self.limite_isencao_efetiva = Decimal(&#39;5000.00&#39;)
+        self.limite_reducao_maxima = Decimal(&#39;7350.00&#39;)
+        self.fator_redutor_fixo = Decimal(&#39;978.62&#39;)
+        self.fator_redutor_coeficiente = Decimal(&#39;0.133145&#39;)
+    
+    def calcular_inss(self, socio: SocioAdministrador) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula o INSS sobre o Pr&oacute;-Labore.
+        &quot;&quot;&quot;
+        # Proporcionalizar Pr&oacute;-Labore se n&atilde;o trabalhou o m&ecirc;s inteiro
+        pro_labora_proporcional = (
+            socio.valor_pro_labora / Decimal(str(socio.dias_mes))
+        ) * Decimal(str(socio.dias_trabalhados))
+        
+        if socio.opcao_inss == &#39;SIMPLIFICADO&#39;:
+            # Plano simplificado: 5% sobre sal&aacute;rio m&iacute;nimo
+            base = self.salario_minimo_2026
+            aliquota = self.aliquota_inss_simplificado
+            inss = (base * aliquota).quantize(Decimal(&#39;0.01&#39;))
+        else:
+            # Plano normal: 11% sobre Pr&oacute;-Labore (limitado ao teto)
+            base = min(pro_labora_proporcional, self.teto_inss_2026)
+            aliquota = self.aliquota_inss_normal
+            inss = (base * aliquota).quantize(Decimal(&#39;0.01&#39;))
+            
+            # Limitar ao teto do contribuinte individual
+            inss = min(inss, self.teto_inss_contribuinte_individual)
+        
+        return {
+            &quot;pro_labora_bruto&quot;: float(pro_labora_proporcional.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;base_calculo&quot;: float(base.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;aliquota&quot;: float(aliquota * 100),
+            &quot;inss_retido&quot;: float(inss),
+            &quot;opcao&quot;: socio.opcao_inss
+        }
+    
+    def calcular_irrf(self, base_calculo: Decimal, pro_labora_bruto: Decimal) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula o IRRF sobre o Pr&oacute;-Labore com redutor da Lei 15.270/2025.
+        &quot;&quot;&quot;
+        base = Decimal(str(base_calculo))
+        bruto = Decimal(str(pro_labora_bruto))
+        
+        # Identificar faixa
+        faixa_aplicavel = None
+        for faixa in self.tabelas_irrf:
+            if base &lt;= faixa[&quot;limite&quot;]:
+                faixa_aplicavel = faixa
+                break
+        
+        if not faixa_aplicavel:
+            return {&quot;irrf&quot;: 0.0, &quot;aliquota&quot;: 0.0}
+        
+        # Calcular IRRF bruto
+        irrf_bruto = (base * faixa_aplicavel[&quot;aliquota&quot;]) - faixa_aplicavel[&quot;deducao&quot;]
+        irrf_bruto = max(irrf_bruto, Decimal(&#39;0&#39;))
+        
+        # Aplicar redutor Lei 15.270/2025
+        if bruto &lt;= self.limite_isencao_efetiva:
+            reducao = irrf_bruto  # Isen&ccedil;&atilde;o efetiva
+        elif bruto &lt;= self.limite_reducao_maxima:
+            reducao = self.fator_redutor_fixo - (self.fator_redutor_coeficiente * bruto)
+            reducao = max(reducao, Decimal(&#39;0&#39;))
+        else:
+            reducao = Decimal(&#39;0&#39;)
+        
+        irrf_final = max(irrf_bruto - reducao, Decimal(&#39;0&#39;))
+        
+        return {
+            &quot;base_calculo&quot;: float(base),
+            &quot;aliquota_nominal&quot;: float(faixa_aplicavel[&quot;aliquota&quot;] * 100),
+            &quot;deducao_faixa&quot;: float(faixa_aplicavel[&quot;deducao&quot;]),
+            &quot;irrf_bruto&quot;: float(irrf_bruto.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;reducao_lei_15270&quot;: float(reducao.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;irrf_retido&quot;: float(irrf_final.quantize(Decimal(&#39;0.01&#39;)))
+        }
+    
+    def calcular_cpp_terceiros(self, socio: SocioAdministrador) -&gt; dict:
+        &quot;&quot;&quot;
+        Calcula CPP e Terceiros conforme regime tribut&aacute;rio.
+        &quot;&quot;&quot;
+        pro_labora = Decimal(str(socio.valor_pro_labora))
+        
+        # Regimes que N&Atilde;O t&ecirc;m CPP e Terceiros (inclusos no DAS)
+        if socio.regime_tributario in [&#39;SIMPLES_I_II_III_V&#39;, &#39;MEI&#39;]:
+            return {
+                &quot;cpp&quot;: 0.0,
+                &quot;terceiros&quot;: 0.0,
+                &quot;total_patronal&quot;: 0.0,
+                &quot;observacao&quot;: &quot;CPP e Terceiros inclusos no DAS (ou n&atilde;o aplic&aacute;vel para MEI)&quot;
+            }
+        
+        # Regimes que t&ecirc;m CPP e Terceiros
+        cpp = (pro_labora * self.aliquota_cpp).quantize(Decimal(&#39;0.01&#39;))
+        terceiros = (pro_labora * self.aliquota_terceiros).quantize(Decimal(&#39;0.01&#39;))
+        
+        return {
+            &quot;cpp&quot;: float(cpp),
+            &quot;terceiros&quot;: float(terceiros),
+            &quot;total_patronal&quot;: float(cpp + terceiros),
+            &quot;observacao&quot;: f&quot;CPP 20% + Terceiros 5,8% aplic&aacute;veis ao regime {socio.regime_tributario}&quot;
+        }
+    
+    def calcular_pro_labora_completo(self, socio: SocioAdministrador) -&gt; dict:
+        &quot;&quot;&quot;
+        Motor completo: calcula Pr&oacute;-Labore com todos os tributos.
+        &quot;&quot;&quot;
+        # 1. Calcular INSS
+        inss_info = self.calcular_inss(socio)
+        
+        # 2. Calcular IRRF (base = Pr&oacute;-Labore - INSS)
+        base_irrf = Decimal(str(inss_info[&quot;pro_labora_bruto&quot;])) - Decimal(str(inss_info[&quot;inss_retido&quot;]))
+        irrf_info = self.calcular_irrf(base_irrf, Decimal(str(inss_info[&quot;pro_labora_bruto&quot;])))
+        
+        # 3. Calcular CPP e Terceiros
+        patronal_info = self.calcular_cpp_terceiros(socio)
+        
+        # 4. Pr&oacute;-Labore l&iacute;quido
+        pro_labora_liquido = (
+            Decimal(str(inss_info[&quot;pro_labora_bruto&quot;])) 
+            - Decimal(str(inss_info[&quot;inss_retido&quot;])) 
+            - Decimal(str(irrf_info[&quot;irrf_retido&quot;]))
+        )
+        
+        # 5. C&oacute;digo eSocial
+        codigo_esocial = &quot;723&quot;  # Empres&aacute;rios, S&oacute;cios e Membros de conselho
+        
+        return {
+            &quot;socio&quot;: socio.nome,
+            &quot;cpf&quot;: socio.cpf,
+            &quot;regime_tributario&quot;: socio.regime_tributario,
+            &quot;pro_labora_bruto&quot;: inss_info[&quot;pro_labora_bruto&quot;],
+            &quot;inss&quot;: inss_info,
+            &quot;irrf&quot;: irrf_info,
+            &quot;patronal&quot;: patronal_info,
+            &quot;pro_labora_liquido&quot;: float(pro_labora_liquido.quantize(Decimal(&#39;0.01&#39;))),
+            &quot;codigo_esocial&quot;: codigo_esocial,
+            &quot;categoria_esocial&quot;: &quot;Trabalhador Sem V&iacute;nculo&quot;,
+            &quot;rubrica_evento&quot;: &quot;[3] Pr&oacute;-labore&quot;,
+            &quot;total_encargos&quot;: float(
+                Decimal(str(inss_info[&quot;inss_retido&quot;])) 
+                + Decimal(str(irrf_info[&quot;irrf_retido&quot;])) 
+                + Decimal(str(patronal_info[&quot;total_patronal&quot;]))
+            )
+        }
+    
+    def validar_proporcionalidade_lucros(self, pro_labora: Decimal, distribuicao_lucros: Decimal) -&gt; dict:
+        &quot;&quot;&quot;
+        Valida se a distribui&ccedil;&atilde;o de lucros &eacute; proporcional ao Pr&oacute;-Labore.
+        Alerta para risco de autua&ccedil;&atilde;o da Receita Federal (SC Cosit 120/2016).
+        &quot;&quot;&quot;
+        pro_lab = Decimal(str(pro_labora))
+        lucros = Decimal(str(distribuicao_lucros))
+        
+        if pro_lab == 0:
+            return {
+                &quot;proporcional&quot;: False,
+                &quot;risco&quot;: &quot;ALTO&quot;,
+                &quot;observacao&quot;: &quot;Pr&oacute;-Labore zero com distribui&ccedil;&atilde;o de lucros. Alto risco de autua&ccedil;&atilde;o por distribui&ccedil;&atilde;o disfar&ccedil;ada de lucros (SC Cosit 120/2016).&quot;
+            }
+        
+        # Raz&atilde;o lucros / Pr&oacute;-Labore
+        razao = lucros / pro_lab
+        
+        # Recomenda&ccedil;&atilde;o: lucros n&atilde;o devem exceder 10x o Pr&oacute;-Labore
+        if razao &gt; 10:
+            return {
+                &quot;proporcional&quot;: False,
+                &quot;razao&quot;: float(razao),
+                &quot;risco&quot;: &quot;ALTO&quot;,
+                &quot;observacao&quot;: f&quot;Distribui&ccedil;&atilde;o de lucros {razao:.1f}x superior ao Pr&oacute;-Labore. Risco de autua&ccedil;&atilde;o por distribui&ccedil;&atilde;o disfar&ccedil;ada.&quot;
+            }
+        elif razao &gt; 5:
+            return {
+                &quot;proporcional&quot;: True,
+                &quot;razao&quot;: float(razao),
+                &quot;risco&quot;: &quot;MEDIO&quot;,
+                &quot;observacao&quot;: f&quot;Distribui&ccedil;&atilde;o de lucros {razao:.1f}x superior ao Pr&oacute;-Labore. Recomenda-se aumentar o Pr&oacute;-Labore.&quot;
+            }
+        else:
+            return {
+                &quot;proporcional&quot;: True,
+                &quot;razao&quot;: float(razao),
+                &quot;risco&quot;: &quot;BAIXO&quot;,
+                &quot;observacao&quot;: f&quot;Distribui&ccedil;&atilde;o de lucros {razao:.1f}x superior ao Pr&oacute;-Labore. Proporcionalidade aceit&aacute;vel.&quot;
+            }
+
+
+# ============================================================
+# TESTES DO MOTOR COMPLETO
+# ============================================================
+motor = MotorProLabor()
+
+print(&quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 1: S&Oacute;CIO EM EMPRESA DO LUCRO PRESUMIDO (Pr&oacute;-Labore R$ 5.000)&quot;)
+print(&quot;=&quot; * 80)
+socio1 = SocioAdministrador(
+    nome=&quot;Jo&atilde;o Silva&quot;,
+    cpf=&quot;123.456.789-00&quot;,
+    valor_pro_labora=Decimal(&#39;5000.00&#39;),
+    regime_tributario=&#39;LUCRO_PRESUMIDO&#39;,
+    opcao_inss=&#39;NORMAL&#39;
+)
+r1 = motor.calcular_pro_labora_completo(socio1)
+print(f&quot;S&oacute;cio: {r1[&#39;socio&#39;]}&quot;)
+print(f&quot;Regime: {r1[&#39;regime_tributario&#39;]}&quot;)
+print(f&quot;Pr&oacute;-Labore Bruto: R$ {r1[&#39;pro_labora_bruto&#39;]:.2f}&quot;)
+print(f&quot;\nINSS Retido: R$ {r1[&#39;inss&#39;][&#39;inss_retido&#39;]:.2f} ({r1[&#39;inss&#39;][&#39;aliquota&#39;]}% sobre R$ {r1[&#39;inss&#39;][&#39;base_calculo&#39;]:.2f})&quot;)
+print(f&quot;IRRF Retido: R$ {r1[&#39;irrf&#39;][&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;  - Base IRRF: R$ {r1[&#39;irrf&#39;][&#39;base_calculo&#39;]:.2f}&quot;)
+print(f&quot;  - Redutor Lei 15.270/2025: R$ {r1[&#39;irrf&#39;][&#39;reducao_lei_15270&#39;]:.2f}&quot;)
+print(f&quot;CPP Patronal (20%): R$ {r1[&#39;patronal&#39;][&#39;cpp&#39;]:.2f}&quot;)
+print(f&quot;Terceiros (5,8%): R$ {r1[&#39;patronal&#39;][&#39;terceiros&#39;]:.2f}&quot;)
+print(f&quot;\nPr&oacute;-Labore L&iacute;quido: R$ {r1[&#39;pro_labora_liquido&#39;]:.2f}&quot;)
+print(f&quot;Total de Encargos: R$ {r1[&#39;total_encargos&#39;]:.2f}&quot;)
+print(f&quot;\neSocial: Categoria {r1[&#39;codigo_esocial&#39;]} - {r1[&#39;categoria_esocial&#39;]}&quot;)
+print(f&quot;Rubrica: {r1[&#39;rubrica_evento&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 2: S&Oacute;CIO EM EMPRESA DO SIMPLES NACIONAL (Anexo I)&quot;)
+print(&quot;=&quot; * 80)
+socio2 = SocioAdministrador(
+    nome=&quot;Maria Santos&quot;,
+    cpf=&quot;987.654.321-00&quot;,
+    valor_pro_labora=Decimal(&#39;3000.00&#39;),
+    regime_tributario=&#39;SIMPLES_I_II_III_V&#39;,
+    opcao_inss=&#39;NORMAL&#39;
+)
+r2 = motor.calcular_pro_labora_completo(socio2)
+print(f&quot;S&oacute;cio: {r2[&#39;socio&#39;]}&quot;)
+print(f&quot;Regime: {r2[&#39;regime_tributario&#39;]}&quot;)
+print(f&quot;Pr&oacute;-Labore Bruto: R$ {r2[&#39;pro_labora_bruto&#39;]:.2f}&quot;)
+print(f&quot;INSS Retido: R$ {r2[&#39;inss&#39;][&#39;inss_retido&#39;]:.2f}&quot;)
+print(f&quot;IRRF Retido: R$ {r2[&#39;irrf&#39;][&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;CPP Patronal: R$ {r2[&#39;patronal&#39;][&#39;cpp&#39;]:.2f} ({r2[&#39;patronal&#39;][&#39;observacao&#39;]})&quot;)
+print(f&quot;\nPr&oacute;-Labore L&iacute;quido: R$ {r2[&#39;pro_labora_liquido&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 3: S&Oacute;CIO EM EMPRESA DO SIMPLES ANEXO IV&quot;)
+print(&quot;=&quot; * 80)
+socio3 = SocioAdministrador(
+    nome=&quot;Pedro Costa&quot;,
+    cpf=&quot;456.789.123-00&quot;,
+    valor_pro_labora=Decimal(&#39;4000.00&#39;),
+    regime_tributario=&#39;SIMPLES_IV&#39;,
+    opcao_inss=&#39;NORMAL&#39;
+)
+r3 = motor.calcular_pro_labora_completo(socio3)
+print(f&quot;S&oacute;cio: {r3[&#39;socio&#39;]}&quot;)
+print(f&quot;Regime: {r3[&#39;regime_tributario&#39;]}&quot;)
+print(f&quot;Pr&oacute;-Labore Bruto: R$ {r3[&#39;pro_labora_bruto&#39;]:.2f}&quot;)
+print(f&quot;INSS Retido: R$ {r3[&#39;inss&#39;][&#39;inss_retido&#39;]:.2f}&quot;)
+print(f&quot;IRRF Retido: R$ {r3[&#39;irrf&#39;][&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;CPP Patronal (20%): R$ {r3[&#39;patronal&#39;][&#39;cpp&#39;]:.2f}&quot;)
+print(f&quot;Terceiros (5,8%): R$ {r3[&#39;patronal&#39;][&#39;terceiros&#39;]:.2f}&quot;)
+print(f&quot;\nPr&oacute;-Labore L&iacute;quido: R$ {r3[&#39;pro_labora_liquido&#39;]:.2f}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 4: VALIDA&Ccedil;&Atilde;O DE PROPORCIONALIDADE DE LUCROS&quot;)
+print(&quot;=&quot; * 80)
+v1 = motor.validar_proporcionalidade_lucros(
+    pro_labora=Decimal(&#39;1500.00&#39;),
+    distribuicao_lucros=Decimal(&#39;50000.00&#39;)
+)
+print(f&quot;Pr&oacute;-Labore: R$ 1.500,00&quot;)
+print(f&quot;Distribui&ccedil;&atilde;o de Lucros: R$ 50.000,00&quot;)
+print(f&quot;Proporcional: {v1[&#39;proporcional&#39;]}&quot;)
+print(f&quot;Risco: {v1[&#39;risco&#39;]}&quot;)
+print(f&quot;Observa&ccedil;&atilde;o: {v1[&#39;observacao&#39;]}&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot; * 80)
+print(&quot;CEN&Aacute;RIO 5: PR&Oacute;-LABORE PROPORCIONAL (S&oacute;cio trabalhou 15 dias)&quot;)
+print(&quot;=&quot; * 80)
+socio5 = SocioAdministrador(
+    nome=&quot;Ana Oliveira&quot;,
+    cpf=&quot;321.654.987-00&quot;,
+    valor_pro_labora=Decimal(&#39;6000.00&#39;),
+    regime_tributario=&#39;LUCRO_REAL&#39;,
+    opcao_inss=&#39;NORMAL&#39;,
+    dias_trabalhados=15,
+    dias_mes=30
+)
+r5 = motor.calcular_pro_labora_completo(socio5)
+print(f&quot;S&oacute;cio: {r5[&#39;socio&#39;]}&quot;)
+print(f&quot;Pr&oacute;-Labore Contratual: R$ 6.000,00&quot;)
+print(f&quot;Dias Trabalhados: {socio5.dias_trabalhados}/{socio5.dias_mes}&quot;)
+print(f&quot;Pr&oacute;-Labore Proporcional: R$ {r5[&#39;pro_labora_bruto&#39;]:.2f}&quot;)
+print(f&quot;INSS Retido: R$ {r5[&#39;inss&#39;][&#39;inss_retido&#39;]:.2f}&quot;)
+print(f&quot;IRRF Retido: R$ {r5[&#39;irrf&#39;][&#39;irrf_retido&#39;]:.2f}&quot;)
+print(f&quot;Pr&oacute;-Labore L&iacute;quido: R$ {r5[&#39;pro_labora_liquido&#39;]:.2f}&quot;)</code></pre>
+	<h2>
+		9. Checklist de Conformidade para ERP/Compliance</h2>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Ponto de Verifica&ccedil;&atilde;o</th>
+				<th>
+					A&ccedil;&atilde;o Preventiva no Sistema</th>
+				<th>
+					Risco de N&atilde;o Conformidade</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>S&oacute;cio n&atilde;o cadastrado no eSocial</strong></td>
+				<td>
+					Exigir cadastro do s&oacute;cio como categoria 723 (S-2200) antes de processar Pr&oacute;-Labore.</td>
+				<td>
+					Impossibilidade de transmitir S-1200; autua&ccedil;&atilde;o do MTE.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>INSS n&atilde;o retido do Pr&oacute;-Labore</strong></td>
+				<td>
+					Motor deve calcular e reter 11% (ou 5% se plano simplificado) automaticamente.</td>
+				<td>
+					Autua&ccedil;&atilde;o da RFB; cobran&ccedil;a de INSS + multa de 75% a 150%.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>CPP n&atilde;o aplicada em Lucro Real/Presumido/Anexo IV</strong></td>
+				<td>
+					Parametrizar CPP de 20% para regimes que a exigem; zerar para Simples Anexos I, II, III, V.</td>
+				<td>
+					Sonega&ccedil;&atilde;o previdenci&aacute;ria; autua&ccedil;&atilde;o da RFB.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>IRRF n&atilde;o calculado</strong></td>
+				<td>
+					Aplicar tabela progressiva + redutor Lei 15.270/2025 sobre base (Pr&oacute;-Labore - INSS).</td>
+				<td>
+					Sonega&ccedil;&atilde;o fiscal; autua&ccedil;&atilde;o da RFB.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Distribui&ccedil;&atilde;o de lucros desproporcional</strong></td>
+				<td>
+					Alertar se lucros excederem 10x o Pr&oacute;-Labore (SC Cosit 120/2016).</td>
+				<td>
+					Autua&ccedil;&atilde;o por distribui&ccedil;&atilde;o disfar&ccedil;ada de lucros; cobran&ccedil;a de INSS sobre lucros.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>MEI com Pr&oacute;-Labore cadastrado</strong></td>
+				<td>
+					Bloquear cadastro de Pr&oacute;-Labore para MEI (n&atilde;o &eacute; obrigat&oacute;rio nem recomendado).</td>
+				<td>
+					Confus&atilde;o cont&aacute;bil; questionamento da RFB.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Pr&oacute;-Labore classificado como sal&aacute;rio (CLT)</strong></td>
+				<td>
+					S&oacute;cio deve ser categoria 723 (sem v&iacute;nculo), n&atilde;o 101 (empregado CLT).</td>
+				<td>
+					V&iacute;nculo empregat&iacute;cio reconhecido judicialmente; FGTS, f&eacute;rias, 13&ordm; retroativos.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Pr&oacute;-Labore n&atilde;o previsto no contrato social</strong></td>
+				<td>
+					Exigir upload de altera&ccedil;&atilde;o contratual que preveja o valor do Pr&oacute;-Labore.</td>
+				<td>
+					Questionamento da RFB sobre a legalidade da retirada.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Empresa inativa sem declara&ccedil;&atilde;o</strong></td>
+				<td>
+					Gerar automaticamente SEFIP sem movimento e eSocial S-1299 de inatividade.</td>
+				<td>
+					Multa por falta de declara&ccedil;&atilde;o; suspens&atilde;o do CNPJ.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Uso de float em vez de Decimal</strong></td>
+				<td>
+					Utilizar <code>Decimal</code> do Python; arredondar apenas no final.</td>
+				<td>
+					Erros de centavos acumulados; diverg&ecirc;ncia na DCTFWeb.</td>
+			</tr>
+		</tbody>
+	</table>
+	<h2>
+		10. Fluxograma Decis&oacute;rio: Processamento de Pr&oacute;-Labore no ERP</h2>
+	<pre>
+<code>IN&Iacute;CIO: Processamento da Folha de Pagamento
+│
+├─► 1. Identificar Tipo de Trabalhador:
+│   │
+│   ├─► &Eacute; s&oacute;cio-administrador?
+│   │   ├─► SIM &rarr; Categoria eSocial 723 (sem v&iacute;nculo)
+│   │   │   └─► Aplicar l&oacute;gica de Pr&oacute;-Labore
+│   │   └─► N&Atilde;O &rarr; Categoria 101 (empregado CLT)
+│   │       └─► Aplicar l&oacute;gica de sal&aacute;rio normal
+│   │
+│   └─► Verificar regime tribut&aacute;rio da empresa
+│
+├─► 2. Verificar Previs&atilde;o Contratual:
+│   │
+│   ├─► Valor do Pr&oacute;-Labore previsto no contrato social?
+│   │   ├─► SIM &rarr; Prosseguir
+│   │   └─► N&Atilde;O &rarr; Alerta: &quot;Pr&oacute;-Labore sem previs&atilde;o contratual&quot;
+│   │
+│   └─► Empresa &eacute; MEI?
+│       ├─► SIM &rarr; Bloquear Pr&oacute;-Labore (n&atilde;o aplic&aacute;vel)
+│       └─► N&Atilde;O &rarr; Prosseguir
+│
+├─► 3. Calcular INSS:
+│   │
+│   ├─► Op&ccedil;&atilde;o do s&oacute;cio: NORMAL ou SIMPLIFICADO?
+│   │   ├─► NORMAL &rarr; 11% sobre Pr&oacute;-Labore (limitado ao teto R$ 932,31)
+│   │   └─► SIMPLIFICADO &rarr; 5% sobre sal&aacute;rio m&iacute;nimo (R$ 81,05)
+│   │
+│   └─► Reten&ccedil;&atilde;o na fonte (empresa ret&eacute;m e recolhe)
+│
+├─► 4. Calcular IRRF:
+│   │
+│   ├─► Base = Pr&oacute;-Labore - INSS
+│   ├─► Aplicar tabela progressiva
+│   ├─► Aplicar redutor Lei 15.270/2025 (se aplic&aacute;vel)
+│   └─► Reten&ccedil;&atilde;o na fonte
+│
+├─► 5. Calcular CPP e Terceiros (conforme regime):
+│   │
+│   ├─► Simples Nacional (Anexos I, II, III, V)?
+│   │   └─► CPP = 0 (inclusa no DAS) | Terceiros = 0
+│   │
+│   ├─► Simples Nacional (Anexo IV)?
+│   │   └─► CPP = 20% | Terceiros = 5,8%
+│   │
+│   ├─► Lucro Presumido?
+│   │   └─► CPP = 20% | Terceiros = 5,8%
+│   │
+│   └─► Lucro Real?
+│       └─► CPP = 20% | Terceiros = 5,8%
+│
+├─► 6. Calcular Pr&oacute;-Labore L&iacute;quido:
+│   │
+│   └─► L&iacute;quido = Bruto - INSS - IRRF
+│
+├─► 7. Validar Proporcionalidade de Lucros:
+│   │
+│   ├─► Calcular raz&atilde;o: Distribui&ccedil;&atilde;o de Lucros / Pr&oacute;-Labore
+│   ├─► Raz&atilde;o &gt; 10? &rarr; Alerta de risco ALTO (SC Cosit 120/2016)
+│   ├─► Raz&atilde;o &gt; 5? &rarr; Alerta de risco MEDIO
+│   └─► Raz&atilde;o &le; 5? &rarr; Proporcionalidade aceit&aacute;vel
+│
+├─► 8. Gerar Rubrica no Holerite:
+│   │
+│   ├─► Rubrica [3]: Pr&oacute;-Labore (bruto)
+│   ├─► Rubrica [71]: INSS retido
+│   ├─► Rubrica [72]: IRRF retido
+│   └─► Rubrica [55]: FGTS (N&Atilde;O aplic&aacute;vel ao s&oacute;cio)
+│
+├─► 9. Transmitir ao eSocial:
+│   │
+│   ├─► S-2200: Cadastro do s&oacute;cio (categoria 723)
+│   ├─► S-1200: Remunera&ccedil;&atilde;o do Pr&oacute;-Labore
+│   ├─► S-1210: Pagamento l&iacute;quido
+│   └─► S-1299: Fechamento dos eventos peri&oacute;dicos
+│
+├─► 10. Gerar Guias de Recolhimento:
+│   │
+│   ├─► DCTFWeb: INSS retido + CPP + Terceiros
+│   └─► DARF: IRRF retido
+│
+└─► FIM: Pr&oacute;-Labore processado com conformidade</code></pre>
+	<h2>
+		11. Base Legal Consolidada</h2>
+	<ul>
+		<li>
+			<strong>C&oacute;digo Civil (Art. 1.071):</strong> Remunera&ccedil;&atilde;o dos administradores pode ser estabelecida no contrato social</li>
+		<li>
+			<strong>Lei 8.212/1991 (Art. 12, V):</strong> S&oacute;cio-administrador &eacute; contribuinte individual do INSS</li>
+		<li>
+			<strong>Decreto 3.048/1999 (Arts. 9&ordm; e 10):</strong> Regulamenta a contribui&ccedil;&atilde;o do contribuinte individual</li>
+		<li>
+			<strong>IN RFB 971/2009 (Arts. 45 a 52):</strong> Procedimentos de reten&ccedil;&atilde;o e recolhimento</li>
+		<li>
+			<strong>LC 123/2006 (Arts. 13 e 18):</strong> Tratamento do Pr&oacute;-Labore no Simples Nacional</li>
+		<li>
+			<strong>Solu&ccedil;&atilde;o de Consulta Cosit 120/2016:</strong> Distribui&ccedil;&atilde;o de lucros desproporcional pode caracterizar sonega&ccedil;&atilde;o</li>
+		<li>
+			<strong>Lei 15.270/2025:</strong> Redutor do IRRF (aplic&aacute;vel ao Pr&oacute;-Labore)</li>
+	</ul>
+	<h2>
+		12. Links Oficiais para Consulta</h2>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Recurso</th>
+				<th>
+					Link</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					Lei 8.212/1991</td>
+				<td>
+					http://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm</td>
+			</tr>
+			<tr>
+				<td>
+					LC 123/2006 (Simples Nacional)</td>
+				<td>
+					http://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm</td>
+			</tr>
+			<tr>
+				<td>
+					Decreto 3.048/1999 (RPS)</td>
+				<td>
+					http://www.planalto.gov.br/ccivil_03/decreto/d3048.htm</td>
+			</tr>
+			<tr>
+				<td>
+					C&oacute;digo Civil/2002</td>
+				<td>
+					http://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm</td>
+			</tr>
+			<tr>
+				<td>
+					Solu&ccedil;&atilde;o de Consulta Cosit 120/2016</td>
+				<td>
+					http://normas.receita.fazenda.gov.br/sijut2consulta/link.action?visao=anotado&amp;idAto=76675</td>
+			</tr>
+			<tr>
+				<td>
+					eSocial - Manual T&eacute;cnico</td>
+				<td>
+					https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais</td>
+			</tr>
+			<tr>
+				<td>
+					Receita Federal - Contribuinte Individual</td>
+				<td>
+					https://www.gov.br/receitafederal/pt-br/assuntos/tributos/contribuicoes-sociais/contribuinte-individual</td>
+			</tr>
+		</tbody>
+	</table>
+	<h2>
+		13. S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h2>
+	<p>
+		O Pr&oacute;-Labore &eacute; uma verba de alta complexidade tribut&aacute;ria, com incid&ecirc;ncias variando conforme o regime tribut&aacute;rio da empresa. O erro mais comum &eacute; tratar o s&oacute;cio como empregado CLT (gerando FGTS, f&eacute;rias e 13&ordm; indevidos) ou n&atilde;o reter INSS/IRRF (gerando autua&ccedil;&atilde;o da RFB). Outro erro grave &eacute; permitir distribui&ccedil;&atilde;o de lucros desproporcional ao Pr&oacute;-Labore, caracterizando sonega&ccedil;&atilde;o fiscal.</p>
+	<p>
+		Para o ERP SaaS, recomenda-se:</p>
+	<ol>
+		<li>
+			<strong>Cadastrar s&oacute;cio como categoria 723</strong> no eSocial (sem v&iacute;nculo empregat&iacute;cio).</li>
+		<li>
+			<strong>Calcular INSS automaticamente</strong> (11% sobre teto ou 5% sobre SM, conforme op&ccedil;&atilde;o).</li>
+		<li>
+			<strong>Aplicar IRRF pela tabela progressiva</strong> com redutor Lei 15.270/2025.</li>
+		<li>
+			<strong>Parametrizar CPP por regime</strong>: 20% para Lucro Real/Presumido/Anexo IV; 0% para Simples Anexos I, II, III, V.</li>
+		<li>
+			<strong>Validar proporcionalidade de lucros</strong>: alertar se lucros excederem 10x o Pr&oacute;-Labore.</li>
+		<li>
+			<strong>Bloquear Pr&oacute;-Labore para MEI</strong> (n&atilde;o aplic&aacute;vel).</li>
+		<li>
+			<strong>Exigir previs&atilde;o contratual</strong> do valor do Pr&oacute;-Labore.</li>
+		<li>
+			<strong>Gerar rubrica [3]</strong> conforme planilha de eventos do ERP.</li>
+		<li>
+			<strong>Usar precis&atilde;o decimal absoluta</strong> (<code>Decimal</code> do Python).</li>
+	</ol>
+	<p>
+		O escrit&oacute;rio que domina a engenharia do Pr&oacute;-Labore entrega ao cliente n&atilde;o apenas uma folha correta, mas uma blindagem contra autua&ccedil;&otilde;es da Receita Federal e passivos trabalhistas.</p>
+	<h2>
+		14. Gloss&aacute;rio T&eacute;cnico</h2>
+	<dl>
+		<dt>
+			<strong>Pr&oacute;-Labore:&nbsp;</strong>Remunera&ccedil;&atilde;o do s&oacute;cio-administrador pelo exerc&iacute;cio da gest&atilde;o da empresa, com natureza jur&iacute;dica distinta do sal&aacute;rio e da distribui&ccedil;&atilde;o de lucros.</dt>
+		<dt>
+			<strong>Contribuinte Individual:&nbsp;</strong>Classifica&ccedil;&atilde;o previdenci&aacute;ria do s&oacute;cio-administrador, que contribui para o INSS sobre o Pr&oacute;-Labore (11% ou 5%).</dt>
+		<dt>
+			<strong>CPP (Contribui&ccedil;&atilde;o Patronal Previdenci&aacute;ria):&nbsp;</strong>Contribui&ccedil;&atilde;o de 20% de responsabilidade da empresa sobre o Pr&oacute;-Labore (aplic&aacute;vel a Lucro Real/Presumido e Simples Anexo IV).</dt>
+		<dt>
+			<strong>Categoria 723 (eSocial):&nbsp;</strong>C&oacute;digo de categoria para &quot;Empres&aacute;rios, S&oacute;cios e Membros de conselho de administra&ccedil;&atilde;o ou fiscal&quot; (trabalhador sem v&iacute;nculo).</dt>
+		<dt>
+			<strong>Plano Normal de INSS:&nbsp;</strong>Op&ccedil;&atilde;o de contribui&ccedil;&atilde;o de 11% sobre o Pr&oacute;-Labore (limitado ao teto), com direito a aposentadoria por tempo de contribui&ccedil;&atilde;o.</dt>
+		<dt>
+			<strong>Plano Simplificado de INSS:&nbsp;</strong>Op&ccedil;&atilde;o de contribui&ccedil;&atilde;o de 5% sobre o sal&aacute;rio m&iacute;nimo, com direito apenas a aposentadoria por idade (1 sal&aacute;rio m&iacute;nimo).</dt>
+		<dt>
+			<strong>Distribui&ccedil;&atilde;o Disfar&ccedil;ada de Lucros:&nbsp;</strong>Pr&aacute;tica de distribuir lucros desproporcionalmente ao Pr&oacute;-Labore, caracterizando sonega&ccedil;&atilde;o de INSS e IRRF (SC Cosit 120/2016).</dt>
+		<dt>
+			<strong>Contrato Social:&nbsp;</strong>Documento que formaliza a constitui&ccedil;&atilde;o da empresa e deve prever o valor do Pr&oacute;-Labore dos s&oacute;cios-administradores.</dt>
+		<dt>
+			<strong>MEI (Microempreendedor Individual):&nbsp;</strong>Regime especial para microempresas com faturamento at&eacute; R$ 81.000,00/ano, para o qual n&atilde;o h&aacute; obrigatoriedade de Pr&oacute;-Labore.</dt>
+		<dt>
+			<strong>Redutor Lei 15.270/2025:&nbsp;</strong>Mecanismo de redu&ccedil;&atilde;o do IRRF para rendimentos at&eacute; R$ 7.350,00, garantindo isen&ccedil;&atilde;o efetiva at&eacute; R$ 5.000,00 (aplic&aacute;vel ao Pr&oacute;-Labore).</dt>
+	</dl>
+	<h2>
+		15. Conclus&atilde;o</h2>
+	<p>
+		O Pr&oacute;-Labore &eacute; uma verba de alta complexidade tribut&aacute;ria, com incid&ecirc;ncias variando conforme o regime tribut&aacute;rio da empresa (Simples, Lucro Presumido, Lucro Real). A correta classifica&ccedil;&atilde;o do s&oacute;cio como &quot;Trabalhador Sem V&iacute;nculo&quot; (categoria 723 no eSocial), a reten&ccedil;&atilde;o de INSS e IRRF, e a aplica&ccedil;&atilde;o de CPP conforme o regime s&atilde;o os pilares da conformidade legal.</p>
+	<p>
+		Para escrit&oacute;rios de contabilidade e ERPs SaaS, dominar essa engenharia significa:</p>
+	<ul>
+		<li>
+			<strong>Evitar autua&ccedil;&otilde;es da Receita Federal</strong> por sonega&ccedil;&atilde;o de INSS/IRRF ou distribui&ccedil;&atilde;o disfar&ccedil;ada de lucros</li>
+		<li>
+			<strong>Prevenir passivos trabalhistas</strong> por reconhecimento de v&iacute;nculo empregat&iacute;cio indevido</li>
+		<li>
+			<strong>Garantir conformidade com eSocial e DCTFWeb</strong></li>
+		<li>
+			<strong>Oferecer consultoria de alto valor agregado</strong> ao cliente</li>
+		<li>
+			<strong>Se diferenciar no mercado</strong> como um escrit&oacute;rio tecnicamente impec&aacute;vel</li>
+	</ul>
+	<p>
+		<strong>Recomenda&ccedil;&atilde;o final:</strong> Para escrit&oacute;rios que atendem empresas de todos os portes e regimes, a parametriza&ccedil;&atilde;o do motor de Pr&oacute;-Labore no ERP SaaS &eacute; um dos investimentos de maior retorno.</p>
+	<p>
+		Um sistema que</p>
+	<ul>
+		<li>
+			(i) trata o s&oacute;cio como categoria 723 (sem v&iacute;nculo),</li>
+		<li>
+			(ii) calcula INSS/IRRF/CPP conforme o regime tribut&aacute;rio,</li>
+		<li>
+			(iii) valida proporcionalidade de lucros,</li>
+		<li>
+			(iv) bloqueia Pr&oacute;-Labore para MEI, e</li>
+		<li>
+			(v) usa precis&atilde;o decimal absoluta, transforma o contador em um verdadeiro guardi&atilde;o da conformidade tribut&aacute;ria e trabalhista. Isso fideliza o cliente, reduz o risco de autua&ccedil;&otilde;es e posiciona o escrit&oacute;rio como l&iacute;der t&eacute;cnico no mercado.</li>
+	</ul>
+</div>
+
+
+        
+    
+
+
+</div>
+
+{% endblock titudos %}

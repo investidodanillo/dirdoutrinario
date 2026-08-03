@@ -965,7 +965,306 @@ TOTAL = R$ 491,00
 					A utiliza&ccedil;&atilde;o de fatores multiplicadores transforma o c&aacute;lculo de horas trabalhistas em um modelo matem&aacute;tico gen&eacute;rico, modular e altamente reutiliz&aacute;vel. Essa abordagem &eacute; compat&iacute;vel com sistemas profissionais de folha de pagamento, permitindo representar diferentes tipos de adicionais apenas alterando os fatores aplic&aacute;veis, sem modificar a estrutura da f&oacute;rmula principal.</p>
 			</div>
 			<p>
+<hr/ >
+<hr/ >
+<hr/ >
+<html>
+<body>
+<h1>Cálculo de Horas Extras - Tratamento Técnico Completo</h1>
 
+<h2>1. Fundamentação Legal</h2>
+<ul>
+<li><strong>CF/1988, art. 7º, XIII:</strong> duração do trabalho normal não superior a 8 horas diárias e 44 semanais, facultada a compensação de horários e redução da jornada, mediante acordo ou convenção coletiva de trabalho.</li>
+<li><strong>CF/1988, art. 7º, XVI:</strong> remuneração do serviço extraordinário superior, no mínimo, em 50% à do normal.</li>
+<li><strong>CLT, art. 59:</strong> é lícita a prorrogação da jornada normal até 2 horas extras diárias, mediante acordo individual, convenção ou acordo coletivo, com adicional mínimo de 50%.</li>
+<li><strong>CLT, art. 61:</strong> não são devidas como extras quando houver compensação de jornada (banco de horas).</li>
+<li><strong>Súmula 291 do TST:</strong> supressão parcial ou total de horas extras habituais gera indenização.</li>
+<li><strong>Súmula 347 do TST:</strong> reflexos de horas extras habituais devem observar o valor da hora na época do pagamento das verbas rescisórias.</li>
+<li><strong>Súmula 37 do TST:</strong> adicional noturno integra a hora extra.</li>
+<li><strong>OJ 195 SDI-1 TST:</strong> adicional de periculosidade integra a base de cálculo das horas extras.</li>
+<li><strong>Súmula 264 do TST:</strong> a remuneração do serviço suplementar é devida ainda que não tenha sido autorizada, salvo banco de horas regular.</li>
+</ul>
+
+<h2>2. Variáveis do Cálculo</h2>
+<table border="1">
+<tr><th>Variável</th><th>Descrição</th><th>Fonte</th></tr>
+<tr><td>Salário Mensal (SM)</td><td>Remuneração base do mês</td><td>Contrato</td></tr>
+<tr><td>Divisor Mensal (DM)</td><td>Horas mensais (220, 200, 180, 150, 130, etc.)</td><td>Jornada contratual</td></tr>
+<tr><td>Valor Hora Normal (VHN)</td><td>SM ÷ DM</td><td>Cálculo</td></tr>
+<tr><td>Percentual HE (%)</td><td>Mínimo 50% (legal) ou superior (norma coletiva)</td><td>CLT/CCT/ACT</td></tr>
+<tr><td>Quantidade de HE (QHE)</td><td>Horas extras efetivamente realizadas</td><td>Controle de ponto</td></tr>
+<tr><td>Adicional Noturno (AN)</td><td>20% sobre a hora diurna (se aplicável)</td><td>CLT art. 73</td></tr>
+<tr><td>Periculosidade/Insalubridade</td><td>30% / 10%, 20% ou 40% (se aplicável)</td><td>CLT/NR-15/NR-16</td></tr>
+<tr><td>Dias úteis (DU)</td><td>Dias úteis do mês</td><td>Calendário</td></tr>
+<tr><td>DSR (Domingos e Feriados)</td><td>Dias de repouso semanal remunerado</td><td>Calendário</td></tr>
+</table>
+
+<h2>3. Fórmulas Matemáticas Básicas</h2>
+
+<h3>3.1 Valor da Hora Normal</h3>
+<p><strong>Fórmula:</strong> VHN = SM ÷ DM</p>
+<p><strong>Divisores comuns (jornada semanal × 30 ÷ dias da semana):</strong></p>
+<ul>
+<li>44h/semana, 6 dias: divisor = 220</li>
+<li>40h/semana, 5 dias: divisor = 200</li>
+<li>36h/semana, 6 dias: divisor = 180</li>
+<li>30h/semana, 5 dias: divisor = 150</li>
+<li>25h/semana, 5 dias: divisor = 125</li>
+<li>22h/semana, 5 dias: divisor = 110</li>
+</ul>
+
+<h3>3.2 Valor da Hora Extra (sem adicionais)</h3>
+<p><strong>Fórmula:</strong> VHE = VHN × (1 + %HE/100)</p>
+<p>Exemplo: VHN = R$ 10,00 e HE = 50% → VHE = 10,00 × 1,50 = <strong>R$ 15,00</strong></p>
+
+<h3>3.3 Valor Total das Horas Extras</h3>
+<p><strong>Fórmula:</strong> VTHE = QHE × VHE</p>
+
+<h3>3.4 Reflexo no DSR (Súmula 172 TST + Lei 605/49)</h3>
+<p><strong>Fórmula:</strong> DSR_HE = (VTHE ÷ DU) × (DSR + Feriados)</p>
+
+<h2>4. Exemplo Prático 1 - Empregado Mensalista</h2>
+<p><strong>Dados do empregado:</strong></p>
+<ul>
+<li>Cargo: Auxiliar Administrativo</li>
+<li>Salário mensal: R$ 2.200,00</li>
+<li>Jornada: 44h semanais (8h/dia de 2ª a 6ª + 4h aos sábados) - divisor 220</li>
+<li>HE realizadas no mês: 48 horas</li>
+<li>Percentual HE: 50% (legal)</li>
+<li>Mês com 26 dias úteis e 5 domingos/feriados</li>
+</ul>
+
+<p><strong>Memória de cálculo:</strong></p>
+<ol>
+<li>VHN = 2.200,00 ÷ 220 = <strong>R$ 10,00</strong></li>
+<li>VHE = 10,00 × 1,50 = <strong>R$ 15,00</strong></li>
+<li>VTHE = 48 × 15,00 = <strong>R$ 720,00</strong> (rubrica HE 50%)</li>
+<li>DSR_HE = (720,00 ÷ 26) × 5 = <strong>R$ 138,46</strong> (rubrica DSR s/ HE)</li>
+<li><strong>Total bruto das HE = R$ 858,46</strong></li>
+</ol>
+
+<h2>5. Exemplo Prático 2 - Empregado Horista</h2>
+<p><strong>Dados:</strong></p>
+<ul>
+<li>Salário/hora: R$ 12,00</li>
+<li>HE realizadas: 38 horas</li>
+<li>Percentual HE: 70% (norma coletiva)</li>
+<li>Mês com 24 dias úteis e 6 domingos/feriados</li>
+</ul>
+
+<p><strong>Memória de cálculo:</strong></p>
+<ol>
+<li>VHE = 12,00 × 1,70 = <strong>R$ 20,40</strong></li>
+<li>VTHE = 38 × 20,40 = <strong>R$ 775,20</strong></li>
+<li>DSR_HE = (775,20 ÷ 24) × 6 = <strong>R$ 193,80</strong></li>
+<li><strong>Total bruto = R$ 969,00</strong></li>
+</ol>
+
+<h2>6. Exemplo Prático 3 - Comissionista Puro (Súmula 340 TST)</h2>
+<p><strong>Dados:</strong></p>
+<ul>
+<li>Jornada: 220h mensais</li>
+<li>Comissões auferidas no mês: R$ 7.000,00</li>
+<li>HE realizadas: 40 horas (50%)</li>
+<li>Mês com 27 dias úteis e 4 domingos/feriados</li>
+</ul>
+
+<p><strong>Memória de cálculo:</strong></p>
+<ol>
+<li>Jornada diária = 44 ÷ 6 = 7h20min</li>
+<li>Nº de horas relativas aos RSR = 7h20min × 4 = 29h20min</li>
+<li>Horas efetivamente trabalhadas = 220 - 29h20min = 198h</li>
+<li>Valor hora das comissões = 7.000,00 ÷ 198 = <strong>R$ 35,35</strong></li>
+<li>VHE = 35,35 × 1,50 = <strong>R$ 53,03</strong></li>
+<li>VTHE = 40 × 53,03 = <strong>R$ 2.121,20</strong></li>
+<li>DSR_HE = (2.121,20 ÷ 27) × 4 = <strong>R$ 314,25</strong></li>
+<li><strong>Total bruto = R$ 2.435,45</strong></li>
+</ol>
+
+<h2>7. Exemplo Prático 4 - HE com Adicional Noturno (Súmula 37 TST)</h2>
+<p><strong>Dados:</strong></p>
+<ul>
+<li>Salário mensal: R$ 2.200,00 (divisor 220)</li>
+<li>HE noturnas realizadas: 38 horas (50%)</li>
+<li>Mês com 26 dias úteis e 5 domingos/feriados</li>
+</ul>
+
+<p><strong>Memória de cálculo:</strong></p>
+<ol>
+<li>VHN diurna = 2.200,00 ÷ 220 = R$ 10,00</li>
+<li>Adicional noturno = 20% × 10,00 = R$ 2,00</li>
+<li>Base HE = 10,00 + 2,00 = <strong>R$ 12,00</strong></li>
+<li>VHE = 12,00 × 1,50 = <strong>R$ 18,00</strong></li>
+<li>VTHE = 38 × 18,00 = <strong>R$ 684,00</strong></li>
+<li>DSR_HE = (684,00 ÷ 26) × 5 = <strong>R$ 131,54</strong></li>
+<li><strong>Total bruto = R$ 815,54</strong></li>
+</ol>
+
+<h2>8. Exemplo Prático 5 - HE com Adicional de Periculosidade (OJ 195 SDI-1 TST)</h2>
+<p><strong>Dados:</strong></p>
+<ul>
+<li>Salário: R$ 1.980,00 (divisor 220)</li>
+<li>Periculosidade: 30%</li>
+<li>HE realizadas: 44 horas (50%)</li>
+<li>Mês com 26 dias úteis e 5 domingos/feriados</li>
+</ul>
+
+<p><strong>Memória de cálculo:</strong></p>
+<ol>
+<li>VHN = 1.980,00 ÷ 220 = R$ 9,00</li>
+<li>Adicional periculosidade = 30% × 9,00 = R$ 2,70</li>
+<li>Base HE = 9,00 + 2,70 = <strong>R$ 11,70</strong></li>
+<li>VHE = 11,70 × 1,50 = <strong>R$ 17,55</strong></li>
+<li>VTHE = 44 × 17,55 = <strong>R$ 772,20</strong></li>
+<li>DSR_HE = (772,20 ÷ 26) × 5 = <strong>R$ 148,50</strong></li>
+<li><strong>Total bruto = R$ 920,70</strong></li>
+</ol>
+
+<h2>9. Incidências Tributárias e Previdenciárias</h2>
+<table border="1">
+<tr><th>Tributo/Encargo</th><th>Incidência sobre HE</th><th>Incidência sobre DSR s/ HE</th><th>Base Legal</th></tr>
+<tr><td>FGTS 8%</td><td>SIM</td><td>SIM</td><td>Lei 8.036/90</td></tr>
+<tr><td>INSS (empregado)</td><td>SIM</td><td>SIM</td><td>Lei 8.212/91</td></tr>
+<tr><td>INSS patronal (CPP)</td><td>SIM</td><td>SIM</td><td>Lei 8.212/91</td></tr>
+<tr><td>RAT/SAT</td><td>SIM</td><td>SIM</td><td>Lei 8.212/91</td></tr>
+<tr><td>Terceiros (Sistema S)</td><td>SIM</td><td>SIM</td><td>Lei de custeio</td></tr>
+<tr><td>IRRF</td><td>SIM</td><td>SIM</td><td>Lei 7.713/88</td></tr>
+<tr><td>13º salário</td><td>SIM (média)</td><td>SIM</td><td>Lei 4.090/62 + OJ 195 SDI-1</td></tr>
+<tr><td>Férias + 1/3</td><td>SIM (média)</td><td>SIM</td><td>CLT art. 142</td></tr>
+<tr><td>Aviso prévio</td><td>SIM (média)</td><td>SIM</td><td>Súmula 371 TST</td></tr>
+<tr><td>FGTS multa 40%</td><td>SIM</td><td>SIM</td><td>LC 110/01</td></tr>
+</table>
+
+<h2>10. Reflexos em Verbas Rescisórias e Periódicas (Médias)</h2>
+
+<h3>10.1 Fórmula da Média de HE</h3>
+<p><strong>Média HE = Total HE prestadas nos últimos 12 meses ÷ 12</strong></p>
+<p>Se o empregado tiver menos de 12 meses, divide-se pelo número de meses trabalhados.</p>
+
+<h3>10.2 Reflexo no 13º Salário</h3>
+<p><strong>Fórmula:</strong> Valor HE no 13º = Média HE × VHE vigente × avos de 13º</p>
+<p>Exemplo: Média = 40h, VHE = R$ 15,00, 12 avos → 40 × 15,00 = R$ 600,00</p>
+
+<h3>10.3 Reflexo nas Férias</h3>
+<p><strong>Fórmula:</strong> Valor HE nas férias = Média HE × VHE vigente na data das férias</p>
+<p>Aplica-se o 1/3 constitucional sobre o total.</p>
+
+<h3>10.4 Reflexo no Aviso Prévio (Súmula 371 TST)</h3>
+<p>As HE habituais integram o aviso prévio indenizado, calculadas pela média dos últimos 12 meses × VHE na data do pagamento.</p>
+
+<h2>11. Tratamento no eSocial - Tabela 03 (Naturezas de Rubrica)</h2>
+<table border="1">
+<tr><th>Código</th><th>Natureza</th><th>Incidências</th></tr>
+<tr><td>1003</td><td>Horas extraordinárias</td><td>INSS, FGTS, IRRF, CPP, RAT, Terceiros</td></tr>
+<tr><td>1004</td><td>Horas extras - Banco de horas (pagamento)</td><td>Mesmas incidências (quando não compensadas)</td></tr>
+<tr><td>1803</td><td>DSR sobre horas extras</td><td>Mesmas incidências da HE</td></tr>
+<tr><td>9950</td><td>Horas extras incorporadas ao banco</td><td>Sem incidência (apenas controle)</td></tr>
+<tr><td>9951</td><td>Horas compensadas no banco</td><td>Sem incidência</td></tr>
+</table>
+
+<p><strong>Campos do eSocial (S-1200/S-1210):</strong></p>
+<ul>
+<li><strong>codRubr:</strong> código interno da rubrica</li>
+<li><strong>ideTabRubr:</strong> identificador da tabela de rubricas</li>
+<li><strong>qtdRubr:</strong> quantidade de HE (em horas decimais)</li>
+<li><strong>fatorRubr:</strong> percentual do adicional (ex.: 50, 70, 100)</li>
+<li><strong>vrRubr:</strong> valor total da rubrica</li>
+<li><strong>indApuracao:</strong> período de apuração</li>
+</ul>
+
+<h2>12. Supressão de Horas Extras (Súmula 291 do TST)</h2>
+<p><strong>Regra:</strong> HE prestadas habitualmente durante pelo menos 1 ano, se suprimidas, geram indenização correspondente a 1 mês de HE por ano (ou fração ≥ 6 meses).</p>
+
+<p><strong>Fórmula:</strong> Indenização = Média HE × VHE × (nº de anos ou fração ≥ 6 meses)</p>
+
+<p><strong>Exemplo (supressão total):</strong></p>
+<ul>
+<li>Empregado prestou HE durante 3 anos e 9 meses</li>
+<li>Média dos últimos 12 meses: 32,33h</li>
+<li>VHE na data da supressão: R$ 10,50</li>
+<li>Indenização = 10,50 × 32,33 = R$ 339,47 × 4 anos = <strong>R$ 1.357,88</strong></li>
+</ul>
+
+<p><strong>Exemplo (supressão parcial):</strong></p>
+<ul>
+<li>Empregado prestou 2h/dia durante 3 anos e 2 meses</li>
+<li>Supressão parcial de 1h/dia em julho/2019</li>
+<li>Média total: 32,33h → média suprimida: 16,17h</li>
+<li>VHE = R$ 12,00</li>
+<li>Indenização = 12,00 × 16,17 = R$ 194,04 × 3 anos = <strong>R$ 582,12</strong></li>
+</ul>
+
+<h2>13. Banco de Horas (CLT art. 59 §§ 1º a 5º)</h2>
+<ul>
+<li><strong>Acordo individual escrito:</strong> compensação em até 6 meses (art. 59, § 2º)</li>
+<li><strong>Acordo/coletivo:</strong> compensação em até 12 meses (art. 59, § 3º)</li>
+<li><strong>Limite:</strong> máximo 2h extras/dia e 10h diárias no máximo</li>
+<li><strong>Rescisão com saldo positivo:</strong> pagamento como HE com adicional mínimo de 50%</li>
+<li><strong>Rescisão com saldo negativo:</strong> desconto limitado (Súmula 340 TST)</li>
+</ul>
+
+<h2>14. Riscos Trabalhistas e de Auditoria</h2>
+<ol>
+<li><strong>Registro de ponto não fidedigno:</strong> inversão do ônus da prova (Súmula 338 TST) e multas administrativas.</li>
+<li><strong>Falta de pagamento do DSR sobre HE:</strong> passivo trabalhista e previdenciário.</li>
+<li><strong>Base de cálculo incorreta:</strong> não inclusão de adicionais (noturno, periculosidade, insalubridade), comissões, gratificações.</li>
+<li><strong>Médias incorretas:</strong> reflexos em férias, 13º e aviso prévio subapropriados.</li>
+<li><strong>eSocial inconsistente:</strong> divergência entre folha e eventos S-1200/S-2299, gerando multas.</li>
+<li><strong>Banco de horas sem acordo formal:</strong> horas devidas como extras com adicional.</li>
+<li><strong>Supressão de HE sem indenização:</strong> passivo conforme Súmula 291 TST.</li>
+<li><strong>HE habitual não integrada:</strong> reflexos em todas as verbas (Súmula 347 TST).</li>
+</ol>
+
+<h2>15. Exceções e Situações Especiais</h2>
+<ul>
+<li><strong>Empregados excluídos do controle de jornada (CLT art. 62):</strong> cargos de confiança, teletrabalho, externos incompatíveis com fixação de horário - não têm direito a HE, salvo entendimento jurisprudencial divergente.</li>
+<li><strong>Motorista profissional (Lei 13.103/15):</strong> regras específicas de jornada e controle por registro eletrônico.</li>
+<li><strong>Jornada 12x36 (CLT art. 59-A):</strong> HE além da 12ª hora, com adicional mínimo de 50%.</li>
+<li><strong>Tempo parcial (CLT art. 58-A):</strong> vedada prorrogação, salvo até 6h suplementares semanais se jornada &lt; 26h.</li>
+<li><strong>Turnos ininterruptos de revezamento:</strong> negociação coletiva para fixação de jornada (Súmula 360 TST).</li>
+</ul>
+
+<h2>16. Checklist de Auditoria</h2>
+<ol>
+<li>Conferir divisor mensal x jornada contratual x CCT.</li>
+<li>Verificar percentual de HE (legal x norma coletiva).</li>
+<li>Validar base de cálculo (inclusão de adicionais e comissões).</li>
+<li>Conferir cálculo do DSR sobre HE (fórmula e variáveis).</li>
+<li>Validar médias para 13º, férias e aviso prévio.</li>
+<li>Conferir incidências tributárias (FGTS, INSS, IRRF).</li>
+<li>Validar natureza de rubrica na Tabela 03 do eSocial.</li>
+<li>Conferir acordo de banco de horas (formalização e prazo).</li>
+<li>Verificar supressão de HE e indenização devida.</li>
+<li>Confrontar apontamentos de ponto com folha de pagamento.</li>
+</ol>
+
+<h2>17. Fluxo de Cálculo Recomendado</h2>
+<ol>
+<li>Identificar jornada contratual e divisor aplicável.</li>
+<li>Apurar VHN = SM ÷ DM.</li>
+<li>Verificar adicionais incidentes (noturno, periculosidade, insalubridade).</li>
+<li>Calcular base de cálculo da HE (VHN + adicionais).</li>
+<li>Aplicar percentual HE (legal ou CCT).</li>
+<li>Multiplicar pela quantidade de HE → VTHE.</li>
+<li>Calcular DSR sobre HE = (VTHE ÷ DU) × (DSR + feriados).</li>
+<li>Apurar médias para reflexos em 13º, férias e aviso prévio.</li>
+<li>Aplicar incidências tributárias (FGTS, INSS, IRRF).</li>
+<li>Gerar eventos no eSocial com naturezas corretas (Tabela 03).</li>
+</ol>
+
+<h2>18. Considerações Finais</h2>
+<p>O cálculo de horas extras é uma das rotinas mais sensíveis do Departamento Pessoal, exigindo:</p>
+<ul>
+<li>Domínio da legislação (CLT, CF/88, leis esparsas);</li>
+<li>Conhecimento das normas coletivas da categoria;</li>
+<li>Atenção às súmulas e OJs do TST;</li>
+<li>Correta parametrização dos sistemas de folha;</li>
+<li>Validação rigorosa dos eventos do eSocial;</li>
+<li>Auditoria periódica para mitigação de passivos.</li>
+</ul>
+<p>A falha em qualquer etapa pode gerar passivo trabalhista, previdenciário e fiscal de grande monta, além de autuações administrativas pelo Ministério do Trabalho e Receita Federal.</p>
+</body>
+</html>
 </div>
 
 {% endblock titudos %}

@@ -3,24 +3,15 @@ from django.urls import path
 from aplicativo.views.dpessoal.InicioView import DpessoalIndexView
 
 from aplicativo.views.dpessoal.ConceitosView import ( 
-    ConceitosDP_1i,
-    ConceitosDP_1ii,
-    ConceitosDP_1iii,
-    ConceitosDP_1iv,   
+    ConceitosDP_1i, ConceitosDP_1ii, ConceitosDP_1iii, ConceitosDP_1iv,   
 
-    ConceitosDP_1_1i,
-    ConceitosDP_1_1ii,
-    ConceitosDP_1_1iii,
-    ConceitosDP_1_1iv,
+    ConceitosDP_1_1i, ConceitosDP_1_1ii, ConceitosDP_1_1iii, ConceitosDP_1_1iv,
     ConceitosDP_1_2i,
 
     ConceitosDP_2_1i, ConceitosDP_2_1ii, ConceitosDP_2_1iii, ConceitosDP_2_1iv,
     ConceitosDP_2_2i, ConceitosDP_2_2ii, ConceitosDP_2_2iii, ConceitosDP_2_2iv,
 
-    ConceitosDP_3i, 
-    ConceitosDP_3ii,
-    ConceitosDP_3iii,
-    ConceitosDP_3iv,
+    ConceitosDP_3i, ConceitosDP_3ii, ConceitosDP_3iii, ConceitosDP_3iv,
 
     ConceitosDP_4i,
     ConceitosDP_4ii,
@@ -79,7 +70,9 @@ from aplicativo.views.dpessoal.MensaisView import (
     Mensais_13,
     Mensais_14,
     Mensais_15_1i, Mensais_15_1ii, Mensais_15_1iii, Mensais_15_1iv,
-    Mensais_16,
+    Mensais_15_2i, Mensais_15_2ii, Mensais_15_2iii, Mensais_15_2iv,
+    Mensais_15_2doc1, Mensais_15_2doc2, Mensais_15_2doc3, Mensais_15_2doc4,
+    Mensais_16_1i, Mensais_16_1ii, Mensais_16_1iii, Mensais_16_1iv,
 )
 
 from aplicativo.views.dpessoal.AcessoriasView import (
@@ -121,10 +114,7 @@ from aplicativo.views.dpessoal.AdmissaoView import (
     Admissao_1doc1,
     Admissao_1doc2,
 
-    Admissao_1_1i,
-    Admissao_1_1ii,
-    Admissao_1_1iii,
-    Admissao_1_1iv,
+    Admissao_1_1i, Admissao_1_1ii, Admissao_1_1iii, Admissao_1_1iv,
     Admissao_1_1doc1,
     Admissao_1_1doc2,
     Admissao_1_1doc3,
@@ -132,13 +122,8 @@ from aplicativo.views.dpessoal.AdmissaoView import (
     Admissao_1_1doc5,
     Admissao_1_1doc6,
 
-    Admissao_1_2i,
-    Admissao_1_2ii,
-    Admissao_1_2iii,
-    Admissao_1_2iv,    
-    Admissao_1_2doc1,
-    Admissao_1_2doc2,
-    Admissao_1_2doc3,
+    Admissao_1_2i, Admissao_1_2ii, Admissao_1_2iii, Admissao_1_2iv,    
+    Admissao_1_2doc1, Admissao_1_2doc2, Admissao_1_2doc3,
 
     Admissao_1_3i, Admissao_1_3ii, Admissao_1_3iii, Admissao_1_3iv, 
     Admissao_1_3doc1,
@@ -426,7 +411,23 @@ urlpatterns = [
     path('mensais_15_1ii/', Mensais_15_1ii.as_view(), name='mensais_15_1ii'),
     path('mensais_15_1iii/', Mensais_15_1iii.as_view(), name='mensais_15_1iii'),
     path('mensais_15_1iv/', Mensais_15_1iv.as_view(), name='mensais_15_1iv'),
-    path('mensais_16/', Mensais_16.as_view(), name='mensais_16'),
+
+    path('mensais_15_2i/', Mensais_15_2i.as_view(), name='mensais_15_2i'),
+    path('mensais_15_2ii/', Mensais_15_2ii.as_view(), name='mensais_15_2ii'),
+    path('mensais_15_2iii/', Mensais_15_2iii.as_view(), name='mensais_15_2iii'),
+    path('mensais_15_2iv/', Mensais_15_2iv.as_view(), name='mensais_15_2iv'),
+    path('mensais_15_2doc1/', Mensais_15_2doc1.as_view(), name='mensais_15_2doc1'),
+    path('mensais_15_2doc2/', Mensais_15_2doc2.as_view(), name='mensais_15_2doc2'),
+    path('mensais_15_2doc3/', Mensais_15_2doc3.as_view(), name='mensais_15_2doc3'),
+    path('mensais_15_2doc4/', Mensais_15_2doc4.as_view(), name='mensais_15_2doc4'),
+
+    path('mensais_16_1i/', Mensais_16_1i.as_view(), name='mensais_16_1i'),
+    path('mensais_16_1ii/', Mensais_16_1ii.as_view(), name='mensais_16_1ii'),
+    path('mensais_16_1iii/', Mensais_16_1iii.as_view(), name='mensais_16_1iii'),
+    path('mensais_16_1iv/', Mensais_16_1iv.as_view(), name='mensais_16_1iv'),
+
+  
+
 
     #Acessorias
     path('acessorias_1/', Acessorias_1.as_view(), name='acessorias_1'),

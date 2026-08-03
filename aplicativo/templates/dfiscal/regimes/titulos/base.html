@@ -1,0 +1,24 @@
+{% extends 'dfiscal/base.html' %}
+{% load static %}
+
+{% block conteudox %}
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="row">
+  <!-- Menu lateral -->
+  <div class="col-3 col-s-3 menu">
+    <ul>        
+      <li><a class="nav-link" href="{% url 'df:regimes_1_1i' %}">Regimes 1</a></li>     
+      <li><a class="nav-link" href="{% url 'df:regimes_2_1i' %}">Reforma Tributária</a></li>
+      <li><a class="nav-link" href="#">Empresas ListView</a></li>      
+    </ul>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div class="col-6 col-s-9">
+    {% block titudos %}
+    {% endblock titudos %}
+  </div>
+</div>
+
+{% endblock conteudox %}

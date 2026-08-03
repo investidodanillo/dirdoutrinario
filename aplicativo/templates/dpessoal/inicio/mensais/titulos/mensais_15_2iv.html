@@ -1,0 +1,157 @@
+{% extends 'dpessoal/inicio/mensais/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_2i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_2ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_2iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_2iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			CONTRA-CHEQUE/HOLERITE: GUIA T&Eacute;CNICO PARA ERP SAAS CONT&Aacute;BIL</h1>
+		<p>
+			<strong>Impacto no ERP:</strong> O sistema deve gerar holerites que n&atilde;o apenas &quot;mostrem n&uacute;meros&quot;, mas que demonstrem a <strong>mem&oacute;ria de c&aacute;lculo</strong> completa: base de c&aacute;lculo, al&iacute;quota, per&iacute;odo de refer&ecirc;ncia, natureza da verba (salarial/indenizat&oacute;ria) e os c&oacute;digos da Tabela 03 do eSocial. Isso transforma o holerite em uma ferramenta de defesa jur&iacute;dica.</p>
+		<h2>
+			3. Arquitetura do Holerite no ERP SaaS: Requisitos T&eacute;cnicos e Jur&iacute;dicos</h2>
+		<p>
+			Para que o holerite gerado pelo ERP SaaS cumpra sua fun&ccedil;&atilde;o de transpar&ecirc;ncia contratual e conformidade legal, ele deve atender aos seguintes requisitos:</p>
+		<h3>
+			3.1 Estrutura Anal&iacute;tica e Detalhada</h3>
+		<p>
+			O holerite n&atilde;o deve agrupar verbas. Cada linha deve representar um fato gerador distinto:</p>
+		<ul>
+			<li>
+				<strong>Sal&aacute;rio Base:</strong> C&oacute;digo 1000 (Tabela 03) &mdash; Incid&ecirc;ncia plena de INSS, FGTS, IRRF.</li>
+			<li>
+				<strong>Horas Extras 50%:</strong> C&oacute;digo 1003 &mdash; Incid&ecirc;ncia plena + reflexo de DSR.</li>
+			<li>
+				<strong>Adicional Noturno:</strong> C&oacute;digo 1205 &mdash; Incid&ecirc;ncia plena + reflexo de DSR.</li>
+			<li>
+				<strong>DSR sobre Vari&aacute;veis:</strong> C&oacute;digo 1002 &mdash; Incid&ecirc;ncia plena.</li>
+			<li>
+				<strong>Ajuda de Custo:</strong> C&oacute;digo 1301 &mdash; Sem incid&ecirc;ncia (natureza indenizat&oacute;ria).</li>
+			<li>
+				<strong>Vale-Transporte:</strong> C&oacute;digo 1401 &mdash; Sem incid&ecirc;ncia (natureza indenizat&oacute;ria).</li>
+		</ul>
+		<h3>
+			3.2 Mem&oacute;ria de C&aacute;lculo Transparente</h3>
+		<p>
+			O holerite deve exibir, para cada verba:</p>
+		<ul>
+			<li>
+				<strong>Base de C&aacute;lculo:</strong> Ex: &quot;Sal&aacute;rio Base: R$ 3.000,00 / 220 horas = R$ 13,64/hora&quot;.</li>
+			<li>
+				<strong>Quantidade:</strong> Ex: &quot;Horas Extras 50%: 20 horas&quot;.</li>
+			<li>
+				<strong>Valor Unit&aacute;rio:</strong> Ex: &quot;R$ 13,64 &times; 1,50 = R$ 20,46&quot;.</li>
+			<li>
+				<strong>Valor Total:</strong> Ex: &quot;20 &times; R$ 20,46 = R$ 409,20&quot;.</li>
+		</ul>
+		<h3>
+			3.3 Segrega&ccedil;&atilde;o de Bases de C&aacute;lculo</h3>
+		<p>
+			O holerite deve apresentar, ao final, os totais das bases de c&aacute;lculo:</p>
+		<ul>
+			<li>
+				<strong>Base INSS:</strong> Soma das rubricas com incid&ecirc;ncia previdenci&aacute;ria.</li>
+			<li>
+				<strong>Base FGTS:</strong> Soma das rubricas com incid&ecirc;ncia no fundo de garantia.</li>
+			<li>
+				<strong>Base IRRF:</strong> Base INSS menos dedu&ccedil;&otilde;es legais (dependentes, pens&atilde;o aliment&iacute;cia, previd&ecirc;ncia oficial).</li>
+		</ul>
+		<h3>
+			3.4 Informa&ccedil;&otilde;es Complementares Obrigat&oacute;rias</h3>
+		<ul>
+			<li>
+				<strong>Per&iacute;odo de Refer&ecirc;ncia:</strong> M&ecirc;s/ano de compet&ecirc;ncia (ex: &quot;Julho/2026&quot;).</li>
+			<li>
+				<strong>Dias Trabalhados:</strong> N&uacute;mero de dias efetivamente trabalhados no m&ecirc;s.</li>
+			<li>
+				<strong>Faltas e Afastamentos:</strong> Discrimina&ccedil;&atilde;o de faltas injustificadas, atestados m&eacute;dicos, afastamentos previdenci&aacute;rios.</li>
+			<li>
+				<strong>Dependentes:</strong> N&uacute;mero de dependentes para fins de IRRF e Sal&aacute;rio-Fam&iacute;lia.</li>
+			<li>
+				<strong>Valor do FGTS a Recolher:</strong> 8% sobre a Base FGTS (ou al&iacute;quota diferenciada para aprendiz/intermitente).</li>
+		</ul>
+		<h3>
+			2.2. Modelo Visual de Contra-Cheque (Estrutura HTML Sem&acirc;ntica)</h3>
+		<pre>
+<code>========================================
+RECIBO DE PAGAMENTO DE SAL&Aacute;RIO
+========================================
+EMPREGADOR:
+[Raz&atilde;o Social da Empresa]
+CNPJ: [XX.XXX.XXX/XXXX-XX]
+Endere&ccedil;o: [Rua, N&ordm;, Bairro, Cidade/UF, CEP]
+
+EMPREGADO:
+Nome: [Nome Completo do Empregado]
+CPF: [XXX.XXX.XXX-XX] | PIS: [XXX.XXXXX.XX-X]
+CTPS: [XXXXX] S&eacute;rie: [XXX] UF: [XX]
+Cargo: [Cargo] | CBO: [XXXX-XX] | Matr&iacute;cula: [XXXX]
+Admiss&atilde;o: [DD/MM/AAAA] | Jornada: [44h semanais]
+
+PER&Iacute;ODO DE APURA&Ccedil;&Atilde;O: [MM/AAAA]
+Per&iacute;odo Trabalhado: [DD/MM] a [DD/MM/AAAA]
+
+----------------------------------------
+PROVENTOS                    VALOR (R$)
+----------------------------------------
+Sal&aacute;rio-base                 2.200,00
+Horas Extras (50%) x 10h       150,00
+Adicional Noturno (20%)         44,00
+DSR sobre Horas Extras          25,00
+Sal&aacute;rio-Fam&iacute;lia (1 depend.)     56,78
+Comiss&otilde;es                       80,00
+----------------------------------------
+TOTAL PROVENTOS              2.555,78
+
+----------------------------------------
+DESCONTOS                    VALOR (R$)
+----------------------------------------
+INSS (Base: R$ 2.475,78)       198,45
+IRRF (Base: R$ 2.245,19)        32,10
+Vale-Transporte (6% s/ sal&aacute;rio-base)  132,00
+Faltas (2 dias)                146,67
+Pens&atilde;o Aliment&iacute;cia (30%)       220,00
+----------------------------------------
+TOTAL DESCONTOS                729,22
+
+========================================
+SAL&Aacute;RIO L&Iacute;QUIDO A RECEBER: 1.826,56
+========================================
+
+BASES DE C&Aacute;LCULO PARA ENCARGOS:
+- INSS: R$ 2.475,78 (Sal&aacute;rio + HE + Adic. Noturno + DSR/HE + Comiss&otilde;es)
+- FGTS: R$ 2.475,78 (8% a depositar: R$ 198,06)
+- IRRF: R$ 2.245,19 (Base INSS - INSS - 1 dependente x R$ 189,59)
+
+INFORMA&Ccedil;&Otilde;ES COMPLEMENTARES:
+- Dias trabalhados no m&ecirc;s: 28
+- CCT Aplic&aacute;vel: Com&eacute;rcio Varejista - S&atilde;o Paulo/2026
+- Observa&ccedil;&otilde;es: [Campo livre para notas espec&iacute;ficas]
+
+========================================
+Este documento foi gerado eletronicamente pelo sistema [NOME DO ERP].
+Validade jur&iacute;dica conforme Art. 464, &sect;1&ordm;, da CLT e MP 2.200-2/2001.
+
+Data de Emiss&atilde;o: [DD/MM/AAAA HH:MM]
+Respons&aacute;vel T&eacute;cnico: [Nome do Contador] - CRC: [XX/XXXXX]
+
+[ESPA&Ccedil;O PARA ASSINATURA DIGITAL ICP-BRASIL]
+Hash do Documento: [SHA-256: a1b2c3d4...]
+========================================</code></pre>
+		<p>
+			&nbsp;</p>
+
+
+</div>
+
+{% endblock titudos %}

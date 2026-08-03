@@ -1,0 +1,30 @@
+{% extends 'dfiscal/base.html' %}
+{% load static %}
+
+{% block conteudox %}
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="row">
+  <!-- Menu lateral -->
+  <div class="col-3 col-s-3 menu">
+    <ul>        
+      <li><a class="nav-link" href="{% url 'df:mei_1_1i' %}">MEI</a></li>     
+      <li><a class="nav-link" href="{% url 'df:mei_2_1i' %}">Obrigações</a></li>
+      <li><a class="nav-link" href="{% url 'df:mei_3_1i' %}">e CAC</a></li>
+      <li><a class="nav-link" href="{% url 'df:mei_4_1i' %}">Portal SN</a></li>    
+      <li><a class="nav-link" href="{% url 'df:mei_5_1i' %}">DAS</a></li>
+      <li><a class="nav-link" href="{% url 'df:mei_6_1i' %}">Doc Fiscais</a></li>
+      <li><a class="nav-link" href="{% url 'df:mei_7_1i' %}">   </a></li>
+
+
+    </ul>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div class="col-6 col-s-9">
+    {% block titudos %}
+    {% endblock titudos %}
+  </div>
+</div>
+
+{% endblock conteudox %}

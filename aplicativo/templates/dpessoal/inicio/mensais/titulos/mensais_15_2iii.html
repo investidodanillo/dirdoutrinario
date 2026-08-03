@@ -1,0 +1,216 @@
+{% extends 'dpessoal/inicio/mensais/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_2i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_2ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_2iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:mensais_15_2iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<ul>
+			<li><a class="nav-link menu-item" href="{% url 'dp:mensais_15_2doc1' %}">Modelo de Recibo de Pagamento (Holerite), MÊS</a></li>
+<li><a class="nav-link menu-item" href="{% url 'dp:mensais_15_2doc2' %}">Modelo de Recibo de Pagamento de Férias</a></li>
+<li><a class="nav-link menu-item" href="{% url 'dp:mensais_15_2doc3' %}">Modelo de Recibo de Pagamento do 13º Salário (Quitação / 2ª Parcela)</a></li>
+<li><a class="nav-link menu-item" href="{% url 'dp:mensais_15_2doc4' %}">Modelo de Recibo de Pagamento de Pró-Labore
+</a></li>
+		</ul>
+		<h1>
+			CONTRA-CHEQUE/HOLERITE: GUIA T&Eacute;CNICO PARA ERP SAAS CONT&Aacute;BIL</h1>
+		<blockquote>
+			&nbsp;</blockquote>
+		<h2>
+			2. A Integra&ccedil;&atilde;o com o eSocial: O Holerite como Espelho do S-1200 e S-1210</h2>
+		<p>
+			Com o eSocial (Layout S-1.3), o holerite n&atilde;o &eacute; mais um documento isolado &mdash; ele &eacute; a <strong>representa&ccedil;&atilde;o visual dos eventos S-1200 (Remunera&ccedil;&atilde;o) e S-1210 (Pagamentos)</strong>. A Receita Federal do Brasil (RFB) opera com cruzamentos automatizados que comparam:</p>
+		<ul>
+			<li>
+				O que foi informado no S-1200 (compet&ecirc;ncia/regime de compet&ecirc;ncia);</li>
+			<li>
+				O que foi efetivamente pago no S-1210 (caixa/regime de caixa);</li>
+			<li>
+				O que consta no holerite entregue ao empregado.</li>
+		</ul>
+		<p>
+			Qualquer diverg&ecirc;ncia entre esses tr&ecirc;s elementos gera <strong>malha fiscal autom&aacute;tica</strong> na DCTFWeb, com cobran&ccedil;a de tributos, multa e juros.</p>
+		<h3>
+			2.1 A Tabela 03 como Linguagem Comum</h3>
+		<p>
+			A Tabela 03 do eSocial (Anexo I) &eacute; a <strong>linguagem padronizada</strong> que conecta o holerite ao S-1010 (Tabela de Rubricas), ao S-1200 e &agrave; DCTFWeb. Cada verba do holerite deve estar vinculada a um c&oacute;digo da Tabela 03, que define:</p>
+		<ul>
+			<li>
+				A natureza da verba (salarial, indenizat&oacute;ria, informativa);</li>
+			<li>
+				As incid&ecirc;ncias tribut&aacute;rias (INSS, FGTS, IRRF);</li>
+			<li>
+				A base de c&aacute;lculo aplic&aacute;vel.</li>
+		</ul>
+		<p>
+			<strong>Requisito para o ERP SaaS:</strong> O sistema deve possuir um <strong>Motor de Parametriza&ccedil;&atilde;o de Rubricas</strong> que vincule cada verba do holerite ao c&oacute;digo correto da Tabela 03, garantindo que as incid&ecirc;ncias (codIncCP, codIncFGTS, codIncIRRF) estejam corretamente mapeadas no evento S-1010.</p>
+		<h3>
+			2.3 Mapeamento de Dados</h3>
+		<p>
+			O evento S-1200 (Remunera&ccedil;&atilde;o) do eSocial &eacute; a fonte prim&aacute;ria para gera&ccedil;&atilde;o do holerite digital no ERP. Cada campo do evento deve corresponder a uma se&ccedil;&atilde;o do documento:</p>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Campo eSocial (S-1200)</th>
+					<th>
+						Se&ccedil;&atilde;o do Holerite</th>
+					<th>
+						Regra de Transforma&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						ideEmpregador / tpInsc / nrInsc</td>
+					<td>
+						Identifica&ccedil;&atilde;o do Empregador</td>
+					<td>
+						Formatar CNPJ com m&aacute;scara; buscar raz&atilde;o social no cadastro.</td>
+				</tr>
+				<tr>
+					<td>
+						ideVinculo / matricula / cpfTrab</td>
+					<td>
+						Identifica&ccedil;&atilde;o do Empregado</td>
+					<td>
+						Mascarar CPF (XXX.XXX.XXX-XX); exibir PIS e CTPS do cadastro.</td>
+				</tr>
+				<tr>
+					<td>
+						idePeriodo / apuracao</td>
+					<td>
+						Per&iacute;odo de Apura&ccedil;&atilde;o</td>
+					<td>
+						Extrair m&ecirc;s/ano; calcular per&iacute;odo trabalhado com base em admiss&atilde;o/rescis&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						remunera&ccedil;&atilde;o / ideEstabLot / detVerbas / codRubrica</td>
+					<td>
+						Discrimina&ccedil;&atilde;o de Proventos/Descontos</td>
+					<td>
+						Buscar descri&ccedil;&atilde;o da rubrica na Tabela 03; agrupar por natureza (provento/desconto).</td>
+				</tr>
+				<tr>
+					<td>
+						remunera&ccedil;&atilde;o / ideEstabLot / detVerbas / valor</td>
+					<td>
+						Valor da Rubrica</td>
+					<td>
+						Formatar como moeda (R$ X.XXX,XX); sinal negativo para descontos.</td>
+				</tr>
+				<tr>
+					<td>
+						remunera&ccedil;&atilde;o / ideEstabLot / infoBaseCalc</td>
+					<td>
+						Bases de C&aacute;lculo</td>
+					<td>
+						Extrair bases de INSS, FGTS e IRRF; exibir composi&ccedil;&atilde;o resumida.</td>
+				</tr>
+				<tr>
+					<td>
+						ideEstabLot / totVenc / totDescto</td>
+					<td>
+						Totais e Sal&aacute;rio L&iacute;quido</td>
+					<td>
+						Calcular l&iacute;quido = totVenc - totDescto; destacar visualmente.</td>
+				</tr>
+				<tr>
+					<td>
+						infoFGTS / fgtsMes</td>
+					<td>
+						Informa&ccedil;&otilde;es Complementares</td>
+					<td>
+						Exibir valor do FGTS a depositar (8% da base).</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. CHECKLIST DE CONFORMIDADE PARA AUDITORIA</h2>
+		<h3>
+			6.1. Valida&ccedil;&atilde;o Pr&eacute;-Entrega ao Empregado</h3>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>
+						Item</th>
+					<th>
+						Verifica&ccedil;&atilde;o</th>
+					<th>
+						Ferramenta no ERP</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Discrimina&ccedil;&atilde;o completa</td>
+					<td>
+						Todas as rubricas da folha est&atilde;o listadas, sem agrupamentos obscuros.</td>
+					<td>
+						Checker que compara n&uacute;mero de rubricas no S-1200 vs. holerite.</td>
+				</tr>
+				<tr>
+					<td>
+						Confer&ecirc;ncia de totais</td>
+					<td>
+						Proventos - Descontos = Sal&aacute;rio L&iacute;quido, com precis&atilde;o de centavos.</td>
+					<td>
+						Valida&ccedil;&atilde;o autom&aacute;tica com Decimal; alerta se diverg&ecirc;ncia &gt; R$ 0,01.</td>
+				</tr>
+				<tr>
+					<td>
+						Bases de c&aacute;lculo expl&iacute;citas</td>
+					<td>
+						INSS, FGTS e IRRF mostram composi&ccedil;&atilde;o clara (quais rubricas integram).</td>
+					<td>
+						Template com se&ccedil;&atilde;o dedicada; tooltip explicativo por base.</td>
+				</tr>
+				<tr>
+					<td>
+						Assinatura/valida&ccedil;&atilde;o</td>
+					<td>
+						PDF possui hash registrado e/ou assinatura ICP-Brasil v&aacute;lida.</td>
+					<td>
+						Integra&ccedil;&atilde;o com API de certifica&ccedil;&atilde;o; valida&ccedil;&atilde;o de cadeia de confian&ccedil;a.</td>
+				</tr>
+				<tr>
+					<td>
+						LGPD</td>
+					<td>
+						Dados sens&iacute;veis mascarados na exibi&ccedil;&atilde;o; acesso logado; consentimento registrado.</td>
+					<td>
+						M&aacute;scara de CPF no front-end; log de acesso em tabela de auditoria.</td>
+				</tr>
+				<tr>
+					<td>
+						Integra&ccedil;&atilde;o eSocial</td>
+					<td>
+						Valores do holerite batem exatamente com evento S-1200 transmitido.</td>
+					<td>
+						Valida&ccedil;&atilde;o cruzada pr&eacute;-emiss&atilde;o; relat&oacute;rio de inconsist&ecirc;ncias.</td>
+				</tr>
+				<tr>
+					<td>
+						Reten&ccedil;&atilde;o e acesso hist&oacute;rico</td>
+					<td>
+						Empregado pode acessar holerites de at&eacute; 5 anos atr&aacute;s; backup &iacute;ntegro.</td>
+					<td>
+						Portal do empregado com filtro por per&iacute;odo; pol&iacute;tica de reten&ccedil;&atilde;o automatizada.</td>
+				</tr>
+			</tbody>
+		</table>
+
+
+</div>
+
+{% endblock titudos %}

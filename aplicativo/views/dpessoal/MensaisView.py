@@ -63,5 +63,33 @@ class Mensais_15_1iii(TemplateView):
 class Mensais_15_1iv(TemplateView):
     template_name = 'dpessoal/inicio/mensais/titulos/mensais_15_1iv.html'
 
-class Mensais_16(TemplateView):
-    template_name = 'dpessoal/inicio/mensais/titulos/mensais_16.html'
+class Mensais_15_2i(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_15_2i.html'
+class Mensais_15_2ii(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_15_2ii.html'
+class Mensais_15_2iii(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_15_2iii.html'
+class Mensais_15_2iv(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_15_2iv.html'
+class Mensais_15_2doc1(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_15_2doc1.html'
+class Mensais_15_2doc2(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_15_2doc2.html'
+class Mensais_15_2doc3(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_15_2doc3.html'
+
+class Mensais_15_2doc4(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_15_2doc4.html'
+
+
+
+class Mensais_16_1i(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_16_1i.html'
+class Mensais_16_1ii(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_16_1ii.html'
+class Mensais_16_1iii(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_16_1iii.html'
+class Mensais_16_1iv(TemplateView):
+    template_name = 'dpessoal/inicio/mensais/titulos/mensais_16_1iv.html'
+
+

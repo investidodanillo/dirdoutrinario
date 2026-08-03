@@ -1,0 +1,94 @@
+{% extends 'dfiscal/regimes/mei/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+		<h1>
+			Manual T&eacute;cnico: Gest&atilde;o de Obriga&ccedil;&otilde;es e Servi&ccedil;os do MEI no e-CAC da Receita Federal</h1>
+		<p>
+			O Centro Virtual de Atendimento ao Contribuinte (e-CAC) constitui a principal interface digital entre o Microempreendedor Individual (MEI) e a Receita Federal do Brasil (RFB). Longe de ser apenas um portal de consulta, o e-CAC &eacute; o ambiente oficial para o cumprimento de obriga&ccedil;&otilde;es acess&oacute;rias, regulariza&ccedil;&atilde;o de passivos fiscais e emiss&atilde;o de certid&otilde;es. Este documento consolida as funcionalidades, rotinas de acesso e boas pr&aacute;ticas t&eacute;cnicas para a gest&atilde;o fiscal do MEI, alinhadas &agrave; legisla&ccedil;&atilde;o vigente e &agrave;s atualiza&ccedil;&otilde;es dos sistemas da RFB para os exerc&iacute;cios de 2025 e 2026.</p>
+		<h2>
+			1. Acesso, Autentica&ccedil;&atilde;o e Navega&ccedil;&atilde;o no e-CAC</h2>
+		<p>
+			O acesso ao e-CAC pelo MEI exige n&iacute;veis elevados de seguran&ccedil;a digital, refletindo a integra&ccedil;&atilde;o do governo federal via plataforma Gov.br.</p>
+		<ul>
+			<li>
+				<strong>N&iacute;veis de Conta Gov.br:</strong> O acesso pleno &agrave;s funcionalidades do e-CAC exige que a conta Gov.br do titular do MEI esteja, no m&iacute;nimo, no n&iacute;vel <strong>Prata</strong> ou <strong>Ouro</strong>. O n&iacute;vel Bronze possui restri&ccedil;&otilde;es severas que impedem a realiza&ccedil;&atilde;o de opera&ccedil;&otilde;es fiscais.</li>
+			<li>
+				<strong>M&oacute;dulos de Acesso:</strong> Ao autenticar-se, o contribuinte deve observar que o e-CAC possui abas distintas, por&eacute;m complementares, para o MEI:
+				<ul>
+					<li>
+						<em>Aba &quot;Simples Nacional&quot;:</em> Concentra as rotinas de apura&ccedil;&atilde;o, como gera&ccedil;&atilde;o de DAS, transmiss&atilde;o da DASN-SIMEI e consultas de d&eacute;bitos consolidados.</li>
+					<li>
+						<em>Aba &quot;Microempreendedor Individual (MEI)&quot;:</em> Dedicada a servi&ccedil;os espec&iacute;ficos do regime, como emiss&atilde;o do Certificado da Condi&ccedil;&atilde;o de Microempreendedor Individual (CCMEI), altera&ccedil;&atilde;o de dados cadastrais e regulariza&ccedil;&atilde;o de pend&ecirc;ncias espec&iacute;ficas do SIMEI.</li>
+				</ul>
+			</li>
+			<li>
+				<strong>Procura&ccedil;&atilde;o Eletr&ocirc;nica (e-Proc):</strong> Caso o MEI opte por delegar a gest&atilde;o fiscal a um contador, &eacute; imprescind&iacute;vel a outorga de procura&ccedil;&atilde;o eletr&ocirc;nica diretamente no e-CAC, concedendo poderes espec&iacute;ficos para &quot;Simples Nacional&quot; e &quot;MEI&quot;, dispensando o reconhecimento de firma em cart&oacute;rio.</li>
+		</ul>
+		<h2>
+			2. Principais Servi&ccedil;os e Rotinas Fiscais no e-CAC</h2>
+		<h3>
+			2.1. Gera&ccedil;&atilde;o e Emiss&atilde;o do DAS-MEI</h3>
+		<p>
+			O Documento de Arrecada&ccedil;&atilde;o do Simples Nacional (DAS) &eacute; o instrumento de recolhimento unificado (INSS, ICMS e/ou ISS). Pelo e-CAC, &eacute; poss&iacute;vel gerar o guia do m&ecirc;s corrente ou de compet&ecirc;ncias em atraso. <em>Nota t&eacute;cnica:</em> Ao gerar DAS de compet&ecirc;ncias anteriores, o sistema atualiza automaticamente os valores com a aplica&ccedil;&atilde;o de multa de 0,33% ao dia (limitada a 20%) e juros SELIC, conforme art. 61 da Lei n&ordm; 9.430/1996.</p>
+		<h3>
+			2.2. Declara&ccedil;&atilde;o Anual (DASN-SIMEI)</h3>
+		<p>
+			A transmiss&atilde;o da Declara&ccedil;&atilde;o Anual do Simples Nacional para o Microempreendedor Individual &eacute; realizada exclusivamente pelo e-CAC (aba Simples Nacional). O sistema permite a retifica&ccedil;&atilde;o da declara&ccedil;&atilde;o a qualquer tempo, caso o MEI tenha informado dados incorretamente, sem a incid&ecirc;ncia de multa, desde que a retifica&ccedil;&atilde;o ocorra antes de qualquer procedimento de fiscaliza&ccedil;&atilde;o.</p>
+		<h3>
+			2.3. Pedido Eletr&ocirc;nico de Restitui&ccedil;&atilde;o, Ressarcimento ou Reembolso e Declara&ccedil;&atilde;o de Compensa&ccedil;&atilde;o (PER/DCOMP)</h3>
+		<p>
+			Caso o MEI tenha efetuado pagamentos indevidos ou em valor superior ao devido (ex: pagamento em duplicidade ou gera&ccedil;&atilde;o de DAS com valor incorreto), o e-CAC disponibiliza o sistema PER/DCOMP Web. O contribuinte pode solicitar a restitui&ccedil;&atilde;o dos valores para sua conta banc&aacute;ria ou utiliz&aacute;-los para compensar d&eacute;bitos pr&oacute;prios, vencidos ou vincendos, observando os procedimentos da Instru&ccedil;&atilde;o Normativa RFB n&ordm; 2.121/2022.</p>
+		<h3>
+			2.4. Parcelamento de D&eacute;bitos</h3>
+		<p>
+			O e-CAC oferece a funcionalidade de &quot;Parcelamento&quot; para regulariza&ccedil;&atilde;o de passivos. O MEI pode aderir ao parcelamento ordin&aacute;rio (com entrada e parcelas mensais) ou a Programas Especiais de Regulariza&ccedil;&atilde;o Tribut&aacute;ria (como Refis ou PERT MEI), quando institu&iacute;dos por Lei Complementar ou Medida Provis&oacute;ria vigente. &Eacute; fundamental observar que a ades&atilde;o ao parcelamento suspende a exigibilidade do cr&eacute;dito tribut&aacute;rio, mas a rescis&atilde;o do acordo por falta de pagamento de duas parcelas consecutivas ou tr&ecirc;s alternadas implica o cancelamento autom&aacute;tico e a exigibilidade imediata do saldo remanescente.</p>
+		<h3>
+			2.5. Consulta de Situa&ccedil;&atilde;o Fiscal e Pend&ecirc;ncias</h3>
+		<p>
+			A op&ccedil;&atilde;o &quot;Situa&ccedil;&atilde;o Fiscal&quot; permite ao MEI visualizar um panorama completo de seu cadastro, incluindo:</p>
+		<ul>
+			<li>
+				D&eacute;bitos inscritos em D&iacute;vida Ativa da Uni&atilde;o (PGFN).</li>
+			<li>
+				Obriga&ccedil;&otilde;es acess&oacute;rias em atraso (ex: DASN-SIMEI n&atilde;o entregue).</li>
+			<li>
+				Restri&ccedil;&otilde;es que impedem a emiss&atilde;o da Certid&atilde;o Negativa de D&eacute;bitos (CND).</li>
+		</ul>
+		<h2>
+			3. Emiss&atilde;o de Certid&otilde;es de Regularidade Fiscal</h2>
+		<p>
+			A Certid&atilde;o Negativa de D&eacute;bitos (CND) ou a Certid&atilde;o Positiva com Efeitos de Negativa (CPEN) s&atilde;o documentos essenciais para que o MEI possa participar de licita&ccedil;&otilde;es, obter financiamentos banc&aacute;rios, renovar o CCMEI e comprovar regularidade perante &oacute;rg&atilde;os estaduais (SEFAZ-GO / SEFAZ-DF) e municipais (SEFIN Goi&acirc;nia). A emiss&atilde;o &eacute; gratuita, imediata e realizada na aba &quot;Certid&otilde;es&quot; do e-CAC, desde que n&atilde;o haja pend&ecirc;ncias impeditivas.</p>
+		<h2>
+			4. Integra&ccedil;&atilde;o e Reflexos nas Esferas Estadual e Municipal</h2>
+		<p>
+			A regularidade no e-CAC possui reflexos diretos nas demais esferas federativas, devido aos conv&ecirc;nios de troca de informa&ccedil;&otilde;es (ex: Sistema de Informa&ccedil;&otilde;es sobre Contas Banc&aacute;rias e Conv&ecirc;nios ICMS):</p>
+		<ul>
+			<li>
+				<strong>Distrito Federal:</strong> A pend&ecirc;ncia de DASN-SIMEI no e-CAC bloqueia a emiss&atilde;o da Certid&atilde;o de Regularidade Fiscal do DF (CRF-DF), essencial para a manuten&ccedil;&atilde;o do cadastro distrital.</li>
+			<li>
+				<strong>Estado de Goi&aacute;s:</strong> A SEFAZ-GO consulta a base da RFB para validar a condi&ccedil;&atilde;o ativa do MEI. D&eacute;bitos federais podem impedir a regulariza&ccedil;&atilde;o do Cadastro de Contribuintes do Estado (CCE).</li>
+			<li>
+				<strong>Munic&iacute;pio de Goi&acirc;nia:</strong> A isen&ccedil;&atilde;o de taxas municipais e a validade do Alvar&aacute; de Funcionamento est&atilde;o condicionadas &agrave; apresenta&ccedil;&atilde;o de CND federal ou &agrave; inexist&ecirc;ncia de pend&ecirc;ncias no e-CAC que caracterizem irregularidade no regime do SIMEI.</li>
+		</ul>
+		<h2>
+			5. Alertas T&eacute;cnicos e Boas Pr&aacute;ticas de Gest&atilde;o</h2>
+		<ol>
+			<li>
+				<strong>Evitar a &quot;Pend&ecirc;ncia de Of&iacute;cio&quot;:</strong> O n&atilde;o cumprimento de obriga&ccedil;&otilde;es acess&oacute;rias (como a DASN-SIMEI) por mais de um exerc&iacute;cio pode levar a RFB a lan&ccedil;ar &quot;de of&iacute;cio&quot; uma obriga&ccedil;&atilde;o tribut&aacute;ria estimada, gerando d&eacute;bitos que s&oacute; podem ser contestados via processo administrativo (PED).</li>
+			<li>
+				<strong>Confer&ecirc;ncia do Valor do DAS:</strong> Antes de pagar o DAS gerado no e-CAC, o MEI deve conferir se os valores dos tributos (R$ 1,00 de ICMS, R$ 5,00 de ISS e 5% ou 12% do sal&aacute;rio m&iacute;nimo para INSS) correspondem &agrave; sua atividade e &agrave; legisla&ccedil;&atilde;o do m&ecirc;s de compet&ecirc;ncia.</li>
+			<li>
+				<strong>Guarda de Comprovantes:</strong> Embora o e-CAC permita a consulta de comprovantes de pagamento de anos anteriores, recomenda-se que o MEI mantenha um arquivo digital pr&oacute;prio (PDF) de todos os DAS pagos e das declara&ccedil;&otilde;es transmitidas, pelo prazo decadencial de cinco anos.</li>
+			<li>
+				<strong>Atualiza&ccedil;&atilde;o Cadastral:</strong> Qualquer mudan&ccedil;a de endere&ccedil;o, atividade ou dados pessoais deve ser atualizada primeiramente no Portal do Empreendedor (Gov.br/MEI), e os reflexos s&atilde;o sincronizados com o e-CAC em at&eacute; 48 horas.</li>
+		</ol>
+		<p>
+			O dom&iacute;nio das funcionalidades do e-CAC n&atilde;o &eacute; apenas uma quest&atilde;o de burocracia, mas uma ferramenta estrat&eacute;gica de gest&atilde;o de riscos, garantindo ao Microempreendedor Individual a seguran&ccedil;a jur&iacute;dica necess&aacute;ria para o crescimento sustent&aacute;vel de seu neg&oacute;cio.</p>
+
+</div>
+
+{% endblock titudos %}

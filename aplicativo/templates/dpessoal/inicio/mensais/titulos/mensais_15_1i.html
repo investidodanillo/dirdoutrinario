@@ -1019,6 +1019,999 @@ return aplicar_tabela_progressiva(base_irrf), flag_esocial
 			<li>
 				<strong>Base para eSocial:</strong> Cada rubrica deve ser mapeada para um c&oacute;digo da Tabela 03 do eSocial para transmiss&atilde;o correta dos eventos S-1200.</li>
 		</ul>
+		<h1>
+			4 Comp&ecirc;ndio Multidisciplinar: Tipologias da Folha de Pagamento</h1>
+		<p>
+			<em>An&aacute;lise Doutrin&aacute;ria, Jur&iacute;dica, Cont&aacute;bil (CPC 33), Operacional (eSocial v. S-1.3 / NT 06/2026) e de Gest&atilde;o &mdash; Cen&aacute;rio 2025/2026</em></p>
+		<p>
+			A folha de pagamento &eacute; um <strong>sistema de enquadramento jur&iacute;dico de fatos geradores</strong>. Contudo, o que muitos manuais ignoram &eacute; que n&atilde;o existe &quot;uma&quot; folha &mdash; existe um <strong>ecossistema de folhas especializadas</strong>, cada uma com natureza jur&iacute;dica, fatos geradores, eventos eSocial, incid&ecirc;ncias tribut&aacute;rias e impactos cont&aacute;beis pr&oacute;prios. Como entidade t&eacute;cnica multidisciplinar, apresento a disseca&ccedil;&atilde;o completa das 18 tipologias de folha que um ERP Cont&aacute;bil SaaS de alto n&iacute;vel deve processar.</p>
+		<hr />
+		<h2>
+			4.1 Folha de Pagamento MENSAL (Ordin&aacute;ria)</h2>
+		<p>
+			A folha mensal &eacute; o documento-base do ecossistema. Registra a remunera&ccedil;&atilde;o devida no regime de <strong>compet&ecirc;ncia</strong> (S-1200) e os efetivos pagamentos (S-1210).</p>
+		<h3>
+			4.1.1 Fatos Geradores</h3>
+		<ul>
+			<li>
+				Sal&aacute;rio base (C&oacute;digo 1000 da Tabela 03)</li>
+			<li>
+				Horas extras (C&oacute;digo 1003)</li>
+			<li>
+				Adicional noturno (C&oacute;digo 1205)</li>
+			<li>
+				DSR sobre vari&aacute;veis (C&oacute;digo 1002)</li>
+			<li>
+				Adicionais de insalubridade/periculosidade (C&oacute;digos 1202/1203)</li>
+			<li>
+				Comiss&otilde;es, pr&ecirc;mios, gorjetas (C&oacute;digos 1207, 1208, 1209)</li>
+			<li>
+				Descontos: INSS (9201), IRRF (9203), VT (9216), faltas (9207)</li>
+		</ul>
+		<h3>
+			4.1.2 Eventos eSocial Aplic&aacute;veis</h3>
+		<ul>
+			<li>
+				<strong>S-1200:</strong> Remunera&ccedil;&atilde;o (regime de compet&ecirc;ncia)</li>
+			<li>
+				<strong>S-1210:</strong> Pagamentos (regime de caixa)</li>
+			<li>
+				<strong>S-1299:</strong> Fechamento dos eventos peri&oacute;dicos</li>
+			<li>
+				<strong>S-5001:</strong> Contribui&ccedil;&otilde;es por trabalhador</li>
+			<li>
+				<strong>S-5011:</strong> Contribui&ccedil;&otilde;es consolidadas por contribuinte</li>
+		</ul>
+		<h3>
+			4.1.3 Incid&ecirc;ncias e Bases</h3>
+		<table border="1" cellpadding="5" cellspacing="0">
+			<tbody>
+				<tr>
+					<th>
+						Tributo</th>
+					<th>
+						Base de C&aacute;lculo</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						Regime</th>
+				</tr>
+				<tr>
+					<td>
+						INSS (empregado)</td>
+					<td>
+						Soma das rubricas com codIncCP ativo</td>
+					<td>
+						7,5% a 14% (tabela progressiva)</td>
+					<td>
+						Compet&ecirc;ncia</td>
+				</tr>
+				<tr>
+					<td>
+						INSS patronal (CPP)</td>
+					<td>
+						Mesma base do empregado</td>
+					<td>
+						20% (ou desonera&ccedil;&atilde;o se aplic&aacute;vel)</td>
+					<td>
+						Compet&ecirc;ncia</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS</td>
+					<td>
+						Soma das rubricas com codIncFGTS=11</td>
+					<td>
+						8% (2% aprendiz, 3,2% intermitente)</td>
+					<td>
+						Compet&ecirc;ncia</td>
+				</tr>
+				<tr>
+					<td>
+						IRRF</td>
+					<td>
+						Base INSS - dedu&ccedil;&otilde;es legais</td>
+					<td>
+						Tabela progressiva mensal</td>
+					<td>
+						Caixa</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.1.4 Impacto Cont&aacute;bil (CPC 33)</h3>
+		<p>
+			Reconhecimento da despesa no DRE (Despesa com Pessoal) e constitui&ccedil;&atilde;o de passivos no Balan&ccedil;o (Obriga&ccedil;&otilde;es Trabalhistas, Obriga&ccedil;&otilde;es Fiscais). O regime &eacute; de <strong>compet&ecirc;ncia</strong>, independentemente da data do pagamento.</p>
+		<blockquote>
+			<strong>Trava do ERP:</strong> O sistema deve bloquear o fechamento da folha mensal se houver eventos S-2230 (afastamentos) pendentes para a compet&ecirc;ncia, pois isso impacta as bases de INSS e FGTS.</blockquote>
+		<hr />
+		<h2>
+			4.2. Folha de F&Eacute;RIAS</h2>
+		<p>
+			Folha especializada que remunera o per&iacute;odo de gozo das f&eacute;rias e, opcionalmente, o abono pecuni&aacute;rio. Possui tributa&ccedil;&atilde;o <strong>exclusiva</strong> (n&atilde;o se soma &agrave; folha mensal).</p>
+		<h3>
+			4.2.1 Fatos Geradores</h3>
+		<ul>
+			<li>
+				<strong>F&eacute;rias (C&oacute;digo 1016):</strong> Remunera&ccedil;&atilde;o dos dias de gozo. Incide INSS, FGTS e IRRF.</li>
+			<li>
+				<strong>1/3 Constitucional (C&oacute;digo 1017):</strong> Adicional sobre as f&eacute;rias. Incide INSS, FGTS e IRRF.</li>
+			<li>
+				<strong>Abono Pecuni&aacute;rio (C&oacute;digo 1023):</strong> Convers&atilde;o de 1/3 em dinheiro. <strong>N&Atilde;O</strong> incide INSS, FGTS nem IRRF (Art. 144 da CLT).</li>
+			<li>
+				<strong>F&eacute;rias em Dobro (C&oacute;digo 1024):</strong> Quando concedidas ap&oacute;s o per&iacute;odo concessivo. Incide INSS, FGTS e IRRF sobre o total.</li>
+		</ul>
+		<h3>
+			4.2.2 Eventos eSocial</h3>
+		<ul>
+			<li>
+				<strong>S-1200:</strong> Informa a remunera&ccedil;&atilde;o das f&eacute;rias na compet&ecirc;ncia de gozo.</li>
+			<li>
+				<strong>S-1210:</strong> Informa o pagamento (que deve ocorrer at&eacute; 2 dias antes do in&iacute;cio do gozo - Art. 145 da CLT).</li>
+			<li>
+				<strong>S-2231:</strong> Afastamento tempor&aacute;rio (codMotAfast = 15).</li>
+		</ul>
+		<h3>
+			4.2.3 Particularidades Cr&iacute;ticas</h3>
+		<ul>
+			<li>
+				O IRRF &eacute; calculado de forma <strong>exclusiva</strong> sobre a base tribut&aacute;vel (f&eacute;rias + 1/3), sem somar ao sal&aacute;rio do m&ecirc;s.</li>
+			<li>
+				O abono pecuni&aacute;rio deve ser <strong>segregado</strong> das bases de INSS/FGTS/IRRF.</li>
+			<li>
+				O pagamento fora do prazo gera multa do Art. 137 da CLT (pagamento em dobro).</li>
+		</ul>
+		<hr />
+		<h2>
+			4.3. Folha de D&Eacute;CIMO TERCEIRO SAL&Aacute;RIO</h2>
+		<p>
+			Folha anual que pode ser processada em at&eacute; tr&ecirc;s momentos distintos, cada um com natureza jur&iacute;dica e tribut&aacute;ria pr&oacute;pria.</p>
+		<h3>
+			4.3.1 Primeira Parcela (at&eacute; 30/11)</h3>
+		<ul>
+			<li>
+				<strong>C&oacute;digo Tabela 03:</strong> 5504 (Adiantamento do 13&ordm;)</li>
+			<li>
+				<strong>Natureza:</strong> Adiantamento sem incid&ecirc;ncia de INSS, IRRF ou FGTS no momento do pagamento.</li>
+			<li>
+				<strong>Valor:</strong> 50% do sal&aacute;rio de outubro (ou valor integral, se optante).</li>
+			<li>
+				<strong>FGTS:</strong> Incide 8% sobre o valor da 1&ordf; parcela (deve ser recolhido no FGTS Digital).</li>
+		</ul>
+		<h3>
+			4.3.2 Segunda Parcela (at&eacute; 20/12) &mdash; QUITA&Ccedil;&Atilde;O</h3>
+		<ul>
+			<li>
+				<strong>C&oacute;digo Tabela 03:</strong> 5001 (13&ordm; sal&aacute;rio)</li>
+			<li>
+				<strong>Desconto:</strong> C&oacute;digo 9214 (desconto da 1&ordf; parcela)</li>
+			<li>
+				<strong>Base INSS/IRRF:</strong> (13&ordm; bruto) - (1&ordf; parcela)</li>
+			<li>
+				<strong>FGTS:</strong> 8% sobre o valor total do 13&ordm; bruto.</li>
+			<li>
+				<strong>Tributa&ccedil;&atilde;o exclusiva:</strong> IRRF calculado isoladamente sobre a base.</li>
+		</ul>
+		<h3>
+			4.3.3 D&eacute;cimo Terceiro Proporcional (Rescis&atilde;o)</h3>
+		<ul>
+			<li>
+				<strong>C&oacute;digo Tabela 03:</strong> 6002 (13&ordm; proporcional na rescis&atilde;o)</li>
+			<li>
+				<strong>C&aacute;lculo:</strong> 1/12 avos por m&ecirc;s trabalhado (fra&ccedil;&atilde;o &ge; 15 dias), incluindo proje&ccedil;&atilde;o do aviso pr&eacute;vio indenizado.</li>
+			<li>
+				<strong>Incid&ecirc;ncias:</strong> INSS, FGTS e IRRF (tributa&ccedil;&atilde;o exclusiva).</li>
+		</ul>
+		<blockquote>
+			<strong>Alerta de Compliance:</strong> O atraso na 2&ordf; parcela (ap&oacute;s 20/12) gera multa de 10% sobre o valor devido (Art. 1&ordm;, &sect; 2&ordm;, da Lei 4.090/62), al&eacute;m de corre&ccedil;&atilde;o monet&aacute;ria e juros.</blockquote>
+		<hr />
+		<h2>
+			4.4. Folha de RESCIS&Atilde;O (TRCT - Termo de Rescis&atilde;o do Contrato de Trabalho)</h2>
+		<p>
+			A folha mais complexa do ecossistema. Registra todas as verbas devidas na extin&ccedil;&atilde;o do contrato, variando conforme a modalidade de rescis&atilde;o.</p>
+		<h3>
+			4.1 Verbas Rescis&oacute;rias (C&oacute;digos da Tabela 03)</h3>
+		<table border="1" cellpadding="5" cellspacing="0">
+			<tbody>
+				<tr>
+					<th>
+						Verba</th>
+					<th>
+						C&oacute;digo</th>
+					<th>
+						INSS</th>
+					<th>
+						FGTS</th>
+					<th>
+						IRRF</th>
+				</tr>
+				<tr>
+					<td>
+						Saldo de sal&aacute;rio</td>
+					<td>
+						6000</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso pr&eacute;vio indenizado</td>
+					<td>
+						6003</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						Sim</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; proporcional</td>
+					<td>
+						6002</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim (exclusivo)</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; s/ aviso pr&eacute;vio indenizado</td>
+					<td>
+						6001</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						Sim</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias vencidas</td>
+					<td>
+						6007</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias vencidas em dobro</td>
+					<td>
+						6004</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias proporcionais</td>
+					<td>
+						6006</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						1/3 s/ f&eacute;rias</td>
+					<td>
+						(integrado)</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Multa 40% FGTS</td>
+					<td>
+						6101</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						Multa Art. 477 CLT</td>
+					<td>
+						6106</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniza&ccedil;&atilde;o Art. 479 CLT</td>
+					<td>
+						6104</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						Desconto aviso pr&eacute;vio</td>
+					<td>
+						6901</td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.4.2 Eventos eSocial</h3>
+		<ul>
+			<li>
+				<strong>S-2299:</strong> Desligamento (informa motivo, data, verbas)</li>
+			<li>
+				<strong>S-1200:</strong> Remunera&ccedil;&atilde;o das verbas rescis&oacute;rias</li>
+			<li>
+				<strong>S-1210:</strong> Pagamento das verbas (prazo: 10 dias do t&eacute;rmino)</li>
+			<li>
+				<strong>S-5003:</strong> Informa&ccedil;&otilde;es do FGTS por trabalhador</li>
+			<li>
+				<strong>S-5013:</strong> FGTS consolidado por contribuinte</li>
+		</ul>
+		<h3>
+			4.4.3 Prazo e Penalidades</h3>
+		<p>
+			O pagamento deve ocorrer em at&eacute; <strong>10 dias corridos</strong> do t&eacute;rmino do contrato (Art. 477, &sect; 6&ordm;, CLT). O atraso gera a <strong>multa do Art. 477, &sect; 8&ordm;</strong> (equivalente a um sal&aacute;rio do empregado).</p>
+		<hr />
+		<h2>
+			4.5. Folha de PLR (Participa&ccedil;&atilde;o nos Lucros ou Resultados)</h2>
+		<p>
+			Folha especializada regida pela <strong>Lei 10.101/2000</strong>. Possui tratamento tribut&aacute;rio diferenciado quando paga em conformidade com a legisla&ccedil;&atilde;o.</p>
+		<h3>
+			4.5.1 Caracter&iacute;sticas</h3>
+		<ul>
+			<li>
+				<strong>C&oacute;digo Tabela 03:</strong> 1300</li>
+			<li>
+				<strong>Natureza:</strong> Indenizat&oacute;ria (n&atilde;o integra sal&aacute;rio para fins de INSS, FGTS, f&eacute;rias, 13&ordm;)</li>
+			<li>
+				<strong>INSS:</strong> N&Atilde;O incide</li>
+			<li>
+				<strong>FGTS:</strong> N&Atilde;O incide</li>
+			<li>
+				<strong>IRRF:</strong> Incide com <strong>tabela exclusiva</strong> (al&iacute;quotas diferenciadas da tabela mensal)</li>
+		</ul>
+		<h3>
+			4.5.2 Requisitos Legais</h3>
+		<ul>
+			<li>
+				Acordo com o sindicato da categoria OU comiss&atilde;o parit&aacute;ria;</li>
+			<li>
+				Crit&eacute;rios claros e objetivos (metas, resultados, tempo de servi&ccedil;o);</li>
+			<li>
+				Pagamento em at&eacute; 2 vezes por ano (ou conforme acordo).</li>
+		</ul>
+		<blockquote>
+			<strong>Alerta de Compliance:</strong> Se a PLR for paga sem observ&acirc;ncia da Lei 10.101/2000, perde a natureza indenizat&oacute;ria e passa a integrar o sal&aacute;rio, gerando passivo de INSS, FGTS e reflexos em todas as verbas.</blockquote>
+		<hr />
+		<h2>
+			4.6. Folha COMPLEMENTAR (Diferen&ccedil;as Retroativas)</h2>
+		<p>
+			Folha processada para regularizar diferen&ccedil;as salariais decorrentes de reajustes retroativos, senten&ccedil;as judiciais ou acordos coletivos com efeitos retroativos.</p>
+		<h3>
+			4.6.1 Fatos Geradores</h3>
+		<ul>
+			<li>
+				Diferen&ccedil;as salariais de meses anteriores;</li>
+			<li>
+				Reflexos em DSR, f&eacute;rias, 13&ordm; e FGTS;</li>
+			<li>
+				Juros e corre&ccedil;&atilde;o monet&aacute;ria (se decorrentes de a&ccedil;&atilde;o judicial).</li>
+		</ul>
+		<h3>
+			4.6.2 Eventos eSocial</h3>
+		<ul>
+			<li>
+				<strong>S-1200:</strong> Informa as diferen&ccedil;as na compet&ecirc;ncia do pagamento (n&atilde;o retroage a compet&ecirc;ncia original).</li>
+			<li>
+				<strong>S-1210:</strong> Informa o pagamento.</li>
+			<li>
+				<strong>S-2501:</strong> Se decorrente de processo trabalhista, informa os tributos apurados.</li>
+		</ul>
+		<h3>
+			4.6.3 Tratamento Tribut&aacute;rio</h3>
+		<p>
+			As diferen&ccedil;as integram a base de c&aacute;lculo de INSS, FGTS e IRRF na compet&ecirc;ncia do pagamento. O ERP deve calcular os reflexos em todas as verbas conectadas (f&eacute;rias, 13&ordm;, DSR) e provisionar os passivos correspondentes.</p>
+		<hr />
+		<h2>
+			4.7. Folha de ADIANTAMENTO SALARIAL (Vale/Quinzena)</h2>
+		<p>
+			Folha que registra o adiantamento parcial do sal&aacute;rio mensal, geralmente pago na metade do m&ecirc;s.</p>
+		<h3>
+			4.7.1 Caracter&iacute;sticas</h3>
+		<ul>
+			<li>
+				<strong>C&oacute;digo Tabela 03:</strong> 5501 (Adiantamento de sal&aacute;rio)</li>
+			<li>
+				<strong>Natureza:</strong> Antecipa&ccedil;&atilde;o de pagamento (n&atilde;o &eacute; nova verba)</li>
+			<li>
+				<strong>INSS:</strong> N&Atilde;O incide no momento do adiantamento</li>
+			<li>
+				<strong>FGTS:</strong> Incide 8% sobre o valor adiantado</li>
+			<li>
+				<strong>IRRF:</strong> N&Atilde;O incide (ser&aacute; retido na folha mensal)</li>
+		</ul>
+		<h3>
+			4.7.2 Concilia&ccedil;&atilde;o com a Folha Mensal</h3>
+		<p>
+			Na folha mensal, o adiantamento aparece como <strong>desconto</strong> (C&oacute;digo 9200 - Desconto de adiantamentos), evitando o &quot;bis in idem&quot; (pagamento duplicado da mesma compet&ecirc;ncia).</p>
+		<hr />
+		<h2>
+			4.8. Folha de AUT&Ocirc;NOMOS (Contribuintes Individuais)</h2>
+		<p>
+			Folha especializada para trabalhadores sem v&iacute;nculo empregat&iacute;cio que prestam servi&ccedil;os de forma eventual ou habitual &agrave; empresa.</p>
+		<h3>
+			4.8.1 Categorias eSocial</h3>
+		<ul>
+			<li>
+				<strong>114:</strong> Diretor n&atilde;o empregado</li>
+			<li>
+				<strong>721:</strong> Contribuinte individual (aut&ocirc;nomo)</li>
+			<li>
+				<strong>722:</strong> Contribuinte individual (s&oacute;cio)</li>
+		</ul>
+		<h3>
+			4.8.2 Incid&ecirc;ncias</h3>
+		<table border="1" cellpadding="5" cellspacing="0">
+			<tbody>
+				<tr>
+					<th>
+						Tributo</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						Respons&aacute;vel</th>
+				</tr>
+				<tr>
+					<td>
+						INSS (retido do aut&ocirc;nomo)</td>
+					<td>
+						11% sobre o teto</td>
+					<td>
+						Empresa (reten&ccedil;&atilde;o)</td>
+				</tr>
+				<tr>
+					<td>
+						INSS patronal (CPP)</td>
+					<td>
+						20%</td>
+					<td>
+						Empresa</td>
+				</tr>
+				<tr>
+					<td>
+						RAT/FAP</td>
+					<td>
+						1% a 3%</td>
+					<td>
+						Empresa</td>
+				</tr>
+				<tr>
+					<td>
+						Terceiros (Sistema S)</td>
+					<td>
+						5,8% (m&eacute;dia)</td>
+					<td>
+						Empresa</td>
+				</tr>
+				<tr>
+					<td>
+						IRRF</td>
+					<td>
+						Tabela progressiva</td>
+					<td>
+						Empresa (reten&ccedil;&atilde;o)</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS</td>
+					<td>
+						N&Atilde;O incide</td>
+					<td>
+						-</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.8.3 Eventos eSocial</h3>
+		<ul>
+			<li>
+				<strong>S-1200:</strong> Com codCateg = 721 ou 722</li>
+			<li>
+				<strong>S-1210:</strong> Pagamentos</li>
+			<li>
+				<strong>S-1270:</strong> Se for trabalhador avulso n&atilde;o portu&aacute;rio</li>
+		</ul>
+		<hr />
+		<h2>
+			4.9. Folha de ESTAGI&Aacute;RIOS (Bolsa-Est&aacute;gio)</h2>
+		<p>
+			Folha especializada regida pela <strong>Lei 11.788/2008</strong>. O estagi&aacute;rio n&atilde;o &eacute; empregado, portanto n&atilde;o h&aacute; v&iacute;nculo CLT.</p>
+		<h3>
+			4.9.1 Caracter&iacute;sticas</h3>
+		<ul>
+			<li>
+				<strong>C&oacute;digo Tabela 03:</strong> 1350 (Bolsa de estudo - estagi&aacute;rio)</li>
+			<li>
+				<strong>INSS:</strong> Estagi&aacute;rio &eacute; segurado facultativo (n&atilde;o h&aacute; reten&ccedil;&atilde;o pela empresa)</li>
+			<li>
+				<strong>FGTS:</strong> N&Atilde;O incide</li>
+			<li>
+				<strong>IRRF:</strong> Incide se a bolsa ultrapassar o limite de isen&ccedil;&atilde;o</li>
+			<li>
+				<strong>Obriga&ccedil;&otilde;es:</strong> Seguro contra acidentes pessoais (obrigat&oacute;rio)</li>
+		</ul>
+		<h3>
+			4.9.2 Eventos eSocial</h3>
+		<ul>
+			<li>
+				<strong>S-2200:</strong> Com codCateg = 106 (Estagi&aacute;rio)</li>
+			<li>
+				<strong>S-1200:</strong> Informa a bolsa-est&aacute;gio</li>
+		</ul>
+		<hr />
+		<h2>
+			4.10. Folha de TRABALHADORES AVULSOS</h2>
+		<p>
+			Folha para trabalhadores portu&aacute;rios e n&atilde;o portu&aacute;rios, intermediados pelo OGMO (&Oacute;rg&atilde;o Gestor de M&atilde;o de Obra) ou sindicato.</p>
+		<h3>
+			4.10.1 Caracter&iacute;sticas</h3>
+		<ul>
+			<li>
+				<strong>Categoria eSocial:</strong> 701 (Trabalhador avulso portu&aacute;rio) ou 702 (n&atilde;o portu&aacute;rio)</li>
+			<li>
+				<strong>INSS:</strong> Retido pela empresa tomadora (11% ou al&iacute;quotas diferenciadas)</li>
+			<li>
+				<strong>FGTS:</strong> Incide (recolhido mensalmente)</li>
+			<li>
+				<strong>Eventos:</strong> S-1270 (Contrata&ccedil;&atilde;o de trabalhadores avulsos n&atilde;o portu&aacute;rios)</li>
+		</ul>
+		<hr />
+		<h2>
+			4.11. Folha de MENOR APRENDIZ</h2>
+		<p>
+			Folha especializada para contratos de aprendizagem regidos pela <strong>Lei 10.097/2000</strong> e <strong>Decreto 5.598/2005</strong>.</p>
+		<h3>
+			4.11.1 Caracter&iacute;sticas</h3>
+		<ul>
+			<li>
+				<strong>Categoria eSocial:</strong> 105 (Aprendiz)</li>
+			<li>
+				<strong>FGTS:</strong> Al&iacute;quota reduzida de <strong>2%</strong> (em vez de 8%)</li>
+			<li>
+				<strong>INSS:</strong> Incide normalmente</li>
+			<li>
+				<strong>IRRF:</strong> Incide normalmente</li>
+			<li>
+				<strong>Jornada:</strong> M&aacute;ximo de 8h/dia (se n&atilde;o tiver conclu&iacute;do o ensino m&eacute;dio) ou 6h/dia (se estiver frequentando escola)</li>
+		</ul>
+		<hr />
+		<h2>
+			4.12. Folha de DIRETOR N&Atilde;O EMPREGADO / PR&Oacute;-LABORE</h2>
+		<p>
+			Folha especializada para remunera&ccedil;&atilde;o da fun&ccedil;&atilde;o de administra&ccedil;&atilde;o da sociedade (j&aacute; detalhada em an&aacute;lise anterior).</p>
+		<h3>
+			4.12.1 Caracter&iacute;sticas</h3>
+		<ul>
+			<li>
+				<strong>C&oacute;digo Tabela 03:</strong> 3506 (Diretor n&atilde;o empregado) ou 3508 (S&oacute;cio-administrador)</li>
+			<li>
+				<strong>Categoria eSocial:</strong> 114 ou 722</li>
+			<li>
+				<strong>INSS:</strong> 11% sobre o teto (contribuinte individual)</li>
+			<li>
+				<strong>FGTS:</strong> N&Atilde;O incide</li>
+			<li>
+				<strong>IRRF:</strong> Tabela progressiva mensal</li>
+		</ul>
+		<hr />
+		<h2>
+			4.13. Folha de EMPREGADO DOM&Eacute;STICO</h2>
+		<p>
+			Folha regida pela <strong>Lei Complementar 150/2015</strong>, com regime tribut&aacute;rio simplificado.</p>
+		<h3>
+			4.13.1 Caracter&iacute;sticas</h3>
+		<ul>
+			<li>
+				<strong>INSS empregado:</strong> 8%, 9% ou 11% (conforme faixa)</li>
+			<li>
+				<strong>INSS patronal:</strong> 8% (CPP dom&eacute;stico)</li>
+			<li>
+				<strong>Seguro contra acidentes:</strong> 0,8%</li>
+			<li>
+				<strong>Fundo compensat&oacute;rio:</strong> 3,2% (substitui a multa de 40% do FGTS)</li>
+			<li>
+				<strong>FGTS:</strong> 8% mensal (obrigat&oacute;rio)</li>
+			<li>
+				<strong>Guia &uacute;nica (DAE):</strong> Recolhimento em guia unificada at&eacute; o dia 7 do m&ecirc;s seguinte</li>
+		</ul>
+		<h3>
+			4.13.2 Eventos eSocial</h3>
+		<ul>
+			<li>
+				<strong>S-1200:</strong> Com codCateg = 104 (Empregado dom&eacute;stico)</li>
+			<li>
+				<strong>S-1210:</strong> Pagamentos</li>
+		</ul>
+		<hr />
+		<h2>
+			4.14. Folha de TRABALHADOR RURAL</h2>
+		<p>
+			Folha especializada regida pela <strong>Lei 5.889/1973</strong> e normas previdenci&aacute;rias rurais.</p>
+		<h3>
+			4.14.1 Caracter&iacute;sticas</h3>
+		<ul>
+			<li>
+				<strong>Categoria eSocial:</strong> 103 (Empregado rural)</li>
+			<li>
+				<strong>INSS:</strong> Regras espec&iacute;ficas (teto diferenciado em alguns casos)</li>
+			<li>
+				<strong>Funrural:</strong> Contribui&ccedil;&atilde;o substitutiva (para produtores rurais pessoa f&iacute;sica)</li>
+			<li>
+				<strong>Jornada noturna rural:</strong> Lavoura (21h &agrave;s 5h) ou Pecu&aacute;ria (20h &agrave;s 4h)</li>
+		</ul>
+		<hr />
+		<h2>
+			4.15. Folha de REAJUSTE SALARIAL RETROATIVO</h2>
+		<p>
+			Folha processada para regularizar diferen&ccedil;as decorrentes de conven&ccedil;&otilde;es ou acordos coletivos com efeitos retroativos &agrave; data-base.</p>
+		<h3>
+			4.15.1 Caracter&iacute;sticas</h3>
+		<ul>
+			<li>
+				Calcula diferen&ccedil;as m&ecirc;s a m&ecirc;s desde a data-base at&eacute; a data do processamento;</li>
+			<li>
+				Inclui reflexos em DSR, f&eacute;rias, 13&ordm; e FGTS;</li>
+			<li>
+				<strong>Eventos eSocial:</strong> S-1200 (na compet&ecirc;ncia do pagamento) e S-2206 (altera&ccedil;&atilde;o contratual com data de efeitos retroativa).</li>
+		</ul>
+		<hr />
+		<h2>
+			4.16. Folha de PROCESSO TRABALHISTA (S-2501)</h2>
+		<p>
+			Folha especializada para registrar verbas decorrentes de senten&ccedil;a judicial ou acordo homologado em reclamat&oacute;ria trabalhista.</p>
+		<h3>
+			4.16.1 Caracter&iacute;sticas</h3>
+		<ul>
+			<li>
+				<strong>Eventos eSocial:</strong> S-2501 (Informa&ccedil;&otilde;es de tributos decorrentes de processo trabalhista)</li>
+			<li>
+				<strong>S-5501:</strong> Informa&ccedil;&otilde;es consolidadas</li>
+			<li>
+				<strong>Natureza:</strong> Varia conforme a verba (sal&aacute;rio, f&eacute;rias, horas extras, danos morais)</li>
+			<li>
+				<strong>IRRF:</strong> Regras espec&iacute;ficas (isen&ccedil;&atilde;o para danos morais, por exemplo)</li>
+		</ul>
+		<h3>
+			4.16.2 Particularidades</h3>
+		<ul>
+			<li>
+				As verbas salariais (horas extras, adicionais) integram as bases de INSS e FGTS;</li>
+			<li>
+				As verbas indenizat&oacute;rias (danos morais, aviso pr&eacute;vio indenizado) n&atilde;o integram;</li>
+			<li>
+				O ERP deve segregar analiticamente cada verba para aplicar a tributa&ccedil;&atilde;o correta.</li>
+		</ul>
+		<hr />
+		<h2>
+			4.17. Folha de AVISO PR&Eacute;VIO (Trabalhado ou Indenizado)</h2>
+		<p>
+			Folha que pode ser processada isoladamente ou integrada &agrave; folha mensal/rescis&oacute;ria.</p>
+		<h3>
+			4.17.1 Aviso Pr&eacute;vio Trabalhado</h3>
+		<ul>
+			<li>
+				Integra a folha mensal normal;</li>
+			<li>
+				Incid&ecirc;ncias: INSS, FGTS e IRRF;</li>
+			<li>
+				Redu&ccedil;&atilde;o de jornada: 2h/dia ou 7 dias corridos (Art. 488 da CLT).</li>
+		</ul>
+		<h3>
+			4.17.2 Aviso Pr&eacute;vio Indenizado</h3>
+		<ul>
+			<li>
+				<strong>C&oacute;digo Tabela 03:</strong> 6003</li>
+			<li>
+				<strong>Natureza:</strong> Indenizat&oacute;ria</li>
+			<li>
+				<strong>INSS:</strong> N&Atilde;O incide</li>
+			<li>
+				<strong>FGTS:</strong> Incide (integra a base de c&aacute;lculo)</li>
+			<li>
+				<strong>IRRF:</strong> N&Atilde;O incide</li>
+			<li>
+				<strong>Proje&ccedil;&atilde;o:</strong> Gera reflexos em 13&ordm; proporcional e f&eacute;rias proporcionais (per&iacute;odo projetado).</li>
+		</ul>
+		<hr />
+		<h2>
+			4.18. Folha de AFASTAMENTO (Complementar ao INSS)</h2>
+		<p>
+			Folha processada para complementar o benef&iacute;cio previdenci&aacute;rio quando a empresa paga diferen&ccedil;a entre o sal&aacute;rio e o benef&iacute;cio do INSS.</p>
+		<h3>
+			4.18.1 Caracter&iacute;sticas</h3>
+		<ul>
+			<li>
+				<strong>C&oacute;digo Tabela 03:</strong> 4010 (Complementa&ccedil;&atilde;o salarial de aux&iacute;lio-doen&ccedil;a)</li>
+			<li>
+				<strong>Natureza:</strong> Salarial (integra a base de FGTS)</li>
+			<li>
+				<strong>INSS:</strong> Incide sobre o valor pago pela empresa</li>
+			<li>
+				<strong>FGTS:</strong> Incide (a empresa deve continuar recolhendo durante o afastamento)</li>
+		</ul>
+		<hr />
+		<h2>
+			Quadro S&iacute;ntese: Tipologias de Folha e Eventos eSocial</h2>
+		<table border="1" cellpadding="5" cellspacing="0">
+			<tbody>
+				<tr>
+					<th>
+						Tipo de Folha</th>
+					<th>
+						Evento Principal</th>
+					<th>
+						C&oacute;digos Tabela 03 (Principais)</th>
+					<th>
+						Incid&ecirc;ncia FGTS</th>
+				</tr>
+				<tr>
+					<td>
+						Mensal</td>
+					<td>
+						S-1200 / S-1210</td>
+					<td>
+						1000, 1003, 1205, 1002</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias</td>
+					<td>
+						S-1200 / S-2231</td>
+					<td>
+						1016, 1017, 1023</td>
+					<td>
+						Sim (exceto abono)</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio</td>
+					<td>
+						S-1200 (indApuracao=2)</td>
+					<td>
+						5001, 5504, 9214</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Rescis&atilde;o</td>
+					<td>
+						S-2299 / S-1200</td>
+					<td>
+						6000, 6003, 6002, 6101</td>
+					<td>
+						Parcial</td>
+				</tr>
+				<tr>
+					<td>
+						PLR</td>
+					<td>
+						S-1200</td>
+					<td>
+						1300</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						Complementar</td>
+					<td>
+						S-1200</td>
+					<td>
+						Conforme verba</td>
+					<td>
+						Conforme verba</td>
+				</tr>
+				<tr>
+					<td>
+						Adiantamento</td>
+					<td>
+						S-1210</td>
+					<td>
+						5501</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Aut&ocirc;nomos</td>
+					<td>
+						S-1200 (codCateg 721/722)</td>
+					<td>
+						3501, 3508</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						Estagi&aacute;rios</td>
+					<td>
+						S-1200 (codCateg 106)</td>
+					<td>
+						1350</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						Avulsos</td>
+					<td>
+						S-1270</td>
+					<td>
+						Conforme categoria</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Menor Aprendiz</td>
+					<td>
+						S-1200 (codCateg 105)</td>
+					<td>
+						1000</td>
+					<td>
+						Sim (2%)</td>
+				</tr>
+				<tr>
+					<td>
+						Pr&oacute;-labore</td>
+					<td>
+						S-1200 (codCateg 114/722)</td>
+					<td>
+						3506, 3508</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						Dom&eacute;stico</td>
+					<td>
+						S-1200 (codCateg 104)</td>
+					<td>
+						1000</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Rural</td>
+					<td>
+						S-1200 (codCateg 103)</td>
+					<td>
+						1000</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Reajuste Retroativo</td>
+					<td>
+						S-1200 / S-2206</td>
+					<td>
+						Conforme verba</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Processo Trabalhista</td>
+					<td>
+						S-2501</td>
+					<td>
+						Conforme verba</td>
+					<td>
+						Conforme verba</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio Indenizado</td>
+					<td>
+						S-1200 / S-2299</td>
+					<td>
+						6003</td>
+					<td>
+						Sim</td>
+				</tr>
+				<tr>
+					<td>
+						Afastamento (Complementar)</td>
+					<td>
+						S-1200 / S-2231</td>
+					<td>
+						4010</td>
+					<td>
+						Sim</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			S&iacute;ntese Multidisciplinar: O Ecossistema de Folhas no ERP SaaS</h2>
+		<p>
+			A compreens&atilde;o de que existem <strong>18 tipologias distintas de folha de pagamento</strong> &eacute; fundamental para a arquitetura de um ERP Cont&aacute;bil SaaS de alto n&iacute;vel. Cada tipo possui:</p>
+		<ul>
+			<li>
+				<strong>Natureza jur&iacute;dica pr&oacute;pria</strong> (salarial, indenizat&oacute;ria, antecipat&oacute;ria);</li>
+			<li>
+				<strong>Fatos geradores espec&iacute;ficos</strong> (trabalho efetivo, gozo de f&eacute;rias, rescis&atilde;o, etc.);</li>
+			<li>
+				<strong>Eventos eSocial aplic&aacute;veis</strong> (S-1200, S-1210, S-2299, S-2501, etc.);</li>
+			<li>
+				<strong>C&oacute;digos da Tabela 03</strong> que definem as incid&ecirc;ncias tribut&aacute;rias;</li>
+			<li>
+				<strong>Impactos cont&aacute;beis diferenciados</strong> (CPC 33 - Remunera&ccedil;&atilde;o a Empregados);</li>
+			<li>
+				<strong>Prazos e penalidades espec&iacute;ficas</strong> (10 dias para rescis&atilde;o, 20/12 para 13&ordm;, etc.).</li>
+		</ul>
+		<p>
+			Para o escrit&oacute;rio de contabilidade que utiliza o seu ERP SaaS, a capacidade de processar todas essas tipologias com <strong>rigor t&eacute;cnico, conformidade legal e integra&ccedil;&atilde;o autom&aacute;tica com o eSocial/DCTFWeb/FGTS Digital</strong> &eacute; o que diferencia um sistema de &quot;digitador de guias&quot; de um verdadeiro <strong>escudo de compliance trabalhista e fiscal</strong>.</p>
+		<h3>
+			Requisitos para o Motor do ERP</h3>
+		<ol>
+			<li>
+				<strong>Motor de parametriza&ccedil;&atilde;o por tipo de folha:</strong> Cada tipo deve ter suas pr&oacute;prias regras de c&aacute;lculo, incid&ecirc;ncias e eventos eSocial.</li>
+			<li>
+				<strong>Segrega&ccedil;&atilde;o de compet&ecirc;ncias:</strong> O sistema deve permitir processar folhas de compet&ecirc;ncias distintas (ex: folha complementar de meses anteriores) sem contaminar a compet&ecirc;ncia atual.</li>
+			<li>
+				<strong>Concilia&ccedil;&atilde;o autom&aacute;tica:</strong> Cruzamento entre S-1200 (compet&ecirc;ncia) e S-1210 (pagamento) para todas as tipologias.</li>
+			<li>
+				<strong>Alertas de prazos:</strong> Sistema deve alertar sobre prazos cr&iacute;ticos (10 dias para rescis&atilde;o, 20/12 para 13&ordm;, 5&ordm; dia &uacute;til para folha mensal).</li>
+			<li>
+				<strong>Provisionamento cont&aacute;bil autom&aacute;tico:</strong> Gera&ccedil;&atilde;o de lan&ccedil;amentos cont&aacute;beis (CPC 33) para todas as tipologias, respeitando o regime de compet&ecirc;ncia.</li>
+		</ol>
+		<p>
+			Este comp&ecirc;ndio fornece a base l&oacute;gica, jur&iacute;dica e cont&aacute;bil para que sua equipe de desenvolvimento modele o banco de dados e as regras de neg&oacute;cio do m&oacute;dulo de Folha de Pagamento com excel&ecirc;ncia t&eacute;cnica e seguran&ccedil;a jur&iacute;dica, cobrindo todas as tipologias que um escrit&oacute;rio de contabilidade moderno precisa processar.</p>
+	
 		<h2>
 			4. DEMONSTRA&Ccedil;&Otilde;ES PR&Aacute;TICAS: MODELO DE HOLERITE</h2>
 		<h3>

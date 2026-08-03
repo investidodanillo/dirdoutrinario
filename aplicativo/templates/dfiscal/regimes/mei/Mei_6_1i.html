@@ -1,0 +1,122 @@
+{% extends 'dfiscal/regimes/mei/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+<h1>
+			Manual T&eacute;cnico: Emiss&atilde;o de Documentos Fiscais pelo Microempreendedor Individual (MEI)</h1>
+		<p>
+			A emiss&atilde;o de documentos fiscais pelo Microempreendedor Individual (MEI) &eacute; regida por um conjunto de normas que visam simplificar a rotina do contribuinte, sem, contudo, dispensar o rigor t&eacute;cnico e a conformidade com a legisla&ccedil;&atilde;o tribut&aacute;ria vigente. Este manual consolida os procedimentos operacionais, os fundamentos legais e as especificidades dos sistemas de emiss&atilde;o, com foco nas realidades da Uni&atilde;o, do Distrito Federal, do Estado de Goi&aacute;s e do Munic&iacute;pio de Goi&acirc;nia, atualizados para o cen&aacute;rio normativo de 2025 e 2026.</p>
+		<h2>
+			1. Fundamenta&ccedil;&atilde;o Legal e Obrigatoriedade de Emiss&atilde;o</h2>
+		<p>
+			A obrigatoriedade de emiss&atilde;o de documento fiscal pelo MEI est&aacute; ancorada no art. 7&ordm;, &sect; 4&ordm;, da Lei Complementar n&ordm; 123/2006, regulamentado pela Resolu&ccedil;&atilde;o CGSN n&ordm; 140/2018.</p>
+		<ul>
+			<li>
+				<strong>Vendas ou Presta&ccedil;&otilde;es para Pessoas Jur&iacute;dicas (B2B) e &Oacute;rg&atilde;os P&uacute;blicos:</strong> A emiss&atilde;o da nota fiscal &eacute; <strong>obrigat&oacute;ria</strong> em todas as opera&ccedil;&otilde;es, independentemente do valor.</li>
+			<li>
+				<strong>Vendas ou Presta&ccedil;&otilde;es para Pessoas F&iacute;sicas (B2C):</strong> A emiss&atilde;o &eacute; facultativa, salvo quando o consumidor exigir expressamente o documento fiscal. Nestes casos, o MEI deve atender &agrave; solicita&ccedil;&atilde;o sem &ocirc;nus adicional.</li>
+			<li>
+				<strong>Registro de Controle:</strong> Mesmo nas opera&ccedil;&otilde;es com pessoas f&iacute;sicas onde a nota n&atilde;o &eacute; emitida, o MEI &eacute; obrigado a manter registro controle de suas receitas brutas mensais (ex: Livro Caixa ou planilha), para fins de comprova&ccedil;&atilde;o do limite de faturamento anual e preenchimento da DASN-SIMEI.</li>
+		</ul>
+		<h2>
+			2. Tipologia de Atividades e Sistemas Emissores Aplic&aacute;veis</h2>
+		<p>
+			A natureza da atividade econ&ocirc;mica (definida pelos CNAEs no Anexo XI da Resolu&ccedil;&atilde;o CGSN n&ordm; 140/2018) determina o tipo de documento fiscal e o sistema emissor a ser utilizado.</p>
+		<h3>
+			2.1. MEI Prestador de Servi&ccedil;os</h3>
+		<p>
+			O documento fiscal aplic&aacute;vel &eacute; a <strong>Nota Fiscal de Servi&ccedil;o Eletr&ocirc;nica (NFS-e)</strong>.</p>
+		<ul>
+			<li>
+				<strong>Plataforma de Emiss&atilde;o (Atualiza&ccedil;&atilde;o Cr&iacute;tica):</strong> Com a institui&ccedil;&atilde;o da Lei Complementar n&ordm; 196/2022 e as resolu&ccedil;&otilde;es subsequentes do Comit&ecirc; Gestor do Simples Nacional (CGSN), a emiss&atilde;o de NFS-e pelo MEI foi centralizada e padronizada no <strong>Emissor Nacional de NFS-e</strong> (nfs-e.gov.br). Os sistemas legados das prefeituras (incluindo Goi&acirc;nia e DF) foram desativados ou redirecionados para o padr&atilde;o nacional para esta categoria de contribuinte.</li>
+			<li>
+				<strong>Inscri&ccedil;&atilde;o Municipal:</strong> Para o MEI prestador de servi&ccedil;os, a Inscri&ccedil;&atilde;o Municipal formal &eacute;, em regra, dispensada nas jurisdi&ccedil;&otilde;es que aderiram &agrave; simplifica&ccedil;&atilde;o (como Goi&acirc;nia e DF). O pr&oacute;prio CNPJ atua como identificador do contribuinte no Emissor Nacional.</li>
+			<li>
+				<strong>Certifica&ccedil;&atilde;o Digital:</strong> O acesso ao Emissor Nacional &eacute; feito preferencialmente via conta Gov.br (n&iacute;veis Prata ou Ouro) ou Certificado Digital e-CNPJ (ou e-CPF do titular vinculado ao MEI).</li>
+		</ul>
+		<h3>
+			2.2. MEI Com&eacute;rcio e Ind&uacute;stria</h3>
+		<p>
+			O documento fiscal aplic&aacute;vel &eacute; a <strong>Nota Fiscal Eletr&ocirc;nica (NF-e, Modelo 55)</strong> para opera&ccedil;&otilde;es B2B ou interestaduais, e a <strong>Nota Fiscal de Consumidor Eletr&ocirc;nica (NFC-e, Modelo 65)</strong> para vendas diretas ao consumidor final no estabelecimento.</p>
+		<ul>
+			<li>
+				<strong>Inscri&ccedil;&atilde;o Estadual (IE):</strong> &Eacute; obrigat&oacute;ria para MEIs das &aacute;reas de com&eacute;rcio e ind&uacute;stria. A IE deve estar ativa e regular na Secretaria de Fazenda do respectivo estado para que a SEFAZ autorize o uso da NF-e/NFC-e.</li>
+			<li>
+				<strong>Certificado Digital:</strong> &Eacute; obrigat&oacute;rio o uso de Certificado Digital <strong>e-CNPJ</strong> (modelos A1 ou A3) para assinar digitalmente os arquivos XML e transmitir as notas &agrave; SEFAZ. O e-CPF n&atilde;o &eacute; aceito para assinatura de NF-e/NFC-e.</li>
+			<li>
+				<strong>Sistemas Emissores:</strong>
+				<ul>
+					<li>
+						<em>Estado de Goi&aacute;s:</em> A SEFAZ-GO disponibiliza o &quot;Emissor Gratuito de NF-e/NFC-e&quot;, ferramenta oficial e segura, ideal para o volume operacional do MEI.</li>
+					<li>
+						<em>Distrito Federal:</em> A SEFAZ-DF tamb&eacute;m oferece sistema emissor gratuito, al&eacute;m de permitir o uso de softwares de mercado credenciados.</li>
+				</ul>
+			</li>
+		</ul>
+		<h3>
+			2.3. MEI Caminhoneiro (Transportador Aut&ocirc;nomo de Cargas - TAC)</h3>
+		<p>
+			O MEI enquadrado nesta categoria espec&iacute;fica (LC n&ordm; 188/2021) possui regras pr&oacute;prias de emiss&atilde;o de documentos de transporte.</p>
+		<ul>
+			<li>
+				<strong>Documentos Exigidos:</strong> Emiss&atilde;o de <strong>Conhecimento de Transporte Eletr&ocirc;nico (CT-e)</strong> e, quando aplic&aacute;vel (transporte n&atilde;o acompanhado de documento fiscal de origem), do <strong>Manifesto Eletr&ocirc;nico de Documentos Fiscais (MDF-e)</strong>.</li>
+			<li>
+				<strong>Pr&eacute;-requisitos Operacionais:</strong>
+				<ul>
+					<li>
+						Inscri&ccedil;&atilde;o Estadual ativa na SEFAZ.</li>
+					<li>
+						Registro Nacional de Transportadores Rodovi&aacute;rios de Cargas (RNTRC) ativo na Ag&ecirc;ncia Nacional de Transportes Terrestres (ANTT).</li>
+					<li>
+						Certificado Digital <strong>e-CNPJ</strong> (padr&atilde;o exigido pelos sistemas de transporte).</li>
+				</ul>
+			</li>
+			<li>
+				<strong>Sistema Emissor:</strong> O MEI Caminhoneiro deve verificar a disponibilidade do emissor gratuito de CT-e/MDF-e fornecido pela SEFAZ do estado de sua inscri&ccedil;&atilde;o (ex: SEFAZ-GO ou SEFAZ-DF). Caso opte por software de terceiros, este deve ser credenciado pela SEFAZ.</li>
+		</ul>
+		<h2>
+			3. Especificidades e Benef&iacute;cios Regionais</h2>
+		<p>
+			A desburocratiza&ccedil;&atilde;o da emiss&atilde;o de notas fiscais pelo MEI &eacute; refor&ccedil;ada por normas locais que integram o tratamento diferenciado:</p>
+		<h3>
+			3.1. Estado de Goi&aacute;s</h3>
+		<ul>
+			<li>
+				<strong>Dispensa de Obriga&ccedil;&otilde;es Acess&oacute;rias:</strong> O Regulamento do C&oacute;digo Tribut&aacute;rio do Estado de Goi&aacute;s (RCTE-GO, Decreto n&ordm; 4.852/1997) dispensa o MEI da escritura&ccedil;&atilde;o de registros fiscais em livros ou meios magn&eacute;ticos (EFD), uma vez que a pr&oacute;pria emiss&atilde;o da NF-e/NFC-e e o pagamento do DAS cumprem a fun&ccedil;&atilde;o de controle.</li>
+			<li>
+				<strong>Cadastro de Contribuintes:</strong> A Instru&ccedil;&atilde;o Normativa GDT/SEFAZ-GO n&ordm; 949/2009 assegura o processo simplificado de obten&ccedil;&atilde;o da Inscri&ccedil;&atilde;o Estadual para o MEI, muitas vezes concedida automaticamente no ato da abertura do CNPJ.</li>
+		</ul>
+		<h3>
+			3.2. Munic&iacute;pio de Goi&acirc;nia</h3>
+		<ul>
+			<li>
+				<strong>Dispensa de Inscri&ccedil;&atilde;o Municipal:</strong> A Lei Complementar Municipal n&ordm; 344/2021 (C&oacute;digo Tribut&aacute;rio de Goi&acirc;nia) e decretos regulamentares dispensam o MEI prestador de servi&ccedil;os de obter Inscri&ccedil;&atilde;o Municipal espec&iacute;fica, utilizando o CNPJ como identificador &uacute;nico no sistema de NFS-e Nacional.</li>
+			<li>
+				<strong>Isen&ccedil;&atilde;o de Taxas de Emiss&atilde;o:</strong> &Eacute; vedada a cobran&ccedil;a de qualquer taxa municipal pela emiss&atilde;o de nota fiscal de servi&ccedil;o pelo MEI, consolidando o princ&iacute;pio da gratuidade do servi&ccedil;o p&uacute;blico de emiss&atilde;o para este regime.</li>
+		</ul>
+		<h3>
+			3.3. Distrito Federal</h3>
+		<ul>
+			<li>
+				<strong>Unifica&ccedil;&atilde;o de Controle:</strong> O Decreto Distrital n&ordm; 38.554/2017 e as normas do RISS-DF estabelecem que a regularidade na emiss&atilde;o de documentos fiscais federais (NFS-e Nacional ou NF-e da SEFAZ-DF) supre as exig&ecirc;ncias de controle municipal e distrital, dispensando o MEI de declara&ccedil;&otilde;es locais de servi&ccedil;o (como a antiga Declara&ccedil;&atilde;o de Servi&ccedil;os).</li>
+		</ul>
+		<h2>
+			4. Boas Pr&aacute;ticas, Seguran&ccedil;a e Gest&atilde;o de Riscos</h2>
+		<ol>
+			<li>
+				<strong>Guarda dos Arquivos XML:</strong> A nota fiscal n&atilde;o &eacute; apenas o DANFE (representa&ccedil;&atilde;o gr&aacute;fica em PDF). O arquivo XML &eacute; o documento fiscal v&aacute;lido juridicamente. O MEI deve armazenar os arquivos XML de todas as notas emitidas e recebidas pelo prazo decadencial de 5 (cinco) anos, conforme art. 173 do C&oacute;digo Tribut&aacute;rio Nacional (CTN).</li>
+			<li>
+				<strong>Veda&ccedil;&atilde;o de Emiss&atilde;o por Terceiros N&atilde;o Autorizados:</strong> O MEI deve evitar &quot;emprestar&quot; seu CNPJ para que terceiros emitam notas em seu nome. Essa pr&aacute;tica configura simula&ccedil;&atilde;o e fraude fiscal, sujeita a desenquadramento compuls&oacute;rio e multas qualificadas.</li>
+			<li>
+				<strong>Atualiza&ccedil;&atilde;o Cadastral:</strong> Antes de iniciar a emiss&atilde;o de notas, o MEI deve verificar no Portal do Empreendedor se seu endere&ccedil;o e atividades (CNAEs) est&atilde;o corretos, pois diverg&ecirc;ncias entre o cadastro nacional e os dados da nota fiscal podem gerar rejei&ccedil;&atilde;o na transmiss&atilde;o (especialmente em NF-e interestadual).</li>
+			<li>
+				<strong>Conting&ecirc;ncia:</strong> Em caso de instabilidade nos sistemas da SEFAZ ou do Emissor Nacional, o MEI deve estar ciente dos procedimentos de conting&ecirc;ncia (ex: emiss&atilde;o em ambiente de conting&ecirc;ncia da NF-e), devendo regularizar a transmiss&atilde;o assim que o sistema for restabelecido.</li>
+		</ol>
+		<p>
+	
+</div>
+
+{% endblock titudos %}

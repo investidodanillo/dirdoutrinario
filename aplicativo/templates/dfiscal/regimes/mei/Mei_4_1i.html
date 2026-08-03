@@ -1,0 +1,104 @@
+{% extends 'dfiscal/regimes/mei/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+		<h1>
+			Manual T&eacute;cnico: Utiliza&ccedil;&atilde;o Avan&ccedil;ada do Portal do Simples Nacional e Integra&ccedil;&atilde;o e-CAC para o Microempreendedor Individual (MEI)</h1>
+		<p>
+			O Portal do Simples Nacional, operado pela Receita Federal do Brasil (RFB), constitui a interface digital prim&aacute;ria para a gest&atilde;o tribut&aacute;ria do Microempreendedor Individual (MEI). Em conson&acirc;ncia com a moderniza&ccedil;&atilde;o da administra&ccedil;&atilde;o tribut&aacute;ria federal, este portal sofreu profundas integra&ccedil;&otilde;es com o e-CAC e a plataforma Gov.br, elevando os padr&otilde;es de seguran&ccedil;a e rastreabilidade. Este documento consolida as funcionalidades, os fluxos de acesso corretos e os reflexos federativos da utiliza&ccedil;&atilde;o deste sistema, atualizados para a vig&ecirc;ncia de 2025 e 2026.</p>
+		<h2>
+			1. Arquitetura de Acesso e Autentica&ccedil;&atilde;o Digital</h2>
+		<p>
+			A evolu&ccedil;&atilde;o dos protocolos de seguran&ccedil;a da RFB modificou substancialmente as formas de acesso aos servi&ccedil;os do MEI. O uso de senhas b&aacute;sicas ou c&oacute;digos de acesso legados est&aacute; em processo de descontinua&ccedil;&atilde;o em favor de m&eacute;todos criptograficamente seguros.</p>
+		<ul>
+			<li>
+				<strong>Integra&ccedil;&atilde;o Gov.br (Padr&atilde;o Recomendado):</strong> O acesso pleno &agrave;s funcionalidades do Portal do Simples Nacional e do e-CAC exige que a conta Gov.br do titular do MEI esteja, no m&iacute;nimo, nos n&iacute;veis <strong>Prata</strong> ou <strong>Ouro</strong>. Contas no n&iacute;vel Bronze possuem restri&ccedil;&otilde;es que impedem a transmiss&atilde;o de declara&ccedil;&otilde;es ou a gera&ccedil;&atilde;o de guias de recolhimento.</li>
+			<li>
+				<strong>Certificado Digital (e-CPF ou e-CNPJ):</strong> Continua sendo o m&eacute;todo de autentica&ccedil;&atilde;o de mais alto n&iacute;vel, dispensando a valida&ccedil;&atilde;o por aplicativo Gov.br e permitindo a delega&ccedil;&atilde;o de poderes via Procura&ccedil;&atilde;o Eletr&ocirc;nica (e-Proc) a profissionais de contabilidade.</li>
+			<li>
+				<strong>Obsolesc&ecirc;ncia do C&oacute;digo de Acesso:</strong> A gera&ccedil;&atilde;o de &quot;c&oacute;digo de acesso&quot; avulso, anteriormente utilizada para contornar a falta de certificado digital, tornou-se um m&eacute;todo secund&aacute;rio e limitado, sujeito a travas de seguran&ccedil;a adicionais. Recomenda-se a migra&ccedil;&atilde;o definitiva para a autentica&ccedil;&atilde;o via Gov.br.</li>
+		</ul>
+		<h2>
+			2. Principais Servi&ccedil;os e Rotinas Operacionais</h2>
+		<h3>
+			2.1. Declara&ccedil;&atilde;o Anual (DASN-SIMEI)</h3>
+		<p>
+			A transmiss&atilde;o da Declara&ccedil;&atilde;o Anual do Simples Nacional para o Microempreendedor Individual &eacute; o servi&ccedil;o mais cr&iacute;tico do portal.</p>
+		<ul>
+			<li>
+				<strong>Fluxo:</strong> Acess&iacute;vel via Portal do Simples Nacional ou aba espec&iacute;fica no e-CAC.</li>
+			<li>
+				<strong>Obrigatoriedade:</strong> Absoluta, inclusive para MEIs inativos ou sem faturamento (devendo-se informar &quot;zero&quot; nos campos de receita).</li>
+			<li>
+				<strong>Retifica&ccedil;&atilde;o:</strong> O sistema permite a retifica&ccedil;&atilde;o da declara&ccedil;&atilde;o a qualquer tempo, sem aplica&ccedil;&atilde;o de multa, desde que realizada antes do in&iacute;cio de qualquer procedimento de fiscaliza&ccedil;&atilde;o de of&iacute;cio pela RFB.</li>
+		</ul>
+		<h3>
+			2.2. Gera&ccedil;&atilde;o do Documento de Arrecada&ccedil;&atilde;o do Simples Nacional (DAS-MEI)</h3>
+		<p>
+			O portal disponibiliza o gerador web do DAS, que substituiu com vantagens o antigo programa instal&aacute;vel (PGMEI Desktop), hoje considerado obsoleto e potencialmente inseguro.</p>
+		<ul>
+			<li>
+				<strong>Emiss&atilde;o por Compet&ecirc;ncia:</strong> O sistema gera o DAS m&ecirc;s a m&ecirc;s. <em>Corre&ccedil;&atilde;o t&eacute;cnica importante:</em> N&atilde;o existe funcionalidade nativa para gerar um &quot;DAS &uacute;nico referente a todo o ano&quot;. O contribuinte deve selecionar cada compet&ecirc;ncia em atraso individualmente para gerar as guias correspondentes.</li>
+			<li>
+				<strong>Atualiza&ccedil;&atilde;o Autom&aacute;tica de Valores:</strong> Ao selecionar uma compet&ecirc;ncia em atraso, o gerador web calcula automaticamente a multa de 0,33% ao dia (limitada a 20%) e os juros equivalentes &agrave; taxa Selic acumulada, conforme art. 61 da Lei n&ordm; 9.430/1996.</li>
+			<li>
+				<strong>Valida&ccedil;&atilde;o:</strong> O MEI deve conferir se os valores fixos (R$ 1,00 de ICMS e/ou R$ 5,00 de ISS) e a al&iacute;quota do INSS (5% ou 12% do sal&aacute;rio m&iacute;nimo) correspondem exatamente &agrave; sua atividade principal e secund&aacute;ria declaradas.</li>
+		</ul>
+		<h3>
+			2.3. Consulta de Situa&ccedil;&atilde;o e Enquadramento</h3>
+		<p>
+			O MEI pode verificar sua situa&ccedil;&atilde;o cadastral perante o Simples Nacional. Esta consulta &eacute; vital para identificar eventuais &quot;desenquadramentos de of&iacute;cio&quot;, que podem ocorrer por:</p>
+		<ul>
+			<li>
+				Ultrapassagem do limite de faturamento (especialmente se superior a 20% do limite anual).</li>
+			<li>
+				Exerc&iacute;cio de atividade n&atilde;o permitida no Anexo XI da Resolu&ccedil;&atilde;o CGSN n&ordm; 140/2018.</li>
+			<li>
+				Omiss&atilde;o de Declara&ccedil;&otilde;es (DASN-SIMEI) por dois per&iacute;odos consecutivos ou tr&ecirc;s alternados.</li>
+			<li>
+				Presen&ccedil;a do titular como s&oacute;cio ou titular em outro MEI.</li>
+		</ul>
+		<h3>
+			2.4. Regulariza&ccedil;&atilde;o de Passivos (Parcelamento e PER/DCOMP)</h3>
+		<p>
+			Embora acess&iacute;veis via Portal do Simples, estas fun&ccedil;&otilde;es redirecionam para m&oacute;dulos avan&ccedil;ados do e-CAC:</p>
+		<ul>
+			<li>
+				<strong>Parcelamento:</strong> Permite a negocia&ccedil;&atilde;o de d&eacute;bitos consolidados, com a gera&ccedil;&atilde;o de guias unificadas. A ades&atilde;o suspende a exigibilidade do cr&eacute;dito, mas o n&atilde;o pagamento de duas parcelas consecutivas ou tr&ecirc;s alternadas acarreta a rescis&atilde;o autom&aacute;tica do acordo.</li>
+			<li>
+				<strong>PER/DCOMP Web:</strong> Utilizado para solicitar a restitui&ccedil;&atilde;o de valores pagos indevidamente (ex: duplicidade de pagamento) ou para compensar esses cr&eacute;ditos com outros d&eacute;bitos federais vincendos ou vencidos.</li>
+		</ul>
+		<h2>
+			3. Reflexos Federativos da Regularidade no Portal</h2>
+		<p>
+			A situa&ccedil;&atilde;o do MEI no Portal do Simples Nacional n&atilde;o &eacute; um dado isolado; ela alimenta os bancos de dados dos entes federados via conv&ecirc;nios de coopera&ccedil;&atilde;o t&eacute;cnica, impactando diretamente as obriga&ccedil;&otilde;es locais:</p>
+		<ul>
+			<li>
+				<strong>Distrito Federal:</strong> A pend&ecirc;ncia de DASN-SIMEI ou d&eacute;bitos de DAS no portal federal bloqueia automaticamente a emiss&atilde;o da Certid&atilde;o de Regularidade Fiscal do DF (CRF-DF). Al&eacute;m disso, a manuten&ccedil;&atilde;o do enquadramento como MEI na RFB &eacute; condi&ccedil;&atilde;o <em>sine qua non</em> para a dispensa de obriga&ccedil;&otilde;es acess&oacute;rias distritais (como a GIA) prevista no RICMS-DF e RISS-DF.</li>
+			<li>
+				<strong>Estado de Goi&aacute;s:</strong> A Secretaria de Economia de Goi&aacute;s (SEFAZ-GO) consulta periodicamente a base da RFB. Um MEI com situa&ccedil;&atilde;o &quot;Baixada&quot; ou &quot;Inapta&quot; na RFB ter&aacute; seu Cadastro de Contribuintes do Estado (CCE) bloqueado ou cancelado, impedindo a emiss&atilde;o de NF-e e sujeitando o contribuinte a fiscaliza&ccedil;&atilde;o por irregularidade cadastral.</li>
+			<li>
+				<strong>Munic&iacute;pio de Goi&acirc;nia:</strong> A Secretaria Municipal de Finan&ccedil;as (SEFIN) utiliza o Certificado da Condi&ccedil;&atilde;o de Microempreendedor Individual (CCMEI), emitido a partir dos dados do Portal, como documento h&aacute;bil para a concess&atilde;o do &quot;Alvar&aacute; F&aacute;cil&quot; e para a manuten&ccedil;&atilde;o das isen&ccedil;&otilde;es de taxas de licenciamento e fiscaliza&ccedil;&atilde;o, conforme a Lei Complementar Municipal n&ordm; 344/2021. Pend&ecirc;ncias federais invalidam esses benef&iacute;cios locais.</li>
+		</ul>
+		<h2>
+			4. Alertas T&eacute;cnicos e Boas Pr&aacute;ticas de Gest&atilde;o</h2>
+		<ol>
+			<li>
+				<strong>Seguran&ccedil;a da Informa&ccedil;&atilde;o (Phishing):</strong> O MEI deve acessar o portal exclusivamente atrav&eacute;s do dom&iacute;nio oficial <em>www.gov.br</em> ou <em>receita.fazenda.gov.br</em>. A RFB nunca envia e-mails ou mensagens de SMS com links para &quot;regulariza&ccedil;&atilde;o de CPF/CNPJ&quot; solicitando dados banc&aacute;rios ou pagamento de boletos fora do ambiente seguro do e-CAC.</li>
+			<li>
+				<strong>Emiss&atilde;o do CCMEI:</strong> O Certificado da Condi&ccedil;&atilde;o de Microempreendedor Individual deve ser baixado e atualizado no portal sempre que houver altera&ccedil;&atilde;o de endere&ccedil;o, atividade ou dados pessoais. Este documento &eacute; a prova prim&aacute;ria da condi&ccedil;&atilde;o de MEI perante terceiros e &oacute;rg&atilde;os p&uacute;blicos.</li>
+			<li>
+				<strong>Guarda de Comprovantes:</strong> Embora o portal permita a consulta hist&oacute;rica, &eacute; obriga&ccedil;&atilde;o do contribuinte manter arquivo digital (PDF) pr&oacute;prio de todos os DAS pagos e dos recibos de transmiss&atilde;o da DASN-SIMEI pelo prazo decadencial de cinco anos, conforme determina o art. 173 do C&oacute;digo Tribut&aacute;rio Nacional (CTN).</li>
+			<li>
+				<strong>Transi&ccedil;&atilde;o de Sistemas:</strong> Com a implementa&ccedil;&atilde;o total da NFS-e Nacional, o MEI prestador de servi&ccedil;os deve utilizar o emissor nacional integrado, cujos dados de faturamento alimentam automaticamente os relat&oacute;rios que fundamentar&atilde;o a DASN-SIMEI no ano subsequente, reduzindo a margem de erro humano na declara&ccedil;&atilde;o.</li>
+		</ol>
+		<p>
+			O dom&iacute;nio t&eacute;cnico das funcionalidades do Portal do Simples Nacional e sua integra&ccedil;&atilde;o com o e-CAC &eacute; fundamental n&atilde;o apenas para o cumprimento formal da lei, mas como instrumento de blindagem patrimonial e garantia de continuidade dos neg&oacute;cios no ambiente regulat&oacute;rio brasileiro.</p>
+
+
+</div>
+
+{% endblock titudos %}

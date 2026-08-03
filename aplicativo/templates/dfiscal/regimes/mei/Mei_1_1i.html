@@ -1,0 +1,369 @@
+{% extends 'dfiscal/regimes/mei/base.html' %}
+{% load static %} <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<div class="container">
+	<h1> REGIME DO MICROEMPREENDEDOR INDIVIDUAL (MEI)</h1>
+
+	<p>
+		O presente documento consolida, atualiza e aprofunda a arquitetura jur&iacute;dica, tribut&aacute;ria e
+		operacional do Microempreendedor Individual (MEI), integrando as esferas federal, distrital, estadual
+		(Goi&aacute;s) e municipal (Goi&acirc;nia). O conte&uacute;do foi estruturado para refletir o estado da arte da
+		legisla&ccedil;&atilde;o vigente em 2025 e 2026, incorporando entendimentos administrativos, notas
+		t&eacute;cnicas e jurisprud&ecirc;ncia fiscal aplic&aacute;veis.</p>
+	<h2>
+		1. Fundamenta&ccedil;&atilde;o Legal e Arquitetura Normativa Integrada</h2>
+	<p>
+		O MEI constitui um microssistema jur&iacute;dico aut&ocirc;nomo, devendo ser interpretado sob a &oacute;tica da
+		complementaridade entre as normas federativas:</p>
+	<h3>
+		1.1. &Acirc;mbito Federal (Uni&atilde;o)</h3>
+	<ul>
+		<li>
+			<strong>Lei Complementar n&ordm; 123/2006 (Estatuto Nacional da MPE):</strong> Matriz do regime, com os
+			arts. 18-A a 18-E dedicados exclusivamente ao MEI.
+		</li>
+		<li>
+			<strong>Lei Complementar n&ordm; 128/2008:</strong> Instituiu formalmente o SIMEI (Sistema de Recolhimento
+			em Valores Fixos Mensais dos Tributos abrangidos pelo Simples Nacional).
+		</li>
+		<li>
+			<strong>Lei Complementar n&ordm; 155/2016:</strong> Permitiu a participa&ccedil;&atilde;o do MEI como
+			titular ou s&oacute;cio em outra empresa, condicionada &agrave; manuten&ccedil;&atilde;o dos limites
+			individuais de cada regime e ao limite global do Simples Nacional.
+		</li>
+		<li>
+			<strong>Lei Complementar n&ordm; 188/2021:</strong> Instituiu o MEI Caminhoneiro (Transportador
+			Aut&ocirc;nomo de Cargas - TAC e de Passageiros), com teto de faturamento de R$ 144.000,00 anuais e
+			al&iacute;quota previdenci&aacute;ria de 12% sobre o sal&aacute;rio m&iacute;nimo.
+		</li>
+		<li>
+			<strong>Leis n&ordm; 8.212/1991 e n&ordm; 8.213/1991:</strong> Regem o custeio e os benef&iacute;cios da
+			Seguridade Social. <em>Nota t&eacute;cnica relevante:</em> A contribui&ccedil;&atilde;o de 5% garante apenas
+			aposentadoria por idade. Para fins de aposentadoria por tempo de contribui&ccedil;&atilde;o, o MEI deve
+			optar pelo recolhimento complementar de 15% (totalizando 20%), mediante c&oacute;digo de receita
+			espec&iacute;fico no DAS.
+		</li>
+		<li>
+			<strong>Lei n&ordm; 13.874/2019 (Declara&ccedil;&atilde;o de Direitos de Liberdade
+				Econ&ocirc;mica):</strong> Consagra a dispensa de atos p&uacute;blicos de libera&ccedil;&atilde;o para
+			atividades de baixo risco, aplic&aacute;vel integralmente ao MEI.
+		</li>
+		<li>
+			<strong>Resolu&ccedil;&atilde;o CGSN n&ordm; 140/2018 (com altera&ccedil;&otilde;es vigentes):</strong>
+			Regulamento consolidador do SIMEI, contendo o Anexo XI (CNAEs permitidos) e as regras de
+			fiscaliza&ccedil;&atilde;o e desenquadramento.
+		</li>
+		<li>
+			<strong>Lei Complementar n&ordm; 196/2022 e Resolu&ccedil;&otilde;es CGSN subsequentes:</strong>
+			Institu&iacute;ram e regulamentaram a <strong>NFS-e Nacional</strong>, unificando a emiss&atilde;o de notas
+			fiscais de servi&ccedil;o pelo MEI em todo o territ&oacute;rio nacional, substituindo gradualmente os
+			sistemas municipais legados.
+		</li>
+	</ul>
+	<h3>
+		1.2. &Acirc;mbito do Distrito Federal</h3>
+	<ul>
+		<li>
+			<strong>Lei Distrital n&ordm; 4.611/2011 e Decreto n&ordm; 38.554/2017:</strong> Estabelecem o tratamento
+			diferenciado e a fiscaliza&ccedil;&atilde;o orientadora para optantes do SIMEI.
+		</li>
+		<li>
+			<strong>Decreto n&ordm; 18.955/1997 (RICMS-DF) e Decreto n&ordm; 25.508/2005 (RISS-DF):</strong> Consagram a
+			dispensa de obriga&ccedil;&otilde;es acess&oacute;rias estaduais e distritais (como GIA) cuja
+			subst&acirc;ncia j&aacute; esteja contemplada no recolhimento unificado do DAS-MEI.
+		</li>
+		<li>
+			<strong>Portarias SEEC/DF:</strong> Regulamentam a atribui&ccedil;&atilde;o autom&aacute;tica ou dispensada
+			de Inscri&ccedil;&atilde;o Distrital, condicionada &agrave; natureza da atividade
+			(com&eacute;rcio/ind&uacute;stria exigem inscri&ccedil;&atilde;o; servi&ccedil;os, dispensa).
+		</li>
+	</ul>
+	<h3>
+		1.3. &Acirc;mbito do Estado de Goi&aacute;s</h3>
+	<ul>
+		<li>
+			<strong>Decreto n&ordm; 4.852/1997 (RCTE-GO):</strong> Artigo 432 e seguintes dispensam o MEI de
+			escritura&ccedil;&atilde;o fiscal (EFD/Sped) e de recolhimento de DIF-ST em opera&ccedil;&otilde;es
+			interestaduais de mercadorias destinadas &agrave; comercializa&ccedil;&atilde;o, desde que o fornecedor
+			destaque o imposto devido pelo regime do SIMEI.
+		</li>
+		<li>
+			<strong>Lei Estadual n&ordm; 17.031/2010 e Decreto n&ordm; 9.660/2020:</strong> Normatizam a
+			classifica&ccedil;&atilde;o de risco e a simplifica&ccedil;&atilde;o do licenciamento ambiental,
+			sanit&aacute;rio e do Corpo de Bombeiros Militar (CBMGO) para atividades de baixo risco.
+		</li>
+		<li>
+			<strong>IN GDT/SEFAZ-GO n&ordm; 949/2009 (e atualiza&ccedil;&otilde;es):</strong> Disp&otilde;e sobre o
+			Cadastro de Contribuintes do Estado (CCE), sendo a inscri&ccedil;&atilde;o obrigat&oacute;ria apenas para
+			atividades industriais ou comerciais, facultativa ou dispensada para prestadores de servi&ccedil;o.
+		</li>
+	</ul>
+	<h3>
+		1.4. &Acirc;mbito do Munic&iacute;pio de Goi&acirc;nia</h3>
+	<ul>
+		<li>
+			<strong>Lei Complementar Municipal n&ordm; 344/2021 (C&oacute;digo Tribut&aacute;rio de
+				Goi&acirc;nia):</strong> Assegura a isen&ccedil;&atilde;o de taxas de licen&ccedil;a,
+			fiscaliza&ccedil;&atilde;o e alvar&aacute; para o MEI, reconhecendo a exaust&atilde;o da
+			obriga&ccedil;&atilde;o tribut&aacute;ria municipal por meio do componente ISS do DAS-MEI.
+		</li>
+		<li>
+			<strong>Decreto Municipal n&ordm; 2.923/2023:</strong> Adequa a legisla&ccedil;&atilde;o municipal &agrave;
+			obrigatoriedade e primazia da NFS-e de padr&atilde;o nacional para o MEI, vedando a exig&ecirc;ncia de
+			sistemas concorrentes ou taxas de emiss&atilde;o de nota avulsa.
+		</li>
+		<li>
+			<strong>Legisla&ccedil;&atilde;o de Uso do Solo:</strong> Permite o exerc&iacute;cio de atividades de MEI em
+			resid&ecirc;ncia (ponto de refer&ecirc;ncia), desde que n&atilde;o haja circula&ccedil;&atilde;o de
+			p&uacute;blico, estoque de grande porte ou emiss&atilde;o de ru&iacute;dos/odores incompat&iacute;veis com a
+			zona residencial.
+		</li>
+	</ul>
+	<h2>
+		<strong>2 MEI</strong> e <strong>SIMEI</strong>
+	</h2>
+	<p>
+		A diferen&ccedil;a fundamental entre <strong>MEI</strong> e <strong>SIMEI</strong> reside na
+		distin&ccedil;&atilde;o entre a <strong>figura jur&iacute;dica (o contribuinte)</strong> e o <strong>regime
+			tribut&aacute;rio (a forma de arrecada&ccedil;&atilde;o)</strong>:</p>
+	<p>
+		<strong>2.1. MEI (Microempreendedor Individual)</strong>
+	</p>
+	<ul>
+		<li>
+			<strong>O que &eacute;:</strong> &Eacute; a <strong>pessoa jur&iacute;dica / porte empresarial</strong>.
+			Refere-se ao pequeno empres&aacute;rio individual formalizado, possuidor de CNPJ pr&oacute;prio.
+		</li>
+		<li>
+			<strong>Foco:</strong> Define quem &eacute; a pessoa, as regras de enquadramento (limite de faturamento
+			anual, restri&ccedil;&atilde;o de no m&aacute;ximo 1 empregado, exercer ocupa&ccedil;&otilde;es permitidas
+			no Anexo XI, etc.).
+		</li>
+	</ul>
+	<p>
+		<strong>2.2. SIMEI (Sistema de Recolhimento em Valores Fixos Mensais dos Tributos abrangidos pelo Simples
+			Nacional)</strong>
+	</p>
+	<ul>
+		<li>
+			<strong>O que &eacute;:</strong> &Eacute; o <strong>regime tribut&aacute;rio especial</strong>
+			aplic&aacute;vel ao MEI.
+		</li>
+		<li>
+			<strong>Foco:</strong> Define a forma como os tributos s&atilde;o calculados e recolhidos. &Eacute; o
+			sistema que unifica e fixa os valores mensais devidos (INSS + ICMS e/ou ISS) pagos por meio do DAS-MEI
+			(Documento de Arrecada&ccedil;&atilde;o do Simples Nacional), independentemente do faturamento do m&ecirc;s.
+		</li>
+	</ul>
+	<p>
+		<strong>2.3 Comparativo Sint&eacute;tico</strong>
+	</p>
+	<table border="0" cellpadding="0" cellspacing="3">
+		<thead>
+			<tr>
+				<th>
+					<p>
+						<strong>Crit&eacute;rio</strong>
+					</p>
+				</th>
+				<th>
+					<p>
+						<strong>MEI</strong>
+					</p>
+				</th>
+				<th>
+					<p>
+						<strong>SIMEI</strong>
+					</p>
+				</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<p>
+						<strong>Natureza</strong>
+					</p>
+				</td>
+				<td>
+					<p>
+						Figura Jur&iacute;dica / Tipo de Empres&aacute;rio</p>
+				</td>
+				<td>
+					<p>
+						Regime Tribut&aacute;rio Especial</p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>
+						<strong>Fun&ccedil;&atilde;o</strong>
+					</p>
+				</td>
+				<td>
+					<p>
+						Define os direitos e obriga&ccedil;&otilde;es operacionais do empreendedor</p>
+				</td>
+				<td>
+					<p>
+						Define a sistem&aacute;tica de c&aacute;lculo e pagamento de impostos</p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>
+						<strong>Rela&ccedil;&atilde;o</strong>
+					</p>
+				</td>
+				<td>
+					<p>
+						&Eacute; o <strong>optante</strong> (a empresa)</p>
+				</td>
+				<td>
+					<p>
+						&Eacute; a <strong>op&ccedil;&atilde;o tribut&aacute;ria</strong> (o sistema)</p>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<h2>
+		2. Par&acirc;metros Vigentes de Enquadramento e Engenharia Tribut&aacute;ria (2025/2026)</h2>
+	<ul>
+		<li>
+			<strong>Limite de Faturamento:</strong> R$ 81.000,00 anuais. No ano de in&iacute;cio, o limite &eacute;
+			proporcional: <em>(R$ 81.000,00 &divide; 12) &times; n&uacute;mero de meses de atividade</em>. &Eacute;
+			vedada a fratividade do limite mensal (R$ 6.750,00) para fins de desenquadramento imediato; a
+			fiscaliza&ccedil;&atilde;o considera o acumulado anual, salvo se o excesso mensal ultrapassar 20% do limite
+			proporcional, o que antecipa o desenquadramento.
+		</li>
+		<li>
+			<strong>Tributa&ccedil;&atilde;o Unificada (DAS-MEI):</strong>
+			<ul>
+				<li>
+					<strong>INSS:</strong> 5% do sal&aacute;rio m&iacute;nimo vigente (R$ 75,90, considerando a base de
+					R$ 1.518,00).
+				</li>
+				<li>
+					<strong>ICMS:</strong> R$ 1,00 (atividades de com&eacute;rcio ou ind&uacute;stria).
+				</li>
+				<li>
+					<strong>ISS:</strong> R$ 5,00 (atividades de presta&ccedil;&atilde;o de servi&ccedil;os).
+				</li>
+				<li>
+					<strong>Total:</strong> R$ 76,90 (com&eacute;rcio/ind&uacute;stria) ou R$ 80,90 (servi&ccedil;os ou
+					com&eacute;rcio + servi&ccedil;os).
+				</li>
+			</ul>
+		</li>
+		<li>
+			<strong>Contrata&ccedil;&atilde;o de Empregado:</strong> Permitido 1 (um) empregado. A
+			remunera&ccedil;&atilde;o deve observar o piso da categoria ou o sal&aacute;rio m&iacute;nimo. <em>Impacto
+				pr&aacute;tico:</em> O MEI deve recolher, al&eacute;m do sal&aacute;rio, o FGTS (8%) e a
+			contribui&ccedil;&atilde;o previdenci&aacute;ria patronal, que, por benef&iacute;cio legal espec&iacute;fico
+			do SIMEI, &eacute; calculada &agrave; al&iacute;quota de 3% <strong>sobre o sal&aacute;rio
+				m&iacute;nimo</strong>, e n&atilde;o sobre a remunera&ccedil;&atilde;o efetiva do empregado, gerando
+			economia significativa &agrave; folha de pagamento.
+		</li>
+	</ul>
+	<h2>
+		3. Obriga&ccedil;&otilde;es Acess&oacute;rias e Rotinas do Departamento Fiscal</h2>
+	<p>
+		A simplifica&ccedil;&atilde;o tribut&aacute;ria n&atilde;o equivale &agrave; inexist&ecirc;ncia de
+		obriga&ccedil;&otilde;es acess&oacute;rias. O descumprimento gera pend&ecirc;ncias no Portal do Empreendedor,
+		impedimento de emiss&atilde;o do CCMEI e risco de desenquadramento compuls&oacute;rio.</p>
+	<ol>
+		<li>
+			<strong>DASN-SIMEI:</strong> Declara&ccedil;&atilde;o anual obrigat&oacute;ria, a ser transmitida at&eacute;
+			31 de maio do ano subsequente. A aus&ecirc;ncia de faturamento exige a entrega de declara&ccedil;&atilde;o
+			negativa.
+		</li>
+		<li>
+			<strong>Emiss&atilde;o de Nota Fiscal:</strong>
+			<ul>
+				<li>
+					<strong>Obrigat&oacute;ria:</strong> Nas vendas ou presta&ccedil;&otilde;es de servi&ccedil;os para
+					Pessoas Jur&iacute;dicas ou &Oacute;rg&atilde;os P&uacute;blicos.
+				</li>
+				<li>
+					<strong>Facultativa:</strong> Para Pessoas F&iacute;sicas, salvo solicita&ccedil;&atilde;o expressa
+					do consumidor.
+				</li>
+				<li>
+					<strong>Meio de Emiss&atilde;o:</strong> NFS-e Nacional (para servi&ccedil;os) e NF-e/NFC-e (para
+					com&eacute;rcio/ind&uacute;stria, mediante inscri&ccedil;&atilde;o estadual e software emissor ou
+					gratuito da SEFAZ-GO).
+				</li>
+			</ul>
+		</li>
+		<li>
+			<strong>Controle de Receitas Brutas:</strong> Embora o &quot;Relat&oacute;rio Mensal&quot; f&iacute;sico
+			tenha sido desburocratizado, o MEI &eacute; obrigado a manter controle cont&aacute;bil ou registro (ex:
+			Livro Caixa ou planilha eletr&ocirc;nica) que comprove, a qualquer tempo, que o faturamento mensal
+			n&atilde;o ultrapassou 1/12 do limite anual. Este controle &eacute; a principal pe&ccedil;a de defesa em
+			procedimentos de fiscaliza&ccedil;&atilde;o.
+		</li>
+		<li>
+			<strong>Atualiza&ccedil;&atilde;o Cadastral:</strong> Obrigat&oacute;ria no Portal do Empreendedor no prazo
+			de at&eacute; 30 dias da ocorr&ecirc;ncia de qualquer altera&ccedil;&atilde;o (endere&ccedil;o, atividade,
+			dados pessoais).
+		</li>
+	</ol>
+	<h2>
+		4. Gest&atilde;o de Riscos, Auditoria e Alertas Fiscais</h2>
+	<p>
+		A Receita Federal do Brasil e as secretarias estaduais/municipais t&ecirc;m utilizado ferramentas
+		avan&ccedil;adas de cruzamento de dados (Big Data) para identificar inconsist&ecirc;ncias no regime do MEI. Os
+		pontos de aten&ccedil;&atilde;o cr&iacute;tica s&atilde;o:</p>
+	<ul>
+		<li>
+			<strong>Veda&ccedil;&otilde;es Expressas:</strong> &Eacute; vedado ao MEI participar de outra empresa como
+			titular ou s&oacute;cio <em>se esta outra empresa tamb&eacute;m for MEI</em>. Atividades intelectuais de
+			natureza cient&iacute;fica, art&iacute;stica ou liter&aacute;ria (ex: m&eacute;dicos, engenheiros,
+			advogados, contadores) s&atilde;o expressamente vedadas, mesmo que haja habilita&ccedil;&atilde;o
+			profissional, sujeitando o contribuinte a desenquadramento retroativo e autua&ccedil;&atilde;o por
+			simula&ccedil;&atilde;o.
+		</li>
+		<li>
+			<strong>Cruzamento CPF x CNPJ (Malha Fiscal):</strong> A RFB cruza os dados banc&aacute;rios e recebimentos
+			no CPF do titular com a atividade econ&ocirc;mica declarada. Valores recebidos no CPF que guardem nexo
+			causal com a atividade empresarial s&atilde;o somados ao faturamento do CNPJ para fins de
+			verifica&ccedil;&atilde;o do limite de R$ 81.000,00. A aus&ecirc;ncia de justificativa plaus&iacute;vel (ex:
+			venda de bem de uso n&atilde;o relacionado &agrave; atividade) gera notifica&ccedil;&atilde;o de
+			of&iacute;cio.
+		</li>
+		<li>
+			<strong>Regras de Desenquadramento e Impactos:</strong>
+			<ul>
+				<li>
+					<strong>Excesso de at&eacute; 20% (R$ 97.200,00):</strong> O desenquadramento ocorre em 1&ordm; de
+					janeiro do ano subsequente. O contribuinte deve recolher as diferen&ccedil;as tribut&aacute;rias
+					pelo Simples Nacional (com multas e juros), sem penalidade de exclus&atilde;o retroativa.
+				</li>
+				<li>
+					<strong>Excesso superior a 20%:</strong> O desenquadramento &eacute; <strong>retroativo</strong> ao
+					in&iacute;cio do ano-calend&aacute;rio em que ocorreu o excesso (ou ao m&ecirc;s seguinte ao
+					excesso, se a receita mensal ultrapassar 1/12 do limite em mais de 20%). O contribuinte ser&aacute;
+					notificado para recolher as diferen&ccedil;as pelo Simples Nacional ou Lucro Presumido, acrescidas
+					de multa qualificada e juros Selic, com alto risco de a&ccedil;&atilde;o fiscal de of&iacute;cio.
+				</li>
+			</ul>
+		</li>
+		<li>
+			<strong>Fracionamento de Empresa:</strong> A abertura de m&uacute;ltiplos MEIs pelo mesmo titular ou por
+			familiares (c&ocirc;njuges, pais, filhos) com o mesmo endere&ccedil;o, mesma atividade e mesmos clientes
+			configura ind&iacute;cio de fracionamento para burlar o limite de faturamento, pass&iacute;vel de
+			desconsidera&ccedil;&atilde;o da personalidade jur&iacute;dica e tributa&ccedil;&atilde;o consolidada pelo
+			Fisco.
+		</li>
+	</ul>
+	<p>
+		Esta consolida&ccedil;&atilde;o reflete o entendimento t&eacute;cnico e normativo mais atualizado, servindo como
+		diretriz segura para a tomada de decis&atilde;o, planejamento e conformidade fiscal do Microempreendedor
+		Individual nas jurisdi&ccedil;&otilde;es especificadas.</p>
+
+
+</div>
+
+{% endblock titudos %}
