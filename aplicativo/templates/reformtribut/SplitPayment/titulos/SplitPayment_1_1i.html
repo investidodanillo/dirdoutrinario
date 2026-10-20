@@ -1,0 +1,853 @@
+{% extends 'reformtribut/SplitPayment/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+		<div>
+			<header>
+				<div class="badge">
+					<h1>
+						A API DE SPLIT PAYMENT, ARQUITETURA DE SISTEMAS E O FIM DO FLOAT FISCAL</h1>
+				</div>
+				<p data-pm-slice="1 1 []">
+					<em>An&aacute;lise t&eacute;cnica direcionada a CTOs, arquitetos de software, desenvolvedores e gestores fiscais, fundamentada na Lei Complementar n&ordm; 214/2025, no Decreto Federal n&ordm; 12.955/2026, na Resolu&ccedil;&atilde;o CGIBS n&ordm; 6/2026 e no Ato Conjunto RFB/CGIBS n&ordm; 2/2026.</em></p>
+				<p>
+					Este material apresenta a ruptura tecnol&oacute;gica que o <em>Split Payment</em> (recolhimento na liquida&ccedil;&atilde;o financeira) representa para o ecossistema brasileiro de pagamentos e software.</p>
+				<p>
+					A publica&ccedil;&atilde;o da especifica&ccedil;&atilde;o OpenAPI 3.0 (Swagger), por meio do Ato Conjunto RFB/CGIBS n&ordm; 2/2026, marca o in&iacute;cio da corrida de engenharia para a adapta&ccedil;&atilde;o de ERPs, gateways, PSPs e plataformas de e-commerce.</p>
+				<h2>
+					1. Introdu&ccedil;&atilde;o e Vis&atilde;o Geral</h2>
+				<p>
+					Em junho de 2026, o Governo Federal publicou oficialmente a documenta&ccedil;&atilde;o OpenAPI 3.0 (Swagger) da <strong>Plataforma P&uacute;blica de Split Payment</strong>. O objetivo dessa tecnologia &eacute; operacionalizar um dos pilares da Reforma Tribut&aacute;ria: <strong>segregar os novos tributos sobre o consumo (IBS e CBS) no momento da liquida&ccedil;&atilde;o financeira</strong>, antes do cr&eacute;dito do valor l&iacute;quido na conta do vendedor ou fornecedor.</p>
+				<p>
+					Para desenvolvedores, arquitetos de sistemas, plataformas de e-commerce, marketplaces, gateways e empresas SaaS, o Split Payment exige uma reformula&ccedil;&atilde;o dos fluxos de cobran&ccedil;a e checkout. O modelo tradicional, no qual o lojista recebe o valor integral da transa&ccedil;&atilde;o e recolhe os tributos posteriormente por meio de guias de pagamento, dar&aacute; lugar a mecanismos de segrega&ccedil;&atilde;o tribut&aacute;ria vinculados &agrave; liquida&ccedil;&atilde;o financeira.</p>
+				<p>
+					A API de Split Payment n&atilde;o &eacute; apenas uma nova feature (funcionalidade) de meios de pagamento, mas parte da <strong>infraestrutura de arrecada&ccedil;&atilde;o tribut&aacute;ria em tempo real</strong>. O desafio t&eacute;cnico consiste em desenvolver sistemas resilientes e idempotentes, capazes de orquestrar transa&ccedil;&otilde;es financeiras entre m&uacute;ltiplos participantes &mdash; comprador, prestador de servi&ccedil;os de pagamento (PSP), administra&ccedil;&atilde;o tribut&aacute;ria e vendedor &mdash; com baixa lat&ecirc;ncia e mecanismos confi&aacute;veis de concilia&ccedil;&atilde;o.</p>
+				<p>
+					As empresas de software que dominarem a integra&ccedil;&atilde;o entre documentos fiscais eletr&ocirc;nicos (DF-e), Split Payment e concilia&ccedil;&atilde;o financeira ter&atilde;o vantagens competitivas no mercado de ERPs e fintechs.</p>
+			</header>
+			<section>
+				<h2>
+					2. O Paradigma Atual vs. O Modelo Split Payment</h2>
+				<h3>
+					2.1 O Modelo Atual e o Fim do &quot;Float Fiscal&quot;</h3>
+				<p>
+					No fluxo tradicional praticado no Brasil:</p>
+				<ul>
+					<li>
+						O comprador efetua um pagamento de R$ 1.000,00.</li>
+					<li>
+						O valor integral (R$ 1.000,00, deduzidas as taxas de intermedia&ccedil;&atilde;o) cai diretamente na conta banc&aacute;ria do vendedor.</li>
+					<li>
+						Ao final do m&ecirc;s (ou prazo de apura&ccedil;&atilde;o estabelecido), o vendedor apura o imposto devido e emite uma guia (DARF/GNRE) para recolhimento ao Estado.</li>
+				</ul>
+				<p>
+					O per&iacute;odo entre o recebimento do valor bruto e a data limite de recolhimento &eacute; conhecido no meio corporativo e financeiro como <strong>Float Fiscal</strong>. As empresas frequentemente utilizam esse capital em fluxo de caixa de curto prazo ou em aplica&ccedil;&otilde;es financeiras de liquidez di&aacute;ria.</p>
+				<div class="callout callout-warning">
+					<h4>
+						⚠️ O Fim do Float Fiscal</h4>
+					<p>
+						Com o Split Payment, o Estado antecipa a arrecada&ccedil;&atilde;o diretamente na fonte da transa&ccedil;&atilde;o. Como o imposto conceitualmente nunca pertenceu ao fornecedor, o valor do imposto &eacute; retido na liquida&ccedil;&atilde;o e o fornecedor recebe estritamente o valor l&iacute;quido (<em>net</em>).</p>
+				</div>
+				<h3>
+					2.2 Comparativo Estrutural</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Caracter&iacute;stica</th>
+							<th>
+								Modelo Tradicional</th>
+							<th>
+								Modelo Split Payment (Reforma Tribut&aacute;ria)</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Momento da Arrecada&ccedil;&atilde;o</strong></td>
+							<td>
+								D+N (final do m&ecirc;s fiscal subsequente)</td>
+							<td>
+								D+0 / Instant&acirc;neo (no ato da liquida&ccedil;&atilde;o)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Respons&aacute;vel pela Reten&ccedil;&atilde;o</strong></td>
+							<td>
+								Pr&oacute;prio contribuinte (autoapura&ccedil;&atilde;o)</td>
+							<td>
+								Arranjo de Pagamento / PSP (intermedia&ccedil;&atilde;o financeira)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Destino do Dinheiro Inicial</strong></td>
+							<td>
+								Conta corrente do vendedor (100% bruto)</td>
+							<td>
+								Segrega&ccedil;&atilde;o autom&aacute;tica: tributos para a Receita/Comit&ecirc; e l&iacute;quido para o vendedor</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Sonega&ccedil;&atilde;o e Inadimpl&ecirc;ncia</strong></td>
+							<td>
+								Elevado risco de n&atilde;o recolhimento de guias</td>
+							<td>
+								Elimina&ccedil;&atilde;o t&eacute;cnica do calote tribut&aacute;rio na liquida&ccedil;&atilde;o</td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+			<section>
+				<h2>
+					3. Base Legal e Regulamentat&oacute;ria</h2>
+				<p>
+					O Split Payment n&atilde;o &eacute; um piloto experimental ou MVP opcional. Trata-se de uma obriga&ccedil;&atilde;o legal amparada por legisla&ccedil;&atilde;o consolidada:</p>
+				<ul>
+					<li>
+						<strong>Lei Complementar n&ordm; 214/2025:</strong> Especialmente nos <strong>Artigos 31 a 36</strong>, que instituem os mecanismos e obriga&ccedil;&otilde;es do Split Payment para o Sistema Tribut&aacute;rio Nacional.</li>
+					<li>
+						<strong>Decreto n&ordm; 12.955/2026:</strong> Regulamenta as diretrizes operacionais para a <strong>CBS</strong> (Contribui&ccedil;&atilde;o sobre Bens e Servi&ccedil;os - esfera federal).</li>
+					<li>
+						<strong>Resolu&ccedil;&atilde;o CG IBS n&ordm; 6/2026:</strong> Normatiza a reten&ccedil;&atilde;o do <strong>IBS</strong> (Imposto sobre Bens e Servi&ccedil;os - estados e munic&iacute;pios).</li>
+					<li>
+						<strong>Ato Conjunto RFB / CG-IBS n&ordm; 2 (03/06/2026):</strong> Publica&ccedil;&atilde;o oficial do <em>Manual de Integra&ccedil;&atilde;o v1.0.0</em> e da documenta&ccedil;&atilde;o Swagger (Open API 3.0).</li>
+					<li>
+						<strong>Nota T&eacute;cnica NFe 2025.002:</strong> Cria&ccedil;&atilde;o de campos espec&iacute;ficos no schema XML da Nota Fiscal Eletr&ocirc;nica (NFe/NFCe) vinculados aos dados de liquida&ccedil;&atilde;o e Split.</li>
+				</ul>
+			</section>
+			<section>
+				<h2>
+					4. Arquitetura</h2>
+				<p>
+					Para as fintechs, adquirentes e marketplaces, o Split Payment transforma a infraestrutura de pagamentos em uma extens&atilde;o do fisco.</p>
+				<section>
+					<h3>
+						A Verdadeira Natureza da API Governamental: Hub de Roteamento, n&atilde;o Motor de C&aacute;lculo</h3>
+					<p>
+						&Eacute; vital que os times de engenharia compreendam a delimita&ccedil;&atilde;o de escopo da Plataforma P&uacute;blica de Split Payment. A API do Governo <strong>n&atilde;o &eacute; um motor de regras de neg&oacute;cio tribut&aacute;rias</strong>. Ela n&atilde;o acessa a Tabela de Incid&ecirc;ncia, n&atilde;o consulta o CNAE da empresa, nem valida se o NCM do produto est&aacute; correto.</p>
+					<div>
+						<h2>
+							4.1 Fluxo T&eacute;cnico de Execu&ccedil;&atilde;o</h2>
+					</div>
+					<div>
+						Existem dois Dois Fluxos T&eacute;cnicos:</div>
+					<ul>
+						<li>
+							Padr&atilde;o (B2B)&nbsp;</li>
+						<li>
+							Simplificado (B2C)</li>
+					</ul>
+					<h3>
+						4.1.1 Padr&atilde;o (B2B)</h3>
+					<p>
+						A liquida&ccedil;&atilde;o financeira no modelo de <em>Split Payment</em> opera por meio de uma arquitetura orientada a eventos e valida&ccedil;&atilde;o s&iacute;ncrona. Diferente do fluxo banc&aacute;rio convencional, a liquida&ccedil;&atilde;o s&oacute; &eacute; autorizada ap&oacute;s a consulta e o roteamento das fatias tribut&aacute;rias pela infraestrutura p&uacute;blica da Receita Federal e do Comit&ecirc; Gestor do IBS.</p>
+					<div class="diagram-container">
+						<pre>
+<code>
+┌─────────────────┐
+│    Comprador    │
+└────────┬────────┘
+         │
+         │ (1) Inicia pagamento (Pix Din&acirc;mico / Boleto / TED)
+         ▼
+┌─────────────────────────────┐         ┌───────────────────────────────┐
+│  PSP / Gateway / Adquirente │ ◄────── │ ERP / Emissor do Vendedor     │
+└────────┬────────────────────┘  Payload│ (Emite NF-e c/ NT 2025.002)   │
+         │                        Fiscal└───────────────────────────────┘
+         │
+         │ (2) POST /segregacao (PSP intercepta antes de liquidar)
+         ▼
+┌────────────────────────────────────────────────────────┐
+│     Plataforma P&uacute;blica de Split Payment (API Gov)      │
+│  - Valida&ccedil;&atilde;o de esquema / sintaxe                      │
+│  - Emiss&atilde;o de &#39;resource_id&#39; (concilia&ccedil;&atilde;o / auditoria)  │
+│  - Instru&ccedil;&atilde;o de roteamento (% e valores de IBS / CBS)  │
+└────────┬───────────────────────────────────────────────┘
+         │
+         │ (3) Devolve instru&ccedil;&atilde;o de rateio + resource_id
+         ▼
+┌─────────────────────────────┐
+│  PSP / Gateway / Adquirente │
+└────────┬────────────────────┘
+         │
+         │ (4) Executa a liquida&ccedil;&atilde;o segregada (Split)
+         ├──────────────────────────┬──────────────────────────┐
+         ▼                          ▼                          ▼
+┌─────────────────┐        ┌─────────────────┐        ┌─────────────────┐
+│ Receita Federal │        │Comit&ecirc; Gestor IBS│        │    Vendedor     │
+│   (Fatia CBS)   │        │   (Fatia IBS)   │        │ (Valor L&iacute;quido) │
+└─────────────────┘        └─────────────────┘        └─────────────────┘
+    </code></pre>
+					</div>
+					<h3>
+						Detalhamento das Etapas do Fluxo:</h3>
+				</section>
+				<p>
+					<strong>1 Inicia&ccedil;&atilde;o do Pagamento:</strong> O comprador finaliza a compra via Pix, boleto banc&aacute;rio ou TED. Para a ponta do consumidor final, a experi&ecirc;ncia de pagamento permanece transparente e inalterada.</p>
+				<p style="margin-left: 40px;">
+					<strong>1.1 O ERP do Vendedor (Motor de C&aacute;lculo):</strong> &Eacute; o sistema do contribuinte que calcula o IBS e a CBS com base no NCM, NBS, CNAE, regime tribut&aacute;rio e domic&iacute;lio do adquirente (CIB). O ERP grava esses valores nos grupos espec&iacute;ficos de tributos e pagamentos no XML do Documento Fiscal Eletr&ocirc;nico (DF-e / NF-e / NFC-e / NFS-e), conforme as Notas T&eacute;cnicas do ENCAT e do CGNFS-e.</p>
+				<p>
+					<strong>2 Intercepta&ccedil;&atilde;o pelo PSP:</strong> Antes de disponibilizar o cr&eacute;dito na conta do vendedor, o Provedor de Servi&ccedil;os de Pagamento (PSP/Gateway/Adquirente) &eacute; legalmente obrigado a consultar a Plataforma P&uacute;blica de Split Payment.</p>
+				<p style="margin-left: 40px;">
+					2.1&nbsp;<strong>O Originador da Transa&ccedil;&atilde;o (PSP/Gateway/Marketplace):</strong> L&ecirc; o DF-e (ou recebe os dados via API do ERP), monta o payload JSON e chama a API do Governo.</p>
+				<p>
+					<strong>3 Instru&ccedil;&atilde;o da Plataforma P&uacute;blica:</strong> A API governamental recebe os dados da transa&ccedil;&atilde;o, faz valida&ccedil;&otilde;es de esquema, gera o identificador &uacute;nico (<code>resource_id</code>) e devolve a instru&ccedil;&atilde;o de roteamento especificando os percentuais/valores exatos para CBS e IBS.</p>
+				<p>
+					<strong>3.1A API do Governo (Hub de Valida&ccedil;&atilde;o e Roteamento):</strong></p>
+				<p style="margin-left: 40px;">
+					Valida a sintaxe e a estrutura do payload (OpenAPI 3.0).</p>
+				<ul>
+					<li style="margin-left: 40px;">
+						Verifica se o somat&oacute;rio das fatias (CBS + IBS + L&iacute;quido) bate com o valor total da transa&ccedil;&atilde;o.</li>
+					<li style="margin-left: 40px;">
+						Gera o <code>resource_id</code> (identificador &uacute;nico transacional / E2E ID) que vincular&aacute; o pagamento &agrave; nota fiscal para fins de auditoria e <em>cashback</em>.</li>
+					<li style="margin-left: 40px;">
+						Devolve a instru&ccedil;&atilde;o de roteamento (chaves PIX, c&oacute;digos de barras ou contas cont&aacute;beis do Tesouro/CGIBS) para o PSP executar a segrega&ccedil;&atilde;o.</li>
+				</ul>
+				<p>
+					<strong>4 Execu&ccedil;&atilde;o da Segrega&ccedil;&atilde;o:</strong> O PSP fragmenta a liquida&ccedil;&atilde;o financeira:</p>
+				<ul>
+					<li>
+						A fatia da <strong>CBS</strong> &eacute; creditada diretamente &agrave; conta &uacute;nica da Receita Federal.</li>
+					<li>
+						A fatia do <strong>IBS</strong> &eacute; transferida para o Comit&ecirc; Gestor do IBS (estados e munic&iacute;pios).</li>
+				</ul>
+				<p>
+					<strong>5 Liquida&ccedil;&atilde;o L&iacute;quida:</strong> O vendedor recebe em sua conta de cust&oacute;dia/banc&aacute;ria apenas o valor l&iacute;quido correspondente &agrave; opera&ccedil;&atilde;o comercial.</p>
+			</section>
+			<section>
+				<h3>
+					4.1.2 Simplificado (B2C)</h3>
+				<p>
+					A liquida&ccedil;&atilde;o financeira no modelo de Split Payment Simplificado opera por meio de uma arquitetura orientada a reten&ccedil;&atilde;o percentual presumida e concilia&ccedil;&atilde;o ass&iacute;ncrona. Diferente do fluxo Padr&atilde;o (B2B), onde a segrega&ccedil;&atilde;o &eacute; exata e vinculada ao Documento Fiscal Eletr&ocirc;nico no ato da transa&ccedil;&atilde;o, o fluxo Simplificado aplica um percentual preestabelecido por Ato Conjunto RFB/CGIBS &mdash; calculado com base na al&iacute;quota m&eacute;dia do setor econ&ocirc;mico e no hist&oacute;rico de cr&eacute;ditos do fornecedor &mdash; sem exigir a leitura do DF-e em tempo real. A concilia&ccedil;&atilde;o definitiva (compensa&ccedil;&atilde;o ou estorno) ocorre apenas no per&iacute;odo de apura&ccedil;&atilde;o mensal.</p>
+				<pre>
+┌─────────────────┐
+│    Consumidor   │
+│     Final       │
+└────────┬────────┘
+         │
+         │ (1) Inicia pagamento (Cart&atilde;o / Pix Est&aacute;tico / Voucher / Dinheiro eletr&ocirc;nico)
+         ▼
+┌─────────────────────────────┐         ┌───────────────────────────────┐
+│  PSP / Gateway / Adquirente │         │ Ato Conjunto RFB/CGIBS        │
+│                             │ ◄────── │ (Tabela de % presumido por    │
+│  Aplica % presumido do      │  % pr&eacute;  │  setor / CNAE / hist&oacute;rico)    │
+│  setor sobre o valor bruto  │  def.   └───────────────────────────────┘
+└────────┬────────────────────┘
+         │
+         │ (2) POST /segregacao-simplificada (sem v&iacute;nculo a DF-e)
+         ▼
+┌────────────────────────────────────────────────────────┐
+│     Plataforma P&uacute;blica de Split Payment (API Gov)      │
+│  - Valida&ccedil;&atilde;o de esquema / sintaxe                      │
+│  - Verifica&ccedil;&atilde;o de conformidade do % aplicado            │
+│  - Emiss&atilde;o de &#39;resource_id&#39; (concilia&ccedil;&atilde;o / auditoria)  │
+│  - Instru&ccedil;&atilde;o de roteamento (% presumido de IBS / CBS)  │
+└────────┬───────────────────────────────────────────────┘
+         │
+         │ (3) Devolve instru&ccedil;&atilde;o de rateio presumido + resource_id
+         ▼
+┌─────────────────────────────┐
+│  PSP / Gateway / Adquirente │
+└────────┬────────────────────┘
+         │
+         │ (4) Executa a liquida&ccedil;&atilde;o segregada por estimativa
+         ├──────────────────────────┬──────────────────────────┐
+         ▼                          ▼                          ▼
+┌─────────────────┐        ┌─────────────────┐        ┌─────────────────┐
+│ Receita Federal │        │Comit&ecirc; Gestor IBS│        │    Vendedor     │
+│ (CBS presumida) │        │ (IBS presumido) │        │ (Valor L&iacute;quido) │
+└─────────────────┘        └─────────────────┘        └─────────────────┘
+         │                          │                          │
+         └──────────────────────────┼──────────────────────────┘
+                                    ▼
+                        ┌─────────────────────────┐
+                        │ (5) Apura&ccedil;&atilde;o Mensal     │
+                        │     Assistida (CGIBS)   │
+                        │                         │
+                        │ &bull; Reten&ccedil;&atilde;o &gt; Devido:    │
+                        │   Estorno em at&eacute; 3 dias │
+                        │   &uacute;teis ao fornecedor   │
+                        │                         │
+                        │ &bull; Reten&ccedil;&atilde;o &lt; Devido:    │
+                        │   Cobran&ccedil;a da diferen&ccedil;a │
+                        │   na apura&ccedil;&atilde;o mensal    │
+                        └─────────────────────────┘
+</pre>
+				<p>
+					<strong>Detalhamento das Etapas do Fluxo:</strong></p>
+				<p>
+					<strong>1. Inicia&ccedil;&atilde;o do Pagamento:</strong> O consumidor final (pessoa f&iacute;sica, n&atilde;o contribuinte do regime regular) finaliza a compra via cart&atilde;o de cr&eacute;dito/d&eacute;bito, Pix Est&aacute;tico (QR Code de balc&atilde;o), voucher, ou qualquer instrumento de pagamento onde a vincula&ccedil;&atilde;o ao DF-e em tempo real n&atilde;o seja tecnicamente vi&aacute;vel. Para o consumidor, a experi&ecirc;ncia de pagamento permanece transparente e inalterada &mdash; n&atilde;o h&aacute; exibi&ccedil;&atilde;o de valores tribut&aacute;rios nem intera&ccedil;&atilde;o adicional.</p>
+				<p>
+					<strong>1.1. Aus&ecirc;ncia de Motor de C&aacute;lculo em Tempo Real:</strong> Diferente do fluxo Padr&atilde;o, n&atilde;o h&aacute; consulta ao XML da NF-e/NFC-e no instante do pagamento. O PSP n&atilde;o l&ecirc; grupos de tributos do DF-e, n&atilde;o consulta NCM/NBS, nem verifica o domic&iacute;lio do adquirente (CIB). A opera&ccedil;&atilde;o &eacute; tratada como uma transa&ccedil;&atilde;o de varejo gen&eacute;rica, onde a &uacute;nica informa&ccedil;&atilde;o fiscal relevante &eacute; o <strong>valor bruto da transa&ccedil;&atilde;o</strong> e o <strong>CNAE/setor econ&ocirc;mico do recebedor</strong> (fornecedor).</p>
+				<p>
+					<strong>2. Intercepta&ccedil;&atilde;o pelo PSP com Percentual Presumido:</strong> Antes de disponibilizar o cr&eacute;dito na conta do vendedor, o Provedor de Servi&ccedil;os de Pagamento (PSP/Gateway/Adquirente) consulta a tabela de percentuais preestabelecidos publicada por Ato Conjunto RFB/CGIBS. O percentual &eacute; definido com base na al&iacute;quota m&eacute;dia efetiva do setor econ&ocirc;mico e no hist&oacute;rico de cr&eacute;ditos do fornecedor (Art. 30 da LC n&ordm; 214/2025; Art. 30 da Resolu&ccedil;&atilde;o CGIBS n&ordm; 6/2026; Art. 30 do Decreto n&ordm; 12.955/2026).</p>
+				<p>
+					<strong>2.1. O Originador da Transa&ccedil;&atilde;o (PSP/Gateway/Marketplace):</strong> Monta o payload JSON contendo: valor bruto da transa&ccedil;&atilde;o, CNPJ/CPF do recebedor, CNAE/setor econ&ocirc;mico, data/hora da liquida&ccedil;&atilde;o e o percentual presumido aplic&aacute;vel. N&atilde;o h&aacute; refer&ecirc;ncia a n&uacute;mero de DF-e, chave de acesso de NF-e, ou valores individualizados de CBS/IBS destacados em nota fiscal. A chamada &eacute; direcionada ao endpoint simplificado da Plataforma P&uacute;blica.</p>
+				<p>
+					<strong>3. Instru&ccedil;&atilde;o da Plataforma P&uacute;blica:</strong> A API governamental recebe os dados da transa&ccedil;&atilde;o simplificada, faz valida&ccedil;&otilde;es de esquema, verifica se o percentual aplicado est&aacute; em conformidade com a tabela vigente para aquele setor/CNAE, gera o identificador &uacute;nico (<code>resource_id</code>) e devolve a instru&ccedil;&atilde;o de roteamento especificando os valores presumidos para CBS e IBS.</p>
+				<p>
+					<strong>3.1. A API do Governo (Hub de Valida&ccedil;&atilde;o e Roteamento):</strong></p>
+				<ul>
+					<li>
+						Valida a sintaxe e a estrutura do payload simplificado (OpenAPI 3.0).</li>
+					<li>
+						Verifica se o percentual presumido informado pelo PSP corresponde ao percentual vigente para o setor/CNAE do recebedor, conforme Ato Conjunto RFB/CGIBS.</li>
+					<li>
+						Verifica se o somat&oacute;rio das fatias presumidas (CBS presumida + IBS presumido + L&iacute;quido) equivale ao valor total da transa&ccedil;&atilde;o.</li>
+					<li>
+						Gera o <code>resource_id</code> (identificador &uacute;nico transacional / E2E ID) que vincular&aacute; o pagamento ao CNPJ do fornecedor para fins de concilia&ccedil;&atilde;o na apura&ccedil;&atilde;o mensal.</li>
+					<li>
+						Devolve a instru&ccedil;&atilde;o de roteamento para o PSP executar a segrega&ccedil;&atilde;o presumida.</li>
+				</ul>
+				<p>
+					<strong>4. Execu&ccedil;&atilde;o da Segrega&ccedil;&atilde;o por Estimativa:</strong> O PSP fragmenta a liquida&ccedil;&atilde;o financeira com base nos valores presumidos:</p>
+				<ul>
+					<li>
+						A fatia presumida da CBS &eacute; creditada diretamente &agrave; conta &uacute;nica da Receita Federal.</li>
+					<li>
+						A fatia presumida do IBS &eacute; transferida para o Comit&ecirc; Gestor do IBS (estados e munic&iacute;pios).</li>
+					<li>
+						O fornecedor recebe o valor l&iacute;quido (bruto menos reten&ccedil;&atilde;o presumida).</li>
+				</ul>
+				<p>
+					<strong>5. Liquida&ccedil;&atilde;o L&iacute;quida e Concilia&ccedil;&atilde;o Ass&iacute;ncrona (Apura&ccedil;&atilde;o Mensal):</strong> O vendedor recebe em sua conta de cust&oacute;dia/banc&aacute;ria o valor l&iacute;quido correspondente &agrave; opera&ccedil;&atilde;o comercial, <strong>por&eacute;m com a ressalva de que a reten&ccedil;&atilde;o foi estimada</strong>. O acerto definitivo ocorre no per&iacute;odo de apura&ccedil;&atilde;o mensal assistida pelo CGIBS/RFB:</p>
+				<ul>
+					<li>
+						<strong>Reten&ccedil;&atilde;o a maior (excedente):</strong> Quando o valor presumido retido pelo PSP exceder o imposto efetivamente devido pelo fornecedor no per&iacute;odo de apura&ccedil;&atilde;o (ap&oacute;s o cotejamento com os cr&eacute;ditos escriturais e d&eacute;bitos reais), a diferen&ccedil;a n&atilde;o utilizada para quitar d&eacute;bitos ser&aacute; <strong>devolvida ao fornecedor em at&eacute; 3 (tr&ecirc;s) dias &uacute;teis</strong> ap&oacute;s a conclus&atilde;o da apura&ccedil;&atilde;o mensal (Art. 30, &sect; 3&ordm;, II, da LC n&ordm; 214/2025; Art. 30, &sect; 3&ordm;, II, da Resolu&ccedil;&atilde;o CGIBS n&ordm; 6/2026; Art. 30, &sect; 3&ordm;, II, do Decreto n&ordm; 12.955/2026).</li>
+					<li>
+						<strong>Reten&ccedil;&atilde;o a menor (insuficiente):</strong> Quando o valor presumido retido for inferior ao imposto efetivamente devido, a diferen&ccedil;a ser&aacute; cobrada do fornecedor na apura&ccedil;&atilde;o mensal, acrescida dos encargos legais aplic&aacute;veis, sem preju&iacute;zo das penalidades por recolhimento a menor.</li>
+					<li>
+						<strong>Impacto no ERP do Fornecedor:</strong> O sistema de concilia&ccedil;&atilde;o do fornecedor deve registrar os valores retidos presumidamente como &quot;adiantamentos fiscais&quot; (ativos recuper&aacute;veis) e cruz&aacute;-los com a apura&ccedil;&atilde;o mensal assistida para determinar se houve estorno a receber ou complemento a pagar.</li>
+				</ul>
+				<p>
+					&nbsp;</p>
+				<h2>
+					5. Detalhes T&eacute;cnicos da API do Governo (Swagger &amp; OpenAPI 3)</h2>
+				<p>
+					A API foi disponibilizada pelo governo em ambiente de consumo no endere&ccedil;o oficial: <code>consumo.tributos.gov.br</code> (com especifica&ccedil;&atilde;o OpenAPI v3, esquemas JSON bem definidos e payloads de requisi&ccedil;&atilde;o/resposta).</p>
+				<div class="callout callout-danger">
+					<h4>
+						⚡ Ponto Cr&iacute;tico de Arquitetura: O que a API do Governo N&Atilde;O faz!</h4>
+					<p>
+						Muitos times assumem erroneamente que a API do governo ser&aacute; um &quot;motor de c&aacute;lculo tribut&aacute;rio&quot;. <strong>A Plataforma P&uacute;blica N&Atilde;O executa regra de neg&oacute;cio</strong>:</p>
+					<ul>
+						<li>
+							<strong>N&Atilde;O</strong> calcula o imposto devido.</li>
+						<li>
+							<strong>N&Atilde;O</strong> determina a al&iacute;quota aplic&aacute;vel &agrave; opera&ccedil;&atilde;o.</li>
+						<li>
+							<strong>N&Atilde;O</strong> valida se a al&iacute;quota informada est&aacute; correta ou justa para aquele CNPJ.</li>
+					</ul>
+				</div>
+				<h3>
+					As 3 &Uacute;nicas Fun&ccedil;&otilde;es do Hub do Governo:</h3>
+				<ol>
+					<li>
+						<strong>Valida&ccedil;&atilde;o Sint&aacute;tica e Sem&acirc;ntica:</strong> Verifica se a estrutura do payload JSON, tipos de campos e formata&ccedil;&otilde;es est&atilde;o em conformidade com a especifica&ccedil;&atilde;o OpenAPI 3.</li>
+					<li>
+						<strong>Gera&ccedil;&atilde;o do Identificador &Uacute;nico (<code>resource_id</code>):</strong> Cria um hash/UUID transacional para rastreamento, concilia&ccedil;&atilde;o banc&aacute;ria e auditoria fiscal cont&iacute;nua.</li>
+					<li>
+						<strong>Roteamento de Pagamento (Hub HTTP):</strong> Devolve a instru&ccedil;&atilde;o formal de qual fatia direcionar para os cofres federais (CBS) e estaduais/municipais (CG-IBS).</li>
+				</ol>
+				<p>
+					<strong>Quem calcula os tributos?</strong> O ERP / sistema emissor do pr&oacute;prio vendedor! &Eacute; a sua aplica&ccedil;&atilde;o backend que calcula as al&iacute;quotas com base no NCM, regime tribut&aacute;rio, CNAE e localiza&ccedil;&atilde;o geogr&aacute;fica, registrando essas informa&ccedil;&otilde;es no XML da NFe via Nota T&eacute;cnica 2025.002. Sem esses dados sincronizados, a chamada de segrega&ccedil;&atilde;o &eacute; rejeitada.</p>
+			</section>
+			<section>
+				<h2>
+					6. Cronograma Oficial de Implementa&ccedil;&atilde;o</h2>
+				<p>
+					O cronograma escalonado define as metas de conformidade que arquitetos e desenvolvedores devem seguir:</p>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Ano / Marco</th>
+							<th>
+								Fase</th>
+							<th>
+								Escopo T&eacute;cnico e Obrigatoriedades</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>2026</strong></td>
+							<td>
+								Homologa&ccedil;&atilde;o &amp; Sandbox</td>
+							<td>
+								Ambiente de testes (sandbox) liberado sem cobran&ccedil;a real. Per&iacute;odo cr&iacute;tico para homologar integra&ccedil;&otilde;es, pipelines e tratar exce&ccedil;&otilde;es sem penalidades tribut&aacute;rias.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Janeiro de 2027</strong></td>
+							<td>
+								Fase 1 (B2B Opcional / Piloto)</td>
+							<td>
+								In&iacute;cio da produ&ccedil;&atilde;o restrita a 6 arranjos de pagamento: <strong>Pix Din&acirc;mico, Pix Est&aacute;tico, Pix Autom&aacute;tico, Boleto, TED e TEF</strong>.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Fase 2 (Sequencial)</strong></td>
+							<td>
+								Expans&atilde;o de Meios</td>
+							<td>
+								Inclus&atilde;o obrigat&oacute;ria de <strong>Cart&atilde;o de Cr&eacute;dito/D&eacute;bito, Vouchers e Criptoativos</strong>.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>2029 a 2032</strong></td>
+							<td>
+								Transi&ccedil;&atilde;o Gradual</td>
+							<td>
+								Aplica&ccedil;&atilde;o plena da CBS federal e escalonamento progressivo das al&iacute;quotas do IBS estadual/municipal.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>2033</strong></td>
+							<td>
+								Regime Pleno Definitivo</td>
+							<td>
+								Split Payment 100% universal e obrigat&oacute;rio para toda a economia nacional. Extin&ccedil;&atilde;o definitiva do PIS/COFINS/ICMS/ISS.</td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+			<section>
+				<h2>
+					7. Checklist de A&ccedil;&atilde;o para Desenvolvedores e CTOs</h2>
+				<h3>
+					1. Estudar o Contrato da API</h3>
+				<div class="callout">
+					<p>
+						Acesse a especifica&ccedil;&atilde;o t&eacute;cnica e o Swagger disponibilizados em <code>consumo.tributos.gov.br</code>. Mapeie os contratos de JSON, schemas de entrada e de sa&iacute;da e headers de autentica&ccedil;&atilde;o exigidos pelo governo.</p>
+				</div>
+				<div class="callout">
+					<h4>
+						2. Auditar o Emissor de Nota Fiscal (NFe)</h4>
+					<p>
+						Verifique se o seu emissor (seja um servi&ccedil;o third-party ou biblioteca interna legada) j&aacute; implementa o schema da <strong>Nota T&eacute;cnica 2025.002</strong>. Sem o preenchimento dos n&oacute;s de pagamento segregado no XML da NFe, a concilia&ccedil;&atilde;o banc&aacute;ria no PSP falhar&aacute;.</p>
+				</div>
+				<div class="callout">
+					<h4>
+						3. Alinhar o Roadmap dos PSPs e Gateways</h4>
+					<p>
+						Questione formalmente seus provedores de pagamento (Adquirentes, Subadquirentes, Gateways de Pix/Boleto) sobre a data de entrega do suporte ao Split Payment da RFB/CG-IBS. Se o seu gateway n&atilde;o for compat&iacute;vel a tempo, a liquida&ccedil;&atilde;o financeira das suas transa&ccedil;&otilde;es ser&aacute; bloqueada ou sujeita a penalidades severas.</p>
+					<hr />
+					<p>
+						&nbsp;</p>
+				</div>
+			</section>
+			<h1>
+				8. Limita&ccedil;&otilde;es Atuais e Incertezas do Split Payment Simplificado</h1>
+			<p>
+				<em>An&aacute;lise T&eacute;cnica Cr&iacute;tica - Data de Refer&ecirc;ncia: 20/10/2026</em></p>
+			<p>
+				Apesar da publica&ccedil;&atilde;o do Swagger da Plataforma P&uacute;blica de Split Payment via Ato Conjunto RFB/CGIBS n&ordm; 2/2026 (maio/2026), o <strong>Procedimento Simplificado</strong> (Art. 30 da LC n&ordm; 214/2025) enfrenta limita&ccedil;&otilde;es estruturais e incertezas regulat&oacute;rias que impactam diretamente a implementa&ccedil;&atilde;o por PSPs, gateways e contribuintes do regime regular.</p>
+			<h2>
+				8.1. Aus&ecirc;ncia de Ato Conjunto Definindo Percentuais Presumidos</h2>
+			<h3>
+				8.1.1. O V&aacute;cuo Regulat&oacute;rio</h3>
+			<p>
+				O Art. 30, &sect; 2&ordm;, da LC n&ordm; 214/2025 estabelece que os percentuais de reten&ccedil;&atilde;o no procedimento simplificado ser&atilde;o definidos por <strong>ato conjunto da RFB e do CGIBS</strong>, considerando:</p>
+			<ul>
+				<li>
+					<strong>Setor econ&ocirc;mico</strong> do contribuinte (CNAE);</li>
+				<li>
+					<strong>Hist&oacute;rico de utiliza&ccedil;&atilde;o de cr&eacute;ditos</strong> do fornecedor;</li>
+				<li>
+					<strong>Al&iacute;quota m&eacute;dia incidente</strong> sobre as opera&ccedil;&otilde;es do setor.</li>
+			</ul>
+			<p>
+				<strong>Limita&ccedil;&atilde;o Cr&iacute;tica (Outubro/2026):</strong> At&eacute; a presente data, <strong>n&atilde;o foi publicado ato conjunto</strong> estabelecendo a tabela de percentuais presumidos por setor econ&ocirc;mico. Isso gera:</p>
+			<ul>
+				<li>
+					<strong>Inseguran&ccedil;a jur&iacute;dica</strong> para PSPs que precisam parametrizar sistemas de reten&ccedil;&atilde;o;</li>
+				<li>
+					<strong>Impossibilidade t&eacute;cnica</strong> de implementa&ccedil;&atilde;o do procedimento simplificado em produ&ccedil;&atilde;o;</li>
+				<li>
+					<strong>Risco de bitributa&ccedil;&atilde;o</strong> caso percentuais sejam definidos retroativamente;</li>
+				<li>
+					<strong>Dificuldade de precifica&ccedil;&atilde;o</strong> para contribuintes que operam no varejo B2C.</li>
+			</ul>
+			<h3>
+				8.1.2. Impacto nos Setores de Varejo e Servi&ccedil;os</h3>
+			<p>
+				Setores com alta volumetria de transa&ccedil;&otilde;es B2C (supermercados, farm&aacute;cias, restaurantes, e-commerce) dependem do procedimento simplificado para viabilizar o Split Payment em arranjos como:</p>
+			<ul>
+				<li>
+					Cart&otilde;es de cr&eacute;dito/d&eacute;bito;</li>
+				<li>
+					Pix est&aacute;tico (QR Code de balc&atilde;o);</li>
+				<li>
+					Vouchers;</li>
+				<li>
+					Carteiras digitais.</li>
+			</ul>
+			<p>
+				Sem a defini&ccedil;&atilde;o dos percentuais, esses setores operam em <strong>limbo regulat&oacute;rio</strong>, sem saber qual percentual aplicar na reten&ccedil;&atilde;o.</p>
+			<hr />
+			<h2>
+				8.2. Limita&ccedil;&otilde;es T&eacute;cnicas de Implementa&ccedil;&atilde;o</h2>
+			<h3>
+				8.2.1. Aus&ecirc;ncia de Metodologia de C&aacute;lculo dos Percentuais</h3>
+			<p>
+				O Art. 30, &sect; 2&ordm;, II, da LC n&ordm; 214/2025 menciona que os percentuais ser&atilde;o baseados em:</p>
+			<blockquote>
+				&quot;dados da al&iacute;quota m&eacute;dia incidente sobre as opera&ccedil;&otilde;es e do hist&oacute;rico de utiliza&ccedil;&atilde;o de cr&eacute;ditos&quot;</blockquote>
+			<p>
+				<strong>Incerteza:</strong> N&atilde;o h&aacute; defini&ccedil;&atilde;o clara sobre:</p>
+			<ul>
+				<li>
+					<strong>Per&iacute;odo de apura&ccedil;&atilde;o</strong> do hist&oacute;rico de cr&eacute;ditos (&uacute;ltimos 12 meses? 24 meses?);</li>
+				<li>
+					<strong>Granularidade setorial</strong> (CNAE prim&aacute;rio? secund&aacute;rio? por atividade espec&iacute;fica?);</li>
+				<li>
+					<strong>Frequ&ecirc;ncia de atualiza&ccedil;&atilde;o</strong> dos percentuais (mensal? trimestral? anual?);</li>
+				<li>
+					<strong>Tratamento de novos contribuintes</strong> sem hist&oacute;rico de cr&eacute;ditos;</li>
+				<li>
+					<strong>Contribuintes com cr&eacute;ditos acumulados</strong> (exportadores, Zona Franca de Manaus).</li>
+			</ul>
+			<h3>
+				8.2.2. Dificuldade de Concilia&ccedil;&atilde;o e Estorno</h3>
+			<p>
+				O Art. 30, &sect; 4&ordm;, da LC n&ordm; 214/2025 prev&ecirc; que diferen&ccedil;as entre o valor retido e o efetivamente devido ser&atilde;o:</p>
+			<ul>
+				<li>
+					<strong>Devolvidas ao contribuinte</strong> se a reten&ccedil;&atilde;o for superior ao devido;</li>
+				<li>
+					<strong>Cobradas do contribuinte</strong> se a reten&ccedil;&atilde;o for inferior ao devido.</li>
+			</ul>
+			<p>
+				<strong>Limita&ccedil;&otilde;es Operacionais:</strong></p>
+			<ul>
+				<li>
+					<strong>Prazo de estorno n&atilde;o definido:</strong> N&atilde;o h&aacute; regulamenta&ccedil;&atilde;o sobre em quantos dias &uacute;teis o estorno deve ocorrer;</li>
+				<li>
+					<strong>Mecanismo de compensa&ccedil;&atilde;o:</strong> N&atilde;o est&aacute; claro se a compensa&ccedil;&atilde;o ser&aacute; autom&aacute;tica na apura&ccedil;&atilde;o mensal ou se exigir&aacute; pedido de restitui&ccedil;&atilde;o;</li>
+				<li>
+					<strong>Juros e corre&ccedil;&atilde;o:</strong> Incerteza sobre incid&ecirc;ncia de SELIC ou outro &iacute;ndice sobre valores a restituir;</li>
+				<li>
+					<strong>Cruzamento de dados:</strong> Dificuldade t&eacute;cnica de vincular cada transa&ccedil;&atilde;o B2C ao contribuinte espec&iacute;fico para fins de concilia&ccedil;&atilde;o.</li>
+			</ul>
+			<h3>
+				8.2.3. Interoperabilidade com Sistemas de Emiss&atilde;o de NF-e</h3>
+			<p>
+				O procedimento simplificado <strong>n&atilde;o exige vincula&ccedil;&atilde;o com NF-e</strong> no momento da transa&ccedil;&atilde;o, mas exige concilia&ccedil;&atilde;o posterior.</p>
+			<p>
+				<strong>Desafios T&eacute;cnicos:</strong></p>
+			<ul>
+				<li>
+					<strong>Volume de dados:</strong> Varejistas com milh&otilde;es de transa&ccedil;&otilde;es mensais precisar&atilde;o conciliar cada pagamento com a respectiva NFC-e emitida;</li>
+				<li>
+					<strong>Cancelamentos e devolu&ccedil;&otilde;es:</strong> Como tratar estornos de pagamentos vinculados a NF-e canceladas?;</li>
+				<li>
+					<strong>Integra&ccedil;&atilde;o ERP-gateway:</strong> Necessidade de desenvolvimento de APIs bidirecionais para concilia&ccedil;&atilde;o autom&aacute;tica;</li>
+				<li>
+					<strong>Armazenamento de logs:</strong> Exig&ecirc;ncia de reten&ccedil;&atilde;o de dados de transa&ccedil;&otilde;es por 5 anos (prazo decadencial).</li>
+			</ul>
+			<hr />
+			<h2>
+				8.3. Incertezas sobre Setores Espec&iacute;ficos</h2>
+			<h3>
+				8.3.1. Simples Nacional e MEI</h3>
+			<p>
+				O Art. 33, &sect; 2&ordm;, II, da LC n&ordm; 214/2025 prev&ecirc; que o Split Payment entrar&aacute; em funcionamento para <strong>todos os arranjos de pagamento</strong> em etapa posterior.</p>
+			<p>
+				<strong>Incertezas:</strong></p>
+			<ul>
+				<li>
+					Optantes pelo Simples Nacional estar&atilde;o sujeitos ao procedimento simplificado?;</li>
+				<li>
+					Qual percentual presumido aplicar a contribuintes do Simples (que n&atilde;o destacam IBS/CBS)?;</li>
+				<li>
+					MEI ter&aacute; tratamento diferenciado ou estar&aacute; isento do Split Payment?;</li>
+				<li>
+					Como conciliar reten&ccedil;&otilde;es com o DAS (Documento de Arrecada&ccedil;&atilde;o do Simples Nacional)?</li>
+			</ul>
+			<h3>
+				8.3.2. Opera&ccedil;&otilde;es com Al&iacute;quota Zero, Isen&ccedil;&atilde;o e N&atilde;o Incid&ecirc;ncia</h3>
+			<p>
+				Contribuintes que operam com:</p>
+			<ul>
+				<li>
+					<strong>Cesta b&aacute;sica nacional</strong> (al&iacute;quota zero);</li>
+				<li>
+					<strong>Exporta&ccedil;&otilde;es</strong> (imunidade);</li>
+				<li>
+					<strong>Zona Franca de Manaus</strong> (incentivos fiscais);</li>
+				<li>
+					<strong>Medicamentos</strong> (al&iacute;quota zero ou reduzida).</li>
+			</ul>
+			<p>
+				<strong>Problema:</strong> O procedimento simplificado aplica percentual presumido com base no setor econ&ocirc;mico, mas n&atilde;o considera <strong>regimes diferenciados espec&iacute;ficos</strong>. Isso pode gerar:</p>
+			<ul>
+				<li>
+					Reten&ccedil;&atilde;o indevida sobre opera&ccedil;&otilde;es com al&iacute;quota zero;</li>
+				<li>
+					Necessidade de pedidos de restitui&ccedil;&atilde;o em massa;</li>
+				<li>
+					Impacto no fluxo de caixa de contribuintes com margens reduzidas.</li>
+			</ul>
+			<h3>
+				8.3.3. Servi&ccedil;os Financeiros e Seguradoras</h3>
+			<p>
+				O Art. 335 da Resolu&ccedil;&atilde;o CGIBS n&ordm; 6/2026 prev&ecirc; regime espec&iacute;fico para servi&ccedil;os financeiros, com al&iacute;quotas diferenciadas.</p>
+			<p>
+				<strong>Incerteza:</strong> Como aplicar o procedimento simplificado a:</p>
+			<ul>
+				<li>
+					Opera&ccedil;&otilde;es de cr&eacute;dito (empr&eacute;stimos, financiamentos);</li>
+				<li>
+					Seguros e resseguros;</li>
+				<li>
+					Planos de sa&uacute;de;</li>
+				<li>
+					Cons&oacute;rcios.</li>
+			</ul>
+			<p>
+				Essas opera&ccedil;&otilde;es possuem <strong>base de c&aacute;lculo espec&iacute;fica</strong> (Art. 287 da LC 214/2025) que n&atilde;o se enquadra na l&oacute;gica de percentual presumido sobre faturamento bruto.</p>
+			<hr />
+			<h2>
+				8.4. Riscos de Responsabilidade dos PSPs</h2>
+			<h3>
+				8.4.1. Responsabilidade Solid&aacute;ria</h3>
+			<p>
+				O Art. 31, &sect; 1&ordm;, da LC n&ordm; 214/2025 estabelece que os PSPs <strong>n&atilde;o ser&atilde;o respons&aacute;veis tribut&aacute;rios</strong> pela CBS/IBS incidente sobre as opera&ccedil;&otilde;es.</p>
+			<p>
+				<strong>Contudo, h&aacute; riscos:</strong></p>
+			<ul>
+				<li>
+					<strong>Responsabilidade por falhas t&eacute;cnicas:</strong> Se o PSP n&atilde;o implementar corretamente o procedimento simplificado, poder&aacute; ser autuado por infra&ccedil;&atilde;o acess&oacute;ria;</li>
+				<li>
+					<strong>Multas por n&atilde;o reten&ccedil;&atilde;o:</strong> Art. 471-B da LC 214/2025 prev&ecirc; multa de 2% sobre o valor da opera&ccedil;&atilde;o n&atilde;o submetida ao Split Payment;</li>
+				<li>
+					<strong>Responsabilidade por dados incorretos:</strong> Se o PSP receber informa&ccedil;&otilde;es equivocadas do contribuinte (CNAE errado, por exemplo), quem responde pela reten&ccedil;&atilde;o incorreta?;</li>
+				<li>
+					<strong>Auditoria fiscal:</strong> PSPs poder&atilde;o ser intimados a apresentar logs de todas as transa&ccedil;&otilde;es processadas.</li>
+			</ul>
+			<h3>
+				8.4.2. Custos de Implementa&ccedil;&atilde;o e Compliance</h3>
+			<p>
+				PSPs e gateways enfrentam:</p>
+			<ul>
+				<li>
+					<strong>Custos de desenvolvimento:</strong> Implementa&ccedil;&atilde;o de APIs de concilia&ccedil;&atilde;o, sistemas de estorno, dashboards de acompanhamento;</li>
+				<li>
+					<strong>Custos operacionais:</strong> Processamento de milh&otilde;es de transa&ccedil;&otilde;es com reten&ccedil;&atilde;o e concilia&ccedil;&atilde;o;</li>
+				<li>
+					<strong>Custos de suporte:</strong> Atendimento a contribuintes com d&uacute;vidas sobre reten&ccedil;&otilde;es incorretas;</li>
+				<li>
+					<strong>Risco de lit&iacute;gios:</strong> A&ccedil;&otilde;es judiciais de contribuintes questionando reten&ccedil;&otilde;es indevidas.</li>
+			</ul>
+			<hr />
+			<h2>
+				8.5. Incertezas sobre o Cronograma de Implementa&ccedil;&atilde;o</h2>
+			<h3>
+				8.5.1. Aus&ecirc;ncia de Data para Publica&ccedil;&atilde;o do Ato Conjunto</h3>
+			<p>
+				O Art. 33, &sect; 2&ordm;, da LC n&ordm; 214/2025 prev&ecirc; implementa&ccedil;&atilde;o gradual em <strong>no m&iacute;nimo duas etapas</strong>:</p>
+			<ol>
+				<li>
+					<strong>Primeira etapa:</strong> Procedimento padr&atilde;o (B2B) - j&aacute; regulamentado;</li>
+				<li>
+					<strong>Segunda etapa:</strong> Procedimento simplificado (B2C) - <strong>dependente de ato conjunto</strong>.</li>
+			</ol>
+			<p>
+				<strong>Incerteza Cr&iacute;tica:</strong> N&atilde;o h&aacute; previs&atilde;o de quando o ato conjunto ser&aacute; publicado. Isso gera:</p>
+			<ul>
+				<li>
+					<strong>Impossibilidade de planejamento</strong> por PSPs e contribuintes;</li>
+				<li>
+					<strong>Risco de implementa&ccedil;&atilde;o &agrave;s pressas</strong> quando o ato for publicado;</li>
+				<li>
+					<strong>Descompasso com o cronograma</strong> de extin&ccedil;&atilde;o de PIS/COFINS (2027);</li>
+				<li>
+					<strong>Incerteza sobre vig&ecirc;ncia</strong> do procedimento simplificado.</li>
+			</ul>
+			<h3>
+				8.5.2. Transi&ccedil;&atilde;o entre Procedimentos</h3>
+			<p>
+				Durante o per&iacute;odo de transi&ccedil;&atilde;o (2027-2032), contribuintes poder&atilde;o operar simultaneamente com:</p>
+			<ul>
+				<li>
+					Procedimento padr&atilde;o (B2B);</li>
+				<li>
+					Procedimento simplificado (B2C);</li>
+				<li>
+					Sistema antigo (PIS/COFINS, ICMS, ISS) at&eacute; extin&ccedil;&atilde;o gradual.</li>
+			</ul>
+			<p>
+				<strong>Desafio:</strong> Como conciliar tr&ecirc;s sistemas de apura&ccedil;&atilde;o simult&acirc;neos?</p>
+			<hr />
+			<h2>
+				8.6. Limita&ccedil;&otilde;es de Infraestrutura e Conectividade</h2>
+			<h3>
+				8.6.1. Depend&ecirc;ncia da Plataforma P&uacute;blica</h3>
+			<p>
+				O procedimento simplificado depende de:</p>
+			<ul>
+				<li>
+					<strong>Disponibilidade da API</strong> da Plataforma P&uacute;blica de Split Payment;</li>
+				<li>
+					<strong>Lat&ecirc;ncia de resposta</strong> para n&atilde;o impactar a experi&ecirc;ncia do consumidor;</li>
+				<li>
+					<strong>Capacidade de processamento</strong> de milh&otilde;es de requisi&ccedil;&otilde;es simult&acirc;neas.</li>
+			</ul>
+			<p>
+				<strong>Riscos:</strong></p>
+			<ul>
+				<li>
+					<strong>Indisponibilidade da API:</strong> Como proceder se a Plataforma P&uacute;blica estiver fora do ar?;</li>
+				<li>
+					<strong>Picos de acesso:</strong> Black Friday, Natal, Dia das M&atilde;es - a infraestrutura suportar&aacute;?;</li>
+				<li>
+					<strong>Falha de comunica&ccedil;&atilde;o:</strong> Quem assume o risco se a reten&ccedil;&atilde;o n&atilde;o for processada por falha t&eacute;cnica?</li>
+			</ul>
+			<h3>
+				8.6.2. Integra&ccedil;&atilde;o com Arranjos de Pagamento</h3>
+			<p>
+				Cada arranjo de pagamento possui caracter&iacute;sticas espec&iacute;ficas:</p>
+			<ul>
+				<li>
+					<strong>Cart&otilde;es de cr&eacute;dito:</strong> Reten&ccedil;&atilde;o no momento da captura ou da liquida&ccedil;&atilde;o?;</li>
+				<li>
+					<strong>Pix:</strong> Reten&ccedil;&atilde;o em tempo real (instant&acirc;neo)?;</li>
+				<li>
+					<strong>Boletos:</strong> Reten&ccedil;&atilde;o no pagamento ou na compensa&ccedil;&atilde;o?;</li>
+				<li>
+					<strong>Vouchers:</strong> Reten&ccedil;&atilde;o na recarga ou no uso?</li>
+			</ul>
+			<p>
+				<strong>Limita&ccedil;&atilde;o:</strong> N&atilde;o h&aacute; regulamenta&ccedil;&atilde;o espec&iacute;fica para cada arranjo, gerando incerteza sobre o momento exato da reten&ccedil;&atilde;o.</p>
+			<hr />
+			<h2>
+				8.7. Quest&otilde;es Cont&aacute;beis e Tribut&aacute;rias N&atilde;o Resolvidas</h2>
+			<h3>
+				8.7.1. Tratamento Cont&aacute;bil das Reten&ccedil;&otilde;es</h3>
+			<p>
+				Como contabilizar:</p>
+			<ul>
+				<li>
+					<strong>Reten&ccedil;&atilde;o presumida:</strong> Ativo (direito a restitui&ccedil;&atilde;o) ou despesa antecipada?;</li>
+				<li>
+					<strong>Estorno:</strong> Receita ou redu&ccedil;&atilde;o de despesa?;</li>
+				<li>
+					<strong>Diferen&ccedil;a a pagar:</strong> Passivo ou despesa do per&iacute;odo?</li>
+			</ul>
+			<p>
+				<strong>Incerteza:</strong> N&atilde;o h&aacute; pronunciamento do CPC (Comit&ecirc; de Pronunciamentos Cont&aacute;beis) sobre o tratamento cont&aacute;bil do Split Payment Simplificado.</p>
+			<h3>
+				8.7.2. Impacto no Fluxo de Caixa</h3>
+			<p>
+				Contribuintes com <strong>alto volume de cr&eacute;ditos acumulados</strong> (exportadores, por exemplo) poder&atilde;o ter:</p>
+			<ul>
+				<li>
+					Reten&ccedil;&otilde;es indevidas sobre opera&ccedil;&otilde;es com al&iacute;quota zero;</li>
+				<li>
+					Necessidade de aguardar estorno (prazo n&atilde;o definido);</li>
+				<li>
+					Impacto negativo no capital de giro.</li>
+			</ul>
+			<h3>
+				8.7.3. Compensa&ccedil;&atilde;o com Outros Tributos</h3>
+			<p>
+				D&uacute;vidas sobre:</p>
+			<ul>
+				<li>
+					Reten&ccedil;&otilde;es de IBS/CBS podem ser compensadas com d&eacute;bitos de IRPJ/CSLL?;</li>
+				<li>
+					Saldo credor de IBS/CBS pode ser utilizado para pagar outros tributos federais?;</li>
+				<li>
+					H&aacute; veda&ccedil;&atilde;o de compensa&ccedil;&atilde;o cruzada entre IBS e CBS?</li>
+			</ul>
+			<hr />
+			<h2>
+				8.8. Recomenda&ccedil;&otilde;es para Contribuintes e PSPs</h2>
+			<h3>
+				8.8.1. Para Contribuintes do Regime Regular</h3>
+			<ol>
+				<li>
+					<strong>Acompanhar publica&ccedil;&otilde;es oficiais:</strong> Monitorar DOU para publica&ccedil;&atilde;o do ato conjunto;</li>
+				<li>
+					<strong>Mapear opera&ccedil;&otilde;es B2C:</strong> Identificar volume de transa&ccedil;&otilde;es que ser&atilde;o submetidas ao procedimento simplificado;</li>
+				<li>
+					<strong>Preparar sistemas de concilia&ccedil;&atilde;o:</strong> Desenvolver APIs para cruzamento de pagamentos com NF-e;</li>
+				<li>
+					<strong>Revisar contratos com PSPs:</strong> Incluir cl&aacute;usulas sobre responsabilidade por reten&ccedil;&otilde;es incorretas;</li>
+				<li>
+					<strong>Constituir reserva financeira:</strong> Para absorver impacto de reten&ccedil;&otilde;es indevidas at&eacute; estorno;</li>
+				<li>
+					<strong>Consultar tributariamente:</strong> Avaliar impacto do procedimento simplificado na carga tribut&aacute;ria efetiva.</li>
+			</ol>
+			<h3>
+				8.8.2. Para PSPs e Gateways</h3>
+			<ol>
+				<li>
+					<strong>Aguardar ato conjunto:</strong> N&atilde;o implementar procedimento simplificado sem regulamenta&ccedil;&atilde;o;</li>
+				<li>
+					<strong>Desenvolver infraestrutura de concilia&ccedil;&atilde;o:</strong> APIs, dashboards, sistemas de estorno;</li>
+				<li>
+					<strong>Preparar suporte t&eacute;cnico:</strong> Treinar equipes para atender contribuintes com d&uacute;vidas;</li>
+				<li>
+					<strong>Revisar termos de uso:</strong> Incluir cl&aacute;usulas sobre limita&ccedil;&otilde;es do procedimento simplificado;</li>
+				<li>
+					<strong>Contratar seguro de responsabilidade civil:</strong> Para cobrir eventuais falhas t&eacute;cnicas;</li>
+				<li>
+					<strong>Participar de grupos de trabalho:</strong> Dialogar com RFB/CGIBS sobre desafios de implementa&ccedil;&atilde;o.</li>
+			</ol>
+			<hr />
+			<h2>
+				8.9. Conclus&atilde;o: Cen&aacute;rio de Incerteza Regulat&oacute;ria</h2>
+			<p>
+				O Split Payment Simplificado representa <strong>inova&ccedil;&atilde;o tecnol&oacute;gica significativa</strong> para viabilizar a arrecada&ccedil;&atilde;o de IBS/CBS em opera&ccedil;&otilde;es B2C de alto volume. Contudo, a <strong>aus&ecirc;ncia de ato conjunto definindo percentuais presumidos</strong> (Art. 30, &sect; 2&ordm;, da LC 214/2025) gera:</p>
+			<ul>
+				<li>
+					<strong>Inseguran&ccedil;a jur&iacute;dica</strong> para contribuintes e PSPs;</li>
+				<li>
+					<strong>Impossibilidade t&eacute;cnica</strong> de implementa&ccedil;&atilde;o em produ&ccedil;&atilde;o;</li>
+				<li>
+					<strong>Riscos de bitributa&ccedil;&atilde;o</strong> e reten&ccedil;&otilde;es indevidas;</li>
+				<li>
+					<strong>Descompasso com o cronograma</strong> de extin&ccedil;&atilde;o de PIS/COFINS (2027).</li>
+			</ul>
+			<p>
+				<strong>Recomenda&ccedil;&atilde;o Final:</strong> Contribuintes e PSPs devem <strong>aguardar a publica&ccedil;&atilde;o do ato conjunto</strong> antes de implementar o procedimento simplificado em ambiente de produ&ccedil;&atilde;o. Enquanto isso, devem:</p>
+			<ul>
+				<li>
+					Preparar infraestrutura t&eacute;cnica de concilia&ccedil;&atilde;o;</li>
+				<li>
+					Revisar contratos e termos de uso;</li>
+				<li>
+					Constituir reservas financeiras para absorver impactos;</li>
+				<li>
+					Acompanhar publica&ccedil;&otilde;es oficiais e participar de consultas p&uacute;blicas.</li>
+			</ul>
+			<p>
+				A regulamenta&ccedil;&atilde;o do procedimento simplificado &eacute; <strong>condi&ccedil;&atilde;o sine qua non</strong> para a viabilidade operacional do Split Payment em opera&ccedil;&otilde;es B2C, especialmente no varejo e em servi&ccedil;os de alta volumetria.</p>
+			<hr />
+			<h2>
+				9. sites externos:</h2>
+			<ul>
+				<li class="footer">
+					Nota Fiscal Eletronica:&nbsp;<a href="https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus=">https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus=</a></li>
+				<li class="footer">
+					Tributos sobre Bens e Consumo:&nbsp;https://consumo.tributos.gov.br/</li>
+				<li class="footer">
+					Piloto CBS:&nbsp;https://piloto-cbs.tributos.gov.br/</li>
+				<li class="footer">
+					Comiter Gestor IBS:&nbsp;https://www.cgibs.gov.br/resolucoes</li>
+			</ul>
+		</div>
+
+
+
+
+</div>
+
+{% endblock titudos %}

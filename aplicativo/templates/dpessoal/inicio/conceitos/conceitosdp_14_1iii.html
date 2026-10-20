@@ -1,0 +1,1164 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			INSS Patronal: Composi&ccedil;&atilde;o, CPP, RAT/FAP, FPAS, Regimes Tribut&aacute;rios&nbsp;</h1>
+		<h2>
+			1CPP</h2>
+		<h2>
+			2 RAT E FAP</h2>
+		<h3>
+			2.1 Impacto Econ&ocirc;mico</h3>
+		<p>
+			O FAP transfere para o empregador parte do custo dos acidentes de trabalho. Se a empresa gasta pouco em preven&ccedil;&atilde;o, pagar&aacute; muito em tributos. Se investe em SST, ser&aacute; recompensada com redu&ccedil;&atilde;o tribut&aacute;ria.</p>
+		<div>
+			<strong>Tabela de Impacto do FAP</strong></div>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						FAP</th>
+					<th>
+						Classifica&ccedil;&atilde;o</th>
+					<th>
+						Impacto no RAT (ex: RAT base 2%)</th>
+					<th>
+						RAT Ajustado</th>
+					<th>
+						Interpreta&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>0,5000</strong></td>
+					<td>
+						B&ocirc;nus M&aacute;ximo</td>
+					<td>
+						2% &times; <span style="color: rgb(255, 0, 0);">0,5</span></td>
+					<td>
+						1,0%</td>
+					<td>
+						Empresa excelente em SST</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>0,7500</strong></td>
+					<td>
+						B&ocirc;nus Moderado</td>
+					<td>
+						2% &times; 0,75</td>
+					<td>
+						1,5%</td>
+					<td>
+						Empresa acima da m&eacute;dia</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>1,0000</strong></td>
+					<td>
+						Neutro (M&eacute;dia)</td>
+					<td>
+						2% &times; 1,0</td>
+					<td>
+						2,0%</td>
+					<td>
+						Empresa na m&eacute;dia do setor</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>1,2500</strong></td>
+					<td>
+						Malus Moderado</td>
+					<td>
+						2% &times; 1,25</td>
+					<td>
+						2,5%</td>
+					<td>
+						Empresa abaixo da m&eacute;dia</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>1,5000</strong></td>
+					<td>
+						Malus Alto</td>
+					<td>
+						2% &times; 1,5</td>
+					<td>
+						3,0%</td>
+					<td>
+						Empresa com muitos acidentes</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>2,0000</strong></td>
+					<td>
+						Malus M&aacute;ximo</td>
+					<td>
+						2% &times; 2,0</td>
+					<td>
+						4,0%</td>
+					<td>
+						Empresa grav&iacute;ssima em SST</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.2 Exemplo Pr&aacute;tico de Impacto Financeiro</h3>
+		<p>
+			Considere uma empresa com <strong>Folha de Pagamento mensal de R$ 500.000,00</strong> e <strong>RAT base de 3%</strong> (Grau de Risco 4 - atividade de alto risco):</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Cen&aacute;rio</th>
+					<th>
+						FAP</th>
+					<th>
+						RAT Ajustado</th>
+					<th>
+						Custo Mensal</th>
+					<th>
+						Custo Anual</th>
+					<th>
+						Varia&ccedil;&atilde;o vs. M&eacute;dia</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Empresa Excelente</strong></td>
+					<td>
+						0,5000</td>
+					<td>
+						1,5%</td>
+					<td>
+						R$ 7.500,00</td>
+					<td>
+						R$ 90.000,00</td>
+					<td>
+						<strong>-R$ 90.000,00/ano</strong></td>
+				</tr>
+				<tr>
+					<td>
+						<strong>M&eacute;dia do Setor</strong></td>
+					<td>
+						1,0000</td>
+					<td>
+						3,0%</td>
+					<td>
+						R$ 15.000,00</td>
+					<td>
+						R$ 180.000,00</td>
+					<td>
+						Refer&ecirc;ncia</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Empresa Cr&iacute;tica</strong></td>
+					<td>
+						2,0000</td>
+					<td>
+						6,0%</td>
+					<td>
+						R$ 30.000,00</td>
+					<td>
+						R$ 360.000,00</td>
+					<td>
+						<strong>+R$ 180.000,00/ano</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<strong>Impacto real:</strong> A diferen&ccedil;a entre uma empresa com FAP 0,5 e outra com FAP 2,0 &eacute; de <strong>R$ 270.000,00 por ano</strong> apenas no RAT. Esse &eacute; o argumento comercial mais poderoso para o contador vender projetos de SST para o cliente.</p>
+		<h3>
+			2.3 Calend&aacute;rio do FAP</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Per&iacute;odo</th>
+					<th>
+						Evento</th>
+					<th>
+						A&ccedil;&atilde;o do Contador / ERP</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Setembro/Outubro</strong></td>
+					<td>
+						Divulga&ccedil;&atilde;o do FAP para o ano seguinte</td>
+					<td>
+						Consultar novo FAP no site da Dataprev</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Outubro/Novembro</strong></td>
+					<td>
+						Prazo para contesta&ccedil;&atilde;o administrativa</td>
+					<td>
+						Analisar FAP; entrar com recurso se houver erro</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Dezembro</strong></td>
+					<td>
+						Publica&ccedil;&atilde;o das decis&otilde;es dos recursos</td>
+					<td>
+						Atualizar FAP no ERP com o valor definitivo</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>1&ordm; de Janeiro</strong></td>
+					<td>
+						In&iacute;cio da vig&ecirc;ncia do novo FAP</td>
+					<td>
+						Processar folha de janeiro com o novo FAP</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			2.3.1 Bienio de Refer&ecirc;ncia</h3>
+		<p>
+			O FAP divulgado em <strong>outubro de 2025</strong> (vig&ecirc;ncia em 2026) &eacute; calculado com base nos acidentes registrados nos anos de <strong>2023 e 2024</strong>. Ou seja, h&aacute; um &quot;delay&quot; de 2 anos entre o acidente e seu impacto no FAP.</p>
+		<h3>
+			2.4 Acesso e Consulta do FAP</h3>
+		<p>
+			A consulta &eacute; realizada exclusivamente pelo portal da Dataprev:</p>
+		<ul>
+			<li>
+				<strong>URL:</strong> <code>https://fap.dataprev.gov.br/</code></li>
+			<li>
+				<strong>Autentica&ccedil;&atilde;o:</strong> gov.br (CPF do respons&aacute;vel ou Certificado Digital e-CNPJ)</li>
+		</ul>
+		<div>
+			<strong>Passo a Passo da Consulta</strong></div>
+		<ol>
+			<li>
+				Acessar o portal <code>fap.dataprev.gov.br</code></li>
+			<li>
+				Clicar em &quot;Entrar com gov.br&quot;</li>
+			<li>
+				Autenticar com CPF ou Certificado Digital</li>
+			<li>
+				Selecionar &quot;Consulta do FAP&quot;</li>
+			<li>
+				Informar: Vig&ecirc;ncia (ano), CNPJ Raiz e Estabelecimento</li>
+			<li>
+				Visualizar o FAP vigente e o hist&oacute;rico</li>
+			<li>
+				Baixar o PDF com o <strong>Mem&oacute;ria de C&aacute;lculo</strong> (detalhamento de F, G e C)</li>
+			<li>
+				(Opcional) Iniciar processo de contesta&ccedil;&atilde;o eletr&ocirc;nica</li>
+		</ol>
+		<div>
+			<strong>Informa&ccedil;&otilde;es do PDF de Consulta</strong></div>
+		<p>
+			O PDF emitido pela Dataprev cont&eacute;m informa&ccedil;&otilde;es preciosas para o contador:</p>
+		<ul>
+			<li>
+				<strong>FAP Vigente:</strong> Valor atual (ex: 1,2345)</li>
+			<li>
+				<strong>FAP Anterior:</strong> Valor do ano anterior</li>
+			<li>
+				<strong>Indicador de Frequ&ecirc;ncia (F):</strong> Valor e posi&ccedil;&atilde;o no ranking</li>
+			<li>
+				<strong>Indicador de Gravidade (G):</strong> Valor e posi&ccedil;&atilde;o no ranking</li>
+			<li>
+				<strong>Indicador de Custo (C):</strong> Valor e posi&ccedil;&atilde;o no ranking</li>
+			<li>
+				<strong>Lista de CATs consideradas:</strong> N&uacute;mero do benef&iacute;cio, data, CID</li>
+		</ul>
+		<h3>
+			2.3 Integra&ccedil;&atilde;o com o eSocial</h3>
+		<h3>
+			2.3.1 Onde o FAP &eacute; Informado</h3>
+		<p>
+			O FAP deve ser informado no eSocial no evento <strong>S-1005 (Tabela de Estabelecimentos, Obras ou Unidades de &Oacute;rg&atilde;os P&uacute;blicos)</strong>. Cada estabelecimento (CNPJ completo) possui seu pr&oacute;prio FAP.</p>
+		<h3>
+			2.3.2 Campos do Evento S-1005</h3>
+		<p>
+			<strong>Indicativo de suspens&atilde;o de exig&ecirc;ncia do RAT (processo administrativo/judicial)</strong></p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Campo eSocial</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Exemplo</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>aliqRat</strong></td>
+					<td>
+						Al&iacute;quota do RAT (1, 2 ou 3)</td>
+					<td>
+						2 (para GR 3)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>fap</strong></td>
+					<td>
+						Fator Acident&aacute;rio de Preven&ccedil;&atilde;o</td>
+					<td>
+						0,8765</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>aliqRatAjust</strong></td>
+					<td>
+						RAT ajustado (calculado)</td>
+					<td>
+						1,7530 (2 &times; 0,8765)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>procAdmJudRat</strong></td>
+					<td>
+						1 (suspenso por processo administrativo)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>procAdmJudFap</strong></td>
+					<td>
+						Indicativo de suspens&atilde;o de exig&ecirc;ncia do FAP</td>
+					<td>
+						2 (suspenso por processo judicial)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			<strong>2.3.3 Fluxo de Transmiss&atilde;o</strong></h3>
+		<ol>
+			<li>
+				Contador consulta o FAP no portal da Dataprev</li>
+			<li>
+				Cadastra/atualiza o FAP no ERP para o estabelecimento</li>
+			<li>
+				ERP gera o evento S-1005 com o FAP vigente</li>
+			<li>
+				Transmite ao eSocial (valida&ccedil;&atilde;o de consist&ecirc;ncia)</li>
+			<li>
+				No fechamento da folha (S-1200/S-1299), o eSocial cruza o FAP do S-1005 com a folha</li>
+			<li>
+				A DCTFWeb &eacute; gerada com o RAT j&aacute; ajustado pelo FAP</li>
+		</ol>
+		<h3>
+			<strong>2.4 Contesta&ccedil;&atilde;o Administrativa do FAP</strong></h3>
+		<h4>
+			<strong>2.4.1 Quando Contestar?</strong></h4>
+		<p>
+			A empresa pode contestar o FAP quando identificar erros materiais no c&aacute;lculo da Dataprev:</p>
+		<ul>
+			<li>
+				CATs indevidas: Acidentes que n&atilde;o pertencem &agrave;quele CNPJ (ex: erro de digita&ccedil;&atilde;o do INSS)</li>
+			<li>
+				Benef&iacute;cios n&atilde;o acident&aacute;rios: Aux&iacute;lios-doen&ccedil;a comuns (B31) computados como acident&aacute;rios (B91)</li>
+			<li>
+				CNAE incorreto: Empresa ranqueada em CNAE errado</li>
+			<li>
+				Duplicidade: Mesmo acidente computado duas vezes</li>
+			<li>
+				Falta de v&iacute;nculo: Trabalhador acidentado sem v&iacute;nculo ativo no CNIS</li>
+		</ul>
+		<h4>
+			<strong>2.4.2</strong><strong>&nbsp;Prazo e Procedimento</strong></h4>
+		<ul>
+			<li>
+				Prazo: At&eacute; 30 dias ap&oacute;s a divulga&ccedil;&atilde;o do FAP (geralmente at&eacute; meados de novembro)</li>
+			<li>
+				Meio: Eletr&ocirc;nico, via portal da Dataprev (e-Contencioso)</li>
+			<li>
+				Documenta&ccedil;&atilde;o: Formul&aacute;rio pr&oacute;prio + provas (PPRA, PCMSO, CATs originais, recibos)</li>
+			<li>
+				Decis&atilde;o: Publicada at&eacute; dezembro; se favor&aacute;vel, o FAP &eacute; retificado</li>
+		</ul>
+		<h4>
+			<strong>2.4.3</strong><strong>&nbsp;Efeitos da Contesta&ccedil;&atilde;o</strong></h4>
+		<ul>
+			<li>
+				Se deferida: Novo FAP &eacute; aplicado retroativamente a janeiro do ano-calend&aacute;rio</li>
+			<li>
+				Se indeferida: Mant&eacute;m-se o FAP original; empresa pode recorrer ao Conselho de Recursos da Previd&ecirc;ncia (CRPS) ou ao Judici&aacute;rio</li>
+			<li>
+				Com efeito suspensivo: Se a empresa obtiver liminar judicial, pode recolher com FAP = 1,0 at&eacute; decis&atilde;o final</li>
+		</ul>
+		<h3>
+			2.5 Integra&ccedil;&atilde;o com o eSocial</h3>
+		<p>
+			O FAP deve ser informado no eSocial no evento <strong>S-1005 (Tabela de Estabelecimentos, Obras ou Unidades de &Oacute;rg&atilde;os P&uacute;blicos)</strong>. Cada estabelecimento (CNPJ completo) possui seu pr&oacute;prio FAP.</p>
+		<h3>
+			2.5.1 Campos do Evento S-1005</h3>
+		<p>
+			<strong>Indicativo de suspens&atilde;o de exig&ecirc;ncia do RAT (processo administrativo/judicial)</strong></p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Campo eSocial</th>
+					<th>
+						Descri&ccedil;&atilde;o</th>
+					<th>
+						Exemplo</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>aliqRat</strong></td>
+					<td>
+						Al&iacute;quota do RAT (1, 2 ou 3)</td>
+					<td>
+						2 (para GR 3)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>fap</strong></td>
+					<td>
+						Fator Acident&aacute;rio de Preven&ccedil;&atilde;o</td>
+					<td>
+						0,8765</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>aliqRatAjust</strong></td>
+					<td>
+						RAT ajustado (calculado)</td>
+					<td>
+						1,7530 (2 &times; 0,8765)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>procAdmJudRat</strong></td>
+					<td>
+						1 (suspenso por processo administrativo)</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>procAdmJudFap</strong></td>
+					<td>
+						Indicativo de suspens&atilde;o de exig&ecirc;ncia do FAP</td>
+					<td>
+						2 (suspenso por processo judicial)</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			<strong>2.5.2 Fluxo de Transmiss&atilde;o</strong></h3>
+		<ol>
+			<li>
+				Contador consulta o FAP no portal da Dataprev</li>
+			<li>
+				Cadastra/atualiza o FAP no ERP para o estabelecimento</li>
+			<li>
+				ERP gera o evento S-1005 com o FAP vigente</li>
+			<li>
+				Transmite ao eSocial (valida&ccedil;&atilde;o de consist&ecirc;ncia)</li>
+			<li>
+				No fechamento da folha (S-1200/S-1299), o eSocial cruza o FAP do S-1005 com a folha</li>
+			<li>
+				A DCTFWeb &eacute; gerada com o RAT j&aacute; ajustado pelo FAP</li>
+		</ol>
+		<h2>
+			&nbsp;</h2>
+		<h2>
+			3 FPAS</h2>
+		<table border="1" cellpadding="6" cellspacing="0">
+			<thead>
+				<tr>
+					<th>
+						Setor de Atividade</th>
+					<th>
+						C&oacute;digo FPAS</th>
+					<th>
+						Al&iacute;quota Terceiros</th>
+					<th>
+						Entidades Destinat&aacute;rias</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Ind&uacute;stria em Geral</td>
+					<td>
+						<strong>507</strong></td>
+					<td>
+						5,8%</td>
+					<td>
+						SESI (1,5%), SENAI (1%), INCRA (0,2%), Sal&aacute;rio-Educa&ccedil;&atilde;o (2,5%), SEBRAE (0,6%)</td>
+				</tr>
+				<tr>
+					<td>
+						Com&eacute;rcio e Servi&ccedil;os em Geral</td>
+					<td>
+						<strong>515</strong></td>
+					<td>
+						5,8%</td>
+					<td>
+						SESC (1,5%), SENAC (1%), INCRA (0,2%), Sal&aacute;rio-Educa&ccedil;&atilde;o (2,5%), SEBRAE (0,6%)</td>
+				</tr>
+				<tr>
+					<td>
+						Transporte Rodovi&aacute;rio de Cargas</td>
+					<td>
+						<strong>612</strong></td>
+					<td>
+						5,8%</td>
+					<td>
+						SEST (1,5%), SENAT (1%), INCRA (0,2%), Sal&aacute;rio-Educa&ccedil;&atilde;o (2,5%), SEBRAE (0,6%)</td>
+				</tr>
+				<tr>
+					<td>
+						Agroind&uacute;stria (Folha Rural)</td>
+					<td>
+						<strong>604</strong></td>
+					<td>
+						2,7%</td>
+					<td>
+						SENAR (2,5%), INCRA (0,2%)</td>
+				</tr>
+				<tr>
+					<td>
+						Agroind&uacute;stria (Folha Industrial Rural)</td>
+					<td>
+						<strong>833</strong></td>
+					<td>
+						5,8%</td>
+					<td>
+						SESI, SENAI, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, SEBRAE</td>
+				</tr>
+				<tr>
+					<td>
+						Produtor Rural PF (Receita Bruta)</td>
+					<td>
+						<strong>744</strong></td>
+					<td>
+						0,25%</td>
+					<td>
+						INCRA (0,25%)</td>
+				</tr>
+				<tr>
+					<td>
+						Simples Nacional - Anexo I (Com&eacute;rcio)</td>
+					<td>
+						<strong>582</strong></td>
+					<td>
+						Incluso no DAS</td>
+					<td>
+						SESC, SENAC, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, SEBRAE</td>
+				</tr>
+				<tr>
+					<td>
+						Simples Nacional - Anexo II (Ind&uacute;stria)</td>
+					<td>
+						<strong>589</strong></td>
+					<td>
+						Incluso no DAS</td>
+					<td>
+						SESI, SENAI, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, SEBRAE</td>
+				</tr>
+				<tr>
+					<td>
+						Simples Nacional - Anexo III (Servi&ccedil;os)</td>
+					<td>
+						<strong>596</strong></td>
+					<td>
+						Incluso no DAS</td>
+					<td>
+						SESC, SENAC, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, SEBRAE</td>
+				</tr>
+				<tr>
+					<td>
+						Simples Nacional - Anexo V (Servi&ccedil;os)</td>
+					<td>
+						<strong>604</strong></td>
+					<td>
+						Incluso no DAS</td>
+					<td>
+						SESC, SENAC, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, SEBRAE</td>
+				</tr>
+				<tr>
+					<td>
+						Empregador Dom&eacute;stico</td>
+					<td>
+						<strong>688</strong></td>
+					<td>
+						N&atilde;o Incide</td>
+					<td>
+						N&atilde;o aplic&aacute;vel</td>
+				</tr>
+				<tr>
+					<td>
+						Entidades Educacionais / Culturais</td>
+					<td>
+						<strong>647 / 779</strong></td>
+					<td>
+						4,5% ou isento</td>
+					<td>
+						SESC, SENAC, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, SEBRAE</td>
+				</tr>
+				<tr>
+					<td>
+						Entidades de Assist&ecirc;ncia Social</td>
+					<td>
+						<strong>888</strong></td>
+					<td>
+						Isento ou parcial</td>
+					<td>
+						Conforme imunidade</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			&nbsp;</h3>
+		<h2>
+			4 Integra&ccedil;&atilde;o com eSocial e DCTFWeb</h2>
+		<div>
+			<strong>Eventos do eSocial</strong></div>
+		<ul>
+			<li>
+				<strong>S-1000 (Informa&ccedil;&otilde;es do Empregador):</strong> Deve informar o c&oacute;digo FPAS da empresa.</li>
+			<li>
+				<strong>S-1005 (Tabela de Estabelecimentos):</strong> Cada filial deve ter seu FPAS e indica&ccedil;&otilde;es de suspens&atilde;o de exig&ecirc;ncia (se houver processo judicial).</li>
+			<li>
+				<strong>S-1280 (Informa&ccedil;&otilde;es sobre Contribui&ccedil;&atilde;o Previdenci&aacute;ria Substitu&iacute;da / Terceiros):</strong> Detalha as bases de c&aacute;lculo e os valores apurados para cada entidade.</li>
+		</ul>
+		<div>
+			<strong>Apura&ccedil;&atilde;o na DCTFWeb</strong></div>
+		<p>
+			Ap&oacute;s o fechamento da folha no eSocial, os valores dos Terceiros s&atilde;o consolidados na DCTFWeb. O sistema da RFB j&aacute; separa automaticamente os cr&eacute;ditos por entidade (ex: quanto vai para o SESI, quanto vai para o SENAI), gerando um &uacute;nico DARF com m&uacute;ltiplas receitas ou DARFs segregados, dependendo da configura&ccedil;&atilde;o.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Ponto de Verifica&ccedil;&atilde;o</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva no Sistema</th>
+					<th>
+						Risco de N&atilde;o Conformidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>FPAS incorreto para o CNAE</strong></td>
+					<td>
+						Implementar tabela de depara <code>CNAE &rarr; FPAS</code> baseada na IN RFB 2.110/2022. Bloquear cadastro manual sem valida&ccedil;&atilde;o.</td>
+					<td>
+						Recolher para a entidade errada (ex: SENAI no lugar do SENAC); autua&ccedil;&atilde;o por sonega&ccedil;&atilde;o da entidade correta.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Simples Nacional Anexo IV recolhendo 0%</strong></td>
+					<td>
+						Trava: Se Simples + Anexo IV, o motor de terceiros deve calcular os 5,8% normalmente.</td>
+					<td>
+						Omiss&atilde;o de receita; autua&ccedil;&atilde;o pesada da RFB.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Conv&ecirc;nio Sistema S n&atilde;o aplicado</strong></td>
+					<td>
+						Campo <code>possui_convenio_sistema_s</code> no cadastro. Se True, reduzir al&iacute;quota do SENAI/SENAC em 50%.</td>
+					<td>
+						Preju&iacute;zo financeiro ao cliente (pagar 5,8% quando poderia pagar 5,3%).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Entidade Imune (CEBAS) pagando Terceiros</strong></td>
+					<td>
+						Flag <code>eh_entidade_beneficente</code> no cadastro. Zerar al&iacute;quotas de terceiros.</td>
+					<td>
+						Recolhimento indebito (dif&iacute;cil de recuperar via compensa&ccedil;&atilde;o).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Sal&aacute;rio-Educa&ccedil;&atilde;o cobrado de empresa sem empregados</strong></td>
+					<td>
+						Validar: Se a empresa n&atilde;o possui empregados (apenas s&oacute;cios pr&oacute;-labore), o Sal&aacute;rio-Educa&ccedil;&atilde;o n&atilde;o incide sobre o pr&oacute;-labore.</td>
+					<td>
+						Recolhimento indevido.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Base de c&aacute;lculo dos Terceiros errada</strong></td>
+					<td>
+						Os terceiros incidem sobre a <strong>mesma base da CPP</strong> (folha bruta, sem limite de teto). Validar base na DCTFWeb.</td>
+					<td>
+						Recolhimento a menor; multa de 75% a 150%.</td>
+				</tr>
+			</tbody>
+		</table>
+
+
+
+
+		<h1>
+			RELAT&Oacute;RIO T&Eacute;CNICO: IMPACTO DA ALTERA&Ccedil;&Atilde;O DE CNAE PREPONDERANTE POR CONTRATA&Ccedil;&Atilde;O</h1>
+		<h2>
+			1. OBJETIVO E PREMISSAS DA SIMULA&Ccedil;&Atilde;O</h2>
+		<p>
+			Este relat&oacute;rio demonstra o impacto financeiro, tribut&aacute;rio e operacional decorrente da contrata&ccedil;&atilde;o de novos empregados que <strong>altera a atividade econ&ocirc;mica preponderante</strong> de um estabelecimento, modificando consequentemente a al&iacute;quota do RAT (Risco Ambiental do Trabalho) e o custo final da folha de pagamento.</p>
+		<h3>
+			1.1. Quadro de CNAEs e Al&iacute;quotas Hipot&eacute;ticas</h3>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						CNAE</th>
+					<th>
+						Descri&ccedil;&atilde;o da Atividade</th>
+					<th>
+						Grau de Risco (RAT B&aacute;sico)</th>
+				</tr>
+				<tr>
+					<td>
+						CNAE A</td>
+					<td>
+						Servi&ccedil;os administrativos</td>
+					<td>
+						1%</td>
+				</tr>
+				<tr>
+					<td>
+						CNAE B</td>
+					<td>
+						Com&eacute;rcio de mercadorias</td>
+					<td>
+						2%</td>
+				</tr>
+				<tr>
+					<td>
+						CNAE C</td>
+					<td>
+						Atividade operacional de maior risco</td>
+					<td>
+						3%</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. CEN&Aacute;RIO 1: SITUA&Ccedil;&Atilde;O ANTERIOR (BASE DE COMPARA&Ccedil;&Atilde;O)</h2>
+		<p>
+			<strong>Estabelecimento 1: Matriz (CNPJ 12.345.678/0001-90)</strong></p>
+		<ul>
+			<li>
+				<strong>Distribui&ccedil;&atilde;o de Empregados:</strong> CNAE A (12), CNAE B (5), CNAE C (3). Total: 20 empregados.</li>
+			<li>
+				<strong>Atividade Preponderante:</strong> CNAE A (maior n&uacute;mero de empregados).</li>
+			<li>
+				<strong>RAT B&aacute;sico Aplicado:</strong> 1%</li>
+			<li>
+				<strong>FAP:</strong> 0,8000</li>
+			<li>
+				<strong>RAT Ajustado:</strong> 1% &times; 0,8000 = <strong>0,80%</strong></li>
+			<li>
+				<strong>Folha de Pagamento (Base):</strong> R$ 80.000,00</li>
+		</ul>
+		<h2>
+			3. CEN&Aacute;RIO 2: SITUA&Ccedil;&Atilde;O ATUAL (AP&Oacute;S CONTRATA&Ccedil;&Atilde;O)</h2>
+		<p>
+			<strong>Estabelecimento 1: Matriz (CNPJ 12.345.678/0001-90)</strong></p>
+		<ul>
+			<li>
+				<strong>Fato Gerador:</strong> Contrata&ccedil;&atilde;o de 10 novos empregados alocados na atividade de maior risco.</li>
+			<li>
+				<strong>Nova Distribui&ccedil;&atilde;o de Empregados:</strong> CNAE A (12), CNAE B (5), <strong>CNAE C (13)</strong>. Total: 30 empregados.</li>
+			<li>
+				<strong>Nova Atividade Preponderante:</strong> <strong>CNAE C</strong> (13 empregados &gt; 12 empregados do CNAE A).</li>
+			<li>
+				<strong>Novo RAT B&aacute;sico Aplicado:</strong> <strong>3%</strong> (Mudan&ccedil;a de 1% para 3%).</li>
+			<li>
+				<strong>FAP:</strong> 0,8000 (Mantido para isolar o impacto da mudan&ccedil;a do RAT b&aacute;sico).</li>
+			<li>
+				<strong>Novo RAT Ajustado:</strong> 3% &times; 0,8000 = <strong>2,40%</strong>.</li>
+			<li>
+				<strong>Nova Folha de Pagamento (Base):</strong> R$ 120.000,00 (Aumento proporcional &agrave; contrata&ccedil;&atilde;o de 10 funcion&aacute;rios).</li>
+		</ul>
+		<p>
+			<strong>Estabelecimento 2: Filial (CNPJ 12.345.678/0002-70) - SEM ALTERA&Ccedil;&Atilde;O</strong></p>
+		<ul>
+			<li>
+				<strong>Distribui&ccedil;&atilde;o de Empregados:</strong> CNAE A (2), CNAE B (8), CNAE C (4). Total: 14 empregados.</li>
+			<li>
+				<strong>Atividade Preponderante:</strong> CNAE B.</li>
+			<li>
+				<strong>RAT Ajustado:</strong> 2% &times; 1,2500 (FAP) = <strong>2,50%</strong>.</li>
+			<li>
+				<strong>Folha de Pagamento (Base):</strong> R$ 50.000,00.</li>
+		</ul>
+		<h2>
+			4. C&Aacute;LCULO DETALHADO DA CARGA PATRONAL (CEN&Aacute;RIO 2)</h2>
+		<h3>
+			4.1. Apura&ccedil;&atilde;o: Matriz (Com CNAE Preponderante Alterado)</h3>
+		<p>
+			Base de C&aacute;lculo: R$ 120.000,00 | FPAS: 515</p>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						Componente</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Valor (R$)</th>
+					<th>
+						C&oacute;d. Receita DCTFWeb</th>
+				</tr>
+				<tr>
+					<td>
+						CPP (Cota Patronal)</td>
+					<td>
+						20,00%</td>
+					<td>
+						120.000,00 &times; 20%</td>
+					<td>
+						24.000,00</td>
+					<td>
+						1423</td>
+				</tr>
+				<tr>
+					<td>
+						RAT / FAP (GILRAT)</td>
+					<td>
+						<strong>2,40%</strong></td>
+					<td>
+						120.000,00 &times; 2,40%</td>
+					<td>
+						<strong>2.880,00</strong></td>
+					<td>
+						1424</td>
+				</tr>
+				<tr>
+					<td>
+						Terceiros (Sistema S)</td>
+					<td>
+						5,80%</td>
+					<td>
+						120.000,00 &times; 5,80%</td>
+					<td>
+						6.960,00</td>
+					<td>
+						1425</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>TOTAL DO ESTABELECIMENTO</strong></td>
+					<td>
+						<strong>28,20%</strong></td>
+					<td>
+						Soma das linhas acima</td>
+					<td>
+						<strong>33.840,00</strong></td>
+					<td>
+						-</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.2. Apura&ccedil;&atilde;o: Filial (Sem Altera&ccedil;&atilde;o)</h3>
+		<p>
+			Base de C&aacute;lculo: R$ 50.000,00 | FPAS: 515</p>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						Componente</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Valor (R$)</th>
+					<th>
+						C&oacute;d. Receita DCTFWeb</th>
+				</tr>
+				<tr>
+					<td>
+						CPP (Cota Patronal)</td>
+					<td>
+						20,00%</td>
+					<td>
+						50.000,00 &times; 20%</td>
+					<td>
+						10.000,00</td>
+					<td>
+						1423</td>
+				</tr>
+				<tr>
+					<td>
+						RAT / FAP (GILRAT)</td>
+					<td>
+						2,50%</td>
+					<td>
+						50.000,00 &times; 2,50%</td>
+					<td>
+						1.250,00</td>
+					<td>
+						1424</td>
+				</tr>
+				<tr>
+					<td>
+						Terceiros (Sistema S)</td>
+					<td>
+						5,80%</td>
+					<td>
+						50.000,00 &times; 5,80%</td>
+					<td>
+						2.900,00</td>
+					<td>
+						1425</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>TOTAL DO ESTABELECIMENTO</strong></td>
+					<td>
+						<strong>28,30%</strong></td>
+					<td>
+						Soma das linhas acima</td>
+					<td>
+						<strong>14.150,00</strong></td>
+					<td>
+						-</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. DEMONSTRATIVO DO DARF GERADO (CEN&Aacute;RIO 2)</h2>
+		<h3>
+			5.1. DARF da Matriz (CNPJ 12.345.678/0001-90)</h3>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						Campo do DARF</th>
+					<th>
+						Dado Preenchido</th>
+				</tr>
+				<tr>
+					<td>
+						CNPJ do Respons&aacute;vel</td>
+					<td>
+						12.345.678/0001-90</td>
+				</tr>
+				<tr>
+					<td>
+						C&oacute;digo de Pagamento (FPAS)</td>
+					<td>
+						515</td>
+				</tr>
+				<tr>
+					<td>
+						Per&iacute;odo de Apura&ccedil;&atilde;o</td>
+					<td>
+						11/2026</td>
+				</tr>
+				<tr>
+					<td>
+						Valor Principal (CPP 20% - C&oacute;d. 1423)</td>
+					<td>
+						R$ 24.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						Valor Principal (RAT/FAP - C&oacute;d. 1424)</td>
+					<td>
+						R$ 2.880,00</td>
+				</tr>
+				<tr>
+					<td>
+						Valor Principal (Terceiros - C&oacute;d. 1425)</td>
+					<td>
+						R$ 6.960,00</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>VALOR TOTAL DO DARF</strong></td>
+					<td>
+						<strong>R$ 33.840,00</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. AN&Aacute;LISE DE IMPACTO FINANCEIRO E DE RISCO (CEN&Aacute;RIO 1 vs. CEN&Aacute;RIO 2)</h2>
+		<p>
+			Abaixo, a compara&ccedil;&atilde;o direta que evidencia o &quot;custo invis&iacute;vel&quot; da mudan&ccedil;a de enquadramento:</p>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						Indicador</th>
+					<th>
+						Cen&aacute;rio 1 (Antes)</th>
+					<th>
+						Cen&aacute;rio 2 (Depois)</th>
+					<th>
+						Varia&ccedil;&atilde;o / Impacto</th>
+				</tr>
+				<tr>
+					<td>
+						Total de Empregados</td>
+					<td>
+						20</td>
+					<td>
+						30</td>
+					<td>
+						+ 10 empregados</td>
+				</tr>
+				<tr>
+					<td>
+						CNAE Preponderante</td>
+					<td>
+						CNAE A (RAT 1%)</td>
+					<td>
+						<strong>CNAE C (RAT 3%)</strong></td>
+					<td>
+						<strong>Mudan&ccedil;a de Faixa de Risco</strong></td>
+				</tr>
+				<tr>
+					<td>
+						RAT Ajustado (com FAP 0,8)</td>
+					<td>
+						0,80%</td>
+					<td>
+						<strong>2,40%</strong></td>
+					<td>
+						<strong>Aumento de 200% na al&iacute;quota do RAT</strong></td>
+				</tr>
+				<tr>
+					<td>
+						Base de C&aacute;lculo (Folha)</td>
+					<td>
+						R$ 80.000,00</td>
+					<td>
+						R$ 120.000,00</td>
+					<td>
+						+ R$ 40.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						Al&iacute;quota Efetiva Total</td>
+					<td>
+						26,60%</td>
+					<td>
+						<strong>28,20%</strong></td>
+					<td>
+						<strong>+ 1,60 p.p. de custo sobre a folha</strong></td>
+				</tr>
+				<tr>
+					<td>
+						Valor Total do DARF</td>
+					<td>
+						R$ 21.280,00</td>
+					<td>
+						R$ 33.840,00</td>
+					<td>
+						+ R$ 12.560,00</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<strong>Decomposi&ccedil;&atilde;o do Aumento de Custo (R$ 12.560,00):</strong></p>
+		<ol>
+			<li>
+				<strong>Aumento por volume de folha (20% + 5,8% = 25,8% sobre R$ 40k):</strong> R$ 10.320,00</li>
+			<li>
+				<strong>Aumento por mudan&ccedil;a de al&iacute;quota do RAT (de 0,80% para 2,40% = 1,60% sobre a nova base de R$ 120k):</strong> R$ 1.920,00</li>
+			<li>
+				<strong>Aumento por mudan&ccedil;a de al&iacute;quota do RAT sobre a base antiga (1,60% sobre R$ 80k):</strong> R$ 1.280,00</li>
+			<li>
+				<em>Nota: O impacto puro da mudan&ccedil;a de enquadramento (sem contar o custo dos novos sal&aacute;rios) &eacute; de R$ 1.280,00/m&ecirc;s, ou R$ 15.360,00/ano, apenas pelo salto do RAT de 1% para 3%.</em></li>
+		</ol>
+		<h2>
+			7. FLUXO DE DADOS E A&Ccedil;&Otilde;ES NO ECOSISTEMA eSocial</h2>
+		<p>
+			Para que o c&aacute;lculo do Cen&aacute;rio 2 seja validado pelo eSocial e gere a DCTFWeb corretamente, as seguintes a&ccedil;&otilde;es sist&ecirc;micas s&atilde;o obrigat&oacute;rias:</p>
+		<ol>
+			<li>
+				<strong>Evento S-1020 (Lota&ccedil;&otilde;es Tribut&aacute;rias):</strong> As novas contrata&ccedil;&otilde;es devem ser vinculadas &agrave; lota&ccedil;&atilde;o tribut&aacute;ria correspondente ao <strong>CNAE C</strong>. O sistema do eSocial consolida automaticamente a quantidade de v&iacute;nculos por lota&ccedil;&atilde;o para definir a preponder&acirc;ncia por estabelecimento.</li>
+			<li>
+				<strong>Evento S-1200 (Remunera&ccedil;&atilde;o):</strong> As remunera&ccedil;&otilde;es dos 10 novos empregados devem ser informadas sob a <code>ideEstabLot</code> do CNAE C.</li>
+			<li>
+				<strong>Evento S-5012 (Retorno do Processamento):</strong> Ao fechar a folha (S-1299), o S-5012 ir&aacute; ler a distribui&ccedil;&atilde;o dos v&iacute;nculos. Ao identificar que a lota&ccedil;&atilde;o do CNAE C possui 13 v&iacute;nculos (maior que os 12 do CNAE A), o sistema aplicar&aacute; automaticamente a al&iacute;quota RAT de 3% (ajustada pelo FAP de 0,8000 = 2,40%) sobre <strong>toda a base de c&aacute;lculo do estabelecimento</strong>, e n&atilde;o apenas sobre a lota&ccedil;&atilde;o do CNAE C.</li>
+		</ol>
+		<h2>
+			8. RISCOS TRABALHISTAS, PREVIDENCI&Aacute;RIOS E DE COMPLIANCE</h2>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						Risco Identificado</th>
+					<th>
+						Impacto</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva / Mitiga&ccedil;&atilde;o</th>
+				</tr>
+				<tr>
+					<td>
+						<strong>Erro de Aloca&ccedil;&atilde;o de Lota&ccedil;&atilde;o</strong></td>
+					<td>
+						Se os 10 novos empregados forem alocados erroneamente no CNAE A, a empresa pagar&aacute; RAT a menor (0,80% em vez de 2,40%), gerando passivo tribut&aacute;rio com multa de 100% a 300% em fiscaliza&ccedil;&atilde;o.</td>
+					<td>
+						Auditar o evento S-1200 garantindo que o <code>codLotacao</code> corresponda &agrave; atividade real exercida pelo empregado.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Desconhecimento do Custo Marginal</strong></td>
+					<td>
+						O RH/Financeiro aprova a contrata&ccedil;&atilde;o considerando apenas o sal&aacute;rio, ignorando que a mudan&ccedil;a de preponder&acirc;ncia eleva o custo de <strong>toda a folha</strong> da matriz em 1,60 p.p.</td>
+					<td>
+						Implementar simulador de custo de contrata&ccedil;&atilde;o que considere o &quot;gatilho&quot; de mudan&ccedil;a de CNAE preponderante.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Contesta&ccedil;&atilde;o do FAP</strong></td>
+					<td>
+						Com a mudan&ccedil;a para uma atividade de maior risco, o FAP de 0,8000 pode ser revisto pelo governo no pr&oacute;ximo ciclo, piorando ainda mais o cen&aacute;rio.</td>
+					<td>
+						Investir imediatamente em programas de preven&ccedil;&atilde;o de acidentes (PPRA/PGR, SIPAT) para melhorar os &iacute;ndices de frequ&ecirc;ncia e gravidade e manter ou reduzir o FAP no pr&oacute;ximo ciclo.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			9. CONCLUS&Atilde;O T&Eacute;CNICA</h2>
+		<p>
+			A simula&ccedil;&atilde;o comprova que a defini&ccedil;&atilde;o da atividade preponderante &eacute; <strong>din&acirc;mica</strong> e sens&iacute;vel a movimentos de headcount. A contrata&ccedil;&atilde;o de 10 empregados no CNAE C n&atilde;o apenas adicionou o custo direto de seus sal&aacute;rios, mas <strong>reclassificou todo o estabelecimento</strong> para uma faixa de risco superior (de 1% para 3% de RAT b&aacute;sico).</p>
+		<p>
+			Isso resultou em um aumento da al&iacute;quota efetiva total de 26,60% para 28,20%. A gest&atilde;o estrat&eacute;gica de Departamento Pessoal deve monitorar constantemente a propor&ccedil;&atilde;o de empregados por lota&ccedil;&atilde;o tribut&aacute;ria para antecipar esses &quot;gatilhos&quot; de custo e permitir que a administra&ccedil;&atilde;o tome decis&otilde;es informadas sobre a viabilidade econ&ocirc;mica da expans&atilde;o de determinadas &aacute;reas de risco.</p>
+		<p>
+			<em>Nota: Este documento &eacute; uma simula&ccedil;&atilde;o fict&iacute;cia e did&aacute;tica. Os valores de folha, CNAEs e FAPs foram criados para ilustrar a l&oacute;gica de c&aacute;lculo e o impacto da mudan&ccedil;a de preponder&acirc;ncia. Em ambiente real, deve-se sempre consultar a Portaria Conjunta PGFN/RFB vigente para o FAP oficial e a tabela de CNAEs da Receita Federal.</em></p>
+
+
+
+
+
+
+
+
+
+
+</div>
+
+{% endblock titudos %}

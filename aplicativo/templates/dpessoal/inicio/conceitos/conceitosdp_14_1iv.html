@@ -1,0 +1,1674 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+<h1>INSS Patronal: Composi&ccedil;&atilde;o, CPP, RAT/FAP, FPAS, Regimes Tribut&aacute;rios&nbsp;</h1>
+
+<div>
+					<pre>
+<code>
+&quot;&quot;&quot;
+================================================================================
+MOTOR UNIFICADO DE CARGA PATRONAL - ERP SaaS Cont&aacute;bil
+================================================================================
+Vers&atilde;o: 2.0 Enterprise
+Autor: Equipe de Engenharia Tribut&aacute;ria
+Descri&ccedil;&atilde;o: Motor completo para c&aacute;lculo de CPP, RAT&times;FAP, Terceiros e CPRB,
+           com suporte a m&uacute;ltiplos regimes tribut&aacute;rios, segrega&ccedil;&atilde;o de CNAEs,
+           gest&atilde;o de FAP hist&oacute;rico, consultoria de SST e integra&ccedil;&atilde;o eSocial.
+
+Base Legal:
+- Lei 8.212/1991 (Custeio da Seguridade Social)
+- Lei 10.666/2003 (FAP)
+- Lei 12.546/2011 e 14.871/2024 (CPRB e Reonera&ccedil;&atilde;o Gradual)
+- IN RFB 2.110/2022 (Tabelas de CNAE, RAT, FPAS)
+- Portaria Interministerial MTP/ME 21/2022 (Metodologia FAP)
+
+Padr&otilde;es de Projeto Utilizados:
+- Strategy (para regimes tribut&aacute;rios)
+- Factory (para cria&ccedil;&atilde;o de estrat&eacute;gias)
+- Dataclasses (para estruturas de dados)
+- Repository (para tabelas de par&acirc;metros)
+================================================================================
+&quot;&quot;&quot;
+
+from dataclasses import dataclass, field
+from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
+from enum import Enum
+from typing import Dict, List, Optional, Tuple, Any, Union
+from datetime import datetime, date
+import json
+
+
+# ============================================================================
+# SE&Ccedil;&Atilde;O 1: ENUMS E CONSTANTES
+# ============================================================================
+
+class RegimeTributario(Enum):
+    &quot;&quot;&quot;Enumera&ccedil;&atilde;o dos regimes tribut&aacute;rios suportados.&quot;&quot;&quot;
+    LUCRO_REAL = &quot;lucro_real&quot;
+    LUCRO_PRESUMIDO = &quot;lucro_presumido&quot;
+    LUCRO_ARBITRADO = &quot;lucro_arbitrado&quot;
+    SIMPLES_ANEXO_1_2_3_5 = &quot;simples_anexo_1_2_3_5&quot;
+    SIMPLES_ANEXO_4 = &quot;simples_anexo_4&quot;
+    MEI = &quot;mei&quot;
+    DOMESTICO = &quot;domestico&quot;
+    CEBAS = &quot;cebas&quot;  # Entidade Beneficente
+    COOPERATIVA = &quot;cooperativa&quot;
+
+
+class TipoEmpregador(Enum):
+    &quot;&quot;&quot;Tipo de empregador para regras espec&iacute;ficas.&quot;&quot;&quot;
+    EMPRESA_GERAL = &quot;empresa_geral&quot;
+    MEI = &quot;mei&quot;
+    DOMESTICO = &quot;domestico&quot;
+    ENTIDADE_BENEFICENTE = &quot;entidade_beneficente&quot;
+    ORGAO_PUBLICO = &quot;orgao_publico&quot;
+    COOPERATIVA = &quot;cooperativa&quot;
+
+
+class StatusDesoneracao(Enum):
+    &quot;&quot;&quot;Status de desonera&ccedil;&atilde;o da folha (CPRB).&quot;&quot;&quot;
+    NAO_DESONERADA = &quot;nao_desonerada&quot;
+    CPRB_PURAA = &quot;cprb_pura&quot;  # Antes de 2025
+    REONERACAO_2025 = &quot;reonera&ccedil;&atilde;o_2025&quot;
+    REONERACAO_2026 = &quot;reonera&ccedil;&atilde;o_2026&quot;
+    REONERACAO_2027 = &quot;reonera&ccedil;&atilde;o_2027&quot;
+    REONERACAO_2028 = &quot;reonera&ccedil;&atilde;o_2028&quot;  # Fim da desonera&ccedil;&atilde;o
+
+
+# Constantes do sistema (valores 2026)
+class ConstantesSistema:
+    &quot;&quot;&quot;Constantes globais do sistema, atualiz&aacute;veis anualmente.&quot;&quot;&quot;
+    TETO_RGPS_2026 = Decimal(&#39;8475.55&#39;)
+    SALARIO_MINIMO_2026 = Decimal(&#39;1621.00&#39;)
+    ALIQUOTA_CPP_PADRAO = Decimal(&#39;0.20&#39;)  # 20%
+    ALIQUOTA_MEI_PATRONAL = Decimal(&#39;0.03&#39;)  # 3%
+    ALIQUOTA_DOMESTICO_CPP = Decimal(&#39;0.08&#39;)  # 8%
+    ALIQUOTA_DOMESTICO_RAT = Decimal(&#39;0.008&#39;)  # 0,8% fixo
+    ALIQUOTA_TERCEIROS_PADRAO = Decimal(&#39;0.058&#39;)  # 5,8%
+    FAP_MINIMO = Decimal(&#39;0.5000&#39;)
+    FAP_MAXIMO = Decimal(&#39;2.0000&#39;)
+    FAP_NEUTRO = Decimal(&#39;1.0000&#39;)
+    
+    # Cronograma de Reonera&ccedil;&atilde;o Gradual (Lei 14.871/2024)
+    # Formato: Ano -&gt; (%_CPP_Folha, %_CPRB_Receita)
+    CRONOGRAMA_REONERACAO = {
+        2024: (Decimal(&#39;0.00&#39;), Decimal(&#39;1.00&#39;)),  # 0% CPP, 100% CPRB
+        2025: (Decimal(&#39;0.25&#39;), Decimal(&#39;0.80&#39;)),  # 25% CPP (5%), 80% CPRB
+        2026: (Decimal(&#39;0.50&#39;), Decimal(&#39;0.60&#39;)),  # 50% CPP (10%), 60% CPRB
+        2027: (Decimal(&#39;0.75&#39;), Decimal(&#39;0.40&#39;)),  # 75% CPP (15%), 40% CPRB
+        2028: (Decimal(&#39;1.00&#39;), Decimal(&#39;0.00&#39;)),  # 100% CPP (20%), 0% CPRB
+    }
+
+
+# ============================================================================
+# SE&Ccedil;&Atilde;O 2: DATACLASSES (ESTRUTURAS DE DADOS)
+# ============================================================================
+
+@dataclass
+class CNAEInfo:
+    &quot;&quot;&quot;Informa&ccedil;&otilde;es de um CNAE espec&iacute;fico.&quot;&quot;&quot;
+    codigo: str
+    descricao: str
+    fpas: str
+    grau_risco: int
+    aliquota_rat: Decimal
+    aliquota_terceiros_total: Decimal
+
+
+@dataclass
+class FAPRegistro:
+    &quot;&quot;&quot;Registro hist&oacute;rico do FAP de um CNPJ.&quot;&quot;&quot;
+    cnpj: str
+    ano_calendario: int
+    fap: Decimal
+    indicador_frequencia: Optional[Decimal] = None
+    indicador_gravidade: Optional[Decimal] = None
+    indicador_custo: Optional[Decimal] = None
+    data_publicacao: Optional[date] = None
+    data_vigencia_inicio: Optional[date] = None
+    data_vigencia_fim: Optional[date] = None
+
+
+@dataclass
+class FolhaPorCNAE:
+    &quot;&quot;&quot;Folha de pagamento segregada por CNAE.&quot;&quot;&quot;
+    cnae: str
+    valor_folha: Decimal
+    quantidade_vinculos: int
+    centro_custo: Optional[str] = None
+
+
+@dataclass
+class ParametrosEmpresa:
+    &quot;&quot;&quot;Par&acirc;metros completos da empresa para c&aacute;lculo.&quot;&quot;&quot;
+    cnpj: str
+    razao_social: str
+    regime_tributario: RegimeTributario
+    cnae_preponderante: str
+    cnaes_secundarios: List[str] = field(default_factory=list)
+    folhas_por_cnae: List[FolhaPorCNAE] = field(default_factory=list)
+    fap_vigente: Optional[FAPRegistro] = None
+    fap_historico: List[FAPRegistro] = field(default_factory=list)
+    possui_convenio_sistema_s: bool = False
+    entidade_convenio: Optional[str] = None  # &quot;SENAI&quot; ou &quot;SENAC&quot;
+    is_cebas: bool = False
+    status_desoneracao: StatusDesoneracao = StatusDesoneracao.NAO_DESONERADA
+    aliquota_cprb_original: Optional[Decimal] = None  # 1% a 4,5%
+    ano_calendario: int = 2026
+    receita_bruta_periodo: Optional[Decimal] = None  # Para CPRB
+
+
+@dataclass
+class ResultadoComponente:
+    &quot;&quot;&quot;Resultado detalhado de um componente da carga patronal.&quot;&quot;&quot;
+    nome: str
+    aliquota_aplicada: Decimal
+    base_calculo: Decimal
+    valor_devido: Decimal
+    fundamento_legal: str
+    observacoes: List[str] = field(default_factory=list)
+
+
+@dataclass
+class ResultadoTerceiros:
+    &quot;&quot;&quot;Resultado detalhado das contribui&ccedil;&otilde;es para terceiros.&quot;&quot;&quot;
+    fpas: str
+    entidades: Dict[str, ResultadoComponente]
+    total_terceiros: Decimal
+    aliquota_total: Decimal
+    convenio_aplicado: bool = False
+
+
+@dataclass
+class ResultadoCargaPatronal:
+    &quot;&quot;&quot;Resultado completo do c&aacute;lculo da Carga Patronal.&quot;&quot;&quot;
+    # Identifica&ccedil;&atilde;o
+    cnpj: str
+    razao_social: str
+    ano_calendario: int
+    regime_tributario: RegimeTributario
+    
+    # Dados de entrada
+    folha_total: Decimal
+    cnae_preponderante: str
+    fap_aplicado: Optional[Decimal] = None
+    
+    # Componentes
+    cpp: Optional[ResultadoComponente] = None
+    rat: Optional[ResultadoComponente] = None
+    terceiros: Optional[ResultadoTerceiros] = None
+    cprb: Optional[ResultadoComponente] = None
+    
+    # Totais
+    total_patronal: Decimal = Decimal(&#39;0&#39;)
+    percentual_total: Decimal = Decimal(&#39;0&#39;)
+    
+    # Informa&ccedil;&otilde;es adicionais
+    is_isento: bool = False
+    motivo_isencao: Optional[str] = None
+    convenio_aplicado: bool = False
+    segregacao_aplicada: bool = False
+    
+    # Metadados
+    data_calculo: datetime = field(default_factory=datetime.now)
+    observacoes_gerais: List[str] = field(default_factory=list)
+    alertas: List[str] = field(default_factory=list)
+    
+    def to_dict(self) -&gt; Dict[str, Any]:
+        &quot;&quot;&quot;Converte o resultado para dicion&aacute;rio (JSON serializable).&quot;&quot;&quot;
+        return {
+            &quot;cnpj&quot;: self.cnpj,
+            &quot;razao_social&quot;: self.razao_social,
+            &quot;ano_calendario&quot;: self.ano_calendario,
+            &quot;regime_tributario&quot;: self.regime_tributario.value,
+            &quot;folha_total&quot;: float(self.folha_total),
+            &quot;cnae_preponderante&quot;: self.cnae_preponderante,
+            &quot;fap_aplicado&quot;: float(self.fap_aplicado) if self.fap_aplicado else None,
+            &quot;cpp&quot;: {
+                &quot;aliquota&quot;: float(self.cpp.aliquota_aplicada * 100) if self.cpp else 0,
+                &quot;base&quot;: float(self.cpp.base_calculo) if self.cpp else 0,
+                &quot;valor&quot;: float(self.cpp.valor_devido) if self.cpp else 0,
+            } if self.cpp else None,
+            &quot;rat&quot;: {
+                &quot;aliquota&quot;: float(self.rat.aliquota_aplicada * 100) if self.rat else 0,
+                &quot;base&quot;: float(self.rat.base_calculo) if self.rat else 0,
+                &quot;valor&quot;: float(self.rat.valor_devido) if self.rat else 0,
+            } if self.rat else None,
+            &quot;terceiros&quot;: {
+                &quot;fpas&quot;: self.terceiros.fpas if self.terceiros else None,
+                &quot;total&quot;: float(self.terceiros.total_terceiros) if self.terceiros else 0,
+                &quot;aliquota_total&quot;: float(self.terceiros.aliquota_total * 100) if self.terceiros else 0,
+                &quot;entidades&quot;: {
+                    nome: {
+                        &quot;aliquota&quot;: float(comp.aliquota_aplicada * 100),
+                        &quot;valor&quot;: float(comp.valor_devido)
+                    }
+                    for nome, comp in self.terceiros.entidades.items()
+                } if self.terceiros else {}
+            } if self.terceiros else None,
+            &quot;cprb&quot;: {
+                &quot;aliquota&quot;: float(self.cprb.aliquota_aplicada * 100) if self.cprb else 0,
+                &quot;base&quot;: float(self.cprb.base_calculo) if self.cprb else 0,
+                &quot;valor&quot;: float(self.cprb.valor_devido) if self.cprb else 0,
+            } if self.cprb else None,
+            &quot;total_patronal&quot;: float(self.total_patronal),
+            &quot;percentual_total&quot;: float(self.percentual_total),
+            &quot;is_isento&quot;: self.is_isento,
+            &quot;data_calculo&quot;: self.data_calculo.isoformat()
+        }
+
+
+@dataclass
+class SimulacaoROI:
+    &quot;&quot;&quot;Resultado de simula&ccedil;&atilde;o de ROI em Seguran&ccedil;a do Trabalho.&quot;&quot;&quot;
+    fap_atual: Decimal
+    fap_esperado: Decimal
+    folha_anual: Decimal
+    grau_risco: int
+    investimento_sst_anual: Decimal
+    
+    custo_rat_atual: Decimal
+    custo_rat_esperado: Decimal
+    economia_tributaria_anual: Decimal
+    lucro_liquido_anual: Decimal
+    roi_percentual: Decimal
+    payback_meses: Decimal
+    viavel: bool
+    recomendacao: str
+
+
+# ============================================================================
+# SE&Ccedil;&Atilde;O 3: REPOSIT&Oacute;RIOS DE PAR&Acirc;METROS (TABELAS)
+# ============================================================================
+
+class RepositorioCNAE:
+    &quot;&quot;&quot;Reposit&oacute;rio de par&acirc;metros de CNAE (baseado na IN RFB 2.110/2022).&quot;&quot;&quot;
+    
+    # Tabela simplificada - em produ&ccedil;&atilde;o, viria do banco de dados
+    TABELA_CNAE_FPAS_GR = {
+        # Ind&uacute;stria (FPAS 507)
+        &quot;10&quot;: {&quot;fpas&quot;: &quot;507&quot;, &quot;gr&quot;: 3, &quot;desc&quot;: &quot;Abate de reses&quot;},
+        &quot;11&quot;: {&quot;fpas&quot;: &quot;507&quot;, &quot;gr&quot;: 3, &quot;desc&quot;: &quot;Ind&uacute;stria de alimentos&quot;},
+        &quot;13&quot;: {&quot;fpas&quot;: &quot;507&quot;, &quot;gr&quot;: 3, &quot;desc&quot;: &quot;Ind&uacute;stria t&ecirc;xtil&quot;},
+        &quot;25&quot;: {&quot;fpas&quot;: &quot;507&quot;, &quot;gr&quot;: 3, &quot;desc&quot;: &quot;Produtos de metal&quot;},
+        &quot;29&quot;: {&quot;fpas&quot;: &quot;507&quot;, &quot;gr&quot;: 3, &quot;desc&quot;: &quot;Fabrica&ccedil;&atilde;o de ve&iacute;culos&quot;},
+        &quot;41&quot;: {&quot;fpas&quot;: &quot;507&quot;, &quot;gr&quot;: 3, &quot;desc&quot;: &quot;Constru&ccedil;&atilde;o de edif&iacute;cios&quot;},
+        &quot;42&quot;: {&quot;fpas&quot;: &quot;507&quot;, &quot;gr&quot;: 4, &quot;desc&quot;: &quot;Obras de infraestrutura&quot;},
+        &quot;43&quot;: {&quot;fpas&quot;: &quot;507&quot;, &quot;gr&quot;: 3, &quot;desc&quot;: &quot;Servi&ccedil;os de constru&ccedil;&atilde;o&quot;},
+        
+        # Com&eacute;rcio e Servi&ccedil;os (FPAS 515)
+        &quot;46&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 1, &quot;desc&quot;: &quot;Com&eacute;rcio por atacado&quot;},
+        &quot;47&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 1, &quot;desc&quot;: &quot;Com&eacute;rcio varejista&quot;},
+        &quot;52&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 2, &quot;desc&quot;: &quot;Armazenamento e correio&quot;},
+        &quot;55&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 2, &quot;desc&quot;: &quot;Alojamento e alimenta&ccedil;&atilde;o&quot;},
+        &quot;56&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 2, &quot;desc&quot;: &quot;Restaurantes&quot;},
+        &quot;62&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 2, &quot;desc&quot;: &quot;Desenvolvimento de software&quot;},
+        &quot;63&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 2, &quot;desc&quot;: &quot;Servi&ccedil;os de informa&ccedil;&atilde;o&quot;},
+        &quot;64&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 2, &quot;desc&quot;: &quot;Servi&ccedil;os financeiros&quot;},
+        &quot;65&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 2, &quot;desc&quot;: &quot;Seguros e previd&ecirc;ncia&quot;},
+        &quot;68&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 1, &quot;desc&quot;: &quot;Atividades imobili&aacute;rias&quot;},
+        &quot;69&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 1, &quot;desc&quot;: &quot;Atividades jur&iacute;dicas/cont&aacute;beis&quot;},
+        &quot;70&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 1, &quot;desc&quot;: &quot;Consultoria em gest&atilde;o&quot;},
+        &quot;71&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 2, &quot;desc&quot;: &quot;Servi&ccedil;os de arquitetura&quot;},
+        &quot;73&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 1, &quot;desc&quot;: &quot;Publicidade&quot;},
+        &quot;74&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 2, &quot;desc&quot;: &quot;Atividades profissionais&quot;},
+        &quot;78&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 2, &quot;desc&quot;: &quot;Sele&ccedil;&atilde;o e agenciamento de m&atilde;o de obra&quot;},
+        &quot;80&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 3, &quot;desc&quot;: &quot;Atividades de vigil&acirc;ncia&quot;},
+        &quot;82&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 1, &quot;desc&quot;: &quot;Servi&ccedil;os de escrit&oacute;rio&quot;},
+        &quot;85&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 2, &quot;desc&quot;: &quot;Educa&ccedil;&atilde;o&quot;},
+        &quot;86&quot;: {&quot;fpas&quot;: &quot;515&quot;, &quot;gr&quot;: 3, &quot;desc&quot;: &quot;Atividades de sa&uacute;de humana&quot;},
+        
+        # Transportes
+        &quot;49&quot;: {&quot;fpas&quot;: &quot;582&quot;, &quot;gr&quot;: 3, &quot;desc&quot;: &quot;Transporte terrestre&quot;},
+        &quot;50&quot;: {&quot;fpas&quot;: &quot;566&quot;, &quot;gr&quot;: 3, &quot;desc&quot;: &quot;Transporte aquavi&aacute;rio&quot;},
+        &quot;51&quot;: {&quot;fpas&quot;: &quot;566&quot;, &quot;gr&quot;: 3, &quot;desc&quot;: &quot;Transporte a&eacute;reo&quot;},
+        
+        # Cooperativas
+        &quot;94&quot;: {&quot;fpas&quot;: &quot;574&quot;, &quot;gr&quot;: 2, &quot;desc&quot;: &quot;Organiza&ccedil;&otilde;es associativas&quot;},
+    }
+    
+    # Al&iacute;quotas do RAT por Grau de Risco
+    ALIQUOTAS_RAT = {
+        1: Decimal(&#39;0.01&#39;),  # 1%
+        2: Decimal(&#39;0.01&#39;),  # 1%
+        3: Decimal(&#39;0.02&#39;),  # 2%
+        4: Decimal(&#39;0.03&#39;),  # 3%
+    }
+    
+    @classmethod
+    def consultar_cnae(cls, cnae: str) -&gt; Optional[CNAEInfo]:
+        &quot;&quot;&quot;Consulta informa&ccedil;&otilde;es de um CNAE.&quot;&quot;&quot;
+        cnae_raiz = cnae[:2]
+        if cnae_raiz not in cls.TABELA_CNAE_FPAS_GR:
+            return None
+        
+        dados = cls.TABELA_CNAE_FPAS_GR[cnae_raiz]
+        gr = dados[&quot;gr&quot;]
+        
+        return CNAEInfo(
+            codigo=cnae,
+            descricao=dados[&quot;desc&quot;],
+            fpas=dados[&quot;fpas&quot;],
+            grau_risco=gr,
+            aliquota_rat=cls.ALIQUOTAS_RAT[gr],
+            aliquota_terceiros_total=Decimal(&#39;0.058&#39;) if dados[&quot;fpas&quot;] in [&quot;507&quot;, &quot;515&quot;, &quot;582&quot;] else Decimal(&#39;0.025&#39;)
+        )
+    
+    @classmethod
+    def identificar_cnae_preponderante(cls, folhas: List[FolhaPorCNAE]) -&gt; Optional[str]:
+        &quot;&quot;&quot;Identifica o CNAE preponderante (maior folha).&quot;&quot;&quot;
+        if not folhas:
+            return None
+        
+        consolidado = {}
+        for folha in folhas:
+            consolidado[folha.cnae] = consolidado.get(folha.cnae, Decimal(&#39;0&#39;)) + folha.valor_folha
+        
+        return max(consolidado, key=consolidado.get)
+
+
+class RepositorioFPAS:
+    &quot;&quot;&quot;Reposit&oacute;rio de par&acirc;metros do Sistema FPAS.&quot;&quot;&quot;
+    
+    # Estrutura de Terceiros por FPAS
+    TERCEIROS_FPAS = {
+        &quot;507&quot;: {  # Ind&uacute;stria/Constru&ccedil;&atilde;o
+            &quot;Salario_Educacao&quot;: Decimal(&#39;0.025&#39;),
+            &quot;SESI&quot;: Decimal(&#39;0.015&#39;),
+            &quot;SENAI&quot;: Decimal(&#39;0.010&#39;),
+            &quot;SEBRAE&quot;: Decimal(&#39;0.006&#39;),
+            &quot;INCRA&quot;: Decimal(&#39;0.002&#39;),
+        },
+        &quot;515&quot;: {  # Com&eacute;rcio/Servi&ccedil;os
+            &quot;Salario_Educacao&quot;: Decimal(&#39;0.025&#39;),
+            &quot;SESC&quot;: Decimal(&#39;0.015&#39;),
+            &quot;SENAC&quot;: Decimal(&#39;0.010&#39;),
+            &quot;SEBRAE&quot;: Decimal(&#39;0.006&#39;),
+            &quot;INCRA&quot;: Decimal(&#39;0.002&#39;),
+        },
+        &quot;574&quot;: {  # Cooperativas
+            &quot;SESCOOP&quot;: Decimal(&#39;0.025&#39;),
+        },
+        &quot;566&quot;: {  # Transporte Aquavi&aacute;rio/A&eacute;reo
+            &quot;SEST&quot;: Decimal(&#39;0.015&#39;),
+            &quot;SENAT&quot;: Decimal(&#39;0.010&#39;),
+            &quot;DPC_Fundo_Aeroviario&quot;: Decimal(&#39;0.008&#39;),
+            &quot;SEBRAE&quot;: Decimal(&#39;0.006&#39;),
+            &quot;Salario_Educacao&quot;: Decimal(&#39;0.025&#39;),
+            &quot;INCRA&quot;: Decimal(&#39;0.002&#39;),
+        },
+        &quot;582&quot;: {  # Transporte Rodovi&aacute;rio
+            &quot;SEST&quot;: Decimal(&#39;0.015&#39;),
+            &quot;SENAT&quot;: Decimal(&#39;0.010&#39;),
+            &quot;SEBRAE&quot;: Decimal(&#39;0.006&#39;),
+            &quot;Salario_Educacao&quot;: Decimal(&#39;0.025&#39;),
+            &quot;INCRA&quot;: Decimal(&#39;0.002&#39;),
+        },
+    }
+    
+    @classmethod
+    def obter_entidades(cls, fpas: str) -&gt; Dict[str, Decimal]:
+        &quot;&quot;&quot;Obt&eacute;m as entidades e al&iacute;quotas para um FPAS.&quot;&quot;&quot;
+        return cls.TERCEIROS_FPAS.get(fpas, {})
+
+
+class RepositorioFAP:
+    &quot;&quot;&quot;Reposit&oacute;rio de FAP (em produ&ccedil;&atilde;o, viria do banco de dados).&quot;&quot;&quot;
+    
+    def __init__(self):
+        # Cache em mem&oacute;ria (em produ&ccedil;&atilde;o, usar Redis ou DB)
+        self._cache: Dict[Tuple[str, int], FAPRegistro] = {}
+    
+    def registrar(self, fap_registro: FAPRegistro) -&gt; None:
+        &quot;&quot;&quot;Registra um FAP no reposit&oacute;rio.&quot;&quot;&quot;
+        chave = (fap_registro.cnpj, fap_registro.ano_calendario)
+        self._cache[chave] = fap_registro
+    
+    def consultar(self, cnpj: str, ano: int) -&gt; Optional[FAPRegistro]:
+        &quot;&quot;&quot;Consulta o FAP de um CNPJ em um ano espec&iacute;fico.&quot;&quot;&quot;
+        chave = (cnpj, ano)
+        return self._cache.get(chave)
+    
+    def consultar_historico(self, cnpj: str) -&gt; List[FAPRegistro]:
+        &quot;&quot;&quot;Consulta o hist&oacute;rico de FAP de um CNPJ.&quot;&quot;&quot;
+        return [reg for (c, _), reg in self._cache.items() if c == cnpj]
+
+
+# ============================================================================
+# SE&Ccedil;&Atilde;O 4: ESTRAT&Eacute;GIAS DE C&Aacute;LCULO (PADR&Atilde;O STRATEGY)
+# ============================================================================
+
+class EstrategiaRegime:
+    &quot;&quot;&quot;Interface base para estrat&eacute;gias de c&aacute;lculo por regime.&quot;&quot;&quot;
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -&gt; ResultadoCargaPatronal:
+        raise NotImplementedError
+
+
+class EstrategiaLucroRealPresumido(EstrategiaRegime):
+    &quot;&quot;&quot;Estrat&eacute;gia para Lucro Real e Presumido (regra geral).&quot;&quot;&quot;
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -&gt; ResultadoCargaPatronal:
+        motor = MotorCalculoBase()
+        
+        # 1. CPP (20%)
+        cpp = motor.calcular_cpp(folha_total, ConstantesSistema.ALIQUOTA_CPP_PADRAO)
+        
+        # 2. RAT &times; FAP
+        cnae_info = RepositorioCNAE.consultar_cnae(parametros.cnae_preponderante)
+        if not cnae_info:
+            raise ValueError(f&quot;CNAE {parametros.cnae_preponderante} n&atilde;o encontrado.&quot;)
+        
+        fap = parametros.fap_vigente.fap if parametros.fap_vigente else ConstantesSistema.FAP_NEUTRO
+        rat = motor.calcular_rat(folha_total, cnae_info.grau_risco, fap)
+        
+        # 3. Terceiros
+        terceiros = motor.calcular_terceiros(
+            folha_total, 
+            cnae_info.fpas, 
+            parametros.possui_convenio_sistema_s,
+            parametros.entidade_convenio
+        )
+        
+        total = cpp.valor_devido + rat.valor_devido + terceiros.total_terceiros
+        percentual = (total / folha_total * 100) if folha_total &gt; 0 else Decimal(&#39;0&#39;)
+        
+        return ResultadoCargaPatronal(
+            cnpj=parametros.cnpj,
+            razao_social=parametros.razao_social,
+            ano_calendario=parametros.ano_calendario,
+            regime_tributario=parametros.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros.cnae_preponderante,
+            fap_aplicado=fap,
+            cpp=cpp,
+            rat=rat,
+            terceiros=terceiros,
+            total_patronal=total,
+            percentual_total=percentual,
+            convenio_aplicado=parametros.possui_convenio_sistema_s,
+        )
+
+
+class EstrategiaSimplesAnexo4(EstrategiaRegime):
+    &quot;&quot;&quot;Estrat&eacute;gia para Simples Nacional Anexo IV (recolhe fora do DAS).&quot;&quot;&quot;
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -&gt; ResultadoCargaPatronal:
+        # Anexo IV tem as mesmas regras de Lucro Real/Presumido
+        estrategia = EstrategiaLucroRealPresumido()
+        resultado = estrategia.calcular(parametros, folha_total)
+        resultado.observacoes_gerais.append(&quot;Simples Nacional Anexo IV - CPP, RAT e Terceiros recolhidos via DARF/DCTFWeb (fora do DAS)&quot;)
+        return resultado
+
+
+class EstrategiaSimplesAnexo1235(EstrategiaRegime):
+    &quot;&quot;&quot;Estrat&eacute;gia para Simples Nacional Anexos I, II, III, V (isen&ccedil;&atilde;o).&quot;&quot;&quot;
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -&gt; ResultadoCargaPatronal:
+        return ResultadoCargaPatronal(
+            cnpj=parametros.cnpj,
+            razao_social=parametros.razao_social,
+            ano_calendario=parametros.ano_calendario,
+            regime_tributario=parametros.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros.cnae_preponderante,
+            total_patronal=Decimal(&#39;0&#39;),
+            percentual_total=Decimal(&#39;0&#39;),
+            is_isento=True,
+            motivo_isencao=&quot;Simples Nacional (Anexos I, II, III, V) - CPP, RAT e Terceiros inclusos no DAS&quot;,
+        )
+
+
+class EstrategiaMEI(EstrategiaRegime):
+    &quot;&quot;&quot;Estrat&eacute;gia para MEI com empregado.&quot;&quot;&quot;
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -&gt; ResultadoCargaPatronal:
+        motor = MotorCalculoBase()
+        cpp = motor.calcular_cpp(folha_total, ConstantesSistema.ALIQUOTA_MEI_PATRONAL)
+        
+        return ResultadoCargaPatronal(
+            cnpj=parametros.cnpj,
+            razao_social=parametros.razao_social,
+            ano_calendario=parametros.ano_calendario,
+            regime_tributario=parametros.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros.cnae_preponderante,
+            cpp=cpp,
+            total_patronal=cpp.valor_devido,
+            percentual_total=Decimal(&#39;3.00&#39;),
+            observacoes_gerais=[&quot;MEI - Apenas 3% de CPP patronal, sem RAT nem Terceiros&quot;],
+        )
+
+
+class EstrategiaDomestico(EstrategiaRegime):
+    &quot;&quot;&quot;Estrat&eacute;gia para Empregador Dom&eacute;stico.&quot;&quot;&quot;
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -&gt; ResultadoCargaPatronal:
+        motor = MotorCalculoBase()
+        cpp = motor.calcular_cpp(folha_total, ConstantesSistema.ALIQUOTA_DOMESTICO_CPP)
+        rat = motor.calcular_cpp(folha_total, ConstantesSistema.ALIQUOTA_DOMESTICO_RAT)  # RAT fixo
+        rat.nome = &quot;RAT Dom&eacute;stico (Fixo 0,8%)&quot;
+        
+        total = cpp.valor_devido + rat.valor_devido
+        percentual = (total / folha_total * 100) if folha_total &gt; 0 else Decimal(&#39;0&#39;)
+        
+        return ResultadoCargaPatronal(
+            cnpj=parametros.cnpj,
+            razao_social=parametros.razao_social,
+            ano_calendario=parametros.ano_calendario,
+            regime_tributario=parametros.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros.cnae_preponderante,
+            cpp=cpp,
+            rat=rat,
+            total_patronal=total,
+            percentual_total=percentual,
+            observacoes_gerais=[&quot;Empregador Dom&eacute;stico - CPP 8% + RAT fixo 0,8%, sem Terceiros&quot;],
+        )
+
+
+class EstrategiaCEBAS(EstrategiaRegime):
+    &quot;&quot;&quot;Estrat&eacute;gia para Entidades Beneficentes (imunidade).&quot;&quot;&quot;
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -&gt; ResultadoCargaPatronal:
+        return ResultadoCargaPatronal(
+            cnpj=parametros.cnpj,
+            razao_social=parametros.razao_social,
+            ano_calendario=parametros.ano_calendario,
+            regime_tributario=parametros.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros.cnae_preponderante,
+            total_patronal=Decimal(&#39;0&#39;),
+            percentual_total=Decimal(&#39;0&#39;),
+            is_isento=True,
+            motivo_isencao=&quot;Entidade Beneficente (CEBAS) - Imunidade tribut&aacute;ria constitucional (Art. 150, VI, &#39;c&#39;, CF/88)&quot;,
+        )
+
+
+class EstrategiaDesonerada(EstrategiaRegime):
+    &quot;&quot;&quot;Estrat&eacute;gia para empresas desoneradas (CPRB) com reonera&ccedil;&atilde;o gradual.&quot;&quot;&quot;
+    
+    def calcular(self, parametros: ParametrosEmpresa, folha_total: Decimal) -&gt; ResultadoCargaPatronal:
+        if not parametros.aliquota_cprb_original or not parametros.receita_bruta_periodo:
+            raise ValueError(&quot;Empresa desonerada requer aliquota_cprb_original e receita_bruta_periodo&quot;)
+        
+        motor = MotorCalculoBase()
+        ano = parametros.ano_calendario
+        
+        if ano not in ConstantesSistema.CRONOGRAMA_REONERACAO:
+            raise ValueError(f&quot;Ano {ano} fora do cronograma de reonera&ccedil;&atilde;o (2024-2028)&quot;)
+        
+        pct_cpp, pct_cprb = ConstantesSistema.CRONOGRAMA_REONERACAO[ano]
+        
+        # 1. CPP reduzida
+        aliquota_cpp_efetiva = ConstantesSistema.ALIQUOTA_CPP_PADRAO * pct_cpp
+        cpp = motor.calcular_cpp(folha_total, aliquota_cpp_efetiva)
+        cpp.nome = f&quot;CPP (Reonera&ccedil;&atilde;o {ano} - {pct_cpp*100:.0f}% de 20%)&quot;
+        
+        # 2. RAT &times; FAP (incide integralmente sobre a folha, mesmo desonerada)
+        cnae_info = RepositorioCNAE.consultar_cnae(parametros.cnae_preponderante)
+        if not cnae_info:
+            raise ValueError(f&quot;CNAE {parametros.cnae_preponderante} n&atilde;o encontrado.&quot;)
+        
+        fap = parametros.fap_vigente.fap if parametros.fap_vigente else ConstantesSistema.FAP_NEUTRO
+        rat = motor.calcular_rat(folha_total, cnae_info.grau_risco, fap)
+        
+        # 3. Terceiros (incidem sobre a folha)
+        terceiros = motor.calcular_terceiros(
+            folha_total,
+            cnae_info.fpas,
+            parametros.possui_convenio_sistema_s,
+            parametros.entidade_convenio
+        )
+        
+        # 4. CPRB (sobre a receita bruta, reduzida)
+        aliquota_cprb_efetiva = parametros.aliquota_cprb_original * pct_cprb
+        cprb = motor.calcular_cprb(parametros.receita_bruta_periodo, aliquota_cprb_efetiva)
+        cprb.nome = f&quot;CPRB (Reonera&ccedil;&atilde;o {ano} - {pct_cprb*100:.0f}% da al&iacute;quota original)&quot;
+        
+        total = cpp.valor_devido + rat.valor_devido + terceiros.total_terceiros + cprb.valor_devido
+        percentual_folha = (total / folha_total * 100) if folha_total &gt; 0 else Decimal(&#39;0&#39;)
+        
+        return ResultadoCargaPatronal(
+            cnpj=parametros.cnpj,
+            razao_social=parametros.razao_social,
+            ano_calendario=parametros.ano_calendario,
+            regime_tributario=parametros.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros.cnae_preponderante,
+            fap_aplicado=fap,
+            cpp=cpp,
+            rat=rat,
+            terceiros=terceiros,
+            cprb=cprb,
+            total_patronal=total,
+            percentual_total=percentual_folha,
+            convenio_aplicado=parametros.possui_convenio_sistema_s,
+            observacoes_gerais=[
+                f&quot;Empresa Desonerada - Reonera&ccedil;&atilde;o Gradual {ano}&quot;,
+                f&quot;CPP: {pct_cpp*100:.0f}% de 20% | CPRB: {pct_cprb*100:.0f}% da al&iacute;quota original&quot;,
+            ],
+        )
+
+
+# ============================================================================
+# SE&Ccedil;&Atilde;O 5: MOTOR DE C&Aacute;LCULO BASE
+# ============================================================================
+
+class MotorCalculoBase:
+    &quot;&quot;&quot;Motor de c&aacute;lculo base para componentes individuais.&quot;&quot;&quot;
+    
+    @staticmethod
+    def _arredondar(valor: Decimal) -&gt; Decimal:
+        &quot;&quot;&quot;Arredonda para 2 casas decimais (regra banc&aacute;ria).&quot;&quot;&quot;
+        return valor.quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+    
+    def calcular_cpp(self, base: Decimal, aliquota: Decimal) -&gt; ResultadoComponente:
+        &quot;&quot;&quot;Calcula a CPP.&quot;&quot;&quot;
+        valor = self._arredondar(base * aliquota)
+        return ResultadoComponente(
+            nome=&quot;CPP (Contribui&ccedil;&atilde;o Patronal)&quot;,
+            aliquota_aplicada=aliquota,
+            base_calculo=base,
+            valor_devido=valor,
+            fundamento_legal=&quot;Art. 22, I, Lei 8.212/1991&quot;,
+        )
+    
+    def calcular_rat(self, base: Decimal, grau_risco: int, fap: Decimal) -&gt; ResultadoComponente:
+        &quot;&quot;&quot;Calcula o RAT ajustado pelo FAP.&quot;&quot;&quot;
+        if grau_risco not in RepositorioCNAE.ALIQUOTAS_RAT:
+            raise ValueError(f&quot;Grau de Risco inv&aacute;lido: {grau_risco}&quot;)
+        
+        rat_base = RepositorioCNAE.ALIQUOTAS_RAT[grau_risco]
+        fap_valido = max(ConstantesSistema.FAP_MINIMO, min(ConstantesSistema.FAP_MAXIMO, fap))
+        aliquota_efetiva = rat_base * fap_valido
+        valor = self._arredondar(base * aliquota_efetiva)
+        
+        observacoes = []
+        if fap_valido &lt; ConstantesSistema.FAP_NEUTRO:
+            observacoes.append(f&quot;FAP {fap_valido} indica b&ocirc;nus por bom desempenho em SST&quot;)
+        elif fap_valido &gt; ConstantesSistema.FAP_NEUTRO:
+            observacoes.append(f&quot;FAP {fap_valido} indica malus por desempenho ruim em SST&quot;)
+        
+        return ResultadoComponente(
+            nome=f&quot;RAT &times; FAP (GR {grau_risco})&quot;,
+            aliquota_aplicada=aliquota_efetiva,
+            base_calculo=base,
+            valor_devido=valor,
+            fundamento_legal=&quot;Art. 22, II, Lei 8.212/1991 + Lei 10.666/2003&quot;,
+            observacoes=observacoes,
+        )
+    
+    def calcular_terceiros(
+        self, 
+        base: Decimal, 
+        fpas: str, 
+        possui_convenio: bool = False,
+        entidade_convenio: Optional[str] = None
+    ) -&gt; ResultadoTerceiros:
+        &quot;&quot;&quot;Calcula as contribui&ccedil;&otilde;es para terceiros.&quot;&quot;&quot;
+        entidades_config = RepositorioFPAS.obter_entidades(fpas)
+        if not entidades_config:
+            raise ValueError(f&quot;FPAS {fpas} n&atilde;o encontrado.&quot;)
+        
+        entidades_resultado = {}
+        total = Decimal(&#39;0&#39;)
+        
+        for entidade, aliquota in entidades_config.items():
+            aliquota_efetiva = aliquota
+            
+            # Regra do Conv&ecirc;nio: reduz SENAI/SENAC em 50%
+            if possui_convenio and entidade_convenio and entidade == entidade_convenio:
+                aliquota_efetiva = aliquota / Decimal(&#39;2&#39;)
+            
+            valor = self._arredondar(base * aliquota_efetiva)
+            total += valor
+            
+            observacoes = []
+            if possui_convenio and entidade == entidade_convenio:
+                observacoes.append(f&quot;Conv&ecirc;nio Sistema S aplicado - al&iacute;quota reduzida de {aliquota*100}% para {aliquota_efetiva*100}%&quot;)
+            
+            entidades_resultado[entidade] = ResultadoComponente(
+                nome=entidade,
+                aliquota_aplicada=aliquota_efetiva,
+                base_calculo=base,
+                valor_devido=valor,
+                fundamento_legal=&quot;Art. 22, outras entidades, Lei 8.212/1991&quot;,
+                observacoes=observacoes,
+            )
+        
+        aliquota_total = total / base if base &gt; 0 else Decimal(&#39;0&#39;)
+        
+        return ResultadoTerceiros(
+            fpas=fpas,
+            entidades=entidades_resultado,
+            total_terceiros=total,
+            aliquota_total=aliquota_total,
+            convenio_aplicado=possui_convenio and entidade_convenio is not None,
+        )
+    
+    def calcular_cprb(self, receita_bruta: Decimal, aliquota: Decimal) -&gt; ResultadoComponente:
+        &quot;&quot;&quot;Calcula a CPRB (Contribui&ccedil;&atilde;o Previdenci&aacute;ria sobre a Receita Bruta).&quot;&quot;&quot;
+        valor = self._arredondar(receita_bruta * aliquota)
+        return ResultadoComponente(
+            nome=&quot;CPRB (Contribui&ccedil;&atilde;o sobre Receita Bruta)&quot;,
+            aliquota_aplicada=aliquota,
+            base_calculo=receita_bruta,
+            valor_devido=valor,
+            fundamento_legal=&quot;Lei 12.546/2011 + Lei 14.871/2024&quot;,
+        )
+
+
+# ============================================================================
+# SE&Ccedil;&Atilde;O 6: F&Aacute;BRICA DE ESTRAT&Eacute;GIAS
+# ============================================================================
+
+class FabricaEstrategias:
+    &quot;&quot;&quot;Factory para criar a estrat&eacute;gia correta baseada no regime.&quot;&quot;&quot;
+    
+    _estrategias = {
+        RegimeTributario.LUCRO_REAL: EstrategiaLucroRealPresumido,
+        RegimeTributario.LUCRO_PRESUMIDO: EstrategiaLucroRealPresumido,
+        RegimeTributario.LUCRO_ARBITRADO: EstrategiaLucroRealPresumido,
+        RegimeTributario.SIMPLES_ANEXO_4: EstrategiaSimplesAnexo4,
+        RegimeTributario.SIMPLES_ANEXO_1_2_3_5: EstrategiaSimplesAnexo1235,
+        RegimeTributario.MEI: EstrategiaMEI,
+        RegimeTributario.DOMESTICO: EstrategiaDomestico,
+        RegimeTributario.CEBAS: EstrategiaCEBAS,
+    }
+    
+    @classmethod
+    def criar(cls, parametros: ParametrosEmpresa) -&gt; EstrategiaRegime:
+        &quot;&quot;&quot;Cria a estrat&eacute;gia apropriada para o regime.&quot;&quot;&quot;
+        # Verifica desonera&ccedil;&atilde;o primeiro
+        if parametros.status_desoneracao != StatusDesoneracao.NAO_DESONERADA:
+            return EstrategiaDesonerada()
+        
+        # Verifica CEBAS (sobrescreve outros regimes)
+        if parametros.is_cebas:
+            return EstrategiaCEBAS()
+        
+        estrategia_cls = cls._estrategias.get(parametros.regime_tributario)
+        if not estrategia_cls:
+            raise ValueError(f&quot;Regime tribut&aacute;rio n&atilde;o suportado: {parametros.regime_tributario}&quot;)
+        
+        return estrategia_cls()
+
+
+# ============================================================================
+# SE&Ccedil;&Atilde;O 7: MOTOR PRINCIPAL (ORQUESTRADOR)
+# ============================================================================
+
+class MotorCargaPatronal:
+    &quot;&quot;&quot;
+    Motor principal de c&aacute;lculo da Carga Patronal.
+    Orquestra todos os componentes e retorna o resultado consolidado.
+    &quot;&quot;&quot;
+    
+    def __init__(self):
+        self.repositorio_fap = RepositorioFAP()
+        self.motor_base = MotorCalculoBase()
+    
+    def calcular(
+        self,
+        parametros: ParametrosEmpresa,
+        folha_pagamento: Optional[Decimal] = None,
+    ) -&gt; ResultadoCargaPatronal:
+        &quot;&quot;&quot;
+        Calcula a Carga Patronal completa.
+        
+        Args:
+            parametros: Par&acirc;metros completos da empresa.
+            folha_pagamento: Valor da folha (se n&atilde;o informado em folhas_por_cnae).
+        
+        Returns:
+            ResultadoCargaPatronal com todos os detalhes.
+        &quot;&quot;&quot;
+        # 1. Validar par&acirc;metros
+        self._validar_parametros(parametros)
+        
+        # 2. Determinar folha total
+        if folha_pagamento is not None:
+            folha_total = Decimal(str(folha_pagamento))
+        elif parametros.folhas_por_cnae:
+            folha_total = sum(f.valor_folha for f in parametros.folhas_por_cnae)
+        else:
+            raise ValueError(&quot;Folha de pagamento n&atilde;o informada.&quot;)
+        
+        # 3. Identificar CNAE preponderante (se houver segrega&ccedil;&atilde;o)
+        if parametros.folhas_por_cnae and len(parametros.folhas_por_cnae) &gt; 1:
+            cnae_preponderante = RepositorioCNAE.identificar_cnae_preponderante(parametros.folhas_por_cnae)
+            if cnae_preponderante:
+                parametros.cnae_preponderante = cnae_preponderante
+        
+        # 4. Obter estrat&eacute;gia correta
+        estrategia = FabricaEstrategias.criar(parametros)
+        
+        # 5. Executar c&aacute;lculo
+        try:
+            resultado = estrategia.calcular(parametros, folha_total)
+            
+            # 6. Adicionar alertas e metadados
+            self._adicionar_alertas(resultado, parametros)
+            
+            return resultado
+            
+        except Exception as e:
+            # Log de erro (em produ&ccedil;&atilde;o, usar logging)
+            raise RuntimeError(f&quot;Erro no c&aacute;lculo da Carga Patronal: {str(e)}&quot;)
+    
+    def _validar_parametros(self, parametros: ParametrosEmpresa) -&gt; None:
+        &quot;&quot;&quot;Valida os par&acirc;metros de entrada.&quot;&quot;&quot;
+        if not parametros.cnpj:
+            raise ValueError(&quot;CNPJ &eacute; obrigat&oacute;rio.&quot;)
+        if not parametros.cnae_preponderante:
+            raise ValueError(&quot;CNAE preponderante &eacute; obrigat&oacute;rio.&quot;)
+        if not isinstance(parametros.regime_tributario, RegimeTributario):
+            raise ValueError(&quot;Regime tribut&aacute;rio inv&aacute;lido.&quot;)
+        
+        # Valida FAP se informado
+        if parametros.fap_vigente:
+            fap = parametros.fap_vigente.fap
+            if not (ConstantesSistema.FAP_MINIMO &lt;= fap &lt;= ConstantesSistema.FAP_MAXIMO):
+                raise ValueError(f&quot;FAP {fap} fora do intervalo v&aacute;lido [{ConstantesSistema.FAP_MINIMO} - {ConstantesSistema.FAP_MAXIMO}]&quot;)
+    
+    def _adicionar_alertas(self, resultado: ResultadoCargaPatronal, parametros: ParametrosEmpresa) -&gt; None:
+        &quot;&quot;&quot;Adiciona alertas e recomenda&ccedil;&otilde;es ao resultado.&quot;&quot;&quot;
+        # Alerta sobre FAP alto
+        if resultado.fap_aplicado and resultado.fap_aplicado &gt; Decimal(&#39;1.5&#39;):
+            resultado.alertas.append(
+                f&quot;⚠️ FAP ALTO ({resultado.fap_aplicado}): Recomenda-se investir em SST para reduzir o FAP e economizar no RAT.&quot;
+            )
+        
+        # Alerta sobre conv&ecirc;nio n&atilde;o aplicado
+        if not parametros.possui_convenio_sistema_s and resultado.terceiros:
+            if any(e in resultado.terceiros.entidades for e in [&quot;SENAI&quot;, &quot;SENAC&quot;]):
+                resultado.alertas.append(
+                    &quot;💡 OPORTUNIDADE: Verifique se a empresa possui escola pr&oacute;pria de aprendizagem. &quot;
+                    &quot;Se sim, pode firmar conv&ecirc;nio com SENAI/SENAC e reduzir 0,5% da folha.&quot;
+                )
+        
+        # Alerta sobre reonera&ccedil;&atilde;o
+        if parametros.status_desoneracao != StatusDesoneracao.NAO_DESONERADA:
+            ano = parametros.ano_calendario
+            if ano in ConstantesSistema.CRONOGRAMA_REONERACAO:
+                pct_cpp, _ = ConstantesSistema.CRONOGRAMA_REONERACAO[ano]
+                resultado.alertas.append(
+                    f&quot;📅 REONERA&Ccedil;&Atilde;O GRADUAL {ano}: CPP sendo recolhida a {pct_cpp*100:.0f}% de 20%. &quot;
+                    f&quot;Em 2028, retornar&aacute; a 100%.&quot;
+                )
+    
+    def calcular_com_segregacao(self, parametros: ParametrosEmpresa) -&gt; ResultadoCargaPatronal:
+        &quot;&quot;&quot;
+        Calcula a Carga Patronal com segrega&ccedil;&atilde;o de CNAEs.
+        Aplica RAT/FAP espec&iacute;ficos para cada CNAE.
+        &quot;&quot;&quot;
+        if not parametros.folhas_por_cnae:
+            raise ValueError(&quot;Folhas por CNAE n&atilde;o informadas para segrega&ccedil;&atilde;o.&quot;)
+        
+        # Calcula cada CNAE separadamente
+        resultados_individuais = []
+        for folha_cnae in parametros.folhas_por_cnae:
+            # Cria par&acirc;metros tempor&aacute;rios para este CNAE
+            params_temp = ParametrosEmpresa(
+                cnpj=parametros.cnpj,
+                razao_social=parametros.razao_social,
+                regime_tributario=parametros.regime_tributario,
+                cnae_preponderante=folha_cnae.cnae,
+                fap_vigente=parametros.fap_vigente,
+                possui_convenio_sistema_s=parametros.possui_convenio_sistema_s,
+                entidade_convenio=parametros.entidade_convenio,
+                is_cebas=parametros.is_cebas,
+                status_desoneracao=parametros.status_desoneracao,
+                aliquota_cprb_original=parametros.aliquota_cprb_original,
+                ano_calendario=parametros.ano_calendario,
+                receita_bruta_periodo=parametros.receita_bruta_periodo,
+            )
+            
+            resultado = self.calcular(params_temp, folha_cnae.valor_folha)
+            resultados_individuais.append(resultado)
+        
+        # Consolida os resultados
+        return self._consolidar_segregacao(resultados_individuais, parametros)
+    
+    def _consolidar_segregacao(
+        self, 
+        resultados: List[ResultadoCargaPatronal], 
+        parametros_originais: ParametrosEmpresa
+    ) -&gt; ResultadoCargaPatronal:
+        &quot;&quot;&quot;Consolida resultados de m&uacute;ltiplos CNAEs.&quot;&quot;&quot;
+        folha_total = sum(r.folha_total for r in resultados)
+        total_patronal = sum(r.total_patronal for r in resultados)
+        
+        # Soma componentes
+        cpp_total = sum(r.cpp.valor_devido for r in resultados if r.cpp)
+        rat_total = sum(r.rat.valor_devido for r in resultados if r.rat)
+        terceiros_total = sum(r.terceiros.total_terceiros for r in resultados if r.terceiros)
+        
+        percentual = (total_patronal / folha_total * 100) if folha_total &gt; 0 else Decimal(&#39;0&#39;)
+        
+        return ResultadoCargaPatronal(
+            cnpj=parametros_originais.cnpj,
+            razao_social=parametros_originais.razao_social,
+            ano_calendario=parametros_originais.ano_calendario,
+            regime_tributario=parametros_originais.regime_tributario,
+            folha_total=folha_total,
+            cnae_preponderante=parametros_originais.cnae_preponderante,
+            cpp=ResultadoComponente(
+                nome=&quot;CPP Total (Segregada)&quot;,
+                aliquota_aplicada=ConstantesSistema.ALIQUOTA_CPP_PADRAO,
+                base_calculo=folha_total,
+                valor_devido=cpp_total,
+                fundamento_legal=&quot;Art. 22, I, Lei 8.212/1991&quot;,
+            ) if cpp_total &gt; 0 else None,
+            rat=ResultadoComponente(
+                nome=&quot;RAT Total (Segregado por CNAE)&quot;,
+                aliquota_aplicada=rat_total / folha_total if folha_total &gt; 0 else Decimal(&#39;0&#39;),
+                base_calculo=folha_total,
+                valor_devido=rat_total,
+                fundamento_legal=&quot;Art. 22, II, Lei 8.212/1991&quot;,
+                observacoes=[&quot;RAT calculado com segrega&ccedil;&atilde;o por CNAE - cada atividade com seu GR espec&iacute;fico&quot;],
+            ) if rat_total &gt; 0 else None,
+            total_patronal=total_patronal,
+            percentual_total=percentual,
+            segregacao_aplicada=True,
+            observacoes_gerais=[
+                f&quot;C&aacute;lculo realizado com segrega&ccedil;&atilde;o de {len(resultados)} CNAEs&quot;,
+                &quot;Cada CNAE foi tributado com seu Grau de Risco espec&iacute;fico&quot;,
+            ],
+        )
+
+
+# ============================================================================
+# SE&Ccedil;&Atilde;O 8: M&Oacute;DULO DE CONSULTORIA (ROI EM SST)
+# ============================================================================
+
+class ConsultorSST:
+    &quot;&quot;&quot;M&oacute;dulo de consultoria para c&aacute;lculo de ROI em Seguran&ccedil;a do Trabalho.&quot;&quot;&quot;
+    
+    def __init__(self, motor: MotorCargaPatronal):
+        self.motor = motor
+    
+    def simular_roi(
+        self,
+        parametros: ParametrosEmpresa,
+        folha_anual: Decimal,
+        fap_esperado: Decimal,
+        investimento_sst_anual: Decimal,
+    ) -&gt; SimulacaoROI:
+        &quot;&quot;&quot;
+        Simula o ROI de um investimento em SST.
+        
+        Args:
+            parametros: Par&acirc;metros da empresa (com FAP atual).
+            folha_anual: Folha de pagamento anual.
+            fap_esperado: FAP esperado ap&oacute;s investimento em SST.
+            investimento_sst_anual: Valor investido anualmente em SST.
+        
+        Returns:
+            SimulacaoROI com todos os c&aacute;lculos.
+        &quot;&quot;&quot;
+        if not parametros.fap_vigente:
+            raise ValueError(&quot;FAP atual n&atilde;o informado nos par&acirc;metros.&quot;)
+        
+        fap_atual = parametros.fap_vigente.fap
+        folha_mensal = folha_anual / Decimal(&#39;12&#39;)
+        
+        # Calcula RAT atual
+        cnae_info = RepositorioCNAE.consultar_cnae(parametros.cnae_preponderante)
+        if not cnae_info:
+            raise ValueError(f&quot;CNAE {parametros.cnae_preponderante} n&atilde;o encontrado.&quot;)
+        
+        rat_base = RepositorioCNAE.ALIQUOTAS_RAT[cnae_info.grau_risco]
+        
+        custo_rat_atual = folha_anual * (rat_base * fap_atual)
+        custo_rat_esperado = folha_anual * (rat_base * fap_esperado)
+        
+        economia_anual = custo_rat_atual - custo_rat_esperado
+        lucro_liquido = economia_anual - investimento_sst_anual
+        
+        roi = (lucro_liquido / investimento_sst_anual * 100) if investimento_sst_anual &gt; 0 else Decimal(&#39;0&#39;)
+        payback = (investimento_sst_anual / (economia_anual / Decimal(&#39;12&#39;))) if economia_anual &gt; 0 else Decimal(&#39;999&#39;)
+        
+        viavel = lucro_liquido &gt; 0
+        recomendacao = (
+            &quot;✅ INVESTIMENTO VI&Aacute;VEL - ROI positivo. Recomenda-se prosseguir com o projeto de SST.&quot;
+            if viavel else
+            &quot;❌ INVESTIMENTO INVI&Aacute;VEL - ROI negativo. Reavalie o escopo ou o valor do investimento.&quot;
+        )
+        
+        return SimulacaoROI(
+            fap_atual=fap_atual,
+            fap_esperado=fap_esperado,
+            folha_anual=folha_anual,
+            grau_risco=cnae_info.grau_risco,
+            investimento_sst_anual=investimento_sst_anual,
+            custo_rat_atual=custo_rat_atual,
+            custo_rat_esperado=custo_rat_esperado,
+            economia_tributaria_anual=economia_anual,
+            lucro_liquido_anual=lucro_liquido,
+            roi_percentual=roi.quantize(Decimal(&#39;0.01&#39;)),
+            payback_meses=payback.quantize(Decimal(&#39;0.01&#39;)),
+            viavel=viavel,
+            recomendacao=recomendacao,
+        )
+    
+    def gerar_relatorio_oportunidades(self, parametros: ParametrosEmpresa) -&gt; Dict[str, Any]:
+        &quot;&quot;&quot;Gera relat&oacute;rio de oportunidades de redu&ccedil;&atilde;o de custos.&quot;&quot;&quot;
+        oportunidades = []
+        
+        # Oportunidade 1: Conv&ecirc;nio Sistema S
+        if not parametros.possui_convenio_sistema_s:
+            cnae_info = RepositorioCNAE.consultar_cnae(parametros.cnae_preponderante)
+            if cnae_info and cnae_info.fpas in [&quot;507&quot;, &quot;515&quot;]:
+                entidade_alvo = &quot;SENAI&quot; if cnae_info.fpas == &quot;507&quot; else &quot;SENAC&quot;
+                oportunidades.append({
+                    &quot;tipo&quot;: &quot;CONVENIO_SISTEMA_S&quot;,
+                    &quot;entidade&quot;: entidade_alvo,
+                    &quot;descricao&quot;: f&quot;Firmar conv&ecirc;nio com {entidade_alvo} (escola pr&oacute;pria de aprendizagem)&quot;,
+                    &quot;economia_potencial&quot;: &quot;0,5% da folha de pagamento&quot;,
+                    &quot;requisitos&quot;: [
+                        &quot;Manter escola pr&oacute;pria de aprendizagem reconhecida pelo MEC/MTE&quot;,
+                        &quot;Oferecer cursos profissionalizantes para empregados e filhos&quot;,
+                        &quot;Firmar conv&ecirc;nio formal com o Sistema S&quot;,
+                    ],
+                })
+        
+        # Oportunidade 2: Redu&ccedil;&atilde;o de FAP via SST
+        if parametros.fap_vigente and parametros.fap_vigente.fap &gt; Decimal(&#39;1.0&#39;):
+            oportunidades.append({
+                &quot;tipo&quot;: &quot;REDUCAO_FAP&quot;,
+                &quot;fap_atual&quot;: float(parametros.fap_vigente.fap),
+                &quot;descricao&quot;: &quot;Investir em Seguran&ccedil;a do Trabalho para reduzir o FAP&quot;,
+                &quot;economia_potencial&quot;: &quot;At&eacute; 50% do RAT (se FAP cair de 2,0 para 1,0)&quot;,
+                &quot;requisitos&quot;: [
+                    &quot;Implementar programa robusto de SST&quot;,
+                    &quot;Reduzir frequ&ecirc;ncia e gravidade de acidentes&quot;,
+                    &quot;Aguardar 2 anos para ver impacto no FAP (bienio de refer&ecirc;ncia)&quot;,
+                ],
+            })
+        
+        # Oportunidade 3: Segrega&ccedil;&atilde;o de CNAEs
+        if len(parametros.cnaes_secundarios) &gt; 0:
+            oportunidades.append({
+                &quot;tipo&quot;: &quot;SEGREGACAO_CNAE&quot;,
+                &quot;descricao&quot;: &quot;Segregar folha por CNAE para aplicar RAT espec&iacute;fico&quot;,
+                &quot;economia_potencial&quot;: &quot;Vari&aacute;vel (depende da diferen&ccedil;a de GR entre CNAEs)&quot;,
+                &quot;requisitos&quot;: [
+                    &quot;Comprovar contabilmente a folha de cada atividade&quot;,
+                    &quot;Vincular empregados a centros de custo espec&iacute;ficos&quot;,
+                    &quot;Manter escritura&ccedil;&atilde;o cont&aacute;bil segregada&quot;,
+                ],
+            })
+        
+        return {
+            &quot;cnpj&quot;: parametros.cnpj,
+            &quot;razao_social&quot;: parametros.razao_social,
+            &quot;oportunidades&quot;: oportunidades,
+            &quot;total_oportunidades&quot;: len(oportunidades),
+        }
+
+
+# ============================================================================
+# SE&Ccedil;&Atilde;O 9: GERADOR DE PAYLOADS eSocial
+# ============================================================================
+
+class GeradoreSocial:
+    &quot;&quot;&quot;Gera payloads para eventos do eSocial.&quot;&quot;&quot;
+    
+    @staticmethod
+    def gerar_s1005(parametros: ParametrosEmpresa) -&gt; Dict[str, Any]:
+        &quot;&quot;&quot;Gera payload do evento S-1005 (Tabela de Estabelecimentos).&quot;&quot;&quot;
+        cnae_info = RepositorioCNAE.consultar_cnae(parametros.cnae_preponderante)
+        if not cnae_info:
+            raise ValueError(f&quot;CNAE {parametros.cnae_preponderante} n&atilde;o encontrado.&quot;)
+        
+        fap = parametros.fap_vigente.fap if parametros.fap_vigente else ConstantesSistema.FAP_NEUTRO
+        rat_ajustado = cnae_info.aliquota_rat * fap
+        
+        return {
+            &quot;evento&quot;: &quot;S-1005&quot;,
+            &quot;ideEmpregador&quot;: {&quot;tpInsc&quot;: 1, &quot;nrInsc&quot;: parametros.cnpj},
+            &quot;tpInsc&quot;: 1,
+            &quot;nrInsc&quot;: parametros.cnpj,
+            &quot;iniValid&quot;: f&quot;{parametros.ano_calendario}-01&quot;,
+            &quot;cnaePrep&quot;: parametros.cnae_preponderante,
+            &quot;aliqRat&quot;: cnae_info.grau_risco,  # 1, 2 ou 3
+            &quot;fap&quot;: float(fap.quantize(Decimal(&#39;0.0001&#39;))),
+            &quot;aliqRatAjust&quot;: float(rat_ajustado.quantize(Decimal(&#39;0.0001&#39;))),
+            &quot;procAdmJudRat&quot;: 1,  # 1=Sem processo; 2=Com processo suspensivo
+            &quot;procAdmJudFap&quot;: 1,
+            &quot;observacoes&quot;: f&quot;FAP vigente conforme Dataprev. RAT ajustado: {rat_ajustado*100:.4f}%&quot;,
+        }
+    
+    @staticmethod
+    def gerar_s1280(resultado: ResultadoCargaPatronal) -&gt; Dict[str, Any]:
+        &quot;&quot;&quot;Gera payload do evento S-1280 (Informa&ccedil;&otilde;es de Terceiros).&quot;&quot;&quot;
+        if not resultado.terceiros:
+            return {&quot;evento&quot;: &quot;S-1280&quot;, &quot;infoCPSubs&quot;: []}
+        
+        info_cpsubs = []
+        for entidade, comp in resultado.terceiros.entidades.items():
+            info_cpsubs.append({
+                &quot;entidade&quot;: entidade,
+                &quot;baseCalc&quot;: float(comp.base_calculo),
+                &quot;vrCp&quot;: float(comp.valor_devido),
+                &quot;aliq&quot;: float(comp.aliquota_aplicada * 100),
+            })
+        
+        return {
+            &quot;evento&quot;: &quot;S-1280&quot;,
+            &quot;ideEmpregador&quot;: {&quot;tpInsc&quot;: 1, &quot;nrInsc&quot;: resultado.cnpj},
+            &quot;infoCPSubs&quot;: info_cpsubs,
+            &quot;totalTerceiros&quot;: float(resultado.terceiros.total_terceiros),
+        }
+
+
+# ============================================================================
+# SE&Ccedil;&Atilde;O 10: EXEMPLOS DE USO E TESTES
+# ============================================================================
+
+def exemplo_1_industria_com_convenio():
+    &quot;&quot;&quot;Exemplo 1: Ind&uacute;stria com conv&ecirc;nio SENAI.&quot;&quot;&quot;
+    print(&quot;=&quot; * 80)
+    print(&quot;EXEMPLO 1: IND&Uacute;STRIA METAL&Uacute;RGICA (GR 3) COM CONV&Ecirc;NIO SENAI&quot;)
+    print(&quot;=&quot; * 80)
+    
+    # Configura FAP
+    repositorio_fap = RepositorioFAP()
+    fap_registro = FAPRegistro(
+        cnpj=&quot;12345678000195&quot;,
+        ano_calendario=2026,
+        fap=Decimal(&#39;0.8500&#39;),
+        indicador_frequencia=Decimal(&#39;0.8&#39;),
+        indicador_gravidade=Decimal(&#39;0.9&#39;),
+        indicador_custo=Decimal(&#39;0.7&#39;),
+    )
+    repositorio_fap.registrar(fap_registro)
+    
+    # Configura par&acirc;metros
+    parametros = ParametrosEmpresa(
+        cnpj=&quot;12345678000195&quot;,
+        razao_social=&quot;Ind&uacute;stria Metal&uacute;rgica Exemplo LTDA&quot;,
+        regime_tributario=RegimeTributario.LUCRO_PRESUMIDO,
+        cnae_preponderante=&quot;2599300&quot;,  # Fabrica&ccedil;&atilde;o de produtos de metal
+        fap_vigente=fap_registro,
+        possui_convenio_sistema_s=True,
+        entidade_convenio=&quot;SENAI&quot;,
+        ano_calendario=2026,
+    )
+    
+    # Calcula
+    motor = MotorCargaPatronal()
+    resultado = motor.calcular(parametros, folha_pagamento=Decimal(&#39;100000&#39;))
+    
+    # Exibe resultado
+    print(f&quot;\n📊 RESULTADO DO C&Aacute;LCULO&quot;)
+    print(f&quot;Empresa: {resultado.razao_social}&quot;)
+    print(f&quot;Regime: {resultado.regime_tributario.value}&quot;)
+    print(f&quot;CNAE: {resultado.cnae_preponderante}&quot;)
+    print(f&quot;FAP Aplicado: {resultado.fap_aplicado}&quot;)
+    print(f&quot;Folha de Pagamento: R$ {resultado.folha_total:,.2f}&quot;)
+    print(f&quot;\n💰 COMPONENTES:&quot;)
+    print(f&quot;  &bull; CPP (20%): R$ {resultado.cpp.valor_devido:,.2f}&quot;)
+    print(f&quot;  &bull; RAT &times; FAP ({resultado.rat.aliquota_aplicada*100:.4f}%): R$ {resultado.rat.valor_devido:,.2f}&quot;)
+    print(f&quot;  &bull; Terceiros (FPAS {resultado.terceiros.fpas}): R$ {resultado.terceiros.total_terceiros:,.2f}&quot;)
+    for entidade, comp in resultado.terceiros.entidades.items():
+        print(f&quot;      - {entidade}: {comp.aliquota_aplicada*100:.2f}% = R$ {comp.valor_devido:,.2f}&quot;)
+    print(f&quot;\n🎯 TOTAL PATRONAL: R$ {resultado.total_patronal:,.2f} ({resultado.percentual_total:.2f}% da folha)&quot;)
+    
+    if resultado.alertas:
+        print(f&quot;\n⚠️  ALERTAS:&quot;)
+        for alerta in resultado.alertas:
+            print(f&quot;  {alerta}&quot;)
+
+
+def exemplo_2_servicos_sem_convenio():
+    &quot;&quot;&quot;Exemplo 2: Empresa de servi&ccedil;os sem conv&ecirc;nio.&quot;&quot;&quot;
+    print(&quot;\n&quot; + &quot;=&quot; * 80)
+    print(&quot;EXEMPLO 2: EMPRESA DE SOFTWARE (GR 2) SEM CONV&Ecirc;NIO&quot;)
+    print(&quot;=&quot; * 80)
+    
+    repositorio_fap = RepositorioFAP()
+    fap_registro = FAPRegistro(
+        cnpj=&quot;98765432000110&quot;,
+        ano_calendario=2026,
+        fap=Decimal(&#39;1.2000&#39;),  # FAP ruim
+    )
+    repositorio_fap.registrar(fap_registro)
+    
+    parametros = ParametrosEmpresa(
+        cnpj=&quot;98765432000110&quot;,
+        razao_social=&quot;Tech Software LTDA&quot;,
+        regime_tributario=RegimeTributario.LUCRO_REAL,
+        cnae_preponderante=&quot;6201500&quot;,  # Desenvolvimento de software
+        fap_vigente=fap_registro,
+        possui_convenio_sistema_s=False,
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    resultado = motor.calcular(parametros, folha_pagamento=Decimal(&#39;50000&#39;))
+    
+    print(f&quot;\n📊 RESULTADO DO C&Aacute;LCULO&quot;)
+    print(f&quot;Empresa: {resultado.razao_social}&quot;)
+    print(f&quot;FAP Aplicado: {resultado.fap_aplicado} (⚠️ MALUS)&quot;)
+    print(f&quot;Folha: R$ {resultado.folha_total:,.2f}&quot;)
+    print(f&quot;\n💰 COMPONENTES:&quot;)
+    print(f&quot;  &bull; CPP: R$ {resultado.cpp.valor_devido:,.2f}&quot;)
+    print(f&quot;  &bull; RAT &times; FAP ({resultado.rat.aliquota_aplicada*100:.4f}%): R$ {resultado.rat.valor_devido:,.2f}&quot;)
+    print(f&quot;  &bull; Terceiros: R$ {resultado.terceiros.total_terceiros:,.2f}&quot;)
+    print(f&quot;\n🎯 TOTAL: R$ {resultado.total_patronal:,.2f} ({resultado.percentual_total:.2f}%)&quot;)
+    
+    if resultado.alertas:
+        print(f&quot;\n⚠️  ALERTAS:&quot;)
+        for alerta in resultado.alertas:
+            print(f&quot;  {alerta}&quot;)
+
+
+def exemplo_3_simples_anexo_4():
+    &quot;&quot;&quot;Exemplo 3: Simples Nacional Anexo IV.&quot;&quot;&quot;
+    print(&quot;\n&quot; + &quot;=&quot; * 80)
+    print(&quot;EXEMPLO 3: SIMPLES NACIONAL ANEXO IV (CONSTRU&Ccedil;&Atilde;O)&quot;)
+    print(&quot;=&quot; * 80)
+    
+    parametros = ParametrosEmpresa(
+        cnpj=&quot;11122233000144&quot;,
+        razao_social=&quot;Construtora Simples LTDA&quot;,
+        regime_tributario=RegimeTributario.SIMPLES_ANEXO_4,
+        cnae_preponderante=&quot;4120400&quot;,  # Constru&ccedil;&atilde;o de edif&iacute;cios
+        fap_vigente=FAPRegistro(cnpj=&quot;11122233000144&quot;, ano_calendario=2026, fap=Decimal(&#39;1.0000&#39;)),
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    resultado = motor.calcular(parametros, folha_pagamento=Decimal(&#39;30000&#39;))
+    
+    print(f&quot;\n📊 RESULTADO&quot;)
+    print(f&quot;Regime: {resultado.regime_tributario.value}&quot;)
+    print(f&quot;Folha: R$ {resultado.folha_total:,.2f}&quot;)
+    print(f&quot;CPP: R$ {resultado.cpp.valor_devido:,.2f}&quot;)
+    print(f&quot;RAT: R$ {resultado.rat.valor_devido:,.2f}&quot;)
+    print(f&quot;Terceiros: R$ {resultado.terceiros.total_terceiros:,.2f}&quot;)
+    print(f&quot;TOTAL: R$ {resultado.total_patronal:,.2f} ({resultado.percentual_total:.2f}%)&quot;)
+    print(f&quot;\n📝 OBSERVA&Ccedil;&Otilde;ES:&quot;)
+    for obs in resultado.observacoes_gerais:
+        print(f&quot;  {obs}&quot;)
+
+
+def exemplo_4_desonerada_reoneracao_2026():
+    &quot;&quot;&quot;Exemplo 4: Empresa desonerada em reonera&ccedil;&atilde;o gradual 2026.&quot;&quot;&quot;
+    print(&quot;\n&quot; + &quot;=&quot; * 80)
+    print(&quot;EXEMPLO 4: EMPRESA DESONERADA (REONERA&Ccedil;&Atilde;O 2026 - 50% CPP + 60% CPRB)&quot;)
+    print(&quot;=&quot; * 80)
+    
+    parametros = ParametrosEmpresa(
+        cnpj=&quot;55566677000188&quot;,
+        razao_social=&quot;Transportadora Desonerada SA&quot;,
+        regime_tributario=RegimeTributario.LUCRO_REAL,
+        cnae_preponderante=&quot;4930200&quot;,  # Transporte rodovi&aacute;rio
+        fap_vigente=FAPRegistro(cnpj=&quot;55566677000188&quot;, ano_calendario=2026, fap=Decimal(&#39;0.9000&#39;)),
+        status_desoneracao=StatusDesoneracao.REONERACAO_2026,
+        aliquota_cprb_original=Decimal(&#39;0.025&#39;),  # 2,5% (transporte)
+        receita_bruta_periodo=Decimal(&#39;500000&#39;),
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    resultado = motor.calcular(parametros, folha_pagamento=Decimal(&#39;80000&#39;))
+    
+    print(f&quot;\n📊 RESULTADO&quot;)
+    print(f&quot;Status: {resultado.regime_tributario.value} + Desonerada (Reonera&ccedil;&atilde;o 2026)&quot;)
+    print(f&quot;Folha: R$ {resultado.folha_total:,.2f}&quot;)
+    print(f&quot;Receita Bruta: R$ {parametros.receita_bruta_periodo:,.2f}&quot;)
+    print(f&quot;\n💰 COMPONENTES:&quot;)
+    print(f&quot;  &bull; CPP (50% de 20% = 10%): R$ {resultado.cpp.valor_devido:,.2f}&quot;)
+    print(f&quot;  &bull; RAT &times; FAP: R$ {resultado.rat.valor_devido:,.2f}&quot;)
+    print(f&quot;  &bull; Terceiros: R$ {resultado.terceiros.total_terceiros:,.2f}&quot;)
+    print(f&quot;  &bull; CPRB (60% de 2,5% = 1,5%): R$ {resultado.cprb.valor_devido:,.2f}&quot;)
+    print(f&quot;\n🎯 TOTAL: R$ {resultado.total_patronal:,.2f}&quot;)
+    
+    if resultado.observacoes_gerais:
+        print(f&quot;\n📝 OBSERVA&Ccedil;&Otilde;ES:&quot;)
+        for obs in resultado.observacoes_gerais:
+            print(f&quot;  {obs}&quot;)
+
+
+def exemplo_5_simulacao_roi_sst():
+    &quot;&quot;&quot;Exemplo 5: Simula&ccedil;&atilde;o de ROI em SST.&quot;&quot;&quot;
+    print(&quot;\n&quot; + &quot;=&quot; * 80)
+    print(&quot;EXEMPLO 5: SIMULA&Ccedil;&Atilde;O DE ROI EM SEGURAN&Ccedil;A DO TRABALHO&quot;)
+    print(&quot;=&quot; * 80)
+    
+    parametros = ParametrosEmpresa(
+        cnpj=&quot;99988877000166&quot;,
+        razao_social=&quot;Ind&uacute;stria Acidentog&ecirc;nica LTDA&quot;,
+        regime_tributario=RegimeTributario.LUCRO_PRESUMIDO,
+        cnae_preponderante=&quot;1011200&quot;,  # Abate de reses (FRIGOR&Iacute;FICO - GR 4)
+        fap_vigente=FAPRegistro(cnpj=&quot;99988877000166&quot;, ano_calendario=2026, fap=Decimal(&#39;1.8000&#39;)),
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    consultor = ConsultorSST(motor)
+    
+    # Simula investimento de R$ 200k/ano em SST para reduzir FAP de 1.8 para 0.9
+    simulacao = consultor.simular_roi(
+        parametros=parametros,
+        folha_anual=Decimal(&#39;6000000&#39;),  # R$ 500k/m&ecirc;s &times; 12
+        fap_esperado=Decimal(&#39;0.9000&#39;),
+        investimento_sst_anual=Decimal(&#39;200000&#39;),
+    )
+    
+    print(f&quot;\n📊 CEN&Aacute;RIO ATUAL&quot;)
+    print(f&quot;  &bull; FAP Atual: {simulacao.fap_atual} (⚠️ MALUS ALTO)&quot;)
+    print(f&quot;  &bull; Grau de Risco: {simulacao.grau_risco} (RAT base 3%)&quot;)
+    print(f&quot;  &bull; Custo Anual do RAT: R$ {simulacao.custo_rat_atual:,.2f}&quot;)
+    
+    print(f&quot;\n🎯 CEN&Aacute;RIO ESPERADO (ap&oacute;s investimento em SST)&quot;)
+    print(f&quot;  &bull; FAP Esperado: {simulacao.fap_esperado} (✅ B&Ocirc;NUS)&quot;)
+    print(f&quot;  &bull; Custo Anual do RAT: R$ {simulacao.custo_rat_esperado:,.2f}&quot;)
+    
+    print(f&quot;\n💰 AN&Aacute;LISE FINANCEIRA&quot;)
+    print(f&quot;  &bull; Investimento Anual em SST: R$ {simulacao.investimento_sst_anual:,.2f}&quot;)
+    print(f&quot;  &bull; Economia Tribut&aacute;ria Anual: R$ {simulacao.economia_tributaria_anual:,.2f}&quot;)
+    print(f&quot;  &bull; Lucro L&iacute;quido Anual: R$ {simulacao.lucro_liquido_anual:,.2f}&quot;)
+    print(f&quot;  &bull; ROI: {simulacao.roi_percentual}%&quot;)
+    print(f&quot;  &bull; Payback: {simulacao.payback_meses} meses&quot;)
+    
+    print(f&quot;\n{simulacao.recomendacao}&quot;)
+
+
+def exemplo_6_segregacao_cnaes():
+    &quot;&quot;&quot;Exemplo 6: Segrega&ccedil;&atilde;o de CNAEs.&quot;&quot;&quot;
+    print(&quot;\n&quot; + &quot;=&quot; * 80)
+    print(&quot;EXEMPLO 6: SEGREGA&Ccedil;&Atilde;O DE CNAEs (IND&Uacute;STRIA + VAREJO)&quot;)
+    print(&quot;=&quot; * 80)
+    
+    parametros = ParametrosEmpresa(
+        cnpj=&quot;44455566000177&quot;,
+        razao_social=&quot;Ind&uacute;stria e Varejo Integrado LTDA&quot;,
+        regime_tributario=RegimeTributario.LUCRO_REAL,
+        cnae_preponderante=&quot;2599300&quot;,  # Fabrica&ccedil;&atilde;o (GR 3)
+        cnaes_secundarios=[&quot;4711300&quot;],  # Com&eacute;rcio varejista (GR 1)
+        fap_vigente=FAPRegistro(cnpj=&quot;44455566000177&quot;, ano_calendario=2026, fap=Decimal(&#39;1.0000&#39;)),
+        folhas_por_cnae=[
+            FolhaPorCNAE(cnae=&quot;2599300&quot;, valor_folha=Decimal(&#39;60000&#39;), quantidade_vinculos=15, centro_custo=&quot;INDUSTRIA&quot;),
+            FolhaPorCNAE(cnae=&quot;4711300&quot;, valor_folha=Decimal(&#39;40000&#39;), quantidade_vinculos=10, centro_custo=&quot;VAREJO&quot;),
+        ],
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    resultado = motor.calcular_com_segregacao(parametros)
+    
+    print(f&quot;\n📊 RESULTADO COM SEGREGA&Ccedil;&Atilde;O&quot;)
+    print(f&quot;Folha Total: R$ {resultado.folha_total:,.2f}&quot;)
+    print(f&quot;  &bull; Ind&uacute;stria (GR 3 - RAT 2%): R$ 60.000,00&quot;)
+    print(f&quot;  &bull; Varejo (GR 1 - RAT 1%): R$ 40.000,00&quot;)
+    print(f&quot;\n💰 COMPONENTES:&quot;)
+    print(f&quot;  &bull; CPP Total: R$ {resultado.cpp.valor_devido:,.2f}&quot;)
+    print(f&quot;  &bull; RAT Total (Segregado): R$ {resultado.rat.valor_devido:,.2f}&quot;)
+    print(f&quot;    - Ind&uacute;stria: R$ {Decimal(&#39;60000&#39;) * Decimal(&#39;0.02&#39;):,.2f}&quot;)
+    print(f&quot;    - Varejo: R$ {Decimal(&#39;40000&#39;) * Decimal(&#39;0.01&#39;):,.2f}&quot;)
+    print(f&quot;  &bull; Terceiros: R$ {resultado.terceiros.total_terceiros:,.2f}&quot;)
+    print(f&quot;\n🎯 TOTAL: R$ {resultado.total_patronal:,.2f} ({resultado.percentual_total:.2f}%)&quot;)
+    
+    print(f&quot;\n📝 OBSERVA&Ccedil;&Otilde;ES:&quot;)
+    for obs in resultado.observacoes_gerais:
+        print(f&quot;  {obs}&quot;)
+
+
+def exemplo_7_relatorio_oportunidades():
+    &quot;&quot;&quot;Exemplo 7: Relat&oacute;rio de oportunidades de redu&ccedil;&atilde;o de custos.&quot;&quot;&quot;
+    print(&quot;\n&quot; + &quot;=&quot; * 80)
+    print(&quot;EXEMPLO 7: RELAT&Oacute;RIO DE OPORTUNIDADES DE REDU&Ccedil;&Atilde;O DE CUSTOS&quot;)
+    print(&quot;=&quot; * 80)
+    
+    parametros = ParametrosEmpresa(
+        cnpj=&quot;77788899000155&quot;,
+        razao_social=&quot;Empresa com Oportunidades LTDA&quot;,
+        regime_tributario=RegimeTributario.LUCRO_PRESUMIDO,
+        cnae_preponderante=&quot;2599300&quot;,  # Ind&uacute;stria (FPAS 507)
+        cnaes_secundarios=[&quot;4711300&quot;],
+        fap_vigente=FAPRegistro(cnpj=&quot;77788899000155&quot;, ano_calendario=2026, fap=Decimal(&#39;1.5000&#39;)),
+        possui_convenio_sistema_s=False,
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    consultor = ConsultorSST(motor)
+    relatorio = consultor.gerar_relatorio_oportunidades(parametros)
+    
+    print(f&quot;\n📋 RELAT&Oacute;RIO DE OPORTUNIDADES&quot;)
+    print(f&quot;Empresa: {relatorio[&#39;razao_social&#39;]}&quot;)
+    print(f&quot;Total de Oportunidades Identificadas: {relatorio[&#39;total_oportunidades&#39;]}&quot;)
+    
+    for i, op in enumerate(relatorio[&#39;oportunidades&#39;], 1):
+        print(f&quot;\n💡 OPORTUNIDADE {i}: {op[&#39;tipo&#39;]}&quot;)
+        print(f&quot;  Descri&ccedil;&atilde;o: {op[&#39;descricao&#39;]}&quot;)
+        print(f&quot;  Economia Potencial: {op[&#39;economia_potencial&#39;]}&quot;)
+        print(f&quot;  Requisitos:&quot;)
+        for req in op[&#39;requisitos&#39;]:
+            print(f&quot;    &bull; {req}&quot;)
+
+
+def exemplo_8_payload_esocial():
+    &quot;&quot;&quot;Exemplo 8: Gera&ccedil;&atilde;o de payload para eSocial.&quot;&quot;&quot;
+    print(&quot;\n&quot; + &quot;=&quot; * 80)
+    print(&quot;EXEMPLO 8: GERA&Ccedil;&Atilde;O DE PAYLOAD eSocial (S-1005 e S-1280)&quot;)
+    print(&quot;=&quot; * 80)
+    
+    parametros = ParametrosEmpresa(
+        cnpj=&quot;12345678000195&quot;,
+        razao_social=&quot;Empresa Exemplo LTDA&quot;,
+        regime_tributario=RegimeTributario.LUCRO_PRESUMIDO,
+        cnae_preponderante=&quot;2599300&quot;,
+        fap_vigente=FAPRegistro(cnpj=&quot;12345678000195&quot;, ano_calendario=2026, fap=Decimal(&#39;0.8500&#39;)),
+        ano_calendario=2026,
+    )
+    
+    motor = MotorCargaPatronal()
+    resultado = motor.calcular(parametros, folha_pagamento=Decimal(&#39;100000&#39;))
+    
+    # Gera payloads
+    gerador = GeradoreSocial()
+    s1005 = gerador.gerar_s1005(parametros)
+    s1280 = gerador.gerar_s1280(resultado)
+    
+    print(f&quot;\n📤 EVENTO S-1005 (Tabela de Estabelecimentos)&quot;)
+    print(json.dumps(s1005, indent=2, ensure_ascii=False))
+    
+    print(f&quot;\n📤 EVENTO S-1280 (Informa&ccedil;&otilde;es de Terceiros)&quot;)
+    print(json.dumps(s1280, indent=2, ensure_ascii=False))
+
+
+# ============================================================================
+# MAIN - EXECU&Ccedil;&Atilde;O DOS EXEMPLOS
+# ============================================================================
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;\n&quot; + &quot;=&quot; * 80)
+    print(&quot;MOTOR UNIFICADO DE CARGA PATRONAL - DEMONSTRA&Ccedil;&Atilde;O COMPLETA&quot;)
+    print(&quot;=&quot; * 80)
+    
+    try:
+        exemplo_1_industria_com_convenio()
+        exemplo_2_servicos_sem_convenio()
+        exemplo_3_simples_anexo_4()
+        exemplo_4_desonerada_reoneracao_2026()
+        exemplo_5_simulacao_roi_sst()
+        exemplo_6_segregacao_cnaes()
+        exemplo_7_relatorio_oportunidades()
+        exemplo_8_payload_esocial()
+        
+        print(&quot;\n&quot; + &quot;=&quot; * 80)
+        print(&quot;✅ TODOS OS EXEMPLOS EXECUTADOS COM SUCESSO!&quot;)
+        print(&quot;=&quot; * 80)
+        
+    except Exception as e:
+        print(f&quot;\n❌ ERRO NA EXECU&Ccedil;&Atilde;O: {str(e)}&quot;)
+        import traceback
+        traceback.print_exc()</code></pre>
+				</div>
+	
+
+<h2>
+					5. Motor de C&aacute;lculo Unificado da Carga Patronal (Python/Django)</h2>
+				<p>
+					Abaixo, a implementa&ccedil;&atilde;o de uma classe robusta que orquestra CPP, RAT&times;FAP e Terceiros, considerando regimes, CNAEs, FAP e Conv&ecirc;nios.</p>
+				<pre>
+<code># Motor Unificado de Carga Patronal para ERP SaaS
+from decimal import Decimal, ROUND_HALF_UP
+
+class MotorCargaPatronal:
+    def __init__(self):
+        # Mapeamento CNAE (Raiz) -&gt; (FPAS, Grau de Risco)
+        # Baseado na IN RFB 2.110/2022
+        self.depara_cnae = {
+            &quot;10&quot;: (&quot;507&quot;, 4),
+            &quot;25&quot;: (&quot;507&quot;, 3),
+            &quot;41&quot;: (&quot;507&quot;, 3), # Ind&uacute;stria/Constru&ccedil;&atilde;o
+            &quot;47&quot;: (&quot;515&quot;, 1),
+            &quot;56&quot;: (&quot;515&quot;, 2), 
+            &quot;62&quot;: (&quot;515&quot;, 2), 
+            &quot;69&quot;: (&quot;515&quot;, 1), # Com&eacute;rcio/Servi&ccedil;os
+            &quot;49&quot;: (&quot;582&quot;, 3), 
+            &quot;51&quot;: (&quot;566&quot;, 3) # Transportes
+        }
+        
+        # Al&iacute;quotas do RAT por Grau de Risco
+        self.aliquotas_rat = {
+            1: Decimal(&#39;0.01&#39;), 
+            2: Decimal(&#39;0.01&#39;), 
+            3: Decimal(&#39;0.02&#39;), 
+            4: Decimal(&#39;0.03&#39;)}
+        
+        # Estrutura de Terceiros por FPAS
+        self.terceiros_fpas = {
+            &quot;507&quot;: {
+                &quot;SESI&quot;: Decimal(&#39;0.015&#39;), 
+                &quot;SENAI&quot;: Decimal(&#39;0.010&#39;), 
+                &quot;SEBRAE&quot;: Decimal(&#39;0.006&#39;), 
+                &quot;Salario_Educacao&quot;: Decimal(&#39;0.025&#39;), 
+                &quot;INCRA&quot;: Decimal(&#39;0.002&#39;)
+            },
+            &quot;515&quot;: {
+                &quot;SESC&quot;: Decimal(&#39;0.015&#39;), 
+                &quot;SENAC&quot;: Decimal(&#39;0.010&#39;), 
+                &quot;SEBRAE&quot;: Decimal(&#39;0.006&#39;), 
+                &quot;Salario_Educacao&quot;: Decimal(&#39;0.025&#39;), 
+                &quot;INCRA&quot;: Decimal(&#39;0.002&#39;)
+            },
+            &quot;574&quot;: {
+                &quot;SESCOOP&quot;: Decimal(&#39;0.025&#39;)
+            }
+        }
+
+    def calcular(self, folha_pagamento, cnae_preponderante, fap, regime_tributario, possui_convenio_sistema_s=False, is_cebas=False):
+        &quot;&quot;&quot;
+        Calcula a Carga Patronal Total (CPP + RATxFAP + Terceiros).
+        &quot;&quot;&quot;
+        folha = Decimal(str(folha_pagamento))
+        
+        # 1. VERIFICAR ISEN&Ccedil;&Otilde;ES TOTAIS
+        if regime_tributario in [&quot;simples_anexo_1_2_3_5&quot;, &quot;mei&quot;, &quot;domestico&quot;] or is_cebas:
+            aliquota_patronal = Decimal(&#39;0.03&#39;) if regime_tributario == &quot;mei&quot; else Decimal(&#39;0&#39;)
+            cpp = folha * aliquota_patronal
+            return {
+                &quot;regime&quot;: regime_tributario, &quot;cpp&quot;: float(cpp), &quot;rat&quot;: 0.0, &quot;terceiros&quot;: 0.0, 
+                &quot;total&quot;: float(cpp), &quot;detalhamento&quot;: &quot;Isento/Imune ou Regime Especial&quot;
+            }
+        
+        # 2. IDENTIFICAR FPAS E GRAU DE RISCO
+        cnae_raiz = cnae_preponderante[:2]
+        if cnae_raiz not in self.depara_cnae:
+            return {&quot;erro&quot;: f&quot;CNAE {cnae_preponderante} n&atilde;o mapeado. Verificar IN RFB 2.110/2022.&quot;}
+        
+        fpas, grau_risco = self.depara_cnae[cnae_raiz]
+        
+        # 3. CALCULAR CPP (20%)
+        cpp = folha * Decimal(&#39;0.20&#39;)
+        
+        # 4. CALCULAR RAT x FAP
+        rat_base = self.aliquotas_rat[grau_risco]
+        fap_valido = max(Decimal(&#39;0.5&#39;), min(Decimal(&#39;2.0&#39;), Decimal(str(fap)))) # Trava de valida&ccedil;&atilde;o
+        rat_ajustado = rat_base * fap_valido
+        valor_rat = folha * rat_ajustado
+        
+        # 5. CALCULAR TERCEIRO (COM L&Oacute;GICA DE CONV&Ecirc;NIO)
+        entidades_terceiros = self.terceiros_fpas.get(fpas, {})
+        valor_terceiros = Decimal(&#39;0&#39;)
+        detalhamento_terceiros = {}
+        
+        for entidade, aliquota in entidades_terceiros.items():
+            # Regra do Conv&ecirc;nio: Reduz SENAI/SENAC em 50%
+            if possui_convenio_sistema_s and entidade in [&quot;SENAI&quot;, &quot;SENAC&quot;]:
+                aliquota_efetiva = aliquota / Decimal(&#39;2&#39;)
+            else:
+                aliquota_efetiva = aliquota
+                
+            valor_entidade = folha * aliquota_efetiva
+            valor_terceiros += valor_entidade
+            detalhamento_terceiros[entidade] = {
+                &quot;aliquota&quot;: float(aliquota_efetiva * 100),
+                &quot;valor&quot;: float(valor_entidade)
+            }
+        
+        total_patronal = cpp + valor_rat + valor_terceiros
+        
+        return {
+            &quot;cnae&quot;: cnae_preponderante,
+            &quot;fpas&quot;: fpas,
+            &quot;grau_risco&quot;: grau_risco,
+            &quot;fap_aplicado&quot;: float(fap_valido),
+            &quot;folha&quot;: float(folha),
+            &quot;cpp&quot;: float(cpp),
+            &quot;rat_ajustado&quot;: float(rat_ajustado * 100),
+            &quot;valor_rat&quot;: float(valor_rat),
+            &quot;terceiros&quot;: float(valor_terceiros),
+            &quot;total_patronal&quot;: float(total_patronal),
+            &quot;percentual_total&quot;: float((total_patronal / folha) * 100),
+            &quot;detalhamento_terceiros&quot;: detalhamento_terceiros,
+            &quot;convenio_aplicado&quot;: possui_convenio_sistema_s
+        }
+
+# --- TESTE DO MOTOR UNIFICADO ---
+motor = MotorCargaPatronal()
+valor_folha=input()
+print(&quot;=&quot; * 70)
+print(&quot;CEN&Aacute;RIO: IND&Uacute;STRIA METAL&Uacute;RGICA (GR 3) COM CONV&Ecirc;NIO SENAI&quot;)
+print(&quot;=&quot; * 70)
+resultado = motor.calcular(
+    folha_pagamento=folha_pagamento,
+    cnae_preponderante=&quot;2599300&quot;, # Fabrica&ccedil;&atilde;o de produtos de metal
+    fap=0.8500,                   # FAP Bom (B&ocirc;nus)
+    regime_tributario=&quot;lucro_presumido&quot;,
+    possui_convenio_sistema_s=True
+)
+
+print(f&quot;CPP (20%): R$ {resultado[&#39;cpp&#39;]:,.2f}&quot;)
+print(f&quot;RAT Ajustado (GR {resultado[&#39;grau_risco&#39;]} x FAP {resultado[&#39;fap_aplicado&#39;]}): {resultado[&#39;rat_ajustado&#39;]}% -&gt; R$ {resultado[&#39;valor_rat&#39;]:,.2f}&quot;)
+print(f&quot;Terceiros (FPAS {resultado[&#39;fpas&#39;]} com Conv&ecirc;nio): R$ {resultado[&#39;terceiros&#39;]:,.2f}&quot;)
+print(f&quot;  -&gt; Detalhamento: {resultado[&#39;detalhamento_terceiros&#39;]}&quot;)
+print(f&quot;CARGA PATRONAL TOTAL: R$ {resultado[&#39;total_patronal&#39;]:,.2f} ({resultado[&#39;percentual_total&#39;]:.2f}% da folha)&quot;)</code></pre>
+			
+
+</div>
+
+{% endblock titudos %}

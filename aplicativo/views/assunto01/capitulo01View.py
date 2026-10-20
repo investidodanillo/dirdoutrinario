@@ -10,6 +10,6 @@ from django.http import HttpResponse
 from django.http import Http404
 
 class Capitulo01View(TemplateView):
-    template_name = 'aplicativo\templates\index.html'
+    template_name = 'aplicativo/templates/index.html'
 
 

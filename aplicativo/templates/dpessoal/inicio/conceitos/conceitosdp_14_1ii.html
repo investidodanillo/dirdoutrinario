@@ -1,0 +1,446 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+		<h1>
+			RELAT&Oacute;RIO T&Eacute;CNICO: SIMULA&Ccedil;&Atilde;O DE ENQUADRAMENTO E C&Aacute;LCULO DCTFWEB (DARF)</h1>
+		<h2>
+			1. DADOS CADASTRAIS E PREMISSES DA SIMULA&Ccedil;&Atilde;O</h2>		
+			<strong>Empresa:</strong> EMPRESA EXEMPLO LTDA.<br />
+			<strong>Compet&ecirc;ncia:</strong> 10/2026<br />
+			<strong>Regime Tribut&aacute;rio:</strong> Lucro Real / Lucro Presumido (Regra Geral - N&atilde;o Desonerada)<br />
+			<strong>Finalidade:</strong> Simula&ccedil;&atilde;o did&aacute;tica de apura&ccedil;&atilde;o de Contribui&ccedil;&atilde;o Previdenci&aacute;ria Patronal (CPP), RAT/FAP e Terceiros para gera&ccedil;&atilde;o da DCTFWeb.</p>
+		<h3>
+			1.1. Quadro de CNAEs e Al&iacute;quotas Hipot&eacute;ticas</h3>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						CNAE</th>
+					<th>
+						Descri&ccedil;&atilde;o da Atividade</th>
+					<th>
+						Grau de Risco (RAT B&aacute;sico)</th>
+				</tr>
+				<tr>
+					<td>
+						CNAE A</td>
+					<td>
+						Servi&ccedil;os administrativos</td>
+					<td>
+						1%</td>
+				</tr>
+				<tr>
+					<td>
+						CNAE B</td>
+					<td>
+						Com&eacute;rcio de mercadorias</td>
+					<td>
+						2%</td>
+				</tr>
+				<tr>
+					<td>
+						CNAE C</td>
+					<td>
+						Atividade operacional de maior risco</td>
+					<td>
+						3%</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			2. ENQUADRAMENTO POR ESTABELECIMENTO</h2>
+		<h3>
+			2.1. Estabelecimento 1: Matriz (CNPJ 12.345.678/0001-90)</h3>
+		<ul>
+			<li>
+				<strong>Distribui&ccedil;&atilde;o de Empregados:</strong> CNAE A (12), CNAE B (5), CNAE C (3). Total: 20 empregados.</li>
+			<li>
+				<strong>Atividade Preponderante:</strong> CNAE A (maior n&uacute;mero de empregados).</li>
+			<li>
+				<strong>FPAS Aplic&aacute;vel:</strong> 515 (Com&eacute;rcio/Servi&ccedil;os Gerais).</li>
+			<li>
+				<strong>FAP Definido:</strong> 0,8000</li>
+			<li>
+				<strong>C&aacute;lculo do RAT Ajustado:</strong> 1% (RAT B&aacute;sico) &times; 0,8000 (FAP) = <strong>0,80%</strong></li>
+		</ul>
+		<h3>
+			2.2. Estabelecimento 2: Filial (CNPJ 12.345.678/0002-70)</h3>
+		<ul>
+			<li>
+				<strong>Distribui&ccedil;&atilde;o de Empregados:</strong> CNAE A (2), CNAE B (8), CNAE C (4). Total: 14 empregados.</li>
+			<li>
+				<strong>Atividade Preponderante:</strong> CNAE B (maior n&uacute;mero de empregados).</li>
+			<li>
+				<strong>FPAS Aplic&aacute;vel:</strong> 515 (Com&eacute;rcio/Servi&ccedil;os Gerais).</li>
+			<li>
+				<strong>FAP Definido:</strong> 1,2500</li>
+			<li>
+				<strong>C&aacute;lculo do RAT Ajustado:</strong> 2% (RAT B&aacute;sico) &times; 1,2500 (FAP) = <strong>2,50%</strong></li>
+		</ul>
+		<p>
+			<em>Nota sobre Desempate: Caso houvesse empate no n&uacute;mero de empregados entre CNAEs no mesmo estabelecimento, a legisla&ccedil;&atilde;o (Decreto 3.048/99, art. 202) determina a ado&ccedil;&atilde;o do CNAE com o maior grau de risco. Nesta simula&ccedil;&atilde;o, n&atilde;o houve empate.</em></p>
+		<h2>
+			3. DADOS DA FOLHA DE PAGAMENTO (VALORES FICT&Iacute;CIOS PARA C&Aacute;LCULO)</h2>
+		<p>
+			Para viabilizar a simula&ccedil;&atilde;o num&eacute;rica da DCTFWeb, foram estabelecidos os seguintes valores de Remunera&ccedil;&atilde;o Total (Base de C&aacute;lculo) para a compet&ecirc;ncia 10/2026:</p>
+		<ul>
+			<li>
+				<strong>Matriz (CNPJ .../0001-90):</strong> R$ 80.000,00</li>
+			<li>
+				<strong>Filial (CNPJ .../0002-70):</strong> R$ 50.000,00</li>
+		</ul>
+		<h2>
+			4. C&Aacute;LCULO DETALHADO DA CARGA PATRONAL (POR ESTABELECIMENTO)</h2>
+		<h3>
+			4.1. Apura&ccedil;&atilde;o: Matriz (CNPJ 12.345.678/0001-90)</h3>
+		<p>
+			Base de C&aacute;lculo: R$ 80.000,00 | FPAS: 515</p>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						Componente</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Valor (R$)</th>
+					<th>
+						C&oacute;d. Receita DCTFWeb</th>
+				</tr>
+				<tr>
+					<td>
+						CPP (Cota Patronal)</td>
+					<td>
+						20,00%</td>
+					<td>
+						80.000,00 &times; 20%</td>
+					<td>
+						16.000,00</td>
+					<td>
+						1423</td>
+				</tr>
+				<tr>
+					<td>
+						RAT / FAP (GILRAT)</td>
+					<td>
+						0,80%</td>
+					<td>
+						80.000,00 &times; 0,80%</td>
+					<td>
+						640,00</td>
+					<td>
+						1424</td>
+				</tr>
+				<tr>
+					<td>
+						Terceiros (Sistema S)</td>
+					<td>
+						5,80%</td>
+					<td>
+						80.000,00 &times; 5,80%</td>
+					<td>
+						4.640,00</td>
+					<td>
+						1425</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>TOTAL DO ESTABELECIMENTO</strong></td>
+					<td>
+						<strong>26,60%</strong></td>
+					<td>
+						Soma das linhas acima</td>
+					<td>
+						<strong>21.280,00</strong></td>
+					<td>
+						-</td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			4.2. Apura&ccedil;&atilde;o: Filial (CNPJ 12.345.678/0002-70)</h3>
+		<p>
+			Base de C&aacute;lculo: R$ 50.000,00 | FPAS: 515</p>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						Componente</th>
+					<th>
+						Al&iacute;quota</th>
+					<th>
+						C&aacute;lculo</th>
+					<th>
+						Valor (R$)</th>
+					<th>
+						C&oacute;d. Receita DCTFWeb</th>
+				</tr>
+				<tr>
+					<td>
+						CPP (Cota Patronal)</td>
+					<td>
+						20,00%</td>
+					<td>
+						50.000,00 &times; 20%</td>
+					<td>
+						10.000,00</td>
+					<td>
+						1423</td>
+				</tr>
+				<tr>
+					<td>
+						RAT / FAP (GILRAT)</td>
+					<td>
+						2,50%</td>
+					<td>
+						50.000,00 &times; 2,50%</td>
+					<td>
+						1.250,00</td>
+					<td>
+						1424</td>
+				</tr>
+				<tr>
+					<td>
+						Terceiros (Sistema S)</td>
+					<td>
+						5,80%</td>
+					<td>
+						50.000,00 &times; 5,80%</td>
+					<td>
+						2.900,00</td>
+					<td>
+						1425</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>TOTAL DO ESTABELECIMENTO</strong></td>
+					<td>
+						<strong>28,30%</strong></td>
+					<td>
+						Soma das linhas acima</td>
+					<td>
+						<strong>14.150,00</strong></td>
+					<td>
+						-</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			5. CONSOLIDA&Ccedil;&Atilde;O PARA A DCTFWEB (EVENTO S-5012)</h2>
+		<p>
+			A DCTFWeb consolida as informa&ccedil;&otilde;es por <strong>CNPJ</strong> e por <strong>FPAS</strong>. Como os dois estabelecimentos possuem CNPJs diferentes (Matriz e Filial), ser&atilde;o geradas duas obriga&ccedil;&otilde;es acess&oacute;rias distintas, ainda que o FPAS (515) seja o mesmo.</p>
+		<h3>
+			5.1. Demonstrativo do DARF Gerado: Matriz</h3>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						Campo do DARF</th>
+					<th>
+						Dado Preenchido</th>
+				</tr>
+				<tr>
+					<td>
+						CNPJ do Respons&aacute;vel</td>
+					<td>
+						12.345.678/0001-90</td>
+				</tr>
+				<tr>
+					<td>
+						C&oacute;digo de Pagamento</td>
+					<td>
+						515 (Com&eacute;rcio/Servi&ccedil;os)</td>
+				</tr>
+				<tr>
+					<td>
+						Per&iacute;odo de Apura&ccedil;&atilde;o</td>
+					<td>
+						10/2026</td>
+				</tr>
+				<tr>
+					<td>
+						Data de Vencimento</td>
+					<td>
+						20/11/2026</td>
+				</tr>
+				<tr>
+					<td>
+						Valor Principal (CPP 20% - C&oacute;d. 1423)</td>
+					<td>
+						R$ 16.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						Valor Principal (RAT/FAP - C&oacute;d. 1424)</td>
+					<td>
+						R$ 640,00</td>
+				</tr>
+				<tr>
+					<td>
+						Valor Principal (Terceiros - C&oacute;d. 1425)</td>
+					<td>
+						R$ 4.640,00</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>VALOR TOTAL DO DARF</strong></td>
+					<td>
+						<strong>R$ 21.280,00</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h3>
+			5.2. Demonstrativo do DARF Gerado: Filial</h3>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						Campo do DARF</th>
+					<th>
+						Dado Preenchido</th>
+				</tr>
+				<tr>
+					<td>
+						CNPJ do Respons&aacute;vel</td>
+					<td>
+						12.345.678/0002-70</td>
+				</tr>
+				<tr>
+					<td>
+						C&oacute;digo de Pagamento</td>
+					<td>
+						515 (Com&eacute;rcio/Servi&ccedil;os)</td>
+				</tr>
+				<tr>
+					<td>
+						Per&iacute;odo de Apura&ccedil;&atilde;o</td>
+					<td>
+						10/2026</td>
+				</tr>
+				<tr>
+					<td>
+						Data de Vencimento</td>
+					<td>
+						20/11/2026</td>
+				</tr>
+				<tr>
+					<td>
+						Valor Principal (CPP 20% - C&oacute;d. 1423)</td>
+					<td>
+						R$ 10.000,00</td>
+				</tr>
+				<tr>
+					<td>
+						Valor Principal (RAT/FAP - C&oacute;d. 1424)</td>
+					<td>
+						R$ 1.250,00</td>
+				</tr>
+				<tr>
+					<td>
+						Valor Principal (Terceiros - C&oacute;d. 1425)</td>
+					<td>
+						R$ 2.900,00</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>VALOR TOTAL DO DARF</strong></td>
+					<td>
+						<strong>R$ 14.150,00</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. FLUXO DE DADOS NO ECOSISTEMA TRIBUT&Aacute;RIO</h2>
+		<p>
+			Para que este c&aacute;lculo seja v&aacute;lido e a DCTFWeb seja gerada sem inconsist&ecirc;ncias, o seguinte fluxo de eventos no eSocial deve ter ocorrido:</p>
+		<ol>
+			<li>
+				<strong>S-1000 / S-1020:</strong> Cadastro correto dos CNAEs e do grau de risco (RAT) em cada estabelecimento.</li>
+			<li>
+				<strong>S-1070 / S-1080:</strong> Tabelas de rubricas e lota&ccedil;&otilde;es vinculadas ao CNAE correto de cada empregado.</li>
+			<li>
+				<strong>S-1200 / S-1202 / S-1207:</strong> Envio das remunera&ccedil;&otilde;es individuais corretamente alocadas nas lota&ccedil;&otilde;es (e, consequentemente, nos CNAEs) de cada estabelecimento.</li>
+			<li>
+				<strong>S-1299:</strong> Fechamento da folha, validando que n&atilde;o h&aacute; pend&ecirc;ncias.</li>
+			<li>
+				<strong>S-5012:</strong> Retorno do processamento que consolida as bases de c&aacute;lculo por FPAS e informa os valores exatos de CPP, RAT/FAP e Terceiros que devem compor o DARF.</li>
+		</ol>
+		<h2>
+			7. AN&Aacute;LISE DE RISCOS E PONTOS DE ATEN&Ccedil;&Atilde;O (COMPLIANCE)</h2>
+		<table border="1">
+			<tbody>
+				<tr>
+					<th>
+						Risco Identificado</th>
+					<th>
+						Impacto</th>
+					<th>
+						A&ccedil;&atilde;o Preventiva</th>
+				</tr>
+				<tr>
+					<td>
+						Aloca&ccedil;&atilde;o incorreta de empregados no CNAE</td>
+					<td>
+						Aplica&ccedil;&atilde;o de FAP/RAT errado, gerando recolhimento a menor (multa de 100% a 300% + juros) ou a maior (preju&iacute;zo financeiro).</td>
+					<td>
+						Auditar o evento S-1020 e a lota&ccedil;&atilde;o (S-1080) de cada funcion&aacute;rio, garantindo que a atividade declarada corresponda &agrave; realidade funcional.</td>
+				</tr>
+				<tr>
+					<td>
+						Desconsidera&ccedil;&atilde;o do FAP no c&aacute;lculo</td>
+					<td>
+						Na Matriz, pagar 1% em vez de 0,8% (preju&iacute;zo). Na Filial, pagar 2% em vez de 2,5% (passivo tribut&aacute;rio grave).</td>
+					<td>
+						Parametrizar o sistema de folha para ler automaticamente a tabela de FAP vigente (Portaria Conjunta PGFN/RFB) por CNPJ.</td>
+				</tr>
+				<tr>
+					<td>
+						Consolida&ccedil;&atilde;o indevida de CNPJs</td>
+					<td>
+						Tentar somar a base da Matriz e da Filial em um &uacute;nico DARF.</td>
+					<td>
+						Lembrar que a DCTFWeb &eacute; apurada por CNPJ. Estabelecimentos com CNPJs distintos geram DARFs distintos, mesmo com o mesmo FPAS.</td>
+				</tr>
+				<tr>
+					<td>
+						Erro no FPAS</td>
+					<td>
+						Aplica&ccedil;&atilde;o de al&iacute;quotas de terceiros incorretas (ex: usar 507 em vez de 515).</td>
+					<td>
+						Validar o enquadramento preponderante conforme a Instru&ccedil;&atilde;o Normativa RFB n&ordm; 2.110/2022, art. 43.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			8. CONCLUS&Atilde;O DA SIMULA&Ccedil;&Atilde;O</h2>
+		<p>
+			A simula&ccedil;&atilde;o demonstra claramente como a varia&ccedil;&atilde;o do FAP e a defini&ccedil;&atilde;o da atividade preponderante impactam diretamente o custo final da folha. Enquanto a Matriz obteve um benef&iacute;cio tarif&aacute;rio (FAP 0,8000 reduzindo o custo do RAT), a Filial sofreu uma majora&ccedil;&atilde;o (FAP 1,2500 aumentando o custo do RAT). A segrega&ccedil;&atilde;o correta das bases de c&aacute;lculo por estabelecimento e a correta parametriza&ccedil;&atilde;o no eSocial s&atilde;o fundamentais para a gera&ccedil;&atilde;o precisa da DCTFWeb e a mitiga&ccedil;&atilde;o de passivos previdenci&aacute;rios.</p>
+		<p>
+			<em>Nota: Este documento &eacute; uma simula&ccedil;&atilde;o fict&iacute;cia e did&aacute;tica. Os valores de folha, CNAEs e FAPs foram criados para ilustrar a l&oacute;gica de c&aacute;lculo. Em ambiente real, deve-se sempre consultar a Portaria Conjunta PGFN/RFB vigente para o FAP oficial e a tabela de CNAEs da Receita Federal.</em></p>
+
+
+
+
+	
+
+
+
+</div>
+
+{% endblock titudos %}

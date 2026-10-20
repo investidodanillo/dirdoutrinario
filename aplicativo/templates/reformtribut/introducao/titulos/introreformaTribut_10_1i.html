@@ -1,0 +1,146 @@
+{% extends 'reformtribut/introducao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+
+<h1>Parecer Técnico, Revisão Conceitual e Expansão Normativa: O Documento Fiscal Eletrônico (DF-e) e a Nova Arquitetura Fiscal</h1>
+
+<p><em>Análise Técnica Multidisciplinar fundamentada na Emenda Constitucional nº 132/2023, na Lei Complementar nº 214/2025, no Decreto Federal nº 12.955/2026, na Resolução CGIBS nº 6/2026 e no Ato Conjunto RFB/CGIBS nº 2/2026.</em></p>
+
+<p>O material introdutório apresenta corretamente a relevância do Documento Fiscal Eletrônico (DF-e) como pilar da Reforma Tributária do Consumo. Contudo, a regulamentação infralegal consolidada em 2026 (Decreto nº 12.955/2026, Resolução CGIBS nº 6/2026 e Ato Conjunto RFB/CGIBS nº 2/2026) vai muito além da mera "adaptação de leiautes". Ela institui um <strong>ecossistema de interoperabilidade federativa, eventos fiscais em tempo real, substituição tributária por plataformas digitais e um rigoroso regime sancionatório em UPF</strong>. Como entidade técnica multidisciplinar, procedo à reestruturação, correção de imprecisões e expansão crítica do tema, detalhando os impactos operacionais para os Departamentos Fiscais, Contábeis e de TI.</p>
+
+<hr>
+
+<h2>1. A Natureza Jurídica e o Rol Taxativo dos Documentos Fiscais</h2>
+
+<p>O Art. 60 da LC nº 214/2025 e os Arts. 112 a 114 da Resolução CGIBS nº 6/2026 (e correspondentes no Decreto nº 12.955/2026) estabelecem que o DF-e é o documento emitido e armazenado eletronicamente, de existência apenas digital, destinado a documentar operações com bens e serviços. A legislação não se limita a "notas fiscais", mas recepciona e institui um rol exaustivo de documentos que comporão o Ambiente de Dados Nacional:</p>
+
+<h3>1.1. Documentos Recepcionados e Instituídos (Arts. 113 e 114)</h3>
+<ul>
+    <li><strong>Recepcionados (Modelos Clássicos Adaptados):</strong> NF-e (modelo 55), NFC-e (modelo 65), CT-e (modelo 57), CT-e OS (modelo 67), BP-e (modelo 63), MDF-e (modelo 58), GTV-e (modelo 64), NF3e (modelo 66), NFCom (modelo 62) e NFGas (modelo 76).</li>
+    <li><strong>Instituídos (Novos Modelos do IVA Dual):</strong> NFS-e Nacional (Padrão Nacional), NFS-e Via (Pedágio), NFAg (Água e Saneamento, modelo 75), NF-e ABI (Alienação de Bens Imóveis, modelo 77) e a <strong>DeRE (Declaração de Regimes Específicos)</strong>, vital para setores como o financeiro, seguros, combustíveis e concursos de prognósticos.</li>
+    <li><strong>Comércio Exterior:</strong> A Duimp (Declaração Única de Importação) e a DIR (Declaração de Importação de Remessa) integrarão o ecossistema, sendo que a emissão da NF-e de importação poderá ser automática a partir dos dados da Duimp/DIR, conforme Ato Conjunto RFB/CGIBS.</li>
+</ul>
+
+<h3>1.2. Documentos Auxiliares (Art. 135)</h3>
+<p>A representação gráfica simplificada (DANFE, DANFSe, DACTE, DABPE, DAMDFE, DANF3E, DANFE-COM, DACE, DANFAG, DANFGas, DANFE-ABI) mantém sua função logística e de acompanhamento físico, mas <strong>não substitui</strong> o arquivo digital (XML/JSON) para fins de apuração, crédito e <em>Split Payment</em>.</p>
+
+<h2>2. A Força Probante: Confissão de Dívida e Apuração Assistida</h2>
+
+<p>O Art. 112, § 2º, da LC nº 214/2025 e o Art. 112, § 2º, da Resolução CGIBS nº 6/2026 são taxativos: <em>"As informações prestadas pelo sujeito passivo possuem caráter declaratório e constituem confissão do valor devido de IBS consignado no documento fiscal"</em>. O mesmo se aplica à CBS (Decreto nº 12.955/2026).</p>
+<ul>
+    <li><strong>Impacto na Apuração Assistida:</strong> O CGIBS e a RFB utilizarão os DF-es transmitidos em tempo real para <strong>calcular e apresentar o saldo do imposto</strong> ao contribuinte (Apuração Assistida). O DF-e deixa de ser um mero "anexo" da declaração e passa a ser a <strong>própria declaração</strong>.</li>
+    <li><strong>Responsabilidade do Emitente (Art. 147):</strong> O emitente é integralmente responsável pela veracidade e exatidão das informações. A concessão de autorização de uso pelo sistema autorizador <strong>não implica validação de mérito</strong> das informações fiscais (Art. 132), apenas valida a estrutura técnica (schema).</li>
+    <li><strong>Invalidade Cadastral:</strong> Situações cadastrais no CIU (CNPJ/CPF) classificadas como <strong>inapta, suspensa, nula ou baixada</strong> impedem a emissão de DF-e (Art. 121). A inaptidão paralisa a atividade econômica de fato.</li>
+</ul>
+
+<h2>3. O Ecossistema de Autorização, Eventos Fiscais e Contingência</h2>
+
+<p>A dinâmica do DF-e no IVA Dual é orientada a eventos (Art. 140 da Res CGIBS 6/2026 e Dec 12.955/2026). Qualquer modificação na operação (confirmação pelo adquirente, desconhecimento da operação, devolução, cancelamento) é registrada como um <strong>Evento Fiscal</strong> no Ambiente Nacional de Dados.</p>
+
+<h3>3.1. O Papel do Adquirente e a Confirmação da Operação</h3>
+<p>O adquirente sujeito passivo do IBS/CBS é <strong>obrigado a exigir</strong> o DF-e (Art. 112, § 1º) e a registrar eventos fiscais. A falha do adquirente em confirmar a operação, informar desconhecimento ou registrar a devolução no prazo legal sujeita-o a <strong>multa de 1 (uma) UPF por documento</strong> (Art. 573 e seguintes).</p>
+
+<h3>3.2. Contingência e Prazos Únicos</h3>
+<p>Em caso de falha sistêmica (Art. 136), a emissão em contingência é permitida, mas o arquivo digital deve ser transmitido tão logo o problema cesse. O Art. 112, § 4º, da LC 214/2025 impõe que <strong>os prazos de emissão e cancelamento sejam únicos</strong> em todo o território nacional, eliminando a guerra fiscal de prazos que existia no ICMS.</p>
+
+<h2>4. A Revolução da NFS-e Nacional e as Plataformas Digitais</h2>
+
+<p>A padronização da NFS-e (gerida pelo CGNFS-e) e a regulação das Plataformas Digitais (Art. 20 da LC 214/2025 e Art. 115, VII, da Res CGIBS 6/2026) são os pontos de maior disrupção para o setor de serviços.</p>
+
+<h3>4.1. Plataformas Digitais como Substitutas Tributárias</h3>
+<p>As plataformas digitais (marketplaces, apps de transporte, streaming) que intermediarem operações poderão optar, com anuência do fornecedor, por:</p>
+<ol>
+    <li><strong>Emitir o DF-e em nome do fornecedor</strong> (inclusive de forma consolidada);</li>
+    <li><strong>Recolher o IBS e a CBS</strong> via <em>Split Payment</em> com base nos dados da operação intermediada;</li>
+    <li><strong>Serem substitutas tributárias</strong>, assumindo a responsabilidade principal pelo recolhimento.</li>
+</ol>
+<p><strong>Atenção:</strong> Se a plataforma emitir o DF-e no prazo de 30 dias e recolher o tributo, as multas por atraso na emissão e os acréscimos legais serão exigidos <strong>exclusivamente do fornecedor</strong> (Art. 20, § 11, da LC 214/2025), protegendo a plataforma de boa-fé.</p>
+
+<h3>4.2. Governança Compartilhada da NFS-e</h3>
+<p>Municípios (como Goiânia) e o Distrito Federal deverão adaptar seus sistemas autorizadores ou aderir ao emissor nacional. O compartilhamento tempestivo com o Ambiente Nacional é condição para a validade do documento e para a correta repartição federativa da receita do IBS no destino.</p>
+
+<h2>5. Desembaraço Fiscal Eletrônico (ZFM e Áreas de Livre Comércio)</h2>
+
+<p>Para operações destinadas à Zona Franca de Manaus (ZFM) e Áreas de Livre Comércio (ALC), a Resolução CGIBS nº 6/2026 (Arts. 532 a 538) institui o <strong>Desembaraço Fiscal Eletrônico</strong>. O DF-e deve ser apresentado para desembaraço em postos fiscais ou via sistema eletrônico de controle fiscal antes da entrega ao destinatário. A não apresentação ou o não internamento no prazo de 120 dias gera a <strong>presunção legal de omissão de receita</strong> e a glosa dos benefícios fiscais, com cobrança retroativa do IBS/CBS acrescida de multas severas.</p>
+
+<h2>6. O Regime Sancionatório: A Unidade Padrão Fiscal (UPF)</h2>
+
+<p>O Art. 341-C da LC 214/2025 e o Art. 573 do Decreto nº 12.955/2026 instituem a <strong>Unidade Padrão Fiscal (UPF)</strong>, fixada em <strong>R$ 200,00</strong> (duzentos reais), atualizada anualmente pelo IPCA. As infrações relativas ao DF-e possuem penalidades rigorosas:</p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Infração Relativa ao DF-e</th>
+            <th>Penalidade (Art. 334 LC 214/2025 e Regulamentos)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Deixar de emitir DF-e ou emiti-lo com omissão/inexatidão</td>
+            <td>66% (sessenta e seis por cento) do valor do tributo de referência (podendo chegar a 150% em caso de reincidência ou dolo).</td>
+        </tr>
+        <tr>
+            <td>Emitir ou utilizar documento fiscal não idôneo</td>
+            <td>66% do valor do tributo de referência.</td>
+        </tr>
+        <tr>
+            <td>Falsificar, adulterar ou extraviar DF-e</td>
+            <td>100% do valor do tributo de referência + responsabilidade penal.</td>
+        </tr>
+        <tr>
+            <td>Cancelar DF-e após a ocorrência do fato gerador</td>
+            <td>66% do valor do tributo de referência.</td>
+        </tr>
+        <tr>
+            <td>Cancelar DF-e após o prazo legal (mas antes do fato gerador)</td>
+            <td>33% do valor do tributo de referência.</td>
+        </tr>
+        <tr>
+            <td>Deixar de entregar/registar arquivos eletrônicos (EFD/escrituração)</td>
+            <td>20 UPF por período de apuração (sem intimação) ou 30 UPF (com intimação).</td>
+        </tr>
+        <tr>
+            <td>Instalar/manter software que reduza/suprima tributo (Caixa 2 / Sistema Paralelo)</td>
+            <td>100 UPF por equipamento.</td>
+        </tr>
+        <tr>
+            <td>Desenvolver/fornecer software fraudulento para terceiros</td>
+            <td>150 UPF por equipamento.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>7. Cronograma de Produção de Efeitos e Transição</h2>
+
+<p>Conforme o Art. 617 da Resolução CGIBS nº 6/2026 e o Art. 619 do Decreto nº 12.955/2026, os prazos de vigência das regras do DF-e são escalonados:</p>
+<ul>
+    <li><strong>1º dia do 4º mês subsequente à publicação (2026):</strong> Início da exigência de emissão do DF-e com os novos leiautes padronizados (Ato Conjunto RFB/CGIBS nº 2/2026) e integração com o Cadastro com Identificação Única (CIU).</li>
+    <li><strong>1º de janeiro de 2027:</strong> Obrigatoriedade plena de emissão para <strong>pessoas físicas contribuintes</strong> (ex: locadores de imóveis, produtores rurais) e transportadores autônomos de carga (TAC), com a extinção concomitante do PIS e da COFINS.</li>
+    <li><strong>2029 a 2032:</strong> Convivência dos campos de IBS/ICMS e ISS/IBS nos mesmos documentos fiscais durante a transição subnacional.</li>
+</ul>
+
+<hr>
+
+<h2>Conclusão e Diretrizes para a Governança Corporativa</h2>
+
+<p>O Documento Fiscal Eletrônico no IVA Dual deixa de ser uma obrigação acessória burocrática e passa a ser o <strong>ativo informacional mais valioso e perigoso da empresa</strong>. A confissão de dívida automática e a apuração assistida pelo CGIBS significam que o fisco já terá o cálculo do imposto pronto antes mesmo de o contribuinte abrir seu ERP.</p>
+
+<p><strong>Recomendações Estratégicas Imediatas:</strong></p>
+<ol>
+    <li><strong>Revisão de Contratos com Plataformas:</strong> Empresas que vendem via marketplaces devem renegociar contratos para definir quem emitirá o DF-e e quem recolherá o IBS/CBS via <em>Split Payment</em>, evitando bitributação ou inadimplência.</li>
+    <li><strong>Saneamento do CIU:</strong> Garantir que o CNPJ e o CIB (para imóveis) estejam regulares. A emissão de DF-e com destinatário inapto ou com CIB incorreto gerará rejeição em cascata e glosa de créditos.</li>
+    <li><strong>Automação de Eventos Fiscais:</strong> O Departamento Fiscal deve automatizar o registro de eventos de "Confirmação", "Desconhecimento" e "Devolução" no portal nacional, sob pena de multas diárias em UPF.</li>
+    <li><strong>Blindagem contra Softwares Fraudulentos:</strong> A auditoria de TI deve garantir que nenhum módulo do ERP permita a supressão de receitas ou a emissão de documentos "por fora", pois a multa de 100 UPF por equipamento e a responsabilidade penal são imediatas.</li>
+</ol>
+
+<p><em>Base Legal e Normativa: Constituição Federal (EC nº 132/2023); Lei Complementar nº 214/2025 (Arts. 20, 60, 62, 334, 341-C); Decreto Federal nº 12.955/2026 (Arts. 111 a 151, 531 a 539, 573); Resolução CGIBS nº 6/2026 (Arts. 111 a 151, 532 a 538, 617); Ato Conjunto RFB/CGIBS nº 2/2026.</em></p>
+
+
+</div>
+
+{% endblock titudos %}

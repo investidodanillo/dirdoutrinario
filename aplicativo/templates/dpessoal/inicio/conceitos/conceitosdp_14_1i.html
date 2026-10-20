@@ -1,0 +1,2117 @@
+{% extends 'dpessoal/inicio/conceitos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:conceitosdp_14_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+			<h1>
+				INSS Patronal: Composi&ccedil;&atilde;o, CPP, RAT/FAP, FPAS, Regimes Tribut&aacute;rios&nbsp;</h1>
+			<div>
+				<p>
+					&nbsp;A Contribui&ccedil;&atilde;o Previdenci&aacute;ria Patronal (CPP) representa o maior custo &quot;invis&iacute;vel&quot; da folha de pagamento para empresas fora do Simples Nacional.</p>
+				<p>
+					O desafio n&atilde;o &eacute; apenas multiplicar a folha por 20%, mas gerenciar dinamicamente o <strong>RAT (Risco Ambiental do Trabalho)</strong> e, principalmente, o <strong>FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</strong>, que varia anualmente por CNAE e pode reduzir ou dobrar o custo do RAT.&nbsp;</p>
+				<h3>
+					O Trip&eacute; da Seguridade Social</h3>
+				<p>
+					Essas contribui&ccedil;&otilde;es materializam o princ&iacute;pio da solidariedade social, financiando:</p>
+				<ul>
+					<li>
+						<strong>Sa&uacute;de:</strong> Repasses indiretos ao SUS.</li>
+					<li>
+						<strong>Previd&ecirc;ncia:</strong> Custeio do RGPS.</li>
+					<li>
+						<strong>Assist&ecirc;ncia Social e Educa&ccedil;&atilde;o:</strong> Financiamento do SESI, SESC, SENAI, SENAC, SEBRAE, Sal&aacute;rio-Educa&ccedil;&atilde;o, etc.</li>
+				</ul>
+				<h3>
+					Composi&ccedil;&atilde;o da Carga Patronal (O &quot;Custo Brasil&quot;)</h3>
+				<p>
+					Para empresas do Lucro Real, Presumido ou Simples Anexo IV, a CPP n&atilde;o &eacute; composta apenas pelos 20%. O custo real &eacute; a soma de tr&ecirc;s tributos distintos:</p>
+				<pre>
+<code>Carga_Patronal_Total = CPP (20%) + RAT (1% a 3% &times; FAP) + Terceiros (5,8%)</code></pre>
+				<div>
+					Detalhamento dos Componentes</div>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Componente</th>
+							<th>
+								Al&iacute;quota</th>
+							<th>
+								Base de C&aacute;lculo</th>
+							<th>
+								Finalidade</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>CPP (Contribui&ccedil;&atilde;o Patronal)</strong></td>
+							<td>
+								20%</td>
+							<td>
+								Total da Folha de Pagamento</td>
+							<td>
+								Financiamento da Previd&ecirc;ncia Social (RGPS)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>RAT (Risco Ambiental do Trabalho)</strong></td>
+							<td>
+								1%, 2% ou 3%</td>
+							<td>
+								Total da Folha de Pagamento</td>
+							<td>
+								Financiamento da Aposentadoria Especial e Benef&iacute;cios por Incapacidade</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</strong></td>
+							<td>
+								0,5000 a 2,0000</td>
+							<td>
+								Multiplicador do RAT</td>
+							<td>
+								B&ocirc;nus/Malus baseado no hist&oacute;rico de acidentes da empresa (CNAE)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Contribui&ccedil;&otilde;es a Terceiros</strong></td>
+							<td>
+								At&eacute; 5,8%</td>
+							<td>
+								Total da Folha de Pagamento</td>
+							<td>
+								SESI, SENAI, SEBRAE, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, etc.</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					A al&iacute;quota e a forma de recolhimento da CPP variam drasticamente conforme o enquadramento jur&iacute;dico da empresa.</p>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Regime / Tipo</th>
+							<th>
+								CPP (Sobre a Folha)</th>
+							<th>
+								RAT &times; FAP</th>
+							<th>
+								Terceiros</th>
+							<th>
+								Carga Total Aproximada</th>
+							<th>
+								Forma de Recolhimento</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Lucro Real / Presumido (Regra Geral)</strong></td>
+							<td>
+								20%</td>
+							<td>
+								1%, 2% ou 3% &times; FAP</td>
+							<td>
+								5,8%</td>
+							<td>
+								26,8% a 28,8%</td>
+							<td>
+								DARF (DCTFWeb) - Dia 20</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Simples Nacional (Anexos I, II, III, V)</strong></td>
+							<td>
+								<strong>0%</strong> (Inclusa no DAS)</td>
+							<td>
+								<strong>0%</strong> (Incluso no DAS)</td>
+							<td>
+								<strong>0%</strong> (Incluso no DAS)</td>
+							<td>
+								Unificada no DAS</td>
+							<td>
+								DAS - Dia 20</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Simples Nacional (Anexo IV)</strong></td>
+							<td>
+								20%</td>
+							<td>
+								1%, 2% ou 3% &times; FAP</td>
+							<td>
+								5,8%</td>
+							<td>
+								26,8% a 28,8%</td>
+							<td>
+								DARF (DCTFWeb) - Dia 20</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>MEI (com 1 empregado)</strong></td>
+							<td>
+								<strong>3%</strong></td>
+							<td>
+								N&atilde;o Incide</td>
+							<td>
+								N&atilde;o Incide</td>
+							<td>
+								3%</td>
+							<td>
+								DAE (eSocial) - Dia 7</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Empregador Dom&eacute;stico</strong></td>
+							<td>
+								<strong>8%</strong></td>
+							<td>
+								<strong>0,8%</strong> (Fixo)</td>
+							<td>
+								N&atilde;o Incide</td>
+							<td>
+								8,8% (+ FGTS)</td>
+							<td>
+								DAE (eSocial) - Dia 7</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Empresa Desonerada (CPRB)</strong></td>
+							<td>
+								0% (ou % h&iacute;brida na transi&ccedil;&atilde;o)</td>
+							<td>
+								Incide sobre a folha</td>
+							<td>
+								Incide sobre a folha</td>
+							<td>
+								Vari&aacute;vel (Receita + Folha)</td>
+							<td>
+								DARF (DCTFWeb) - Dia 20</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					REGIMES TRIBUT&Aacute;RIOS E ENCARGOS SOCIAIS</h2>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Regime / Tipo</th>
+							<th>
+								CPP<br />
+								(Sobre a Folha)</th>
+							<th>
+								RAT &times; FAP<br />
+								(GILRAT)</th>
+							<th>
+								Terceiros<br />
+								(Sistema S)</th>
+							<th>
+								Carga Total<br />
+								Aproximada</th>
+							<th>
+								Base de C&aacute;lculo<br />
+								Principal</th>
+							<th>
+								Forma de<br />
+								Recolhimento</th>
+							<th>
+								Vencimento</th>
+							<th>
+								Sistema<br />
+								FPAS</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Lucro Real</strong> <strong>Presumido</strong> <span style="font-size:12px;">(Regra Geral - N&atilde;o Desonerado)</span></td>
+							<td>
+								20%</td>
+							<td>
+								1%, 2%, 3% &times; FAP&nbsp;<span style="font-size:12px;">(0,5000 a 2,0000)</span></td>
+							<td>
+								<p>
+									5,80%</p>
+								<ul>
+									<li>
+										<span style="font-size:12px;">SENAI/</span></li>
+									<li>
+										<span style="font-size:12px;">SESI/</span></li>
+									<li>
+										<span style="font-size:12px;">SEBRAE/</span></li>
+									<li>
+										<span style="font-size:12px;">INCRA/</span></li>
+									<li>
+										<span style="font-size:12px;">SAL.EDU</span></li>
+								</ul>
+							</td>
+							<td>
+								26,8% a 28,8%</td>
+							<td>
+								Folha de sal&aacute;rios<br />
+								<span style="font-size:12px;">(remunera&ccedil;&atilde;o)</span></td>
+							<td>
+								DARF via DCTFWeb</td>
+							<td>
+								Dia 20 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>507</strong> (Ind&uacute;stria)<br />
+								<strong>515</strong> (Com&eacute;rcio)<br />
+								<strong>612</strong> (Transporte)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Simples Nacional<br />
+								(Anexos I, II, III e V - Desonerado)</strong></td>
+							<td>
+								0%<br />
+								<span style="font-size:12px;">(Substitu&iacute;da pela receita bruta no DAS)</span></td>
+							<td>
+								0%<br />
+								<span style="font-size:12px;">(Incluso no DAS)</span></td>
+							<td>
+								0%<br />
+								<span style="font-size:12px;">(Incluso no DAS)</span></td>
+							<td>
+								Unificada no DAS<br />
+								<span style="font-size:12px;">(6% a 33% conforme anexo)</span></td>
+							<td>
+								Receita Bruta<br />
+								<span style="font-size:12px;">(faturamento)</span></td>
+							<td>
+								<p>
+									DAS</p>
+								<p>
+									<span style="font-size:12px;">(Documento de<br />
+									Arrecada&ccedil;&atilde;o do Simples)</span></p>
+							</td>
+							<td>
+								Dia 20 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>582</strong> (Anexo I)<br />
+								<strong>589</strong> (Anexo II)<br />
+								<strong>596</strong> (Anexo III)<br />
+								<strong>604</strong> (Anexo V)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Simples Nacional<br />
+								(Anexo IV - N&Atilde;O Desonerado)</strong></td>
+							<td>
+								20%</td>
+							<td>
+								1%, 2% ou 3% &times; FAP</td>
+							<td>
+								5,80%</td>
+							<td>
+								26,8% a 28,8%</td>
+							<td>
+								Folha de sal&aacute;rios</td>
+							<td>
+								DARF via DCTFWeb</td>
+							<td>
+								Dia 20 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>582 / 589 / 596 / 604</strong><br />
+								<span style="font-size:12px;">(conforme atividade)</span></td>
+						</tr>
+						<tr>
+							<td>
+								<strong>MEI (1 empregado)</strong></td>
+							<td>
+								3%<br />
+								<span style="font-size:12px;">(sobre 1 sal&aacute;rio m&iacute;nimo)</span></td>
+							<td>
+								N&atilde;o Incide</td>
+							<td>
+								N&atilde;o Incide</td>
+							<td>
+								3% + FGTS (8%)</td>
+							<td>
+								1 sal&aacute;rio m&iacute;nimo</td>
+							<td>
+								DAE (eSocial)</td>
+							<td>
+								Dia 7 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>582</strong> (Com&eacute;rcio/Servi&ccedil;os)<br />
+								<strong>589</strong> (Ind&uacute;stria)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Empregador Dom&eacute;stico</strong></td>
+							<td>
+								8%</td>
+							<td>
+								<p>
+									0,8%&nbsp;<span style="font-size: 12px;">(GILRAT fixo)</span></p>
+							</td>
+							<td>
+								N&atilde;o Incide</td>
+							<td>
+								<span style="font-size:12px;">8,8% + FGTS (8%)</span><br />
+								= 16,8% total</td>
+							<td>
+								Folha de sal&aacute;rios</td>
+							<td>
+								DAE (eSocial)</td>
+							<td>
+								Dia 7 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>688</strong></td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Empresa Desonerada (CPRB)</strong></td>
+							<td>
+								<p>
+									0%</p>
+								<p>
+									<span style="font-size:12px;">sobre folha<br />
+									(1% a 4,5% sobre Receita Bruta)</span></p>
+							</td>
+							<td>
+								Incide sobre a folha<br />
+								<span style="font-size:12px;">(RAT &times; FAP normal)</span></td>
+							<td>
+								Incide sobre a folha<br />
+								<span style="font-size:12px;">(Terceiros normal)</span></td>
+							<td>
+								Vari&aacute;vel<br />
+								<span style="font-size:12px;">(Receita + Folha)</span></td>
+							<td>
+								<p>
+									Mista:</p>
+								<ul>
+									<li>
+										<span style="font-size:12px;">Receita Bruta</span></li>
+									<li>
+										<span style="font-size:12px;">(CPP) + Folha (RAT/Terc.)</span></li>
+								</ul>
+							</td>
+							<td>
+								DARF via DCTFWeb</td>
+							<td>
+								Dia 20 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>507 / 515 / 612</strong><br />
+								(conforme atividade)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Agroind&uacute;stria (PF)<br />
+								(Funrural - Receita Bruta)</strong></td>
+							<td>
+								1,2% <span style="font-size:12px;">(Lei 13.606/2018)</span><br />
+								sobre comercializa&ccedil;&atilde;o</td>
+							<td>
+								N&atilde;o Incide<br />
+								(substitu&iacute;do)</td>
+							<td>
+								0,25% (INCRA)</td>
+							<td>
+								1,45%</td>
+							<td>
+								Receita Bruta da<br />
+								comercializa&ccedil;&atilde;o</td>
+							<td>
+								DARF via DCTFWeb</td>
+							<td>
+								Dia 20 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>744</strong></td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Agroind&uacute;stria (PF)<br />
+								(Folha de sal&aacute;rios)</strong></td>
+							<td>
+								20%</td>
+							<td>
+								1%, 2% ou 3% &times; FAP</td>
+							<td>
+								<p>
+									2,7%&nbsp;</p>
+								<ul>
+									<li>
+										<span style="font-size:12px;">SENAR</span></li>
+									<li>
+										<span style="font-size:12px;">INCRA</span></li>
+								</ul>
+							</td>
+							<td>
+								22,7% a 25,7%</td>
+							<td>
+								Folha de sal&aacute;rios<br />
+								(setor rural/industrial)</td>
+							<td>
+								DARF via DCTFWeb</td>
+							<td>
+								Dia 20 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>604</strong> (Rural)<br />
+								<strong>833</strong> (Industrial rural)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Cooperativas de Trabalho</strong></td>
+							<td>
+								15%<br />
+								(sobre ato cooperado)</td>
+							<td>
+								1%, 2% ou 3% &times; FAP</td>
+							<td>
+								5,80%</td>
+							<td>
+								20,8% a 23,8%</td>
+							<td>
+								Remunera&ccedil;&atilde;o do<br />
+								cooperado</td>
+							<td>
+								DARF via DCTFWeb</td>
+							<td>
+								Dia 20 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>507 / 515</strong><br />
+								(conforme atividade)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Entidades sem fins lucrativos<br />
+								(Educa&ccedil;&atilde;o, Sa&uacute;de, Assist&ecirc;ncia Social)</strong></td>
+							<td>
+								0% (Isento - Art. 55 da CF)<br />
+								ou 20% se n&atilde;o imune</td>
+							<td>
+								Isento ou RAT normal</td>
+							<td>
+								Isento ou parcial</td>
+							<td>
+								Vari&aacute;vel<br />
+								(0% a 28,8%)</td>
+							<td>
+								Folha de sal&aacute;rios<br />
+								(se n&atilde;o imune)</td>
+							<td>
+								DARF via DCTFWeb<br />
+								ou isento</td>
+							<td>
+								Dia 20 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>647 / 779</strong><br />
+								(Entidades educacionais)<br />
+								<strong>888</strong> (Assist&ecirc;ncia social)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>&Oacute;rg&atilde;os P&uacute;blicos (RPPS)<br />
+								(Uni&atilde;o, Estados, Munic&iacute;pios)</strong></td>
+							<td>
+								22%<br />
+								(sobre folha de servidores)</td>
+							<td>
+								N&atilde;o Incide<br />
+								(regime pr&oacute;prio)</td>
+							<td>
+								N&atilde;o Incide</td>
+							<td>
+								22%</td>
+							<td>
+								Folha de servidores<br />
+								(vencimentos)</td>
+							<td>
+								DARF / Guia pr&oacute;pria<br />
+								do ente federativo</td>
+							<td>
+								Conforme<br />
+								legisla&ccedil;&atilde;o local</td>
+							<td>
+								<strong>000</strong><br />
+								(n&atilde;o se aplica FPAS<br />
+								ao RPPS)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Produtor Rural PF<br />
+								(Equiparado a Aut&ocirc;nomo)</strong></td>
+							<td>
+								1,2% (sobre comercializa&ccedil;&atilde;o)<br />
+								ou 20% (sobre folha, se optante)</td>
+							<td>
+								N&atilde;o Incide<br />
+								(se sobre receita)</td>
+							<td>
+								0,25% (INCRA)</td>
+							<td>
+								1,45% (receita)<br />
+								ou 20,25% (folha)</td>
+							<td>
+								Receita Bruta<br />
+								ou Folha (optante)</td>
+							<td>
+								DARF via DCTFWeb</td>
+							<td>
+								Dia 20 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>744</strong> (receita)<br />
+								<strong>604</strong> (folha optante)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Contribuinte Individual<br />
+								(Aut&ocirc;nomo / Diretor n&atilde;o empregado)</strong></td>
+							<td>
+								20% (patronal)<br />
+								+ 11% do segurado</td>
+							<td>
+								1%, 2% ou 3% &times; FAP</td>
+							<td>
+								5,80%</td>
+							<td>
+								26,8% a 28,8%<br />
+								+ 11% do segurado</td>
+							<td>
+								Remunera&ccedil;&atilde;o do<br />
+								contribuinte individual</td>
+							<td>
+								DARF via DCTFWeb</td>
+							<td>
+								Dia 20 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>507 / 515 / 612</strong><br />
+								(conforme tomador)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Trabalhador Avulso<br />
+								(N&atilde;o Portu&aacute;rio)</strong></td>
+							<td>
+								20%</td>
+							<td>
+								1%, 2% ou 3% &times; FAP</td>
+							<td>
+								5,80%</td>
+							<td>
+								26,8% a 28,8%</td>
+							<td>
+								Remunera&ccedil;&atilde;o do<br />
+								trabalhador avulso</td>
+							<td>
+								DARF via DCTFWeb</td>
+							<td>
+								Dia 20 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>507 / 515 / 612</strong><br />
+								(conforme tomador)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Trabalhador Avulso Portu&aacute;rio<br />
+								(OGMO)</strong></td>
+							<td>
+								20%</td>
+							<td>
+								1%, 2% ou 3% &times; FAP</td>
+							<td>
+								5,80%</td>
+							<td>
+								26,8% a 28,8%</td>
+							<td>
+								Remunera&ccedil;&atilde;o do<br />
+								trabalhador portu&aacute;rio</td>
+							<td>
+								DARF via DCTFWeb</td>
+							<td>
+								Dia 20 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>507</strong></td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Empresa de Transporte Rodovi&aacute;rio<br />
+								(Carga)</strong></td>
+							<td>
+								20% (ou CPRB 2% s/ receita)</td>
+							<td>
+								3% &times; FAP<br />
+								(atividade de risco)</td>
+							<td>
+								5,80%<br />
+								(+ SEST/SENAT 2,5%)</td>
+							<td>
+								28,3% a 31,3%<br />
+								(ou 8,3% CPRB)</td>
+							<td>
+								Folha ou Receita<br />
+								(se CPRB)</td>
+							<td>
+								DARF via DCTFWeb</td>
+							<td>
+								Dia 20 do m&ecirc;s<br />
+								seguinte</td>
+							<td>
+								<strong>612</strong><br />
+								(Transporte rodovi&aacute;rio)</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					1 Contribui&ccedil;&atilde;o Previdenci&aacute;ria Patronal (CPP)</h2>
+				<p>
+					A <strong>Contribui&ccedil;&atilde;o Previdenci&aacute;ria Patronal (CPP)</strong>, popularmente conhecida como INSS Patronal, &eacute; o tributo de responsabilidade exclusiva do empregador (pessoa jur&iacute;dica ou f&iacute;sica), destinado a financiar a Seguridade Social (Previd&ecirc;ncia, Sa&uacute;de e Assist&ecirc;ncia Social). Diferente do INSS do empregado, <strong>a CPP n&atilde;o pode ser descontada do sal&aacute;rio do trabalhador</strong>; &eacute; um custo adicional ao contrato de trabalho.</p>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Caracter&iacute;stica</th>
+							<th>
+								INSS do Empregado</th>
+							<th>
+								INSS Patronal (CPP)</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Quem paga?</strong></td>
+							<td>
+								Trabalhador (retido na fonte)</td>
+							<td>
+								Empregador (custo do neg&oacute;cio)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Base de C&aacute;lculo</strong></td>
+							<td>
+								Sal&aacute;rio de Contribui&ccedil;&atilde;o (Limitado ao Teto RGPS)</td>
+							<td>
+								Folha de Pagamento Total (Sem limite de teto)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Al&iacute;quota Padr&atilde;o</strong></td>
+							<td>
+								7,5% a 14% (Progressiva)</td>
+							<td>
+								20% (Regra Geral)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Natureza Cont&aacute;bil</strong></td>
+							<td>
+								Passivo Circulante (Obriga&ccedil;&atilde;o a Repassar)</td>
+							<td>
+								Despesa Operacional (Custo com Pessoal)</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					2 Al&iacute;quota RAT (Risco Ambiental do Trabalho): Graus de Risco, CNAE Preponderante</h2>
+				<p>
+					O RAT (Risco Ambiental do Trabalho) &eacute; a base sobre a qual incide o <strong>FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</strong>. Enquanto o RAT &eacute; fixo (1%, 2% ou 3%) e definido pelo CNAE, o FAP &eacute; vari&aacute;vel (0,5 a 2,0) e definido pelo hist&oacute;rico de acidentes. O <strong>RAT (Risco Ambiental do Trabalho)</strong>, antigamente chamado de SAT (Seguro de Acidentes do Trabalho), &eacute; uma contribui&ccedil;&atilde;o previdenci&aacute;ria patronal obrigat&oacute;ria destinada a financiar os benef&iacute;cios concedidos pelo INSS aos trabalhadores v&iacute;timas de acidentes de trabalho, doen&ccedil;as ocupacionais ou que fazem jus &agrave; <strong>Aposentadoria Especial</strong>. O RAT &eacute; um dos tributos mais t&eacute;cnicos da folha de pagamento.</p>
+				<p>
+					O erro mais comum em escrit&oacute;rios de contabilidade &eacute; aplicar o RAT do CNAE principal do CNPJ sobre toda a folha, ignorando que o CNAE preponderante pode ser outro (o que mais emprega), ou ignorando a possibilidade de segrega&ccedil;&atilde;o de atividades para empresas com m&uacute;ltiplos CNAEs.</p>
+				<p>
+					O FAP &eacute; publicado anualmente pela Receita Federal (geralmente em setembro/outubro, com vig&ecirc;ncia em 1&ordm; de janeiro do ano seguinte). O sistema <strong>deve</strong> possuir uma tabela de par&acirc;metros onde o contador possa importar ou atualizar o FAP de cada CNAE do cliente. Um FAP de 0,5 reduz o RAT pela metade; um FAP de 2.0 dobra o RAT.</p>
+				<p>
+					Para o ERP SaaS, recomenda-se:</p>
+				<ul>
+					<li>
+						(I) M&oacute;dulo de &quot;Gest&atilde;o de CNAEs&quot; que permita vincular departamentos/centros de custo a CNAEs espec&iacute;ficos;</li>
+					<li>
+						(II) Motor de c&aacute;lculo do RAT &times; FAP com travas de valida&ccedil;&atilde;o do multiplicador (0,5 a 2,0);</li>
+					<li>
+						(III) Relat&oacute;rio gerencial de &quot;Oportunidade de Redu&ccedil;&atilde;o de RAT&quot; que mostre ao cliente qual seria a economia se ele melhorasse seu FAP atrav&eacute;s de investimentos em Seguran&ccedil;a do Trabalho;</li>
+					<li>
+						(IV) Alertar automaticamente em setembro/outubro de cada ano sobre a publica&ccedil;&atilde;o do novo FAP para o ano seguinte.</li>
+				</ul>
+				<p>
+					O desafio t&eacute;cnico &eacute;:</p>
+				<ul>
+					<li>
+						(i) Mapear corretamente o CNAE para o Grau de Risco (GR);</li>
+					<li>
+						(ii) Identificar o CNAE <strong>preponderante</strong> (que mais emprega); e</li>
+					<li>
+						(iii) Aplicar o FAP corretamente.</li>
+				</ul>
+				<p>
+					Um erro aqui gera desde recolhimento a menor (multa pesada da RFB) at&eacute; recolhimento a maior (preju&iacute;zo financeiro real para o cliente).</p>
+				<h3>
+					2.1. Diferen&ccedil;a entre RAT e FAP</h3>
+				<table border="0" cellpadding="0" cellspacing="0" style="width: 793px;" width="794">
+					<colgroup>
+						<col />
+						<col />
+						<col />
+					</colgroup>
+					<tbody>
+						<tr height="19">
+							<td height="19" style="height: 19px; width: 109px;">
+								<strong>Caracter&iacute;stica</strong></td>
+							<td style="width: 315px;">
+								<strong>RAT (Risco Ambiental do Trabalho)</strong></td>
+							<td style="width: 369px;">
+								<strong>FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</strong></td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								O que &eacute;?</td>
+							<td>
+								Al&iacute;quota fixa baseada no risco da atividade (CNAE)</td>
+							<td>
+								Multiplicador vari&aacute;vel baseado no hist&oacute;rico de acidentes</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Natureza</td>
+							<td>
+								Al&iacute;quota fixa por setor (CNAE)</td>
+							<td>
+								Multiplicador vari&aacute;vel por empresa (CNPJ)</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Quem define?</td>
+							<td>
+								Legisla&ccedil;&atilde;o (IN RFB 2.110/2022)</td>
+							<td>
+								Receita Federal do Brasil (anualmente)</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Varia&ccedil;&atilde;o</td>
+							<td>
+								1%, 2% ou 3%</td>
+							<td>
+								0,5000 a 2,0000</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Periodicidade</td>
+							<td>
+								Permanente (salvo mudan&ccedil;a de CNAE)</td>
+							<td>
+								Anual (vig&ecirc;ncia em 1&ordm; de janeiro)</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								F&oacute;rmula</td>
+							<td>
+								Fixa</td>
+							<td>
+								RAT_Efetivo = RAT &times; FAP</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Base de c&aacute;lculo</td>
+							<td>
+								Risco da atividade econ&ocirc;mica</td>
+							<td>
+								Desempenho acident&aacute;rio real da empresa</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Periodicidade</td>
+							<td>
+								Permanente (salvo altera&ccedil;&atilde;o de CNAE)</td>
+							<td>
+								Anual (vig&ecirc;ncia em 1&ordm; de janeiro)</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Personaliza&ccedil;&atilde;o</td>
+							<td>
+								Igual para todas empresas do mesmo CNAE</td>
+							<td>
+								Individual para cada CNPJ</td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					2.2. Objetivo e Finalidade do RAT</h3>
+				<p>
+					O RAT possui dupla finalidade no custeio da Seguridade Social:</p>
+				<ol>
+					<li>
+						<strong>Custeio da Aposentadoria Especial:</strong> Financia a aposentadoria de trabalhadores expostos a agentes nocivos (qu&iacute;micos, f&iacute;sicos, biol&oacute;gicos) por 15, 20 ou 25 anos.</li>
+					<li>
+						<strong>Custeio de Benef&iacute;cios por Incapacidade:</strong> Financia aux&iacute;lio-doen&ccedil;a acident&aacute;rio (B91), aposentadoria por invalidez acident&aacute;ria e pens&atilde;o por morte decorrente de acidentes de trabalho.</li>
+				</ol>
+				<h3>
+					2.3. A Tabela de Graus de Risco e Al&iacute;quotas</h3>
+				<p>
+					A al&iacute;quota do RAT &eacute; definida pelo <strong>Grau de Risco (GR)</strong> da atividade preponderante da empresa. O GR varia de 1 a 4, mas para fins de RAT, s&atilde;o agrupados em tr&ecirc;s faixas:</p>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Grau de Risco (GR)</th>
+							<th>
+								Classifica&ccedil;&atilde;o do Risco</th>
+							<th>
+								Al&iacute;quota do RAT</th>
+							<th>
+								Exemplo de Atividade (CNAE)</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>1</strong></td>
+							<td>
+								Risco Leve</td>
+							<td>
+								<strong>1%</strong></td>
+							<td>
+								Com&eacute;rcio varejista, servi&ccedil;os de escrit&oacute;rio, desenvolvimento de software</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>2</strong></td>
+							<td>
+								Risco Leve</td>
+							<td>
+								<strong>1%</strong></td>
+							<td>
+								Ind&uacute;stria de alimentos, transporte rodovi&aacute;rio, constru&ccedil;&atilde;o leve</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>3</strong></td>
+							<td>
+								Risco M&eacute;dio</td>
+							<td>
+								<strong>2%</strong></td>
+							<td>
+								Ind&uacute;stria metal&uacute;rgica, ind&uacute;stria qu&iacute;mica, transporte a&eacute;reo</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>4</strong></td>
+							<td>
+								Risco Grave</td>
+							<td>
+								<strong>3%</strong></td>
+							<td>
+								Minera&ccedil;&atilde;o, constru&ccedil;&atilde;o pesada, abate de animais (frigor&iacute;ficos)</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					<strong>Aten&ccedil;&atilde;o para o ERP:</strong> O sistema n&atilde;o deve perguntar &quot;Qual o RAT da empresa?&quot;. O sistema deve perguntar &quot;Qual o CNAE preponderante?&quot; e, atrav&eacute;s de uma tabela interna (baseada no Anexo I da IN RFB 2.110/2022), retornar automaticamente o Grau de Risco e a al&iacute;quota do RAT.</p>
+				<h3>
+					2.4. O CNAE Preponderante e Atividades Secund&aacute;rias</h3>
+				<h4>
+					2.4.1. Conceito de Preponder&acirc;ncia</h4>
+				<p>
+					O RAT n&atilde;o &eacute; definido pelo CNAE principal do cart&atilde;o CNPJ, mas sim pelo <strong>CNAE Preponderante</strong>, que &eacute; aquele que ocupa o <strong>maior n&uacute;mero de trabalhadores</strong> na empresa (Art. 22, &sect;2&ordm;, Lei 8.212/91).</p>
+				<h4>
+					2.4.2. Segrega&ccedil;&atilde;o de Atividades (O &quot;Pulo do Gato&quot; Fiscal)</h4>
+				<p>
+					Se uma empresa possui m&uacute;ltiplos CNAEs com graus de risco diferentes (ex: uma ind&uacute;stria que tem venda no atacado - GR 1 - e fabrica&ccedil;&atilde;o - GR 3), ela pode <strong>segregar as folhas de pagamento</strong> contabilmente e aplicar o RAT espec&iacute;fico de cada CNAE sobre a respectiva folha.</p>
+				<ul>
+					<li>
+						<strong>Regra Geral:</strong> Aplica-se o RAT do CNAE preponderante sobre <strong>toda</strong> a folha.</li>
+					<li>
+						<strong>Exce&ccedil;&atilde;o (Segrega&ccedil;&atilde;o):</strong> Comprova-se contabilmente a folha de cada atividade e aplica-se o RAT de cada CNAE sobre sua respectiva folha.</li>
+				</ul>
+				<p>
+					<strong>Alerta para o ERP:</strong> O sistema deve permitir o cadastro de m&uacute;ltiplos CNAEs por filial e permitir que o contador vincule funcion&aacute;rios ou centros de custo a CNAEs espec&iacute;ficos. Isso habilita a segrega&ccedil;&atilde;o autom&aacute;tica do RAT na hora de gerar a DCTFWeb.</p>
+				<h3>
+					2.5. Exce&ccedil;&otilde;es e Imunidades ao RAT</h3>
+				<p>
+					O RAT <strong>N&Atilde;O</strong> incide (ou &eacute; recolhido de forma diferente) nas seguintes situa&ccedil;&otilde;es:</p>
+				<ul>
+					<li>
+						<strong>Simples Nacional (Anexos I, II, III, V):</strong> O RAT est&aacute; embutido no DAS. Al&iacute;quota zero na folha.</li>
+					<li>
+						<strong>Empregador Dom&eacute;stico:</strong> Possui al&iacute;quota pr&oacute;pria e fixa de 0,8% (n&atilde;o usa a tabela de GR).</li>
+					<li>
+						<strong>MEI:</strong> N&atilde;o recolhe RAT.</li>
+					<li>
+						<strong>Entidades Beneficentes (CEBAS):</strong> S&atilde;o imunes &agrave; contribui&ccedil;&atilde;o patronal (incluindo RAT), desde que cumpram os requisitos legais.</li>
+					<li>
+						<strong>Cooperativas de Trabalho M&eacute;dico:</strong> Possuem regras espec&iacute;ficas de substitui&ccedil;&atilde;o tribut&aacute;ria.</li>
+				</ul>
+				<h2>
+					3 FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o): Metodologia, C&aacute;lculo, Contesta&ccedil;&atilde;o&nbsp;</h2>
+				<p>
+					O <strong>FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</strong> &eacute; um multiplicador individualizado, atribu&iacute;do anualmente pela Receita Federal do Brasil a cada estabelecimento (CNPJ), que incide diretamente sobre a al&iacute;quota do RAT (Risco Ambiental do Trabalho). Ele funciona como um mecanismo de <strong>b&ocirc;nus e malus</strong> (pr&ecirc;mio e puni&ccedil;&atilde;o) baseado no hist&oacute;rico de acidentes de trabalho e doen&ccedil;as ocupacionais da empresa.</p>
+				<p>
+					O FAP &eacute;, sem d&uacute;vida, a vari&aacute;vel mais din&acirc;mica e impactante do custo patronal da folha de pagamento. Enquanto o RAT &eacute; fixo (definido pelo CNAE), o FAP &eacute; <strong>vari&aacute;vel e individualizado</strong> para cada CNPJ, podendo <strong>reduzir pela metade ou dobrar</strong> o custo do RAT.</p>
+				<p>
+					Para um ERP SaaS, dominar o FAP significa entregar ao cliente n&atilde;o apenas uma folha correta, mas uma <strong>ferramenta estrat&eacute;gica de redu&ccedil;&atilde;o de custos</strong>. Um FAP mal aplicado gera passivo fiscal milion&aacute;rio; um FAP bem gerenciado pode economizar centenas de milhares de reais por ano para o cliente.</p>
+				<h3>
+					3.3. Diferen&ccedil;a entre RAT e FAP</h3>
+				<table border="0" cellpadding="0" cellspacing="0" style="width: 793px;" width="794">
+					<colgroup>
+						<col />
+						<col />
+						<col />
+					</colgroup>
+					<tbody>
+						<tr height="19">
+							<td height="19" style="height: 19px; width: 109px;">
+								Caracter&iacute;stica</td>
+							<td style="width: 315px;">
+								RAT (Risco Ambiental do Trabalho)</td>
+							<td style="width: 369px;">
+								FAP (Fator Acident&aacute;rio de Preven&ccedil;&atilde;o)</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								O que &eacute;?</td>
+							<td>
+								Al&iacute;quota fixa baseada no risco da atividade (CNAE)</td>
+							<td>
+								Multiplicador vari&aacute;vel baseado no hist&oacute;rico de acidentes</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Natureza</td>
+							<td>
+								Al&iacute;quota fixa por setor (CNAE)</td>
+							<td>
+								Multiplicador vari&aacute;vel por empresa (CNPJ)</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Quem define?</td>
+							<td>
+								Legisla&ccedil;&atilde;o (IN RFB 2.110/2022)</td>
+							<td>
+								Receita Federal do Brasil (anualmente)</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Varia&ccedil;&atilde;o</td>
+							<td>
+								1%, 2% ou 3%</td>
+							<td>
+								<span style="color:#ff0000;">0,5000</span> a 2,0000</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Periodicidade</td>
+							<td>
+								Permanente (salvo mudan&ccedil;a de CNAE)</td>
+							<td>
+								Anual (vig&ecirc;ncia em 1&ordm; de janeiro)</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								F&oacute;rmula</td>
+							<td>
+								Fixa</td>
+							<td>
+								RAT_Efetivo = RAT &times; FAP</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Base de c&aacute;lculo</td>
+							<td>
+								Risco da atividade econ&ocirc;mica</td>
+							<td>
+								Desempenho acident&aacute;rio real da empresa</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Periodicidade</td>
+							<td>
+								Permanente (salvo altera&ccedil;&atilde;o de CNAE)</td>
+							<td>
+								Anual (vig&ecirc;ncia em 1&ordm; de janeiro)</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height: 19px;">
+								Personaliza&ccedil;&atilde;o</td>
+							<td>
+								Igual para todas empresas do mesmo CNAE</td>
+							<td>
+								Individual para cada CNPJ</td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					3.4. Objetivo e Finalidade do FAP</h3>
+				<h4>
+					3.4.1. Finalidade Extrafiscal</h4>
+				<p>
+					O FAP possui uma clara <strong>fun&ccedil;&atilde;o extrafiscal</strong> (indutora de comportamento): incentivar as empresas a investirem em Seguran&ccedil;a e Medicina do Trabalho. A l&oacute;gica &eacute; simples:</p>
+				<ul>
+					<li>
+						<strong>Empresas seguras (poucos acidentes):</strong> FAP &lt; 1,0 &rarr; Pagam <strong>menos</strong> RAT (b&ocirc;nus)</li>
+					<li>
+						<strong>Empresas na m&eacute;dia do setor:</strong> FAP &asymp; 1,0 &rarr; Pagam RAT &quot;seco&quot;</li>
+					<li>
+						<strong>Empresas acidentog&ecirc;nicas (muitos acidentes):</strong> FAP &gt; 1,0 &rarr; Pagam <strong>mais</strong> RAT (puni&ccedil;&atilde;o)</li>
+				</ul>
+				<h2>
+					3.5. Metodologia de C&aacute;lculo do FAP pela Dataprev</h2>
+				<h3>
+					3.5.1 Os Tr&ecirc;s Pilares do C&aacute;lculo</h3>
+				<p>
+					A Receita Federal, por meio da Dataprev, calcula o FAP com base em tr&ecirc;s indicadores do <strong>bienio anterior</strong> (dois anos antes da divulga&ccedil;&atilde;o):</p>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Fator</th>
+							<th>
+								O que mede?</th>
+							<th>
+								F&oacute;rmula Simplificada</th>
+							<th>
+								Peso no C&aacute;lculo</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Frequ&ecirc;ncia (F)</strong></td>
+							<td>
+								N&uacute;mero de acidentes em rela&ccedil;&atilde;o ao total de trabalhadores</td>
+							<td>
+								N&ordm; de Acidentes &divide; N&ordm; de Trabalhadores</td>
+							<td>
+								Significativo</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Gravidade (G)</strong></td>
+							<td>
+								Dias perdidos e dias debitados por acidentes</td>
+							<td>
+								(Dias Perdidos + Dias Debitados) &divide; N&ordm; de Trabalhadores</td>
+							<td>
+								Alto</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Custo (C)</strong></td>
+							<td>
+								Valor dos benef&iacute;cios previdenci&aacute;rios acident&aacute;rios pagos</td>
+							<td>
+								Valor Benef&iacute;cios &divide; Receita Bruta da empresa</td>
+							<td>
+								Muito Alto</td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					3.5.2. O Ranking por CNAE</h3>
+				<p>
+					Ap&oacute;s calcular F, G e C para cada empresa, a Dataprev <strong>ordena todas as empresas do mesmo CNAE</strong> (Classe) do melhor desempenho para o pior. O FAP &eacute; atribu&iacute;do conforme a posi&ccedil;&atilde;o da empresa nesse ranking:</p>
+				<ul>
+					<li>
+						<strong>Top 25% (melhores):</strong> FAP entre 0,5000 e 0,9999 (b&ocirc;nus)</li>
+					<li>
+						<strong>25% a 75% (m&eacute;dia):</strong> FAP = 1,0000 (neutro)</li>
+					<li>
+						<strong>Bottom 25% (piores):</strong> FAP entre 1,0001 e 2,0000 (malus)</li>
+				</ul>
+				<p>
+					<strong>Aten&ccedil;&atilde;o:</strong> Apenas empresas com <strong>m&iacute;nimo de 3 v&iacute;nculos ativos</strong> e com <strong>acidentes registrados no CNIS</strong> (Comunica&ccedil;&atilde;o de Acidente de Trabalho - CAT) entram no c&aacute;lculo. Empresas sem acidentes ou muito pequenas recebem FAP = 1,0000 (m&eacute;dia).</p>
+				<h2>
+					3.6 Varia&ccedil;&atilde;o do FAP e Impactos Pr&aacute;ticos</h2>
+				<h3>
+					3.6.1. Impacto Econ&ocirc;mico</h3>
+				<p>
+					O FAP transfere para o empregador parte do custo dos acidentes de trabalho. Se a empresa gasta pouco em preven&ccedil;&atilde;o, pagar&aacute; muito em tributos. Se investe em SST, ser&aacute; recompensada com redu&ccedil;&atilde;o tribut&aacute;ria.</p>
+				<h3>
+					3.6.2 Tabela de Impacto do FAP</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								FAP</th>
+							<th>
+								Classifica&ccedil;&atilde;o</th>
+							<th>
+								Impacto no RAT (ex: RAT base 2%)</th>
+							<th>
+								RAT Ajustado</th>
+							<th>
+								Interpreta&ccedil;&atilde;o</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>0,5000</strong></td>
+							<td>
+								B&ocirc;nus M&aacute;ximo</td>
+							<td>
+								2% &times; <span style="color:#ff0000;">0,5</span></td>
+							<td>
+								1,0%</td>
+							<td>
+								Empresa excelente em SST</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>0,7500</strong></td>
+							<td>
+								B&ocirc;nus Moderado</td>
+							<td>
+								2% &times; 0,75</td>
+							<td>
+								1,5%</td>
+							<td>
+								Empresa acima da m&eacute;dia</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>1,0000</strong></td>
+							<td>
+								Neutro (M&eacute;dia)</td>
+							<td>
+								2% &times; 1,0</td>
+							<td>
+								2,0%</td>
+							<td>
+								Empresa na m&eacute;dia do setor</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>1,2500</strong></td>
+							<td>
+								Malus Moderado</td>
+							<td>
+								2% &times; 1,25</td>
+							<td>
+								2,5%</td>
+							<td>
+								Empresa abaixo da m&eacute;dia</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>1,5000</strong></td>
+							<td>
+								Malus Alto</td>
+							<td>
+								2% &times; 1,5</td>
+							<td>
+								3,0%</td>
+							<td>
+								Empresa com muitos acidentes</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>2,0000</strong></td>
+							<td>
+								Malus M&aacute;ximo</td>
+							<td>
+								2% &times; 2,0</td>
+							<td>
+								4,0%</td>
+							<td>
+								Empresa grav&iacute;ssima em SST</td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					3.6.3 Exemplo Pr&aacute;tico de Impacto Financeiro</h3>
+				<p>
+					Considere uma empresa com <strong>Folha de Pagamento mensal de R$ 500.000,00</strong> e <strong>RAT base de 3%</strong> (Grau de Risco 4 - atividade de alto risco):</p>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Cen&aacute;rio</th>
+							<th>
+								FAP</th>
+							<th>
+								RAT Ajustado</th>
+							<th>
+								Custo Mensal</th>
+							<th>
+								Custo Anual</th>
+							<th>
+								Varia&ccedil;&atilde;o vs. M&eacute;dia</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Empresa Excelente</strong></td>
+							<td>
+								0,5000</td>
+							<td>
+								1,5%</td>
+							<td>
+								R$ 7.500,00</td>
+							<td>
+								R$ 90.000,00</td>
+							<td>
+								<strong>-R$ 90.000,00/ano</strong></td>
+						</tr>
+						<tr>
+							<td>
+								<strong>M&eacute;dia do Setor</strong></td>
+							<td>
+								1,0000</td>
+							<td>
+								3,0%</td>
+							<td>
+								R$ 15.000,00</td>
+							<td>
+								R$ 180.000,00</td>
+							<td>
+								Refer&ecirc;ncia</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Empresa Cr&iacute;tica</strong></td>
+							<td>
+								2,0000</td>
+							<td>
+								6,0%</td>
+							<td>
+								R$ 30.000,00</td>
+							<td>
+								R$ 360.000,00</td>
+							<td>
+								<strong>+R$ 180.000,00/ano</strong></td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					<strong>Impacto real:</strong> A diferen&ccedil;a entre uma empresa com FAP 0,5 e outra com FAP 2,0 &eacute; de <strong>R$ 270.000,00 por ano</strong> apenas no RAT. Esse &eacute; o argumento comercial mais poderoso para o contador vender projetos de SST para o cliente.</p>
+				<h3>
+					<strong>3.7 Exce&ccedil;&otilde;es ao FAP:&nbsp;</strong><strong>Quem N&Atilde;O est&aacute; sujeito ao FAP?</strong></h3>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Tipo de Empregador</th>
+							<th>
+								Sujeito ao FAP?</th>
+							<th>
+								Motivo</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Simples Nacional (Anexos I, II, III, V)</td>
+							<td>
+								N&Atilde;O</td>
+							<td>
+								CPP e RAT est&atilde;o inclusos no DAS</td>
+						</tr>
+						<tr>
+							<td>
+								MEI (com empregado)</td>
+							<td>
+								N&Atilde;O</td>
+							<td>
+								Al&iacute;quota patronal fixa de 3%</td>
+						</tr>
+						<tr>
+							<td>
+								Empregador Dom&eacute;stico</td>
+							<td>
+								N&Atilde;O</td>
+							<td>
+								RAT fixo de 0,8% (n&atilde;o usa tabela de GR)</td>
+						</tr>
+						<tr>
+							<td>
+								Entidades Beneficentes (CEBAS)</td>
+							<td>
+								N&Atilde;O</td>
+							<td>
+								Imunes &agrave; contribui&ccedil;&atilde;o patronal</td>
+						</tr>
+						<tr>
+							<td>
+								Empresas Desoneradas (CPRB)</td>
+							<td>
+								SIM</td>
+							<td>
+								RAT &times; FAP incide sobre a folha mesmo na desonera&ccedil;&atilde;o</td>
+						</tr>
+						<tr>
+							<td>
+								Simples Nacional (Anexo IV)</td>
+							<td>
+								SIM</td>
+							<td>
+								Recolhe CPP + RAT + Terceiros fora do DAS</td>
+						</tr>
+						<tr>
+							<td>
+								Lucro Real / Presumido</td>
+							<td>
+								SIM</td>
+							<td>
+								Regra geral da CPP</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					4 CONTRIBUI&Ccedil;&Otilde;ES PARA TERCEIROS: SISTEMA FPAS, ENTIDADES, CONV&Ecirc;NIOS</h2>
+				<p>
+					As &quot;Contribui&ccedil;&otilde;es para Terceiros&quot; representam, em regra, um custo adicional de <strong>5,8% sobre a folha de pagamento</strong> para empresas do Lucro Real e Presumido. O maior desafio t&eacute;cnico n&atilde;o &eacute; apenas multiplicar a folha por 5,8%, mas sim:</p>
+				<ul>
+					<li>
+						Mapear corretamente o CNAE da empresa para o c&oacute;digo <strong>FPAS</strong> (Fundos e Servi&ccedil;os de Terceiros);</li>
+					<li>
+						Identificar se a empresa possui <strong>conv&ecirc;nio com o Sistema S</strong> (o que reduz a al&iacute;quota em at&eacute; 50%);&nbsp;</li>
+					<li>
+						Segregar as al&iacute;quotas para a DCTFWeb. Um erro no FPAS gera recolhimento indevido (para a entidade errada) ou sonega&ccedil;&atilde;o (para a entidade correta), ambas com multas pesadas.</li>
+				</ul>
+				<h3>
+					4.1 Conceito e Natureza Jur&iacute;dica: O que s&atilde;o as Contribui&ccedil;&otilde;es para Terceiros?</h3>
+				<p>
+					S&atilde;o contribui&ccedil;&otilde;es parafiscais obrigat&oacute;rias, arrecadadas pela Receita Federal do Brasil (RFB), destinadas a financiar:&nbsp;</p>
+				<ul>
+					<li>
+						<strong>Entidades privadas</strong> que prestam servi&ccedil;os de interesse p&uacute;blico e social (o chamado &quot;<strong>Sistema S</strong>&quot;), e</li>
+					<li>
+						<strong>Fundos governamentais</strong> espec&iacute;ficos (como o Sal&aacute;rio-Educa&ccedil;&atilde;o e o INCRA).</li>
+				</ul>
+				<h3>
+					4.2 O Sistema FPAS (Fundos e Servi&ccedil;os de Terceiros)</h3>
+				<p>
+					O <strong>FPAS (</strong>Fundo da Previd&ecirc;ncia e Assist&ecirc;ncia Social) &eacute; um <strong>c&oacute;digo num&eacute;rico de 3 d&iacute;gitos</strong> que agrupa as atividades econ&ocirc;micas com base no <strong>CNAE</strong> (Classifica&ccedil;&atilde;o Nacional de Atividades Econ&ocirc;micas) preponderante da empresa.</p>
+				<p>
+					&Eacute; o FPAS que dita <strong>quais</strong> entidades a empresa deve financiar.</p>
+				<p>
+					O principal objetivo do FPAS &eacute; permitir que a Receita Federal do Brasil identifique quais empresas s&atilde;o obrigadas ou n&atilde;o a contribuir para determinadas entidades sociais. A Receita Federal do Brasil &eacute; respons&aacute;vel pelo recolhimento, cobran&ccedil;a, arrecada&ccedil;&atilde;o e fiscaliza&ccedil;&atilde;o da contribui&ccedil;&atilde;o social.</p>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Grupo FPAS</th>
+							<th>
+								Segmento Econ&ocirc;mico</th>
+							<th>
+								Entidades Financiadas</th>
+							<th>
+								Al&iacute;quota Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>507</strong></td>
+							<td>
+								Ind&uacute;stria, Constru&ccedil;&atilde;o Civil e Transporte (Terrestre)</td>
+							<td>
+								SESI, SENAI, SEBRAE, Sal&aacute;rio-Educa&ccedil;&atilde;o, INCRA</td>
+							<td>
+								5,8%</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>515</strong></td>
+							<td>
+								Com&eacute;rcio, Servi&ccedil;os, Profissional Liberal e Sa&uacute;de</td>
+							<td>
+								SESC, SENAC, SEBRAE, Sal&aacute;rio-Educa&ccedil;&atilde;o, INCRA</td>
+							<td>
+								5,8%</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>566</strong></td>
+							<td>
+								Transporte Aquavi&aacute;rio e A&eacute;reo</td>
+							<td>
+								SEST, SENAT, DPC / Fundo Aerovi&aacute;rio</td>
+							<td>
+								5,8% (composi&ccedil;&atilde;o pr&oacute;pria)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>574</strong></td>
+							<td>
+								Cooperativas</td>
+							<td>
+								SESCOOP</td>
+							<td>
+								2,5% (apenas SESCOOP)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>582</strong></td>
+							<td>
+								Transporte Rodovi&aacute;rio</td>
+							<td>
+								SEST, SENAT, SEBRAE, Sal&aacute;rio-Educa&ccedil;&atilde;o, INCRA</td>
+							<td>
+								5,8% (composi&ccedil;&atilde;o pr&oacute;pria)</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					<strong>Aten&ccedil;&atilde;o para o ERP:</strong> O sistema n&atilde;o deve perguntar &quot;Qual o FPAS da empresa?&quot;. O ERP deve possuir uma tabela de depara (<code>CNAE &rarr; FPAS</code>) baseada no Anexo III da IN RFB 2.110/2022. Ao cadastrar o CNAE preponderante, o sistema retorna o FPAS automaticamente.</p>
+				<h3>
+					4.3 Entidades/Fundos/Terceiros</h3>
+				<p>
+					O C&oacute;digo FPAS define quais empresas devem contribuir para a Seguridade Social e outras entidades, fundos e terceiros, tais como:</p>
+				<ul>
+					<li>
+						● Sal&aacute;rio-Educa&ccedil;&atilde;o ● INCRA ● SENAI ● SESI ● SENAC ● SESC ● SEBRAE ● DPC ● Fundo Aerovi&aacute;rio ● SENAR ● SEST ● SENAT ● SESCOOP</li>
+				</ul>
+				<div>
+					&nbsp;Para identificar o c&oacute;digo FPAS de uma empresa, &eacute; necess&aacute;rio consultar a<strong> Instru&ccedil;&atilde;o Normativa RFB n&ordm; 2.110, de 17 de outubro de 2022</strong>. O Anexo II desta instru&ccedil;&atilde;o normativa cont&eacute;m os c&oacute;digos FPAS por grupos de atividades.</div>
+				<h4>
+					<strong>4.3.1 Grupos de Atividades e C&oacute;digos FPAS (Exemplos)</strong></h4>
+				<ul>
+					<li>
+						Grupo 1: Confedera&ccedil;&atilde;o Nacional da Ind&uacute;stria - C&oacute;digo 507</li>
+					<li>
+						Grupo 2: Confedera&ccedil;&atilde;o Nacional do Com&eacute;rcio - C&oacute;digo 515</li>
+					<li>
+						Grupo 3: Confedera&ccedil;&atilde;o Nacional dos Transportes Mar&iacute;timos Fluviais (e outras atividades, como empresas aerovi&aacute;rias com c&oacute;digo 558)</li>
+					<li>
+						Grupo 4: Transportes Terrestres (com v&aacute;rios c&oacute;digos, como 507 e 612)</li>
+					<li>
+						Comunica&ccedil;&otilde;es e Publicidades (com dois c&oacute;digos)</li>
+					<li>
+						Confedera&ccedil;&atilde;o Nacional de Educa&ccedil;&atilde;o e Cultura (c&oacute;digos por grupos de atividades)</li>
+				</ul>
+				<h3>
+					4.4. Detalhamento das Al&iacute;quotas (Regra Geral de 5,8%)</h3>
+				<table border="0" cellpadding="0" cellspacing="0" style="width:972px;" width="972">
+					<colgroup>
+						<col />
+						<col />
+						<col />
+					</colgroup>
+					<tbody>
+						<tr height="19">
+							<td height="19" style="height:19px;width:475px;">
+								<strong>Entidade</strong></td>
+							<td style="width:103px;">
+								<strong>Al&iacute;quota</strong></td>
+							<td style="width:395px;">
+								<strong>Finalidade</strong></td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								Sal&aacute;rio-Educa&ccedil;&atilde;o</td>
+							<td align="right">
+								2,50%</td>
+							<td>
+								Financiamento do ensino fundamental p&uacute;blico (FNDE)</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								SESI (Servi&ccedil;o Social da Ind&uacute;stria)</td>
+							<td align="right">
+								1,50%</td>
+							<td>
+								Bem-estar, sa&uacute;de e lazer do trabalhador industrial</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								SENAI (Servi&ccedil;o Nacional de Aprendizagem Industrial)</td>
+							<td align="right">
+								1,00%</td>
+							<td>
+								Educa&ccedil;&atilde;o profissional e tecnol&oacute;gica para a ind&uacute;stria</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								SEBRAE (Servi&ccedil;o de Apoio &agrave;s Micro e Pequenas Empresas)</td>
+							<td align="right">
+								0,60%</td>
+							<td>
+								Fomento ao empreendedorismo e pequenos neg&oacute;cios</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								INCRA (Instituto Nacional de Coloniza&ccedil;&atilde;o e Reforma Agr&aacute;ria)</td>
+							<td align="right">
+								0,20%</td>
+							<td>
+								Programas de reforma agr&aacute;ria e desenvolvimento rural</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								TOTAL</td>
+							<td align="right">
+								5,80%</td>
+							<td>
+								-</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					<strong>Composi&ccedil;&atilde;o do Grupo 515 (Com&eacute;rcio / Servi&ccedil;os)</strong></p>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Entidade</th>
+							<th>
+								Al&iacute;quota</th>
+							<th>
+								Finalidade</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Sal&aacute;rio-Educa&ccedil;&atilde;o</strong></td>
+							<td>
+								2,5%</td>
+							<td>
+								Financiamento do ensino fundamental p&uacute;blico (FNDE)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>SESC</strong> (Servi&ccedil;o Social do Com&eacute;rcio)</td>
+							<td>
+								1,5%</td>
+							<td>
+								Bem-estar, cultura e lazer do trabalhador do com&eacute;rcio</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>SENAC</strong> (Servi&ccedil;o Nacional de Aprendizagem Comercial)</td>
+							<td>
+								1,0%</td>
+							<td>
+								Educa&ccedil;&atilde;o profissional para o com&eacute;rcio e servi&ccedil;os</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>SEBRAE</strong></td>
+							<td>
+								0,6%</td>
+							<td>
+								Fomento ao empreendedorismo</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>INCRA</strong></td>
+							<td>
+								0,2%</td>
+							<td>
+								Reforma agr&aacute;ria</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>TOTAL</strong></td>
+							<td>
+								<strong>5,8%</strong></td>
+							<td>
+								-</td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					4.5. Exce&ccedil;&otilde;es, Imunidades e Redu&ccedil;&otilde;es de Al&iacute;quota</h3>
+				<div>
+					Quem N&Atilde;O recolhe os 5,8%?</div>
+				<div>
+					&nbsp;</div>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Tipo de Empresa</th>
+							<th>
+								Regra dos Terceiros</th>
+							<th>
+								Motivo Legal</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Simples Nacional (Anexos I, II, III, V)</strong></td>
+							<td>
+								<strong>N&atilde;o recolhe</strong> (Al&iacute;quota 0%)</td>
+							<td>
+								As contribui&ccedil;&otilde;es j&aacute; est&atilde;o embutidas na guia &uacute;nica do DAS (LC 123/2006)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>MEI (Microempreendedor Individual)</strong></td>
+							<td>
+								<strong>N&atilde;o recolhe</strong></td>
+							<td>
+								Isen&ccedil;&atilde;o total de contribui&ccedil;&otilde;es patronais e terceiros</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Empregador Dom&eacute;stico</strong></td>
+							<td>
+								<strong>N&atilde;o recolhe</strong></td>
+							<td>
+								LC 150/2015 n&atilde;o prev&ecirc; contribui&ccedil;&atilde;o a terceiros para dom&eacute;sticos</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Entidades Beneficentes (CEBAS)</strong></td>
+							<td>
+								<strong>Imunes</strong> (Al&iacute;quota 0%)</td>
+							<td>
+								Imunidade tribut&aacute;ria constitucional (Art. 150, VI, &#39;c&#39;, CF/88)</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Simples Nacional (Anexo IV)</strong></td>
+							<td>
+								<strong>Recolhe integralmente (5,8%)</strong></td>
+							<td>
+								A CPP e os Terceiros n&atilde;o est&atilde;o no DAS; recolhe via DARF/DCTFWeb</td>
+						</tr>
+					</tbody>
+				</table>
+				<h4>
+					4.5.1 O &quot;Pulo do Gato&quot;: Conv&ecirc;nio com o Sistema S (Redu&ccedil;&atilde;o de 50%)</h4>
+				<p>
+					Empresas que mant&ecirc;m <strong>escolas pr&oacute;prias de aprendizagem</strong> (ou que financiam cursos profissionalizantes para seus empregados e filhos, reconhecidos pelo MEC/MTE) podem firmar conv&ecirc;nio com o SENAI ou SENAC.</p>
+				<ul>
+					<li>
+						<strong>Regra Geral:</strong> A empresa recolhe 1,0% para SENAI/SENAC.</li>
+					<li>
+						<strong>Com Conv&ecirc;nio:</strong> A empresa deixa de recolher 0,5% para o SENAI/SENAC e direciona esse valor para a manuten&ccedil;&atilde;o de sua pr&oacute;pria escola. O recolhimento ao Sistema S cai pela metade.</li>
+					<li>
+						<strong>Impacto:</strong> Em vez de 5,8%, a empresa passa a recolher <strong>5,3%</strong> (0,5% para SENAI/SENAC + 5,3% para as demais entidades).</li>
+				</ul>
+				<p>
+					<strong>Alerta para o ERP:</strong> O sistema deve ter um campo booleano (<code>possui_convenio_sistema_s</code>) no cadastro da empresa. Se <code>True</code>, o motor de c&aacute;lculo deve reduzir automaticamente a al&iacute;quota do SENAI (de 1,0% para 0,5%) ou do SENAC (de 1,0% para 0,5%).</p>
+				<h3>
+					4.6 S&iacute;ntese Operacional para Escrit&oacute;rios de Contabilidade</h3>
+				<p>
+					As Contribui&ccedil;&otilde;es para Terceiros representam um custo invis&iacute;vel, mas massivo, para empresas fora do Simples Nacional. Um erro de FPAS &eacute; um dos erros mais caros que um escrit&oacute;rio pode cometer, pois a RFB cruza o CNAE da empresa com as guias recolhidas e autua imediatamente.</p>
+				<p>
+					Para o ERP SaaS, recomenda-se:</p>
+				<ul>
+					<li>
+						Construir uma tabela robusta de <code>CNAE &rarr; FPAS</code> no banco de dados, impedindo o cadastro manual;</li>
+					<li>
+						Implementar o motor de c&aacute;lculo com a l&oacute;gica do <strong>Conv&ecirc;nio do Sistema S</strong> (redu&ccedil;&atilde;o de 50% no SENAI/SENAC), pois isso gera uma economia real e imediata para o cliente;</li>
+					<li>
+						Criar alertas para empresas do Simples Anexo IV, lembrando o contador de que elas <strong>devem</strong> recolher os 5,8% via DARF;</li>
+					<li>
+						(Segregar contabilmente os valores por entidade (ex: conta de despesa &quot;SESI&quot;, conta &quot;SENAI&quot;), facilitando a concilia&ccedil;&atilde;o com a DCTFWeb e a presta&ccedil;&atilde;o de contas ao cliente.s</li>
+				</ul>
+				<h2>
+					TABELA COMPLEMENTAR: C&Oacute;DIGOS FPAS POR SETOR DE ATIVIDADE</h2>
+				<table border="1" cellpadding="6" cellspacing="0">
+					<thead>
+						<tr>
+							<th>
+								Setor de Atividade</th>
+							<th>
+								C&oacute;digo FPAS</th>
+							<th>
+								Al&iacute;quota Terceiros</th>
+							<th>
+								Entidades Destinat&aacute;rias</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Ind&uacute;stria em Geral</td>
+							<td>
+								<strong>507</strong></td>
+							<td>
+								5,8%</td>
+							<td>
+								SESI (1,5%), SENAI (1%), INCRA (0,2%), Sal&aacute;rio-Educa&ccedil;&atilde;o (2,5%), SEBRAE (0,6%)</td>
+						</tr>
+						<tr>
+							<td>
+								Com&eacute;rcio e Servi&ccedil;os em Geral</td>
+							<td>
+								<strong>515</strong></td>
+							<td>
+								5,8%</td>
+							<td>
+								SESC (1,5%), SENAC (1%), INCRA (0,2%), Sal&aacute;rio-Educa&ccedil;&atilde;o (2,5%), SEBRAE (0,6%)</td>
+						</tr>
+						<tr>
+							<td>
+								Transporte Rodovi&aacute;rio de Cargas</td>
+							<td>
+								<strong>612</strong></td>
+							<td>
+								5,8%</td>
+							<td>
+								SEST (1,5%), SENAT (1%), INCRA (0,2%), Sal&aacute;rio-Educa&ccedil;&atilde;o (2,5%), SEBRAE (0,6%)</td>
+						</tr>
+						<tr>
+							<td>
+								Agroind&uacute;stria (Folha Rural)</td>
+							<td>
+								<strong>604</strong></td>
+							<td>
+								2,7%</td>
+							<td>
+								SENAR (2,5%), INCRA (0,2%)</td>
+						</tr>
+						<tr>
+							<td>
+								Agroind&uacute;stria (Folha Industrial Rural)</td>
+							<td>
+								<strong>833</strong></td>
+							<td>
+								5,8%</td>
+							<td>
+								SESI, SENAI, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, SEBRAE</td>
+						</tr>
+						<tr>
+							<td>
+								Produtor Rural PF (Receita Bruta)</td>
+							<td>
+								<strong>744</strong></td>
+							<td>
+								0,25%</td>
+							<td>
+								INCRA (0,25%)</td>
+						</tr>
+						<tr>
+							<td>
+								Simples Nacional - Anexo I (Com&eacute;rcio)</td>
+							<td>
+								<strong>582</strong></td>
+							<td>
+								Incluso no DAS</td>
+							<td>
+								SESC, SENAC, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, SEBRAE</td>
+						</tr>
+						<tr>
+							<td>
+								Simples Nacional - Anexo II (Ind&uacute;stria)</td>
+							<td>
+								<strong>589</strong></td>
+							<td>
+								Incluso no DAS</td>
+							<td>
+								SESI, SENAI, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, SEBRAE</td>
+						</tr>
+						<tr>
+							<td>
+								Simples Nacional - Anexo III (Servi&ccedil;os)</td>
+							<td>
+								<strong>596</strong></td>
+							<td>
+								Incluso no DAS</td>
+							<td>
+								SESC, SENAC, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, SEBRAE</td>
+						</tr>
+						<tr>
+							<td>
+								Simples Nacional - Anexo V (Servi&ccedil;os)</td>
+							<td>
+								<strong>604</strong></td>
+							<td>
+								Incluso no DAS</td>
+							<td>
+								SESC, SENAC, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, SEBRAE</td>
+						</tr>
+						<tr>
+							<td>
+								Empregador Dom&eacute;stico</td>
+							<td>
+								<strong>688</strong></td>
+							<td>
+								N&atilde;o Incide</td>
+							<td>
+								N&atilde;o aplic&aacute;vel</td>
+						</tr>
+						<tr>
+							<td>
+								Entidades Educacionais / Culturais</td>
+							<td>
+								<strong>647 / 779</strong></td>
+							<td>
+								4,5% ou isento</td>
+							<td>
+								SESC, SENAC, INCRA, Sal&aacute;rio-Educa&ccedil;&atilde;o, SEBRAE</td>
+						</tr>
+						<tr>
+							<td>
+								Entidades de Assist&ecirc;ncia Social</td>
+							<td>
+								<strong>888</strong></td>
+							<td>
+								Isento ou parcial</td>
+							<td>
+								Conforme imunidade</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					6. Integra&ccedil;&atilde;o com eSocial e DCTFWeb</h2>
+				<h3>
+					6.1. Eventos do eSocial Envolvidos</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Evento</th>
+							<th>
+								Informa&ccedil;&atilde;o Chave</th>
+							<th>
+								Impacto na Carga Patronal</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>S-1000</strong></td>
+							<td>
+								Informa&ccedil;&otilde;es do Empregador (Regime, Ind. Desonera&ccedil;&atilde;o)</td>
+							<td>
+								Define se a empresa &eacute; desonerada (CPRB) ou regra geral.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>S-1005</strong></td>
+							<td>
+								Tabela de Estabelecimentos (CNAE, <code>aliqRat</code>, <code>fap</code>, <code>aliqRatAjust</code>)</td>
+							<td>
+								Cadastra o FAP e o RAT ajustado por filial (CNPJ completo).</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>S-1200 / S-1202</strong></td>
+							<td>
+								Remunera&ccedil;&atilde;o de Empregados e Trabalhadores Avulsos</td>
+							<td>
+								Fornece a base de c&aacute;lculo (Folha) para CPP, RAT e Terceiros.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>S-1280</strong></td>
+							<td>
+								Informa&ccedil;&otilde;es sobre Contribui&ccedil;&atilde;o Previdenci&aacute;ria Substitu&iacute;da / Terceiros</td>
+							<td>
+								Detalha a base e al&iacute;quotas dos Terceiros e eventuais segrega&ccedil;&otilde;es de CNAE.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>S-1299</strong></td>
+							<td>
+								Fechamento dos Eventos Peri&oacute;dicos</td>
+							<td>
+								Consolida as bases e envia para a DCTFWeb.</td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					6.2. O Fluxo na DCTFWeb</h3>
+				<ol>
+					<li>
+						O eSocial processa os eventos e calcula as bases.</li>
+					<li>
+						A DCTFWeb importa os dados e aplica as al&iacute;quotas (CPP, RAT&times;FAP, Terceiros).</li>
+					<li>
+						O sistema da RFB segrega os cr&eacute;ditos por entidade (ex: quanto vai para o SENAI, quanto para o INCRA).</li>
+					<li>
+						S&atilde;o gerados DARFs numerados para pagamento at&eacute; o dia 20 do m&ecirc;s subsequente.</li>
+				</ol>
+				<h2>
+					7. Checklist de Conformidade para ERP/Compliance</h2>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Ponto de Verifica&ccedil;&atilde;o</th>
+							<th>
+								A&ccedil;&atilde;o Preventiva no Sistema</th>
+							<th>
+								Risco de N&atilde;o Conformidade</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>FAP desatualizado ou fora do range [0,5 - 2,0]</strong></td>
+							<td>
+								Trava de valida&ccedil;&atilde;o no S-1005. Bloquear processamento da folha de janeiro se o FAP n&atilde;o for atualizado.</td>
+							<td>
+								Recolhimento a maior (preju&iacute;zo) ou a menor (multa de 75% a 150%).</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>FPAS incorreto para o CNAE</strong></td>
+							<td>
+								Tabela de depara <code>CNAE &rarr; FPAS</code> no banco de dados. Bloquear cadastro manual.</td>
+							<td>
+								Recolher para a entidade errada; autua&ccedil;&atilde;o por sonega&ccedil;&atilde;o da entidade correta.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Conv&ecirc;nio Sistema S n&atilde;o aplicado</strong></td>
+							<td>
+								Campo booleano <code>possui_convenio_sistema_s</code>. Reduzir SENAI/SENAC em 50% automaticamente.</td>
+							<td>
+								Preju&iacute;zo financeiro real ao cliente (pagar 5,8% em vez de 5,3%).</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Segrega&ccedil;&atilde;o de CNAEs sem lastro cont&aacute;bil</strong></td>
+							<td>
+								Exigir vincula&ccedil;&atilde;o de Centros de Custo/Funcion&aacute;rios a CNAEs espec&iacute;ficos no cadastro.</td>
+							<td>
+								Glosa fiscal na DCTFWeb; autua&ccedil;&atilde;o por RAT indevido.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Simples Anexo IV recolhendo 0% de Patronal</strong></td>
+							<td>
+								Trava: Se Simples + Anexo IV, motor deve calcular CPP + RAT + Terceiros normalmente.</td>
+							<td>
+								Omiss&atilde;o de receita; autua&ccedil;&atilde;o pesada da RFB.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Sal&aacute;rio-Educa&ccedil;&atilde;o sobre Pr&oacute;-Labore de s&oacute;cio sem empregados</strong></td>
+							<td>
+								Validar: Se n&atilde;o h&aacute; empregados, o Sal&aacute;rio-Educa&ccedil;&atilde;o n&atilde;o incide sobre pr&oacute;-labore.</td>
+							<td>
+								Recolhimento indevido (dif&iacute;cil compensa&ccedil;&atilde;o).</td>
+						</tr>
+					</tbody>
+				</table>
+				<h2>
+					8. Fluxograma Decis&oacute;rio: Apura&ccedil;&atilde;o da Carga Patronal no ERP</h2>
+				<pre>
+<code>IN&Iacute;CIO: Fechamento da Folha de Pagamento
+│
+├─► Consultar Regime Tribut&aacute;rio e Tipo de Empregador:
+│   │
+│   ├─► Simples (I, II, III, V) / MEI / Dom&eacute;stico / CEBAS?
+│   │   └─► SIM &rarr; Carga Patronal = 0% (ou 3% MEI, 8,8% Dom&eacute;stico). FIM.
+│   │
+│   └─► Lucro Real, Presumido, Simples Anexo IV ou Desonerada?
+│       └─► Prosseguir para C&aacute;lculo Completo.
+│
+├─► Calcular CPP (20%):
+│   │
+│   ├─► &Eacute; Desonerada (CPRB)?
+│   │   ├─► SIM (Pura) &rarr; CPP = 0%.
+│   │   ├─► SIM (Transi&ccedil;&atilde;o 2025-2028) &rarr; CPP H&iacute;brida (5% a 15%).
+│   │   └─► N&Atilde;O &rarr; CPP = 20% sobre a folha total.
+│
+├─► Calcular RAT &times; FAP:
+│   │
+│   ├─► Identificar CNAE Preponderante (ou CNAEs segregados)
+│   ├─► Consultar Grau de Risco (GR 1 a 4) &rarr; RAT Base (1%, 2% ou 3%)
+│   ├─► Consultar FAP Vigente (0,5 a 2,0) no S-1005
+│   └─► RAT_Efetivo = RAT_Base &times; FAP &rarr; Aplicar sobre a folha
+│
+├─► Calcular Terceiros (Sistema FPAS):
+│   │
+│   ├─► Mapear CNAE &rarr; C&oacute;digo FPAS (507, 515, etc.)
+│   ├─► Identificar Entidades (SESI/SESC, SENAI/SENAC, etc.)
+│   ├─► Verificar Conv&ecirc;nio Sistema S?
+│   │   ├─► SIM &rarr; Reduzir al&iacute;quota do SENAI/SENAC em 50%
+│   │   └─► N&Atilde;O &rarr; Manter al&iacute;quota cheia (1,0%)
+│   └─► Aplicar al&iacute;quotas (Total m&aacute;x. 5,8%) sobre a folha
+│
+├─► Consolidar e Transmitir:
+│   │
+│   ├─► Somar: CPP + RAT_Ajustado + Terceiros
+│   ├─► Gerar eventos S-1280 (Terceiros) e S-1299 (Fechamento)
+│   ├─► Transmitir ao eSocial
+│   └─► Apurar na DCTFWeb &rarr; Emitir DARFs
+│
+└─► FIM: Registrar Despesas Cont&aacute;beis (DRE) por Componente (CPP, RAT, Terceiros)</code></pre>
+				<h2>
+					9. S&iacute;ntese Operacional e Estrat&eacute;gica para Escrit&oacute;rios de Contabilidade</h2>
+				<p>
+					A Carga Patronal &eacute; o componente mais complexo e custoso da folha de pagamento brasileira. Um ERP SaaS que apenas &quot;multiplica por 28,8%&quot; est&aacute; obsoleto e exp&otilde;e o cliente a riscos fiscais e financeiros severos.</p>
+				<p>
+					Para se posicionar como um escrit&oacute;rio de <strong>alta performance</strong>, o sistema deve:</p>
+				<ol>
+					<li>
+						<strong>Automatizar o Mapeamento:</strong> CNAE &rarr; GR &rarr; RAT e CNAE &rarr; FPAS &rarr; Terceiros, eliminando o erro humano.</li>
+					<li>
+						<strong>Gerenciar a Anualidade do FAP:</strong> Criar rotinas de importa&ccedil;&atilde;o do FAP da Dataprev e alertas de contesta&ccedil;&atilde;o em outubro/novembro.</li>
+					<li>
+						<strong>Habilitar a Segrega&ccedil;&atilde;o:</strong> Permitir que empresas com m&uacute;ltiplos CNAEs paguem o RAT correto para cada departamento.</li>
+					<li>
+						<strong>Identificar Oportunidades:</strong> Alertar sobre o Conv&ecirc;nio do Sistema S (economia de 0,5% da folha) e calcular o ROI de investimentos em Seguran&ccedil;a do Trabalho para redu&ccedil;&atilde;o do FAP.</li>
+				</ol>
+				<p>
+					Dominar a Carga Patronal no ERP transforma a obriga&ccedil;&atilde;o acess&oacute;ria em <strong>consultoria tribut&aacute;ria e trabalhista de alto valor agregado</strong>.</p>
+				<h2>
+					10. Base Legal Consolidada</h2>
+				<ul>
+					<li>
+						<strong>Lei n&ordm; 8.212/1991:</strong> Custeio da Seguridade Social (CPP, RAT, Terceiros).</li>
+					<li>
+						<strong>Lei n&ordm; 10.666/2003:</strong> Institui o FAP e regula a aplica&ccedil;&atilde;o do RAT.</li>
+					<li>
+						<strong>Decreto n&ordm; 3.048/1999:</strong> Regulamento da Previd&ecirc;ncia Social.</li>
+					<li>
+						<strong>IN RFB n&ordm; 2.110/2022:</strong> Consolida normas de tributa&ccedil;&atilde;o previdenci&aacute;ria (Anexo I: RAT/CNAE; Anexo III: FPAS/Terceiros).</li>
+					<li>
+						<strong>Lei Complementar n&ordm; 123/2006:</strong> Regras do Simples Nacional e MEI.</li>
+					<li>
+						<strong>Portaria Interministerial MTP/ME n&ordm; 21/2022:</strong> Metodologia de c&aacute;lculo do FAP.</li>
+				</ul>
+				<h2>
+					11. Gloss&aacute;rio T&eacute;cnico Unificado</h2>
+				<dl>
+					<dt>
+						<strong>CPP:&nbsp;</strong>Contribui&ccedil;&atilde;o Previdenci&aacute;ria Patronal. Al&iacute;quota de 20% sobre a folha total.</dt>
+					<dt>
+						<strong>RAT (ou SAT):&nbsp;</strong>Risco Ambiental do Trabalho. Al&iacute;quota de 1%, 2% ou 3% baseada no Grau de Risco do CNAE.</dt>
+					<dt>
+						<strong>FAP:&nbsp;</strong>Fator Acident&aacute;rio de Preven&ccedil;&atilde;o. Multiplicador (0,5 a 2,0) aplicado sobre o RAT, baseado no hist&oacute;rico de acidentes do CNPJ.</dt>
+					<dt>
+						<strong>CNAE Preponderante:&nbsp;</strong>Atividade econ&ocirc;mica que concentra o maior n&uacute;mero de trabalhadores da empresa, definindo o RAT e o FPAS padr&atilde;o.</dt>
+					<dt>
+						<strong>FPAS:&nbsp;</strong>Fundos e Servi&ccedil;os de Terceiros. C&oacute;digo que define quais entidades (Sistema S, Sal&aacute;rio-Educa&ccedil;&atilde;o, INCRA) a empresa deve financiar.</dt>
+					<dt>
+						<strong>Segrega&ccedil;&atilde;o de Atividades:&nbsp;</strong>T&eacute;cnica cont&aacute;bil que permite aplicar RATs diferentes para CNAEs distintos dentro da mesma empresa, mediante comprova&ccedil;&atilde;o de folhas separadas.</dt>
+					<dt>
+						<strong>Conv&ecirc;nio Sistema S:&nbsp;</strong>Acordo que permite &agrave; empresa manter escola pr&oacute;pria, reduzindo em 50% a al&iacute;quota devida ao SENAI ou SENAC.</dt>
+					<dt>
+						<strong>DCTFWeb:&nbsp;</strong>Declara&ccedil;&atilde;o que substituiu a GFIP para apura&ccedil;&atilde;o de tributos previdenci&aacute;rios, gerando os DARFs da Carga Patronal.</dt>
+				</dl>
+			</div>
+
+
+	
+
+
+
+</div>
+
+{% endblock titudos %}

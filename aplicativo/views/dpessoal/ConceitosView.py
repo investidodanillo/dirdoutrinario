@@ -127,9 +127,21 @@ class ConceitosDP_12(TemplateView):
 class ConceitosDP_13(TemplateView):
     template_name = 'dpessoal/inicio/conceitos/conceitosdp_13.html'
 
-class ConceitosDP_14(TemplateView):
-    template_name = 'dpessoal/inicio/conceitos/conceitosdp_14.html'
     
+
+class ConceitosDP_14_1i(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_14_1i.html'
+
+class ConceitosDP_14_1ii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_14_1ii.html'
+
+class ConceitosDP_14_1iii(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_14_1iii.html'
+
+class ConceitosDP_14_1iv(TemplateView):
+    template_name = 'dpessoal/inicio/conceitos/conceitosdp_14_1iv.html'
+
+
 
 class ConceitosDP_15(TemplateView):
     template_name = 'dpessoal/inicio/conceitos/conceitosdp_15.html'

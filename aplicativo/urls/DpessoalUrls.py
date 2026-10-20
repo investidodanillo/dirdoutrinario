@@ -33,7 +33,7 @@ from aplicativo.views.dpessoal.ConceitosView import (
     ConceitosDP_11,
     ConceitosDP_12,
     ConceitosDP_13,
-    ConceitosDP_14,
+    ConceitosDP_14_1i, ConceitosDP_14_1ii, ConceitosDP_14_1iii, ConceitosDP_14_1iv,
     ConceitosDP_15,
     ConceitosDP_16,
     ConceitosDP_16_1,
@@ -240,7 +240,12 @@ urlpatterns = [
     path('conceitosdp_11/', ConceitosDP_11.as_view(), name='conceitosdp_11'),
     path('conceitosdp_12/', ConceitosDP_12.as_view(), name='conceitosdp_12'),
     path('conceitosdp_13/', ConceitosDP_13.as_view(), name='conceitosdp_13'),
-    path('conceitosdp_14/', ConceitosDP_14.as_view(), name='conceitosdp_14'),
+
+    path('conceitosdp_14_1i/', ConceitosDP_14_1i.as_view(), name='conceitosdp_14_1i'),
+    path('conceitosdp_14_1ii/', ConceitosDP_14_1ii.as_view(), name='conceitosdp_14_1ii'),
+    path('conceitosdp_14_1iii/', ConceitosDP_14_1iii.as_view(), name='conceitosdp_14_1iii'),
+    path('conceitosdp_14_1iv/', ConceitosDP_14_1iv.as_view(), name='conceitosdp_14_1iv'),
+
     path('conceitosdp_15/', ConceitosDP_15.as_view(), name='conceitosdp_15'),
     path('conceitosdp_16/', ConceitosDP_16.as_view(), name='conceitosdp_16'),
     path('conceitosdp_16_1/', ConceitosDP_16_1.as_view(), name='conceitosdp_16_1'),
