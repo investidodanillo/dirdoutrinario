@@ -15,9 +15,31 @@ class Obrigacoes_Introducao_I_View(TemplateView):
 class Obrigacoes_Introducao_II_View(TemplateView):
     template_name = 'retencoes/obrigacoes/introducao/introducao_obrigacao_II.html'
 
+#REINF
+class EfdReinf_1_1i(TemplateView):
+    template_name = 'retencoes/obrigacoes/efdreinf/efdreinf_1_1i.html'
+class EfdReinf_1_2i(TemplateView):
+    template_name = 'retencoes/obrigacoes/efdreinf/efdreinf_1_2i.html'
 
-class EfdReinf_I_View(TemplateView):
-    template_name = 'retencoes/obrigacoes/efdreinf/efdreinf_I.html'
+ 
+class EfdReinf_2_1i(TemplateView):
+    template_name = 'retencoes/obrigacoes/efdreinf/efdreinf_2_1i.html'
+class EfdReinf_2_2i(TemplateView):
+    template_name = 'retencoes/obrigacoes/efdreinf/efdreinf_2_2i.html'
+class EfdReinf_2_3i(TemplateView):
+    template_name = 'retencoes/obrigacoes/efdreinf/efdreinf_2_3i.html'
+class EfdReinf_2_4i(TemplateView):
+    template_name = 'retencoes/obrigacoes/efdreinf/efdreinf_2_4i.html'
+
+
+class EfdReinf_3_1i(TemplateView):
+    template_name = 'retencoes/obrigacoes/efdreinf/efdreinf_3_1i.html'
+
+
+
+
+
+
 
 
 class eSocial_I_View(TemplateView):

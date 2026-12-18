@@ -1,0 +1,26 @@
+{% extends 'dsocietario/base.html' %}
+{% load static %}
+
+{% block conteudox %}
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="row">
+  <!-- Menu lateral -->
+  <div class="col-3 col-s-3 menu">
+    <ul>        
+      <li><a class="nav-link" href="{% url 'ds:ds_juceggo_1_1i' %}">Início</a></li>     
+      <li><a class="nav-link" href="{% url 'ds:ds_juceggo_2_1i' %}">Título 01</a></li>
+      <li><a class="nav-link" href="{% url 'ds:ds_juceggo_3_1i' %}">Empresas ListView</a></li>
+      <li><a class="nav-link" href="{% url 'ds:ds_juceggo_4_1i' %}">Título 02</a></li>
+      <li><a class="nav-link" href="{% url 'ds:ds_juceggo_5_1i' %}">Título 03</a></li>
+    </ul>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div class="col-6 col-s-9">
+    {% block titudos %}
+    {% endblock titudos %}
+  </div>
+</div>
+
+{% endblock conteudox %}

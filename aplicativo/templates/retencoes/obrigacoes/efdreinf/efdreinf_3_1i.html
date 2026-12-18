@@ -1,0 +1,268 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'retencoes/obrigacoes/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+    <h1>Retenções na Fonte do Grupo 17 (EFD-Reinf) em Conselhos Profissionais: Modelagem de Pagamentos com Subcontratação</h1>
+
+    <p>Os <strong>Conselhos de Fiscalização Profissional</strong> (OAB, CRM, CREA, CRC, COREN, CRO, entre outros) possuem natureza jurídica de <strong>autarquias federais sui generis</strong> (ADI nº 1.717/DF - STF). Sob a ótica da retenção tributária na fonte, embora pertençam à Administração Pública Federal Indireta (sujeitando-se, como regra geral, às retenções previstas no art. 64 da Lei nº 9.430/1996 e na <strong>IN RFB nº 1.234/2012</strong>), a correta parametrização dos eventos da série <strong>R-4000 da EFD-Reinf (Evento R-4020 — Pagamentos/Créditos a Beneficiário Pessoa Jurídica)</strong> exige o enquadramento preciso nas <strong>Naturezas de Rendimento do Grupo 17</strong> (Tabela 01 do Anexo I dos Leiautes da EFD-Reinf), especialmente quando ocorre a <strong>subcontratação</strong> ou intermediação de serviços por terceiros[cite: 1, 2, 4].</p>
+
+    <p>Na subcontratação, a cadeia contratual envolve três polos: o <strong>Tomador Originário (Conselho Profissional — Fonte Pagadora)</strong>, o <strong>Contratado Principal (Fornecedor/Intermediário)</strong> e o <strong>Subcontratado (Executor Efetivo)</strong>. A tributação na fonte e a escolha do código de natureza do rendimento do Grupo 17 variam conforme a estrutura jurídica do faturamento: <em>(i) faturamento globalizado pelo contratado principal</em> ou <em>(ii) faturamento segregado / repasse por intermediação</em>.</p>
+
+    <hr>
+
+    <h2>1. Matriz Técnica do Grupo 17 (EFD-Reinf) Aplicável aos Conselhos Profissionais</h2>
+
+    <p>O <strong>Grupo 17 da Tabela 01 da EFD-Reinf</strong> agrupa os <em>"Rendimentos de Serviços, Comissões e Corretagens"</em> pagos a pessoas jurídicas (Evento R-4020), vinculando a natureza econômica do serviço aos códigos de receita DARF correspondentes (incluindo os códigos específicos da IN RFB nº 1.234/2012 para órgãos/autarquias federais, como 6147, 6175, 6188, 6190, 8850 e 8863, bem como os códigos gerais 1708, 8045 e 5944 quando aplicáveis)[cite: 1, 2, 4]:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Código Nat. Rendimento (Grupo 17)</th>
+                <th>Descrição Oficial (Tabela 01 EFD-Reinf)</th>
+                <th>Alíquota Total IN 1.234/2012 (Órgãos/Autarquias Federais)</th>
+                <th>Impacto Jurídico na Subcontratação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>17001</strong></td>
+                <td>Remuneração de serviços profissionais prestados por pessoa jurídica (art. 714 do RIR/2018)</td>
+                <td><strong>9,45%</strong> (IRPJ 4,80% + CSLL 1,00% + COFINS 3,00% + PIS 0,65% — DARF 6190)[cite: 1, 4]</td>
+                <td>Se a contratada subcontrata outra PJ profissional e fatura o valor total em sua própria NFS-e, o Conselho retém 9,45% sobre o valor bruto total pago à contratada principal.</td>
+            </tr>
+            <tr>
+                <td><strong>17002</strong></td>
+                <td>Remuneração de serviços de limpeza, conservação, segurança, vigilância e locação de mão de obra</td>
+                <td><strong>9,45%</strong> (DARF 6190) + Retenção previdenciária de 11% (Evento R-2010)[cite: 1, 4, 5]</td>
+                <td>Na subcontratação de mão de obra terceirizada, a subcontratada pode deduzir da base do INSS (11%) os valores retidos da contratada principal, mas o IR/CSLL/PIS/COFINS no R-4020 incide sobre o faturamento da contratada.</td>
+            </tr>
+            <tr>
+                <td><strong>17003</strong></td>
+                <td>Remuneração de serviços de assessoria creditícia, mercadológica, gestão de crédito, seleção e riscos, administração de contas a pagar e a receber</td>
+                <td><strong>9,45%</strong> (DARF 6190)[cite: 1, 4]</td>
+                <td>Comum em empresas de cobrança de anuidades em atraso que subcontratam call centers ou escritórios de cobrança terceirizados.</td>
+            </tr>
+            <tr>
+                <td><strong>17004</strong></td>
+                <td>Comissões, corretagens ou qualquer outra remuneração pela representação comercial ou mediação de negócios</td>
+                <td><strong>9,45%</strong> (DARF 6190 — Intermediação de negócios)[cite: 1, 4]</td>
+                <td>Quando a contratada atua como mera intermediária/agenciadora e apresenta as faturas das subcontratadas em nome do Conselho, o Conselho aplica a natureza <strong>17004</strong> apenas sobre a comissão da intermediária, e a natureza específica (ex.: 17001 ou 17099) diretamente nos pagamentos às subcontratadas.</td>
+            </tr>
+            <tr>
+                <td><strong>17005</strong></td>
+                <td>Serviços de propaganda e publicidade prestados por pessoa jurídica</td>
+                <td><strong>9,45%</strong> (DARF 6190) sobre a agência + retenções diretas sobre veículos/fornecedores subcontratados[cite: 1, 4]</td>
+                <td>Regime especial de subcontratação (art. 16 da IN RFB nº 1.234/2012): a agência de publicidade emite fatura discriminando sua comissão (Nat. 17005) e repassa as notas fiscais dos fornecedores subcontratados emitidas contra o Conselho.</td>
+            </tr>
+            <tr>
+                <td><strong>17006</strong></td>
+                <td>Serviços pessoais prestados por associados de cooperativas de trabalho</td>
+                <td><strong>4,65%</strong> (CSLL 1,00% + COFINS 3,00% + PIS 0,65% — DARF 8863; isento de IRPJ no ato cooperado)[cite: 1, 2, 4]</td>
+                <td><strong>Atenção Crítica:</strong> Se a cooperativa médica/odontológica ou de trabalho <strong>subcontratar terceiros não cooperados</strong>, descaracteriza-se o ato cooperado, perdendo o benefício da Nat. 17006 e migrando para <strong>17001 / 17099</strong> com retenção cheia de <strong>9,45%</strong> (DARF 6190)[cite: 2, 4].</td>
+            </tr>
+            <tr>
+                <td><strong>17099</strong></td>
+                <td>Demais serviços prestados por pessoa jurídica (obras, eventos, hospedagem, TI, gráfica, etc.)</td>
+                <td><strong>5,85%</strong> (DARF 6147) ou <strong>9,45%</strong> (DARF 6190), conforme Anexo I da IN 1.234/2012[cite: 4]</td>
+                <td>Aplica-se a serviços técnicos especializados ou operacionais subcontratados que não se enquadram nos códigos 17001 a 17006.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>2. Cinco Casos Práticos Detalhados de Subcontratação em Conselhos Profissionais</h2>
+
+    <p>Abaixo, estruturam-se cinco cenários reais vivenciados pelos departamentos financeiros e fiscais de Conselhos Profissionais (ex.: CREA, CRM, CRC, OAB), detalhando o fluxo documental, a natureza de rendimento do Grupo 17 e a memória de cálculo completa:</p>
+
+    <h3>Caso 1: Agência de Publicidade Institucional e Subcontratação de Produtora de Vídeo e Veículos de Mídia (Naturezas, 17050 e 17099)</h3>
+
+    <ul>
+        <li><strong>Contexto Operacional:</strong> O Conselho Regional de Engenharia e Agronomia (CREA) contrata a <em>Agência Alfa Comunicação Ltda.</em> para realizar uma campanha estadual de valorização profissional. O contrato totaliza <strong>R$ 100.000,00</strong>, sendo R$ 20.000,00 referentes aos honorários/comissão da agência e R$ 80.000,00 referentes à subcontratação da <em>Produtora Beta Filmes Ltda.</em> (Lucro Presumido) para gravação dos comerciais.</li>
+        <li><strong>Regra Jurídica (Art. 16 da IN RFB nº 1.234/2012):</strong> Nos serviços de propaganda e publicidade, quando há subcontratação de fornecedores terceiros, as notas fiscais dos subcontratados devem ser emitidas <strong>em nome do Conselho Profissional</strong>, aos cuidados da agência, e encaminhadas junto com a fatura de reembolso/repasse da agência. O Conselho é o responsável direto pela retenção na fonte em nome de cada CNPJ executor.</li>
+        <li><strong>Parametrização na EFD-Reinf (Evento R-4020) e Memória de Cálculo:</strong>
+            <ul>
+                <li><strong>Pagamento 1 — Agência Alfa (Comissão/Agenciamento — R$ 20.000,00):</strong>
+                    <ul>
+                        <li>Natureza de Rendimento: <strong>17005</strong> (Serviços de propaganda e publicidade)[cite: 1].</li>
+                        <li>Alíquota Aplicável (Anexo I - IN 1.234/2012 — Propaganda/Demais serviços): <strong>9,45%</strong> (IRPJ 4,80% + CSLL 1,00% + COFINS 3,00% + PIS 0,65% — DARF 6190)[cite: 4].</li>
+                        <li>Cálculo: <code>R$ 20.000,00 × 9,45% = R$ 1.890,00</code> (Líquido pago à agência: R$ 18.110,00).</li>
+                    </ul>
+                </li>
+                <li><strong>Pagamento 2 — Produtora Beta Filmes (Subcontratada — R$ 80.000,00):</strong>
+                    <ul>
+                        <li>Natureza de Rendimento: <strong>17099</strong> (Demais serviços prestados por PJ — produção audiovisual)[cite: 1].</li>
+                        <li>Alíquota Aplicável: <strong>9,45%</strong> (DARF 6190)[cite: 4].</li>
+                        <li>Cálculo: <code>R$ 80.000,00 × 9,45% = R$ 7.560,00</code> (Líquido pago à produtora: R$ 72.440,00).</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li><strong>Risco Fiscal:</strong> Se a Agência Alfa emitir uma única nota fiscal de R$ 100.000,00 englobando o serviço subcontratado sem apresentar a nota fiscal da produtora em nome do Conselho, o Conselho reterá 9,45% (R$ 9.450,00) integralmente contra o CNPJ da Agência Alfa, gerando bitributação econômica na receita da agência.</li>
+    </ul>
+
+    <h3>Caso 2: Organização de Congresso Nacional / Evento Profissional com Subcontratação de Buffet, Hospedagem e Sonorização (Naturezas 17004 e 17099)</h3>
+
+    <ul>
+        <li><strong>Contexto Operacional:</strong> O Conselho Regional de Medicina (CRM) contrata a empresa organizadora de eventos <em>Eventos & Congressos S/A</em> para realizar o Congresso Médico Regional, no valor global de <strong>R$ 250.000,00</strong>. A organizadora subcontrata: (a) <em>Hotel Palace Ltda.</em> (hospedagem de palestrantes: R$ 90.000,00); (b) <em>Buffet Sabor Ltda.</em> (alimentação: R$ 110.000,00); e cobra R$ 50.000,00 a título de taxa de administração/intermediação e organização do evento.</li>
+        <li><strong>Divisão de Cenários Tributários (Solução de Consulta Cosit nº 96/2016 e Art. 12 da IN RFB nº 1.234/2012):</strong>
+            <ul>
+                <li><strong>Cenário 2A — Intermediação Pura (Notas das subcontratadas emitidas contra o CRM):</strong>
+                    <ul>
+                        <li><em>Organizadora (Taxa de Intermediação — R$ 50.000,00):</em> Enquadra-se na Natureza <strong>17004</strong> (Comissões, corretagens ou mediação de negócios) — Alíquota de <strong>9,45%</strong> (DARF 6190) = <code>R$ 4.725,00</code>[cite: 1, 4].</li>
+                        <li><em>Hotel Palace (Subcontratado — R$ 90.000,00):</em> Enquadra-se na Natureza <strong>17099</strong> — Alíquota de <strong>5,85%</strong> (Serviços de hotelaria/hospedagem — Anexo I, IN 1.234/2012, DARF 6147) = <code>R$ 5.265,00</code>.</li>
+                        <li><em>Buffet Sabor (Subcontratado — R$ 110.000,00):</em> Enquadra-se na Natureza <strong>17099</strong> — Alíquota de <strong>5,85%</strong> (Fornecimento de alimentação preparada — DARF 6147) = <code>R$ 6.435,00</code>.</li>
+                        <li><strong>Retenção Total no Cenário 2A:</strong> <code>R$ 4.725,00 + R$ 5.265,00 + R$ 6.435,00 = R$ 16.425,00</code>.</li>
+                    </ul>
+                </li>
+                <li><strong>Cenário 2B — Empreitada Global (Organizadora emite NFS-e única de R$ 250.000,00):</strong>
+                    <ul>
+                        <li>Quando a organizadora assume o risco global e fatura R$ 250.000,00 em seu próprio CNPJ (subcontratando os fornecedores em nome próprio), não há segregação de bases. O Conselho escritura um único Evento R-4020 na Natureza <strong>17001</strong> ou <strong>17099</strong> (Organização de feiras e congressos — art. 714, § 1º, XXVIII, do RIR/2018) à alíquota cheia de <strong>9,45%</strong> (DARF 6190) = <code>R$ 23.625,00</code>[cite: 1, 4].</li>
+                        <li><strong>Economia Tributária na Segregação Contratual (Cenário 2A vs. 2B):</strong> <strong>R$ 7.200,00</strong> de redução imediata de retenção na fonte.</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+    <h3>Caso 3: Cooperativa Médica/Odontológica Contratada para Plano de Saúde dos Servidores do Conselho com Subcontratação de Clínicas/Laboratórios Não Cooperados (Naturezas 17006 vs. 17001/17099)</h3>
+
+    <ul>
+        <li><strong>Contexto Operacional:</strong> O Conselho Regional de Contabilidade (CRC) mantém contrato de assistência médica com a <em>Cooperativa Médica Unida</em>. Na fatura mensal de <strong>R$ 150.000,00</strong> (modalidade custo operacional / pós-pagamento), constam: R$ 100.000,00 referentes a consultas realizadas por <strong>médicos cooperados (PF)</strong> e R$ 50.000,00 referentes a exames de imagem e análises clínicas <strong>subcontratados junto a laboratórios e hospitais terceiros não cooperados (PJ)</strong>[cite: 2].</li>
+        <li><strong>Fundamento Legal (Art. 26 da IN RFB nº 1.234/2012):</strong> A subcontratação de pessoas jurídicas não cooperadas descaracteriza o ato cooperado sobre essa parcela[cite: 2]. A cooperativa é obrigada a segregar na fatura os atos cooperados dos serviços prestados por terceiros não cooperados[cite: 2].</li>
+        <li><strong>Parametrização na EFD-Reinf (Evento R-4020) e Memória de Cálculo:</strong>
+            <ul>
+                <li><strong>Parcela 1 — Atos Cooperados (Médicos Cooperados — R$ 100.000,00):</strong>
+                    <ul>
+                        <li>Natureza de Rendimento: <strong>17006</strong> (Serviços pessoais prestados por associados de cooperativas de trabalho)[cite: 1, 5].</li>
+                        <li>Alíquota Aplicável (DARF 8863): <strong>4,65%</strong> (IRPJ 0,00% + CSLL 1,00% + COFINS 3,00% + PIS 0,65%)[cite: 4].</li>
+                        <li>Cálculo: <code>R$ 100.000,00 × 4,65% = R$ 4.650,00</code>.</li>
+                    </ul>
+                </li>
+                <li><strong>Parcela 2 — Serviços Subcontratados de Terceiros Não Cooperados (R$ 50.000,00):</strong>
+                    <ul>
+                        <li>Natureza de Rendimento: <strong>17001</strong> (Serviços profissionais de análises clínicas/médicos) ou <strong>17099</strong> (Serviços hospitalares)[cite: 1, 2].</li>
+                        <li>Alíquota Aplicável: <strong>9,45%</strong> (DARF 6190 — análises clínicas/consultas) ou <strong>5,85%</strong> (DARF 6147 — serviços hospitalares com atendimento aos requisitos da Anvisa)[cite: 2, 4]. Considerando exames laboratoriais sem internação (9,45%):</li>
+                        <li>Cálculo: <code>R$ 50.000,00 × 9,45% = R$ 4.725,00</code>.</li>
+                    </ul>
+                </li>
+                <li><strong>Penalidade por Falta de Segregação na Fatura:</strong> Caso a cooperativa não discrimine as parcelas na fatura ou não anexe as notas fiscais dos subcontratados, o Conselho deve aplicar a retenção de <strong>9,45%</strong> sobre o valor integral de R$ 150.000,00 (<code>R$ 14.175,00</code>), elevando o custo de retenção em R$ 4.800,00[cite: 2, 4].</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h3>Caso 4: Terceirização de Vigilância Armada / Recepção com Subcontratação Parcial de Postos de Trabalho (Natureza 17002 + Evento R-2010)</h3>
+
+    <ul>
+        <li><strong>Contexto Operacional:</strong> O Conselho Regional de Enfermagem (COREN) contrata a empresa <em>Segurança Total Ltda.</em> por <strong>R$ 80.000,00/mês</strong> para prestação de serviços de vigilância patrimonial nas subseções do interior. Autorizada contratualmente, a <em>Segurança Total Ltda.</em> subcontrata a empresa <em>Vigilância Interior Ltda.</em> para cobrir 3 postos no interior, pelo valor de <strong>R$ 30.000,00/mês</strong>, faturando os R$ 80.000,00 integrais contra o COREN.</li>
+        <li><strong>Dupla Incidência na Fonte (EFD-Reinf Série R-4000 e Série R-2000):</strong>
+            <ul>
+                <li><strong>1. Retenção de Tributos Federais (Evento R-4020 — Natureza 17002):</strong>
+                    <ul>
+                        <li>O COREN retém sobre o valor bruto da nota fiscal da contratada principal (R$ 80.000,00) à alíquota de <strong>9,45%</strong> (Vigilância — Anexo I da IN 1.234/2012, DARF 6190) = <code>R$ 7.560,00</code>[cite: 4].</li>
+                        <li>Quando a <em>Segurança Total Ltda.</em> pagar a subcontratada <em>Vigilância Interior Ltda.</em> (R$ 30.000,00), haverá nova retenção na fonte entre empresas privadas (DARF 1708 de 1,5% IRRF = R$ 450,00 + DARF 5952 de 4,65% CSRF = R$ 1.395,00), escriturada pela contratada principal no seu próprio Evento R-4020 sob a mesma <strong>Natureza 17002</strong>[cite: 1].</li>
+                    </ul>
+                </li>
+                <li><strong>2. Retenção Previdenciária de 11% (Evento R-2010 — Lei nº 8.212/1991, art. 31, e IN RFB nº 2.110/2022, art. 124):</strong>
+                    <ul>
+                        <li>A subcontratada <em>Vigilância Interior Ltda.</em> sofre retenção de 11% de INSS sobre R$ 30.000,00 (<code>R$ 3.300,00</code>) efetuada pela <em>Segurança Total Ltda.</em></li>
+                        <li>Ao emitir a nota fiscal de R$ 80.000,00 contra o COREN, a <em>Segurança Total Ltda.</em> poderá <strong>deduzir da base de cálculo da retenção previdenciária</strong> os R$ 30.000,00 subcontratados (desde que comprove o recolhimento da retenção da subcontratada), fazendo com que o COREN retenha 11% apenas sobre a diferença (<code>R$ 50.000,00 × 11% = R$ 5.500,00</code>), evitando a bitributação previdenciária em cascata.</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+    <h3>Caso 5: Empresa de Cobrança Administrativa de Anuidades Inadimplentes com Subcontratação de Assessoria Jurídica / Protesto (Naturezas 17003 e 17001)</h3>
+
+    <ul>
+        <li><strong>Contexto Operacional:</strong> Um Conselho Profissional contrata a <em>Recupera Crédito S/A</em> (Natureza <strong>17003</strong> — Serviços de assessoria creditícia, gestão de crédito e cobrança) mediante remuneração variável (taxa de êxito de 10% sobre valores recuperados)[cite: 1]. No mês, a contratada recupera R$ 600.000,00 em anuidades atrasadas, fazendo jus a <strong>R$ 60.000,00</strong> de honorários. Para executar a cobrança extrajudicial e notificação formal, a <em>Recupera Crédito S/A</em> subcontrata um escritório de advocacia (<em>Silva & Associados Sociedade de Advogados</em>) por R$ 20.000,00, emitindo contra o Conselho uma única NFS-e de R$ 60.000,00.</li>
+        <li><strong>Enquadramento Tributário e Memória de Cálculo:</strong>
+            <ul>
+                <li><strong>Relação Conselho → Recupera Crédito S/A (R$ 60.000,00):</strong>
+                    <ul>
+                        <li>Natureza de Rendimento: <strong>17003</strong> (Serviços de assessoria creditícia, gestão de crédito, seleção e riscos)[cite: 1].</li>
+                        <li>Alíquota (Anexo I - IN 1.234/2012 — Demais serviços): <strong>9,45%</strong> (DARF 6190) = <code>R$ 5.670,00</code>[cite: 4].</li>
+                        <li><em>Nota de Conformidade:</em> O fato de a contratada subcontratar advogados não altera a natureza do contrato firmado com o Conselho (17003), pois não houve faturamento direto do escritório de advocacia contra o Conselho.</li>
+                    </ul>
+                </li>
+                <li><strong>Relação Recupera Crédito S/A → Escritório de Advocacia Subcontratado (R$ 20.000,00):</strong>
+                    <ul>
+                        <li>Natureza de Rendimento no R-4020 da contratada: <strong>17001</strong> (Serviços profissionais — Advocacia, art. 714, § 1º, II, do RIR/2018)[cite: 1].</li>
+                        <li>Retenções devidas (assumindo que o escritório de advocacia não seja optante pelo Simples Nacional): IRRF 1,5% (DARF 1708 = R$ 300,00) + CSRF 4,65% (DARF 5952 = R$ 930,00), totalizando <strong>R$ 1.230,00</strong>[cite: 1].</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+    <hr>
+
+    <h2>3. Quadro Síntese de Controle Interno para o Setor Financeiro e Contábil do Conselho</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Cenário de Subcontratação</th>
+                <th>Quem Emite a NF contra o Conselho?</th>
+                <th>Natureza Grupo 17 (R-4020)</th>
+                <th>Código DARF</th>
+                <th>Alíquota Retida pelo Conselho</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Publicidade / Propaganda</strong> (Agência + Fornecedor Subcontratado)</td>
+                <td>Agência (comissão) + Subcontratado (execução, em nome do Conselho)</td>
+                <td><strong>17005</strong> (Agência)<br><strong>17099</strong> (Subcontratado)[cite: 1]</td>
+                <td>6190 / 6147[cite: 4]</td>
+                <td>9,45% (Agência) + 9,45% ou 5,85% (Subcontratado)[cite: 4]</td>
+            </tr>
+            <tr>
+                <td><strong>Eventos / Congressos</strong> (Com Intermediação Pura e Faturas Segregadas)</td>
+                <td>Organizadora (taxa) + Hotéis/Buffets (em nome do Conselho)</td>
+                <td><strong>17004</strong> (Taxa)<br><strong>17099</strong> (Hotéis/Buffet)[cite: 1]</td>
+                <td>6190 (Taxa)<br>6147 (Hotéis/Buffet)[cite: 4]</td>
+                <td>9,45% (Taxa) + 5,85% (Hotéis e Alimentação)[cite: 4]</td>
+            </tr>
+            <tr>
+                <td><strong>Eventos / Congressos</strong> (Empreitada Global sem Segregação)</td>
+                <td>Apenas a Empresa Organizadora (valor total)</td>
+                <td><strong>17001</strong> ou <strong>17099</strong>[cite: 1]</td>
+                <td>6190[cite: 4]</td>
+                <td>9,45% sobre o valor global[cite: 4]</td>
+            </tr>
+            <tr>
+                <td><strong>Cooperativa Médica/Odonto</strong> (Com Subcontratação de PJs Não Cooperadas)</td>
+                <td>Cooperativa (fatura segregada) ou PJs subcontratadas</td>
+                <td><strong>17006</strong> (Cooperados)<br><strong>17001/17099</strong> (Subcontratados)[cite: 1, 2]</td>
+                <td>8863 (Cooperados)<br>6190/6147 (Subcontratados)[cite: 2, 4]</td>
+                <td>4,65% (Cooperados) + 9,45% ou 5,85% (Não Cooperados)[cite: 2, 4]</td>
+            </tr>
+            <tr>
+                <td><strong>Vigilância / Limpeza / Mão de Obra</strong> (Subcontratação de Postos)</td>
+                <td>Contratada Principal (com dedução de INSS da subcontratada)</td>
+                <td><strong>17002</strong> (R-4020)<br>Grupo 20 (R-2010)[cite: 1, 5]</td>
+                <td>6190 (IR/CSRF)<br>GPS/DARF Prev. (11%)[cite: 4, 5]</td>
+                <td>9,45% (sobre bruto) + 11% INSS (sobre bruto menos base subcontratada)[cite: 4, 5]</td>
+            </tr>
+            <tr>
+                <td><strong>Subcontratada Optante pelo Simples Nacional</strong> (Com Fatura Direta ao Conselho)</td>
+                <td>Subcontratada (mediante declaração do Anexo IV da IN 1.234/2012)</td>
+                <td>Natureza específica do serviço (ex.: 17001, 17099)[cite: 1]</td>
+                <td>Dispensa de retenção</td>
+                <td><strong>0,00%</strong> (Isenção/dispensa prevista no art. 4º, XI, da IN RFB nº 1.234/2012)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>Deseja que eu elabore a memória de cálculo completa de um processo de pagamento específico do Conselho (incluindo retenção de ISS municipal, INSS patronal/previdenciário e fechamento da DCTFWeb/EFD-Reinf) ou a minuta de cláusula contratual de exigência de segregação fiscal para subcontratadas?</p>
+
+
+</div>
+
+{% endblock titudos %}

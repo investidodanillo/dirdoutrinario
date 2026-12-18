@@ -1,0 +1,463 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'dpessoal/inicio/Rescisao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			SEGURO-DESEMPREGO E A INTEGRA&Ccedil;&Atilde;O COM O eSOCIAL</h1>
+		<p>
+			<strong>Tratado Doutrin&aacute;rio, Jur&iacute;dico-Laboral, Cont&aacute;bil (CPC 25), Operacional (eSocial Simplificado v. S-1.3 / Tabela 19) e Engenharia de Software para ERP SaaS</strong></p>
+		<hr />
+		<h2>
+			1. O GATILHO LEGAL E A CONEX&Atilde;O ESTRUTURAL COM O eSOCIAL (TABELA 19)</h2>
+		<p>
+			O Seguro-Desemprego, direito social de matriz constitucional (art. 7&ordm;, II, e art. 201, III, da CF/88) regulamentado pela Lei Federal n&ordm; 7.998/1990 e pela Resolu&ccedil;&atilde;o CODEFAT n&ordm; 957/2022, tem como finalidade prec&iacute;pua prover assist&ecirc;ncia financeira tempor&aacute;ria ao trabalhador involuntariamente desempregado[cite: 4, 7].</p>
+		<p>
+			No modelo de escritura&ccedil;&atilde;o digital das obriga&ccedil;&otilde;es trabalhistas, o direito &agrave; habilita&ccedil;&atilde;o n&atilde;o depende de atestados manuais ou homologa&ccedil;&otilde;es sindicais, mas do encadeamento formal de dados no <strong>Evento S-2299 (Desligamento)</strong> do eSocial[cite: 4, 5]. Ao recepcionar o evento com o respectivo c&oacute;digo do campo <code>{mtvDeslig}</code> (Tabela 19), o Ambiente Nacional cruza as informa&ccedil;&otilde;es cadastrais e salariais do Registro de Eventos Trabalhistas (RET) com a base do Minist&eacute;rio do Trabalho e Emprego (MTE) e da Carteira de Trabalho Digital, liberando ou bloqueando automaticamente o requerimento do benef&iacute;cio[cite: 2, 5].</p>
+		<h3>
+			1.1. Matriz de Habilita&ccedil;&atilde;o por Motivo de Desligamento (Tabela 19 do eSocial)</h3>
+		<table border="1" cellpadding="6" cellspacing="0" width="100%">
+			<thead>
+				<tr>
+					<th>
+						C&oacute;digo (Tabela 19)</th>
+					<th>
+						Descri&ccedil;&atilde;o Oficial do Motivo de Desligamento</th>
+					<th>
+						Gera Direito ao Seguro-Desemprego?</th>
+					<th>
+						Comportamento Esperado e Regra de Valida&ccedil;&atilde;o no ERP SaaS</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>02</strong></td>
+					<td>
+						Rescis&atilde;o sem justa causa, por iniciativa do empregador[cite: 2, 5]</td>
+					<td>
+						<strong>SIM</strong>[cite: 4]</td>
+					<td>
+						Habilita flag de seguro-desemprego, gera dados para a Comunica&ccedil;&atilde;o de Dispensa (CD) e calcula base hist&oacute;rica das 3 remunera&ccedil;&otilde;es.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>06</strong></td>
+					<td>
+						Rescis&atilde;o por t&eacute;rmino do contrato a termo[cite: 2]</td>
+					<td>
+						<strong>N&Atilde;O (Regra Geral)</strong></td>
+					<td>
+						O t&eacute;rmino natural de contrato de experi&ecirc;ncia ou a termo n&atilde;o gera seguro-desemprego ordin&aacute;rio da CLT. Trava a flag no ERP para regime CLT geral.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>17</strong></td>
+					<td>
+						Rescis&atilde;o indireta do contrato de trabalho[cite: 2]</td>
+					<td>
+						<strong>SIM</strong>[cite: 2]</td>
+					<td>
+						Equipara-se &agrave; dispensa sem justa causa por determina&ccedil;&atilde;o judicial (vinculada aos eventos S-2299 e S-2500). Habilita o seguro-desemprego[cite: 2].</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>14</strong></td>
+					<td>
+						Rescis&atilde;o por encerramento da empresa, de seus estabelecimentos ou cessa&ccedil;&atilde;o das atividades[cite: 2]</td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Equipara-se integralmente &agrave; rescis&atilde;o imotivada patronal. Habilita flag de seguro-desemprego.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>09</strong></td>
+					<td>
+						Rescis&atilde;o por falecimento do empregador individual sem continua&ccedil;&atilde;o da atividade[cite: 2]</td>
+					<td>
+						<strong>SIM</strong></td>
+					<td>
+						Gera direito ao benef&iacute;cio em favor do trabalhador desvinculado sem culpa. Habilita flag.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>01</strong></td>
+					<td>
+						Rescis&atilde;o com justa causa, por iniciativa do empregador[cite: 2]</td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						Bloqueia e inibe categoricamente a gera&ccedil;&atilde;o de Comunica&ccedil;&atilde;o de Dispensa (CD).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>07</strong></td>
+					<td>
+						Rescis&atilde;o a pedido do empregado (Pedido de Demiss&atilde;o)[cite: 2]</td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						Bloqueia categoricamente a gera&ccedil;&atilde;o de CD (rompimento estritamente volunt&aacute;rio).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>33</strong></td>
+					<td>
+						Rescis&atilde;o por acordo entre as partes (Art. 484-A da CLT)[cite: 2]</td>
+					<td>
+						<strong>N&Atilde;O</strong></td>
+					<td>
+						Bloqueia de forma compuls&oacute;ria a emiss&atilde;o de CD por expressa veda&ccedil;&atilde;o do art. 484-A, &sect; 2&ordm;, da CLT.</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			2. REQUISITOS DE ELEGIBILIDADE, PRAZOS E N&Uacute;MERO DE PARCELAS</h2>
+		<p>
+			Para obter deferimento das parcelas perante o Minist&eacute;rio do Trabalho e Emprego, o trabalhador formal deve cumprir requisitos objetivos e cumulativos estipulados no artigo 3&ordm; da Lei n&ordm; 7.998/1990 (com reda&ccedil;&atilde;o dada pela Lei n&ordm; 13.134/2015)[cite: 7]:</p>
+		<ul>
+			<li>
+				N&atilde;o possuir renda pr&oacute;pria de qualquer natureza suficiente &agrave; sua manuten&ccedil;&atilde;o e de sua fam&iacute;lia[cite: 4, 7].</li>
+			<li>
+				N&atilde;o estar em gozo de qualquer benef&iacute;cio previdenci&aacute;rio de presta&ccedil;&atilde;o continuada da Previd&ecirc;ncia Social (RGPS ou RPPS), com exce&ccedil;&atilde;o expressa do aux&iacute;lio-acidente e da pens&atilde;o por morte[cite: 7].</li>
+			<li>
+				Comprovar a car&ecirc;ncia temporal de recebimento de sal&aacute;rios de pessoa jur&iacute;dica ou pessoa f&iacute;sica equiparada, conforme o n&uacute;mero de solicita&ccedil;&otilde;es[cite: 4, 7]:
+				<ol>
+					<li>
+						<strong>1&ordf; Solicita&ccedil;&atilde;o:</strong> Ter recebido remunera&ccedil;&atilde;o salarial em pelo menos <strong>12 (doze) meses</strong> nos 18 (dezoito) meses imediatamente anteriores &agrave; data da dispensa[cite: 7].</li>
+					<li>
+						<strong>2&ordf; Solicita&ccedil;&atilde;o:</strong> Ter recebido remunera&ccedil;&atilde;o salarial em no m&iacute;nimo <strong>9 (nove) meses</strong> nos 12 (doze) meses imediatamente anteriores &agrave; data da dispensa[cite: 7].</li>
+					<li>
+						<strong>3&ordf; Solicita&ccedil;&atilde;o em diante:</strong> Ter recebido remunera&ccedil;&atilde;o salarial em pelo menos <strong>6 (seis) meses</strong> ininterruptos imediatamente anteriores &agrave; data da dispensa[cite: 7].</li>
+				</ol>
+			</li>
+		</ul>
+		<h3>
+			2.1. Escalonamento da Quantidade de Parcelas</h3>
+		<table border="1" cellpadding="6" cellspacing="0" width="100%">
+			<thead>
+				<tr>
+					<th>
+						Solicita&ccedil;&atilde;o</th>
+					<th>
+						Meses Trabalhados / Sal&aacute;rios Recebidos no Per&iacute;odo de Refer&ecirc;ncia</th>
+					<th>
+						N&uacute;mero de Parcelas Concedidas</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td rowspan="2">
+						<strong>1&ordf; Solicita&ccedil;&atilde;o</strong></td>
+					<td>
+						De 12 a 23 meses</td>
+					<td>
+						4 parcelas</td>
+				</tr>
+				<tr>
+					<td>
+						No m&iacute;nimo 24 meses</td>
+					<td>
+						5 parcelas</td>
+				</tr>
+				<tr>
+					<td rowspan="3">
+						<strong>2&ordf; Solicita&ccedil;&atilde;o</strong></td>
+					<td>
+						De 9 a 11 meses</td>
+					<td>
+						3 parcelas</td>
+				</tr>
+				<tr>
+					<td>
+						De 12 a 23 meses</td>
+					<td>
+						4 parcelas</td>
+				</tr>
+				<tr>
+					<td>
+						No m&iacute;nimo 24 meses</td>
+					<td>
+						5 parcelas</td>
+				</tr>
+				<tr>
+					<td rowspan="3">
+						<strong>3&ordf; Solicita&ccedil;&atilde;o em diante</strong></td>
+					<td>
+						De 6 a 11 meses</td>
+					<td>
+						3 parcelas</td>
+				</tr>
+				<tr>
+					<td>
+						De 12 a 23 meses</td>
+					<td>
+						4 parcelas</td>
+				</tr>
+				<tr>
+					<td>
+						No m&iacute;nimo 24 meses</td>
+					<td>
+						5 parcelas</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			3. METODOLOGIA DE C&Aacute;LCULO E MODELAGEM MATEM&Aacute;TICA DO BENEF&Iacute;CIO</h2>
+		<h3>
+			3.1. Defini&ccedil;&atilde;o da Base de C&aacute;lculo: A M&eacute;dia das Tr&ecirc;s &Uacute;ltimas Remunera&ccedil;&otilde;es</h3>
+		<p>
+			A base de apura&ccedil;&atilde;o do valor da parcela mensal consiste na <strong>m&eacute;dia aritm&eacute;tica simples das remunera&ccedil;&otilde;es auferidas nos 3 (tr&ecirc;s) &uacute;ltimos meses de servi&ccedil;o</strong> imediatamente anteriores ao m&ecirc;s da dispensa (art. 5&ordm; da Lei n&ordm; 7.998/1990):</p>
+		<ul>
+			<li>
+				<strong>Verbas Integrantes:</strong> Compreende todas as parcelas de natureza salarial contraprestacional (art. 457 da CLT): sal&aacute;rio base, horas extras habituais, adicional noturno, adicional de periculosidade, adicional de insalubridade, comiss&otilde;es, percentagens, gratifica&ccedil;&otilde;es contratuais e os respectivos reflexos no Descanso Semanal Remunerado (DSR Lei n&ordm; 605/1949 e OJ n&ordm; 394 do TST)[cite: 1, 2].</li>
+			<li>
+				<strong>Verbas Exclu&iacute;das:</strong> N&atilde;o integram a m&eacute;dia o 13&ordm; sal&aacute;rio (integral ou proporcional), gratifica&ccedil;&otilde;es rescis&oacute;rias, f&eacute;rias indenizadas e o respectivo ter&ccedil;o constitucional, abonos indenizat&oacute;rios e o valor principal do aviso pr&eacute;vio indenizado[cite: 6].</li>
+			<li>
+				<strong>Impacto do Aviso Pr&eacute;vio Indenizado:</strong> A data projetada para o t&eacute;rmino do aviso pr&eacute;vio indenizado (campo <code>{dtProjFimAPI}</code> do S-2299) computa tempo fict&iacute;cio de servi&ccedil;o exclusivamente para efeitos patrimoniais rescis&oacute;rios (art. 487, &sect; 1&ordm;, da CLT e S&uacute;mula n&ordm; 305 do TST)[cite: 2, 5, 6]. <strong>Para o Seguro-Desemprego, a m&eacute;dia salarial considera estritamente os tr&ecirc;s &uacute;ltimos meses anteriores &agrave; data de comunica&ccedil;&atilde;o efetiva da dispensa</strong>, desconsiderando a extens&atilde;o ficta futura[cite: 5].</li>
+		</ul>
+		<h3>
+			3.2. Estrutura Alg&eacute;brica das Faixas de C&aacute;lculo</h3>
+		<p>
+			O c&aacute;lculo obedece &agrave; equa&ccedil;&atilde;o progressiva tarifada legalmente pelo art. 5&ordm; da Lei n&ordm; 7.998/1990:</p>
+		<p>
+			$$\text{M&eacute;dia Salarial } (\bar{S}) = \frac{\text{Remunera&ccedil;&atilde;o}_{m-1} + \text{Remunera&ccedil;&atilde;o}_{m-2} + \text{Remunera&ccedil;&atilde;o}_{m-3}}{3}$$</p>
+		<p>
+			O valor monet&aacute;rio da parcela ($P$) &eacute; delimitado pelo algoritmo:</p>
+		<ul>
+			<li>
+				<strong>Faixa 1:</strong> Se $\bar{S} \le \text{Teto}_1$, ent&atilde;o: $$P = \bar{S} \times 0,80$$</li>
+			<li>
+				<strong>Faixa 2:</strong> Se $\text{Teto}_1 &lt; \bar{S} \le \text{Teto}_2$, ent&atilde;o: $$P = [(\bar{S} - \text{Teto}_1) \times 0,50] + (\text{Teto}_1 \times 0,80)$$</li>
+			<li>
+				<strong>Faixa 3:</strong> Se $\bar{S} &gt; \text{Teto}_2$, ent&atilde;o: $$P = \text{Teto M&aacute;ximo Fixo}$$</li>
+		</ul>
+		<p>
+			<em>Piso e Teto Inviol&aacute;veis:</em> Por expressa determina&ccedil;&atilde;o do art. 201, &sect; 2&ordm;, da Constitui&ccedil;&atilde;o Federal, o valor da parcela mensal <strong>n&atilde;o pode ser inferior ao sal&aacute;rio m&iacute;nimo nacional vigente</strong>. Por outro lado, caso o resultado apurado supere o teto fixado pelo MTE para o respectivo ano, prevalece o valor fixo invari&aacute;vel da Faixa 3.</p>
+		<p>
+			<strong>A Regra Legal de Arredondamento:</strong> Em conson&acirc;ncia com a regulamenta&ccedil;&atilde;o do CODEFAT, no c&aacute;lculo das parcelas do seguro-desemprego, as fra&ccedil;&otilde;es de centavos resultantes das opera&ccedil;&otilde;es aritm&eacute;ticas devem ser arredondadas para a unidade centesimal ou inteira imediatamente superior (fun&ccedil;&atilde;o equivalente a <code>Math.ceil</code>).</p>
+		<hr />
+		<h2>
+			4. O CASO ESPEC&Iacute;FICO DO EMPREGADO DOM&Eacute;STICO (LEI COMPLEMENTAR N&ordm; 150/2015)</h2>
+		<p>
+			O empregado dom&eacute;stico despedido sem justa causa submete-se a regime jur&iacute;dico especial&iacute;ssimo regulamentado pelos artigos 26 a 29 da <strong>Lei Complementar n&ordm; 150/2015</strong> e pelo Decreto n&ordm; 8.436/2015[cite: 6]:</p>
+		<ul>
+			<li>
+				<strong>Car&ecirc;ncia Estrita:</strong> Comprovar v&iacute;nculo laboral como empregado dom&eacute;stico durante pelo menos <strong>15 (quinze) meses nos &uacute;ltimos 24 (vinte e quatro) meses</strong> que antecederam a data da dispensa imotivada[cite: 6].</li>
+			<li>
+				<strong>Comprova&ccedil;&atilde;o de Contribui&ccedil;&otilde;es:</strong> Ter recolhido no m&iacute;nimo 15 contribui&ccedil;&otilde;es ao RGPS (INSS) e dep&oacute;sitos de FGTS na condi&ccedil;&atilde;o de empregado dom&eacute;stico, apurados por meio do Documento de Arrecada&ccedil;&atilde;o do eSocial (DAE)[cite: 6].</li>
+			<li>
+				<strong>Inexist&ecirc;ncia de Renda Pr&oacute;pria:</strong> N&atilde;o possuir renda pr&oacute;pria de qualquer natureza nem estar em frui&ccedil;&atilde;o de benef&iacute;cio de presta&ccedil;&atilde;o continuada da Previd&ecirc;ncia Social (exceto aux&iacute;lio-acidente e pens&atilde;o por morte)[cite: 7].</li>
+			<li>
+				<strong>Quantidade e Valor Invari&aacute;vel das Parcelas:</strong> O benef&iacute;cio do empregado dom&eacute;stico concede o n&uacute;mero fixo de <strong>at&eacute; 3 (tr&ecirc;s) parcelas</strong> no valor invari&aacute;vel de <strong>exatamente 1 (um) sal&aacute;rio m&iacute;nimo nacional</strong>, n&atilde;o se aplicando as faixas percentuais da Lei n&ordm; 7.998/1990.</li>
+			<li>
+				<strong>Prazo Decadencial Fatal:</strong> O requerimento formal deve ser interposto perante os postos de atendimento do MTE, unidades do SINE ou aplicativo da Carteira de Trabalho Digital no interregno compreendido entre o <strong>7&ordm; (s&eacute;timo) e o 90&ordm; (nonag&eacute;simo) dia corrido</strong> subsequente &agrave; data da demiss&atilde;o[cite: 6].</li>
+		</ul>
+		<hr />
+		<h2>
+			5. RESPONSABILIDADE DO EMPREGADOR E PASSIVOS CONT&Aacute;BEIS (CPC 25)</h2>
+		<p>
+			O pagamento financeiro do seguro-desemprego incumbe ao Fundo de Amparo ao Trabalhador (FAT), gerido pelo Minist&eacute;rio do Trabalho e Emprego. Todavia, a entidade empregadora det&eacute;m a obriga&ccedil;&atilde;o legal personal&iacute;ssima de viabilizar os instrumentos materiais e documentais de habilita&ccedil;&atilde;o[cite: 4].</p>
+		<h3>
+			5.1. A Convers&atilde;o em Indeniza&ccedil;&atilde;o Substitutiva (S&uacute;mula n&ordm; 389, II, do TST)</h3>
+		<p>
+			O artigo 477, &sect; 6&ordm;, da CLT unificou o prazo em <strong>at&eacute; 10 (dez) dias corridos</strong> contados do t&eacute;rmino do contrato tanto para a liquida&ccedil;&atilde;o dos cr&eacute;ditos financeiros quanto para a entrega da documenta&ccedil;&atilde;o rescis&oacute;ria (CD/SD e protocolo do eSocial)[cite: 4].</p>
+		<p>
+			A jurisprud&ecirc;ncia uniformizada dos Tribunais Trabalhistas consolidou-se no verbete da <strong>S&uacute;mula n&ordm; 389, item II, do TST</strong>:</p>
+		<blockquote>
+			<p>
+				<em>&quot;O n&atilde;o-fornecimento pelo empregador da guia necess&aacute;ria para o recebimento do seguro-desemprego d&aacute; lugar &agrave; indeniza&ccedil;&atilde;o substitutiva.&quot;</em></p>
+		</blockquote>
+		<p>
+			Caso o empregador transmita com incorre&ccedil;&atilde;o o evento S-2299, atrase a entrega documental al&eacute;m dos limites regulamentares ou pratique fraude cadastral que resulte na perda definitiva do benef&iacute;cio pelo obreiro, <strong>a obriga&ccedil;&atilde;o estatal de pagar o benef&iacute;cio converte-se em condena&ccedil;&atilde;o judicial indenizat&oacute;ria direta contra o empregador</strong>, no montante correspondente &agrave; totalidade das parcelas mensais a que o empregado faria jus.</p>
+		<h3>
+			5.2. Tratamento Cont&aacute;bil Societ&aacute;rio (Pronunciamento T&eacute;cnico CPC 25 / NBC TG 25)</h3>
+		<p>
+			Na contabilidade societ&aacute;ria, a conduta negligente na transmiss&atilde;o do evento S-2299 e na entrega dos subs&iacute;dios de seguro-desemprego altera o enquadramento patrimonial da entidade:</p>
+		<ul>
+			<li>
+				<strong>Passivo Contingente (Risco Poss&iacute;vel):</strong> Reclama&ccedil;&otilde;es trabalhistas em fase inicial com pedido de indeniza&ccedil;&atilde;o substitutiva decorrente de entraves de habilita&ccedil;&atilde;o devem ser qualificadas e divulgadas em Notas Explicativas como passivo contingente (perda poss&iacute;vel).</li>
+			<li>
+				<strong>Provis&atilde;o no Passivo Circulante (Risco Prov&aacute;vel):</strong> Havendo senten&ccedil;a condenat&oacute;ria trabalhista ou constatada mora processual insan&aacute;vel imput&aacute;vel unicamente ao Departamento Pessoal da empresa, a perda torna-se prov&aacute;vel e mensur&aacute;vel, impondo-se a constitui&ccedil;&atilde;o imediata de Provis&atilde;o para Conting&ecirc;ncias Trabalhistas no Balan&ccedil;o Patrimonial (Passivo Circulante) contra a conta de Despesas com Contencioso Trabalhista (DRE).</li>
+			<li>
+				<strong>N&atilde;o Dedutibilidade no Lucro Real:</strong> A indeniza&ccedil;&atilde;o substitutiva do seguro-desemprego deferida em senten&ccedil;a judicial decorre de ato il&iacute;cito/omissivo pr&oacute;prio do empregador; portanto, classifica-se como despesa n&atilde;o operacional, sendo <strong>indedut&iacute;vel no Lucro Real</strong> e sujeita &agrave; adi&ccedil;&atilde;o obrigat&oacute;ria no Livro Eletr&ocirc;nico de Apura&ccedil;&atilde;o do Lucro Real (e-LALUR).</li>
+		</ul>
+		<hr />
+		<h2>
+			6. CASO PR&Aacute;TICO SIMULADO: MEM&Oacute;RIA DE C&Aacute;LCULO PASSO A PASSO</h2>
+		<h3>
+			6.1. Dados do Contrato e Hist&oacute;rico Remunerat&oacute;rio</h3>
+		<ul>
+			<li>
+				<strong>Empregador:</strong> Atacado Distribuidor Log&iacute;stico Nacional S/A</li>
+			<li>
+				<strong>Empregado:</strong> Marcos Vin&iacute;cius Ferreira</li>
+			<li>
+				<strong>Cargo:</strong> Motorista de Distribui&ccedil;&atilde;o Urbana</li>
+			<li>
+				<strong>Data de Admiss&atilde;o:</strong> 01/02/2023</li>
+			<li>
+				<strong>Data de Desligamento:</strong> 15/10/2025 (comunica&ccedil;&atilde;o formal de dispensa sem justa causa, Tabela 19 c&oacute;digo 02, com aviso pr&eacute;vio indenizado)[cite: 2, 5]</li>
+			<li>
+				<strong>Hist&oacute;rico de Solicita&ccedil;&otilde;es:</strong> 2&ordf; solicita&ccedil;&atilde;o de seguro-desemprego na trajet&oacute;ria funcional do trabalhador.</li>
+			<li>
+				<strong>Extrato das Remunera&ccedil;&otilde;es dos 3 &Uacute;ltimos Meses Anteriores &agrave; Dispensa (S-1200):</strong>
+				<ul>
+					<li>
+						<strong>M&ecirc;s 1 (Julho/2025):</strong> Sal&aacute;rio Base R$ 2.800,00 + Horas Extras (com DSR) R$ 420,00 = <strong>R$ 3.220,00</strong>[cite: 1, 2]</li>
+					<li>
+						<strong>M&ecirc;s 2 (Agosto/2025):</strong> Sal&aacute;rio Base R$ 2.800,00 + Adicional Noturno e DSR R$ 380,00 = <strong>R$ 3.180,00</strong>[cite: 1, 2]</li>
+					<li>
+						<strong>M&ecirc;s 3 (Setembro/2025):</strong> Sal&aacute;rio Base R$ 2.800,00 + Comiss&otilde;es e DSR R$ 560,00 = <strong>R$ 3.360,00</strong>[cite: 1, 2]</li>
+				</ul>
+			</li>
+		</ul>
+		<h3>
+			6.2. Mem&oacute;ria Alg&eacute;brica da M&eacute;dia Salarial</h3>
+		<p>
+			$$\bar{S} = \frac{\text{R\$} 3.220,00 + \text{R\$} 3.180,00 + \text{R\$} 3.360,00}{3} = \frac{\text{R\$} 9.760,00}{3} = \text{R\$} 3.253,3333...$$</p>
+		<h3>
+			6.3. Aplica&ccedil;&atilde;o das Faixas Legais e Determina&ccedil;&atilde;o das Parcelas</h3>
+		<p>
+			Considerando os par&acirc;metros vigentes para c&aacute;lculo de seguro-desemprego (Portaria MTE: Faixa 1 at&eacute; R$ 2.138,72 a 80%; Faixa 2 de R$ 2.138,73 a R$ 3.564,96 a 50% acrescido de R$ 1.710,98; Faixa 3 acima de R$ 3.564,96 com valor teto fixo de R$ 2.424,10):</p>
+		<ol>
+			<li>
+				<em>Enquadramento:</em> A m&eacute;dia apurada ($\bar{S} = \text{R\$} 3.253,33$) enquadra-se na <strong>Faixa 2</strong> ($\text{R\$} 2.138,73 \le \bar{S} \le \text{R\$} 3.564,96$).</li>
+			<li>
+				<em>F&oacute;rmula Aplic&aacute;vel:</em> $$P = [(\bar{S} - 2.138,72) \times 0,50] + 1.710,98$$</li>
+			<li>
+				<em>Desenvolvimento Passo a Passo:</em> $$P = [(3.253,33 - 2.138,72) \times 0,50] + 1.710,98$$ $$P = [1.114,61 \times 0,50] + 1.710,98$$ $$P = 557,305 + 1.710,98 = \text{R\$} 2.268,285$$</li>
+			<li>
+				<em>Arredondamento Legal:</em> Aplicando a regra do CODEFAT (arredondamento para unidade centesimal imediatamente superior): $$\mathbf{P = \text{R\$} 2.268,29 \text{ por parcela}}$$</li>
+			<li>
+				<em>Determina&ccedil;&atilde;o do Quantitativo de Parcelas:</em> O empregado comprovou 32 meses cont&iacute;nuos de registro em sua 2&ordf; solicita&ccedil;&atilde;o (&ge; 24 meses de v&iacute;nculo). Portanto, faz jus a <strong>5 (cinco) parcelas de R$ 2.268,29</strong>, totalizando um montante p&uacute;blico de R$ 11.341,45.</li>
+		</ol>
+		<hr />
+		<h2>
+			7. REQUISITOS DE ENGENHARIA DE SOFTWARE E ARQUITETURA DE ERP SAAS</h2>
+		<p>
+			Para prover blindagem trabalhista e mitigar passivos materiais e operacionais, o m&oacute;dulo de rescis&atilde;o do ERP SaaS deve implementar as seguintes regras de neg&oacute;cio e travas sist&ecirc;micas de valida&ccedil;&atilde;o l&oacute;gica:</p>
+		<ol>
+			<li>
+				<strong>Motor de Elegibilidade por Tabela 19 (Gatilho Autom&aacute;tico):</strong>
+				<ul>
+					<li>
+						Ao salvar o evento S-2299 com os c&oacute;digos <code>mtvDeslig = 02, 14 ou 09</code> (ou c&oacute;digo <code>17</code> via integra&ccedil;&atilde;o com processo trabalhista S-2500), o sistema marca automaticamente a flag interna <code>habilita_seguro_desemprego = TRUE</code>[cite: 2, 5].</li>
+					<li>
+						Ao salvar com os c&oacute;digos <code>01 (Justa Causa)</code>, <code>07 (Pedido de Demiss&atilde;o)</code> ou <code>33 (Acordo 484-A)</code>, a flag &eacute; fixada em <code>FALSE</code>, <strong>bloqueando terminantemente a gera&ccedil;&atilde;o do arquivo ou impress&atilde;o do formul&aacute;rio da Comunica&ccedil;&atilde;o de Dispensa (CD)</strong>[cite: 2].</li>
+				</ul>
+			</li>
+			<li>
+				<strong>Extrator e Consolidador da M&eacute;dia Salarial Rescis&oacute;ria:</strong>
+				<ul>
+					<li>
+						O sistema deve realizar a busca autom&aacute;tica no banco de dados da folha das compet&ecirc;ncias $m-1$, $m-2$ e $m-3$ relativas ao empregado, segregando rubricas com natureza salarial (evento S-1010 com <code>codIncCP = 11</code>)[cite: 2].</li>
+					<li>
+						O motor deve bloquear a inclus&atilde;o de 13&ordm; sal&aacute;rio (natureza 6002), f&eacute;rias indenizadas (natureza 6006/6007) e aviso pr&eacute;vio indenizado (natureza 6003), emitindo o memorial anal&iacute;tico anexo ao TRCT com o descritivo: <em>&quot;M&eacute;dia das remunera&ccedil;&otilde;es dos &uacute;ltimos 3 meses para fins de Seguro-Desemprego: R$ X.XXX,XX&quot;</em>[cite: 2, 6].</li>
+				</ul>
+			</li>
+			<li>
+				<strong>Validador Espec&iacute;fico para Categoria Empregado Dom&eacute;stico (Categoria 103):</strong>
+				<ul>
+					<li>
+						Ao processar rescis&atilde;o de empregado dom&eacute;stico, o sistema deve auditar se a matr&iacute;cula possui pelo menos 15 meses de DAE transmitidos nos &uacute;ltimos 24 meses[cite: 6].</li>
+					<li>
+						O ERP deve fixar o valor da parcela compulsoriamente em 1 (um) sal&aacute;rio m&iacute;nimo vigente, limitando a concess&atilde;o em at&eacute; 3 parcelas e disparando alerta no painel de compliance a partir do 80&ordm; dia da rescis&atilde;o para prevenir a decad&ecirc;ncia do 90&ordm; dia[cite: 6].</li>
+				</ul>
+			</li>
+			<li>
+				<strong>Trava para V&iacute;nculos Ineleg&iacute;veis (Valida&ccedil;&atilde;o por Categoria eSocial):</strong>
+				<ul>
+					<li>
+						O software deve desabilitar o m&oacute;dulo de seguro-desemprego sempre que o campo <code>codCateg</code> for de estagi&aacute;rio (c&oacute;digo <code>901</code>), trabalhador avulso n&atilde;o portu&aacute;rio, contribuinte individual (diretor, s&oacute;cio, aut&ocirc;nomo - categorias <code>7XX</code>) ou volunt&aacute;rio[cite: 2, 5].</li>
+				</ul>
+			</li>
+			<li>
+				<strong>Cron&ocirc;metro Decendial e Log de Auditoria de Entrega (Art. 477 da CLT):</strong>
+				<ul>
+					<li>
+						O ERP deve contar de forma regressiva o prazo de 10 dias corridos a partir da data de desligamento, exigindo o upload ou registro da assinatura do termo de entrega do pacote rescis&oacute;rio (TRCT assinado e comprovante de libera&ccedil;&atilde;o no eSocial/FGTS Digital)[cite: 4, 5].</li>
+					<li>
+						Ultrapassado o dec&ecirc;ndio sem comprova&ccedil;&atilde;o de entrega ao trabalhador, o sistema emite alerta de passivo contingente e notifica&ccedil;&atilde;o ao departamento jur&iacute;dico sugerindo o ajuizamento de A&ccedil;&atilde;o de Consigna&ccedil;&atilde;o em Pagamento para elidir a multa do art. 477, &sect; 8&ordm;, da CLT e a indeniza&ccedil;&atilde;o da S&uacute;mula n&ordm; 389 do TST[cite: 4].</li>
+				</ul>
+			</li>
+		</ol>
+		<hr />
+		<h2>
+			8. QUADRO S&Iacute;NTESE DE CONFORMIDADE E AUDITORIA</h2>
+		<table border="1" cellpadding="6" cellspacing="0" width="100%">
+			<thead>
+				<tr>
+					<th>
+						Eixo Anal&iacute;tico</th>
+					<th>
+						Regra Operacional e Normativa</th>
+					<th>
+						Cruzamento eSocial / DCTFWeb / MTE</th>
+					<th>
+						Impacto de N&atilde;o Conformidade e Riscos</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Jur&iacute;dico-Laboral</strong></td>
+					<td>
+						Benef&iacute;cio deferido para demiss&atilde;o involunt&aacute;ria sem justa causa (Lei 7.998/90)[cite: 4, 7]. Prazo de entrega de 10 dias (art. 477, &sect; 6&ordm;, CLT)[cite: 4].</td>
+					<td>
+						Parametriza&ccedil;&atilde;o do campo <code>mtvDeslig</code> no evento S-2299 (Tabela 19)[cite: 2, 5]. Alimenta Carteira de Trabalho Digital.</td>
+					<td>
+						Omiss&atilde;o ou atraso patronal que impe&ccedil;a o recebimento enseja condena&ccedil;&atilde;o em Indeniza&ccedil;&atilde;o Substitutiva (S&uacute;mula 389, II, TST).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Matem&aacute;tico-Atuarial</strong></td>
+					<td>
+						M&eacute;dia aritm&eacute;tica simples dos &uacute;ltimos 3 sal&aacute;rios contratuais anteriores &agrave; dispensa[cite: 6]. Exclus&atilde;o de 13&ordm; e f&eacute;rias[cite: 6]. Arredondamento para cima.</td>
+					<td>
+						Confronto entre as bases de incid&ecirc;ncia do grupo <code>[infoPerApur]</code> dos eventos S-1200 anteriores[cite: 2, 6].</td>
+					<td>
+						Informa&ccedil;&atilde;o incorreta de m&eacute;dias distorce o valor das parcelas no sistema federal do MTE, sujeitando a empresa a retifica&ccedil;&otilde;es e reclamat&oacute;rias.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Cont&aacute;bil (CPC 25)</strong></td>
+					<td>
+						N&atilde;o comporta provis&atilde;o regular. Risco de indeniza&ccedil;&atilde;o substitutiva tratado como Passivo Contingente ou Provis&atilde;o Circulante.</td>
+					<td>
+						Cruzamento das obriga&ccedil;&otilde;es declaradas no S-2299 com os registros de quita&ccedil;&atilde;o financeira.</td>
+					<td>
+						Passivos derivados de indeniza&ccedil;&atilde;o substitutiva geram despesas n&atilde;o dedut&iacute;veis no Lucro Real (adi&ccedil;&atilde;o no e-LALUR).</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Arquitetura ERP SaaS</strong></td>
+					<td>
+						Automa&ccedil;&atilde;o do c&aacute;lculo da m&eacute;dia, bloqueio de emiss&atilde;o de CD para motivos 01, 07 e 33, e controle decendial preventivo[cite: 2].</td>
+					<td>
+						Transmiss&atilde;o &iacute;ntegra do evento n&atilde;o peri&oacute;dico S-2299 via web services com gera&ccedil;&atilde;o de arquivo PDF da CD.</td>
+					<td>
+						Sistemas legados sem travas geram emiss&otilde;es indevidas de CD em acordos ou pedidos de demiss&atilde;o, gerando inconformidades fiscais e trabalhistas[cite: 2].</td>
+				</tr>
+			</tbody>
+		</table>
+
+
+</div>
+
+{% endblock titudos %}

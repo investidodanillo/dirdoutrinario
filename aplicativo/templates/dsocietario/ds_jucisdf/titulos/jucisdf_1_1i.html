@@ -1,0 +1,458 @@
+{% extends 'dsocietario/ds_jucisdf/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+			<h1>
+				Portal de Servi&ccedil;os da JUCIS-DF (REDESIM-DF)</h1>
+			<p>
+				Manual T&eacute;cnico e Operacional de Refer&ecirc;ncia &mdash; Abertura, Altera&ccedil;&atilde;o, Baixa, Licenciamento e Servi&ccedil;os Empresariais no Distrito Federal</p>
+		</header>
+		<p>
+			&nbsp;</p>
+		<p>
+			<main>
+			<section>
+				<h2>
+					1. Identifica&ccedil;&atilde;o do Sistema, &Oacute;rg&atilde;o Respons&aacute;vel e Atualiza&ccedil;&otilde;es</h2>
+				<p>
+					O sistema estudado &eacute; o <strong>Portal de Servi&ccedil;os da JUCIS-DF (REDESIM-DF)</strong>, gerido pela <strong>Junta Comercial, Industrial e Servi&ccedil;os do Distrito Federal (JUCIS-DF)</strong> &mdash; antiga JCDF, sigla presente em apostilas desatualizadas, mas oficialmente substitu&iacute;da por JUCIS-DF[cite: 1, 2].</p>
+				<p>
+					A plataforma concentra a entrada &uacute;nica de dados e o fluxo eletr&ocirc;nico de constitui&ccedil;&atilde;o, altera&ccedil;&atilde;o, extin&ccedil;&atilde;o (baixa), emiss&atilde;o de certid&otilde;es, autentica&ccedil;&atilde;o de livros, bloqueio preventivo de CPF e integra&ccedil;&atilde;o p&oacute;s-registro para obten&ccedil;&atilde;o do Cadastro Fiscal do Distrito Federal (CF/DF) e licenciamento junto aos &oacute;rg&atilde;os distritais[cite: 1, 2].</p>
+				<blockquote>
+					<strong>Corre&ccedil;&otilde;es T&eacute;cnicas Aplicadas sobre a Apostila Original:</strong>
+					<ul>
+						<li>
+							<strong>Nomenclatura Institucional:</strong> O &oacute;rg&atilde;o denomina-se oficialmente <strong>JUCIS-DF</strong> (Junta Comercial, Industrial e Servi&ccedil;os do Distrito Federal), com endere&ccedil;o institucional em <a href="https://www.jucis.df.gov.br" rel="noopener noreferrer" target="_blank">www.jucis.df.gov.br</a> e acesso operacional em <a href="https://portalservicos.jucis.df.gov.br/Portal/pages/principal.jsf" rel="noopener noreferrer" target="_blank">portalservicos.jucis.df.gov.br</a>[cite: 1, 2].</li>
+						<li>
+							<strong>Autentica&ccedil;&atilde;o Exclusiva via GOV.BR:</strong> Na tela atual de acesso ao Portal de Servi&ccedil;os, o login &eacute; realizado exclusivamente pelo bot&atilde;o <em>Acessar com gov.br</em> (podendo a conta GOV.BR do usu&aacute;rio estar vinculada ao certificado digital e-CPF ou e-CNPJ)[cite: 2].</li>
+						<li>
+							<strong>Funcionamento Real do &quot;Agiliza &mdash; Empresa em Minutos&quot;:</strong> O sistema <em>Agiliza</em> n&atilde;o elimina juridicamente as etapas de viabilidade, DBE e FCN; ele unifica essas fases em um formul&aacute;rio eletr&ocirc;nico integrado para Empres&aacute;rio Individual (EI) e Sociedade Limitada (LTDA) de baixo risco com contrato padr&atilde;o, permitindo an&aacute;lise automatizada e deferimento imediato[cite: 2].</li>
+						<li>
+							<strong>Aus&ecirc;ncia de Inscri&ccedil;&atilde;o Municipal no DF:</strong> No Distrito Federal n&atilde;o existe cadastro municipal. Ap&oacute;s o deferimento do registro na JUCIS-DF, o procedimento obrigat&oacute;rio &eacute; realizado no m&oacute;dulo <strong>Licenciamentos / Inscri&ccedil;&otilde;es Tribut&aacute;rias</strong> para obten&ccedil;&atilde;o, atualiza&ccedil;&atilde;o ou baixa do <strong>Cadastro Fiscal do Distrito Federal (CF/DF)</strong> e das licen&ccedil;as das Administra&ccedil;&otilde;es Regionais e &oacute;rg&atilde;os fiscalizadores[cite: 1, 2].</li>
+						<li>
+							<strong>Regime Especial do MEI:</strong> O Microempreendedor Individual (MEI) n&atilde;o tramita pelo fluxo padr&atilde;o do Integrador/FCN da Junta Comercial para abertura, altera&ccedil;&atilde;o ou baixa, operando diretamente pelo Portal do Empreendedor (GOV.BR/MEI), com restri&ccedil;&atilde;o de migra&ccedil;&atilde;o de Empres&aacute;rio Individual para MEI apenas no m&ecirc;s de janeiro de cada ano[cite: 1, 4].</li>
+					</ul>
+				</blockquote>
+			</section>
+			<hr />
+			<section>
+				<h2>
+					2. Requisitos de Acesso, Perfis de Usu&aacute;rio e Padr&otilde;es T&eacute;cnicos</h2>
+				<ul>
+					<li>
+						<strong>URL de Acesso ao Portal de Servi&ccedil;os:</strong> <a href="https://portalservicos.jucis.df.gov.br/Portal/pages/principal.jsf" rel="noopener noreferrer" target="_blank">https://portalservicos.jucis.df.gov.br/Portal/pages/principal.jsf</a>[cite: 2].</li>
+					<li>
+						<strong>Navegadores Recomendados pela Plataforma:</strong> Google Chrome e Mozilla Firefox[cite: 2].</li>
+					<li>
+						<strong>Autentica&ccedil;&atilde;o do Preenchedor (Escrit&oacute;rio Cont&aacute;bil):</strong> O contador, auxiliar societ&aacute;rio ou procurador acessa o portal utilizando sua pr&oacute;pria conta <strong>GOV.BR</strong> (Pessoa F&iacute;sica), sem necessidade de logar com a conta do s&oacute;cio ou da empresa para preencher viabilidades, integradores e solicita&ccedil;&otilde;es.</li>
+					<li>
+						<strong>Assinatura Eletr&ocirc;nica no Registro Digital:</strong> Os instrumentos jur&iacute;dicos (Contrato Social, Requerimento de Empres&aacute;rio, Altera&ccedil;&atilde;o Contratual, Distrato Social) devem ser assinados eletronicamente pelos titulares, s&oacute;cios, administradores ou procuradores com poderes espec&iacute;ficos, mediante conta GOV.BR (n&iacute;vel Prata ou Ouro) ou Certificado Digital ICP-Brasil (e-CPF).</li>
+					<li>
+						<strong>Padr&atilde;o Obrigat&oacute;rio de Arquivos Anexos:</strong> Todo documento externo anexado ao processo (instrumento particular elaborado pelo escrit&oacute;rio, procura&ccedil;&otilde;es, documentos de identidade de estrangeiros, autoriza&ccedil;&otilde;es judiciais) deve estar obrigatoriamente convertido para o padr&atilde;o <strong>PDF/A</strong> (ISO 19005).</li>
+					<li>
+						<strong>Canais Oficiais de Suporte e Atendimento:</strong> Al&eacute;m das orienta&ccedil;&otilde;es e legisla&ccedil;&otilde;es dispon&iacute;veis no site institucional (<a href="https://www.jucis.df.gov.br" rel="noopener noreferrer" target="_blank">www.jucis.df.gov.br</a>), o atendimento t&eacute;cnico por chamados &eacute; realizado via sistema de tickets em <a href="http://hesk.gdfnet.df.gov.br/jucisdf/" rel="noopener noreferrer" target="_blank">hesk.gdfnet.df.gov.br/jucisdf/</a> (op&ccedil;&atilde;o <em>Visualizar Ticket Existente</em>, com prazo padr&atilde;o de resposta de 5 dias &uacute;teis)[cite: 1].</li>
+				</ul>
+			</section>
+			<hr />
+			<section>
+				<h2>
+					3. Arquitetura da Tela Principal e Funcionalidades do Portal de Servi&ccedil;os</h2>
+				<p>
+					Ap&oacute;s clicar em <em>Acessar com gov.br</em> e autenticar-se, o usu&aacute;rio visualiza o painel principal dividido em barra de acompanhamento superior, cart&otilde;es de servi&ccedil;os e o mapa gr&aacute;fico do <strong>Fluxo da REDESIM</strong>[cite: 2]:</p>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Elemento / Cart&atilde;o da Tela</th>
+							<th>
+								Funcionalidade Operacional</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Barra Superior: Minhas solicita&ccedil;&otilde;es / Consultar Protocolo</strong></td>
+							<td>
+								Consulta o andamento de viabilidades, processos de registro, exig&ecirc;ncias pendentes, certid&otilde;es e permite busca direta pelo n&uacute;mero do protocolo[cite: 2].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>AGILIZA &mdash; Quero abrir uma empresa</strong></td>
+							<td>
+								<p>
+									Inicia a constitui&ccedil;&atilde;o automatizada (&quot;Empresa em Minutos&quot;) para EI e LTDA de baixo risco com contrato padr&atilde;o, integrando viabilidade, DBE e FCN[cite: 2].</p>
+								<ul>
+									<li>
+										Empresario Individual ou LTDA</li>
+									<li>
+										Demais Naturezas Jur&iacute;dicas
+										<ul>
+											<li>
+												Viabilidade</li>
+											<li>
+												Coletor DBE</li>
+											<li>
+												Integrador</li>
+											<li>
+												Registro Digital</li>
+											<li>
+												Retirar Documentos</li>
+											<li>
+												Licenciamentos</li>
+											<li>
+												Consulta de Processos</li>
+											<li>
+												Validar Documento</li>
+										</ul>
+									</li>
+								</ul>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Quero alterar dados da empresa</strong></td>
+							<td>
+								Direciona para os fluxos de altera&ccedil;&atilde;o contratual ou cadastral (endere&ccedil;o, CNAE, nome empresarial, capital social, quadro societ&aacute;rio, administra&ccedil;&atilde;o, transforma&ccedil;&atilde;o e baixa de filial)[cite: 1, 2].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Quero fechar minha empresa</strong></td>
+							<td>
+								Inicia o processo de extin&ccedil;&atilde;o/baixa de matriz (Distrato Social ou Requerimento de Extin&ccedil;&atilde;o de EI), isento de taxa p&uacute;blica na JUCIS-DF[cite: 2].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Certid&otilde;es</strong></td>
+							<td>
+								<p>
+									Solicita&ccedil;&atilde;o e emiss&atilde;o digital de:</p>
+								<ul>
+									<li>
+										Certid&atilde;o Simplificada,</li>
+									<li>
+										Certid&atilde;o Espec&iacute;fica,</li>
+									<li>
+										Certid&atilde;o de Inteiro Teor,</li>
+									<li>
+										Ficha Cadastral e</li>
+									<li>
+										Certid&atilde;o Negativa de V&iacute;nculo (Nada Consta por CPF),</li>
+									<li>
+										Retirar Documentos</li>
+									<li>
+										Consulta de processos</li>
+									<li>
+										Validar Documentos</li>
+									<li>
+										Solicita&ccedil;&otilde;es</li>
+								</ul>
+								<p>
+									mediante pagamento de taxa[cite: 1, 2].</p>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Livros</strong></td>
+							<td>
+								<p>
+									&Eacute; exigindo emiss&atilde;o e quita&ccedil;&atilde;o pr&eacute;via da guia de arrecada&ccedil;&atilde;o antes da solicita&ccedil;&atilde;o[cite: 2].</p>
+								<ul>
+									<li>
+										DAR: Documento de Arrecada&ccedil;&atilde;o</li>
+								</ul>
+								<p>
+									Autentica&ccedil;&atilde;o digital de livros empresariais (Di&aacute;rio, Raz&atilde;o, atas):</p>
+								<ul>
+									<li>
+										Livro Empresarial</li>
+									<li>
+										Retirar Documentos</li>
+									<li>
+										Consulta de protocolos ou livros</li>
+									<li>
+										validar documentos</li>
+								</ul>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Licenciamentos / Inscri&ccedil;&otilde;es Tribut&aacute;rias</strong></td>
+							<td>
+								Acesso &agrave; tela <em>Processo de Inscri&ccedil;&otilde;es Tribut&aacute;rias e Licenciamento</em> (busca por CNPJ + reCAPTCHA) para inscri&ccedil;&atilde;o/atualiza&ccedil;&atilde;o no <strong>CF/DF</strong> e licenciamento junto &agrave;s Administra&ccedil;&otilde;es Regionais e &oacute;rg&atilde;os do DF[cite: 2].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Outros Servi&ccedil;os</strong></td>
+							<td>
+								<p>
+									Re&uacute;ne ferramentas auxiliares: cancelamento de DBE vinculado, bloqueio/desbloqueio preventivo de CPF contra fraudes societ&aacute;rias, modelos de procura&ccedil;&otilde;es, tabela de pre&ccedil;os e normativas[cite: 1, 2].</p>
+								<ul>
+									<li>
+										Guia de Arrecada&ccedil;&atilde;o</li>
+									<li>
+										Consulta de processos</li>
+									<li>
+										validar Documentos</li>
+									<li>
+										Recurso ao Plen&aacute;rio</li>
+									<li>
+										Restitui&ccedil;&atilde;o de DAR</li>
+									<li>
+										Cancelar DBE</li>
+									<li>
+										Agentes auxiliares</li>
+									<li>
+										Selos de confiabilidade</li>
+									<li>
+										Servi&ccedil;os CPF :
+										<ul>
+											<li>
+												Bloqueio/Desbloqueio de CPF</li>
+											<li>
+												Consultar CPF</li>
+										</ul>
+									</li>
+								</ul>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+			<hr />
+			<section>
+				<h2>
+					4. Sequ&ecirc;ncia Operacional das 6 Etapas do Fluxo da REDESIM (JUCIS-DF)</h2>
+				<p>
+					Para processos tradicionais de abertura (com contrato pr&oacute;prio ou atividades de m&eacute;dio/alto risco), altera&ccedil;&otilde;es complexas e baixas, o portal estrutura o trabalho em <strong>6 etapas sequenciais</strong> exibidas na base da tela inicial[cite: 2]:</p>
+				<ol>
+					<li>
+						<strong>1&ordf; Etapa &mdash; Viabilidade (Consulta Pr&eacute;via de Nome e Endere&ccedil;o):</strong>
+						<ul>
+							<li>
+								Clicar no &iacute;cone <em>Viabilidade</em> (1&ordf; Etapa) e selecionar <em>Nova Viabilidade</em>[cite: 2].</li>
+							<li>
+								Preencher a natureza jur&iacute;dica, o motivo (abertura, altera&ccedil;&atilde;o de endere&ccedil;o, altera&ccedil;&atilde;o de atividade, altera&ccedil;&atilde;o de nome empresarial ou transforma&ccedil;&atilde;o), at&eacute; 3 op&ccedil;&otilde;es de nome empresarial, o endere&ccedil;o completo com inscri&ccedil;&atilde;o IPTU/TLP da Regi&atilde;o Administrativa do DF, &aacute;rea do estabelecimento (m&sup2;) e os c&oacute;digos CNAE (principal e secund&aacute;rios).</li>
+							<li>
+								Aguardar a valida&ccedil;&atilde;o de colid&ecirc;ncia de nome pela JUCIS-DF e a an&aacute;lise de zoneamento/uso do solo pela Administra&ccedil;&atilde;o Regional competente, gerando o protocolo de viabilidade deferida.</li>
+						</ul>
+					</li>
+					<li>
+						<strong>2&ordf; Etapa &mdash; Coletor RFB (DBE):</strong>
+						<ul>
+							<li>
+								Clicar no &iacute;cone <em>Coletor RFB (DBE)</em> (2&ordf; Etapa) para acessar o Coletor Nacional da Receita Federal[cite: 2].</li>
+							<li>
+								Informar o protocolo da Viabilidade deferida (quando aplic&aacute;vel ao ato) para importa&ccedil;&atilde;o autom&aacute;tica dos dados.</li>
+							<li>
+								Selecionar os eventos cadastrais da Receita Federal (ex.: <code>101</code> inscri&ccedil;&atilde;o de primeiro estabelecimento, <code>211</code> altera&ccedil;&atilde;o de endere&ccedil;o no mesmo munic&iacute;pio, <code>244</code> altera&ccedil;&atilde;o de atividades, <code>517</code> pedido de baixa), preencher o Quadro de S&oacute;cios e Administradores (QSA), capital social e data do evento.</li>
+							<li>
+								Transmitir a solicita&ccedil;&atilde;o e aguardar a libera&ccedil;&atilde;o do <strong>Documento B&aacute;sico de Entrada (DBE)</strong> para an&aacute;lise pelo &oacute;rg&atilde;o de registro.</li>
+						</ul>
+					</li>
+					<li>
+						<strong>3&ordf; Etapa &mdash; Integrador (FCN / Requerimento):</strong>
+						<ul>
+							<li>
+								Clicar no &iacute;cone <em>Integrador</em> (3&ordf; Etapa) no Portal de Servi&ccedil;os da JUCIS-DF[cite: 2].</li>
+							<li>
+								Selecionar a natureza jur&iacute;dica, o <strong>Ato</strong> (Constitui&ccedil;&atilde;o, Altera&ccedil;&atilde;o ou Extin&ccedil;&atilde;o) e os <strong>Eventos</strong> correspondentes &agrave;s cl&aacute;usulas do instrumento (observando que o evento de <em>Consolida&ccedil;&atilde;o</em> s&oacute; deve ser marcado se o instrumento contiver o texto contratual consolidado).</li>
+							<li>
+								Informar o protocolo da Viabilidade e o recibo/identifica&ccedil;&atilde;o do DBE para integra&ccedil;&atilde;o autom&aacute;tica dos dados na Ficha de Cadastro Nacional (FCN).</li>
+							<li>
+								Conferir os dados da empresa, s&oacute;cios, administradores, enquadramento ME/EPP e data de assinatura do documento; gerar e quitar o Documento de Arrecada&ccedil;&atilde;o (taxa de servi&ccedil;o, exceto na baixa de matriz).</li>
+						</ul>
+					</li>
+					<li>
+						<strong>4&ordf; Etapa &mdash; Registro Digital (Upload PDF/A e Assinaturas):</strong>
+						<ul>
+							<li>
+								Ap&oacute;s a compensa&ccedil;&atilde;o banc&aacute;ria da taxa, acessar <em>Registro Digital</em> (4&ordf; Etapa)[cite: 2].</li>
+							<li>
+								Anexar o instrumento jur&iacute;dico (Contrato Social, Altera&ccedil;&atilde;o ou Distrato) e eventuais documentos complementares (procura&ccedil;&otilde;es, documentos de identifica&ccedil;&atilde;o) rigorosamente em formato <strong>PDF/A</strong>.</li>
+							<li>
+								Conferir a lista de signat&aacute;rios (titular, s&oacute;cios remanescentes, ingressantes, retirantes, administradores, procuradores), gerar o envelope de assinatura digital e colher a assinatura eletr&ocirc;nica de todos via GOV.BR ou certificado digital e-CPF.</li>
+							<li>
+								Ap&oacute;s todas as assinaturas constarem como conclu&iacute;das, clicar no comando de <strong>Protocolar / Enviar</strong> para submeter o processo &agrave; an&aacute;lise da JUCIS-DF.</li>
+						</ul>
+					</li>
+					<li>
+						<strong>5&ordf; Etapa &mdash; An&aacute;lise, Deferimento e Retirada de Documentos:</strong>
+						<ul>
+							<li>
+								Acompanhar o status em <em>Minhas solicita&ccedil;&otilde;es</em>. Com o <strong>Deferimento</strong>, a JUCIS-DF sincroniza automaticamente os dados com a Receita Federal para emiss&atilde;o, atualiza&ccedil;&atilde;o ou baixa do CNPJ[cite: 2, 4].</li>
+							<li>
+								Acessar <em>Retirar Documentos</em> (5&ordf; Etapa) para fazer o download do ato registrado com chancela digital e c&oacute;digo de verifica&ccedil;&atilde;o de autenticidade[cite: 2].</li>
+						</ul>
+					</li>
+					<li>
+						<strong>6&ordf; Etapa &mdash; Licenciamentos e Inscri&ccedil;&otilde;es Tribut&aacute;rias (CF/DF):</strong>
+						<ul>
+							<li>
+								Clicar no cart&atilde;o ou &iacute;cone <em>Licenciamentos / Inscri&ccedil;&otilde;es Tribut&aacute;rias</em> (6&ordf; Etapa)[cite: 2].</li>
+							<li>
+								Na tela <em>Processo de Inscri&ccedil;&otilde;es Tribut&aacute;rias e Licenciamento</em>, preencher o campo <strong>Informe o CNPJ do estabelecimento</strong>, marcar o reCAPTCHA <em>N&atilde;o sou um rob&ocirc;</em> e clicar em <strong>Pesquisar</strong>[cite: 2].</li>
+							<li>
+								Concluir a solicita&ccedil;&atilde;o/atualiza&ccedil;&atilde;o/baixa da inscri&ccedil;&atilde;o no <strong>Cadastro Fiscal do Distrito Federal (CF/DF)</strong> perante a Secretaria de Economia do DF e emitir a Declara&ccedil;&atilde;o de Dispensa ou solicitar as licen&ccedil;as exigidas conforme o grau de risco das atividades[cite: 1, 2].</li>
+						</ul>
+					</li>
+				</ol>
+			</section>
+			<hr />
+			<section>
+				<h2>
+					5. Particularidades Operacionais por Tipo de Ato na JUCIS-DF</h2>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Procedimento</th>
+							<th>
+								Viabilidade Pr&eacute;via</th>
+							<th>
+								Taxa JUCIS-DF</th>
+							<th>
+								Regras e Fluxos Espec&iacute;ficos</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Abertura &mdash; Agiliza Empresa em Minutos</strong></td>
+							<td>
+								Integrada no formul&aacute;rio &uacute;nico</td>
+							<td>
+								Sim</td>
+							<td>
+								Exclusivo para EI e LTDA de baixo risco com contrato padr&atilde;o; deferimento automatizado sem an&aacute;lise humana[cite: 2].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Altera&ccedil;&atilde;o de Endere&ccedil;o, CNAE, Nome ou Natureza Jur&iacute;dica</strong></td>
+							<td>
+								<strong>Obrigat&oacute;ria</strong> (1&ordf; Etapa)</td>
+							<td>
+								Sim</td>
+							<td>
+								Exige deferimento da viabilidade antes da emiss&atilde;o do DBE e posterior atualiza&ccedil;&atilde;o no CF/DF e licen&ccedil;as[cite: 2, 4].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Altera&ccedil;&atilde;o de QSA, Capital Social ou Administrador</strong></td>
+							<td>
+								Dispensada</td>
+							<td>
+								Sim</td>
+							<td>
+								Inicia diretamente no DBE (2&ordf; Etapa) &rarr; Integrador (3&ordf; Etapa) &rarr; Registro Digital (4&ordf; Etapa)[cite: 4].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Baixa / Distrato de Filial no DF</strong></td>
+							<td>
+								Dispensada</td>
+							<td>
+								Sim (taxa de altera&ccedil;&atilde;o)</td>
+							<td>
+								1. Gerar DBE com evento de baixa/distrato de filial na REDESIM; 2. Acessar <em>Quero alterar dados da empresa &gt; Integrador</em>; 3. Clicar em <em>Novo FCN/Remp</em>; 4. Selecionar natureza jur&iacute;dica e o <strong>ATO 002 (ALTERA&Ccedil;&Atilde;O)</strong> (e n&atilde;o ato de extin&ccedil;&atilde;o)[cite: 1].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Baixa / Extin&ccedil;&atilde;o de Matriz</strong></td>
+							<td>
+								Dispensada</td>
+							<td>
+								<strong>Isenta (R$ 0,00)</strong></td>
+							<td>
+								Inicia no DBE de baixa (evento 517) &rarr; Integrador (Ato Extin&ccedil;&atilde;o) &rarr; Registro Digital. Recomenda-se auditoria pr&eacute;via de CNDs (Federal, DF e FGTS) para mitigar responsabilidade solid&aacute;ria dos administradores[cite: 4].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Transfer&ecirc;ncia de Matriz do DF para outra UF</strong></td>
+							<td>
+								<strong>Obrigat&oacute;ria na Junta de destino</strong></td>
+							<td>
+								Sim</td>
+							<td>
+								1. Realizar viabilidade pr&eacute;via no Estado de destino; 2. Arquivar o ato de transfer&ecirc;ncia no Portal de Servi&ccedil;os da JUCIS-DF; 3. Apresentar o documento chancelado pela JUCIS-DF na Junta Comercial de destino com integra&ccedil;&atilde;o de viabilidade e DBE[cite: 1].</td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+			<hr />
+			<section>
+				<h2>
+					6. Servi&ccedil;os Adicionais e Diagn&oacute;stico de Problemas Frequentes</h2>
+				<ul>
+					<li>
+						<strong>Bloqueio e Desbloqueio Preventivo de CPF:</strong> Dispon&iacute;vel em <em>Outros Servi&ccedil;os</em>. Quando ativado pelo titular do CPF via GOV.BR, bloqueia qualquer inclus&atilde;o do CPF como s&oacute;cio, titular ou administrador na JUCIS-DF e na REDESIM. Antes de protocolar abertura ou entrada de s&oacute;cio, deve-se confirmar se o CPF est&aacute; desbloqueado para evitar travamento na gera&ccedil;&atilde;o do DBE ou no Registro Digital.</li>
+					<li>
+						<strong>Cancelamento de DBE:</strong> Caso o DBE tenha sido transmitido com erro de evento, data ou qualifica&ccedil;&atilde;o e ainda n&atilde;o esteja vinculado a processo deferido, utilizar a funcionalidade de cancelamento no menu <em>Outros Servi&ccedil;os</em> do portal ou diretamente no Coletor Nacional para emitir um novo DBE retificado.</li>
+					<li>
+						<strong>Emiss&atilde;o de Certid&otilde;es e Nada Consta:</strong> Pelo cart&atilde;o <em>Certid&otilde;es</em>, &eacute; poss&iacute;vel obter Certid&atilde;o Simplificada (para comprova&ccedil;&atilde;o de dados cadastrais atualizados junto a bancos e licita&ccedil;&otilde;es), Certid&atilde;o de Inteiro Teor (c&oacute;pia autenticada de ato espec&iacute;fico arquivado) e Certid&atilde;o Negativa de V&iacute;nculo Empresarial por CPF[cite: 1, 2].</li>
+					<li>
+						<strong>Tratamento de Exig&ecirc;ncias (Prazo de 30 dias):</strong> Se o processo retornar <em>Em Exig&ecirc;ncia</em> em <em>Minhas solicita&ccedil;&otilde;es</em>, o escrit&oacute;rio deve ler o despacho do analista, corrigir o DBE/Integrador (se houver diverg&ecirc;ncia cadastral), gerar novo arquivo PDF/A do instrumento retificado, colher novas assinaturas eletr&ocirc;nicas e reenviar o processo em at&eacute; 30 dias corridos sem pagamento de nova taxa.</li>
+					<li>
+						<strong>Erro de Assinatura no Registro Digital:</strong> Ocorre geralmente quando o signat&aacute;rio tenta assinar com conta GOV.BR n&iacute;vel <strong>Bronze</strong> (o sistema exige selo <strong>Prata</strong> ou <strong>Ouro</strong> ou certificado digital e-CPF) ou quando o CPF informado na FCN diverge do CPF logado no GOV.BR[cite: 1].</li>
+				</ul>
+			</section>
+			<section>
+				<h2>
+					Agiliza</h2>
+				<p>
+					Programa <b data-index-in-node="52" data-path-to-node="0">Agiliza Empresa em Minutos</b>, voltado &agrave; formaliza&ccedil;&atilde;o r&aacute;pida de neg&oacute;cios no Distrito Federal.</p>
+				<ul data-path-to-node="2" dir="ltr">
+					<li>
+						<p data-path-to-node="2,0,0" dir="ltr">
+							<b data-index-in-node="0" data-path-to-node="2,0,0">Responsabilidade pelos dados:</b> Os dados fornecidos para a solicita&ccedil;&atilde;o de processos ou servi&ccedil;os perante a Junta Comercial s&atilde;o de inteira responsabilidade do solicitante.</p>
+					</li>
+					<li>
+						<p data-path-to-node="2,1,0" dir="ltr">
+							<b data-index-in-node="0" data-path-to-node="2,1,0">Finalidade e alcance:</b> O canal permite a abertura r&aacute;pida, autom&aacute;tica e gratuita de empresas nas naturezas jur&iacute;dicas de <b data-index-in-node="118" data-path-to-node="2,1,0">Empres&aacute;rio Individual (EI)</b> ou <b data-index-in-node="148" data-path-to-node="2,1,0">Sociedade Limitada (LTDA)</b>, de qualquer porte, com emiss&atilde;o integrada de CNPJ, Inscri&ccedil;&atilde;o Estadual/Municipal e licenciamento (ou dispensa), possibilitando inclusive registrar filiais simultaneamente &agrave; matriz.</p>
+					</li>
+					<li>
+						<p data-path-to-node="2,2,0" dir="ltr">
+							<b data-index-in-node="0" data-path-to-node="2,2,0">Requisitos para a abertura r&aacute;pida e gratuita:</b></p>
+					</li>
+				</ul>
+				<ol dir="ltr" style="margin-left: 40px;">
+					<li data-path-to-node="2,2,1,0,0">
+						Exercer exclusivamente atividades econ&oacute;micas classificadas como de baixo risco;</li>
+					<li data-path-to-node="2,2,1,1,0">
+						Escolher um nome empresarial dentre as op&ccedil;&otilde;es autom&aacute;ticas sugeridas pelo pr&oacute;prio sistema;</li>
+					<li data-path-to-node="2,2,1,2,0">
+						Utilizar o instrumento de constitui&ccedil;&atilde;o padr&atilde;o gerado pela plataforma;</li>
+					<li data-path-to-node="2,2,1,3,0">
+						Assinar digitalmente com assinatura avan&ccedil;ada <b data-index-in-node="45" data-path-to-node="2,2,1,3,0">gov.br</b>, sem uso de procura&ccedil;&atilde;o;</li>
+					<li data-path-to-node="2,2,1,4,0">
+						Cumprir as demais regras do registo autom&aacute;tico.</li>
+				</ol>
+				<ul data-path-to-node="2" dir="ltr">
+					<li>
+						<p data-path-to-node="2,3,0" dir="ltr">
+							<b data-index-in-node="0" data-path-to-node="2,3,0">Exce&ccedil;&otilde;es e outros servi&ccedil;os:</b> Caso o pedido n&atilde;o atenda a esses requisitos, o processo seguir&aacute; para an&aacute;lise manual (com cobran&ccedil;a de taxa e prazo maior). J&aacute; para abertura de filial isolada, altera&ccedil;&otilde;es, baixas ou outras naturezas jur&iacute;dicas, o usu&aacute;rio deve utilizar o Portal de Servi&ccedil;os convencional da Junta Comercial.</p>
+					</li>
+				</ul>
+				<h4>
+					Importante:</h4>
+				<p style="margin-left: 40px;">
+					Ser&aacute; poss&iacute;vel alterar o nome empresarial. Ser&aacute; neces&aacute;rio todo o processo de altera&ccedil;&atilde;o.</p>
+				<h2>
+					7. Refer&ecirc;ncias e Fontes Oficiais</h2>
+				<ul>
+					<li>
+						<a href="https://portalservicos.jucis.df.gov.br/Portal/pages/principal.jsf" rel="noopener noreferrer" target="_blank">Portal de Servi&ccedil;os da JUCIS-DF (REDESIM-DF)</a>[cite: 2]</li>
+					<li>
+						<a href="https://www.jucis.df.gov.br" rel="noopener noreferrer" target="_blank">Site Institucional da Junta Comercial, Industrial e Servi&ccedil;os do Distrito Federal (JUCIS-DF)</a>[cite: 1]</li>
+					<li>
+						<a href="http://hesk.gdfnet.df.gov.br/jucisdf/" rel="noopener noreferrer" target="_blank">Central de Atendimento e Tickets da JUCIS-DF (HESK/GDF)</a>[cite: 1]</li>
+					<li>
+						<a href="https://www.gov.br/empresas-e-negocios/pt-br/redesim" rel="noopener noreferrer" target="_blank">Portal Nacional da REDESIM &mdash; Empresas &amp; Neg&oacute;cios</a></li>
+				</ul>
+			</section>
+			</main></p>
+</div>
+
+{% endblock titudos %}

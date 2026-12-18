@@ -9,7 +9,7 @@ from datetime import datetime
 from django.http import HttpResponse
 from django.http import Http404
 
-class Capitulo01View(TemplateView):
+class Rescisao_1_1i(TemplateView):
     template_name = 'aplicativo\templates\index.html'
 
 

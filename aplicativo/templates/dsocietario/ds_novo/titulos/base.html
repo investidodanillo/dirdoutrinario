@@ -1,0 +1,31 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\base.html-->
+{% extends 'dsocietario/base.html' %}
+{% load static %}
+
+
+{% block conteudox %}
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="row">
+  <!-- Menu lateral -->
+  <div class="col-3 col-s-3 menu">
+    <ul>        
+      <li><a class="nav-link" href="{% url 'ds:ds_novo_1_1i' %}">Passo a Passo Integrado 1</a></li>     
+      <li><a class="nav-link" href="{% url 'ds:ds_novo_2_1i' %}">Transferência de Contador</a></li>
+      <li><a class="nav-link" href="{% url 'ds:ds_novo_2_2i' %}">Resolução CFC nº 1.590/2020</a></li>
+      <li><a class="nav-link" href="{% url 'ds:ds_novo_4_1i' %}">Carta de Responsabilidade da Administração</a></li>
+      <li><a class="nav-link" href="{% url 'ds:ds_novo_5_1i' %}">Docs Solicitados ao Cont Anterior</a></li>
+      <li><a class="nav-link" href="{% url 'ds:ds_novo_6_1i' %}">JUCIS-DF (REDESIM-DF)</a></li>
+      <li><a class="nav-link" href="{% url 'ds:ds_novo_7_1i' %}">JUCIS-DF (REDESIM-DF): Alterações</a></li>      
+      <li><a class="nav-link" href="{% url 'ds:ds_novo_8_1i' %}">JUCIS-DF (REDESIM-DF): Consulta de Processos</a></li> 
+    </ul>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div class="col-6 col-s-9">
+    {% block titudos %}
+    {% endblock titudos %}
+  </div>
+</div>
+
+{% endblock conteudox %}

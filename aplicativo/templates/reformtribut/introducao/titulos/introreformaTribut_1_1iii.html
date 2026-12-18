@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="Análise contextual e fluxogramas textuais da Reforma Tributária do Consumo no Brasil.">
+		<title>Fluxogramas da Reforma Tributária do Consumo</title>
+		<style>
+			:root {
+				color-scheme: light;
+				font-family: Arial, Helvetica, sans-serif;
+				line-height: 1.6;
+				color: #202124;
+				background: #f5f7fa;
+			}
+			* { box-sizing: border-box; }
+			body {
+				max-width: 1200px;
+				margin: 0 auto;
+				padding: 2rem;
+				background: #fff;
+			}
+			h1, h2 { line-height: 1.25; color: #17365d; }
+			h1 { margin-top: 0; }
+			h2 { margin-top: 2rem; }
+			p { margin: 1rem 0; }
+			hr { margin: 2rem 0; border: 0; border-top: 1px solid #d9e0e8; }
+			pre {
+				max-width: 100%;
+				margin: 1rem 0;
+				padding: 1rem;
+				overflow-x: auto;
+				border: 1px solid #d9e0e8;
+				border-radius: 6px;
+				background: #f8fafc;
+				color: #17202a;
+				font: 0.82rem/1.35 Consolas, "Courier New", monospace;
+				tab-size: 4;
+				white-space: pre;
+			}
+			pre code { font: inherit; }
+			@media (max-width: 700px) {
+				body { padding: 1rem; }
+				pre { font-size: 0.72rem; padding: 0.75rem; }
+			}
+			@media print {
+				body { max-width: none; padding: 0; }
+				pre { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; }
+			}
+		</style>
+	</head>
+	<body>
+		<h1>
+			An&aacute;lise Contextual e Fluxogramas da Reforma Tribut&aacute;ria do Consumo</h1>
+		<p>
+			<em>An&aacute;lise T&eacute;cnica Multidisciplinar fundamentada na EC n&ordm; 132/2023, LC n&ordm; 214/2025, Decreto n&ordm; 12.955/2026, Resolu&ccedil;&atilde;o CGIBS n&ordm; 6/2026 e Ato Conjunto RFB/CGIBS n&ordm; 2/2026.</em></p>
+		<p>
+			<strong>Observa&ccedil;&atilde;o T&eacute;cnica:</strong> N&atilde;o foi poss&iacute;vel identificar imagem anexada &agrave; presente requisi&ccedil;&atilde;o. Todavia, com base nos documentos de refer&ecirc;ncia fornecidos (LC 214/2025, Decreto 12.955/2026, Resolu&ccedil;&atilde;o CGIBS n&ordm; 6/2026, Ato Conjunto RFB/CGIBS n&ordm; 2/2026 e IN RFB 1.234/2012), apresento a seguir <strong>fluxogramas textuais estruturados</strong> que sintetizam os principais fluxos operacionais da Reforma Tribut&aacute;ria do Consumo, os quais podem ser utilizados como base para treinamentos, manuais de procedimentos e parametriza&ccedil;&atilde;o de ERPs.</p>
+		<hr>
+		<h2>
+			1. Fluxograma Geral do IVA Dual (CBS + IBS)</h2>
+		<div>
+			<pre class="flowchart">
+<code>
+╔════════════════════════════════════════════════════════════════════════╗
+║              ARQUITETURA GERAL DO IVA DUAL BRASILEIRO                 ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+                    [OPERA&Ccedil;&Atilde;O COM BEM OU SERVI&Ccedil;O]
+                                │
+                                ▼
+              ┌─────────────────────────────────────┐
+              │  AN&Aacute;LISE DO FATO GERADOR (Art. 4&ordm;)  │
+              │  &bull; Onerosa (regra geral)            │
+              │  &bull; N&atilde;o onerosa (Art. 5&ordm; - exce&ccedil;&otilde;es) │
+              └─────────────────┬───────────────────┘
+                                │
+            ┌───────────────────┼───────────────────┐
+            ▼                   ▼                   ▼
+   ┌────────────────┐  ┌───────────────┐  ┌──────────────────┐
+   │   INCID&Ecirc;NCIA   │  │  N&Atilde;O INCID.   │  │    IMUNIDADE     │
+   │  CBS + IBS     │  │  (Art. 6&ordm;)    │  │   (Art. 8&ordm;/9&ordm;)   │
+   └────────┬───────┘  └───────────────┘  └──────────────────┘
+            │
+            ▼
+   ┌────────────────────────────────────────────┐
+   │       DETERMINA&Ccedil;&Atilde;O DO LOCAL (Art. 11&ordm;)     │
+   │  &bull; Bens m&oacute;veis &rarr; local de entrega          │
+   │  &bull; Im&oacute;veis &rarr; situa&ccedil;&atilde;o do bem (CIB)         │
+   │  &bull; Servi&ccedil;os &rarr; domic&iacute;lio do adquirente      │
+   │  &bull; Digitais &rarr; domic&iacute;lio do consumidor      │
+   └─────────────────┬──────────────────────────┘
+                     │
+                     ▼
+   ┌────────────────────────────────────────────┐
+   │        BASE DE C&Aacute;LCULO (Art. 12&ordm;)          │
+   │  Valor da opera&ccedil;&atilde;o &quot;POR FORA&quot;              │
+   │  + IS (se houver)                          │
+   │  + Juros, fretes, seguros, encargos        │
+   │  (-) Descontos incondicionais              │
+   │  (-) CBS, IBS, IPI                         │
+   └─────────────────┬──────────────────────────┘
+                     │
+         ┌───────────┴───────────┐
+         ▼                       ▼
+┌─────────────────┐    ┌─────────────────┐
+│   CBS (Uni&atilde;o)   │    │ IBS (Subnac.)   │
+│  Gest&atilde;o: RFB    │    │ Gest&atilde;o: CGIBS   │
+│  Substitui:     │    │ Substitui:      │
+│  PIS + COFINS   │    │ ICMS + ISS      │
+└────────┬────────┘    └────────┬────────┘
+         │                      │
+         └──────────┬───────────┘
+                    ▼
+         ┌─────────────────────┐
+         │  SPLIT PAYMENT      │
+         │  (Arts. 28 a 35)    │
+         └──────────┬──────────┘
+                    │
+        ┌───────────┼───────────┐
+        ▼           ▼           ▼
+   ┌─────────┐ ┌─────────┐ ┌──────────┐
+   │   RFB   │ │  CGIBS  │ │FORNECEDOR│
+   │  (CBS)  │ │  (IBS)  │ │ (L&iacute;quido)│
+   └─────────┘ └─────────┘ └──────────┘
+</code>
+</pre>
+		</div>
+		<hr>
+		<h2>
+			2. Fluxograma do Split Payment - Procedimento Padr&atilde;o (B2B)</h2>
+		<div>
+			<pre class="flowchart">
+<code>
+╔════════════════════════════════════════════════════════════════════════╗
+║         FLUXO DETALHADO - SPLIT PAYMENT PADR&Atilde;O (Art. 29 LC 214)        ║
+╚════════════════════════════════════════════════════════════════════════╝
+  [COMPRADOR B2B]
+       │ (1) Inicia pagamento (Pix Din&acirc;mico / Boleto / TED / TEF)
+       ▼
+  ┌────────────────────────┐         ┌──────────────────────────┐
+  │   PSP / GATEWAY /      │◄────────│  ERP DO FORNECEDOR       │
+  │   ADQUIRENTE           │         │  (Motor de C&aacute;lculo)      │
+  └──────────┬─────────────┘         │  &bull; Aplica NCM/NBS        │
+             │                       │  &bull; Calcula IBS/CBS       │
+             │  (2) Intercepta       │  &bull; Emite DF-e (NT        │
+             │      antes de         │    2025.002)             │
+             │      creditar         └──────────────────────────┘
+             ▼
+  ┌─────────────────────────────────────────────────────┐
+  │    PLATAFORMA P&Uacute;BLICA DE SPLIT PAYMENT              │
+  │    (Hub RFB + CGIBS - Swagger OpenAPI 3.0)          │
+  │                                                     │
+  │    &bull; Valida&ccedil;&atilde;o sint&aacute;tica do payload JSON            │
+  │    &bull; Verifica&ccedil;&atilde;o do somat&oacute;rio (CBS+IBS+L&iacute;quido)     │
+  │    &bull; Gera&ccedil;&atilde;o do resource_id (E2E ID)                │
+  │    &bull; Instru&ccedil;&atilde;o de roteamento                        │
+  └───────────────────────┬─────────────────────────────┘
+                          │ (3) Devolve instru&ccedil;&atilde;o + resource_id
+                          ▼
+  ┌────────────────────────┐
+  │   PSP / GATEWAY        │
+  │   Executa o SPLIT      │
+  └──────────┬─────────────┘
+             │ (4) Fragmenta a liquida&ccedil;&atilde;o
+   ┌─────────┼─────────┬──────────────┐
+   ▼         ▼         ▼              ▼
+┌───────┐ ┌───────┐ ┌────────┐   ┌──────────────┐
+│  RFB  │ │ CGIBS │ │FORNEC. │   │  CONCILIA&Ccedil;&Atilde;O │
+│ (CBS) │ │ (IBS) │ │(L&iacute;q.)  │   │  BANC&Aacute;RIA    │
+└───────┘ └───────┘ └────────┘   │  (ERP via    │
+                                 │  resource_id)│
+                                 └──────────────┘
+                          │
+                          ▼
+            ┌──────────────────────────────┐
+            │ D&Eacute;BITO TRIBUT&Aacute;RIO EXTINTO    │
+            │ NO ATO DA LIQUIDA&Ccedil;&Atilde;O (D+0)   │
+            │ Art. 26, III, LC 214/2025    │
+            └──────────────────────────────┘
+</code>
+</pre>
+		</div>
+		<hr>
+		<h2>
+			3. Fluxograma do Split Payment - Procedimento Simplificado (B2C)</h2>
+		<div>
+			<pre class="flowchart">
+<code>
+╔════════════════════════════════════════════════════════════════════════╗
+║     FLUXO DETALHADO - SPLIT PAYMENT SIMPLIFICADO (Art. 30 LC 214)      ║
+╚════════════════════════════════════════════════════════════════════════╝
+  [CONSUMIDOR FINAL - B2C]
+       │ (1) Pagamento (Cart&atilde;o / Pix Est&aacute;tico / Voucher)
+       ▼
+  ┌────────────────────────┐         ┌──────────────────────────┐
+  │   PSP / ADQUIRENTE     │◄────────│  ATO CONJUNTO RFB/CGIBS  │
+  │                        │         │  Tabela de % presumido   │
+  │  Aplica % presumido    │         │  por CNAE/Setor          │
+  │  sobre valor bruto     │         └──────────────────────────┘
+  └──────────┬─────────────┘
+             │ (2) POST /segregacao-simplificada
+             │     (sem v&iacute;nculo a DF-e em tempo real)
+             ▼
+  ┌─────────────────────────────────────────────────────┐
+  │    PLATAFORMA P&Uacute;BLICA                               │
+  │    &bull; Valida % aplicado conforme tabela vigente      │
+  │    &bull; Gera resource_id                               │
+  │    &bull; Instrui roteamento presumido                   │
+  └───────────────────────┬─────────────────────────────┘
+                          ▼
+  ┌────────────────────────┐
+  │   PSP executa SPLIT    │
+  │   por ESTIMATIVA       │
+  └──────────┬─────────────┘
+   ┌─────────┼─────────┬──────────────┐
+   ▼         ▼         ▼              ▼
+┌───────┐ ┌───────┐ ┌────────┐   ┌──────────────────┐
+│  RFB  │ │ CGIBS │ │FORNEC. │   │  ADIANTAMENTO    │
+│(pres.)│ │(pres.)│ │(L&iacute;q.)  │   │  FISCAL          │
+└───────┘ └───────┘ └────────┘   │  (ativo recup.)  │
+                                  └────────┬─────────┘
+                                           ▼
+                         ┌─────────────────────────────────┐
+                         │   APURA&Ccedil;&Atilde;O MENSAL ASSISTIDA     │
+                         │   (Art. 46 Res. CGIBS 6/2026)   │
+                         └──────────────┬──────────────────┘
+                     ┌──────────────────┼──────────────────┐
+                     ▼                                     ▼
+        ┌─────────────────────┐              ┌─────────────────────┐
+        │  RETEN&Ccedil;&Atilde;O &gt; DEVIDO  │              │  RETEN&Ccedil;&Atilde;O &lt; DEVIDO  │
+        │                     │              │                     │
+        │  Estorno ao         │              │  Cobran&ccedil;a da        │
+        │  fornecedor em      │              │  diferen&ccedil;a na       │
+        │  at&eacute; 3 dias &uacute;teis   │              │  apura&ccedil;&atilde;o mensal    │
+        └─────────────────────┘              └─────────────────────┘
+</code>
+</pre>
+		</div>
+		<hr>
+		<h2>
+			4. Fluxograma da N&atilde;o Cumulatividade Plena</h2>
+		<div>
+			<pre class="flowchart">
+<code>
+╔════════════════════════════════════════════════════════════════════════╗
+║         FLUXO DA N&Atilde;O CUMULATIVIDADE FINANCEIRA PLENA (Arts. 47-65)    ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+              [AQUISI&Ccedil;&Atilde;O DE BEM OU SERVI&Ccedil;O]
+                          │
+                          ▼
+          ┌───────────────────────────────┐
+          │  VERIFICA&Ccedil;&Atilde;O DE ELEGIBILIDADE │
+          │  PARA CR&Eacute;DITO (Art. 47)       │
+          └───────────────┬───────────────┘
+                          │
+         ┌────────────────┼────────────────┐
+         ▼                ▼                ▼
+  ┌────────────┐  ┌──────────────┐  ┌────────────────┐
+  │  INUMOS,   │  │ BENS DE      │  │   USO E        │
+  │  ENERGIA,  │  │ CAPITAL,     │  │   CONSUMO      │
+  │  ALUGU&Eacute;IS, │  │ ATIVO        │  │   PESSOAL      │
+  │  SERVI&Ccedil;OS  │  │ IMOBILIZADO  │  │   (Art. 62     │
+  │  TOMADOS   │  │              │  │   Dec 12.955)  │
+  └──────┬─────┘  └──────┬───────┘  └────────┬───────┘
+         │               │                   │
+         ▼               ▼                   ▼
+  ┌────────────┐  ┌──────────────┐  ┌────────────────┐
+  │CR&Eacute;DITO     │  │CR&Eacute;DITO       │  │ VEDA&Ccedil;&Atilde;O        │
+  │INTEGRAL    │  │FRACIONADO    │  │ ABSOLUTA DE    │
+  │IMEDIATO    │  │conforme      │  │ CR&Eacute;DITO        │
+  │            │  │deprecia&ccedil;&atilde;o   │  │                │
+  │            │  │(10% a.a.     │  │ &bull; Joias, obras │
+  │            │  │em regra)     │  │   de arte      │
+  │            │  │              │  │ &bull; Ve&iacute;culos de  │
+  │            │  │              │  │   passeio      │
+  │            │  │              │  │ &bull; Bebidas alc. │
+  └──────┬─────┘  └──────┬───────┘  │ &bull; Despesas sem │
+         │               │          │   nexo causal  │
+         │               │          └────────┬───────┘
+         │               │                   │
+         └───────┬───────┘                   │
+                 ▼                           ▼
+       ┌──────────────────┐        ┌──────────────────┐
+       │  CR&Eacute;DITO         │        │  CUSTO/DESPESA   │
+       │  FINANCEIRO      │        │  SEM CR&Eacute;DITO     │
+       │  APROPRIADO      │        │  (regime de      │
+       │                  │        │   custo)         │
+       └────────┬─────────┘        └──────────────────┘
+                │
+                ▼
+  ┌─────────────────────────────────────────┐
+  │  CONDI&Ccedil;&Atilde;O SUSPENSIVA (Art. 48/50)       │
+  │  &bull; Documento fiscal id&ocirc;neo (DF-e)       │
+  │  &bull; Split Payment confirma recolhimento  │
+  │    na opera&ccedil;&atilde;o anterior                 │
+  │  &bull; Blindagem contra inadimpl&ecirc;ncia do    │
+  │    fornecedor                           │
+  └─────────────────┬───────────────────────┘
+                    │
+                    ▼
+       ┌──────────────────────────┐
+       │  ORDEM DE UTILIZA&Ccedil;&Atilde;O     │
+       │  (Art. 55 LC 214/2025)   │
+       │                          │
+       │  1&ordm; D&eacute;bitos vencidos     │
+       │  2&ordm; D&eacute;bitos do m&ecirc;s       │
+       │  3&ordm; D&eacute;bitos futuros      │
+       │  4&ordm; Ressarcimento ($$)   │
+       └──────────────────────────┘
+
+  ⚠ VEDA&Ccedil;&Atilde;O DE COMPENSA&Ccedil;&Atilde;O CRUZADA:
+  &bull; Cr&eacute;dito de CBS s&oacute; abate d&eacute;bito de CBS
+  &bull; Cr&eacute;dito de IBS s&oacute; abate d&eacute;bito de IBS
+</code>
+</pre>
+		</div>
+		<hr>
+		<h2>
+			5. Fluxograma do Imposto Seletivo (IS)</h2>
+		<div>
+			<pre class="flowchart">
+<code>
+╔════════════════════════════════════════════════════════════════════════╗
+║         FLUXO DO IMPOSTO SELETIVO - &quot;IMPOSTO DO PECADO&quot;               ║
+║         (Arts. 161 a 165 LC 214/2025)                                 ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+           [BENS/SERVI&Ccedil;OS PREJUDICIAIS &Agrave; SA&Uacute;DE/MEIO AMBIENTE]
+                                │
+              ┌─────────────────┴─────────────────┐
+              ▼                                   ▼
+   ┌──────────────────┐               ┌──────────────────┐
+   │  PRODUTOS        │               │  SERVI&Ccedil;OS        │
+   │  &bull; Tabaco        │               │  &bull; Apostas       │
+   │  &bull; Bebidas alc.  │               │    esportivas    │
+   │  &bull; Bebidas       │               │  &bull; Fantasy       │
+   │    a&ccedil;ucaradas    │               │    sports        │
+   │  &bull; Ve&iacute;culos      │               │  &bull; Cassinos      │
+   │    poluentes     │               │    online        │
+   │  &bull; Iates, jatos  │               │                  │
+   │  &bull; Min&eacute;rios      │               │                  │
+   │  &bull; Petr&oacute;leo      │               │                  │
+   └────────┬─────────┘               └────────┬─────────┘
+            │                                   │
+            └─────────────────┬─────────────────┘
+                              ▼
+              ┌───────────────────────────────┐
+              │   FATO GERADOR MONOF&Aacute;SICO     │
+              │   (Art. 162 LC 214/2025)      │
+              │                               │
+              │   &bull; Produ&ccedil;&atilde;o (ind&uacute;stria)      │
+              │   &bull; Extra&ccedil;&atilde;o (minera&ccedil;&atilde;o)      │
+              │   &bull; Importa&ccedil;&atilde;o (aduana)       │
+              └───────────────┬───────────────┘
+                              │
+                              ▼
+              ┌───────────────────────────────┐
+              │   AL&Iacute;QUOTAS (Lei Ordin&aacute;ria)   │
+              │                               │
+              │   &bull; Ad valorem (% sobre       │
+              │     valor da opera&ccedil;&atilde;o)        │
+              │   &bull; Ad rem (R$ por unidade    │
+              │     de medida)                │
+              │                               │
+              │   ⚠ Alter&aacute;veis por DECRETO    │
+              │   (sem anterioridade -        │
+              │    Art. 153 &sect;1&ordm; CF/88)        │
+              └───────────────┬───────────────┘
+                              │
+                              ▼
+              ┌───────────────────────────────┐
+              │   RECOLHIMENTO PELO           │
+              │   CONTRIBUINTE ORIGIN&Aacute;RIO     │
+              │   (ind&uacute;stria/importador)      │
+              │   via DARF / Duimp            │
+              │                               │
+              │   ⚠ N&Atilde;O SE SUJEITA AO         │
+              │   SPLIT PAYMENT               │
+              └───────────────┬───────────────┘
+                              │
+                              ▼
+              ┌───────────────────────────────┐
+              │   IS INTEGRA A BASE DO        │
+              │   IBS E DA CBS (Art. 12 &sect;1&ordm;)  │
+              │                               │
+              │   Base IVA = Valor Op. + IS   │
+              │                               │
+              │   EFEITO MULTIPLICADOR:       │
+              │   IS infla arrecada&ccedil;&atilde;o do     │
+              │   IVA Dual indiretamente      │
+              └───────────────┬───────────────┘
+                              │
+                              ▼
+              ┌───────────────────────────────┐
+              │   VEDA&Ccedil;&Otilde;ES ABSOLUTAS:         │
+              │                               │
+              │   ✗ Sem cr&eacute;dito de IBS/CBS    │
+              │     sobre IS pago             │
+              │   ✗ Sem Cashback para         │
+              │     consumidor de baixa renda │
+              │     (Art. 502 Dec 12.955)     │
+              │   ✗ Sem incid&ecirc;ncia em         │
+              │     exporta&ccedil;&otilde;es               │
+              └───────────────────────────────┘
+</code>
+</pre>
+		</div>
+		<hr>
+		<h2>
+			6. Fluxograma do Cronograma de Transi&ccedil;&atilde;o (2026-2033)</h2>
+		<div>
+			<pre class="flowchart">
+<code>
+╔════════════════════════════════════════════════════════════════════════╗
+║              CRONOGRAMA ESCALONADO DA REFORMA TRIBUT&Aacute;RIA              ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+  2026 ───── ANO-TESTE OPERACIONAL
+              │
+              │  &bull; CBS: 0,9%  |  IBS: 0,1% (0,05% Est + 0,05% Mun)
+              │  &bull; Carga teste total: 1,0%
+              │  &bull; Dispensa de recolhimento (cumpridas obriga&ccedil;&otilde;es acess.)
+              │  &bull; Suspens&atilde;o de multas (per&iacute;odo de toler&acirc;ncia)
+              │  &bull; Conviv&ecirc;ncia com PIS/COFINS/ICMS/ISS
+              │  &bull; Publica&ccedil;&atilde;o Swagger Split Payment (Ato Conj. 2/2026)
+              │  &bull; In&iacute;cio integra&ccedil;&atilde;o CIB e CIU
+              ▼
+  2027 ───── EXTIN&Ccedil;&Atilde;O FEDERAL
+              │
+              │  &bull; EXTIN&Ccedil;&Atilde;O DEFINITIVA DO PIS E DA COFINS (01/01/2027)
+              │  &bull; IPI: al&iacute;quota zero (exceto ZFM)
+              │  &bull; In&iacute;cio da cobran&ccedil;a efetiva da CBS
+              │  &bull; IBS: 0,1% (transi&ccedil;&atilde;o)
+              │  &bull; In&iacute;cio do Imposto Seletivo (IS)
+              │  &bull; Apropria&ccedil;&atilde;o de cr&eacute;ditos iniciais (estoques + imobiliz.)
+              │  &bull; CNPJ obrigat&oacute;rio para PFs contribuintes
+              ▼
+  2028 ───── CONSOLIDA&Ccedil;&Atilde;O FEDERAL
+              │
+              │  &bull; CBS em al&iacute;quota de refer&ecirc;ncia
+              │  &bull; IBS: 0,1%
+              │  &bull; ICMS e ISS vigentes sem redu&ccedil;&otilde;es
+              │  &bull; Fim do aproveitamento de cr&eacute;ditos de transi&ccedil;&atilde;o
+              ▼
+  2029 ───── IN&Iacute;CIO DA TRANSI&Ccedil;&Atilde;O SUBNACIONAL
+              │
+              │  &bull; ICMS/ISS: reduzidos a 9/10 (10% de redu&ccedil;&atilde;o)
+              │  &bull; IBS: aumento progressivo
+              │  &bull; Fim gradual de benef&iacute;cios fiscais regionais
+              ▼
+  2030 ───── TRANSI&Ccedil;&Atilde;O SUBNACIONAL
+              │
+              │  &bull; ICMS/ISS: reduzidos a 8/10 (20% de redu&ccedil;&atilde;o)
+              │  &bull; IBS: novo aumento proporcional
+              ▼
+  2031 ───── TRANSI&Ccedil;&Atilde;O SUBNACIONAL
+              │
+              │  &bull; ICMS/ISS: reduzidos a 7/10 (30% de redu&ccedil;&atilde;o)
+              │  &bull; IBS: novo aumento proporcional
+              ▼
+  2032 ───── TRANSI&Ccedil;&Atilde;O SUBNACIONAL
+              │
+              │  &bull; ICMS/ISS: reduzidos a 6/10 (40% de redu&ccedil;&atilde;o)
+              │  &bull; IBS: &uacute;ltimo aumento de transi&ccedil;&atilde;o
+              ▼
+  2033 ───── REGIME DEFINITIVO PLENO
+              │
+              │  &bull; EXTIN&Ccedil;&Atilde;O TOTAL DO ICMS E DO ISS
+              │  &bull; CBS e IBS em al&iacute;quotas de refer&ecirc;ncia plenas
+              │  &bull; Split Payment universal e obrigat&oacute;rio
+              │  &bull; Fim da guerra fiscal
+              │  &bull; IVA Dual consolidado
+
+  ═══════════════════════════════════════════════════════════════════
+  LINHA DO TEMPO DAS OBRIGA&Ccedil;&Otilde;ES ACESS&Oacute;RIAS:
+  
+  2025/2026 ── Redesim + M&oacute;dulo Adm. Tribut&aacute;ria (Nota COCAD 181/2025)
+  2026      ── DF-e com campos IBS/CBS (Ato Conj. 2/2026)
+  2027      ── Apura&ccedil;&atilde;o Assistida CGIBS plena
+  2028      ── CIB obrigat&oacute;rio para todos os Munic&iacute;pios
+  2033      ── Fim da EFD ICMS/IPI e DCTF (substitu&iacute;das)
+</code>
+</pre>
+		</div>
+		<hr>
+		<h2>
+			7. Fluxograma de Reten&ccedil;&otilde;es na Fonte - Conselhos Profissionais (CFM, COREN, CONFEA)</h2>
+		<div>
+			<pre class="flowchart">
+<code>
+╔════════════════════════════════════════════════════════════════════════╗
+║  RETEN&Ccedil;&Otilde;ES NA FONTE POR CONSELHOS PROFISSIONAIS (AUTARQUIAS FEDERAIS) ║
+║  Transi&ccedil;&atilde;o: IN RFB 1.234/2012 &rarr; Split Payment                         ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+        [CONSELHO PROFISSIONAL - TOMADOR DE SERVI&Ccedil;OS]
+         (Autarquia Federal - Pessoa Jur&iacute;dica Dir. P&uacute;bl.)
+                          │
+                          ▼
+         ┌────────────────────────────────┐
+         │  CONTRATA&Ccedil;&Atilde;O DE PJ FORNECEDORA │
+         │  (Servi&ccedil;os de TI, limpeza,     │
+         │   consultoria, obras etc.)     │
+         └────────────────┬───────────────┘
+                          │
+         ┌────────────────┼────────────────┐
+         ▼                ▼                ▼
+  ┌────────────┐  ┌──────────────┐  ┌────────────────┐
+  │ IRRF       │  │ CSLL         │  │ CBS + IBS      │
+  │ (IRPJ)     │  │              │  │                │
+  └─────┬──────┘  └──────┬───────┘  └────────┬───────┘
+        │                │                    │
+        │                │                    │
+        ▼                ▼                    ▼
+  ┌────────────────────────────┐    ┌────────────────────────┐
+  │  RETEN&Ccedil;&Atilde;O CL&Aacute;SSICA         │    │  SPLIT PAYMENT         │
+  │  (IN RFB 1.234/2012 +      │    │  (Arts. 28-35 LC 214)  │
+  │   Lei 9.430/1996)          │    │                        │
+  │                            │    │  Banco segrega na      │
+  │  Conselho emite DARF       │    │  liquida&ccedil;&atilde;o financeira │
+  │  e recolhe                 │    │                        │
+  │                            │    │  Conselho N&Atilde;O          │
+  │  ⚠ VIGENTE em 2026         │    │  transita o tributo    │
+  │  ⚠ VIGENTE a partir 2027   │    │                        │
+  └────────────────────────────┘    └────────────────────────┘
+
+  ═══════════════════════════════════════════════════════════════════
+  TRATAMENTO POR TRIBUTO (CEN&Aacute;RIO 2027+):
+
+  ┌───────────┬────────────────────┬─────────────────────────────┐
+  │ TRIBUTO   │ SITUA&Ccedil;&Atilde;O           │ MECANISMO                   │
+  ├───────────┼────────────────────┼─────────────────────────────┤
+  │ IRRF      │ MANTIDO            │ Reten&ccedil;&atilde;o cl&aacute;ssica + DARF    │
+  │ CSLL      │ MANTIDO            │ Reten&ccedil;&atilde;o cl&aacute;ssica + DARF    │
+  │ INSS 11%  │ MANTIDO            │ Reten&ccedil;&atilde;o + GPS/DARF Prev.   │
+  │ PIS       │ EXTINTO 01/01/2027 │ Substitu&iacute;do pela CBS        │
+  │ COFINS    │ EXTINTO 01/01/2027 │ Substitu&iacute;do pela CBS        │
+  │ ISS       │ EXTINTO at&eacute; 2033   │ Substitu&iacute;do pelo IBS        │
+  │ CBS       │ VIGENTE            │ Split Payment (banco ret&eacute;m) │
+  │ IBS       │ VIGENTE            │ Split Payment (banco ret&eacute;m) │
+  └───────────┴────────────────────┴─────────────────────────────┘
+
+  ═══════════════════════════════════════════════════════════════════
+  REGRA DE COMPRAS GOVERNAMENTAIS (Art. 439 LC 214/2025):
+
+  [CONSELHO FEDERAL/REGIONAL - AUTARQUIA]
+              │
+              │  Contrata servi&ccedil;o de PJ
+              ▼
+  ┌──────────────────────────────────────────┐
+  │  RECEITA DO IBS DESTINADA INTEGRALMENTE  │
+  │  AO ENTE FEDERATIVO CONTRATANTE (UNI&Atilde;O)  │
+  │                                          │
+  │  &bull; IBS Estadual (ex: GO): ZERO           │
+  │  &bull; IBS Municipal (ex: Goi&acirc;nia): ZERO     │
+  │  &bull; CBS + IBS Federal: majorados          │
+  │                                          │
+  │  ⚠ Munic&iacute;pios PERDEM arrecada&ccedil;&atilde;o sobre   │
+  │  servi&ccedil;os tomados por autarquias federais│
+  └──────────────────────────────────────────┘
+</code>
+</pre>
+		</div>
+		<hr>
+		<h2>
+			8. Fluxograma do Cadastro com Identifica&ccedil;&atilde;o &Uacute;nica (CIU)</h2>
+		<div>
+			<pre class="flowchart">
+<code>
+╔════════════════════════════════════════════════════════════════════════╗
+║              ARQUITETURA DO CIU (Art. 59 LC 214/2025)                 ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+              ┌─────────────────────────────┐
+              │  CADASTRO COM IDENTIFICA&Ccedil;&Atilde;O │
+              │  &Uacute;NICA (CIU)                │
+              │  (Arquitetura de integra&ccedil;&atilde;o,│
+              │   n&atilde;o novo cadastro)        │
+              └──────────────┬──────────────┘
+                             │
+       ┌─────────────────────┼─────────────────────┐
+       │                     │                     │
+       ▼                     ▼                     ▼
+┌──────────────┐    ┌──────────────┐    ┌──────────────────┐
+│     CPF      │    │    CNPJ      │    │       CIB        │
+│              │    │              │    │  (Cadastro       │
+│ Pessoas      │    │ Pessoas      │    │   Imobili&aacute;rio    │
+│ F&iacute;sicas      │    │ Jur&iacute;dicas    │    │   Brasileiro)    │
+│              │    │              │    │                  │
+│ PFs          │    │ + Entidades  │    │ Im&oacute;veis urbanos  │
+│ contribuintes│    │   s/ personal│    │ e rurais         │
+│ (ex: locad.) │    │              │    │                  │
+└──────┬───────┘    └──────┬───────┘    └────────┬─────────┘
+       │                   │                     │
+       └───────────────────┼─────────────────────┘
+                           │
+                           ▼
+              ┌─────────────────────────────┐
+              │  DADOS COMPLEMENTARES E     │
+              │  ATRIBUTOS ESPEC&Iacute;FICOS      │
+              │  (Art. 59, &sect; 4&ordm;, LC 214)    │
+              │                             │
+              │  &bull; Condi&ccedil;&atilde;o de contribuinte │
+              │  &bull; Regime tribut&aacute;rio        │
+              │  &bull; Qualifica&ccedil;&atilde;o como        │
+              │    plataforma digital       │
+              │  &bull; Indica&ccedil;&atilde;o de n&atilde;o         │
+              │    contribuinte             │
+              └──────────────┬──────────────┘
+                             │
+                             ▼
+       ┌─────────────────────────────────────────┐
+       │   AMBIENTE NACIONAL DE COMPARTILHAMENTO │
+       │   (Art. 109 Dec 12.955/2026)            │
+       │                                         │
+       │   ┌───────┐ ┌──────┐ ┌──────────┐       │
+       │   │  RFB  │ │CGIBS │ │Estados/DF│       │
+       │   └───────┘ └──────┘ └──────────┘       │
+       │   ┌──────────────────────────┐           │
+       │   │ Munic&iacute;pios (ex: Goi&acirc;nia) │           │
+       │   └──────────────────────────┘           │
+       └────────────────────┬────────────────────┘
+                            │
+                            ▼
+       ┌─────────────────────────────────────────┐
+       │   DOMIC&Iacute;LIO TRIBUT&Aacute;RIO ELETR&Ocirc;NICO (DTE) │
+       │   Obrigat&oacute;rio para todas PJs no CIU     │
+       │   (Art. 561 Dec 12.955/2026)            │
+       │                                         │
+       │   Substitui notifica&ccedil;&atilde;o postal/edital   │
+       └─────────────────────────────────────────┘
+
+  ═══════════════════════════════════════════════════════════════════
+  REGIME SANCION&Aacute;RIO (em UPF - R$ 200,00 atualiz&aacute;vel):
+
+  &bull; Falta de inscri&ccedil;&atilde;o no CIU: 10 UPF
+  &bull; N&atilde;o atualiza&ccedil;&atilde;o do domic&iacute;lio principal: 10 UPF
+  &bull; N&atilde;o comunica&ccedil;&atilde;o de venda/transfer&ecirc;ncia: 10 UPF
+  &bull; Emiss&atilde;o de DF-e com cadastro inapto: REJEI&Ccedil;&Atilde;O SIST&Ecirc;MICA
+  ═══════════════════════════════════════════════════════════════════
+</code>
+</pre>
+		</div>
+		<hr>
+		<h2>
+			9. Matriz Comparativa - Tributos Extintos vs. Novos Tributos</h2>
+		<div>
+			<pre class="flowchart">
+<code>
+╔════════════════════════════════════════════════════════════════════════╗
+║             MATRIZ DE SUBSTITUI&Ccedil;&Atilde;O TRIBUT&Aacute;RIA                          ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+  TRIBUTOS EXTINTOS                    NOVOS TRIBUTOS / TRATAMENTO
+  ═══════════════════                  ═══════════════════════════════
+  
+  PIS/PASEP               ───────►     CBS (Uni&atilde;o)
+  PIS-Importa&ccedil;&atilde;o          ───────►     CBS na importa&ccedil;&atilde;o
+  COFINS                  ───────►     CBS (Uni&atilde;o)
+  COFINS-Importa&ccedil;&atilde;o       ───────►     CBS na importa&ccedil;&atilde;o
+  
+  ICMS                    ───────►     IBS (Estados + DF)
+  ISS                     ───────►     IBS (Munic&iacute;pios + DF)
+  
+  IPI                     ───────►     Al&iacute;quota zero (exceto ZFM)
+                                       + Imposto Seletivo (extrafiscal)
+  
+  ═════════════════════════════════════════════════════════════════════
+  TRIBUTOS MANTIDOS (N&Atilde;O AFETADOS PELA REFORMA DO CONSUMO):
+  
+  &bull; IRPJ / IRRF          &bull; ITBI / ITCMD
+  &bull; CSLL                 &bull; IPTU / ITR
+  &bull; IOF                  &bull; INSS (patronal e empregado)
+  &bull; II (Importa&ccedil;&atilde;o)      &bull; Simples Nacional (com adapta&ccedil;&otilde;es)
+  ═════════════════════════════════════════════════════════════════════
+</code>
+</pre>
+		</div>
+		<hr>
+		<h2>
+			10. Diretrizes de Governan&ccedil;a para Departamentos Fiscais</h2>
+		<div>
+			<pre class="flowchart">
+<code>
+╔════════════════════════════════════════════════════════════════════════╗
+║              CHECKLIST DE IMPLEMENTA&Ccedil;&Atilde;O (2026-2027)                    ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+  ┌────────────────────────────────────────────────────────────────┐
+  │  1. GOVERNAN&Ccedil;A DE DADOS E CADASTROS                           │
+  ├────────────────────────────────────────────────────────────────┤
+  │  ☐ Saneamento do CNPJ/CPF no Redesim                         │
+  │  ☐ Op&ccedil;&atilde;o pelo regime tribut&aacute;rio no ato constitutivo            │
+  │  ☐ Vincula&ccedil;&atilde;o de im&oacute;veis ao CIB                                │
+  │  ☐ Habilita&ccedil;&atilde;o do DTE (Domic&iacute;lio Tribut&aacute;rio Eletr&ocirc;nico)       │
+  │  ☐ Revis&atilde;o de CNAE e NCM/NBS de produtos e servi&ccedil;os           │
+  └────────────────────────────────────────────────────────────────┘
+  
+  ┌────────────────────────────────────────────────────────────────┐
+  │  2. ADAPTA&Ccedil;&Atilde;O TECNOL&Oacute;GICA (ERP / SISTEMAS)                    │
+  ├────────────────────────────────────────────────────────────────┤
+  │  ☐ Atualiza&ccedil;&atilde;o para leiautes do Ato Conj. RFB/CGIBS 2/2026   │
+  │  ☐ Integra&ccedil;&atilde;o com Plataforma P&uacute;blica Split Payment (Swagger)  │
+  │  ☐ M&oacute;dulo de concilia&ccedil;&atilde;o banc&aacute;ria por resource_id             │
+  │  ☐ Segrega&ccedil;&atilde;o cont&aacute;bil: uso pessoal vs. operacional           │
+  │  ☐ Invent&aacute;rio 31/12/2026 (cr&eacute;ditos de transi&ccedil;&atilde;o)              │
+  └────────────────────────────────────────────────────────────────┘
+  
+  ┌────────────────────────────────────────────────────────────────┐
+  │  3. REVIS&Atilde;O CONTRATUAL E FINANCEIRA                           │
+  ├────────────────────────────────────────────────────────────────┤
+  │  ☐ Cl&aacute;usulas de adapta&ccedil;&atilde;o ao Split Payment                    │
+  │  ☐ Cl&aacute;usulas de c&aacute;lculo &quot;por fora&quot;                            │
+  │  ☐ Renegocia&ccedil;&atilde;o de limites de capital de giro                 │
+  │  ☐ Revis&atilde;o de contratos com PSPs/gateways                     │
+  │  ☐ An&aacute;lise de contratos de longo prazo (2027+)                │
+  └────────────────────────────────────────────────────────────────┘
+  
+  ┌────────────────────────────────────────────────────────────────┐
+  │  4. CAPACITA&Ccedil;&Atilde;O E COMPLIANCE                                  │
+  ├────────────────────────────────────────────────────────────────┤
+  │  ☐ Treinamento da equipe fiscal na LC 214/2025                │
+  │  ☐ Revis&atilde;o de procedimentos de reten&ccedil;&atilde;o na fonte              │
+  │  ☐ Auditoria de cr&eacute;ditos acumulados (ICMS/ISS/PIS/COFINS)     │
+  │  ☐ Monitoramento de atos do CGIBS e RFB                       │
+  │  ☐ Prepara&ccedil;&atilde;o para Apura&ccedil;&atilde;o Assistida                         │
+  └────────────────────────────────────────────────────────────────┘
+</code>
+</pre>
+		</div>
+		<hr>
+		<h2>
+			Conclus&atilde;o</h2>
+		<p>
+			Os fluxogramas apresentados sintetizam o ecossistema t&eacute;cnico da Reforma Tribut&aacute;ria do Consumo, integrando os dispositivos da LC n&ordm; 214/2025, do Decreto n&ordm; 12.955/2026, da Resolu&ccedil;&atilde;o CGIBS n&ordm; 6/2026 e do Ato Conjunto RFB/CGIBS n&ordm; 2/2026. A compreens&atilde;o sist&ecirc;mica desses fluxos &mdash; do Fato Gerador ao Split Payment, da N&atilde;o Cumulatividade ao Cadastro com Identifica&ccedil;&atilde;o &Uacute;nica &mdash; &eacute; condi&ccedil;&atilde;o <em>sine qua non</em> para que contadores, consultores tribut&aacute;rios e gestores fiscais atuem com seguran&ccedil;a jur&iacute;dica e efici&ecirc;ncia operacional nos anos de transi&ccedil;&atilde;o (2026-2032) e no regime definitivo (2033+).</p>
+		<p>
+			<em>Observa&ccedil;&atilde;o Final: Caso deseje que eu analise uma imagem espec&iacute;fica para converter em fluxograma textual, basta envi&aacute;-la em nova requisi&ccedil;&atilde;o, que procederei &agrave; leitura e transcri&ccedil;&atilde;o fiel para formato ASCII estruturado, enriquecido com coment&aacute;rios t&eacute;cnicos baseados na legisla&ccedil;&atilde;o vigente.</em></p>
+		<p>
+			<em>Base Legal e Normativa: Constitui&ccedil;&atilde;o Federal (EC n&ordm; 132/2023); Lei Complementar n&ordm; 214/2025; Decreto Federal n&ordm; 12.955/2026; Resolu&ccedil;&atilde;o CGIBS n&ordm; 6/2026; Ato Conjunto RFB/CGIBS n&ordm; 2/2026; Instru&ccedil;&atilde;o Normativa RFB n&ordm; 1.234/2012.</em></p>
+	</body>
+</html>

@@ -1,0 +1,130 @@
+{% extends 'dsocietario/ds_sn/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+  <header>
+    <h1>Conceitos Preliminares do Simples Nacional</h1>
+    <p>Material Técnico Consolidado — Referência: 18 de dezembro de 2026</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Enquadramento por Porte e Receita Bruta</h2>
+      <p>Nos termos do art. 3º da Lei Complementar nº 123/2006 (com os limites atualizados pela LC nº 155/2016), o porte empresarial é definido pela receita bruta anual (RTBA), exigindo-se o registro nos órgãos competentes e a observância das vedações do § 4º do mesmo artigo[cite: 1, 4, 8, 9].</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Classificação</th>
+            <th>Limite de Receita Bruta Anual</th>
+            <th>Observações Operacionais e de Transição</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Microempresa (ME)</strong></td>
+            <td>Até R$ 360.000,00</td>
+            <td>Em início de atividade, o limite é proporcional aos meses de funcionamento (fração de mês conta como mês inteiro)[cite: 1, 4, 8].</td>
+          </tr>
+          <tr>
+            <td><strong>Empresa de Pequeno Porte (EPP)</strong></td>
+            <td>Superior a R$ 360.000,00 até R$ 4.800.000,00</td>
+            <td>Existe limite adicional de exportação de mercadorias e serviços até o mesmo teto legal, sem conversão em limite interno único de R$ 9,6 milhões[cite: 4, 7].</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <strong>Distinção obrigatória:</strong> Enquadramento como ME/EPP, natureza jurídica e opção pelo Simples Nacional não se equivalem. Sublimites de ICMS e ISS (R$ 3,6 milhões como referência no acervo) podem restringir o recolhimento desses tributos no DAS sem afastar a permanência no regime para tributos federais[cite: 1, 4, 5].
+      </blockquote>
+    </section>
+
+    <section>
+      <h2>2. Receita Bruta, Exportação e Regimes de Apuração</h2>
+      <p>A <strong>receita bruta</strong> compreende o produto da venda de bens e serviços nas operações de conta própria, o preço dos serviços prestados e o resultado nas operações em conta alheia, excluídas as vendas canceladas e os descontos incondicionais concedidos[cite: 1]. Integram a base gorjetas (compulsórias ou não), enquanto multas/indenizações por rescisão contratual (fora da parte executada) não se enquadram no conceito[cite: 2].</p>
+      <ul>
+        <li><strong>Exportação de mercadorias:</strong> venda (indústria) ou revenda (comércio) para o exterior, controlada em separado para fins de limite adicional[cite: 4, 7].</li>
+        <li><strong>Exportação de serviços:</strong> prestação a pessoa física ou jurídica residente/domiciliada no exterior com ingresso de divisas (ressalvados serviços desenvolvidos no Brasil cujo resultado aqui se verifique e a disciplina do art. 1º da Lei nº 11.371/2006)[cite: 7].</li>
+        <li><strong>Período de apuração (PA):</strong> mês de referência para apuração, com declaração mensal obrigatória no PGDAS-D (inclusive sem movimento, zerada)[cite: 3].</li>
+        <li><strong>Regime de competência vs. regime de caixa:</strong> A competência apropria receitas no período de realização (em regra, emissão do documento fiscal); o caixa apropria no recebimento/pagamento, sendo útil em cenários de inadimplência[cite: 3, 5].</li>
+      </ul>
+      <p><strong>Reforma Tributária e transição (2027):</strong> Conforme os registros do caderno, há diretrizes apontando obrigatoriedade do regime de competência a partir de 1º de janeiro de 2027 e adaptação do PGDAS à transição do IBS e da CBS; contudo, em razão da necessidade de confirmação normativa superveniente (inclusive quanto a eventuais exceções ou ajustes na Resolução CGSN nº 140/2018), recomenda-se tratar a extinção ampla do regime de caixa com cautela até verificação oficial no portal do CGSN[cite: 2, 3, 5].</p>
+    </section>
+
+    <section>
+      <h2>3. Folha de Salários (FS12) e Fator "r"</h2>
+      <p>A folha de salários dos 12 meses anteriores ao PA (<strong>FS12</strong>) abrange remunerações pagas e informadas em GFIP/eSocial (incluindo pró-labore e 13º salário na competência da incidência previdenciária), acrescidas de CPP e FGTS efetivamente recolhidos, excluindo-se aluguéis e lucros distribuídos[cite: 3, 5].</p>
+      <p>O <strong>Fator "r"</strong> corresponde à relação entre FS12 e RBT12 (com regras específicas para início de atividade e duas casas decimais sem arredondamento desde 04/2018): resultado igual ou superior a <strong>0,28</strong> direciona serviços sujeitos ao cálculo para o Anexo III; abaixo de 0,28, para o Anexo V (LC nº 123/2006, art. 18, §§ 5º-J e 5º-M)[cite: 3, 5].</p>
+    </section>
+
+    <section>
+      <h2>4. Benefícios, Desonerações e Formas Especiais de Tributação</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Instituto</th>
+            <th>Conceito e Efeito</th>
+            <th>Reflexo no Simples Nacional / Limitações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Imunidade tributária</strong></td>
+            <td>Limitação constitucional à competência tributária; só se altera por emenda constitucional.</td>
+            <td>Sobrepõe-se à tributação ordinária nos limites constitucionais.</td>
+          </tr>
+          <tr>
+            <td><strong>Redução / Isenção (ICMS, ISS, Cesta Básica)</strong></td>
+            <td>Dispensa legal parcial ou total por lei do ente competente (reversível por lei).</td>
+            <td>Exige segregação adequada na apuração para evitar cobrança indevida.</td>
+          </tr>
+          <tr>
+            <td><strong>Valor fixo (ME)</strong></td>
+            <td>Parcela fixa de ICMS/ISS definida pelo ente federado conforme faixa e normas do regime.</td>
+            <td>Exige conferência da legislação estadual/distrital/municipal e do sublimite aplicável.</td>
+          </tr>
+          <tr>
+            <td><strong>Substituição tributária (ICMS)</strong></td>
+            <td>Atribuição de responsabilidade pelo imposto a terceiro vinculado ao fato gerador.</td>
+            <td>O substituído segrega a receita para não duplicar ICMS; o substituto recolhe o ICMS-ST à parte[cite: 2].</td>
+          </tr>
+          <tr>
+            <td><strong>Antecipação com encerramento</strong></td>
+            <td>Cobrança antecipada até a etapa final (incluindo DIFAL interestadual em mercadorias fora da ST).</td>
+            <td>Segregação no aplicativo conforme o tributo e a regra estadual[cite: 2, 3].</td>
+          </tr>
+          <tr>
+            <td><strong>Tributação monofásica (PIS/Cofins)</strong></td>
+            <td>Concentração na produção/importação com desoneração nas etapas seguintes.</td>
+            <td>Desconsidera PIS/Cofins da receita destacada, mantendo a base dos demais tributos[cite: 2].</td>
+          </tr>
+          <tr>
+            <td><strong>Retenção na fonte (ISS)</strong></td>
+            <td>Obrigação do tomador/terceiro de reter e recolher o ISS na fonte.</td>
+            <td>Sujeita-se à disciplina municipal e às regras de responsabilidade tributária.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Crédito Tributário, Exigibilidade, Lançamento e Malha Fina</h2>
+      <p>O <strong>lançamento de ofício</strong> é o ato administrativo pelo qual a autoridade constitui o crédito tributário, identifica o fato gerador, a base, o sujeito passivo e eventuais penalidades. Já a <strong>suspensão da exigibilidade</strong> paralisa atos de cobrança nas hipóteses legais — entre elas antecipação de tutela, depósito administrativo, depósito judicial integral, liminar em mandado de segurança e liminar em medida cautelar (além de outras previstas no CTN).</p>
+      <p>Na <strong>malha fina do PGDAS-D</strong> (art. 39-A da Resolução CGSN nº 140/2018), a declaração constitui confissão de dívida; declarações retidas pendentes de análise ou rejeitadas não produzem efeitos regulares enquanto perdurar o bloqueio, e débitos inscritos/transferidos a convênios ou à PGFN restringem a emissão ordinária de DAS no menu de cálculo[cite: 2].</p>
+    </section>
+
+    <section>
+      <h2>6. Referências Normativas e do Acervo</h2>
+      <ul>
+        <li>Lei Complementar nº 123/2006 (arts. 3º, 13, 18 e 24) e LC nº 155/2016 — <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm">Planalto</a>[cite: 1, 2, 3, 4, 5, 8, 9].</li>
+        <li>Resolução CGSN nº 140/2018 (incluindo art. 39-A) — <a href="https://www8.receita.fazenda.gov.br/SimplesNacional/">Portal do Simples Nacional</a>[cite: 2, 3, 4, 5, 7].</li>
+        <li>Lei nº 11.371/2006 (art. 1º) e Lei nº 8.212/1991 (arts. 22 e 32) — <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm">Legislação Federal</a>[cite: 7].</li>
+        <li>Caderno <em>DSocietário</em> (notas de conceitos preliminares, perguntas e respostas do Simples Nacional e materiais de transição da Reforma Tributária)[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9].</li>
+      </ul>
+    </section>
+  </main>
+
+</div>
+
+{% endblock titudos %}

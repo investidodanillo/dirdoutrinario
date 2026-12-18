@@ -1,0 +1,4253 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'dpessoal/inicio/Rescisao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+	<head>
+		<meta charset="UTF-8" />
+		<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+		<title>Tabela Completa de Verbas Rescis&oacute;rias e Incid&ecirc;ncias</title>
+		<style type="text/css">
+table {
+        border-collapse: collapse;
+        width: 100%;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+    }
+    th, td {
+        border: 1px solid #000;
+        padding: 6px;
+        text-align: left;
+        vertical-align: middle;
+    }
+    th {
+        background-color: #f2f2f2;
+        text-align: center;
+        font-weight: bold;
+    }
+    .secao {
+        background-color: #e0e0e0;
+        font-weight: bold;
+        text-align: left;
+    }
+    .na {
+        color: #999;
+        text-align: center;
+    }
+    .sim {
+        color: #006600;
+        font-weight: bold;
+        text-align: center;
+    }
+    .nao {
+        color: #cc0000;
+        font-weight: bold;
+        text-align: center;
+    }		</style>
+	</head>
+	<body>
+		<table border="1" cellpadding="0" cellspacing="0" style="width:100%;">
+			<colgroup>
+				<col style="width:28%;" />
+				<col style="width:8%;" />
+				<col style="width:12%;" />
+				<col style="width:12%;" />
+				<col style="width:14%;" />
+				<col style="width:26%;" />
+			</colgroup>
+			<thead>
+				<tr>
+					<th>
+						VERBA RESCIS&Oacute;RIA</th>
+					<th>
+						DEVIDA?</th>
+					<th>
+						INCID. INSS</th>
+					<th>
+						INCID. IRRF</th>
+					<th>
+						OUTRAS INCID&Ecirc;NCIAS</th>
+					<th>
+						OBSERVA&Ccedil;&Atilde;O</th>
+				</tr>
+			</thead>
+			<tbody>
+				<!-- SEM JUSTA CAUSA (MENOS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						Sem Justa Causa (Menos de 1 ano)</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio Indenizado</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						FGTS</td>
+					<td>
+						Isento de INSS (Tema 478/STJ) e IRRF (S&uacute;mula Vinculante 49/STF). Incide FGTS (S&uacute;mula 305/TST). Projeta o tempo de servi&ccedil;o.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Remunera&ccedil;&atilde;o dos dias trabalhados no m&ecirc;s do desligamento. Incid&ecirc;ncia integral de encargos.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Benef&iacute;cio previdenci&aacute;rio pago pelo empregador e deduzido na DCTFWeb. Proporcional aos dias trabalhados.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido (admiss&atilde;o no mesmo ano-calend&aacute;rio da rescis&atilde;o; apura-se na linha proporcional).</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						1/12 por m&ecirc;s trabalhado (fra&ccedil;&atilde;o &ge; 15 dias), computada a proje&ccedil;&atilde;o do aviso pr&eacute;vio. INSS/IRRF tributados exclusivamente na rescis&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido (contrato com dura&ccedil;&atilde;o inferior a 12 meses; per&iacute;odo aquisitivo n&atilde;o completado).</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Indenizadas. Isentas de INSS (art. 28, &sect;9&ordm;, &quot;d&quot;, Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Recolhimento normal em conta vinculada via FGTS Digital (se n&atilde;o recolhido na compet&ecirc;ncia regular).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio, aviso pr&eacute;vio indenizado e 13&ordm; proporcional (n&atilde;o incide sobre f&eacute;rias indenizadas).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						40% sobre o saldo total da conta vinculada (incluindo dep&oacute;sitos rescis&oacute;rios e atualiza&ccedil;&otilde;es).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						C&oacute;digo de saque 01 (saque integral do saldo e da multa rescis&oacute;ria).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devida no valor de 1 sal&aacute;rio se o termo final da proje&ccedil;&atilde;o do aviso recair nos 30 dias pr&eacute;-data-base (Leis 6.708/79 e 7.238/84).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel (exclusiva para contratos por prazo determinado rescindidos antecipadamente).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Fornecimento de guias (CD/SD). A concess&atilde;o do benef&iacute;cio depender&aacute; do cumprimento dos meses de car&ecirc;ncia legal (Lei 7.998/90).</td>
+				</tr>
+				<!-- SEM JUSTA CAUSA (MAIS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						Sem Justa Causa (Mais de 1 ano)</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio Indenizado</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						FGTS</td>
+					<td>
+						30 dias + 3 dias por ano completo trabalhado (Lei 12.506/11, m&aacute;x. 90 dias). Isento de INSS e IRRF; incide FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Dias trabalhados no m&ecirc;s do desligamento. Base normal de INSS, IRRF e FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s, observados os limites de renda e dependentes.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Devido se a rescis&atilde;o ocorrer em dezembro e o empregado tiver completado 12/12 avos no ano civil.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						1/12 por m&ecirc;s trabalhado (fra&ccedil;&atilde;o &ge; 15 dias) no ano da rescis&atilde;o, computando a proje&ccedil;&atilde;o do aviso pr&eacute;vio.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Indenizadas. Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST). Pagas em dobro se ultrapassado o concessivo.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Indenizadas com proje&ccedil;&atilde;o do aviso. Isentas de INSS, IRRF e FGTS por expressa determina&ccedil;&atilde;o legal e sumular.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Recolhimento em conta vinculada se ainda dentro do prazo legal na data de fechamento.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio, aviso pr&eacute;vio indenizado e 13&ordm; sal&aacute;rio (exclu&iacute;das as f&eacute;rias indenizadas).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						40% sobre o montante de todos os dep&oacute;sitos efetuados ou devidos na conta vinculada durante o pacto laboral.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Liberado para saque integral pelo trabalhador.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devida se o t&eacute;rmino da proje&ccedil;&atilde;o do aviso pr&eacute;vio (proporcional inclu&iacute;do) ocorrer no trint&iacute;dio pr&eacute;-data-base (S&uacute;mula 182/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel (contrato por prazo indeterminado).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Entrega obrigat&oacute;ria das guias pelo empregador.</td>
+				</tr>
+				<!-- COM JUSTA CAUSA (MENOS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						Com Justa Causa (Menos de 1 ano)</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdido em virtude da falta grave capitulada no art. 482 da CLT.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Direito adquirido correspondente aos dias laborados. Incidem encargos integrais normais.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s, devido por se tratar de benef&iacute;cio assistencial/previdenci&aacute;rio.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido (tempo no ano inferior a 12 meses e justa causa).</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdido por for&ccedil;a do art. 3&ordm; da Lei n&ordm; 4.090/1962 (restrito expressamente a rescis&otilde;es sem justa causa).</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Inexistentes por n&atilde;o ter completado 12 meses de pacto laboral.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdidas conforme art. 146, par&aacute;grafo &uacute;nico, da CLT e S&uacute;mula n&ordm; 171 do TST.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio em conta vinculada caso a compet&ecirc;ncia anterior n&atilde;o tenha sido recolhida.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Recolhimento regular de 8% estritamente sobre a folha rescis&oacute;ria (saldo de sal&aacute;rio).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Inaplic&aacute;vel na resolu&ccedil;&atilde;o por culpa do empregado.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Conta permanece bloqueada para saque (sem chave de libera&ccedil;&atilde;o/c&oacute;digo rescis&oacute;rio apto).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Indevida em desligamento com justa causa.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o h&aacute; direito ao benef&iacute;cio nem entrega de requerimentos.</td>
+				</tr>
+				<!-- COM JUSTA CAUSA (MAIS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						Com Justa Causa (Mais de 1 ano)</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdido em decorr&ecirc;ncia da infra&ccedil;&atilde;o disciplinar grave.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Remunera&ccedil;&atilde;o dos dias trabalhados no m&ecirc;s da dispensa. Incid&ecirc;ncia plena.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s, se houver dependentes cadastrados.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdido na justa causa (se rescis&atilde;o em dezembro, o 13&ordm; integral n&atilde;o &eacute; devido em raz&atilde;o da falta grave).</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdido conforme art. 3&ordm; da Lei n&ordm; 4.090/1962 e jurisprud&ecirc;ncia consolidada do TST.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devidas como direito adquirido (S&uacute;mula 171/TST). Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdidas em raz&atilde;o da justa causa (art. 146, par&aacute;grafo &uacute;nico, da CLT e S&uacute;mula 171 do TST).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada via guia FGTS Digital.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% apenas sobre o saldo de sal&aacute;rio (f&eacute;rias vencidas indenizadas n&atilde;o comp&otilde;em base de FGTS).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devida na dispensa disciplinar motivada.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Saldo bloqueado na conta do trabalhador.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devida na justa causa.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o h&aacute; concess&atilde;o do benef&iacute;cio.</td>
+				</tr>
+				<!-- PEDIDO DE DEMISSÃO (MENOS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						Pedido de Demiss&atilde;o (Menos de 1 ano)</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Dever do empregado. Se trabalhado, recebe sal&aacute;rio; se n&atilde;o cumprido, pode ser descontado na rescis&atilde;o (art. 487, &sect;2&ordm;, CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Dias trabalhados no m&ecirc;s do desligamento. Sujeito a tributa&ccedil;&atilde;o integral.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s da sa&iacute;da.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido (admiss&atilde;o no curso do ano civil da rescis&atilde;o).</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						1/12 por m&ecirc;s trabalhado (fra&ccedil;&atilde;o &ge; 15 dias). Base de c&aacute;lculo de encargos normais.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Inexistentes (menos de 12 meses trabalhados).</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devidas (S&uacute;mula 261/TST). Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio e 13&ordm; proporcional (n&atilde;o incide sobre f&eacute;rias indenizadas).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Indevida em pedido volunt&aacute;rio de demiss&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Conta permanece retida (bloqueada para movimenta&ccedil;&atilde;o imediata).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devida quando a iniciativa de rompimento parte do empregado.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel em contratos por prazo indeterminado.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Sem direito ao benef&iacute;cio por configurar desligamento volunt&aacute;rio.</td>
+				</tr>
+				<!-- PEDIDO DE DEMISSÃO (MAIS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						Pedido de Demiss&atilde;o (Mais de 1 ano)</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Dever do empregado (30 dias fixos, a proporcionalidade da Lei 12.506/11 aplica-se apenas em favor do empregado). Sujeito a desconto se n&atilde;o cumprido.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Dias trabalhados no m&ecirc;s do pedido. Sujeito a INSS, IRRF e dep&oacute;sito de FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Devido caso a sa&iacute;da formal se d&ecirc; em dezembro com 12/12 avos apurados.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						1/12 por m&ecirc;s trabalhado (fra&ccedil;&atilde;o &ge; 15 dias) no ano do desligamento. Incid&ecirc;ncia de INSS, IRRF e FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Direito adquirido. Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devidas (S&uacute;mula 261/TST). Isentas de INSS, IRRF e FGTS pela natureza estritamente indenizat&oacute;ria na rescis&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio e 13&ordm; sal&aacute;rio (sem saque pelo empregado). N&atilde;o incide em f&eacute;rias indenizadas.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Indevida.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Bloqueado para saque.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Indevida em pedido volunt&aacute;rio de demiss&atilde;o.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o tem direito.</td>
+				</tr>
+				<!-- ACORDO ENTRE AS PARTES (MENOS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						Acordo Entre as Partes (Art. 484-A da CLT) - Menos de 1 ano</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio Indenizado</td>
+					<td style="text-align:center;">
+						✓<br />
+						50%</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						FGTS</td>
+					<td>
+						Devido pela metade (50%) se indenizado (art. 484-A, I, &quot;a&quot;). Isento de INSS e IRRF; incide FGTS sobre o valor pago.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Dias trabalhados no m&ecirc;s (100%). Incid&ecirc;ncia normal de encargos.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido (admiss&atilde;o no mesmo ano civil).</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Devido integralmente (100%, sem redu&ccedil;&atilde;o). Incid&ecirc;ncia normal de INSS, IRRF e FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido (per&iacute;odo aquisitivo incompleto).</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devidas integralmente (100%). Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio, 50% do aviso pr&eacute;vio indenizado e 13&ordm; sal&aacute;rio proporcional.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						✓<br />
+						20%</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Reduzida pela metade: 20% sobre o saldo total da conta vinculada (art. 484-A, I, &quot;b&quot;, CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						✓<br />
+						80%</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						O empregado tem direito a sacar at&eacute; 80% do valor dos dep&oacute;sitos do FGTS (art. 484-A, &sect; 1&ordm;, CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Inaplic&aacute;vel na modalidade de distrato consensual por acordo m&uacute;tuo.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Expressamente vedado o ingresso no programa de Seguro-Desemprego (art. 484-A, &sect; 2&ordm;, CLT).</td>
+				</tr>
+				<!-- ACORDO ENTRE AS PARTES (MAIS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						Acordo Entre as Partes (Art. 484-A da CLT) - Mais de 1 ano</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio Indenizado</td>
+					<td style="text-align:center;">
+						✓<br />
+						50%</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						FGTS</td>
+					<td>
+						50% do aviso apurado (inclusive proporcional da Lei 12.506/11). Isento de INSS e IRRF; incide FGTS sobre os 50% pagos.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Dias trabalhados no m&ecirc;s (100%). Incid&ecirc;ncia normal de INSS, IRRF e FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s da extin&ccedil;&atilde;o contratual.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Devido integralmente (100%) se a rescis&atilde;o ocorrer em dezembro com 12/12 avos completados.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Devido integralmente (100%). Incid&ecirc;ncia de INSS, IRRF e FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Integrais (100%). Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Integrais (100%). Isentas de INSS, IRRF e FGTS pela natureza indenizat&oacute;ria.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio, aviso pr&eacute;vio indenizado (50%) e 13&ordm; sal&aacute;rio (exclu&iacute;das f&eacute;rias indenizadas).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						✓<br />
+						20%</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Metade da multa compensat&oacute;ria: 20% sobre o saldo total apurado na conta vinculada do FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						✓<br />
+						80%</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Libera&ccedil;&atilde;o de at&eacute; 80% do saldo total depositado no FGTS. Os 20% restantes permanecem retidos.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devida na rescis&atilde;o por acordo m&uacute;tuo (art. 484-A da CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o autoriza a habilita&ccedil;&atilde;o no seguro-desemprego (art. 484-A, &sect; 2&ordm;, CLT).</td>
+				</tr>
+				<!-- TÉRMINO DE CONTRATO DE EXPERIÊNCIA -->
+				<tr class="secao">
+					<td colspan="6">
+						T&eacute;rmino de Contrato de Experi&ecirc;ncia (No prazo)</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido em raz&atilde;o da termina&ccedil;&atilde;o natural do prazo prefixado (salvo previs&atilde;o expressa do art. 481 da CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Dias trabalhados at&eacute; a data final pactuada. Incidem encargos normais.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s de t&eacute;rmino.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido (dura&ccedil;&atilde;o m&aacute;xima da experi&ecirc;ncia limitada a 90 dias, art. 445, par&aacute;grafo &uacute;nico, CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						1/12 por m&ecirc;s ou fra&ccedil;&atilde;o igual ou superior a 15 dias trabalhados. Incid&ecirc;ncia plena de INSS, IRRF e FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido (per&iacute;odo aquisitivo de 12 meses n&atilde;o alcan&ccedil;ado).</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Indenizadas. Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio e 13&ordm; proporcional (n&atilde;o incide sobre f&eacute;rias indenizadas).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Indevida na extin&ccedil;&atilde;o normal a termo prefixado.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Liberado para saque pelo trabalhador (c&oacute;digo de movimenta&ccedil;&atilde;o 04 - extin&ccedil;&atilde;o normal de contrato a termo).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devida no t&eacute;rmino regular do contrato a prazo determinado (S&uacute;mula 242/TST aplic&aacute;vel somente &agrave; dispensa sem justa causa).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel (n&atilde;o houve ruptura antecipada).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Indevido no t&eacute;rmino natural de contrato a prazo prefixado.</td>
+				</tr>
+				<!-- TÉRMINO ANTECIPADO DE CONTRATO DE EXPERIÊNCIA (INICIATIVA DO EMPREGADOR) -->
+				<tr class="secao">
+					<td colspan="6">
+						T&eacute;rmino Antecipado de Contrato de Experi&ecirc;ncia (Iniciativa do Empregador)</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Substitu&iacute;do pela indeniza&ccedil;&atilde;o do art. 479 da CLT (salvo cl&aacute;usula assecurat&oacute;ria de direito rec&iacute;proco, art. 481 da CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Dias trabalhados at&eacute; a data da dispensa antecipada. Incid&ecirc;ncia normal.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s da ruptura.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						1/12 por m&ecirc;s ou fra&ccedil;&atilde;o igual ou superior a 15 dias trabalhados. Incid&ecirc;ncia de INSS, IRRF e FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Indenizadas. Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio, 13&ordm; sal&aacute;rio proporcional e indeniza&ccedil;&atilde;o do art. 479 da CLT.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						40% sobre o saldo total da conta vinculada (incluindo o FGTS incidente sobre o art. 479 da CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Liberado para saque integral pelo trabalhador (c&oacute;digo de movimenta&ccedil;&atilde;o 01).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devida se a rescis&atilde;o antecipada imotivada for efetivada dentro dos 30 dias que antecedem a data-base.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						FGTS</td>
+					<td>
+						Metade da remunera&ccedil;&atilde;o a que o trabalhador teria direito at&eacute; o t&eacute;rmino do contrato. Isenta de INSS e IRRF; incide FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel (iniciativa exclusiva do empregador).</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Entrega de requerimentos obrigat&oacute;ria; habilita&ccedil;&atilde;o condicionada aos crit&eacute;rios de tempo e elegibilidade da Lei 7.998/90.</td>
+				</tr>
+				<!-- TÉRMINO ANTECIPADO DE CONTRATO DE EXPERIÊNCIA (INICIATIVA DO EMPREGADO) -->
+				<tr class="secao">
+					<td colspan="6">
+						T&eacute;rmino Antecipado de Contrato de Experi&ecirc;ncia (Iniciativa do Empregado)</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o h&aacute; aviso pr&eacute;vio comum (salvo se contiver a cl&aacute;usula assecurat&oacute;ria do art. 481 da CLT).</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Dias trabalhados at&eacute; a sa&iacute;da volunt&aacute;ria. Incid&ecirc;ncia normal de encargos.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s do desligamento.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						1/12 por m&ecirc;s trabalhado (fra&ccedil;&atilde;o &ge; 15 dias). Incid&ecirc;ncia normal de INSS, IRRF e FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Indenizadas (S&uacute;mula 261/TST). Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio e 13&ordm; proporcional (sem incid&ecirc;ncia sobre f&eacute;rias indenizadas e sem saque).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Indevida em rescis&atilde;o motivada por iniciativa do empregado.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Bloqueado para saque.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devida na rescis&atilde;o por iniciativa do empregado.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel ao empregado.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Desconto rescis&oacute;rio cab&iacute;vel se houver preju&iacute;zo comprovado pelo empregador, limitado ao teto do art. 479 da CLT.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o tem direito.</td>
+				</tr>
+				<!-- RESCISÃO INDIRETA (MENOS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						Rescis&atilde;o Indireta (Art. 483 da CLT) - Menos de 1 ano</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio Indenizado</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						FGTS</td>
+					<td>
+						Devido (art. 487, &sect;4&ordm;, CLT). Isento de INSS (Tema 478/STJ) e IRRF; incide FGTS (S&uacute;mula 305/TST). Projeta tempo de servi&ccedil;o.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Dias trabalhados at&eacute; o t&eacute;rmino ou afastamento. Incid&ecirc;ncia plena de encargos.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido (mesmo ano da admiss&atilde;o).</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						1/12 por m&ecirc;s trabalhado (fra&ccedil;&atilde;o &ge; 15 dias), computando a proje&ccedil;&atilde;o do aviso pr&eacute;vio. Incid&ecirc;ncia normal.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Indenizadas (com proje&ccedil;&atilde;o do aviso). Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio, aviso pr&eacute;vio indenizado e 13&ordm; proporcional (n&atilde;o incide sobre f&eacute;rias indenizadas).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						40% sobre o saldo total devido e depositado na conta vinculada do FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Liberado para saque integral mediante alvar&aacute; judicial ou chave rescis&oacute;ria.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devida se a rescis&atilde;o indireta com proje&ccedil;&atilde;o do aviso recair nos 30 dias que antecedem a data-base da categoria.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Equipara-se &agrave; dispensa imotivada. Entrega de guias ou libera&ccedil;&atilde;o por comando sentencial.</td>
+				</tr>
+				<!-- RESCISÃO INDIRETA (MAIS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						Rescis&atilde;o Indireta (Art. 483 da CLT) - Mais de 1 ano</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio Indenizado</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						FGTS</td>
+					<td>
+						Proporcional da Lei 12.506/11 (30 a 90 dias). Isento de INSS e IRRF; incide FGTS. Projeta tempo de servi&ccedil;o.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Dias trabalhados at&eacute; a extin&ccedil;&atilde;o do pacto. Incid&ecirc;ncia plena de encargos.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s do desligamento.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Devido se a rescis&atilde;o ocorrer em dezembro e computar 12/12 avos.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						1/12 por m&ecirc;s trabalhado (fra&ccedil;&atilde;o &ge; 15 dias), considerando a proje&ccedil;&atilde;o do aviso pr&eacute;vio proporcional.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Indenizadas (direito adquirido). Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Indenizadas com c&ocirc;mputo da proje&ccedil;&atilde;o do aviso pr&eacute;vio. Isentas de INSS, IRRF e FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio, aviso pr&eacute;vio indenizado e 13&ordm; sal&aacute;rio (exclu&iacute;das as f&eacute;rias indenizadas).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						40% sobre o montante total corrigido da conta vinculada do FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Liberado para saque integral pelo trabalhador.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devida se a data projetada da rescis&atilde;o recair nos 30 dias que antecedem a data-base (S&uacute;mula 182/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devido ao empregado sob as mesmas regras da dispensa sem justa causa.</td>
+				</tr>
+				<!-- CULPA RECÍPROCA (MENOS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						Culpa Rec&iacute;proca (Art. 484 da CLT e S&uacute;mula 14 do TST) - Menos de 1 ano</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio Indenizado</td>
+					<td style="text-align:center;">
+						✓<br />
+						50%</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						FGTS</td>
+					<td>
+						Devido em 50% (S&uacute;mula 14 do TST). Isento de INSS e IRRF; incide FGTS sobre o montante pago.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Integral (100%), por se tratar de contrapresta&ccedil;&atilde;o pelos dias trabalhados. Incid&ecirc;ncia total de encargos.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓<br />
+						50%</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Devido em 50% (S&uacute;mula 14 do TST). Sujeito &agrave; incid&ecirc;ncia de INSS, IRRF e FGTS sobre a fra&ccedil;&atilde;o devida.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓<br />
+						50%</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devidas em 50% (S&uacute;mula 14 do TST). Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio integral, 50% do aviso pr&eacute;vio e 50% do 13&ordm; proporcional.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						✓<br />
+						20%</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Reduzida a 20% sobre o saldo total da conta vinculada (art. 9&ordm;, &sect; 2&ordm;, do Decreto n&ordm; 99.684/1990).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Liberado para saque (c&oacute;digo de movimenta&ccedil;&atilde;o 03).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Indevida em caso de culpa rec&iacute;proca reconhecida em ju&iacute;zo.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o tem direito (incompat&iacute;vel com a concorr&ecirc;ncia culposa da extin&ccedil;&atilde;o).</td>
+				</tr>
+				<!-- CULPA RECÍPROCA (MAIS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						Culpa Rec&iacute;proca (Art. 484 da CLT e S&uacute;mula 14 do TST) - Mais de 1 ano</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio Indenizado</td>
+					<td style="text-align:center;">
+						✓<br />
+						50%</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						FGTS</td>
+					<td>
+						Devido em 50% (S&uacute;mula 14 do TST). Isento de INSS e IRRF; incide FGTS sobre a quantia quitada.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Integral (100%). Incid&ecirc;ncia normal de INSS, IRRF e dep&oacute;sito de FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s do distrato judicial.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido (a parcela &eacute; apurada proporcionalmente e reduzida &agrave; metade conforme S&uacute;mula 14 do TST).</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓<br />
+						50%</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Devido em 50% (S&uacute;mula 14 do TST). Sujeito &agrave; reten&ccedil;&atilde;o de INSS, IRRF e recolhimento de FGTS sobre o montante pago.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Integrais (100%, direito adquirido n&atilde;o sofre redu&ccedil;&atilde;o). Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓<br />
+						50%</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devidas em 50% (S&uacute;mula 14 do TST). Isentas de INSS, IRRF e FGTS pela natureza indenizat&oacute;ria.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio, 50% do aviso pr&eacute;vio indenizado e 50% do 13&ordm; sal&aacute;rio proporcional.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						✓<br />
+						20%</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						20% sobre o saldo total devido na conta vinculada do FGTS (metade da penalidade patronal).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Liberado para saque por alvar&aacute; judicial ou comando sentencial.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devida.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o tem direito.</td>
+				</tr>
+				<!-- CÁRCERE SEM JUSTA CAUSA (MENOS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						C&aacute;rcere (Dispensa Sem Justa Causa pelo Empregador) - Menos de 1 ano</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio Indenizado</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						FGTS</td>
+					<td>
+						Obriga&ccedil;&atilde;o patronal convertida em indeniza&ccedil;&atilde;o. Isento de INSS e IRRF; incide FGTS. Projeta tempo de servi&ccedil;o.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Dias efetivamente trabalhados antes da pris&atilde;o/afastamento. Incid&ecirc;ncia plena.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados (se eleg&iacute;vel).</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido (tempo no ano inferior a 12 meses).</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						1/12 por m&ecirc;s trabalhado (fra&ccedil;&atilde;o &ge; 15 dias), com proje&ccedil;&atilde;o do aviso. Incid&ecirc;ncia de INSS, IRRF e FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devido (per&iacute;odo aquisitivo incompleto).</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Indenizadas (com proje&ccedil;&atilde;o). Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio, aviso pr&eacute;vio indenizado e 13&ordm; proporcional (n&atilde;o incide sobre f&eacute;rias).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						40% sobre o saldo total da conta vinculada (dispensa imotivada por iniciativa do empregador).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Liberado para saque por procurador habilitado ou alvar&aacute; judicial.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devida se a rescis&atilde;o (computada a proje&ccedil;&atilde;o do aviso) ocorrer nos 30 dias que antecedem a data-base.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Empregador fornece os requerimentos (o recebimento efetivo sujeita-se &agrave;s condi&ccedil;&otilde;es da Lei 7.998/90 e situa&ccedil;&atilde;o carcer&aacute;ria).</td>
+				</tr>
+				<!-- CÁRCERE SEM JUSTA CAUSA (MAIS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						C&aacute;rcere (Dispensa Sem Justa Causa pelo Empregador) - Mais de 1 ano</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio Indenizado</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						FGTS</td>
+					<td>
+						Proporcional da Lei 12.506/11 (30 a 90 dias). Isento de INSS e IRRF; incide FGTS. Projeta tempo de servi&ccedil;o.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Dias trabalhados at&eacute; a priva&ccedil;&atilde;o de liberdade/dispensa. Incid&ecirc;ncia normal.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Devido se a rescis&atilde;o for operada em dezembro com 12/12 avos apurados.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						1/12 por m&ecirc;s trabalhado (fra&ccedil;&atilde;o &ge; 15 dias), com proje&ccedil;&atilde;o do aviso pr&eacute;vio. Incid&ecirc;ncia plena.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Indenizadas (direito adquirido). Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Indenizadas com proje&ccedil;&atilde;o do aviso. Isentas de INSS, IRRF e FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% sobre saldo de sal&aacute;rio, aviso pr&eacute;vio indenizado e 13&ordm; sal&aacute;rio (exclu&iacute;das as f&eacute;rias indenizadas).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						40% sobre o montante devido na conta vinculada do FGTS.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Liberado para saque por procurador outorgado ou determina&ccedil;&atilde;o judicial.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devida se o termo projetado da rescis&atilde;o sem justa causa ocorrer no trint&iacute;dio pr&eacute;-data-base (S&uacute;mula 182/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel (dispensa sem justa causa decidida exclusivamente pelo empregador).</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Empregador &eacute; obrigado a entregar as guias rescis&oacute;rias correspondentes.</td>
+				</tr>
+				<!-- CÁRCERE COM JUSTA CAUSA (MENOS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						C&aacute;rcere (Com Justa Causa - Art. 482, &quot;d&quot;, CLT: Condena&ccedil;&atilde;o Criminal Transitada em Julgado) - Menos de 1 ano</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdido em decorr&ecirc;ncia da justa causa legal (art. 482, &quot;d&quot;, CLT, desde que n&atilde;o haja suspens&atilde;o da execu&ccedil;&atilde;o da pena).</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Dias efetivamente trabalhados antes da suspens&atilde;o contratual/pris&atilde;o. Incid&ecirc;ncia normal.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s do desligamento.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdido na justa causa.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdido conforme art. 3&ordm; da Lei n&ordm; 4.090/1962.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Inexistentes (menos de 12 meses de vig&ecirc;ncia contratual).</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdidas em virtude da justa causa (art. 146, par&aacute;grafo &uacute;nico, da CLT e S&uacute;mula 171 do TST).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% apenas sobre o saldo de sal&aacute;rio devido.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Indevida em rescis&atilde;o por justa causa.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Bloqueado para saque rescis&oacute;rio pelo trabalhador.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devida na demiss&atilde;o motivada.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Sem direito ao benef&iacute;cio.</td>
+				</tr>
+				<!-- CÁRCERE COM JUSTA CAUSA (MAIS DE 1 ANO) -->
+				<tr class="secao">
+					<td colspan="6">
+						C&aacute;rcere (Com Justa Causa - Art. 482, &quot;d&quot;, CLT: Condena&ccedil;&atilde;o Criminal Transitada em Julgado) - Mais de 1 ano</td>
+				</tr>
+				<tr>
+					<td>
+						Aviso Pr&eacute;vio</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdido em decorr&ecirc;ncia da justa causa tipificada no art. 482, &quot;d&quot;, da CLT.</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo de Sal&aacute;rio</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="sim">
+						Sim</td>
+					<td class="sim">
+						Sim</td>
+					<td>
+						FGTS</td>
+					<td>
+						Remunera&ccedil;&atilde;o dos dias laborados antes da pris&atilde;o/suspens&atilde;o contratual. Incid&ecirc;ncia normal.</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio Fam&iacute;lia</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Proporcional aos dias trabalhados no m&ecirc;s da extin&ccedil;&atilde;o contratual.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Integral</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdido na justa causa.</td>
+				</tr>
+				<tr>
+					<td>
+						13&ordm; Sal&aacute;rio Prop.</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdido conforme art. 3&ordm; da Lei n&ordm; 4.090/1962.</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Vencidas</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Devidas como direito adquirido (S&uacute;mula 171/TST). Isentas de INSS (Lei 8.212/91), IRRF (S&uacute;mula 125/STJ) e FGTS (S&uacute;mula 388/TST).</td>
+				</tr>
+				<tr>
+					<td>
+						F&eacute;rias + 1/3 Prop.</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Perdidas em virtude da justa causa (art. 146, par&aacute;grafo &uacute;nico, da CLT e S&uacute;mula 171 do TST).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS M&ecirc;s Anterior</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito obrigat&oacute;rio na conta vinculada pelo empregador.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Rescis&atilde;o</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td class="nao">
+						N&atilde;o</td>
+					<td>
+						Nenhuma</td>
+					<td>
+						Dep&oacute;sito de 8% apenas sobre o saldo de sal&aacute;rio devido (f&eacute;rias vencidas indenizadas n&atilde;o sofrem incid&ecirc;ncia).</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Multa</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devida na justa causa.</td>
+				</tr>
+				<tr>
+					<td>
+						FGTS Saque</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Bloqueado para saque rescis&oacute;rio.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Adicional</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o devida.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 479 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Indeniz. Art. 480 CLT</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o aplic&aacute;vel.</td>
+				</tr>
+				<tr>
+					<td>
+						Seguro Desemprego</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						N&atilde;o tem direito.</td>
+				</tr>
+				<!-- LINHAS ADICIONAIS (APOSENTADORIA, ABANDONO, FALECIMENTO) -->
+				<tr class="secao">
+					<td colspan="6">
+						Observa&ccedil;&otilde;es Gerais sobre Outras Modalidades</td>
+				</tr>
+				<tr>
+					<td>
+						Aposentadoria</td>
+					<td style="text-align:center;">
+						Var.</td>
+					<td class="nao">
+						Var.</td>
+					<td class="nao">
+						Var.</td>
+					<td>
+						Var.</td>
+					<td>
+						A concess&atilde;o volunt&aacute;ria de benef&iacute;cio previdenci&aacute;rio n&atilde;o extingue o contrato de trabalho (ADI 1721/STF). As verbas depender&atilde;o da forma efetiva de ruptura (pedido de demiss&atilde;o ou dispensa imotivada). O saque do FGTS &eacute; liberado com base no c&oacute;digo de aposentadoria.</td>
+				</tr>
+				<tr>
+					<td>
+						Abandono de Emprego</td>
+					<td style="text-align:center;">
+						⛌</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td class="na">
+						-</td>
+					<td>
+						Falta grave capitulada no art. 482, &quot;i&quot;, da CLT, presumida ap&oacute;s 30 dias de aus&ecirc;ncia injustificada (S&uacute;mula 32 do TST). O acerto rescis&oacute;rio segue integralmente o rol da dispensa com justa causa: apenas saldo de sal&aacute;rio e eventuais f&eacute;rias vencidas + 1/3.</td>
+				</tr>
+				<tr>
+					<td>
+						Falecimento do Empregado</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						Var.</td>
+					<td class="nao">
+						Var.</td>
+					<td>
+						FGTS</td>
+					<td>
+						Extin&ccedil;&atilde;o do contrato sem culpa. S&atilde;o devidos saldo de sal&aacute;rio, 13&ordm; proporcional e f&eacute;rias (vencidas e proporcionais + 1/3) aos dependentes habilitados perante a Previd&ecirc;ncia Social ou sucessores judiciais (Lei 6.858/80). N&atilde;o h&aacute; aviso pr&eacute;vio nem multa de 40% do FGTS. O FGTS integral &eacute; liberado para saque.</td>
+				</tr>
+				<tr>
+					<td>
+						Falecimento do Empregador (Pessoa F&iacute;sica)</td>
+					<td style="text-align:center;">
+						✓</td>
+					<td class="nao">
+						Var.</td>
+					<td class="nao">
+						Var.</td>
+					<td>
+						FGTS</td>
+					<td>
+						A cessa&ccedil;&atilde;o das atividades empresariais decorrente do &oacute;bito do titular (firma individual/empregador pessoa f&iacute;sica) faculta a rescis&atilde;o indireta ou equipara-se &agrave; dispensa imotivada (art. 483, &sect; 2&ordm;, CLT), gerando direito a todas as verbas rescis&oacute;rias, inclusive aviso pr&eacute;vio e multa de 40% do FGTS paga pelo esp&oacute;lio.</td>
+				</tr>
+			</tbody>
+		</table>
+
+
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,124 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'dpessoal/inicio/Rescisao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+
+<h1>Compêndio Multidisciplinar: Exame Médico Demissional</h1>
+<p><em>Análise Doutrinária, Jurídica, Contábil (CPC 25), Operacional (eSocial v. S-1.3) e de Gestão de Pessoas e SST (Cenário 2025/2026)</em></p>
+
+<p>Prezado usuário, o texto base fornecido apresenta uma introdução correta, porém simplificada, sobre o exame médico demissional. Como entidade técnica multidisciplinar, elevo este material para o nível de <strong>especificação técnica e estratégica avançada</strong>. Abordarei as nuances da NR-07 (atualizada pela Portaria SEPRT nº 6.730/2020), os impactos diretos no evento S-2299 do eSocial, as responsabilidades civis em caso de "inaptidão" e as travas de compliance que o seu ERP Contábil SaaS deve possuir para blindar o escritório de contabilidade e o cliente.</p>
+
+<hr>
+
+<h2>1. Fundamentação Doutrinária e Legal: A Natureza Preventiva</h2>
+
+<p>O exame médico demissional não é uma mera burocracia de encerramento; é um <strong>instrumento de proteção bilateral</strong>. Previsto no <strong>Art. 168 da CLT</strong> e regulamentado pela <strong>NR-07 (PCMSO)</strong>, seu objetivo primordial é atestar o estado de saúde do trabalhador no momento do desligamento, comparando-o com o exame admissional e os exames periódicos, para verificar se a atividade laboral causou ou agravou alguma doença ocupacional.</p>
+
+<p><strong>Doutrina:</strong> A ausência do exame demissional (quando obrigatório) não anula a rescisão do contrato de trabalho, mas <strong>transfere ao empregador o ônus da prova</strong> de que o empregado não adquiriu nenhuma doença ocupacional durante o vínculo. Na prática forense, isso quase sempre resulta em condenação da empresa ao pagamento de indenizações por danos morais e materiais, além da obrigação de custear tratamento médico.</p>
+
+<hr>
+
+<h2>2. Regra de Dispensa: Os Prazos da NR-07</h2>
+
+<p>A NR-07 permite a dispensa do exame demissional apenas se o último exame ocupacional (periódico, de retorno ao trabalho ou de mudança de função) tiver sido realizado dentro de prazos específicos, que variam conforme o <strong>Grau de Risco (GR)</strong> da empresa e a sua natureza:</p>
+
+<ul>
+    <li><strong>135 dias:</strong> Para empresas de Grau de Risco 1 e 2.</li>
+    <li><strong>90 dias:</strong> Para empresas de Grau de Risco 3 e 4.</li>
+</ul>
+
+<blockquote>
+    <strong>Atenção ao ERP SaaS:</strong> O sistema deve cruzar automaticamente a <code>dtExmDem</code> (data do último exame) com a <code>dtDeslig</code> (data do desligamento) e o Grau de Risco do estabelecimento (cadastrado no eSocial S-1000 ou S-1005). Se a diferença for superior aos prazos acima, o sistema deve <strong>bloquear</strong> a finalização da rescisão até que o ASO demissional seja anexado.
+</blockquote>
+
+<hr>
+
+<h2>3. O ASO e o Fluxo de Decisão: "Apto" vs. "Inapto"</h2>
+
+<p>O resultado do exame é formalizado no <strong>Atestado de Saúde Ocupacional (ASO)</strong>, que deve conter, no mínimo: nome do trabalhador, número do CPF, procedimentos médicos realizados, definição de apto ou inapto, data e assinatura do médico com seu CRM.</p>
+
+<h3>3.1 Resultado: APTO</h3>
+<p>O desligamento prossegue normalmente. O ASO deve ser arquivado e seus dados transpostos para o eSocial.</p>
+
+<h3>3.2 Resultado: INAPTO (Ponto Crítico de Compliance)</h3>
+<p>Se o médico do trabalho atestar "inaptidão" para o desligamento, isso geralmente indica a suspeita ou confirmação de <strong>doença ocupacional não estabilizada</strong>. </p>
+<ul>
+    <li><strong>Ação Imediata:</strong> O empregado <strong>não pode ser desligado</strong> neste momento. O contrato deve ser mantido (ou suspenso, se houver concessão de benefício previdenciário) até que a situação de saúde seja estabilizada ou até que haja uma definição pericial do INSS.</li>
+    <li><strong>Emissão de CAT:</strong> O médico do trabalho ou o SESMT deve emitir a <strong>CAT (Comunicação de Acidente de Trabalho)</strong> imediatamente, caracterizando a doença como ocupacional.</li>
+    <li><strong>Risco Jurídico:</strong> Prosseguir com a demissão de um empregado "inapto" no demissional configura ato ilícito, gerando direito à reintegração ou, no mínimo, indenização substitutiva robusta, além de danos morais.</li>
+</ul>
+
+<hr>
+
+<h2>4. Exames Proibidos e Discriminação (Lei 9.029/1995)</h2>
+
+<p>A legislação brasileira veda expressamente a exigência de atestados ou exames para fins discriminatórios. O ERP e os protocolos de RH devem proibir categoricamente a solicitação de:</p>
+<ul>
+    <li>Teste de HIV;</li>
+    <li>Teste de gravidez ou esterilidade;</li>
+    <li>Exames que não tenham relação direta com a atividade laboral e os riscos do PCMSO.</li>
+</ul>
+<p>A violação destas normas (Art. 373-A da CLT e Lei 9.029/1995) sujeita o empregador a multas administrativas e ações de danos morais coletivos e individuais.</p>
+
+<hr>
+
+<h2>5. Integração com o eSocial (v. S-1.3) e FGTS Digital</h2>
+
+<p>A parametrização correta no evento <strong>S-2299 (Desligamento)</strong> é obrigatória e fiscalizada automaticamente.</p>
+
+<h3>5.1 Grupo <code>infoDeslig</code> no S-2299</h3>
+<p>O leiaute do eSocial exige o preenchimento dos campos relacionados ao exame médico ocupacional demissional:</p>
+<ul>
+    <li><strong><code>dtExmDem</code>:</strong> Data da realização do exame médico demissional. (Obrigatório, salvo nas hipóteses de dispensa previstas na NR-07, mas a boa prática e a maioria dos validadores do eSocial recomendam o preenchimento ou a justificativa clara da dispensa).</li>
+    <li><strong><code>resExmDem</code>:</strong> Resultado do exame demissional. Valores válidos: <strong>1 - Apto</strong> ou <strong>2 - Inapto</strong>.</li>
+</ul>
+
+<blockquote>
+    <strong>Alerta de Compliance (eSocial):</strong> Se o campo <code>resExmDem</code> for preenchido com "2 - Inapto", o sistema do eSocial pode gerar alertas ou exigir a posterior regularização (como o envio de CAT ou justificativa de estabilidade). O ERP deve tratar esse dado como um "semáforo vermelho" para o processamento da rescisão.
+</blockquote>
+
+<hr>
+
+<h2>6. Impactos Contábeis (CPC 25) e Custos</h2>
+
+<ul>
+    <li><strong>Custo do Exame:</strong> É de responsabilidade integral do empregador, incluindo eventuais custos de deslocamento do empregado até a clínica. Deve ser lançado como despesa operacional (Despesas com Medicina e Segurança do Trabalho).</li>
+    <li><strong>Provisão para Passivos (CPC 25):</strong> Se o exame demissional revelar uma patologia ocupacional, o Contador Sênior deve avaliar a probabilidade de perda e constituir <strong>Provisão para Passivos Trabalhistas e Previdenciários</strong>, considerando possíveis indenizações, custeio de tratamento e estabilidade provisória de 12 meses (Art. 118 da Lei 8.213/91).</li>
+</ul>
+
+<hr>
+
+<h2>7. Checklist de Validação para o Motor do ERP SaaS</h2>
+
+<p>Para que o seu sistema ofereça um diferencial competitivo e blindagem jurídica, o módulo de Rescisão e SST deve implementar as seguintes travas automáticas:</p>
+
+<ol>
+    <li><strong>Calculadora de Prazo de Dispensa:</strong> Ao iniciar uma rescisão, o sistema deve buscar a data do último exame ocupacional do funcionário. Se (Data do Desligamento - Data do Último Exame) > 135 dias (GR 1/2) ou > 90 dias (GR 3/4), o sistema deve <strong>exigir o upload do ASO Demissional</strong> antes de permitir o cálculo das verbas.</li>
+    <li><strong>Trava de Inaptidão:</strong> Se o campo "Resultado do Exame Demissional" for preenchido como <strong>"Inapto"</strong>, o ERP deve <strong>bloquear imediatamente</strong> a geração do evento S-2299 e o cálculo da rescisão, emitindo um alerta crítico: "ATENÇÃO: Empregado inapto no exame demissional. Risco de doença ocupacional. O desligamento deve ser suspenso. Acione o SESMT e o Jurídico. Emissão de CAT pode ser necessária."</li>
+    <li><strong>Validação de Campos do eSocial:</strong> Garantir que os campos <code>dtExmDem</code> e <code>resExmDem</code> sejam mapeados corretamente para o grupo <code>infoDeslig</code> do evento S-2299, evitando rejeição na Receita Federal.</li>
+    <li><strong>Checklist de Custos:</strong> Incluir uma linha de "Despesas com Exame Demissional" no centro de custo da rescisão, garantindo que o contador visualize o impacto total do desligamento.</li>
+</ol>
+
+<hr>
+
+<h2>8. Considerações Finais</h2>
+
+<p>O exame médico demissional é a última linha de defesa da empresa contra passivos trabalhistas de longo prazo relacionados à saúde ocupacional. Tratá-lo como uma mera formalidade é um erro estratégico grave. Ao incorporar as regras da NR-07, as validações do eSocial S-2299 e as travas de compliance para casos de inaptidão, o seu ERP SaaS deixará de ser um simples processador de folha e se tornará uma ferramenta indispensável de <strong>governança corporativa, mitigação de riscos e inteligência contábil</strong> para os escritórios de contabilidade.</p>
+
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,1189 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'retencoes/obrigacoes/base.html' %}
+{% load static %} <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+	<h2>
+		6.5 Evento R-4020 &ndash; Pagamentos/Cr&eacute;ditos a Benefici&aacute;rio Pessoa Jur&iacute;dica</h2>
+	<p>
+		O evento <strong>R-4020 &ndash; Pagamentos/Cr&eacute;ditos a benefici&aacute;rio pessoa jur&iacute;dica</strong>
+		integra a <strong>S&eacute;rie R-4000</strong> da <strong>Escritura&ccedil;&atilde;o Fiscal Digital de
+			Reten&ccedil;&otilde;es e Outras Informa&ccedil;&otilde;es Fiscais (EFD-Reinf)</strong>, institu&iacute;da
+		para escriturar as reten&ccedil;&otilde;es na fonte de tributos federais que n&atilde;o decorrem de
+		rela&ccedil;&otilde;es de trabalho vinculadas ao eSocial. Por meio dele, a fonte pagadora declara os valores
+		pagos, creditados, entregues, empregados ou remetidos a benefici&aacute;rio pessoa jur&iacute;dica &mdash;
+		abrangendo inclusive as hip&oacute;teses em que a legisla&ccedil;&atilde;o prev&ecirc; n&atilde;o
+		reten&ccedil;&atilde;o ou dispensa de imposto de renda &mdash; com o duplo prop&oacute;sito de alimentar a
+		<strong>DCTFWeb</strong> para constitui&ccedil;&atilde;o e recolhimento dos d&eacute;bitos apurados e fornecer
+		dados estruturados aos cruzamentos de malha fiscal da Receita Federal do Brasil.</p>
+	<p>
+		Do ponto de vista do direito tribut&aacute;rio material e procedimental, o R-4020 materializa o dever
+		instrumental previsto no art. 113, &sect; 2&ordm;, do C&oacute;digo Tribut&aacute;rio Nacional: mesmo quando o
+		imposto n&atilde;o &eacute; retido ou quando o valor retido &eacute; dispensado ou inferior ao piso legal de
+		recolhimento, a obriga&ccedil;&atilde;o de informar subsiste integralmente no per&iacute;odo de ocorr&ecirc;ncia
+		do fato gerador.</p>
+	<h3>
+		6.5.1 Obrigatoriedade, Fato Gerador, Prazos e Pr&eacute;-Requisitos T&eacute;cnicos</h3>
+	<p>
+		A correta transmiss&atilde;o do evento R-4020 exige o dom&iacute;nio das regras de sujei&ccedil;&atilde;o
+		passiva instrumental, do momento de ocorr&ecirc;ncia do fato gerador e das depend&ecirc;ncias sist&ecirc;micas
+		dentro do ambiente da EFD-Reinf.</p>
+	<ul>
+		<li>
+			<strong>Sujeitos Obrigados:</strong> Pessoas f&iacute;sicas e pessoas jur&iacute;dicas (de direito privado
+			ou integrantes da Administra&ccedil;&atilde;o P&uacute;blica) que atuem como fontes pagadoras de rendimentos
+			a benefici&aacute;rios pessoas jur&iacute;dicas nos termos da legisla&ccedil;&atilde;o tribut&aacute;ria
+			vigente.
+		</li>
+		<li>
+			<strong>Fato Gerador e Regime de Escritura&ccedil;&atilde;o:</strong> A escritura&ccedil;&atilde;o da
+			S&eacute;rie R-4000 &eacute; mensal, vinculada &agrave; data do pagamento ou cr&eacute;dito (ou da entrega,
+			emprego ou remessa, conforme a natureza do rendimento), observando-se as regras espec&iacute;ficas de cada
+			tributo (por exemplo, o regime de caixa para o recolhimento de contribui&ccedil;&otilde;es como CSRF e a
+			regra de pagamento ou cr&eacute;dito, o que ocorrer primeiro, para o IRRF).
+		</li>
+		<li>
+			<strong>Prazo de Transmiss&atilde;o e Fechamento:</strong> O envio deve ocorrer at&eacute; o <strong>dia 15
+				do m&ecirc;s subsequente</strong> ao m&ecirc;s de refer&ecirc;ncia (antecipado para o dia &uacute;til
+			imediatamente anterior quando n&atilde;o houver expediente banc&aacute;rio) ou antes do fechamento do
+			movimento peri&oacute;dico da S&eacute;rie R-4000 por meio do evento <strong>R-4099</strong>, o que ocorrer
+			primeiro.
+		</li>
+		<li>
+			<strong>Pr&eacute;-Requisitos Cadastrais e Processuais:</strong> Exige a transmiss&atilde;o pr&eacute;via do
+			evento <strong>R-1000</strong> (<em>Informa&ccedil;&otilde;es do contribuinte</em>); do evento
+			<strong>R-1050</strong> (<em>Tabela de entidades ligadas</em>), quando o rendimento decorrer de Sociedade em
+			Conta de Participa&ccedil;&atilde;o &ndash; SCP na condi&ccedil;&atilde;o de s&oacute;cio ostensivo ou de
+			fundo/clube de investimento administrado pelo declarante; e do evento <strong>R-1070</strong> (<em>Tabela de
+				processos administrativos/judiciais</em>), quando houver processo que afete a reten&ccedil;&atilde;o ou
+			a n&atilde;o reten&ccedil;&atilde;o.
+		</li>
+		<li>
+			<strong>Independ&ecirc;ncia em Rela&ccedil;&atilde;o &agrave; S&eacute;rie R-2000:</strong> O R-4020 opera
+			de forma aut&ocirc;noma em rela&ccedil;&atilde;o aos eventos previdenci&aacute;rios da S&eacute;rie R-2000
+			(como o R-2010, referente &agrave; reten&ccedil;&atilde;o previdenci&aacute;ria sobre servi&ccedil;os
+			tomados), podendo uma mesma contrata&ccedil;&atilde;o de servi&ccedil;o gerar R-2010 na compet&ecirc;ncia de
+			emiss&atilde;o da nota fiscal e R-4020 no per&iacute;odo do pagamento ou cr&eacute;dito, cada qual com suas
+			pr&oacute;prias regras e prazos.
+		</li>
+		<li>
+			<strong>Aus&ecirc;ncia de Piso de Obrigatoriedade e Regra de R$ 10,00:</strong> N&atilde;o existe valor
+			m&iacute;nimo que dispense a presta&ccedil;&atilde;o da informa&ccedil;&atilde;o do rendimento/base no
+			m&ecirc;s do fato gerador; quando a reten&ccedil;&atilde;o &eacute; dispensada ou o valor apurado &eacute;
+			inferior a R$ 10,00 conforme a legisla&ccedil;&atilde;o, o rendimento &eacute; declarado e o campo
+			correspondente &agrave; reten&ccedil;&atilde;o permanece sem preenchimento.
+		</li>
+	</ul>
+	<h3>
+		6.5.2. Estrutura de Grupos da Tabela 01 (Natureza de Rendimentos) e C&oacute;digos de Receita</h3>
+	<p>
+		O n&uacute;cleo classificat&oacute;rio do evento R-4020 &eacute; o <strong>C&oacute;digo da Natureza do
+			Rendimento</strong>, extra&iacute;do da <strong>Tabela 01</strong> do Anexo I dos leiautes da EFD-Reinf. A
+		escolha correta do c&oacute;digo define o tributo envolvido (IRPJ, CSLL, COFINS, PIS/PASEP ou
+		<em>Agregado</em>), a periodicidade de apura&ccedil;&atilde;o do tributo (di&aacute;ria, decendial, quinzenal ou
+		mensal), a indica&ccedil;&atilde;o de tributa&ccedil;&atilde;o no exterior (<code>S</code> ou <code>N</code>) e,
+		nos c&oacute;digos do grupo 17000, o indicador de classifica&ccedil;&atilde;o tribut&aacute;ria (como o
+		indicador 85) e o respectivo c&oacute;digo de receita.</p>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Faixa / Grupo na Tabela 01</th>
+				<th>
+					Naturezas de Rendimento Abrangidas</th>
+				<th>
+					Tributos e Periodicidades T&iacute;picas no R-4020</th>
+				<th>
+					Observa&ccedil;&otilde;es Operacionais e de Integra&ccedil;&atilde;o</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>11000</strong>
+				</td>
+				<td>
+					Rendimentos decorrentes de decis&otilde;es judiciais (Justi&ccedil;a do Trabalho, Justi&ccedil;a
+					Federal, Justi&ccedil;a dos Estados/DF e responsabilidade civil / juros e indeniza&ccedil;&otilde;es
+					por lucros cessantes).</td>
+				<td>
+					IRPJ (mensal no Brasil; di&aacute;rio quando tributado no exterior).</td>
+				<td>
+					Exige aten&ccedil;&atilde;o &agrave; distin&ccedil;&atilde;o entre rendimento tributado no
+					pa&iacute;s (<code>N</code>) e no exterior (<code>S</code>), com c&oacute;digos de receita
+					espec&iacute;ficos por esfera judicial.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>12000</strong>
+				</td>
+				<td>
+					Rendimentos de capital e aplica&ccedil;&otilde;es financeiras (Juros sobre o Capital Pr&oacute;prio
+					&ndash; JCP, renda fixa, m&uacute;tuos, fundos de investimento, swap, <em>day trade</em>, mercados
+					futuros, deb&ecirc;ntures e demais rendimentos de capital).</td>
+				<td>
+					IRPJ (predominantemente decendial; mensal em casos espec&iacute;ficos como JCP com
+					distribui&ccedil;&atilde;o semestral de FII ou partes benefici&aacute;rias).</td>
+				<td>
+					Quando os benefici&aacute;rios de JCP n&atilde;o estiverem identificados no registro
+					cont&aacute;bil, aplica-se o tratamento pr&oacute;prio de benefici&aacute;rio n&atilde;o
+					identificado (evento R-4040 / c&oacute;digo espec&iacute;fico).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>13000</strong>
+				</td>
+				<td>
+					Rendimentos de direitos, royalties e loca&ccedil;&otilde;es/arrendamentos (aforamento,
+					loca&ccedil;&atilde;o/subloca&ccedil;&atilde;o, arrendamento, direito autoral, direito de imagem,
+					marcas/patentes, aliena&ccedil;&atilde;o de bens/direitos do ativo n&atilde;o circulante).</td>
+				<td>
+					IRPJ (predominantemente di&aacute;rio nos c&oacute;digos de
+					direitos/royalties/loca&ccedil;&atilde;o; mensal em hip&oacute;teses espec&iacute;ficas).</td>
+				<td>
+					Abrange inclusive juros de mora e compensa&ccedil;&otilde;es por atraso no pagamento de royalties ou
+					aliena&ccedil;&atilde;o a prazo de direitos.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>14000</strong>
+				</td>
+				<td>
+					Pr&ecirc;mios, benef&iacute;cios l&iacute;quidos de t&iacute;tulos de capitaliza&ccedil;&atilde;o e
+					multas/indeniza&ccedil;&otilde;es por rescis&atilde;o contratual.</td>
+				<td>
+					IRPJ (decendial no Brasil; di&aacute;rio no exterior).</td>
+				<td>
+					Diferencia pr&ecirc;mios em bens/servi&ccedil;os e em dinheiro, bem como sorteios/concursos e
+					bingos.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>15000</strong>
+				</td>
+				<td>
+					Servi&ccedil;os profissionais e servi&ccedil;os em geral prestados por PJ no pa&iacute;s (advocacia,
+					consultoria, contabilidade, engenharia, medicina, programa&ccedil;&atilde;o, limpeza,
+					conserva&ccedil;&atilde;o, vigil&acirc;ncia, loca&ccedil;&atilde;o de m&atilde;o de obra, assessoria
+					credit&iacute;cia/gest&atilde;o, cooperativas/associa&ccedil;&otilde;es, autope&ccedil;as).</td>
+				<td>
+					IRPJ, CSLL, COFINS, PIS/PASEP e <em>Agregado</em> (mensal; quinzenal na aquisi&ccedil;&atilde;o de
+					autope&ccedil;as do c&oacute;digo 15048).</td>
+				<td>
+					Comiss&otilde;es e corretagens do Grupo 20 s&atilde;o escrituradas pelo contratante no R-4020 com o
+					mesmo c&oacute;digo do Grupo 20 e pelo prestador no R-4080 (autorreten&ccedil;&atilde;o).</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>16000</strong>
+				</td>
+				<td>
+					Rendimentos pagos ou creditados com tributa&ccedil;&atilde;o no exterior (servi&ccedil;os
+					t&eacute;cnicos/assist&ecirc;ncia t&eacute;cnica/administrativa, juros e comiss&otilde;es,
+					transporte a&eacute;reo/mar&iacute;timo, explora&ccedil;&atilde;o de obras audiovisuais e demais
+					rendimentos).</td>
+				<td>
+					IRPJ (di&aacute;rio).</td>
+				<td>
+					Utilizado para opera&ccedil;&otilde;es classificadas como tributa&ccedil;&atilde;o no exterior
+					(<code>S</code>) nas naturezas elencadas nesse grupo.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>17000</strong>
+				</td>
+				<td>
+					Fornecimento de bens, utilidades e servi&ccedil;os vinculados ao regime de reten&ccedil;&atilde;o de
+					&oacute;rg&atilde;os p&uacute;blicos (IN RFB n&ordm; 1.234/2012 &ndash; alimenta&ccedil;&atilde;o,
+					energia el&eacute;trica, servi&ccedil;os com materiais, constru&ccedil;&atilde;o civil,
+					servi&ccedil;os hospitalares, transporte, combust&iacute;veis, planos de sa&uacute;de, cooperativas,
+					propaganda e publicidade).</td>
+				<td>
+					IRPJ, CSLL, COFINS, PIS/PASEP e <em>Agregado</em> (mensal).</td>
+				<td>
+					Apresenta desdobramento por indicador de classifica&ccedil;&atilde;o tribut&aacute;ria (ex.:
+					indicador 85 &ndash; <code>Sim</code> ou <code>N&atilde;o</code>) e c&oacute;digos de receita
+					conforme o enquadramento legal.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>18000</strong>
+				</td>
+				<td>
+					Opera&ccedil;&otilde;es regidas pelo art. 33 da Lei n&ordm; 10.833/2003 e pela IN SRF n&ordm;
+					475/2004 (fornecimento de bens, presta&ccedil;&atilde;o de servi&ccedil;os em geral, cooperativas e
+					atos cooperativos, aquisi&ccedil;&atilde;o de im&oacute;vel do ativo permanente).</td>
+				<td>
+					CSLL, COFINS, PIS/PASEP e <em>Agregado</em> (mensal).</td>
+				<td>
+					Aplica-se &agrave;s hip&oacute;teses espec&iacute;ficas de reten&ccedil;&atilde;o das
+					contribui&ccedil;&otilde;es disciplinadas na norma referenciada.</td>
+			</tr>
+		</tbody>
+	</table>
+	<p>
+		&nbsp;</p>
+	<h3>
+		6.5.3 Fluxo Operacional e Integra&ccedil;&atilde;o do R-4020 com a S&eacute;rie R-4000 e a DCTFWeb</h3>
+	<p>
+		O evento R-4020 n&atilde;o produz efeitos de apura&ccedil;&atilde;o isolados: ele comp&otilde;e o conjunto de
+		eventos peri&oacute;dicos da S&eacute;rie R-4000, cuja consolida&ccedil;&atilde;o para a DCTFWeb ocorre
+		exclusivamente no fechamento do per&iacute;odo de refer&ecirc;ncia.</p>
+	<div>
+		<pre class="textual-diagram">
+<code>
+                  FLUXO DE PROCESSAMENTO DO EVENTO R-4020 NA EFD-REINF E DCTFWEB
+
+
+  [1. PR&Eacute;-REQUISITOS CADASTRAIS E PROCESSUAIS]
+       R-1000 (Contribuinte) ---&gt; R-1050 (Entidades Ligadas, se SCP/Fundo)
+                             ---&gt; R-1070 (Processos Judiciais/Adm., se aplic&aacute;vel)
+                                        |
+                                        v
+  [2. EVENTO PERI&Oacute;DICO R-4020 (M&Ecirc;S DE REFER&Ecirc;NCIA)]
+       * Identifica&ccedil;&atilde;o do benefici&aacute;rio PJ e da Natureza do Rendimento (Tabela 01)
+       * Registro do pagamento / cr&eacute;dito / entrega / emprego / remessa
+       * Apura&ccedil;&atilde;o de IRPJ, CSLL, COFINS, PIS/PASEP ou Agregado (ou registro sem reten&ccedil;&atilde;o)
+                                        |
+                                        v
+  [3. FECHAMENTO DA S&Eacute;RIE R-4000 &mdash; EVENTO R-4099]
+       * Encerra o per&iacute;odo mensal (at&eacute; o dia 15 do m&ecirc;s seguinte ou antes do fechamento)
+       * Consolida os eventos peri&oacute;dicos da S&eacute;rie R-4000 (R-4010 a R-4080)
+       * Permite reabertura posterior caso haja necessidade de ajuste
+                                        |
+                                        v
+  [4. CONSOLIDA&Ccedil;&Atilde;O NA DCTFWEB]
+       * Recebe os dados consolidados do fechamento da S&eacute;rie R-4000
+       * Comp&otilde;e a confiss&atilde;o de d&iacute;vida e os d&eacute;bitos a recolher / cruzamentos fiscais
+====================================================================================================</code></pre>
+	</div>
+	<h3>
+		6.5.4 Intera&ccedil;&atilde;o com Outros Eventos da S&eacute;rie R-4000 e Pontos de Aten&ccedil;&atilde;o</h3>
+	<ul>
+		<li>
+			<strong>Rela&ccedil;&atilde;o com o R-4080 (Autorreten&ccedil;&atilde;o):</strong> Nas hip&oacute;teses de
+			autorreten&ccedil;&atilde;o previstas na legisla&ccedil;&atilde;o (como comiss&otilde;es e corretagens
+			sujeitas aos c&oacute;digos do Grupo 20 da Tabela 01), o prestador informa a reten&ccedil;&atilde;o no
+			<strong>R-4080</strong>, enquanto o tomador/contratante informa a opera&ccedil;&atilde;o no
+			<strong>R-4020</strong> utilizando os mesmos c&oacute;digos do Grupo 20, sem que os valores de
+			reten&ccedil;&atilde;o sejam cobrados do contratante.
+		</li>
+		<li>
+			<strong>Rela&ccedil;&atilde;o com o R-4040 (Benefici&aacute;rio N&atilde;o Identificado):</strong> Quando
+			h&aacute; entrega de recursos sem comprova&ccedil;&atilde;o da opera&ccedil;&atilde;o ou de sua causa,
+			remunera&ccedil;&atilde;o indireta sem identifica&ccedil;&atilde;o de benefici&aacute;rio ou
+			situa&ccedil;&otilde;es espec&iacute;ficas de JCP sem benefici&aacute;rio identificado, o enquadramento
+			desloca-se para o <strong>R-4040</strong> (ou para a natureza espec&iacute;fica aplic&aacute;vel), evitando
+			a mistura de opera&ccedil;&otilde;es sem identifica&ccedil;&atilde;o com pagamentos regulares a
+			benefici&aacute;rio PJ identificado no R-4020.
+		</li>
+		<li>
+			<strong>Coer&ecirc;ncia entre Natureza do Rendimento, Tributa&ccedil;&atilde;o no Exterior e C&oacute;digo
+				de Receita:</strong> Como uma mesma natureza de rendimento pode apresentar linhas distintas conforme
+			seja tributada no pa&iacute;s ou no exterior, ou conforme o tributo e indicador aplic&aacute;vel, a
+			parametriza&ccedil;&atilde;o do sistema emissor deve amarrar conjuntamente o c&oacute;digo da Tabela 01, o
+			indicativo de tributa&ccedil;&atilde;o no exterior e o c&oacute;digo de receita correspondente.
+		</li>
+	</ul>
+	<h3>
+		6.5.5 Despesa gerais</h3>
+	<h3>
+		Despesa 1: Link de Acesso S&iacute;ncrono Dedicado &agrave; Internet (Servi&ccedil;os de
+		Telecomunica&ccedil;&otilde;es)</h3>
+	<ul>
+		<li>
+			<strong>Natureza Jur&iacute;dica e Base Legal:</strong> O provimento de link de acesso s&iacute;ncrono
+			dedicado &agrave; internet enquadra-se nos servi&ccedil;os de
+			telecomunica&ccedil;&otilde;es/comunica&ccedil;&atilde;o de dados (art. 60 da Lei n&ordm; 9.472/1997),
+			sujeitando-se &agrave; reten&ccedil;&atilde;o na fonte prevista no art. 64 da Lei n&ordm; 9.430/1996 e no
+			Anexo I da <strong>IN RFB n&ordm; 1.234/2012</strong> (linha <em>&quot;Demais servi&ccedil;os&quot;</em>).
+		</li>
+		<li>
+			<strong>Natureza de Rendimento (Tabela 01 &mdash; EFD-Reinf):</strong> <strong>17099</strong> &mdash;
+			<em>Demais servi&ccedil;os</em>.
+		</li>
+		<li>
+			<strong>Al&iacute;quota Global e C&oacute;digo DARF:</strong> Aplica-se o percentual agregado de
+			<strong>9,45%</strong> (IRPJ 4,80% + CSLL 1,00% + COFINS 3,00% + PIS/Pasep 0,65%), recolhido sob o
+			<strong>C&oacute;digo DARF 6190</strong> (especifica&ccedil;&atilde;o completa: <code>619005</code> ou
+			<code>619006</code>, conforme indicador de classifica&ccedil;&atilde;o tribut&aacute;ria da entidade na
+			EFD-Reinf).
+		</li>
+	</ul>
+	<h3>
+		Ficha de Lan&ccedil;amento Cont&aacute;bil e Fiscal Consolidada &mdash; Link Dedicado &agrave; Internet</h3>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Campo / Par&acirc;metro</th>
+				<th>
+					Especifica&ccedil;&atilde;o T&eacute;cnica e Fiscal</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>RENDIMENTO</strong>
+				</td>
+				<td>
+					Link de Acesso, S&iacute;ncrono, Dedicado &agrave; Internet (Servi&ccedil;os de
+					Telecomunica&ccedil;&otilde;es / Comunica&ccedil;&atilde;o de Dados)</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>HIST&Oacute;RICO</strong>
+				</td>
+				<td>
+					Pagamento de mensalidade referente ao provimento de link de acesso dedicado e s&iacute;ncrono
+					&agrave; internet para unidade operacional, conforme fatura/nota fiscal de
+					telecomunica&ccedil;&otilde;es.</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>FAVORECIDO / PRESTADOR</strong>
+				</td>
+				<td>
+					INFRAMERICA EST. CONC. DO AEROP. DE BRAS&Iacute;LIA S/A</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>ESCRITURA&Ccedil;&Atilde;O DIGITAL</strong>
+				</td>
+				<td>
+					<strong>EFD-Reinf</strong> (Evento R-4020) &rarr; Integra&ccedil;&atilde;o autom&aacute;tica com
+					<strong>DCTFWeb</strong>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>NATUREZA DE RENDIMENTO</strong>
+				</td>
+				<td>
+					<strong>17099</strong> - Demais servi&ccedil;os
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>C&Oacute;DIGO DE RECEITA DARF</strong>
+				</td>
+				<td>
+					<strong>6190</strong> (<code>619005</code> / <code>619006</code> &mdash; IRPJ 4,80% + CSLL 1,00% +
+					COFINS 3,00% + PIS/Pasep 0,65%)
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>VALOR TOTAL DA DESPESA (BRUTO)</strong>
+				</td>
+				<td>
+					<strong>R$ 2.070,83</strong>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>BASE DE C&Aacute;LCULO DA RETEN&Ccedil;&Atilde;O</strong>
+				</td>
+				<td>
+					<strong>R$ 2.070,83</strong>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>RETEN&Ccedil;&Atilde;O FEDERAL (9,45% &mdash; DARF 6190)</strong>
+				</td>
+				<td>
+					<strong>R$ 195,69</strong> (<code>R$ 2.070,83 &times; 9,45%</code>: IRPJ R$ 99,40 + CSLL R$ 20,71 +
+					COFINS R$ 62,12 + PIS R$ 13,46)
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>VALOR L&Iacute;QUIDO DA DESPESA</strong>
+				</td>
+				<td>
+					<strong>R$ 1.875,14</strong> (<code>R$ 2.070,83 - R$ 195,69</code>)
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>
+		Despesa 2: Fornecimento de Energia El&eacute;trica (Rateio / Refaturamento em Concession&aacute;ria
+		Aeroportu&aacute;ria)</h3>
+	<h4>
+		&nbsp;Enquadramento Normativo, Segrega&ccedil;&atilde;o da Base de C&aacute;lculo e C&oacute;digo DARF</h4>
+	<ul>
+		<li>
+			<strong>Natureza Jur&iacute;dica e Base Legal:</strong> O fornecimento de energia el&eacute;trica (inclusive
+			quando faturado ou rateado por concession&aacute;ria administradora de terminal aeroportu&aacute;rio com
+			base na fatura da distribuidora Neoenergia Distribui&ccedil;&atilde;o Bras&iacute;lia) sujeita-se &agrave;
+			reten&ccedil;&atilde;o espec&iacute;fica prevista no Anexo I da <strong>IN RFB n&ordm; 1.234/2012</strong>
+			(linha <em>&quot;Energia el&eacute;trica&quot;</em>) e no art. 17 da mesma Instru&ccedil;&atilde;o
+			Normativa.
+		</li>
+		<li>
+			<strong>Natureza de Rendimento (Tabela 01 &mdash; EFD-Reinf):</strong> <strong>17002</strong> &mdash;
+			<em>Energia el&eacute;trica</em>.
+		</li>
+		<li>
+			<strong>Al&iacute;quota Global e C&oacute;digo DARF:</strong> Aplica-se o percentual agregado de
+			<strong>5,85%</strong> (IRPJ 1,20% + CSLL 1,00% + COFINS 3,00% + PIS/Pasep 0,65%), recolhido sob o
+			<strong>C&oacute;digo DARF 6147</strong> (especifica&ccedil;&atilde;o completa: <code>614705</code> ou
+			<code>614706</code>).
+		</li>
+		<li>
+			<strong>Segrega&ccedil;&atilde;o de Valores N&atilde;o Tribut&aacute;veis na Fatura (Art. 17 da IN RFB
+				n&ordm; 1.234/2012):</strong> Na apura&ccedil;&atilde;o da base de c&aacute;lculo da
+			reten&ccedil;&atilde;o sobre energia el&eacute;trica, <strong>excluem-se</strong> os valores cobrados a
+			t&iacute;tulo de <em>Contribui&ccedil;&atilde;o para Custeio do Servi&ccedil;o de Ilumina&ccedil;&atilde;o
+				P&uacute;blica (COSIP/CIP)</em> e eventuais multas ou encargos morat&oacute;rios de terceiros que
+			n&atilde;o comp&otilde;em a receita operacional do fornecimento de energia
+			(<code>R$ 384,73 - R$ 356,26 = R$ 28,47</code> de parcela n&atilde;o tribut&aacute;vel/COSIP). Assim, o
+			percentual de 5,85% incide exclusivamente sobre a base de c&aacute;lculo efetiva do fornecimento de energia
+			(<strong>R$ 356,26</strong>).
+		</li>
+	</ul>
+	<h3>
+		Mem&oacute;ria de C&aacute;lculo Detalhada &mdash; Energia El&eacute;trica</h3>
+	<pre class="textual-diagram">
+<code>1. Composi&ccedil;&atilde;o da Fatura / Rateio de Energia El&eacute;trica (Neoenergia / Inframerica):
+   - Valor Total da Despesa (Fatura Total)        = R$ 384,73
+   - (-) Parcela N&atilde;o Tribut&aacute;vel (COSIP / Encargos) = R$  28,47
+   - (=) Base de C&aacute;lculo Tribut&aacute;vel (Energia)      = R$ 356,26
+
+2. Apura&ccedil;&atilde;o das Reten&ccedil;&otilde;es (C&oacute;digo DARF 6147 &mdash; Al&iacute;quota Global 5,85%):
+   - IRPJ (1,20%)      = R$ 356,26 &times; 1,20% = R$  4,28
+   - CSLL (1,00%)      = R$ 356,26 &times; 1,00% = R$  3,56
+   - COFINS (3,00%)    = R$ 356,26 &times; 3,00% = R$ 10,69
+   - PIS/Pasep (0,65%) = R$ 356,26 &times; 0,65% = R$  2,31
+   - Total Retido      = R$ 356,26 &times; 5,85% = R$ 20,84
+
+3. Liquida&ccedil;&atilde;o Financeira:
+   - Valor L&iacute;quido a Pagar = R$ 384,73 (Valor Total) - R$ 20,84 (Reten&ccedil;&atilde;o) = R$ 363,89</code></pre>
+	<h3>
+		Ficha de Lan&ccedil;amento Cont&aacute;bil e Fiscal Consolidada &mdash; Energia El&eacute;trica</h3>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Campo / Par&acirc;metro</th>
+				<th>
+					Especifica&ccedil;&atilde;o T&eacute;cnica e Fiscal</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>RENDIMENTO</strong>
+				</td>
+				<td>
+					Fornecimento de Energia El&eacute;trica (Rateio de consumo &mdash; Concession&aacute;ria Neoenergia
+					Distribui&ccedil;&atilde;o Bras&iacute;lia)</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>HIST&Oacute;RICO</strong>
+				</td>
+				<td>
+					Pagamento de fatura/rateio de consumo de energia el&eacute;trica (Neoenergia
+					Distribui&ccedil;&atilde;o Bras&iacute;lia) nas instala&ccedil;&otilde;es do Aeroporto Internacional
+					de Bras&iacute;lia, com segrega&ccedil;&atilde;o de COSIP/encargos n&atilde;o tribut&aacute;veis.
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>FAVORECIDO / CONCESSION&Aacute;RIA</strong>
+				</td>
+				<td>
+					INFRAMERICA EST. CONC. DO AEROP. DE BRAS&Iacute;LIA S/A <em>(Refaturamento/Rateio Neoenergia
+						Distribui&ccedil;&atilde;o Bras&iacute;lia)</em></td>
+			</tr>
+			<tr>
+				<td>
+					<strong>ESCRITURA&Ccedil;&Atilde;O DIGITAL</strong>
+				</td>
+				<td>
+					<strong>EFD-Reinf</strong> (Evento R-4020) &rarr; Integra&ccedil;&atilde;o autom&aacute;tica com
+					<strong>DCTFWeb</strong>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>NATUREZA DE RENDIMENTO</strong>
+				</td>
+				<td>
+					<strong>17002</strong> - Energia el&eacute;trica
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>C&Oacute;DIGO DE RECEITA DARF</strong>
+				</td>
+				<td>
+					<strong>6147</strong> (<code>614705</code> / <code>614706</code> &mdash; IRPJ 1,20% + CSLL 1,00% +
+					COFINS 3,00% + PIS/Pasep 0,65%)
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>VALOR TOTAL DA DESPESA</strong>
+				</td>
+				<td>
+					<strong>R$ 384,73</strong>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>PARCELA N&Atilde;O TRIBUT&Aacute;VEL (COSIP / OUTROS)</strong>
+				</td>
+				<td>
+					<strong>R$ 28,47</strong> (Exclu&iacute;da da base de c&aacute;lculo nos termos do art. 17 da IN RFB
+					n&ordm; 1.234/2012)
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>BASE DE C&Aacute;LCULO DA RETEN&Ccedil;&Atilde;O (BRUTO TRIBUT&Aacute;VEL)</strong>
+				</td>
+				<td>
+					<strong>R$ 356,26</strong>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>RETEN&Ccedil;&Atilde;O FEDERAL (5,85% &mdash; DARF 6147)</strong>
+				</td>
+				<td>
+					<strong>R$ 20,84</strong> (<code>R$ 356,26 &times; 5,85%</code>)
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>VALOR L&Iacute;QUIDO DA DESPESA</strong>
+				</td>
+				<td>
+					<strong>R$ 363,89</strong> (<code>R$ 384,73 - R$ 20,84</code>)
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>
+		Quadro S&iacute;ntese de Consolida&ccedil;&atilde;o &mdash; EFD-Reinf (Evento R-4020) e DCTFWeb</h3>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Despesa / Objeto</th>
+				<th>
+					Favorecido (CNPJ)</th>
+				<th>
+					Natureza de Rendimento</th>
+				<th>
+					Valor Total (R$)</th>
+				<th>
+					Base Tribut&aacute;vel (R$)</th>
+				<th>
+					Al&iacute;quota</th>
+				<th>
+					C&oacute;digo DARF</th>
+				<th>
+					Valor Retido (R$)</th>
+				<th>
+					Valor L&iacute;quido (R$)</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>Link de Acesso Dedicado &agrave; Internet</strong>
+				</td>
+				<td>
+					INFRAMERICA EST. CONC. DO AEROP. DE BRAS&Iacute;LIA S/A</td>
+				<td>
+					<strong>17099</strong> - Demais servi&ccedil;os
+				</td>
+				<td>
+					2.070,83</td>
+				<td>
+					2.070,83</td>
+				<td>
+					9,45%</td>
+				<td>
+					<strong>6190</strong>
+				</td>
+				<td>
+					195,69</td>
+				<td>
+					1.875,14</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Fornecimento de Energia El&eacute;trica (Neoenergia)</strong>
+				</td>
+				<td>
+					INFRAMERICA EST. CONC. DO AEROP. DE BRAS&Iacute;LIA S/A</td>
+				<td>
+					<strong>17002</strong> - Energia el&eacute;trica
+				</td>
+				<td>
+					384,73</td>
+				<td>
+					356,26</td>
+				<td>
+					5,85%</td>
+				<td>
+					<strong>6147</strong>
+				</td>
+				<td>
+					20,84</td>
+				<td>
+					363,89</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>TOTAIS CONSOLIDADOS</strong>
+				</td>
+				<td>
+					<strong>Mesmo CNPJ (Consolida&ccedil;&atilde;o Mensal R-4020)</strong>
+				</td>
+				<td>
+					<strong>Grupo 17 (17099 + 17002)</strong>
+				</td>
+				<td>
+					<strong>2.455,56</strong>
+				</td>
+				<td>
+					<strong>2.427,09</strong>
+				</td>
+				<td>
+					&mdash;</td>
+				<td>
+					<strong>6190 / 6147</strong>
+				</td>
+				<td>
+					<strong>216,53</strong>
+				</td>
+				<td>
+					<strong>2.239,03</strong>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<p>
+		&nbsp;</p>
+	<h3>
+		6.5.6 Execu&ccedil;&atilde;o Or&ccedil;ament&aacute;ria (CASP) x Escritura&ccedil;&atilde;o Fiscal (EFD-Reinf):
+		Segrega&ccedil;&atilde;o de Favorecidos em Subcontrata&ccedil;&otilde;es</h3>
+	<p>
+		Na Contabilidade Aplicada ao Setor P&uacute;blico (<strong>CASP</strong>) &mdash; regime adotado pelos Conselhos
+		de Fiscaliza&ccedil;&atilde;o Profissional (autarquias federais <em>sui generis</em>) &mdash;, a
+		execu&ccedil;&atilde;o da despesa p&uacute;blica percorre os est&aacute;gios previstos na Lei n&ordm;
+		4.320/1964: <strong>Empenho</strong>, <strong>Liquida&ccedil;&atilde;o</strong> e <strong>Pagamento</strong>.
+		Sob a &oacute;tica or&ccedil;ament&aacute;ria e financeira, o credor da ordem banc&aacute;ria &eacute; o
+		<strong>Favorecido do Empenho</strong> (a contratada principal com a qual o Conselho mant&eacute;m
+		v&iacute;nculo contratual direto).</p>
+	<p>
+		Contudo, sob a &oacute;tica tribut&aacute;ria da <strong>EFD-Reinf (Evento R-4020 &mdash;
+			Pagamentos/Cr&eacute;ditos a Benefici&aacute;rio Pessoa Jur&iacute;dica)</strong> e da <strong>IN RFB
+			n&ordm; 1.234/2012</strong>, quando o objeto contratado envolve <strong>intermedia&ccedil;&atilde;o ou
+			subcontrata&ccedil;&atilde;o</strong> (como ocorre nos contratos de <em>Propaganda e Publicidade</em> e de
+		<em>Agenciamento de Viagens e Turismo</em>), um &uacute;nico pagamento or&ccedil;ament&aacute;rio desdobra-se em
+		<strong>m&uacute;ltiplos benefici&aacute;rios fiscais</strong>. Nesses casos, o &oacute;rg&atilde;o pagador deve
+		segregar na EFD-Reinf os valores pertencentes &agrave; contratada principal (comiss&atilde;o/honor&aacute;rios)
+		daqueles pertencentes aos prestadores subcontratados (ve&iacute;culos de comunica&ccedil;&atilde;o, companhias
+		a&eacute;reas, concession&aacute;rias aeroportu&aacute;rias, hot&eacute;is), aplicando a natureza de rendimento,
+		o c&oacute;digo DARF e as isen&ccedil;&otilde;es espec&iacute;ficas de cada CNPJ.</p>
+	<h3>
+		Caso 1: Servi&ccedil;os de Propaganda e Publicidade (Art. 16 da IN RFB n&ordm; 1.234/2012)</h3>
+	<h3>
+		Dados da Execu&ccedil;&atilde;o Or&ccedil;ament&aacute;ria (CASP)</h3>
+	<ul>
+		<li>
+			<strong>Empenho N&ordm;:</strong> 702
+		</li>
+		<li>
+			<strong>Elemento de Despesa:</strong> <code>6.2.2.1.1.33.90.33.001</code> &mdash; Despesa de Propaganda e
+			Publicidade
+		</li>
+		<li>
+			<strong>Liquida&ccedil;&atilde;o N&ordm;:</strong> 3493 | <strong>Pagamento N&ordm;:</strong> 8695
+		</li>
+		<li>
+			<strong>Favorecido Or&ccedil;ament&aacute;rio (Credor do Empenho e da Ordem Banc&aacute;ria):</strong>
+			AG&Ecirc;NCIA YX COMUNICA&Ccedil;&Atilde;O E MARKETING LTDA
+		</li>
+		<li>
+			<strong>Valor Total da Despesa Empenhada, Liquidada e Paga:</strong> <strong>R$ 10.000,00</strong>
+		</li>
+	</ul>
+	<h4>
+		Enquadramento Tribut&aacute;rio na EFD-Reinf e Reten&ccedil;&otilde;es na Fonte</h4>
+	<ul>
+		<li>
+			<strong>Regra de Segrega&ccedil;&atilde;o (Art. 16 e &sect; 4&ordm; da IN RFB n&ordm; 1.234/2012):</strong>
+			Nos pagamentos pela presta&ccedil;&atilde;o de servi&ccedil;os de propaganda e publicidade, a
+			reten&ccedil;&atilde;o &eacute; efetuada isoladamente em rela&ccedil;&atilde;o &agrave; parcela que remunera
+			a <strong>ag&ecirc;ncia de propaganda</strong> e &agrave;s parcelas que remuneram os <strong>ve&iacute;culos
+				de comunica&ccedil;&atilde;o ou fornecedores subcontratados</strong>, mediante a
+			apresenta&ccedil;&atilde;o das respectivas notas fiscais emitidas contra o Conselho Profissional.
+		</li>
+		<li>
+			<strong>Composi&ccedil;&atilde;o da Despesa Global (R$ 10.000,00):</strong>
+			<ul>
+				<li>
+					<em>Parcela 1 &mdash; Ag&ecirc;ncia YX Comunica&ccedil;&atilde;o e Marketing Ltda.
+						(Honor&aacute;rios/Comiss&atilde;o):</em> <strong>R$ 3.000,00</strong>
+					(<code>R$ 10.000,00 - R$ 7.000,00</code>).
+				</li>
+				<li>
+					<em>Parcela 2 &mdash; Ve&iacute;culo de Comunica&ccedil;&atilde;o Subcontratado (Optante pelo
+						Simples Nacional):</em> <strong>R$ 7.000,00</strong>.
+				</li>
+			</ul>
+		</li>
+		<li>
+			<strong>Natureza de Rendimento e C&oacute;digos de Arrecada&ccedil;&atilde;o:</strong>
+			<ul>
+				<li>
+					<em>Natureza de Rendimento (Tabela 01 &mdash; EFD-Reinf):</em> <strong>17050</strong> &mdash;
+					<em>Propaganda e Publicidade</em> (ou <strong>17005</strong> / <strong>17099</strong>, conforme
+					parametriza&ccedil;&atilde;o do leiaute vigente do Evento R-4020, combinada com o Evento
+					<strong>R-4080</strong> quando aplic&aacute;vel &agrave; autorreten&ccedil;&atilde;o do art. 53 da
+					Lei n&ordm; 7.450/1985).
+				</li>
+				<li>
+					<em>Tributos Federais &mdash; Ag&ecirc;ncia YX (R$ 3.000,00):</em> Sujeita-se &agrave;
+					al&iacute;quota global de <strong>9,45%</strong> (IRPJ 4,80% + CSLL 1,00% + COFINS 3,00% + PIS/Pasep
+					0,65%) sob o <strong>C&oacute;digo DARF 6190</strong> (<code>619005</code>/<code>619006</code>) =
+					<code>R$ 3.000,00 &times; 9,45% = R$ 283,50</code>.
+				</li>
+				<li>
+					<em>Tributos Federais &mdash; Ve&iacute;culo de Comunica&ccedil;&atilde;o Optante pelo Simples
+						Nacional (R$ 7.000,00):</em> <strong>Dispensa total de reten&ccedil;&atilde;o na fonte (0,00%
+						&mdash; R$ 0,00)</strong> de IRPJ, CSLL, PIS/Pasep e COFINS, nos termos do art. 4&ordm;, inciso
+					XI, da IN RFB n&ordm; 1.234/2012, mediante apresenta&ccedil;&atilde;o da declara&ccedil;&atilde;o de
+					optante pelo Simples Nacional (Anexo IV da IN). Na EFD-Reinf (Evento R-4020), o rendimento bruto de
+					R$ 7.000,00 &eacute; informado contra o CNPJ do ve&iacute;culo de comunica&ccedil;&atilde;o sem
+					valor de reten&ccedil;&atilde;o.
+				</li>
+				<li>
+					<em>Reten&ccedil;&atilde;o Municipal &mdash; ISSQN (C&oacute;digo Municipal 1732 &mdash;
+						Al&iacute;quota 5,00%):</em> Incide sobre a presta&ccedil;&atilde;o de servi&ccedil;os de
+					publicidade/agenciamento da Ag&ecirc;ncia YX (<code>R$ 3.000,00 &times; 5,00% = R$ 150,00</code>, ou
+					sobre a base contratual tribut&aacute;vel prevista na legisla&ccedil;&atilde;o municipal &mdash;
+					guia municipal DAM/DARE, n&atilde;o sendo recolhido em DARF federal).
+				</li>
+			</ul>
+		</li>
+	</ul>
+	<h4>
+		Ficha T&eacute;cnica Consolidada &mdash; Propaganda e Publicidade (Empenho N&ordm; 702 / Pagamento N&ordm; 8695)
+	</h4>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Favorecido Fiscal (Evento R-4020)</th>
+				<th>
+					Regime Tribut&aacute;rio</th>
+				<th>
+					Natureza de Rendimento</th>
+				<th>
+					Valor Bruto (R$)</th>
+				<th>
+					Reten&ccedil;&otilde;es Aplic&aacute;veis</th>
+				<th>
+					C&oacute;digo DARF / Guia</th>
+				<th>
+					Valor Retido (R$)</th>
+				<th>
+					Valor L&iacute;quido (R$)</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>AG&Ecirc;NCIA YX COMUNICA&Ccedil;&Atilde;O E MARKETING LTDA</strong><br />
+					(Parcela pr&oacute;pria: Comiss&atilde;o/Honor&aacute;rios)
+				</td>
+				<td>
+					Lucro Presumido / Real</td>
+				<td>
+					<strong>17050</strong> - Propaganda e Publicidade (art. 16, &sect; 4&ordm;, IN RFB 1.234/2012)
+				</td>
+				<td>
+					3.000,00</td>
+				<td>
+					IRPJ/CSLL/PIS/COFINS (9,45%)<br />
+					ISSQN Municipal (5,00% &mdash; C&oacute;d. 1732)</td>
+				<td>
+					<strong>6190</strong> (DARF)<br />
+					Guia Municipal
+				</td>
+				<td>
+					283,50<br />
+					150,00</td>
+				<td>
+					2.566,50</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>VE&Iacute;CULO DE COMUNICA&Ccedil;&Atilde;O SUBCONTRATADO</strong><br />
+					(Veicula&ccedil;&atilde;o de m&iacute;dia)
+				</td>
+				<td>
+					<strong>Simples Nacional</strong><br />
+					(Anexo IV IN 1.234/12)
+				</td>
+				<td>
+					<strong>17050</strong> - Propaganda e Publicidade (art. 16, &sect; 4&ordm;, IN RFB 1.234/2012)
+				</td>
+				<td>
+					7.000,00</td>
+				<td>
+					Dispensado de reten&ccedil;&atilde;o federal (art. 4&ordm;, XI, IN RFB 1.234/2012)</td>
+				<td>
+					N/A</td>
+				<td>
+					0,00</td>
+				<td>
+					7.000,00</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>TOTAIS DA LIQUIDA&Ccedil;&Atilde;O N&ordm; 3493 / PAGAMENTO N&ordm; 8695</strong>
+				</td>
+				<td>
+					<strong>Credor Or&ccedil;ament&aacute;rio: Ag&ecirc;ncia YX</strong>
+				</td>
+				<td>
+					<strong>Segrega&ccedil;&atilde;o EFD-Reinf R-4020</strong>
+				</td>
+				<td>
+					<strong>10.000,00</strong>
+				</td>
+				<td>
+					<strong>DARF 6190: R$ 283,50</strong><br />
+					<strong>ISS Municipal: R$ 150,00</strong>
+				</td>
+				<td>
+					<strong>6190 / ISS</strong>
+				</td>
+				<td>
+					<strong>433,50</strong>
+				</td>
+				<td>
+					<strong>9.566,50</strong>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>
+		Caso 2: Ag&ecirc;ncia de Viagens e Turismo (Art. 12 e Anexo I da IN RFB n&ordm; 1.234/2012)</h3>
+	<h4>
+		Din&acirc;mica Or&ccedil;ament&aacute;ria (CASP) x Segrega&ccedil;&atilde;o Fiscal na EFD-Reinf</h4>
+	<p>
+		Nos contratos de agenciamento de passagens a&eacute;reas, o empenho, a liquida&ccedil;&atilde;o e o pagamento
+		financeiro (<strong>R$ 8.520,56</strong>) s&atilde;o executados em favor da intermedi&aacute;ria contratada
+		(<strong>WEBTRIP AG&Ecirc;NCIA DE VIAGENS E TURISMO</strong>). Entretanto, nos termos do art. 12 da IN RFB
+		n&ordm; 1.234/2012, a ag&ecirc;ncia de viagens atua como mera intermedi&aacute;ria comercial: a
+		reten&ccedil;&atilde;o tribut&aacute;ria e a escritura&ccedil;&atilde;o no <strong>Evento R-4020 da
+			EFD-Reinf</strong> devem ser segregadas entre a <strong>taxa de agenciamento (remunera&ccedil;&atilde;o da
+			ag&ecirc;ncia)</strong> e os <strong>valores das passagens e tarifas aeroportu&aacute;rias (em nome e CNPJ
+			de cada companhia a&eacute;rea e concession&aacute;ria executora)</strong>.</p>
+	<ul>
+		<li>
+			<strong>Composi&ccedil;&atilde;o Anal&iacute;tica da Fatura Global (R$ 8.520,56):</strong>
+			<ul>
+				<li>
+					<em>Parcela 1 &mdash; Webtrip Ag&ecirc;ncia de Viagens e Turismo (Taxa de Agenciamento / Fee):</em>
+					<strong>R$ 5.654,82</strong> (<code>R$ 8.520,56 - R$ 2.865,74</code>). Por ser optante pelo
+					<strong>Simples Nacional</strong>, &eacute; dispensada de reten&ccedil;&atilde;o na fonte (art.
+					4&ordm;, XI, da IN RFB n&ordm; 1.234/2012), sendo informada na EFD-Reinf sob a <strong>Natureza
+						17099</strong> (<em>Demais servi&ccedil;os</em>) ou <strong>17004</strong>
+					(<em>Intermedia&ccedil;&atilde;o</em>) com reten&ccedil;&atilde;o zerada (R$ 0,00).
+				</li>
+				<li>
+					<em>Parcela 2 &mdash; Inframerica Est. Conc. do Aerop. de Bras&iacute;lia S/A (Tarifa de
+						Embarque):</em> <strong>R$ 32,87</strong>. Enquadra-se na <strong>Natureza 17023</strong>
+					(al&iacute;quota de 7,05% &mdash; DARF 6175 = R$ 2,32), por&eacute;m &eacute; <strong>dispensada de
+						recolhimento</strong> por ser o valor da reten&ccedil;&atilde;o igual ou inferior a <strong>R$
+						10,00</strong> (art. 3&ordm;, &sect; 6&ordm;, da IN RFB n&ordm; 1.234/2012).
+				</li>
+				<li>
+					<em>Parcela 3 &mdash; Concession&aacute;ria Aeroporto Internacional (Tarifa de Embarque):</em>
+					<strong>R$ 32,87</strong>. Enquadra-se na <strong>Natureza 17023</strong> (al&iacute;quota de 7,05%
+					&mdash; DARF 6175 = R$ 2,32), igualmente <strong>dispensada de recolhimento</strong> por ser igual
+					ou inferior a <strong>R$ 10,00</strong>.
+				</li>
+				<li>
+					<em>Parcela 4 &mdash; Gol Linhas A&eacute;reas S/A (4 Bilhetes Dom&eacute;sticos de R$ 700,00 = R$
+						2.800,00):</em> Enquadra-se na <strong>Natureza 17023</strong>. Com a declara&ccedil;&atilde;o
+					de al&iacute;quota zero/isen&ccedil;&atilde;o de PIS/Pasep e COFINS prevista no art. 5&ordm; da IN
+					RFB n&ordm; 1.234/2012, ret&eacute;m-se apenas <strong>IRPJ 2,40% (DARF 6256 = R$
+						16,80/bilhete)</strong> e <strong>CSLL 1,00% (DARF 6228 = R$ 7,00/bilhete)</strong>, totalizando
+					R$ 23,80 por bilhete (<strong>R$ 95,20</strong> nos quatro bilhetes).
+				</li>
+			</ul>
+		</li>
+	</ul>
+	<h4>
+		Ficha T&eacute;cnica Consolidada &mdash; Ag&ecirc;ncia de Viagens e Subcontratadas (Total: R$ 8.520,56)</h4>
+	<table>
+		<thead>
+			<tr>
+				<th>
+					Favorecido Fiscal (Evento R-4020)</th>
+				<th>
+					Natureza de Rendimento</th>
+				<th>
+					Valor Bruto (R$)</th>
+				<th>
+					Enquadramento Tribut&aacute;rio / Al&iacute;quota</th>
+				<th>
+					C&oacute;digo DARF</th>
+				<th>
+					Valor Retido (R$)</th>
+				<th>
+					Valor L&iacute;quido (R$)</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>WEBTRIP AG&Ecirc;NCIA DE VIAGENS E TURISMO</strong><br />
+					(Taxa de Agenciamento &mdash; Optante Simples Nacional)
+				</td>
+				<td>
+					<strong>17099</strong> - Demais servi&ccedil;os (ou 17004 - Intermedia&ccedil;&atilde;o)
+				</td>
+				<td>
+					5.654,82</td>
+				<td>
+					Dispensa de reten&ccedil;&atilde;o &mdash; Optante pelo Simples Nacional (art. 4&ordm;, XI, IN RFB
+					1.234/2012)</td>
+				<td>
+					N/A</td>
+				<td>
+					0,00</td>
+				<td>
+					5.654,82</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>INFRAMERICA EST. CONC. DO AEROP. DE BRAS&Iacute;LIA S/A</strong><br />
+					(Tarifa de Embarque)
+				</td>
+				<td>
+					<strong>17023</strong> - Passagens a&eacute;reas, rodovi&aacute;rias e tarifa de embarque
+				</td>
+				<td>
+					32,87</td>
+				<td>
+					7,05% (Dispensado de reten&ccedil;&atilde;o por valor &le; R$ 10,00 &mdash; art. 3&ordm;, &sect;
+					6&ordm;, IN 1.234/12)</td>
+				<td>
+					6175 (Dispensado)</td>
+				<td>
+					0,00</td>
+				<td>
+					32,87</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>CONCESSION&Aacute;RIA AEROPORTO INTERNACIONAL</strong><br />
+					(Tarifa de Embarque)
+				</td>
+				<td>
+					<strong>17023</strong> - Passagens a&eacute;reas, rodovi&aacute;rias e tarifa de embarque
+				</td>
+				<td>
+					32,87</td>
+				<td>
+					7,05% (Dispensado de reten&ccedil;&atilde;o por valor &le; R$ 10,00 &mdash; art. 3&ordm;, &sect;
+					6&ordm;, IN 1.234/12)</td>
+				<td>
+					6175 (Dispensado)</td>
+				<td>
+					0,00</td>
+				<td>
+					32,87</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>GOL LINHAS A&Eacute;REAS S/A</strong><br />
+					(Bilhete 1 &mdash; Passagem Dom&eacute;stica)
+				</td>
+				<td>
+					<strong>17023</strong> - Passagens a&eacute;reas, rodovi&aacute;rias e demais servi&ccedil;os de
+					transporte
+				</td>
+				<td>
+					700,00</td>
+				<td>
+					IRPJ 2,40% (R$ 16,80) + CSLL 1,00% (R$ 7,00) &mdash; Dispensa PIS/COFINS</td>
+				<td>
+					<strong>6256</strong> (IRPJ)<br />
+					<strong>6228</strong> (CSLL)
+				</td>
+				<td>
+					23,80</td>
+				<td>
+					676,20</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>GOL LINHAS A&Eacute;REAS S/A</strong><br />
+					(Bilhete 2 &mdash; Passagem Dom&eacute;stica)
+				</td>
+				<td>
+					<strong>17023</strong> - Passagens a&eacute;reas, rodovi&aacute;rias e demais servi&ccedil;os de
+					transporte
+				</td>
+				<td>
+					700,00</td>
+				<td>
+					IRPJ 2,40% (R$ 16,80) + CSLL 1,00% (R$ 7,00) &mdash; Dispensa PIS/COFINS</td>
+				<td>
+					<strong>6256</strong> (IRPJ)<br />
+					<strong>6228</strong> (CSLL)
+				</td>
+				<td>
+					23,80</td>
+				<td>
+					676,20</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>GOL LINHAS A&Eacute;REAS S/A</strong><br />
+					(Bilhete 3 &mdash; Passagem Dom&eacute;stica)
+				</td>
+				<td>
+					<strong>17023</strong> - Passagens a&eacute;reas, rodovi&aacute;rias e demais servi&ccedil;os de
+					transporte
+				</td>
+				<td>
+					700,00</td>
+				<td>
+					IRPJ 2,40% (R$ 16,80) + CSLL 1,00% (R$ 7,00) &mdash; Dispensa PIS/COFINS</td>
+				<td>
+					<strong>6256</strong> (IRPJ)<br />
+					<strong>6228</strong> (CSLL)
+				</td>
+				<td>
+					23,80</td>
+				<td>
+					676,20</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>GOL LINHAS A&Eacute;REAS S/A</strong><br />
+					(Bilhete 4 &mdash; Passagem Dom&eacute;stica)
+				</td>
+				<td>
+					<strong>17023</strong> - Passagens a&eacute;reas, rodovi&aacute;rias e demais servi&ccedil;os de
+					transporte
+				</td>
+				<td>
+					700,00</td>
+				<td>
+					IRPJ 2,40% (R$ 16,80) + CSLL 1,00% (R$ 7,00) &mdash; Dispensa PIS/COFINS</td>
+				<td>
+					<strong>6256</strong> (IRPJ)<br />
+					<strong>6228</strong> (CSLL)
+				</td>
+				<td>
+					23,80</td>
+				<td>
+					676,20</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>TOTAIS CONSOLIDADOS DA DESPESA</strong>
+				</td>
+				<td>
+					<strong>Credor Or&ccedil;ament&aacute;rio: Webtrip</strong>
+				</td>
+				<td>
+					<strong>8.520,56</strong>
+				</td>
+				<td>
+					<strong>IRPJ (6256): R$ 67,20</strong><br />
+					<strong>CSLL (6228): R$ 28,00</strong>
+				</td>
+				<td>
+					<strong>6256 / 6228</strong>
+				</td>
+				<td>
+					<strong>95,20</strong>
+				</td>
+				<td>
+					<strong>8.425,36</strong>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>
+		6.5.7 Caso 3: Imobili&aacute;rias &mdash; Administra&ccedil;&atilde;o e Loca&ccedil;&atilde;o de Im&oacute;veis
+		(Art. 15 da IN RFB n&ordm; 1.234/2012)</h3>
+	<p>
+		Nos contratos de loca&ccedil;&atilde;o de im&oacute;veis (sede ou subse&ccedil;&otilde;es do Conselho)
+		intermediados por <strong>Administradoras de Im&oacute;veis / Imobili&aacute;rias</strong>, repete-se a
+		dissocia&ccedil;&atilde;o entre o favorecido operacional da cobran&ccedil;a (boleto emitido pela
+		imobili&aacute;ria) e os benefici&aacute;rios fiscais da EFD-Reinf (art. 15 da IN RFB n&ordm; 1.234/2012):</p>
+	<ul>
+		<li>
+			<strong>Cen&aacute;rio 3A &mdash; Locador Pessoa Jur&iacute;dica (Imobili&aacute;ria atua apenas como
+				administradora):</strong>
+			<ul>
+				<li>
+					<em>Parcela do Aluguel (em nome e CNPJ do Locador PJ):</em> Escriturada no <strong>Evento
+						R-4020</strong> sob a <strong>Natureza de Rendimento 17009</strong> (<em>Aluguel de bens
+						im&oacute;veis</em>), com reten&ccedil;&atilde;o global de <strong>9,45%</strong> (IRPJ 4,80% +
+					CSLL 1,00% + COFINS 3,00% + PIS/Pasep 0,65% &mdash; <strong>C&oacute;digo DARF 6190</strong>).
+				</li>
+				<li>
+					<em>Taxa de Administra&ccedil;&atilde;o Imobili&aacute;ria (quando paga pelo Conselho diretamente
+						&agrave; Imobili&aacute;ria):</em> Escriturada no <strong>Evento R-4020</strong> contra o CNPJ
+					da Imobili&aacute;ria sob a <strong>Natureza de Rendimento 17004</strong>
+					(<em>Administra&ccedil;&atilde;o de bens im&oacute;veis / intermedia&ccedil;&atilde;o</em>), com
+					reten&ccedil;&atilde;o de <strong>9,45%</strong> (<strong>C&oacute;digo DARF 6190</strong>), salvo
+					se a imobili&aacute;ria for optante pelo Simples Nacional (dispensa de reten&ccedil;&atilde;o).
+				</li>
+				<li>
+					<em>Reembolso de Condom&iacute;nio e IPTU:</em> Valores repassados a t&iacute;tulo de ressarcimento
+					de despesas condominiais e IPTU (de responsabilidade contratual do locat&aacute;rio) n&atilde;o
+					integram a base de c&aacute;lculo da reten&ccedil;&atilde;o na fonte, desde que discriminados
+					separadamente no recibo/fatura.
+				</li>
+			</ul>
+		</li>
+		<li>
+			<strong>Cen&aacute;rio 3B &mdash; Locador Pessoa F&iacute;sica (Imobili&aacute;ria atua como
+				administradora):</strong>
+			<ul>
+				<li>
+					<em>Parcela do Aluguel (em nome e CPF do Locador PF):</em> Escriturada no <strong>Evento R-4010 da
+						EFD-Reinf</strong> (Pagamentos a Benefici&aacute;rio Pessoa F&iacute;sica) sob a
+					<strong>Natureza de Rendimento 13002</strong> (<em>Rendimentos de Loca&ccedil;&atilde;o ou
+						Subloca&ccedil;&atilde;o</em>), sujeita &agrave; <strong>Tabela Progressiva Mensal do
+						IRPF</strong> sob o <strong>C&oacute;digo DARF 3208</strong> (<code>320806</code>), deduzindo-se
+					da base de c&aacute;lculo a comiss&atilde;o de administra&ccedil;&atilde;o paga pelo locador
+					&agrave; imobili&aacute;ria, o IPTU e o condom&iacute;nio quando suportados pelo locador (art. 42 do
+					RIR/2018).
+				</li>
+			</ul>
+		</li>
+	</ul>
+
+
+
+
+
+
+</div>
+
+{% endblock titudos %}

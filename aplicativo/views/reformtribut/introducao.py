@@ -12,15 +12,24 @@ from django.http import Http404
 class introreformaTribut_1_1i(TemplateView):
     template_name = 'reformtribut/introducao/titulos/introreformaTribut_1_1i.html'
 
+class introreformaTribut_1_1ii(TemplateView):
+    template_name = 'reformtribut/introducao/titulos/introreformaTribut_1_1ii.html'
+
+class introreformaTribut_1_1iii(TemplateView):
+    template_name = 'reformtribut/introducao/titulos/introreformaTribut_1_1iii.html'
+
 
 class introreformaTribut_2_1i(TemplateView):
     template_name = 'reformtribut/introducao/titulos/introreformaTribut_2_1i.html'
 
-class introreformaTribut_3_1i(TemplateView):
-    template_name = 'reformtribut/introducao/titulos/introreformaTribut_3_1i.html'
+class introreformaTribut_2_1ii(TemplateView):
+    template_name = 'reformtribut/introducao/titulos/introreformaTribut_2_1ii.html'
 
-class introreformaTribut_4_1i(TemplateView):
-    template_name = 'reformtribut/introducao/titulos/introreformaTribut_4_1i.html'
+#class introreformaTribut_3_1i(TemplateView):
+#    template_name = 'reformtribut/introducao/titulos/introreformaTribut_3_1i.html'
+#
+#class introreformaTribut_4_1i(TemplateView):
+#    template_name = 'reformtribut/introducao/titulos/introreformaTribut_4_1i.html'
 
 class introreformaTribut_5_1i(TemplateView):
     template_name = 'reformtribut/introducao/titulos/introreformaTribut_5_1i.html'
@@ -32,8 +41,17 @@ class introreformaTribut_6_1i(TemplateView):
 class introreformaTribut_7_1i(TemplateView):
     template_name = 'reformtribut/introducao/titulos/introreformaTribut_7_1i.html'
 
+class introreformaTribut_7_1ii(TemplateView):
+    template_name = 'reformtribut/introducao/titulos/introreformaTribut_7_1ii.html'
+
+class introreformaTribut_7_2i(TemplateView):
+    template_name = 'reformtribut/introducao/titulos/introreformaTribut_7_2i.html'
+
 class introreformaTribut_8_1i(TemplateView):
     template_name = 'reformtribut/introducao/titulos/introreformaTribut_8_1i.html'
+
+class introreformaTribut_8_1ii(TemplateView):
+    template_name = 'reformtribut/introducao/titulos/introreformaTribut_8_1ii.html'
 
 class introreformaTribut_9_1i(TemplateView):
     template_name = 'reformtribut/introducao/titulos/introreformaTribut_9_1i.html'

@@ -1,0 +1,333 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'retencoes/obrigacoes/base.html' %}
+{% load static %} <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+    <h2>
+        6.3 Evento R-2010 da EFD-Reinf: Reten&ccedil;&atilde;o de Contribui&ccedil;&atilde;o Previdenci&aacute;ria
+        &mdash; Servi&ccedil;os Tomados</h2>
+    <p>
+        O <strong>Evento R-2010 (Reten&ccedil;&atilde;o de contribui&ccedil;&atilde;o previdenci&aacute;ria -
+            servi&ccedil;os tomados)</strong> integra a <strong>S&eacute;rie R-2000</strong> da
+        Escritura&ccedil;&atilde;o Fiscal Digital de Reten&ccedil;&otilde;es e Outras Informa&ccedil;&otilde;es Fiscais
+        (EFD-Reinf) e destina-se &agrave; escritura&ccedil;&atilde;o das informa&ccedil;&otilde;es relativas aos
+        servi&ccedil;os contratados mediante <strong>cess&atilde;o de m&atilde;o de obra ou empreitada</strong>, com as
+        correspondentes apura&ccedil;&otilde;es de reten&ccedil;&otilde;es previdenci&aacute;rias, nos termos do
+        <strong>art. 31 da Lei n&ordm; 8.212/1991</strong>, do <strong>art. 7&ordm;, &sect; 6&ordm;, da Lei n&ordm;
+            12.546/2011</strong> (quando a prestadora estiver sujeita &agrave; Contribui&ccedil;&atilde;o
+        Previdenci&aacute;ria sobre a Receita Bruta &mdash; CPRB) e da regulamenta&ccedil;&atilde;o consolidada pela
+        <strong>IN RFB n&ordm; 2.110/2022</strong> e pela <strong>IN RFB n&ordm; 2.289/2025</strong>.</p>
+    <p>
+        Na arquitetura sist&ecirc;mica do SPED, o R-2010 opera pelo <strong>regime de compet&ecirc;ncia da
+            emiss&atilde;o do documento fiscal</strong> (per&iacute;odo de apura&ccedil;&atilde;o correspondente
+        &agrave; data de emiss&atilde;o da nota fiscal, fatura ou recibo), gerando individualmente o evento de retorno
+        <strong>R-9001</strong> e compondo, ap&oacute;s o envio do evento de fechamento <strong>R-2099</strong>, o
+        totalizador consolidado <strong>R-9011</strong>, que alimenta automaticamente os d&eacute;bitos
+        previdenci&aacute;rios na <strong>DCTFWeb</strong>.</p>
+    <h3>
+        6.3.1 Hip&oacute;teses de Incid&ecirc;ncia, Sujeitos Obrigados e Fato Gerador</h3>
+    <p>
+        A obrigatoriedade de transmiss&atilde;o do evento R-2010 recai sobre a pessoa jur&iacute;dica contratante
+        (tomadora do servi&ccedil;o) &mdash; abrangendo inclusive &oacute;rg&atilde;os e entidades da
+        Administra&ccedil;&atilde;o P&uacute;blica Direta, Indireta e Fundacional da Uni&atilde;o, dos Estados, do
+        Distrito Federal e dos Munic&iacute;pios, equiparados a empresas para fins previdenci&aacute;rios &mdash; sempre
+        que contratar servi&ccedil;os tipificados na legisla&ccedil;&atilde;o mediante cess&atilde;o de m&atilde;o de
+        obra ou empreitada.</p>
+    <ul>
+        <li>
+            <strong>Cess&atilde;o de M&atilde;o de Obra:</strong> Caracteriza-se pela coloca&ccedil;&atilde;o &agrave;
+            disposi&ccedil;&atilde;o da empresa contratante, em suas depend&ecirc;ncias ou nas de terceiros, de
+            trabalhadores que realizem servi&ccedil;os cont&iacute;nuos, relacionados ou n&atilde;o com a atividade-fim
+            da empresa, quaisquer que sejam a natureza e a forma de contrata&ccedil;&atilde;o.
+        </li>
+        <li>
+            <strong>Empreitada:</strong> Consiste na execu&ccedil;&atilde;o, contratualmente estabelecida, de tarefa,
+            obra ou servi&ccedil;o, por pre&ccedil;o ajustado, com ou sem fornecimento de material ou uso de
+            equipamentos, que podem ou n&atilde;o ser utilizados, realizada nas depend&ecirc;ncias da empresa
+            contratante, nas de terceiros ou nas da empresa contratada, tendo como objeto um resultado pretendido.
+        </li>
+        <li>
+            <strong>Momento do Fato Gerador na Escritura&ccedil;&atilde;o (Compet&ecirc;ncia vs. Caixa):</strong>
+            Diferentemente dos eventos da S&eacute;rie R-4000 (como o R-4020, regido pelo pagamento ou cr&eacute;dito),
+            o evento <strong>R-2010 deve ser enviado no per&iacute;odo de apura&ccedil;&atilde;o correspondente &agrave;
+                data de emiss&atilde;o da nota fiscal</strong>, independentemente da data em que ocorrer a
+            liquida&ccedil;&atilde;o financeira da fatura.
+        </li>
+        <li>
+            <strong>Contrata&ccedil;&atilde;o de Empresas Optantes pelo Simples Nacional:</strong> Como regra geral,
+            n&atilde;o h&aacute; reten&ccedil;&atilde;o previdenci&aacute;ria sobre servi&ccedil;os prestados por
+            optantes pelo Simples Nacional; entretanto, a reten&ccedil;&atilde;o de <strong>11%</strong> e o consequente
+            envio do R-2010 s&atilde;o obrigat&oacute;rios quando os servi&ccedil;os forem tributados na forma do
+            <strong>Anexo IV da Lei Complementar n&ordm; 123/2006</strong> (vigil&acirc;ncia, limpeza,
+            conserva&ccedil;&atilde;o, advocacia e constru&ccedil;&atilde;o civil), desde que executados mediante
+            cess&atilde;o de m&atilde;o de obra ou empreitada.
+        </li>
+        <li>
+            <strong>Hip&oacute;teses de Dispensa da Reten&ccedil;&atilde;o (IN RFB n&ordm; 2.110/2022 e IN RFB n&ordm;
+                2.289/2025):</strong> A reten&ccedil;&atilde;o previdenci&aacute;ria &eacute; dispensada quando o valor
+            apurado (11% ou 3,5%) resultar em montante inferior ao limite m&iacute;nimo estabelecido para recolhimento
+            em DARF, bem como nas sete hip&oacute;teses consolidadas pela <strong>IN RFB n&ordm; 2.289/2025</strong>
+            (entre as quais contrata&ccedil;&atilde;o de trabalhadores avulsos por sindicato ou OGMO,
+            presta&ccedil;&atilde;o por entidades beneficentes imunes, empreitada total na constru&ccedil;&atilde;o
+            civil, transporte de cargas e execu&ccedil;&atilde;o nas depend&ecirc;ncias da pr&oacute;pria prestadora).
+        </li>
+    </ul>
+    <h3>
+        6.3.2 Al&iacute;quotas, Base de C&aacute;lculo, Dedu&ccedil;&otilde;es e Casos Especiais</h3>
+    <p>
+        A apura&ccedil;&atilde;o da base de c&aacute;lculo e da al&iacute;quota aplic&aacute;vel no evento R-2010 exige
+        an&aacute;lise documental do contrato e da nota fiscal emitida pelo prestador, observando-se as seguintes regras
+        t&eacute;cnicas:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    Par&acirc;metro T&eacute;cnico</th>
+                <th>
+                    Regra Geral (11%)</th>
+                <th>
+                    Desonera&ccedil;&atilde;o da Folha &mdash; CPRB (3,5%)</th>
+                <th>
+                    Regras de Valida&ccedil;&atilde;o no Leiaute R-2010</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <strong>Al&iacute;quota B&aacute;sica</strong>
+                </td>
+                <td>
+                    <strong>11%</strong> sobre a base de c&aacute;lculo da reten&ccedil;&atilde;o (art. 31 da Lei
+                    n&ordm; 8.212/1991).
+                </td>
+                <td>
+                    <strong>3,5%</strong> sobre a base de c&aacute;lculo (art. 7&ordm;, &sect; 6&ordm;, da Lei n&ordm;
+                    12.546/2011), mediante declara&ccedil;&atilde;o formal de op&ccedil;&atilde;o pela CPRB.
+                </td>
+                <td>
+                    O campo <code>{indCPRB}</code> define a al&iacute;quota aplicada pelo validador; o sistema aceita
+                    valores declarados desde que n&atilde;o ultrapassem o teto de <strong>11%</strong> sobre a base
+                    informada.</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Adicional de Aposentadoria Especial</strong>
+                </td>
+                <td>
+                    Acr&eacute;scimo de <strong>4%</strong>, <strong>3%</strong> ou <strong>2%</strong> (totalizando
+                    15%, 14% ou 13%) quando a atividade expuser trabalhadores a agentes nocivos (15, 20 ou 25 anos).
+                </td>
+                <td>
+                    Acr&eacute;scimo de <strong>4%</strong>, <strong>3%</strong> ou <strong>2%</strong> (totalizando
+                    7,5%, 6,5% ou 5,5%) sobre os servi&ccedil;os expostos.</td>
+                <td>
+                    Declarado separadamente no campo <code>{vlrAdicional}</code>, enquanto a parcela n&atilde;o retida
+                    por decis&atilde;o judicial vai em <code>{vlrNRetAdic}</code>.</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Base de C&aacute;lculo e Dedu&ccedil;&otilde;es</strong>
+                </td>
+                <td>
+                    Valor bruto da nota fiscal, deduzidos materiais e equipamentos fornecidos pela contratada previstos
+                    em contrato e discriminados na NF.</td>
+                <td>
+                    Mesma regra de composi&ccedil;&atilde;o de base e dedu&ccedil;&otilde;es de materiais/equipamentos
+                    prevista na IN RFB n&ordm; 2.110/2022.</td>
+                <td>
+                    Apurada por nota fiscal e consolidada no totalizador R-9001 por estabelecimento prestador.</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Prestadora com Atividades Mistas (Oneradas e Desoneradas)</strong>
+                </td>
+                <td colspan="2">
+                    Quando a mesma nota fiscal contiver servi&ccedil;os sujeitos &agrave; CPRB (3,5%) e servi&ccedil;os
+                    n&atilde;o sujeitos &agrave; desonera&ccedil;&atilde;o (11%), preenche-se <code>{indCPRB} = 1</code>
+                    (3,5%) e declara-se o somat&oacute;rio efetivamente retido.</td>
+                <td>
+                    A regra de apura&ccedil;&atilde;o do R-2010 aplica 3,5% como piso, mas assume o valor declarado pelo
+                    contribuinte sempre que for superior ao calculado pelo servidor.</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Contrata&ccedil;&atilde;o de Cons&oacute;rcio de Empresas</strong>
+                </td>
+                <td colspan="2">
+                    Quando a nota fiscal for emitida pelo cons&oacute;rcio com discrimina&ccedil;&atilde;o da
+                    participa&ccedil;&atilde;o de cada consorciada, o tomador deve informar os dados da NF do
+                    cons&oacute;rcio individualizando a participa&ccedil;&atilde;o.</td>
+                <td>
+                    Preenche-se <code>{nrInscEstabPrest}</code> com o CNPJ de cada consorciada, <code>{vlrBruto}</code>
+                    e <code>{vlrBaseRet}</code> proporcionais, e o nome/CNPJ do cons&oacute;rcio em <code>{obs}</code>.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>
+        6.3.3 Estrutura do Leiaute, Pr&eacute;-Requisitos e C&oacute;digos de Receita</h3>
+    <p>
+        Cada arquivo XML do evento R-2010 agrupa as notas fiscais emitidas por um mesmo <strong>estabelecimento
+            prestador de servi&ccedil;os (CNPJ)</strong> para um determinado <strong>estabelecimento tomador ou obra de
+            constru&ccedil;&atilde;o civil (CNPJ ou CNO)</strong> dentro do per&iacute;odo de apura&ccedil;&atilde;o
+        mensal.</p>
+    <h3>
+        6.3.4 Pr&eacute;-Requisitos e Prazo de Transmiss&atilde;o</h3>
+    <ul>
+        <li>
+            <strong>Pr&eacute;-Requisitos Obrigat&oacute;rios e Condicionais:</strong> Exige o envio pr&eacute;vio e
+            validado do evento <strong>R-1000 (Informa&ccedil;&otilde;es do Contribuinte)</strong>; caso a empresa
+            prestadora possua decis&atilde;o judicial ou administrativa que suspenda a exigibilidade da
+            reten&ccedil;&atilde;o (11%, 3,5% ou adicionais) ou determine dep&oacute;sito judicial, o tomador deve
+            cadastrar previamente o processo no evento <strong>R-1070 (Tabela de Processos
+                Administrativos/Judiciais)</strong> e referenci&aacute;-lo nas notas fiscais impactadas.
+        </li>
+        <li>
+            <strong>Prazo Legal de Envio:</strong> Deve ser transmitido at&eacute; o <strong>dia 15 do m&ecirc;s
+                subsequente</strong> ao m&ecirc;s de emiss&atilde;o da nota fiscal, ou <strong>antes do envio do evento
+                de fechamento R-2099</strong>, o que ocorrer primeiro, antecipando-se para o dia &uacute;til
+            imediatamente anterior caso o dia 15 recaia em dia sem expediente banc&aacute;rio.
+        </li>
+        <li>
+            <strong>Regra de Centraliza&ccedil;&atilde;o vs. Descentraliza&ccedil;&atilde;o (&Oacute;rg&atilde;os
+                P&uacute;blicos):</strong> No setor privado, a transmiss&atilde;o &eacute; centralizada pelo CNPJ
+            matriz; nos &oacute;rg&atilde;os p&uacute;blicos da esfera estadual ou municipal, cada Unidade Gestora (UG)
+            com CNPJ pr&oacute;prio e R-1000 descentralizado envia seus pr&oacute;prios eventos R-2010 e o respectivo
+            fechamento R-2099.
+        </li>
+    </ul>
+    <h3>
+        6.3.5 Campos Cr&iacute;ticos de Apura&ccedil;&atilde;o e C&oacute;digos de Receita na DCTFWeb</h3>
+    <p>
+        Ao processar o evento R-2010, o ambiente nacional da EFD-Reinf valida os valores informados e retorna
+        imediatamente o evento totalizador <strong>R-9001</strong> (que tamb&eacute;m serve como recibo de entrega),
+        discriminando o CNPJ do prestador, a base de c&aacute;lculo total, os valores suspensos por processo judicial e
+        os d&eacute;bitos convertidos nos seguintes c&oacute;digos de receita para a DCTFWeb:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    C&oacute;digo de Receita</th>
+                <th>
+                    Descri&ccedil;&atilde;o do Tributo Apurado</th>
+                <th>
+                    Campos de Origem no R-2010</th>
+                <th>
+                    Tratamento de Suspens&atilde;o Judicial</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <code>116201</code>
+                </td>
+                <td>
+                    Reten&ccedil;&atilde;o previdenci&aacute;ria principal de que trata o art. 31 da Lei n&ordm;
+                    8.212/1991 (11% ou 3,5%).</td>
+                <td>
+                    <code>{vlrRetencao}</code> (valor efetivamente retido e recolhido).
+                </td>
+                <td>
+                    Parcela n&atilde;o retida por decis&atilde;o judicial cadastrada no R-1070 &eacute; informada em
+                    <code>{vlrNRetPrinc}</code> e n&atilde;o comp&otilde;e o d&eacute;bito a pagar.</td>
+            </tr>
+            <tr>
+                <td>
+                    <code>114106</code>
+                </td>
+                <td>
+                    Adicional de reten&ccedil;&atilde;o de que trata o art. 31 da Lei n&ordm; 8.212/1991 (4%, 3% ou 2%
+                    por exposi&ccedil;&atilde;o a agentes nocivos).</td>
+                <td>
+                    <code>{vlrAdicional}</code> (adicional efetivamente retido).
+                </td>
+                <td>
+                    Parcela adicional suspensa por decis&atilde;o judicial cadastrada no R-1070 &eacute; informada em
+                    <code>{vlrNRetAdic}</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>
+        6.3.5 Exemplo Pr&aacute;tico Integrado: R-2010 vs. R-4020</h3>
+    <p>
+        Para ilustrar a segrega&ccedil;&atilde;o obrigat&oacute;ria entre a S&eacute;rie R-2000 e a S&eacute;rie R-4000
+        numa mesma contrata&ccedil;&atilde;o de servi&ccedil;o, considere o seguinte cen&aacute;rio operacional:</p>
+    <blockquote>
+        <strong>Cen&aacute;rio Operacional:</strong> A <em>Cia Delta</em> contrata servi&ccedil;os continuados de
+        vigil&acirc;ncia e limpeza da <em>Empresa ABC</em> (n&atilde;o optante pelo Simples Nacional e n&atilde;o
+        desonerada). A <em>Empresa ABC</em> emite nota fiscal no valor bruto de <strong>R$ 10.000,00</strong> em
+        20/03/2026, com pagamento programado para 10/04/2026. Incidem reten&ccedil;&atilde;o de INSS (11% = R$ 1.100,00)
+        e IRRF (1,0% = R$ 100,00).
+    </blockquote>
+    <ol>
+        <li>
+            <strong>Compet&ecirc;ncia Mar&ccedil;o/2026 (Data de Emiss&atilde;o da NF &mdash; Evento R-2010):</strong> A
+            <em>Cia Delta</em> transmite o evento <strong>R-2010</strong> at&eacute; o dia 15/04/2026, informando o CNPJ
+            da <em>Empresa ABC</em>, o valor bruto de R$ 10.000,00, a base de c&aacute;lculo de R$ 10.000,00 e o valor
+            retido de <strong>R$ 1.100,00</strong> (<code>{vlrRetencao}</code>). Ap&oacute;s o fechamento pelo
+            <strong>R-2099</strong>, o R-9011 envia o d&eacute;bito de R$ 1.100,00 (c&oacute;digo <code>116201</code>)
+            para a DCTFWeb de mar&ccedil;o/2026.
+        </li>
+        <li>
+            <strong>Compet&ecirc;ncia Abril/2026 (Data do Pagamento &mdash; Evento R-4020):</strong> Como o IRRF segue o
+            regime de caixa (pagamento ou cr&eacute;dito), a reten&ccedil;&atilde;o de <strong>R$ 100,00</strong>
+            n&atilde;o &eacute; informada em mar&ccedil;o, mas sim no evento <strong>R-4020</strong> da
+            compet&ecirc;ncia abril/2026 (transmitido at&eacute; 15/05/2026), integrando o fechamento
+            <strong>R-4099</strong> e o totalizador <strong>R-9015</strong> para a DCTFWeb de abril/2026.
+        </li>
+    </ol>
+    <h3>
+        6.3.6 Procedimentos de Fechamento (R-2099), Reabertura (R-2098) e Exclus&atilde;o (R-9000)</h3>
+    <p>
+        A gest&atilde;o do ciclo de vida do evento R-2010 exige rigor procedimental para evitar rejei&ccedil;&otilde;es
+        de lotes e diverg&ecirc;ncias na DCTFWeb:</p>
+
+<pre class="textual-diagram" style="background:#fff; color:#263238; padding:1em; border:1px solid #cfd8dc; border-radius:4px; white-space:pre; overflow-x:auto;"><code><span style="color:#283593;font-weight:bold">FLUXO DE CONTROLE E RETIFICA&Ccedil;&Atilde;O DO EVENTO R-2010</span>:
+
+<span style="color:#00695c;font-weight:bold">[1. Transmiss&atilde;o]</span>  Enviar <span style="color:#1565c0;font-weight:bold">R-2010</span> ──&gt; Validar retorno imediato <span style="color:#6a1b9a;font-weight:bold">R-9001</span> (Recibo + Confer&ecirc;ncia de Bases)
+    <span style="color:#78909c">│</span>
+<span style="color:#00695c;font-weight:bold">[2. Fechamento]</span>   Ap&oacute;s confirmar <span style="color:#ad1457;font-weight:bold">TODOS</span> os <span style="color:#6a1b9a;font-weight:bold">R-9001</span> do m&ecirc;s, enviar <span style="color:#1565c0;font-weight:bold">R-2099</span> em lote exclusivo
+    <span style="color:#78909c">│</span>          <span style="color:#78909c">├──&gt;</span> Durante o processamento do <span style="color:#1565c0;font-weight:bold">R-2099</span>, novos eventos do per&iacute;odo s&atilde;o rejeitados
+    <span style="color:#78909c">│</span>          <span style="color:#78909c">└──&gt;</span> Retorno do <span style="color:#6a1b9a;font-weight:bold">R-9011</span> confirma alimenta&ccedil;&atilde;o da DCTFWeb
+    <span style="color:#78909c">▼</span>
+<span style="color:#00695c;font-weight:bold">[3. Ajuste/Erro]</span>  Precisa retificar ou excluir um <span style="color:#1565c0;font-weight:bold">R-2010</span> ap&oacute;s o fechamento?
+            <span style="color:#78909c">├──&gt;</span> <span style="color:#ef6c00;font-weight:bold">Passo A:</span> Enviar <span style="color:#1565c0;font-weight:bold">R-2098</span> (Reabertura da S&eacute;rie R-2000) em lote exclusivo
+            <span style="color:#78909c">├──&gt;</span> <span style="color:#ef6c00;font-weight:bold">Passo B:</span> Retificar o <span style="color:#1565c0;font-weight:bold">R-2010</span> (informando o recibo) ou excluir via <span style="color:#c62828;font-weight:bold">R-9000</span>
+            <span style="color:#78909c">└──&gt;</span> <span style="color:#ef6c00;font-weight:bold">Passo C:</span> Enviar novo <span style="color:#1565c0;font-weight:bold">R-2099</span> ──&gt; Obter novo <span style="color:#6a1b9a;font-weight:bold">R-9011</span> ──&gt; Retificar DCTFWeb</code></pre>
+    <ul>
+        <li>
+            <strong>Independ&ecirc;ncia entre S&eacute;ries R-2000 e R-4000:</strong> A transmiss&atilde;o, o fechamento
+            (R-2099) e a reabertura (R-2098) da S&eacute;rie R-2000 s&atilde;o totalmente independentes dos eventos da
+            S&eacute;rie R-4000 (R-4099), podendo ser executados por setores distintos sem ordem de preced&ecirc;ncia,
+            embora ambos alimentem a mesma DCTFWeb do per&iacute;odo.
+        </li>
+        <li>
+            <strong>Bloqueio Durante o Processamento do R-2099:</strong> Enquanto o servidor da EFD-Reinf estiver
+            processando o evento de fechamento R-2099, qualquer evento peri&oacute;dico enviado para aquele contribuinte
+            e per&iacute;odo ser&aacute; rejeitado para preservar a integridade da consolida&ccedil;&atilde;o, exigindo
+            retransmiss&atilde;o ap&oacute;s a conclus&atilde;o do fechamento (ou reabertura via R-2098, caso o
+            fechamento tenha sido conclu&iacute;do).
+        </li>
+        <li>
+            <strong>Impacto de Altera&ccedil;&otilde;es em Eventos de Tabela (R-1000 / R-1070):</strong> Qualquer
+            altera&ccedil;&atilde;o posterior em tabela (como inclus&atilde;o de suspens&atilde;o judicial no R-1070)
+            n&atilde;o atualiza retroativamente os eventos R-2010 j&aacute; enviados; torna-se obrigat&oacute;rio
+            reabrir o movimento (R-2098), reenviar os eventos R-2010 impactados &mdash; ainda que sem
+            altera&ccedil;&atilde;o de campos pr&oacute;prios &mdash; e fechar novamente o per&iacute;odo (R-2099).
+        </li>
+    </ul>
+    <p>
+        Se desejar, podemos avan&ccedil;ar para a an&aacute;lise do evento espelho do prestador &mdash; o <strong>R-2020
+            (Reten&ccedil;&atilde;o de contribui&ccedil;&atilde;o previdenci&aacute;ria &mdash; servi&ccedil;os
+            prestados)</strong> &mdash; ou detalhar as regras de dedu&ccedil;&atilde;o de materiais e equipamentos na
+        base de c&aacute;lculo da reten&ccedil;&atilde;o previdenci&aacute;ria conforme a IN RFB n&ordm; 2.110/2022.
+        Qual tema voc&ecirc; prefere abordar na sequ&ecirc;ncia?</p>
+</div>
+
+
+</div>
+
+{% endblock titudos %}

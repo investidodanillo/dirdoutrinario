@@ -1,0 +1,454 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'retencoes/obrigacoes/base.html' %}
+{% load static %} <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+    <h2>
+        6.2 Eventos de Tabela da EFD-Reinf: R-1000 (Informa&ccedil;&otilde;es do Contribuinte) e R-1070 (Tabela de
+        Processos Administrativos/Judiciais)</h2>
+    <p>
+        Os eventos da <strong>S&eacute;rie R-1000</strong> (composta pelos eventos <strong>R-1000</strong>,
+        <strong>R-1050</strong> e <strong>R-1070</strong>) constituem a infraestrutura cadastral e normativa da
+        Escritura&ccedil;&atilde;o Fiscal Digital de Reten&ccedil;&otilde;es e Outras Informa&ccedil;&otilde;es Fiscais
+        (EFD-Reinf). Sua fun&ccedil;&atilde;o sist&ecirc;mica &eacute; padronizar dados recorrentes, reduzir o volume
+        dos arquivos XML dos eventos peri&oacute;dicos (S&eacute;ries R-2000, R-3000 e R-4000) e fornecer os
+        par&acirc;metros de valida&ccedil;&atilde;o essenciais para a apura&ccedil;&atilde;o das bases de
+        c&aacute;lculo, das reten&ccedil;&otilde;es na fonte e dos tributos devidos.</p>
+    <p>
+        Sob a &oacute;tica jur&iacute;dico-tribut&aacute;ria, os eventos de tabela operam exclusivamente como
+        <strong>eventos auxiliares</strong>: isoladamente, n&atilde;o constituem confiss&atilde;o de d&iacute;vida nem
+        geram d&eacute;bitos na DCTFWeb, e a manuten&ccedil;&atilde;o de suas vig&ecirc;ncias em aberto em
+        per&iacute;odos sem movimento n&atilde;o obriga o contribuinte ao envio de eventos peri&oacute;dicos nem
+        caracteriza omiss&atilde;o de entrega.</p>
+    <h3>
+        6.2.1 Evento R-1000 &mdash; Informa&ccedil;&otilde;es do Contribuinte</h3>
+    <p>
+        O <strong>Evento R-1000</strong> &eacute; a porta de entrada obrigat&oacute;ria de qualquer sujeito passivo na
+        EFD-Reinf, sendo o <strong>primeiro arquivo</strong> que deve ser transmitido ao ambiente nacional antes de
+        qualquer outro evento de tabela ou evento peri&oacute;dico.</p>
+    <h3>
+        Conceito, Obrigatoriedade e Momento de Envio</h3>
+    <ul>
+        <li>
+            <strong>Finalidade T&eacute;cnica:</strong> Registra os dados cadastrais b&aacute;sicos e os enquadramentos
+            tribut&aacute;rios, cont&aacute;beis e institucionais do contribuinte declarante, servindo como base de
+            valida&ccedil;&atilde;o para todos os demais leiautes da escritura&ccedil;&atilde;o, inclusive para a
+            apura&ccedil;&atilde;o de reten&ccedil;&otilde;es na fonte e contribui&ccedil;&otilde;es
+            previdenci&aacute;rias.
+        </li>
+        <li>
+            <strong>Sujeitos Obrigados:</strong> Todos os sujeitos passivos obrigados a adotar a EFD-Reinf (pessoas
+            jur&iacute;dicas privadas, &oacute;rg&atilde;os p&uacute;blicos e pessoas f&iacute;sicas equiparadas ou
+            obrigadas em hip&oacute;teses espec&iacute;ficas).
+        </li>
+        <li>
+            <strong>Momento da Transmiss&atilde;o:</strong> Deve ser enviado no in&iacute;cio da
+            utiliza&ccedil;&atilde;o da EFD-Reinf pelo contribuinte e reenviado sempre que ocorrer
+            altera&ccedil;&atilde;o cadastral ou tribut&aacute;ria que modifique algum dos atributos controlados pelo
+            evento.
+        </li>
+        <li>
+            <strong>Pr&eacute;-Requisito:</strong> N&atilde;o possui pr&eacute;-requisito anterior; &eacute; o evento
+            raiz da cadeia l&oacute;gica de transmiss&atilde;o da EFD-Reinf.
+        </li>
+    </ul>
+    <h3>
+        Campos Cr&iacute;ticos e Regras Espec&iacute;ficas de Parametriza&ccedil;&atilde;o</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    Grupo / Campo T&eacute;cnico</th>
+                <th>
+                    Regra de Preenchimento e Escopo</th>
+                <th>
+                    Impacto Operacional e Valida&ccedil;&atilde;o</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <strong>Identifica&ccedil;&atilde;o do Contribuinte (<code>{tpInsc}</code> e
+                        <code>{nrInsc}</code>)</strong>
+                </td>
+                <td>
+                    <code>1</code> (CNPJ) ou <code>2</code> (CPF). Para CNPJ, informa-se a raiz de 8
+                    posi&ccedil;&otilde;es, exceto &oacute;rg&atilde;os da Administra&ccedil;&atilde;o P&uacute;blica
+                    Direta Federal (naturezas jur&iacute;dicas <code>101-5</code>, <code>104-0</code>,
+                    <code>107-4</code>, <code>116-3</code> ou <code>134-1</code>), que informam o CNPJ completo com 14
+                    posi&ccedil;&otilde;es.
+                </td>
+                <td>
+                    Centraliza a escritura&ccedil;&atilde;o na matriz no setor privado e permite a
+                    descentraliza&ccedil;&atilde;o por Unidade Gestora nos &oacute;rg&atilde;os p&uacute;blicos
+                    estaduais, distritais e municipais.</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Per&iacute;odo de Validade (<code>{iniValid}</code> e <code>{fimValid}</code>)</strong>
+                </td>
+                <td>
+                    Formato <code>AAAA-MM</code>. Define o intervalo de vig&ecirc;ncia das informa&ccedil;&otilde;es
+                    cadastrais do contribuinte.</td>
+                <td>
+                    Empresas inativas, sem movimento ou baixadas n&atilde;o precisam preencher <code>{fimValid}</code>
+                    apenas por aus&ecirc;ncia de fatos geradores.</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Escritura&ccedil;&atilde;o Cont&aacute;bil Digital (<code>{indEscrituracao}</code>)</strong>
+                </td>
+                <td>
+                    Indica se a pessoa jur&iacute;dica adota a escritura&ccedil;&atilde;o cont&aacute;bil na forma da
+                    ECD.</td>
+                <td>
+                    Permite a substitui&ccedil;&atilde;o da escritura&ccedil;&atilde;o em papel e parametriza regras de
+                    cruzamento cont&aacute;bil-fiscal.</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Indicativo da Uni&atilde;o e Eventos Societ&aacute;rios/Sucess&oacute;rios
+                        (<code>{indUniao}</code>, <code>{dtTransfFinsLucr}</code>, <code>{dtObito}</code>)</strong>
+                </td>
+                <td>
+                    Preenchimento obrigat&oacute;rio para contribuintes enquadrados nas naturezas jur&iacute;dicas
+                    <code>101-5</code>, <code>104-0</code>, <code>107-4</code>, <code>110-4</code>, <code>113-9</code>,
+                    <code>116-3</code>, <code>121-0</code>, <code>122-8</code>, <code>125-2</code>, <code>126-0</code>,
+                    <code>128-7</code>, <code>131-7</code>, <code>201-1</code> e <code>203-8</code>.</td>
+                <td>
+                    Viabiliza as valida&ccedil;&otilde;es espec&iacute;ficas da S&eacute;rie R-4000
+                    (reten&ccedil;&otilde;es de IR, CSLL, PIS e COFINS) e o controle de sucess&atilde;o ou
+                    transfer&ecirc;ncia de patrim&ocirc;nio.</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Regras de &Oacute;rg&atilde;os P&uacute;blicos</strong>
+                </td>
+                <td>
+                    Observa as regras espec&iacute;ficas previstas para a Administra&ccedil;&atilde;o P&uacute;blica
+                    (Cap&iacute;tulo I, item 14 do Manual da EFD-Reinf).</td>
+                <td>
+                    Define a autonomia de envio dos eventos das S&eacute;ries R-2000 e R-4000 por cada entidade ou
+                    &oacute;rg&atilde;o declarante.</td>
+            </tr>
+        </tbody>
+    </table>
+    <h4>
+        Consulta de Recibo via API REST &mdash; Evento R-1000</h4>
+    <p>
+        Para auditoria automatizada dos per&iacute;odos de validade ativos no ambiente nacional, a EFD-Reinf
+        disponibiliza consulta via API REST:</p>
+    <ul>
+        <li>
+            <strong>Endpoint:</strong> <code>/R1000/{tpInsc}/{nrInsc}</code>
+        </li>
+        <li>
+            <strong>Par&acirc;metros de Entrada:</strong> <code>tpInsc</code> (<code>1</code> para CNPJ ou
+            <code>2</code> para CPF) e <code>nrInsc</code> (raiz de 8 posi&ccedil;&otilde;es do CNPJ ou 14
+            posi&ccedil;&otilde;es para Administra&ccedil;&atilde;o P&uacute;blica Direta Federal)
+        </li>
+        <li>
+            <strong>Estrutura de Retorno:</strong> Retorna zero ou mais grupos contendo <code>iniValid</code>
+            (<code>AAAA-MM</code>) e <code>fimValid</code> (<code>AAAA-MM</code> ou brancos, caso a vig&ecirc;ncia
+            permane&ccedil;a em aberto).
+        </li>
+    </ul>
+    <h3>
+        6.2.2 Evento R-1070 &mdash; Tabela de Processos Administrativos/Judiciais</h3>
+    <p>
+        O <strong>Evento R-1070</strong> destina-se ao cadastramento, altera&ccedil;&atilde;o e exclus&atilde;o de
+        processos administrativos ou judiciais que interfiram na apura&ccedil;&atilde;o, reten&ccedil;&atilde;o ou
+        exigibilidade dos tributos abrangidos pela EFD-Reinf &mdash; tanto nas contribui&ccedil;&otilde;es
+        previdenci&aacute;rias (S&eacute;rie R-2000) quanto nas reten&ccedil;&otilde;es na fonte de IR, CSLL, PIS e
+        COFINS (S&eacute;rie R-4000).</p>
+    <h3>
+        Conceito, Obrigatoriedade e Autoria dos Processos</h3>
+    <ul>
+        <li>
+            <strong>Pr&eacute;-Requisito e Prazo de Envio:</strong> Exige o envio pr&eacute;vio do evento
+            <strong>R-1000</strong> e deve ser transmitido <strong>antes</strong> de qualquer evento peri&oacute;dico
+            (R-2010, R-2020, R-2060, R-4010, R-4020, R-4040, R-4080, etc.) que necessite referenciar o processo para
+            justificar a n&atilde;o reten&ccedil;&atilde;o, a suspens&atilde;o de exigibilidade ou o dep&oacute;sito
+            judicial
+        </li>
+        <li>
+            <strong>Legitimidade e Parte Autora:</strong> Podem ser cadastrados processos de autoria do
+            <strong>pr&oacute;prio sujeito passivo declarante</strong> (por exemplo, na apura&ccedil;&atilde;o da CPRB
+            no R-2060 ou reten&ccedil;&atilde;o previdenci&aacute;ria em servi&ccedil;os prestados no R-2020) ou
+            processos de <strong>terceiros</strong> (por exemplo, quando o prestador de servi&ccedil;os apresenta
+            decis&atilde;o judicial dispensando a reten&ccedil;&atilde;o na fonte pelo tomador nos eventos R-2010,
+            R-4010 ou R-4020)
+        </li>
+        <li>
+            <strong>Segrega&ccedil;&atilde;o por Mat&eacute;ria (<code>{codSusp}</code>):</strong> Caso um mesmo
+            processo administrativo ou judicial abranja duas ou mais mat&eacute;rias tribut&aacute;rias distintas com
+            decis&otilde;es diferentes para cada uma, o declarante deve atribuir um c&oacute;digo indicativo de
+            suspens&atilde;o pr&oacute;prio (<code>{codSusp}</code>, de 1 a 50 ocorr&ecirc;ncias por processo) para cada
+            mat&eacute;ria contestada
+        </li>
+        <li>
+            <strong>Valida&ccedil;&atilde;o do N&uacute;mero do Processo Administrativo
+                (<code>{tpProc} = 1</code>):</strong> Deve conter exatamente 17 d&iacute;gitos num&eacute;ricos (15
+            d&iacute;gitos da autua&ccedil;&atilde;o acrescidos de 2 d&iacute;gitos verificadores), estruturados na
+            m&aacute;scara <code>00000.000000/0000-00</code>
+        </li>
+        <li>
+            <strong>Dados Complementares Judiciais (<code>dadosProcJud</code>):</strong> Quando
+            <code>{tpProc} = 2</code> (processo judicial), o preenchimento do grupo <code>dadosProcJud</code> (UF,
+            c&oacute;digo do munic&iacute;pio e identifica&ccedil;&atilde;o da vara) &eacute; obrigat&oacute;rio; nos
+            processos administrativos (<code>{tpProc} = 1</code>), esse grupo n&atilde;o deve ser informado.
+        </li>
+    </ul>
+    <h3>
+        Tabela de Indicativos de Suspens&atilde;o da Exigibilidade (<code>{indSusp}</code>)</h3>
+    <p>
+        O campo <code>{indSusp}</code> classifica a natureza jur&iacute;dica da decis&atilde;o vigente no processo e
+        determina o comportamento sist&ecirc;mico da EFD-Reinf e da DCTFWeb quanto ao c&aacute;lculo e &agrave;
+        exigibilidade do cr&eacute;dito tribut&aacute;rio:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    Tipo (<code>tpProc</code>)</th>
+                <th>
+                    C&oacute;digo (<code>indSusp</code>)</th>
+                <th>
+                    Descri&ccedil;&atilde;o da Decis&atilde;o / Situa&ccedil;&atilde;o Processual</th>
+                <th>
+                    Efeito na Apura&ccedil;&atilde;o (EFD-Reinf e DCTFWeb)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <code>2</code> (Judicial)
+                </td>
+                <td>
+                    <code>01</code>
+                </td>
+                <td>
+                    Liminar em mandado de seguran&ccedil;a</td>
+                <td rowspan="11">
+                    <strong>Decis&otilde;es ainda n&atilde;o transitadas em julgado:</strong> N&atilde;o reduzem o
+                    c&aacute;lculo base do tributo; apenas suspendem sua exigibilidade. O contribuinte informa o valor
+                    devido/discutido como <em>suspenso</em> nos campos pr&oacute;prios dos eventos peri&oacute;dicos e
+                    pode vincular a suspens&atilde;o na DCTFWeb.
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <code>2</code> (Judicial)
+                </td>
+                <td>
+                    <code>02</code>
+                </td>
+                <td>
+                    Dep&oacute;sito judicial do montante integral</td>
+            </tr>
+            <tr>
+                <td>
+                    <code>1</code> (Administrativo)
+                </td>
+                <td>
+                    <code>03</code>
+                </td>
+                <td>
+                    Dep&oacute;sito administrativo do montante integral</td>
+            </tr>
+            <tr>
+                <td>
+                    <code>2</code> (Judicial)
+                </td>
+                <td>
+                    <code>04</code>
+                </td>
+                <td>
+                    Antecipa&ccedil;&atilde;o de tutela</td>
+            </tr>
+            <tr>
+                <td>
+                    <code>2</code> (Judicial)
+                </td>
+                <td>
+                    <code>05</code>
+                </td>
+                <td>
+                    Liminar em medida cautelar</td>
+            </tr>
+            <tr>
+                <td>
+                    <code>2</code> (Judicial)
+                </td>
+                <td>
+                    <code>08</code>
+                </td>
+                <td>
+                    Senten&ccedil;a em mandado de seguran&ccedil;a favor&aacute;vel ao contribuinte</td>
+            </tr>
+            <tr>
+                <td>
+                    <code>2</code> (Judicial)
+                </td>
+                <td>
+                    <code>09</code>
+                </td>
+                <td>
+                    Senten&ccedil;a em a&ccedil;&atilde;o ordin&aacute;ria favor&aacute;vel ao contribuinte e confirmada
+                    pelo TRF</td>
+            </tr>
+            <tr>
+                <td>
+                    <code>2</code> (Judicial)
+                </td>
+                <td>
+                    <code>10</code>
+                </td>
+                <td>
+                    Ac&oacute;rd&atilde;o do TRF favor&aacute;vel ao contribuinte</td>
+            </tr>
+            <tr>
+                <td>
+                    <code>2</code> (Judicial)
+                </td>
+                <td>
+                    <code>11</code>
+                </td>
+                <td>
+                    Ac&oacute;rd&atilde;o do STJ em recurso especial favor&aacute;vel ao contribuinte</td>
+            </tr>
+            <tr>
+                <td>
+                    <code>2</code> (Judicial)
+                </td>
+                <td>
+                    <code>12</code>
+                </td>
+                <td>
+                    Ac&oacute;rd&atilde;o do STF em recurso extraordin&aacute;rio favor&aacute;vel ao contribuinte</td>
+            </tr>
+            <tr>
+                <td>
+                    <code>2</code> (Judicial)
+                </td>
+                <td>
+                    <code>13</code>
+                </td>
+                <td>
+                    Senten&ccedil;a de 1&ordf; inst&acirc;ncia n&atilde;o transitada em julgado com efeito suspensivo
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <code>1</code> ou <code>2</code>
+                </td>
+                <td>
+                    <code>90</code>
+                </td>
+                <td>
+                    Decis&atilde;o definitiva (transitada em julgado) a favor do contribuinte</td>
+                <td>
+                    <strong>Redu&ccedil;&atilde;o efetiva do tributo:</strong> Como n&atilde;o cabe mais recurso,
+                    autoriza a redu&ccedil;&atilde;o direta no c&aacute;lculo dos tributos devidos ou a dispensa
+                    definitiva da reten&ccedil;&atilde;o na fonte.
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <code>1</code> ou <code>2</code>
+                </td>
+                <td>
+                    <code>92</code>
+                </td>
+                <td>
+                    Sem suspens&atilde;o da exigibilidade</td>
+                <td>
+                    Registra a exist&ecirc;ncia do processo sem efeito suspensivo sobre o recolhimento do tributo.</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>
+        Gest&atilde;o do Andamento Processual e Reflexos nos Eventos Peri&oacute;dicos</h3>
+    <p>
+        A evolu&ccedil;&atilde;o processual exige atualiza&ccedil;&atilde;o imediata do R-1070 e, quando
+        aplic&aacute;vel, a reabertura e retifica&ccedil;&atilde;o dos eventos peri&oacute;dicos vinculados:</p>
+    <ol>
+        <li>
+            <strong>Altera&ccedil;&atilde;o de Decis&atilde;o Provis&oacute;ria para Nova Decis&atilde;o
+                Intermedi&aacute;ria:</strong> Caso uma decis&atilde;o altere o indicativo de suspens&atilde;o
+            anteriormente informado (por exemplo, liminar substitu&iacute;da por senten&ccedil;a ou
+            ac&oacute;rd&atilde;o), o contribuinte deve registrar o novo indicativo utilizando o grupo
+            <code>{inclusao}</code>
+        </li>
+        <li>
+            <strong>Tr&acirc;nsito em Julgado Favor&aacute;vel ao Contribuinte (Migra&ccedil;&atilde;o para
+                <code>90</code>):</strong> Quando uma decis&atilde;o antes informada sob os c&oacute;digos
+            <code>01</code> a <code>13</code> se tornar definitiva (transitada em julgado) em favor do contribuinte,
+            deve-se alterar o evento R-1070 informando o indicativo <code>90</code> a partir da compet&ecirc;ncia do
+            tr&acirc;nsito em julgado
+        </li>
+        <li>
+            <strong>Tr&acirc;nsito em Julgado Desfavor&aacute;vel ao Contribuinte:</strong> Quando a decis&atilde;o
+            final for contr&aacute;ria ao contribuinte, &eacute; obrigat&oacute;rio executar tr&ecirc;s
+            provid&ecirc;ncias simult&acirc;neas:
+            <ul>
+                <li>
+                    Enviar novo evento <strong>R-1070</strong> encerrando a validade do processo
+                    (<code>{fimValid}</code>) a partir da compet&ecirc;ncia da decis&atilde;o final;</li>
+                <li>
+                    Reabrir o movimento (via <strong>R-2098</strong> para S&eacute;rie R-2000 ou <strong>R-4099</strong>
+                    para S&eacute;rie R-4000) e reenviar os eventos peri&oacute;dicos afetados, agora sem a
+                    vincula&ccedil;&atilde;o do processo;</li>
+                <li>
+                    Regularizar espontaneamente o pagamento dos tributos cujas exigibilidades estavam suspensas,
+                    observando os prazos e acr&eacute;scimos legais pertinentes.</li>
+            </ul>
+        </li>
+    </ol>
+    <h3>
+        Consulta de Recibo via API REST &mdash; Evento R-1070</h3>
+    <ul>
+        <li>
+            <strong>Endpoint:</strong> <code>/R1070/{tpInsc}/{nrInsc}</code>
+        </li>
+        <li>
+            <strong>Estrutura de Retorno:</strong> Retorna a lista de processos v&aacute;lidos cadastrados para o
+            contribuinte, contendo <code>tpProc</code> (<code>1</code> Administrativo ou <code>2</code> Judicial),
+            <code>nrProc</code> (at&eacute; 21 caracteres), <code>iniValid</code> (<code>AAAA-MM</code>) e
+            <code>fimValid</code> (<code>AAAA-MM</code> ou brancos).
+        </li>
+    </ul>
+    <h3>
+        6.2.3. Mec&acirc;nica de Altera&ccedil;&atilde;o, Nova Validade e Exclus&atilde;o nos Eventos de Tabela</h3>
+    <p>
+        Diferentemente dos eventos peri&oacute;dicos (que sofrem <em>retifica&ccedil;&atilde;o</em> via n&uacute;mero de
+        recibo ou <em>exclus&atilde;o</em> via evento R-9000), os eventos de tabela (<strong>R-1000</strong>,
+        <strong>R-1050</strong> e <strong>R-1070</strong>) n&atilde;o utilizam o evento R-9000: todas as suas
+        manuten&ccedil;&otilde;es ocorrem dentro de seus pr&oacute;prios leiautes por meio dos grupos de
+        opera&ccedil;&atilde;o <code>{inclusao}</code>, <code>{alteracao}</code> e <code>{exclusao}</code>, atrelados ao
+        controle temporal de vig&ecirc;ncia.</p>
+        
+<pre class="textual-diagram">
+<code>CICLO DE MANUTEN&Ccedil;&Atilde;O DOS EVENTOS DE TABELA (R-1000 E R-1070):
+
+[1. Inclus&atilde;o]   Grupo {inclusao}  ──&gt; Cadastra o registro com {iniValid} (AAAA-MM) e {fimValid} (opcional)
+       │
+[2. Altera&ccedil;&atilde;o]  Grupo {alteracao} ──&gt; Modifica atributos dentro da vig&ecirc;ncia existente; permite redefinir
+       │                              o intervalo temporal por meio do subgrupo opcional {novaValidade}
+       ▼
+[3. Exclus&atilde;o]   Grupo {exclusao}  ──&gt; Remove o registro da tabela pela chave identificadora e per&iacute;odo de validade
+                                      (desde que n&atilde;o haja eventos peri&oacute;dicos referenciando o registro ativo)</code></pre>
+    <p>
+        <strong>Ponto Cr&iacute;tico de Governan&ccedil;a Fiscal:</strong> Qualquer altera&ccedil;&atilde;o realizada no
+        <strong>R-1000</strong> ou no <strong>R-1070</strong> n&atilde;o recalcula automaticamente os eventos
+        peri&oacute;dicos j&aacute; transmitidos no per&iacute;odo; sempre que uma modifica&ccedil;&atilde;o em tabela
+        repercutir sobre apura&ccedil;&otilde;es j&aacute; encerradas, o declarante deve reabrir o movimento da
+        respectiva s&eacute;rie, reenviar os eventos peri&oacute;dicos impactados e executar novo fechamento.
+    </p>
+</div>
+
+</div>
+
+{% endblock titudos %}

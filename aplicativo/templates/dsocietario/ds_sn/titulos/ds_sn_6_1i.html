@@ -1,0 +1,152 @@
+{% extends 'dsocietario/ds_sn/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+  <header>
+    <h1>Atuação no e-CAC e Portal do Simples Nacional — Legalização Societária</h1>
+    <p>Manual Técnico e Operacional Consolidado — Opção (Início de Atividade via MAT e Empresas em Atividade), Cancelamento, Exclusão, Enquadramento no SIMEI, Acesso, Procurações e Gestão de Prazos</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Identificação dos Sistemas, Órgãos Gestores e Retificações da Apostila Original</h2>
+      <p>As operações societárias relacionadas ao <strong>Simples Nacional</strong> e ao <strong>SIMEI (Sistema de Recolhimento em Valores Fixos Mensais dos Tributos Abrangidos pelo Simples Nacional)</strong> são executadas de forma integrada nos ambientes da <strong>Receita Federal do Brasil (RFB)</strong> e do <strong>Comitê Gestor do Simples Nacional (CGSN)</strong>: o <strong>Portal e-CAC</strong> (<a href="https://cav.receita.fazenda.gov.br/autenticacao/login/index" target="_blank" rel="noopener noreferrer">cav.receita.fazenda.gov.br</a>), o <strong>Portal do Simples Nacional</strong> (<a href="https://www8.receita.fazenda.gov.br/SimplesNacional/Default.aspx" target="_blank" rel="noopener noreferrer">www8.receita.fazenda.gov.br/SimplesNacional</a>) e, para empresas em início de atividade, o <strong>Módulo de Administração Tributária (MAT)</strong> acessado pelo <em>Acompanhamento de Protocolo REDESIM</em>[cite: 7, 8, 10, 15].</p>
+
+      <blockquote>
+        <strong>Atualizações e Correções Técnicas Críticas sobre a Apostila Original:</strong>
+        <ul>
+          <li><strong>Opção em Início de Atividade (Novo Fluxo via MAT):</strong> A apostila original menciona o prazo antigo de "30 dias do último deferimento da inscrição municipal ou estadual, não ultrapassando 60 dias do CNPJ". Na prática atual, para empresas em início de atividade, a intenção de optar pelo Simples Nacional é formalizada no exato momento da inscrição do CNPJ no <strong>MAT</strong> (via <em>Acompanhamento ao Protocolo REDESIM</em>). Caso não realize a opção no MAT nesse momento, a empresa somente poderá solicitar o ingresso no próximo período regular de opção.</li>
+          <li><strong>Novo Prazo Regular de Opção para 2027 (Empresas Já Constituídas):</strong> A apostila afirma que empresas fora do Simples Nacional (ex.: Lucro Presumido) podem solicitar a opção "apenas no mês de janeiro". Para o ano-calendário de <strong>2027</strong>, o <em>Roteiro da Opção pelo Simples Nacional para o ano de 2027</em> (versão de 07/10/2026) definiu que a opção das empresas já em atividade deve ser formalizada de <strong>1º de setembro a 15 de outubro de 2026</strong>, com efeitos a partir de <strong>01/01/2027</strong> (janela que também atendeu empresas novas abertas nesse intervalo que não optaram no MAT).</li>
+          <li><strong>Enquadramento no SIMEI (Apenas Empresário Individual):</strong> Diferentemente do que indica a apostila original, <strong>Sociedade Limitada (LTDA) não pode ser enquadrada como MEI</strong>. Apenas Empresário Individual (EI) que atenda às condições legais e não possua outras empresas cadastradas no CPF pode migrar para MEI no mês de janeiro de cada ano, diretamente pelo Portal do Empreendedor (e não via "Cimei").</li>
+          <li><strong>Exclusão vs. Cancelamento da Opção:</strong> O <em>cancelamento da opção</em> só é possível durante o prazo de análise/formalização, antes de o pedido produzir efeitos. Após a empresa já ser optante, utiliza-se a <strong>Comunicação de Exclusão</strong> — sendo a <em>opcional</em> quando deseja sair espontaneamente e a <em>obrigatória</em> quando já incorreu efetivamente em alguma vedação legal (não existindo exclusão obrigatória preventiva por mera "previsão" de faturamento elevado)[cite: 4, 5, 7].</li>
+        </ul>
+      </blockquote>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>2. Requisitos de Acesso, Autenticação e Procurações no e-CAC</h2>
+      <ul>
+        <li><strong>Acesso via Portal e-CAC (Recomendado):</strong> Acessar <a href="https://cav.receita.fazenda.gov.br/autenticacao/login/index" target="_blank" rel="noopener noreferrer">cav.receita.fazenda.gov.br/autenticacao/login/index</a> e clicar em <strong>Entrar com gov.br</strong> (ou utilizar Certificado Digital ICP-Brasil). Caso o login seja efetuado com conta GOV.BR de Pessoa Física ou como procurador digital, é obrigatório clicar em <strong>Alterar perfil de acesso</strong> no canto superior direito da tela inicial, selecionar <em>Responsável Legal do CNPJ perante a RFB</em> ou <em>Procurador de pessoa jurídica - CNPJ</em>, informar o CNPJ da empresa e clicar em <strong>Alterar</strong>[cite: 8].</li>
+        <li><strong>Acesso via Portal do Simples Nacional (Código de Acesso):</strong> No Portal do Simples Nacional (<a href="https://www8.receita.fazenda.gov.br/SimplesNacional/Default.aspx" target="_blank" rel="noopener noreferrer">www8.receita.fazenda.gov.br/SimplesNacional</a>), o acesso exige CNPJ, CPF do responsável e Código de Acesso gerado em <a href="http://www8.receita.fazenda.gov.br/SimplesNacional/controleAcesso/GeraCodigo.aspx" target="_blank" rel="noopener noreferrer">GeraCodigo.aspx</a>. <strong>Atenção:</strong> o Código de Acesso gerado no Portal do Simples Nacional <em>não é válido</em> para acesso ao e-CAC, e vice-versa[cite: 2, 15].</li>
+        <li><strong>Procuração Eletrônica vs. Procuração RFB (Presencial):</strong> Para que o contador acesse o e-CAC em nome da empresa, podem ser utilizadas a <em>Procuração Eletrônica</em> (feita dentro do e-CAC quando contribuinte e procurador possuem conta GOV.BR Prata/Ouro ou certificado digital) ou a <em>Solicitação de Procuração para a Receita Federal — Procuração RFB</em> (feita fora do e-CAC, em que apenas o procurador precisa de GOV.BR Prata/Ouro ou certificado digital). Em procurações restritas (sem marcar "Todos os Serviços"), é necessário indicar expressamente cada serviço desejado (ex.: <em>Parcelamento Especial Simples Nacional</em>)[cite: 2, 6, 8].</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>3. Matriz Operacional das Atividades no e-CAC e Portal do Simples Nacional</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Operação</th>
+            <th>Onde Acessar</th>
+            <th>Prazos e Regras Vigentes</th>
+            <th>Resultados e Efeitos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Opção pelo Simples Nacional — Empresa Nova (Início de Atividade)</strong></td>
+            <td><strong>MAT</strong> (via <em>Acompanhamento ao Protocolo REDESIM</em>)</td>
+            <td>No exato momento da inscrição do CNPJ</td>
+            <td>Se deferida: efeitos desde a data de inscrição do CNPJ. Se indeferida: gera Termo de Indeferimento (TI), com <strong>30 dias</strong> da inscrição para regularizar pendências ou <strong>20 dias úteis</strong> para impugnar.</td>
+          </tr>
+          <tr>
+            <td><strong>Opção pelo Simples Nacional — Empresa Já Constituída</strong></td>
+            <td>e-CAC / Portal do Simples Nacional (<em>Simples Nacional > Opção > Solicitação de Opção</em>)</td>
+            <td>Para o ano-calendário de 2027: <strong>01/09/2026 a 15/10/2026</strong></td>
+            <td>Análise prévia atualizada uma vez por dia. Se deferida: efeitos a partir de <strong>01/01/2027</strong>. Se indeferida: regularizar pendências até <strong>30/10/2026</strong> ou contestar/impugnar o TI.</td>
+          </tr>
+          <tr>
+            <td><strong>Cancelamento da Opção pelo Simples Nacional</strong></td>
+            <td>e-CAC / Portal do Simples Nacional (<em>Opção</em>)</td>
+            <td>Durante o prazo de formalização da opção</td>
+            <td>Desistência do pedido antes de produzir efeitos no ano-calendário.</td>
+          </tr>
+          <tr>
+            <td><strong>Comunicação de Exclusão Opcional</strong></td>
+            <td>e-CAC / Portal do Simples Nacional (<em>Exclusão > Exclusão do Simples Nacional</em>)</td>
+            <td>A qualquer tempo</td>
+            <td>Se comunicada em janeiro: efeito em <strong>01/01 do próprio ano</strong>. Nos demais meses: efeito em <strong>01/01 do ano seguinte</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Comunicação de Exclusão Obrigatória</strong></td>
+            <td>e-CAC / Portal do Simples Nacional (<em>Exclusão > Exclusão do Simples Nacional</em>)</td>
+            <td>Conforme o fato motivador (ex.: débitos, atividade vedada, RBA acima de R$ 4,8 mi)</td>
+            <td>Não pode ser cancelada pela internet após registrada; erro de motivo ou data exige processo administrativo junto à RFB (salvo mudança de excesso de até 20% para mais de 20%).</td>
+          </tr>
+          <tr>
+            <td><strong>Enquadramento no SIMEI (Migração de EI para MEI)</strong></td>
+            <td>Portal do Empreendedor (GOV.BR/MEI)</td>
+            <td>Mês de <strong>janeiro</strong> de cada ano</td>
+            <td>Exclusivo para Empresário Individual (EI) sem outras empresas no CPF. Toda exclusão do Simples Nacional gera desenquadramento automático do SIMEI[cite: 4, 5, 7, 10].</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>4. Sequência Operacional Passo a Passo no e-CAC</h2>
+
+      <h3>4.1. Solicitação e Acompanhamento de Opção pelo Simples Nacional</h3>
+      <ol>
+        <li>Acessar <a href="https://cav.receita.fazenda.gov.br/autenticacao/login/index" target="_blank" rel="noopener noreferrer">cav.receita.fazenda.gov.br</a> e autenticar-se via <strong>Entrar com gov.br</strong> ou certificado digital.</li>
+        <li>Caso o acesso tenha sido realizado como Pessoa Física ou procurador digital, clicar em <strong>Alterar perfil de acesso</strong>, informar o CNPJ da empresa e confirmar.</li>
+        <li>No menu principal, clicar em <strong>Simples Nacional</strong> e acessar o grupo <strong>Opção</strong>:
+          <ul>
+            <li>Para formalizar o pedido (empresas em atividade): clicar em <strong>Solicitação de Opção pelo Simples Nacional</strong>, conferir a análise prévia (recomenda-se confirmar o pedido mesmo se houver pendências para não perder o prazo) e registrar a solicitação.</li>
+            <li>Para consultar o andamento: clicar em <strong>Acompanhamento da Formalização da Opção pelo Simples Nacional</strong> (a atualização ocorre uma vez por dia, no primeiro acesso).</li>
+          </ul>
+        </li>
+        <li>Se constar <em>Termo de Indeferimento (TI)</em>, regularizar todas as pendências de todos os TIs emitidos dentro do prazo (até 30/10/2026 para empresas existentes na janela de 2026, ou 30 dias da inscrição do CNPJ no caso do MAT) ou apresentar impugnação conforme o ente federado[cite: 7, 8].</li>
+      </ol>
+
+      <h3>4.2. Comunicação de Exclusão do Simples Nacional (Opcional ou Obrigatória)</h3>
+      <ol>
+        <li>No e-CAC (com o perfil do CNPJ alterado) ou no Portal do Simples Nacional, clicar em <strong>Exclusão > Exclusão do Simples Nacional</strong>.</li>
+        <li>Na listagem exibida, selecionar o motivo exato:
+          <ul>
+            <li><strong>Exclusão do Simples Nacional por opção</strong> (saída espontânea); ou</li>
+            <li>Um dos motivos de <strong>Exclusão por comunicação obrigatória do contribuinte</strong> (ex.: Débitos, Natureza jurídica vedada, Atividade econômica vedada, Sócio domiciliado no exterior, Participação no capital de outra PJ, Excesso de receita bruta acima de R$ 4.800.000,00, etc.).</li>
+          </ul>
+        </li>
+        <li>Clicar em <strong>Selecionar Motivo</strong>.</li>
+        <li>Conferir atentamente o motivo e a data de efeito exibidos na tela antes de clicar em <strong>Confirmar a exclusão</strong>, pois <strong>não é possível cancelar pela internet</strong> uma comunicação de exclusão já registrada[cite: 4].</li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>5. Pontos de Atenção Complementares</h2>
+      <ul>
+        <li><strong>Opção pelo Regime Regular de IBS e CBS:</strong> Optantes pelo Simples Nacional podem escolher apurar IBS e CBS "por fora" do DAS (regime regular) utilizando conta <strong>GOV.BR Prata ou Ouro</strong> (ou certificado digital) e representando o CNPJ no serviço exclusivo de Pessoa Jurídica[cite: 11].</li>
+        <li><strong>Alteração Cadastral Equivalente à Exclusão:</strong> A alteração de dados no CNPJ comunicada à RFB que implique vedação legal equivale à comunicação obrigatória de exclusão do Simples Nacional (art. 30, § 3º, da LC nº 123/2006)[cite: 12].</li>
+        <li><strong>Prazos Pós-Exclusão de Ofício:</strong> Em caso de exclusão de ofício por irregularidade fiscal (débitos) ou cadastral, há prazo de <strong>90 dias</strong> para regularização (art. 84, § 1º), e em caso de multa de ofício, <strong>30 dias</strong> para pagamento com desconto de 50% (art. 96, § 1º, I)[cite: 12].</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Referências e Portais Oficiais</h2>
+      <ul>
+        <li><a href="https://cav.receita.fazenda.gov.br/autenticacao/login/index" target="_blank" rel="noopener noreferrer">Portal e-CAC — Centro Virtual de Atendimento da Receita Federal</a></li>
+        <li><a href="https://www8.receita.fazenda.gov.br/SimplesNacional/Default.aspx" target="_blank" rel="noopener noreferrer">Portal do Simples Nacional — Receita Federal / CGSN</a></li>
+        <li><a href="http://www8.receita.fazenda.gov.br/SimplesNacional/controleAcesso/GeraCodigo.aspx" target="_blank" rel="noopener noreferrer">Geração de Código de Acesso do Portal do Simples Nacional</a></li>
+        <li><a href="https://www.gov.br/pt-br/servicos/cadastrar-ou-cancelar-procuracao-para-acesso-ao-e-cac" target="_blank" rel="noopener noreferrer">Portal GOV.BR — Cadastrar ou Cancelar Procuração para Acesso ao e-CAC</a></li>
+        <li><a href="https://www.gov.br/pt-br/servicos/impugnar-indeferimento-pelo-simples" target="_blank" rel="noopener noreferrer">Portal GOV.BR — Impugnar Indeferimento de Opção pelo Simples Nacional</a>[cite: 6, 7, 8, 15]</li>
+      </ul>
+    </section>
+  </main>
+
+</div>
+
+{% endblock titudos %}

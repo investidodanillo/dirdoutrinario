@@ -1,0 +1,912 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'retencoes/obrigacoes/base.html' %}
+{% load static %} <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+			<h2>
+				6.4 Evento R-4010 da EFD-Reinf: Pagamentos/Cr&eacute;ditos a Benefici&aacute;rio Pessoa F&iacute;sica</h2>
+			<p>
+				O <strong>Evento R-4010 (Pagamentos/cr&eacute;ditos a benefici&aacute;rio pessoa f&iacute;sica)</strong> integra o bloco peri&oacute;dico da <strong>S&eacute;rie R-4000</strong> da Escritura&ccedil;&atilde;o Fiscal Digital de Reten&ccedil;&otilde;es e Outras Informa&ccedil;&otilde;es Fiscais (EFD-Reinf) e destina-se &agrave; escritura&ccedil;&atilde;o dos rendimentos pagos, creditados, entregues, empregados ou remetidos a benefici&aacute;rios pessoas f&iacute;sicas &mdash; residentes no Brasil ou no exterior &mdash; que n&atilde;o decorram de rela&ccedil;&atilde;o de trabalho vinculada ao eSocial ou que exijam informa&ccedil;&atilde;o espec&iacute;fica na EFD-Reinf para fins de controle e apura&ccedil;&atilde;o do Imposto sobre a Renda Retido na Fonte (IRRF).</p>
+			<p>
+				Na arquitetura do Sistema P&uacute;blico de Escritura&ccedil;&atilde;o Digital (SPED), o R-4010 assumiu o papel central de substitui&ccedil;&atilde;o das informa&ccedil;&otilde;es de pessoas f&iacute;sicas anteriormente prestadas na DIRF, operando em integra&ccedil;&atilde;o direta com o evento de fechamento <strong>R-4099</strong>, o evento totalizador <strong>R-9015</strong> e a <strong>DCTFWeb</strong>, al&eacute;m de disponibilizar consultas espec&iacute;ficas via API REST para recibos, inclusive nas hip&oacute;teses excepcionais em que n&atilde;o h&aacute; CPF informado para o benefici&aacute;rio.</p>
+			<h3>
+				6.4.1 Conceito, Finalidade e Escopo de Aplica&ccedil;&atilde;o</h3>
+			<p>
+				O evento R-4010 &eacute; utilizado pela fonte pagadora sempre que efetuar pagamento ou cr&eacute;dito a benefici&aacute;rio pessoa f&iacute;sica sujeito &agrave; obriga&ccedil;&atilde;o de declara&ccedil;&atilde;o na EFD-Reinf, independentemente de ter havido reten&ccedil;&atilde;o efetiva do imposto ou de o valor retido situar-se abaixo do limite legal de recolhimento.</p>
+			<ul>
+				<li>
+					<strong>Distin&ccedil;&atilde;o em rela&ccedil;&atilde;o ao R-4020 e ao R-4040:</strong> Quando o benefici&aacute;rio do rendimento &eacute; uma pessoa f&iacute;sica devidamente identificada e a causa da opera&ccedil;&atilde;o &eacute; conhecida, utiliza-se exclusivamente o <strong>R-4010</strong>; caso o benefici&aacute;rio seja pessoa jur&iacute;dica identificada, utiliza-se o <strong>R-4020</strong>; se n&atilde;o houver identifica&ccedil;&atilde;o do benefici&aacute;rio ou comprova&ccedil;&atilde;o da causa/opera&ccedil;&atilde;o (como remunera&ccedil;&atilde;o indireta ou JCP sem benefici&aacute;rio identificado no registro cont&aacute;bil), a escritura&ccedil;&atilde;o desloca-se inicialmente para o <strong>R-4040</strong>.</li>
+				<li>
+					<strong>Tratamento de Pequenos Valores (Regra da Dispensa de Reten&ccedil;&atilde;o):</strong> N&atilde;o existe piso m&iacute;nimo de valor para dispensar o envio da informa&ccedil;&atilde;o na EFD-Reinf. Mesmo quando a reten&ccedil;&atilde;o de IRRF estiver dispensada por resultar em valor inferior a <strong>R$ 10,00</strong> (ou quando houver reten&ccedil;&atilde;o inferior a R$ 10,00), a fonte pagadora deve transmitir o evento R-4010 no m&ecirc;s da ocorr&ecirc;ncia do fato gerador, preenchendo o campo de rendimento tribut&aacute;vel ou base tribut&aacute;vel e deixando o campo referente ao valor da reten&ccedil;&atilde;o sem preenchimento quando dispensada.</li>
+				<li>
+					<strong>Regulariza&ccedil;&atilde;o Posterior de Benefici&aacute;rios N&atilde;o Identificados (CNR 12052):</strong> Nos casos em que Juros sobre o Capital Pr&oacute;prio (JCP) foram escriturados inicialmente no evento R-4040 sob o C&oacute;digo de Natureza de Rendimento <strong>12052</strong> por aus&ecirc;ncia de identifica&ccedil;&atilde;o dos acionistas/s&oacute;cios no registro cont&aacute;bil, no m&ecirc;s em que ocorrer o efetivo pagamento &agrave;s pessoas f&iacute;sicas identificadas o declarante deve transmitir o evento <strong>R-4010</strong> com o mesmo CNR 12052, referenciando no campo <code>{dtEscrCont}</code> a mesma data informada no R-4040; nessa hip&oacute;tese, o R-4010 cumpre fun&ccedil;&atilde;o estritamente declarat&oacute;ria de identifica&ccedil;&atilde;o do benefici&aacute;rio e n&atilde;o gera novo d&eacute;bito para a DCTFWeb.</li>
+			</ul>
+			<h3>
+				6.4.2 Prazo de Transmiss&atilde;o e Pr&eacute;-Requisitos Sist&ecirc;micos</h3>
+			<p>
+				A validade da transmiss&atilde;o do evento R-4010 depende do encadeamento l&oacute;gico com os eventos de tabela da EFD-Reinf e da observ&acirc;ncia rigorosa do calend&aacute;rio fiscal mensal.</p>
+			<h3>
+				&nbsp;Prazo Legal de Envio</h3>
+			<ul>
+				<li>
+					<strong>Regra Geral:</strong> Deve ser transmitido at&eacute; o <strong>dia 15 do m&ecirc;s subsequente</strong> ao m&ecirc;s de refer&ecirc;ncia do fato gerador (pagamento ou cr&eacute;dito), ou <strong>antes do envio do evento de fechamento R-4099</strong>, o que ocorrer primeiro.</li>
+				<li>
+					<strong>Antecipa&ccedil;&atilde;o por Dia N&atilde;o &Uacute;til:</strong> Caso o dia 15 recaia em dia em que n&atilde;o haja expediente banc&aacute;rio, o vencimento para transmiss&atilde;o &eacute; antecipado para o <strong>dia &uacute;til imediatamente anterior</strong>.</li>
+			</ul>
+			<h3>
+				Pr&eacute;-Requisitos Obrigat&oacute;rios e Condicionais</h3>
+			<ol>
+				<li>
+					<strong>R-1000 (Informa&ccedil;&otilde;es do Contribuinte):</strong> Pr&eacute;-requisito absoluto e obrigat&oacute;rio para qualquer declarante, contendo a identifica&ccedil;&atilde;o e o enquadramento tribut&aacute;rio da fonte pagadora.</li>
+				<li>
+					<strong>R-1050 (Tabela de Entidades Ligadas):</strong> Pr&eacute;-requisito condicional exigido sempre que houver pagamento ou cr&eacute;dito relativo a rendimentos oriundos de <strong>Sociedade em Conta de Participa&ccedil;&atilde;o (SCP)</strong>, <strong>fundos de investimento</strong> ou <strong>clubes de investimento</strong> administrados pelo contribuinte declarante, exigindo a informa&ccedil;&atilde;o do respectivo CNPJ previamente cadastrado.</li>
+				<li>
+					<strong>R-1070 (Tabela de Processos Administrativos/Judiciais):</strong> Pr&eacute;-requisito condicional exigido sempre que existir decis&atilde;o administrativa ou judicial que ampare a n&atilde;o reten&ccedil;&atilde;o, suspens&atilde;o da exigibilidade ou altera&ccedil;&atilde;o na base de c&aacute;lculo/al&iacute;quota do tributo informado no R-4010.</li>
+			</ol>
+			<h3>
+				6.4.3 Estrutura T&eacute;cnica e Campos Cr&iacute;ticos do Leiaute R-4010</h3>
+			<p>
+				O preenchimento do evento R-4010 exige o detalhamento preciso das caracter&iacute;sticas do rendimento, do benefici&aacute;rio e da apura&ccedil;&atilde;o tribut&aacute;ria, pois a combina&ccedil;&atilde;o desses atributos determina automaticamente o c&oacute;digo de receita do DARF e a periodicidade de recolhimento.</p>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Grupo / Elemento T&eacute;cnico</th>
+						<th>
+							Regra de Preenchimento e Valida&ccedil;&atilde;o</th>
+						<th>
+							Impacto Fiscal e Sist&ecirc;mico</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>Natureza do Rendimento (<code>{natRend}</code>)</strong></td>
+						<td>
+							Informada conforme a <strong>Tabela 01</strong> anexa aos Leiautes da EFD-Reinf (grupos 10, 11, 12, 13, 14 e 16 aplic&aacute;veis ao R-4010).</td>
+						<td>
+							Define, em conjunto com os demais indicadores, o <strong>C&oacute;digo de Receita</strong>, a <strong>periodicidade de apura&ccedil;&atilde;o</strong> (mensal, decendial ou di&aacute;ria) e a data de vencimento do imposto.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Data do Fato Gerador</strong></td>
+						<td>
+							Data exata em que ocorreu o pagamento ou o cr&eacute;dito do rendimento ao benefici&aacute;rio pessoa f&iacute;sica.</td>
+						<td>
+							Determina o per&iacute;odo de apura&ccedil;&atilde;o (<code>perApur</code> no formato <code>AAAA-MM</code>) e o marco temporal da obriga&ccedil;&atilde;o tribut&aacute;ria.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Compet&ecirc;ncia dos Rendimentos do Trabalho</strong></td>
+						<td>
+							Deve ser informada <strong>exclusivamente</strong> quando se tratar de rendimentos decorrentes do trabalho; n&atilde;o deve ser preenchida para os demais rendimentos.</td>
+						<td>
+							Assegura a vincula&ccedil;&atilde;o correta ao per&iacute;odo de refer&ecirc;ncia trabalhista quando aplic&aacute;vel ao grupo 10.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Indicativo de 13&ordm; Sal&aacute;rio</strong></td>
+						<td>
+							Preenchido apenas nos casos expressamente permitidos pela Tabela 01.</td>
+						<td>
+							Segrega a tributa&ccedil;&atilde;o exclusiva na fonte do 13&ordm; sal&aacute;rio dos rendimentos mensais regulares.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Indicativo de RRA (Rendimentos Recebidos Acumuladamente)</strong></td>
+						<td>
+							Sinaliza rendimentos submetidos &agrave; regra especial do art. 12-A da Lei n&ordm; 7.713/1988 (tabela progressiva multiplicada pelo n&uacute;mero de meses).</td>
+						<td>
+							Altera automaticamente o c&oacute;digo de receita do IRPF para o c&oacute;digo espec&iacute;fico de RRA (<strong>188902</strong>, apura&ccedil;&atilde;o mensal) nas naturezas compat&iacute;veis.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Origem do Rendimento (SCP / Fundos)</strong></td>
+						<td>
+							Informa o indicativo de origem e o <strong>CNPJ correspondente</strong> previamente cadastrado no evento R-1050.</td>
+						<td>
+							Vincula a reten&ccedil;&atilde;o &agrave; entidade ligada administrada pelo declarante.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Indicativo de Decis&atilde;o Judicial</strong></td>
+						<td>
+							Sinaliza que o rendimento decorre de ordem ou senten&ccedil;a judicial (ex.: Grupo 11 da Tabela 01).</td>
+						<td>
+							Direciona a apura&ccedil;&atilde;o para os c&oacute;digos de receita espec&iacute;ficos da Justi&ccedil;a do Trabalho, Federal ou Estadual/Distrital.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Pa&iacute;s de Resid&ecirc;ncia Fiscal no Exterior</strong></td>
+						<td>
+							Informado <strong>somente</strong> quando o benefici&aacute;rio for residente ou domiciliado no exterior para fins fiscais. Se for residente no Brasil, o campo <strong>n&atilde;o deve ser informado</strong>.</td>
+						<td>
+							Altera o regime para <em>Tributa&ccedil;&atilde;o no Exterior = S</em>, modificando o c&oacute;digo de receita e, em regra, alterando a periodicidade para <strong>di&aacute;ria</strong> (ex.: c&oacute;digo 047304, 946601, 947801).</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>Valores de Bases, Dedu&ccedil;&otilde;es e Reten&ccedil;&otilde;es</strong></td>
+						<td>
+							Registro do valor bruto, dedu&ccedil;&otilde;es legais (previd&ecirc;ncia oficial, dependentes, pens&atilde;o aliment&iacute;cia, etc.), base de c&aacute;lculo tribut&aacute;vel e valor do IRRF retido.</td>
+						<td>
+							Alimenta o totalizador R-9015 ap&oacute;s o fechamento R-4099 para composi&ccedil;&atilde;o do d&eacute;bito na DCTFWeb.</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				6.4.4 Matriz de Naturezas de Rendimento (Tabela 01) x C&oacute;digos de Receita no R-4010</h3>
+			<p>
+				A Tabela 01 da EFD-Reinf estrutura os rendimentos pagos a pessoas f&iacute;sicas em grupos tem&aacute;ticos. A tabela a seguir sintetiza os principais grupos, c&oacute;digos de natureza de rendimento (CNR), c&oacute;digos de receita resultantes e respectivas periodicidades de apura&ccedil;&atilde;o conforme o enquadramento fiscal (tributa&ccedil;&atilde;o no pa&iacute;s <code>N</code>, tributa&ccedil;&atilde;o no exterior <code>S</code> ou <code>RRA</code>):</p>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Grupo</th>
+						<th>
+							CNR (Tabela 01)</th>
+						<th>
+							Descri&ccedil;&atilde;o da Natureza do Rendimento</th>
+						<th>
+							Regime / Exterior</th>
+						<th>
+							Tributo</th>
+						<th>
+							C&oacute;digo de Receita</th>
+						<th>
+							Periodicidade</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>10 - Trabalho</strong></td>
+						<td>
+							<code>10001</code></td>
+						<td>
+							Rendimento decorrente do trabalho com v&iacute;nculo empregat&iacute;cio</td>
+						<td>
+							N / RRA / S</td>
+						<td>
+							IRPF / RRA</td>
+						<td>
+							<code>056114</code> (N) | <code>188902</code> (RRA) | <code>047304</code> (S)</td>
+						<td>
+							Mensal (N/RRA) | Di&aacute;rio (S)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>10 - Trabalho</strong></td>
+						<td>
+							<code>10002</code> e <code>10003</code></td>
+						<td>
+							Trabalho sem v&iacute;nculo empregat&iacute;cio (aut&ocirc;nomo) e trabalhador avulso</td>
+						<td>
+							N / RRA / S</td>
+						<td>
+							IRPF / RRA</td>
+						<td>
+							<code>058807</code> (N) | <code>188902</code> (RRA) | <code>047304</code> (S)</td>
+						<td>
+							Mensal (N/RRA) | Di&aacute;rio (S)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>10 - Trabalho</strong></td>
+						<td>
+							<code>10004</code></td>
+						<td>
+							Participa&ccedil;&atilde;o nos lucros ou resultados (PLR)</td>
+						<td>
+							N / RRA / S</td>
+						<td>
+							IRPF / RRA</td>
+						<td>
+							<code>356202</code> (N) | <code>188902</code> (RRA) | <code>047304</code> (S)</td>
+						<td>
+							Mensal (N/RRA) | Di&aacute;rio (S)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>10 - Trabalho</strong></td>
+						<td>
+							<code>10005</code> e <code>10006</code></td>
+						<td>
+							Benef&iacute;cios de Previd&ecirc;ncia Social (RPPS e RGPS)</td>
+						<td>
+							N / RRA / S</td>
+						<td>
+							IRPF / RRA</td>
+						<td>
+							<code>353302</code> (N) | <code>188902</code> (RRA) | <code>047304</code> (S)</td>
+						<td>
+							Mensal (N/RRA) | Di&aacute;rio (S)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>10 - Trabalho</strong></td>
+						<td>
+							<code>10007</code></td>
+						<td>
+							Transporte Rodovi&aacute;rio Internacional de Carga (aut&ocirc;nomo residente no Paraguai)</td>
+						<td>
+							S</td>
+						<td>
+							IRPF</td>
+						<td>
+							<code>061001</code></td>
+						<td>
+							Mensal</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>10 - Trabalho</strong></td>
+						<td>
+							<code>10008</code></td>
+						<td>
+							Honor&aacute;rios advocat&iacute;cios de sucumb&ecirc;ncia (art. 27 da Lei n&ordm; 13.327)</td>
+						<td>
+							N / RRA / S</td>
+						<td>
+							IRPF / RRA</td>
+						<td>
+							<code>520001</code> (N) | <code>188902</code> (RRA) | <code>047304</code> (S)</td>
+						<td>
+							Mensal (N/RRA) | Di&aacute;rio (S)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>11 - Decis&atilde;o Judicial</strong></td>
+						<td>
+							<code>11001</code>, <code>11002</code>, <code>11003</code></td>
+						<td>
+							Decis&atilde;o da Justi&ccedil;a do Trabalho (11001), Federal (11002) ou Estadual/DF (11003)</td>
+						<td>
+							N / RRA / S</td>
+						<td>
+							IRPF / RRA</td>
+						<td>
+							<code>593606</code> / <code>592806</code> / <code>189501</code> (N) | <code>188902</code> (RRA) | <code>047304</code> (S)</td>
+						<td>
+							Mensal (N/RRA) | Di&aacute;rio (S)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>11 - Decis&atilde;o Judicial</strong></td>
+						<td>
+							<code>11004</code> e <code>11005</code></td>
+						<td>
+							Responsabilidade civil / lucros cessantes (11004) e danos morais por senten&ccedil;a (11005)</td>
+						<td>
+							N / RRA / S</td>
+						<td>
+							IRPF / RRA</td>
+						<td>
+							<code>520406</code> / <code>690406</code> (N) | <code>188902</code> (RRA) | <code>047304</code> (S)</td>
+						<td>
+							Mensal (N/RRA) | Di&aacute;rio (S)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>12 - Capital</strong></td>
+						<td>
+							<code>12002</code> a <code>12015</code></td>
+						<td>
+							Resgates e benef&iacute;cios de Previd&ecirc;ncia Complementar, FAPI e VGBL (optantes ou n&atilde;o pela tributa&ccedil;&atilde;o exclusiva)</td>
+						<td>
+							N / RRA / S</td>
+						<td>
+							IRPF / RRA</td>
+						<td>
+							<code>322306</code>, <code>355601</code>, <code>357901</code>, <code>354001</code>, <code>556506</code>, <code>689106</code> (N) | <code>946601</code> (S)</td>
+						<td>
+							Mensal (N/RRA) | Di&aacute;rio (S)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>12 - Capital</strong></td>
+						<td>
+							<code>12016</code> e <code>12044</code></td>
+						<td>
+							Juros sobre o Capital Pr&oacute;prio (JCP) e JCP em empr&eacute;stimo de a&ccedil;&otilde;es</td>
+						<td>
+							N / S</td>
+						<td>
+							IRPF</td>
+						<td>
+							<code>570602</code> / <code>503501</code> (N) | <code>945302</code> (S)</td>
+						<td>
+							Decendial</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>12 - Capital</strong></td>
+						<td>
+							<code>12017</code> a <code>12050</code>, <code>12099</code></td>
+						<td>
+							Aplica&ccedil;&otilde;es financeiras de renda fixa, fundos (FI, FIA, FII, Ficart, Funcines), swap, day trade e bolsa</td>
+						<td>
+							N / S</td>
+						<td>
+							IRPF</td>
+						<td>
+							<code>805302</code>, <code>680002</code>, <code>681302</code>, <code>523204</code>, <code>846802</code>, <code>555702</code> (N) | <code>528604</code> (S)</td>
+						<td>
+							Decendial (regra) | Mensal (FII semestral)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>13 - Alugu&eacute;is e Royalties</strong></td>
+						<td>
+							<code>13001</code> a <code>13007</code></td>
+						<td>
+							Aforamento, loca&ccedil;&atilde;o, subloca&ccedil;&atilde;o, arrendamento, luvas, benfeitorias e juros de aliena&ccedil;&atilde;o a prazo</td>
+						<td>
+							N / RRA / S</td>
+						<td>
+							IRPF / RRA</td>
+						<td>
+							<code>320806</code> (N) | <code>188902</code> (RRA) | <code>947801</code> / <code>048101</code> (S)</td>
+						<td>
+							Mensal (N/RRA) | Di&aacute;rio (S)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>13 - Alugu&eacute;is e Royalties</strong></td>
+						<td>
+							<code>13008</code> a <code>13026</code>, <code>13098</code>, <code>13099</code></td>
+						<td>
+							Direitos autorais (<code>13010</code> = <code>058807</code>), imagem, marcas, patentes, royalties e transfer&ecirc;ncia de atleta</td>
+						<td>
+							N / RRA / S</td>
+						<td>
+							IRPF / RRA</td>
+						<td>
+							<code>320806</code> / <code>058807</code> (N) | <code>188902</code> (RRA) | <code>942701</code> / <code>042201</code> / <code>519201</code> (S)</td>
+						<td>
+							Mensal (N/RRA) | Di&aacute;rio (S)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>14 - Pr&ecirc;mios e Multas</strong></td>
+						<td>
+							<code>14001</code> a <code>14008</code>, <code>14099</code></td>
+						<td>
+							Pr&ecirc;mios em bens ou dinheiro (loterias, concursos, sorteios), capitaliza&ccedil;&atilde;o, bingo e multas por rescis&atilde;o contratual (<code>14008</code>)</td>
+						<td>
+							N / S</td>
+						<td>
+							IRPF</td>
+						<td>
+							<code>091602</code> / <code>867302</code> / <code>938502</code> (N) | <code>047304</code> (S)</td>
+						<td>
+							Decendial (N) | Di&aacute;rio (S)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>16 - Exterior</strong></td>
+						<td>
+							<code>16001</code>, <code>16002</code>, <code>16004</code>, <code>16005</code></td>
+						<td>
+							Servi&ccedil;os t&eacute;cnicos/assist&ecirc;ncia (<code>16001</code>), juros/comiss&otilde;es (<code>16002</code>), obras audiovisuais estrangeiras (<code>16004</code>) e demais rendimentos no exterior (<code>16005</code>)</td>
+						<td>
+							S (Exclusivo)</td>
+						<td>
+							IRPF</td>
+						<td>
+							<code>042201</code> (16001) | <code>048101</code> (16002) | <code>942701</code> (16004) | <code>047304</code> (16005)</td>
+						<td>
+							Di&aacute;rio</td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				6.4.5 Fluxo de Fechamento, Consolida&ccedil;&atilde;o e Consulta de Recibos sem CPF</h3>
+			<p>
+				O ciclo de vida do evento R-4010 n&atilde;o se encerra com a recep&ccedil;&atilde;o individual do arquivo XML; a constitui&ccedil;&atilde;o do cr&eacute;dito tribut&aacute;rio exige a consolida&ccedil;&atilde;o da S&eacute;rie R-4000 e a posterior transmiss&atilde;o da DCTFWeb.</p>
+			<pre class="textual-diagram">
+<code>FLUXO DE PROCESSAMENTO E CONSOLIDA&Ccedil;&Atilde;O DO EVENTO R-4010:
+
+[1. Pr&eacute;-Requisitos]    R-1000 (Contribuinte) + R-1050 (SCP/Fundos, se houver) + R-1070 (Processos, se houver)
+         │
+         ▼
+[2. Envio Peri&oacute;dico]   Transmiss&atilde;o do R-4010 (at&eacute; o dia 15 do m&ecirc;s seguinte ou dia &uacute;til anterior)
+         │             ├──&gt; Gera recibo individual (ou consulta via API REST se sem CPF)
+         ▼
+[3. Fechamento]        Transmiss&atilde;o do R-4099 ({fechRet} = 0 - Fechamento) ap&oacute;s confer&ecirc;ncia dos lotes
+         │             ├──&gt; Processamento ass&iacute;ncrono: aguardar retorno dos eventos peri&oacute;dicos antes de fechar
+         ▼
+[4. Totalizador]       Ambiente Nacional retorna automaticamente o evento R-9015 (Consolida&ccedil;&atilde;o R-4000)
+         │             ├──&gt; Soma os d&eacute;bitos e cr&eacute;ditos apurados nos eventos R-9005 do per&iacute;odo
+         ▼
+[5. Confiss&atilde;o/DARF]    Alimenta&ccedil;&atilde;o autom&aacute;tica da DCTFWeb ──&gt; Transmiss&atilde;o da DCTFWeb ──&gt; Emiss&atilde;o do DARF Numerado</code></pre>
+			<h3>
+				Cuidados Operacionais no Fechamento (R-4099)</h3>
+			<ul>
+				<li>
+					<strong>Processamento Ass&iacute;ncrono:</strong> Como os lotes da EFD-Reinf s&atilde;o processados de forma ass&iacute;ncrona e paralelizada, n&atilde;o se deve enviar o evento de fechamento <strong>R-4099</strong> no mesmo lote ou simultaneamente aos eventos <strong>R-4010</strong>. &Eacute; indispens&aacute;vel confirmar o processamento com sucesso de todos os eventos R-4010 antes de transmitir o R-4099.</li>
+				<li>
+					<strong>Retifica&ccedil;&atilde;o P&oacute;s-Fechamento:</strong> Ap&oacute;s o fechamento bem-sucedido e a gera&ccedil;&atilde;o do totalizador <strong>R-9015</strong>, qualquer inclus&atilde;o, retifica&ccedil;&atilde;o ou exclus&atilde;o de um evento R-4010 exige primeiro o envio de um evento <strong>R-4099 com indicativo de reabertura</strong> (<code>{fechRet} = 1</code>), a realiza&ccedil;&atilde;o dos ajustes e um novo fechamento (<code>{fechRet} = 0</code>), o que gerar&aacute; um novo evento R-9015 atualizado para a DCTFWeb.</li>
+			</ul>
+			<h3>
+				Consulta de Recibo via API REST (Eventos R-4010 sem CPF do Benefici&aacute;rio)</h3>
+			<p>
+				Para situa&ccedil;&otilde;es espec&iacute;ficas em que o evento R-4010 foi transmitido sem a informa&ccedil;&atilde;o do CPF do benefici&aacute;rio (por exemplo, benefici&aacute;rio residente ou domiciliado no exterior dispensado de inscri&ccedil;&atilde;o no CPF), a EFD-Reinf disponibiliza um endpoint REST dedicado para consulta do recibo de entrega:</p>
+			<ul>
+				<li>
+					<strong>Endpoint:</strong> <code>/R4010/semCpfBeneficiario/{tpInsc}/{nrInsc}/{perApur}/{tpInscEstab}/{nrInscEstab}</code></li>
+				<li>
+					<strong><code>tpInsc</code> (Obrigat&oacute;rio):</strong> Tipo de inscri&ccedil;&atilde;o do contribuinte declarante &mdash; <code>1</code> para CNPJ ou <code>2</code> para CPF.</li>
+				<li>
+					<strong><code>nrInsc</code> (Obrigat&oacute;rio):</strong> N&uacute;mero de inscri&ccedil;&atilde;o do contribuinte. Quando CNPJ, informa-se a raiz de 8 posi&ccedil;&otilde;es, exceto se o declarante for &oacute;rg&atilde;o da Administra&ccedil;&atilde;o P&uacute;blica Direta Federal (naturezas jur&iacute;dicas <code>101-5</code>, <code>104-0</code>, <code>107-4</code>, <code>116-3</code> ou <code>134-1</code>), hip&oacute;tese em que deve ser informado o CNPJ completo com 14 posi&ccedil;&otilde;es.</li>
+				<li>
+					<strong><code>perApur</code> (Obrigat&oacute;rio):</strong> Per&iacute;odo de apura&ccedil;&atilde;o no formato <code>AAAA-MM</code>.</li>
+				<li>
+					<strong><code>tpInscEstab</code> (Obrigat&oacute;rio):</strong> Tipo de inscri&ccedil;&atilde;o do estabelecimento pagador &mdash; <code>1</code> (CNPJ), <code>2</code> (CPF) ou <code>3</code> (CAEPF).</li>
+				<li>
+					<strong><code>nrInscEstab</code> (Obrigat&oacute;rio):</strong> N&uacute;mero de inscri&ccedil;&atilde;o completo do estabelecimento pagador (14 ou 11 posi&ccedil;&otilde;es, conforme o tipo).</li>
+			</ul>
+			<h3>
+				6.4.6 Jeton a Conselheiros e Di&aacute;rias de Viagem</h3>
+			<p>
+				A an&aacute;lise t&eacute;cnica dos dois lan&ccedil;amentos extra&iacute;dos do sistema financeiro/cont&aacute;bil do Conselho Regional de Engenharia e Agronomia (CREA-MG &mdash; ERP Implanta) revela <strong>inconsist&ecirc;ncias cr&iacute;ticas de conformidade tribut&aacute;ria, previdenci&aacute;ria e cadastral</strong> que exigem saneamento imediato antes do fechamento das obriga&ccedil;&otilde;es acess&oacute;rias (eSocial, EFD-Reinf e DCTFWeb). A auditoria divide-se em tr&ecirc;s eixos: <strong>(1) Roteamento Obrigat&oacute;rio (eSocial x EFD-Reinf)</strong>, <strong>(2) Confer&ecirc;ncia Matem&aacute;tica e Previdenci&aacute;ria do Jeton</strong> e <strong>(3) Conformidade Cadastral e Fiscal das Di&aacute;rias de Viagem</strong>.</p>
+			<h3>
+				Regra de Ouro de Roteamento: eSocial x EFD-Reinf (S&eacute;rie R-4000)</h3>
+			<p>
+				O primeiro ponto de aten&ccedil;&atilde;o reside na utiliza&ccedil;&atilde;o da <strong>Natureza de Rendimento 10002 (Rendimento decorrente do trabalho sem v&iacute;nculo empregat&iacute;cio)</strong> para ambos os lan&ccedil;amentos. Conforme o Manual de Orienta&ccedil;&atilde;o da EFD-Reinf (MOR) e o Manual de Orienta&ccedil;&atilde;o do eSocial (MOS), h&aacute; uma <strong>regra de exclus&atilde;o m&uacute;tua entre os m&oacute;dulos do SPED</strong>:</p>
+			<ul>
+				<li>
+					<strong>Preval&ecirc;ncia do eSocial para Rendimentos do Trabalho:</strong> Todo rendimento pago a pessoa f&iacute;sica decorrente de rela&ccedil;&atilde;o de trabalho &mdash; <strong>inclusive sem v&iacute;nculo empregat&iacute;cio</strong>, como contribuintes individuais, dirigentes estatut&aacute;rios e <strong>conselheiros (jetons e di&aacute;rias)</strong> &mdash; deve ser escriturado <strong>exclusivamente no eSocial</strong> (Eventos <code>S-1200</code> &mdash; Remunera&ccedil;&atilde;o de Trabalhador e <code>S-1210</code> &mdash; Pagamentos de Rendimentos do Trabalho), utilizando as rubricas da Tabela 03 (ex.: Rubrica <code>1000</code>/<code>1009</code> para jeton/remunera&ccedil;&atilde;o e Rubrica <code>1651</code> para di&aacute;rias de viagem).</li>
+				<li>
+					<strong>Car&aacute;ter Residual do Evento R-4010 da EFD-Reinf (Natureza 10002):</strong> A EFD-Reinf (Evento R-4010, c&oacute;digo <code>10002</code>, DARF <code>058807</code>) somente deve ser utilizada para rendimentos do trabalho sem v&iacute;nculo empregat&iacute;cio <strong>nos casos excepcionais em que n&atilde;o sejam pass&iacute;veis de informa&ccedil;&atilde;o no eSocial</strong> (por exemplo, pagamentos efetuados por &oacute;rg&atilde;os p&uacute;blicos a servidores vinculados exclusivamente a RPPS que n&atilde;o transitam pelo eSocial do ente pagador, ou situa&ccedil;&otilde;es espec&iacute;ficas previstas no manual). Como os Conselhos Profissionais contratam seus empregados pelo regime da CLT e enviam os eventos de contribuintes individuais (categoria <code>721</code> ou <code>722</code> &mdash; Diretor/Conselheiro sem v&iacute;nculo) pelo eSocial, <strong>lan&ccedil;ar o jeton e as di&aacute;rias simultaneamente ou indevidamente no R-4010 gera duplicidade de d&eacute;bito na DCTFWeb ou rejei&ccedil;&atilde;o de malha fiscal</strong>.</li>
+			</ul>
+			<h3>
+				Pagamento de Jeton a Conselheiros</h3>
+			<ul>
+				<li>
+					Conforme o MAFON/RFB e o RIR/2018 (art. 36 e art. 677), o jeton pago pela participa&ccedil;&atilde;o em reuni&otilde;es de &oacute;rg&atilde;os de delibera&ccedil;&atilde;o coletiva/conselhos constitui <strong>remunera&ccedil;&atilde;o de conselheiro/membro de &oacute;rg&atilde;o estatut&aacute;rio</strong>, tributada na fonte pela tabela progressiva mensal sob o c&oacute;digo <strong>0588</strong>.</li>
+				<li>
+					O membro de conselho de fiscaliza&ccedil;&atilde;o profissional que recebe jeton enquadra-se como <strong>Contribuinte Individual</strong>. Incide <strong>INSS retido na fonte de 11%</strong> sobre o valor bruto (limitado ao teto do RGPS) e <strong>INSS Patronal de 20%</strong> a cargo do Conselho (sem teto), informados no eSocial (<code>S-1200</code>).</li>
+			</ul>
+			<h3>
+				Exemplo: Ficha de Lan&ccedil;amento - Jeton</h3>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Campo / Par&acirc;metro</th>
+						<th>
+							Especifica&ccedil;&atilde;o T&eacute;cnica e Fiscal</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>RENDIMENTO</strong></td>
+						<td>
+							Jeton a Conselheiros (Remunera&ccedil;&atilde;o por participa&ccedil;&atilde;o em sess&otilde;es plen&aacute;rias/deliberativas)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>HIST&Oacute;RICO</strong></td>
+						<td>
+							Pagamento de jeton referente &agrave; participa&ccedil;&atilde;o em reuni&otilde;es ordin&aacute;rias/extraordin&aacute;rias do Plen&aacute;rio, conforme Resolu&ccedil;&atilde;o/Portaria interna do Conselho.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>FAVORECIDO DA DESPESA</strong></td>
+						<td>
+							MARIA JOAQUINA DE AMARAL PEREIRA GOIS (Conselheira &mdash; Contribuinte Individual)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>ESCRITURA&Ccedil;&Atilde;O DIGITAL</strong></td>
+						<td>
+							<strong>eSocial</strong> (Eventos S-1200 / S-1210) &rarr; Integra&ccedil;&atilde;o autom&aacute;tica com <strong>DCTFWeb</strong></td>
+					</tr>
+					<tr>
+						<td>
+							<strong>NATUREZA DE RENDIMENTO</strong></td>
+						<td>
+							<strong>10002</strong> - Rendimento decorrente do trabalho sem v&iacute;nculo empregat&iacute;cio</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>C&Oacute;DIGO DE RECEITA DARF</strong></td>
+						<td>
+							<strong>0588</strong> (<code>0588-07</code> &mdash; IRRF Trabalho sem V&iacute;nculo Empregat&iacute;cio) + C&oacute;digo Previdenci&aacute;rio (1082/1099 via DCTFWeb)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>VALOR TOTAL DA DESPESA (BRUTO)</strong></td>
+						<td>
+							<strong>R$ 11.830,00</strong></td>
+					</tr>
+					<tr>
+						<td>
+							<strong>DEDU&Ccedil;&Atilde;O PREVIDENCI&Aacute;RIA (INSS 11% - TETO RGPS)</strong></td>
+						<td>
+							Reten&ccedil;&atilde;o de 11% limitada ao teto do RGPS (dedut&iacute;vel na apura&ccedil;&atilde;o da base de c&aacute;lculo do IRRF)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>RETEN&Ccedil;&Atilde;O DE IRRF (DARF 0588)</strong></td>
+						<td>
+							<strong>R$ 2.177,54</strong> (Apurado pela Tabela Progressiva Mensal sobre <code>Valor Bruto - INSS Retido - Dependentes</code>)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>VALOR L&Iacute;QUIDO DA DESPESA (AP&Oacute;S IRRF)</strong></td>
+						<td>
+							<strong>R$ 9.652,46</strong> <em>(a deduzir o INSS retido conforme saldo de teto mensal do contribuinte)</em></td>
+					</tr>
+				</tbody>
+			</table>
+			<ul>
+				<li>
+					<strong>Conclus&atilde;o Matem&aacute;tica:</strong> O sistema utilizou o <strong>Desconto Simplificado Mensal de R$ 607,20</strong> (correspondente a 25% do limite da faixa de isen&ccedil;&atilde;o de R$ 2.428,80, vigente desde maio/2025, nos termos do art. 4&ordm;, &sect; 2&ordm;, da Lei n&ordm; 9.250/1995). Como o rendimento bruto (R$ 11.830,00) supera o limite de R$ 7.350,00 da faixa de transi&ccedil;&atilde;o de isen&ccedil;&atilde;o/redu&ccedil;&atilde;o de 2026, n&atilde;o h&aacute; aplica&ccedil;&atilde;o do redutor adicional da faixa intermedi&aacute;ria (R$ 5.000,01 a R$ 7.350,00).</li>
+				<li>
+					<strong>Alerta Previdenci&aacute;rio na Mem&oacute;ria de C&aacute;lculo:</strong> Caso o conselheiro <strong>n&atilde;o</strong> comprove j&aacute; ter recolhido INSS pelo teto do RGPS em outras fontes no mesmo m&ecirc;s, o Conselho deve reter <strong>11% de INSS</strong> (<code>R$ 11.830,00 &times; 11% = R$ 1.301,30</code>, limitado ao teto previdenci&aacute;rio vigente). Nesse caso, a dedu&ccedil;&atilde;o legal do INSS (ex.: R$ 932,31 no teto) seria superior ao desconto simplificado de R$ 607,20, reduzindo a base do IRRF e alterando o valor l&iacute;quido a pagar!</li>
+			</ul>
+			<h3>
+				Pagamento de Di&aacute;rias de Viagem</h3>
+			<h3>
+				Requisitos Legais para Manuten&ccedil;&atilde;o da Isen&ccedil;&atilde;o das Di&aacute;rias (Solu&ccedil;&atilde;o de Consulta Cosit n&ordm; 87/2023 e n&ordm; 69/2025)</h3>
+			<p>
+				Conforme consolidado pela Receita Federal do Brasil no MAFON (Solu&ccedil;&otilde;es de Consulta Cosit n&ordm; 87/2023 e n&ordm; 69/2025), a isen&ccedil;&atilde;o do IRRF sobre di&aacute;rias de viagem para conselheiros e colaboradores eventuais exige o cumprimento cumulativo de tr&ecirc;s condi&ccedil;&otilde;es:</p>
+			<ol>
+				<li>
+					<strong>Deslocamento Efetivo para Fora da Sede:</strong> A viagem deve ocorrer para munic&iacute;pio diverso daquele onde o conselheiro reside ou exerce habitualmente suas atribui&ccedil;&otilde;es no Conselho (no caso, deslocamento para Belo Horizonte - MG);</li>
+				<li>
+					<strong>Proporcionalidade e Ato Normativo Interno:</strong> Os valores devem obedecer &agrave; tabela oficial aprovada por Portaria/Decis&atilde;o do Conselho (Decis&atilde;o/Portaria vigente a partir de 09/10/2025), guardando estrita compatibilidade com os dias de efetivo afastamento;</li>
+				<li>
+					<strong>Comprova&ccedil;&atilde;o Documental do Deslocamento:</strong> Embora nas di&aacute;rias regidas por tabela normativa n&atilde;o se exija a apresenta&ccedil;&atilde;o de notas fiscais de cada refei&ccedil;&atilde;o ou hotel (diferentemente do reembolso de despesas), &eacute; indispens&aacute;vel arquivar no processo de pagamento a <strong>convoca&ccedil;&atilde;o oficial, os comprovantes de embarque/deslocamento e a lista de presen&ccedil;a/certificado do treinamento</strong>, sob pena de o valor ser tributado como remunera&ccedil;&atilde;o comum (c&oacute;digo 0588).</li>
+				<li>
+					<strong>Alerta de Controle Interno / TCU:</strong> Uma viagem com ida em 20/01 e retorno em 22/01 comporta, pela regra geral da Administra&ccedil;&atilde;o P&uacute;blica (Decreto n&ordm; 5.992/2006), no m&aacute;ximo <strong>2,5 di&aacute;rias</strong> (2 pernoites + meia di&aacute;ria do dia de retorno). O pagamento de 4,5 di&aacute;rias sem justificativa documental (ex.: deslocamento terrestre pr&eacute;vio/posterior) pode ser glosado pelo Tribunal de Contas da Uni&atilde;o (TCU) e descaracterizado pela Receita Federal como verba remunerat&oacute;ria disfar&ccedil;ada.</li>
+			</ol>
+			<h3>
+				Exemplo: Ficha de Lan&ccedil;amento &mdash; Di&aacute;rias de Viagem</h3>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Campo / Par&acirc;metro</th>
+						<th>
+							Especifica&ccedil;&atilde;o T&eacute;cnica e Fiscal</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>RENDIMENTO</strong></td>
+						<td>
+							Di&aacute;rias de Viagem &mdash; Funcion&aacute;rios (Verba indenizat&oacute;ria por deslocamento a servi&ccedil;o)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>HIST&Oacute;RICO</strong></td>
+						<td>
+							Concess&atilde;o de di&aacute;rias para cobertura de despesas com pousada e alimenta&ccedil;&atilde;o em viagem institucional fora da sede, conforme Portaria/Ato de Concess&atilde;o.</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>FAVORECIDO DA DESPESA</strong></td>
+						<td>
+							ANA J&Uacute;LIA (Funcion&aacute;ria &mdash; V&iacute;nculo Empregat&iacute;cio / Estatut&aacute;rio)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>ESCRITURA&Ccedil;&Atilde;O DIGITAL</strong></td>
+						<td>
+							<strong>eSocial</strong> (Eventos S-1200 / S-1210 &mdash; Rubrica espec&iacute;fica de Di&aacute;rias Isentas)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>NATUREZA DE RENDIMENTO</strong></td>
+						<td>
+							<strong>10001</strong> - Rendimento decorrente do trabalho com v&iacute;nculo empregat&iacute;cio</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>C&Oacute;DIGO DE RECEITA DARF</strong></td>
+						<td>
+							<strong>N&atilde;o aplic&aacute;vel (Isento)</strong> <em>(C&oacute;digo de v&iacute;nculo da natureza 10001 para parcelas tribut&aacute;veis: 0561)</em></td>
+					</tr>
+					<tr>
+						<td>
+							<strong>VALOR TOTAL DA DESPESA (BRUTO)</strong></td>
+						<td>
+							<strong>R$ 4.500,00</strong></td>
+					</tr>
+					<tr>
+						<td>
+							<strong>RENDIMENTOS ISENTOS E N&Atilde;O TRIBUT&Aacute;VEIS</strong></td>
+						<td>
+							<strong>R$ 4.500,00</strong> (Enquadramento: <em>Di&aacute;rias de viagem e ajudas de custo</em> &mdash; art. 6&ordm;, II, Lei n&ordm; 7.713/1988)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>RETEN&Ccedil;&Atilde;O DE IRRF / INSS</strong></td>
+						<td>
+							<strong>R$ 0,00</strong> (Isen&ccedil;&atilde;o legal de IRRF e n&atilde;o incid&ecirc;ncia de contribui&ccedil;&atilde;o previdenci&aacute;ria)</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>VALOR L&Iacute;QUIDO DA DESPESA</strong></td>
+						<td>
+							<strong>R$ 4.500,00</strong></td>
+					</tr>
+				</tbody>
+			</table>
+			<h3>
+				Di&aacute;rias de Funcion&aacute;rios e Despesas Subcontratadas de Viagem</h3>
+			<p>
+				Nos Conselhos de Fiscaliza&ccedil;&atilde;o Profissional (autarquias federais <em>sui generis</em>), a execu&ccedil;&atilde;o de despesas com deslocamento institucional de empregados ou servidores frequentemente combina o pagamento direto de <strong>di&aacute;rias de viagem</strong> ao trabalhador com a liquida&ccedil;&atilde;o de <strong>servi&ccedil;os subcontratados ou intermediados</strong> (passagens a&eacute;reas, tarifas aeroportu&aacute;rias e t&aacute;xi/transporte local) prestados por pessoas jur&iacute;dicas. A escritura&ccedil;&atilde;o digital e a reten&ccedil;&atilde;o na fonte exigem o segregamento preciso entre o <strong>eSocial</strong> (verbas trabalhistas/indenizat&oacute;rias da pessoa f&iacute;sica) e a <strong>EFD-Reinf &mdash; Evento R-4020</strong> (pagamentos a pessoas jur&iacute;dicas), observando-se as regras espec&iacute;ficas da <strong>IN RFB n&ordm; 1.234/2012</strong> para autarquias federais e a Tabela 01 da Receita Federal.</p>
+			<h4>
+				6.4.1. Enquadramento Normativo por Favorecido e Natureza da Despesa</h4>
+			<ul>
+				<li>
+					<strong>Di&aacute;rias de Viagem a Funcion&aacute;rio (MARIA MARIA&nbsp;&mdash; R$ 4.000,00):</strong>
+					<ul>
+						<li>
+							<em>Natureza Jur&iacute;dica e Isen&ccedil;&atilde;o:</em> Verba indenizat&oacute;ria destinada &agrave; cobertura de alimenta&ccedil;&atilde;o e pousada em deslocamento eventual fora da sede de trabalho, isenta de IRRF (art. 6&ordm;, II, da Lei n&ordm; 7.713/1988; art. 35, I, &quot;a&quot;, do RIR/2018) e n&atilde;o integrante do sal&aacute;rio de contribui&ccedil;&atilde;o previdenci&aacute;rio (art. 28, &sect; 9&ordm;, &quot;h&quot;, da Lei n&ordm; 8.212/1991).</li>
+						<li>
+							<em>Ambiente e Natureza de Rendimento:</em> Escritura&ccedil;&atilde;o exclusiva no <strong>eSocial</strong> (Eventos <code>S-1200</code> / <code>S-1210</code>), vinculada &agrave; <strong>Natureza de Rendimento 10001</strong> (<em>Rendimento decorrente do trabalho com v&iacute;nculo empregat&iacute;cio</em>), na rubrica de rendimentos isentos e n&atilde;o tribut&aacute;veis (<em>Di&aacute;rias e ajudas de custo</em>), sem gera&ccedil;&atilde;o de DARF.</li>
+					</ul>
+				</li>
+				<li>
+					<strong>Cooperativa de Transporte / T&aacute;xi (COOPERTAXI &mdash; R$ 134,26):</strong>
+					<ul>
+						<li>
+							<em>Natureza Jur&iacute;dica e Enquadramento (Evento R-4020):</em> Presta&ccedil;&atilde;o de servi&ccedil;o de transporte individual de passageiros por cooperativa de t&aacute;xi/r&aacute;diot&aacute;xi (Pessoa Jur&iacute;dica). A escritura&ccedil;&atilde;o ocorre no <strong>Evento R-4020 da EFD-Reinf</strong> sob a <strong>Natureza de Rendimento 17006</strong> (<em>Servi&ccedil;os pessoais prestados por associados de cooperativas de trabalho</em>) ou <strong>17023</strong> (<em>Transporte de passageiros</em>).</li>
+						<li>
+							<em>Regime de Reten&ccedil;&atilde;o (IN RFB n&ordm; 1.234/2012, art. 5&ordm;-A e Anexo I):</em> Nos pagamentos efetuados por autarquias federais &agrave;s cooperativas de r&aacute;diot&aacute;xi e transporte de passageiros sobre atos cooperados, h&aacute; <strong>dispensa de reten&ccedil;&atilde;o de PIS/Pasep e COFINS</strong> (art. 5&ordm;-A da IN RFB n&ordm; 1.234/2012) e <strong>al&iacute;quota zero de IRPJ e CSLL</strong> (Anexo I da IN RFB n&ordm; 1.234/2012 &mdash; Servi&ccedil;os prestados por cooperativas), resultando em <strong>reten&ccedil;&atilde;o total de 0,00%</strong> (sem recolhimento de DARF).</li>
+					</ul>
+				</li>
+				<li>
+					<strong>Concession&aacute;rias Aeroportu&aacute;rias &mdash; Tarifas de Embarque (INFRAMERICA e Concession&aacute;ria Aeroporto Internacional &mdash; R$ 32,87 cada):</strong>
+					<ul>
+						<li>
+							<em>Natureza de Rendimento e C&oacute;digo DARF:</em> Conforme o Anexo I da IN RFB n&ordm; 1.234/2012, as tarifas de embarque vinculadas ao transporte a&eacute;reo dom&eacute;stico de passageiros sujeitam-se &agrave; reten&ccedil;&atilde;o global de <strong>7,05%</strong> (IRPJ 2,40% + CSLL 1,00% + COFINS 3,00% + PIS/Pasep 0,65%) sob o <strong>C&oacute;digo DARF 6175</strong>, escrituradas no <strong>Evento R-4020 da EFD-Reinf</strong> na <strong>Natureza de Rendimento 17023</strong> (<em>Passagens a&eacute;reas, rodovi&aacute;rias e demais servi&ccedil;os de transporte de passageiros, inclusive tarifa de embarque</em>).</li>
+						<li>
+							<em>Regra de Dispensa de Recolhimento (Valor Igual ou Inferior a R$ 10,00):</em> Nos termos do art. 3&ordm;, &sect; 6&ordm;, da IN RFB n&ordm; 1.234/2012 e do art. 67 da Lei n&ordm; 9.430/1996, fica dispensada a reten&ccedil;&atilde;o quando o valor do tributo a reter em cada pagamento for <strong>igual ou inferior a R$ 10,00</strong>. Como cada opera&ccedil;&atilde;o isolada de R$ 32,87 apura reten&ccedil;&atilde;o de <strong>R$ 2,32</strong> (<code>R$ 32,87 &times; 7,05%</code>), o recolhimento do DARF 6175 &eacute; dispensado individualmente (salvo se houver m&uacute;ltiplos pagamentos &agrave; mesma concession&aacute;ria dentro do mesmo per&iacute;odo de apura&ccedil;&atilde;o cuja soma ultrapasse o limite legal de dispensa).</li>
+					</ul>
+				</li>
+				<li>
+					<strong>Companhia A&eacute;rea Nacional &mdash; Passagens A&eacute;reas Dom&eacute;sticas (GOL LINHAS A&Eacute;REAS S/A &mdash; 4 bilhetes de R$ 700,00 = R$ 2.800,00):</strong>
+					<ul>
+						<li>
+							<em>Regra de Reten&ccedil;&atilde;o nas Autarquias Federais (Art. 12 e Anexo I da IN RFB n&ordm; 1.234/2012):</em> Na aquisi&ccedil;&atilde;o de passagens a&eacute;reas dom&eacute;sticas (ainda que intermediadas por ag&ecirc;ncia de viagens), a reten&ccedil;&atilde;o &eacute; efetuada diretamente em nome e CNPJ da companhia a&eacute;rea executora do transporte, sob a <strong>Natureza de Rendimento 17023</strong> no <strong>Evento R-4020 da EFD-Reinf</strong>.</li>
+						<li>
+							<em>Al&iacute;quota Integral vs. Al&iacute;quota Reduzida (Solu&ccedil;&atilde;o de Consulta Cosit / Art. 5&ordm; da IN RFB n&ordm; 1.234/2012):</em> A al&iacute;quota padr&atilde;o para transporte dom&eacute;stico de passageiros &eacute; de <strong>7,05%</strong> (<strong>C&oacute;digo DARF 6175</strong>: 2,40% IRPJ + 1,00% CSLL + 3,00% COFINS + 0,65% PIS). Entretanto, quando o servi&ccedil;o de transporte a&eacute;reo regular de passageiros estiver amparado por <strong>al&iacute;quota zero de PIS/Pasep e COFINS</strong> (art. 1&ordm; da Lei n&ordm; 14.592/2023 / PERSE ou hip&oacute;teses do art. 5&ordm; da IN RFB n&ordm; 1.234/2012 devidamente declaradas no documento fiscal), aplica-se a dispensa de reten&ccedil;&atilde;o de PIS/COFINS, remanescendo a reten&ccedil;&atilde;o de <strong>IRPJ (2,40% &mdash; C&oacute;digo DARF 6256)</strong> e <strong>CSLL (1,00% &mdash; C&oacute;digo DARF 6228)</strong>, totalizando <strong>3,40%</strong> por bilhete.</li>
+					</ul>
+				</li>
+			</ul>
+			<h4>
+				&nbsp;Ficha T&eacute;cnica Consolidada de Escritura&ccedil;&atilde;o (eSocial e EFD-Reinf)</h4>
+			<table>
+				<thead>
+					<tr>
+						<th>
+							Favorecido</th>
+						<th>
+							Obriga&ccedil;&atilde;o Acess&oacute;ria</th>
+						<th>
+							Natureza de Rendimento</th>
+						<th>
+							Valor Bruto (R$)</th>
+						<th>
+							Enquadramento Tribut&aacute;rio / Al&iacute;quota</th>
+						<th>
+							C&oacute;digo DARF</th>
+						<th>
+							Valor Retido (R$)</th>
+						<th>
+							Valor L&iacute;quido (R$)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong>MARIA MARIA</strong><strong>&nbsp;</strong><br />
+							(Funcion&aacute;ria &mdash; Di&aacute;rias de Viagem)</td>
+						<td>
+							<strong>eSocial</strong><br />
+							(S-1200 / S-1210)</td>
+						<td>
+							<strong>10001</strong> - Rendimento decorrente do trabalho com v&iacute;nculo empregat&iacute;cio (Isento: Di&aacute;ria de viagem)</td>
+						<td>
+							4.000,00</td>
+						<td>
+							Isento (art. 6&ordm;, II, Lei n&ordm; 7.713/1988)</td>
+						<td>
+							N/A</td>
+						<td>
+							0,00</td>
+						<td>
+							4.000,00</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>COOPERTAXI - COOPERATIVA DE TRANSPORTE</strong></td>
+						<td>
+							<strong>EFD-Reinf</strong><br />
+							(Evento R-4020)</td>
+						<td>
+							<strong>17006</strong> - Servi&ccedil;os pessoais prestados por associados de cooperativas de trabalho (ou <strong>17023</strong>)</td>
+						<td>
+							134,26</td>
+						<td>
+							Dispensa PIS/COFINS (art. 5&ordm;-A IN 1.234/12) e Al&iacute;quota 0% IRPJ/CSLL (Anexo I)</td>
+						<td>
+							N/A</td>
+						<td>
+							0,00</td>
+						<td>
+							134,26</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>INFRAMERICA EST. CONC. DO AEROP. DE BRAS&Iacute;LIA S/A</strong></td>
+						<td>
+							<strong>EFD-Reinf</strong><br />
+							(Evento R-4020)</td>
+						<td>
+							<strong>17023</strong> - Passagens a&eacute;reas, rodovi&aacute;rias e demais servi&ccedil;os de transporte de passageiros, inclusive tarifa de embarque</td>
+						<td>
+							32,87</td>
+						<td>
+							7,05% (Dispensado de reten&ccedil;&atilde;o por valor &le; R$ 10,00 &mdash; art. 3&ordm;, &sect; 6&ordm;, IN 1.234/12)</td>
+						<td>
+							6175 (Dispensado)</td>
+						<td>
+							0,00</td>
+						<td>
+							32,87</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>CONCESSION&Aacute;RIA AEROPORTO INTERNACIONAL</strong></td>
+						<td>
+							<strong>EFD-Reinf</strong><br />
+							(Evento R-4020)</td>
+						<td>
+							<strong>17023</strong> - Passagens a&eacute;reas, rodovi&aacute;rias e demais servi&ccedil;os de transporte de passageiros, inclusive tarifa de embarque</td>
+						<td>
+							32,87</td>
+						<td>
+							7,05% (Dispensado de reten&ccedil;&atilde;o por valor &le; R$ 10,00 &mdash; art. 3&ordm;, &sect; 6&ordm;, IN 1.234/12)</td>
+						<td>
+							6175 (Dispensado)</td>
+						<td>
+							0,00</td>
+						<td>
+							32,87</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>GOL LINHAS A&Eacute;REAS S/A</strong><br />
+							(Bilhete 1 &mdash; Passagem A&eacute;rea Dom&eacute;stica)</td>
+						<td>
+							<strong>EFD-Reinf</strong><br />
+							(Evento R-4020)</td>
+						<td>
+							<strong>17023</strong> - Passagens a&eacute;reas, rodovi&aacute;rias e demais servi&ccedil;os de transporte de passageiros</td>
+						<td>
+							700,00</td>
+						<td>
+							IRPJ 2,40% (R$ 16,80)<br />
+							CSLL 1,00% (R$ 7,00)<br />
+							<em>(Dispensa PIS/COFINS)</em></td>
+						<td>
+							<strong>6256</strong> (IRPJ)<br />
+							<strong>6228</strong> (CSLL)</td>
+						<td>
+							23,80</td>
+						<td>
+							676,20</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>GOL LINHAS A&Eacute;REAS S/A</strong><br />
+							(Bilhete 2 &mdash; Passagem A&eacute;rea Dom&eacute;stica)</td>
+						<td>
+							<strong>EFD-Reinf</strong><br />
+							(Evento R-4020)</td>
+						<td>
+							<strong>17023</strong> - Passagens a&eacute;reas, rodovi&aacute;rias e demais servi&ccedil;os de transporte de passageiros</td>
+						<td>
+							700,00</td>
+						<td>
+							IRPJ 2,40% (R$ 16,80)<br />
+							CSLL 1,00% (R$ 7,00)<br />
+							<em>(Dispensa PIS/COFINS)</em></td>
+						<td>
+							<strong>6256</strong> (IRPJ)<br />
+							<strong>6228</strong> (CSLL)</td>
+						<td>
+							23,80</td>
+						<td>
+							676,20</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>GOL LINHAS A&Eacute;REAS S/A</strong><br />
+							(Bilhete 3 &mdash; Passagem A&eacute;rea Dom&eacute;stica)</td>
+						<td>
+							<strong>EFD-Reinf</strong><br />
+							(Evento R-4020)</td>
+						<td>
+							<strong>17023</strong> - Passagens a&eacute;reas, rodovi&aacute;rias e demais servi&ccedil;os de transporte de passageiros</td>
+						<td>
+							700,00</td>
+						<td>
+							IRPJ 2,40% (R$ 16,80)<br />
+							CSLL 1,00% (R$ 7,00)<br />
+							<em>(Dispensa PIS/COFINS)</em></td>
+						<td>
+							<strong>6256</strong> (IRPJ)<br />
+							<strong>6228</strong> (CSLL)</td>
+						<td>
+							23,80</td>
+						<td>
+							676,20</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>GOL LINHAS A&Eacute;REAS S/A</strong><br />
+							(Bilhete 4 &mdash; Passagem A&eacute;rea Dom&eacute;stica)</td>
+						<td>
+							<strong>EFD-Reinf</strong><br />
+							(Evento R-4020)</td>
+						<td>
+							<strong>17023</strong> - Passagens a&eacute;reas, rodovi&aacute;rias e demais servi&ccedil;os de transporte de passageiros</td>
+						<td>
+							700,00</td>
+						<td>
+							IRPJ 2,40% (R$ 16,80)<br />
+							CSLL 1,00% (R$ 7,00)<br />
+							<em>(Dispensa PIS/COFINS)</em></td>
+						<td>
+							<strong>6256</strong> (IRPJ)<br />
+							<strong>6228</strong> (CSLL)</td>
+						<td>
+							23,80</td>
+						<td>
+							676,20</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>TOTAIS CONSOLIDADOS DA DESPESA</strong></td>
+						<td>
+							<strong>eSocial + EFD-Reinf</strong></td>
+						<td>
+							<strong>Rendimento Isento: R$ 4.000,00</strong><br />
+							<strong>Dispensados de Reten&ccedil;&atilde;o: R$ 200,00</strong></td>
+						<td>
+							<strong>7.000,00</strong></td>
+						<td>
+							<strong>IRPJ (6256): R$ 67,20</strong><br />
+							<strong>CSLL (6228): R$ 28,00</strong></td>
+						<td>
+							<strong>6256 / 6228</strong></td>
+						<td>
+							<strong>95,20</strong></td>
+						<td>
+							<strong>6.904,80</strong></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+
+</div>
+
+
+
+
+
+
+{% endblock titudos %}

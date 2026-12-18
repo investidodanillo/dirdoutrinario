@@ -1,0 +1,172 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'dsocietario/ds_inicio/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+  <header>
+    <h1>GOV.BR Avançado — Cadastro, Níveis de Confiabilidade, Vinculação de CNPJ e Representação</h1>
+    <p>Manual Técnico e Operacional de Utilização para Escritórios Contábeis, Empresários, Sócios e Procuradores</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Identificação do Sistema, Órgão Gestor e Arquitetura de Identidade Digital</h2>
+      <p>O <strong>GOV.BR</strong> (<a href="https://acesso.gov.br/" target="_blank" rel="noopener noreferrer">https://acesso.gov.br/</a>) é a plataforma oficial de autenticação única do Governo Federal, atualmente gerida pelo <strong>Ministério da Gestão e da Inovação em Serviços Públicos (MGI)</strong>, funcionando como chave de acesso aos portais fiscais e societários (e-CAC, Portal Nacional da REDESIM, Portal do Empreendedor MEI, Portais das Juntas Comerciais, PGFN/REGULARIZE e Portal da Tributação sobre o Consumo).</p>
+      <blockquote>
+        <strong>Esclarecimentos Técnicos sobre Vinculação de CNPJ e Apostilas de Aula:</strong>
+        <ul>
+          <li><strong>Distinção entre Vinculação de CNPJ via e-CNPJ e Representação no e-CAC:</strong> A função <em>Vincular Empresas via e-CNPJ</em> dentro do painel GOV.BR exige Certificado Digital ICP-Brasil de Pessoa Jurídica (<strong>e-CNPJ</strong> A1 ou A3) e associa aquele CNPJ ao perfil de cadastro no GOV.BR. Entretanto, para operar o <strong>Portal e-CAC</strong>, o <strong>Portal do Simples Nacional</strong> ou o <strong>Portal da Tributação sobre o Consumo</strong>, não é obrigatório adquirir um e-CNPJ: a plataforma GOV.BR aceita login direto de Pessoa Jurídica apenas com certificação digital, mas permite que o <strong>Responsável Legal perante o CNPJ</strong> entre com sua própria conta GOV.BR de Pessoa Física (inclusive via CPF e senha) e utilize a função <strong>Alterar perfil de acesso</strong> / <strong>Representar</strong> para atuar em nome da Pessoa Jurídica e outorgar procurações eletrônicas[cite: 2, 3, 4].</li>
+          <li><strong>Níveis de Confiabilidade e Acesso ao e-CAC:</strong> Embora seja possível autenticar-se no e-CAC com conta GOV.BR nível <strong>Bronze</strong> (via CPF e senha) para serviços básicos de Pessoa Física ou para representar o CNPJ como responsável legal, os serviços mais sensíveis — como <strong>outorgar ou receber Procuração Eletrônica no e-CAC</strong>, <strong>assinar documentos eletronicamente nas Juntas Comerciais</strong>, <strong>formalizar/alterar/baixar MEI</strong> e <strong>optar pelo regime regular de IBS e CBS</strong> — exigem obrigatoriamente conta GOV.BR nível <strong>Prata</strong> ou <strong>Ouro</strong> (ou certificado digital ICP-Brasil)[cite: 1, 2, 3, 4, 6].</li>
+          <li><strong>Serviços Exclusivos de Pessoa Jurídica:</strong> Ao acessar aplicações exclusivas de PJ (como a opção pelo regime regular de IBS/CBS ou serviços do e-CAC) utilizando conta GOV.BR de Pessoa Física ou de Procurador, o sistema exige a etapa de <strong>Representação</strong> (troca de papel para <em>Representante no CNPJ</em> ou <em>Procurador</em>)[cite: 2, 4].</li>
+        </ul>
+      </blockquote>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>2. Métodos de Cadastro e Criação da Conta GOV.BR</h2>
+      <p>O cadastro inicial é realizado em <a href="https://acesso.gov.br/" target="_blank" rel="noopener noreferrer">https://acesso.gov.br/</a> (digitando o CPF e clicando em <em>Continuar</em>) ou diretamente pelo aplicativo móvel <strong>gov.br</strong> (Android e iOS). O método escolhido define imediatamente o nível inicial da conta:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Opção de Cadastro</th>
+            <th>Requisitos Técnicos</th>
+            <th>Nível Gerado na Criação</th>
+            <th>Fluxo Operacional</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Validação Facial no App gov.br</strong></td>
+            <td>Smartphone com câmera, app <strong>gov.br</strong> instalado e CNH ou Título de Eleitor com biometria cadastrada.</td>
+            <td><strong>Prata</strong> (base CNH) ou <strong>Ouro</strong> (base TSE)</td>
+            <td>Informar CPF → Ler QR Code no app <strong>gov.br</strong> → Realizar reconhecimento facial seguindo as instruções em tela → Confirmar e-mail/celular e definir senha.</td>
+          </tr>
+          <tr>
+            <td><strong>Bancos Credenciados / Internet Banking</strong></td>
+            <td>Conta ativa e senha de Internet Banking / autoatendimento em banco conveniado (Banco do Brasil, Caixa, Bradesco, Itaú, Santander, Banrisul, Sicoob, Sicredi, etc.).</td>
+            <td><strong>Prata</strong></td>
+            <td>Selecionar <em>Login com seu banco</em> → Escolher a instituição financeira → Autenticar-se no ambiente do banco e autorizar a criação/validação da conta GOV.BR.</td>
+          </tr>
+          <tr>
+            <td><strong>Certificado Digital ICP-Brasil (A1 ou A3)</strong></td>
+            <td>Certificado digital e-CPF (cartão/token A3 conectado ou arquivo A1 instalado) com cadeia ICP-Brasil válida.</td>
+            <td><strong>Ouro</strong></td>
+            <td>Clicar em <em>Seu certificado digital</em> → Selecionar o certificado do titular → Digitar o PIN/senha → Confirmar dados cadastrais.</td>
+          </tr>
+          <tr>
+            <td><strong>Certificado Digital em Nuvem</strong></td>
+            <td>Certificado e-CPF emitido por prestador credenciado em nuvem (BirdID, Vidaas, SafeID, Certising, etc.) ativo no celular.</td>
+            <td><strong>Ouro</strong></td>
+            <td>Clicar em <em>Seu certificado digital em nuvem</em> → Selecionar o provedor → Informar CPF e aprovar a solicitação no aplicativo do certificador.</td>
+          </tr>
+          <tr>
+            <td><strong>Número do CPF (Formulário Web)</strong></td>
+            <td>CPF regular, dados pessoais (nome completo, nome da mãe, mês/ano de nascimento) e acesso a e-mail ou SMS.</td>
+            <td><strong>Bronze</strong></td>
+            <td>Informar CPF e nome → Aceitar Termos de Uso e reCAPTCHA → Responder às perguntas de validação cadastral → Inserir código enviado por e-mail ou SMS → Criar senha forte (mínimo 8 caracteres com letras maiúsculas, minúsculas, números e símbolos) → Clicar em <em>Concluir</em>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>3. Níveis de Confiabilidade (Bronze, Prata e Ouro) e Elevação de Nível</h2>
+      <p>Os selos de confiabilidade são gratuitos e determinam o grau de segurança da identidade digital perante os órgãos públicos[cite: 1]:</p>
+      <ul>
+        <li><strong>Nível Bronze:</strong> Cadastro básico. Permite consultas simples e acesso inicial ao e-CAC como Pessoa Física ou representante legal para funções básicas, mas <strong>bloqueia</strong> assinatura de atos societários nas Juntas Comerciais, outorga/recebimento de Procuração Eletrônica no e-CAC, gestão de MEI em operações sensíveis e opção pelo regime regular de IBS/CBS[cite: 1, 2, 3, 4].</li>
+        <li><strong>Nível Prata:</strong> Obtido gratuitamente via <strong>Validação Facial (CNH)</strong> no app <strong>gov.br</strong>, validação via <strong>Internet Banking</strong> de banco credenciado ou vínculo como servidor público federal. Libera assinatura eletrônica avançada nas Juntas Comerciais, acesso completo ao e-CAC, Procuração Eletrônica, Portal do Empreendedor (MEI) e opção pelo regime regular de IBS/CBS[cite: 1, 2, 3, 4].</li>
+        <li><strong>Nível Ouro:</strong> Obtido gratuitamente via <strong>Validação Facial (biometria TSE)</strong> no app <strong>gov.br</strong>, <strong>Certificado Digital ICP-Brasil (e-CPF)</strong> ou <strong>Carteira de Identidade Nacional (CIN)</strong>. Concede acesso irrestrito a todos os serviços digitais governamentais[cite: 1, 2, 4].</li>
+      </ul>
+      <p><strong>Como elevar uma conta Bronze para Prata ou Ouro:</strong> Acessar <a href="https://acesso.gov.br/" target="_blank" rel="noopener noreferrer">acesso.gov.br</a> (ou o app <strong>gov.br</strong>), clicar em <strong>Aumentar nível</strong> (ou <em>Privacidade > Selos de Confiabilidade</em>) e executar a validação facial, conectar um banco credenciado ou vincular um e-CPF ICP-Brasil.</p>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>4. Vinculação de Empresas via e-CNPJ vs. Representação de PJ nos Portais Fiscais</h2>
+      <p>Na rotina contábil e empresarial, existem dois mecanismos distintos para atuar em nome de uma Pessoa Jurídica:</p>
+
+      <h3>4.1. Vinculação de CNPJ no Painel GOV.BR (Exige Certificado Digital e-CNPJ)</h3>
+      <ol>
+        <li>Conectar o token/cartão A3 ou certificar-se de que o arquivo A1 do <strong>Certificado Digital e-CNPJ</strong> da empresa está instalado no computador.</li>
+        <li>Acessar <a href="https://acesso.gov.br/" target="_blank" rel="noopener noreferrer">https://acesso.gov.br/</a> e clicar na opção <strong>Seu certificado digital</strong> (selecionando o e-CNPJ da empresa e digitando a senha/PIN).</li>
+        <li>Dentro do painel administrativo do GOV.BR, acessar a área de <strong>Empresas / Colaboradores</strong> e selecionar a opção <strong>Vincular Empresas via e-CNPJ</strong>.</li>
+        <li>Conferir a razão social e o CNPJ exibidos pelo sistema e clicar em <strong>Vincular</strong> (permitindo também cadastrar colaboradores internos da empresa para atuarem em serviços integrados ao GOV.BR).</li>
+      </ol>
+
+      <h3>4.2. Representação de Pessoa Jurídica sem e-CNPJ (e-CAC, Simples Nacional e IBS/CBS)</h3>
+      <ol>
+        <li>Acessar o <strong>Portal e-CAC</strong> (<a href="https://cav.receita.fazenda.gov.br/autenticacao/login/index" target="_blank" rel="noopener noreferrer">cav.receita.fazenda.gov.br</a>) ou o serviço desejado no <strong>Portal do Simples Nacional</strong> e clicar em <strong>Entrar com gov.br</strong>[cite: 2, 4].</li>
+        <li>Autenticar-se com a conta GOV.BR (Pessoa Física) do <strong>Responsável Legal perante o CNPJ</strong> ou do <strong>Procurador</strong> (contador/escritório com procuração ativa)[cite: 2, 3, 4].</li>
+        <li>No canto superior direito da tela, clicar em <strong>Alterar perfil de acesso</strong> (no e-CAC) ou na seta ao lado de <strong>Representar</strong> (nos novos serviços GOV.BR/Simples Nacional)[cite: 2, 4].</li>
+        <li>Informar o <strong>CNPJ</strong> da empresa cliente, selecionar o perfil de representação (<em>Representante no CNPJ / Responsável Legal do CNPJ perante a RFB</em> ou <em>Procurador</em>) e clicar em <strong>Representar / Alterar</strong>[cite: 2, 4].</li>
+        <li>Conferir se o CNPJ representado aparece carregado no cabeçalho superior direito da tela (caso não apareça imediatamente, pressionar a tecla <strong>F5</strong> para atualizar a página)[cite: 2].</li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>5. Acesso ao Portal do Empreendedor (MEI) e Cuidados Operacionais</h2>
+      <ol>
+        <li>Acessar <a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor" target="_blank" rel="noopener noreferrer">https://www.gov.br/empresas-e-negocios/pt-br/empreendedor</a>[cite: 6].</li>
+        <li>Para abertura de novo MEI, clicar em <strong>Quero ser MEI > Formalize-se</strong>; para alteração cadastral, emissão de CCMEI, DASN-SIMEI ou baixa, clicar em <strong>Já sou MEI</strong>[cite: 6].</li>
+        <li>Autenticar-se com a conta <strong>GOV.BR nível Prata ou Ouro</strong> do titular do CPF (caso o titular não possua recibo de entrega da DIRPF dos últimos 2 anos, o sistema solicitará o número do <strong>Título de Eleitor</strong> e a data de nascimento para concluir a formalização)[cite: 3, 6].</li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>6. Erros Frequentes no Uso do GOV.BR e Soluções Práticas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Erro / Travamento</th>
+            <th>Causa Operacional</th>
+            <th>Solução</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Aviso: "Este serviço é exclusivo para pessoa jurídica"</strong></td>
+            <td>O usuário logou no GOV.BR com seu CPF e clicou diretamente no serviço sem acionar a troca de papel (Representação)[cite: 2].</td>
+            <td>Na própria janela de aviso (ou no canto superior direito da tela), digitar o CNPJ da empresa, selecionar o perfil (<em>Representante no CNPJ</em> ou <em>Procurador</em>), clicar em <strong>Representar</strong> e pressionar <strong>F5</strong> se necessário[cite: 2].</td>
+          </tr>
+          <tr>
+            <td><strong>Bloqueio ao cadastrar Procuração Eletrônica no e-CAC ou assinar na Junta</strong></td>
+            <td>A conta GOV.BR do outorgante ou do signatário está no nível <strong>Bronze</strong>[cite: 1, 4].</td>
+            <td>Elevar gratuitamente a conta para <strong>Prata</strong> ou <strong>Ouro</strong> via validação facial no app <strong>gov.br</strong> ou Internet Banking; se o cliente não conseguir elevar o nível, utilizar a <em>Solicitação de Procuração para a Receita Federal (Procuração RFB)</em> fora do e-CAC[cite: 1, 4].</td>
+          </tr>
+          <tr>
+            <td><strong>Código de verificação em duas etapas não chega por SMS/E-mail</strong></td>
+            <td>Quando o aplicativo <strong>gov.br</strong> está instalado no celular do usuário, o sistema prioriza o envio por notificação push no próprio app, e não por e-mail[cite: 1].</td>
+            <td>Abrir o aplicativo <strong>gov.br</strong> no celular com as notificações ativadas (ou conferir na aba <em>Segurança</em> da conta GOV.BR se o número de telefone cadastrado está atualizado)[cite: 1].</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>7. Referências e Portais Oficiais</h2>
+      <ul>
+        <li><a href="https://acesso.gov.br/" target="_blank" rel="noopener noreferrer">Portal de Autenticação Única GOV.BR</a></li>
+        <li><a href="https://www.gov.br/governodigital/pt-br/identidade/conta-gov-br" target="_blank" rel="noopener noreferrer">Governo Digital — Manual Oficial da Conta GOV.BR e Níveis de Confiabilidade</a></li>
+        <li><a href="https://cav.receita.fazenda.gov.br/autenticacao/login/index" target="_blank" rel="noopener noreferrer">Portal e-CAC — Centro Virtual de Atendimento da Receita Federal</a>[cite: 4]</li>
+        <li><a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor" target="_blank" rel="noopener noreferrer">Portal do Empreendedor — Formalização e Gestão do MEI (GOV.BR)</a>[cite: 6]</li>
+      </ul>
+    </section>
+  </main>
+
+
+</div>
+
+{% endblock titudos %}

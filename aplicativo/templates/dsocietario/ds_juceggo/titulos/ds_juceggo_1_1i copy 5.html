@@ -1,0 +1,164 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'dsocietario/ds_juceggo/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Manual Operacional — Consulta, Acompanhamento e Download de Contrato Social no Portal do Empreendedor Goiano (JUCEG)</title>
+</head>
+<body>
+  <header>
+    <h1>Consulta, Acompanhamento e Download de Contrato Social no Portal do Empreendedor Goiano (JUCEG)</h1>
+    <p>Manual Técnico e Operacional de Retirada de Atos Arquivados, Conferência de Chancela, Prazo Legal de 30 Dias e Integração Cadastral em Goiás</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Identificação do Sistema, Órgão Responsável e Fundamento Normativo</h2>
+      <p>O procedimento de consulta de tramitação, visualização de despachos de exigência e download do instrumento empresarial registrado (Contrato Social, Alteração Contratual, Requerimento de Empresário ou Distrato Social) no Estado de Goiás é realizado no <strong>Portal do Empreendedor Goiano</strong> (<a href="https://www.portaldoempreendedorgoiano.go.gov.br" target="_blank" rel="noopener noreferrer">www.portaldoempreendedorgoiano.go.gov.br</a>), ambiente operacional da <strong>Junta Comercial do Estado de Goiás (JUCEG)</strong> (<a href="https://www.juceg.go.gov.br" target="_blank" rel="noopener noreferrer">www.juceg.go.gov.br</a>).</p>
+      <p>Nos termos do art. 41, §§ 1º e 2º, da Instrução Normativa DREI nº 81/2020 (com as atualizações da IN DREI nº 01/2024), após o deferimento e arquivamento do registro, a Junta Comercial disponibiliza o ato arquivado eletronicamente ao interessado pelo prazo de <strong>30 (trinta) dias</strong>, além de manter na internet meio gratuito e público de verificação da autenticidade do documento independentemente de autenticação de usuário[cite: 2, 4].</p>
+      <blockquote>
+        <strong>Esclarecimentos Técnicos sobre a Apostila Original:</strong>
+        <ul>
+          <li><strong>Chaves de Pesquisa no Acompanhamento:</strong> Além do número do protocolo da REDESIM (gerado na viabilidade ou no DBE), o sistema permite localizar o andamento pelo número do protocolo do processo na JUCEG / FCN ou pelo CPF do solicitante/assinante autenticado via GOV.BR.</li>
+          <li><strong>Distinção entre Exigência e Indeferimento:</strong> O retorno de processo com pendência documental ou divergência cadastral caracteriza-se tecnicamente como <strong>Processo em Exigência</strong> (concedendo prazo de 30 dias para saneamento sem pagamento de nova taxa), e não como indeferimento definitivo imediato.</li>
+          <li><strong>Sincronização Tributária Pós-Deferimento:</strong> No mesmo painel de acompanhamento do Portal do Empreendedor Goiano, o usuário visualiza o status de integração com a Receita Federal (<strong>CNPJ</strong>), com a Secretaria de Estado da Economia de Goiás (<strong>SEFAZ-GO / Inscrição Estadual</strong>, quando aplicável) e com a <strong>Prefeitura Municipal</strong> (Inscrição Municipal / CAE), embora a emissão definitiva do Alvará ou da Inscrição Municipal em determinados municípios goianos exija complementação no portal da própria Prefeitura.</li>
+        </ul>
+      </blockquote>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>2. Pré-Requisitos e Autenticação para Retirada do Documento</h2>
+      <ul>
+        <li><strong>URL de Acesso:</strong> <a href="https://www.portaldoempreendedorgoiano.go.gov.br" target="_blank" rel="noopener noreferrer">https://www.portaldoempreendedorgoiano.go.gov.br</a>.</li>
+        <li><strong>Autenticação Obrigatória:</strong> Acesso mediante conta <strong>GOV.BR</strong> (do contador, colaborador do escritório contábil, sócio, titular ou procurador vinculado ao processo) ou Certificado Digital ICP-Brasil (e-CPF / e-CNPJ).</li>
+        <li><strong>Dados Necessários para Localização:</strong> Número do protocolo REDESIM (ex.: protocolo de viabilidade ou recibo/identificador DBE) ou número do protocolo gerado na JUCEG.</li>
+        <li><strong>Status Exigido para Download do Ato Chancelado:</strong> O processo deve constar como <strong>Deferido / Arquivado / Autenticado</strong> (enquanto estiver <em>Em Análise</em> ou <em>Em Exigência</em>, o botão de download da via chancelada não é liberado).</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>3. Sequência Operacional Passo a Passo para Baixar o Contrato Social</h2>
+      <ol>
+        <li>
+          <strong>Recebimento da Notificação Eletrônica:</strong>
+          <ul>
+            <li>Acompanhar a caixa de entrada do e-mail cadastrado no integrador/solicitante, que envia alerta automático informando a mudança de status do protocolo (<em>Deferido</em> ou <em>Em Exigência</em>).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Acesso ao Portal do Empreendedor Goiano e Consulta do Protocolo:</strong>
+          <ul>
+            <li>Acessar <a href="https://www.portaldoempreendedorgoiano.go.gov.br" target="_blank" rel="noopener noreferrer">www.portaldoempreendedorgoiano.go.gov.br</a>.</li>
+            <li>Localizar a funcionalidade de consulta/acompanhamento de processos (opção <strong>Acompanhar Processo / Acompanhar Protocolo</strong>).</li>
+            <li>Informar o <strong>número do protocolo da REDESIM</strong> (o mesmo utilizado na viabilidade ou no DBE) ou o protocolo da JUCEG e clicar em <strong>Acompanhar / Pesquisar</strong>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Autenticação e Visualização do Conteúdo:</strong>
+          <ul>
+            <li>Quando solicitado pelo sistema para liberação dos documentos restritos do processo, clicar em <strong>Entrar com gov.br</strong> e autenticar-se com a conta GOV.BR ou certificado digital.</li>
+            <li>Na tela de detalhamento do protocolo deferido, localizar a aba ou seção de documentos gerados e clicar na opção <strong>Exibir Conteúdo</strong>, <strong>Ver Contrato Social</strong> ou <strong>Download do Documento</strong>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Download e Arquivamento Digital Imediato:</strong>
+          <ul>
+            <li>Fazer o download do arquivo <strong>PDF</strong> gerado para o computador ou servidor em nuvem do escritório contábil.</li>
+            <li>Salvar uma cópia de segurança na pasta digital do cliente e encaminhar o arquivo ao empresário, garantindo a guarda permanente antes do término do prazo de 30 dias.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>4. Conferência da Estrutura do Arquivo Baixado (Chancela Eletrônica JUCEG)</h2>
+      <p>Ao abrir o PDF baixado, as primeiras páginas exibem o texto integral das cláusulas do Contrato Social, Alteração Contratual ou Distrato exatamente como redigido, o que pode gerar a falsa impressão de que o documento ainda não foi registrado. A comprovação jurídica do arquivamento encontra-se ao final do arquivo:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Parte do Documento PDF</th>
+            <th>Elementos Técnicos e Jurídicos Presentes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Corpo do Instrumento (Páginas Iniciais)</strong></td>
+            <td>Preâmbulo, qualificação dos sócios/titular, cláusulas contratuais, fecho e identificação dos signatários eletrônicos.</td>
+          </tr>
+          <tr>
+            <td><strong>Folha Final / Termo de Autenticação da JUCEG</strong></td>
+            <td>Chancela digital da <strong>Junta Comercial do Estado de Goiás (JUCEG)</strong> contendo o <strong>NIRE</strong> (Número de Identificação do Registro de Empresas), o <strong>número e a data do arquivamento</strong>, os dados da assinatura eletrônica do servidor/sistema responsável e o <strong>código de verificação / hash de autenticidade</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Nos termos do art. 41, § 2º, e do art. 42 da IN DREI nº 81/2020, o documento eletrônico certificado digitalmente pela Junta Comercial possui fé pública perante todas as demais Juntas Comerciais, bancos e órgãos públicos, podendo qualquer terceiro validar sua autenticidade diretamente no site da JUCEG mediante o código de verificação impresso na última folha, sem pagamento de taxas[cite: 2, 4].</p>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>5. Regra do Prazo de 30 Dias e Procedimento Pós-Vencimento</h2>
+      <ul>
+        <li><strong>Janela de Download Gratuito (30 dias):</strong> O instrumento arquivado permanece disponível para download no Portal do Empreendedor Goiano pelo prazo de <strong>30 (trinta) dias corridos</strong> contados da data de autenticação/registro do processo[cite: 2, 4]. Dentro desse período, o usuário pode baixar o arquivo quantas vezes forem necessárias sem custo adicional[cite: 2, 4].</li>
+        <li><strong>Após o Vencimento dos 30 Dias:</strong> O link de download gratuito do ato no protocolo é encerrado automaticamente pelo sistema. Caso o escritório ou o cliente não tenha salvo o arquivo dentro do prazo, será necessário solicitar uma <strong>Certidão de Inteiro Teor</strong> (cópia autenticada do ato arquivado) no módulo <em>Certidões</em> do Portal do Empreendedor Goiano, mediante geração e pagamento prévio da respectiva guia de arrecadação (DARE).</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>6. Consultas Complementares na Mesma Tela e Tratamento de Exigências</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Situação Encontrada na Tela de Acompanhamento</th>
+            <th>O que Verificar / Providência Operacional</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Status: Deferido (Integração Tributária)</strong></td>
+            <td>Conferir na própria tela de acompanhamento a liberação do <strong>CNPJ</strong> (Receita Federal), da <strong>Inscrição Estadual</strong> (SEFAZ-GO, se contribuinte de ICMS) e o status de envio/geração da <strong>Inscrição Municipal (CAE)</strong>. Caso a Prefeitura do município goiano exija complementação cadastral ou emissão de Alvará em sistema próprio (como ocorre em Goiânia), acessar o portal municipal correspondente com o CNPJ e o Contrato Social chancelado em mãos.</td>
+          </tr>
+          <tr>
+            <td><strong>Status: Em Exigência</strong></td>
+            <td>Clicar na opção de visualização da nota de exigência na própria tela de acompanhamento (além da notificação enviada por e-mail) para ler o despacho do analista da JUCEG. Providenciar a correção do DBE/FCN (se houver divergência de dados) ou do arquivo PDF/A do instrumento, colher novas assinaturas digitais via GOV.BR/e-CPF e reenviar o processo dentro do prazo de <strong>30 dias</strong> para evitar o pagamento de nova taxa.</td>
+          </tr>
+          <tr>
+            <td><strong>Botão de Download Indisponível Mesmo Após Deferimento</strong></td>
+            <td>Verificar se o usuário está autenticado com a conta <strong>GOV.BR</strong> vinculada ao protocolo (solicitante, sócio, titular ou signatário) ou se já transcorreu o prazo regulamentar de <strong>30 dias</strong> desde a data do arquivamento[cite: 2, 4].</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>7. Referências e Fontes Oficiais</h2>
+      <ul>
+        <li><a href="https://www.portaldoempreendedorgoiano.go.gov.br" target="_blank" rel="noopener noreferrer">Portal do Empreendedor Goiano — Acompanhamento de Protocolos e Download de Atos (JUCEG)</a></li>
+        <li><a href="https://www.juceg.go.gov.br" target="_blank" rel="noopener noreferrer">Junta Comercial do Estado de Goiás (JUCEG) — Validação de Autenticidade e Serviços</a></li>
+        <li><a href="https://www.gov.br/empresas-e-negocios/pt-br/drei/legislacao/instrucoes-normativas" target="_blank" rel="noopener noreferrer">Instrução Normativa DREI nº 81/2020 (art. 41 e art. 42, com redação da IN DREI nº 01/2024)</a>[cite: 2, 4]</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
+
+```
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,121 @@
+{% extends 'dsocietario/ds_sn/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+  <header>
+    <h1>Consulta de Optantes no Simples Nacional e no SIMEI</h1>
+    <p>Manual Técnico e Operacional de Consulta Pública, Leitura do Histórico de Regimes, Diagnóstico de Exclusões e Aplicações na Rotina do Escritório Contábil</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Identificação do Sistema, Órgão Gestor e Retificações da Apostila Original</h2>
+      <p>O serviço <strong>Consulta Optantes</strong> é uma ferramenta pública e gratuita gerida pela <strong>Receita Federal do Brasil (RFB)</strong> e pelo <strong>Comitê Gestor do Simples Nacional (CGSN)</strong>, acessível diretamente no <strong>Portal do Simples Nacional</strong> (<a href="https://www8.receita.fazenda.gov.br/SimplesNacional/Default.aspx" target="_blank" rel="noopener noreferrer">www8.receita.fazenda.gov.br/SimplesNacional</a>) e, também, como referência integrada no ambiente do <strong>Portal e-CAC</strong> (<a href="https://cav.receita.fazenda.gov.br/autenticacao/login/index" target="_blank" rel="noopener noreferrer">cav.receita.fazenda.gov.br</a>)[cite: 2, 12].</p>
+      <p>Sua finalidade operacional é confirmar, de forma imediata e sem exigência de autenticação, a condição tributária atual e histórica de qualquer Pessoa Jurídica inscrita no CNPJ perante o <strong>Simples Nacional</strong> e o <strong>SIMEI (Sistema de Recolhimento em Valores Fixos Mensais dos Tributos Abrangidos pelo Simples Nacional — MEI)</strong>.</p>
+
+      <blockquote>
+        <strong>Esclarecimentos Técnicos sobre a Apostila Original:</strong>
+        <ul>
+          <li><strong>O que a Consulta Optantes NÃO exibe:</strong> A apostila original afirma que a consulta permite "identificar possíveis débitos ou parcelamentos anteriores". Na prática operacional, a <strong>Consulta Optantes é uma consulta pública cadastral</strong> e <em>não exibe</em> valores de débitos, pendências fiscais, guias em aberto ou parcelamentos. Para consultar débitos e parcelamentos, é obrigatório acessar o <strong>Portal e-CAC</strong> (com conta GOV.BR ou Certificado Digital e perfil do CNPJ) ou o menu restrito <em>Parcelamento</em> no Portal do Simples Nacional com Código de Acesso[cite: 2, 10].</li>
+          <li><strong>Motivo da Exclusão:</strong> A tela pública de <em>Mais Informações</em> informa a data de efeito da exclusão e o enquadramento genérico do evento (ex.: exclusão por opção, comunicação obrigatória ou exclusão de ofício), mas <em>não detalha</em> o extrato completo de pendências fiscais. O Termo de Exclusão integral deve ser consultado no <strong>DTE-SN</strong> (Domicílio Tributário Eletrônico do Simples Nacional) dentro da área restrita[cite: 5].</li>
+          <li><strong>Restituição e Compensação de Não Optantes:</strong> Mesmo quando a consulta retornar <em>NÃO optante pelo Simples Nacional</em> e <em>NÃO enquadrado no SIMEI</em>, a empresa que já tenha sido optante anteriormente e recolhido DAS a maior ou indevidamente ainda pode utilizar os aplicativos de <em>Pedido Eletrônico de Restituição</em> (para tributos federais, via e-CAC) e <em>Compensação a Pedido</em> (no Simples Nacional, exceto valores do SIMEI)[cite: 1, 6].</li>
+        </ul>
+      </blockquote>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>2. Requisitos de Acesso e Caminho no Portal</h2>
+      <ul>
+        <li><strong>Autenticação:</strong> <strong>Não exige</strong> Certificado Digital, conta GOV.BR ou Código de Acesso (serviço de consulta pública irrestrita).</li>
+        <li><strong>Dado Obrigatório:</strong> Número completo do <strong>CNPJ</strong> (14 dígitos) da empresa matriz ou filial que se deseja consultar.</li>
+        <li><strong>Caminho de Acesso no Portal do Simples Nacional:</strong> Acessar <a href="https://www8.receita.fazenda.gov.br/SimplesNacional/Default.aspx" target="_blank" rel="noopener noreferrer">www8.receita.fazenda.gov.br/SimplesNacional</a> → menu <strong>Serviços Públicos</strong> (ou <em>Simples Nacional</em>) → <strong>Consulta Optantes</strong>[cite: 2, 12].</li>
+        <li><strong>Caminho Alternativo no e-CAC:</strong> Acessar <a href="https://cav.receita.fazenda.gov.br/autenticacao/login/index" target="_blank" rel="noopener noreferrer">cav.receita.fazenda.gov.br</a> (exige login GOV.BR/e-CPF/e-CNPJ), alterar o perfil para o CNPJ quando aplicável e consultar a situação cadastral/regime no grupo <em>Simples Nacional</em>[cite: 2, 9].</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>3. Sequência Operacional Passo a Passo</h2>
+      <ol>
+        <li>Acessar o <strong>Portal do Simples Nacional</strong> e clicar na funcionalidade <strong>Consulta Optantes</strong>[cite: 2].</li>
+        <li>No campo indicado na tela, digitar o <strong>CNPJ</strong> da empresa (14 dígitos, com ou sem pontuação).</li>
+        <li>Concluir a verificação de segurança (captcha/reCAPTCHA, quando exibida) e clicar no botão <strong>Consultar</strong>.</li>
+        <li>Analisar o quadro resumo apresentado na tela com a situação atual no Simples Nacional e no SIMEI.</li>
+        <li>Clicar no botão <strong>Mais Informações</strong> para expandir o histórico completo de períodos anteriores, exclusões, desenquadramentos e eventuais agendamentos ou eventos futuros.</li>
+        <li>Quando necessário para dossiê de onboarding, conferência fiscal de notas ou processo na Junta Comercial (como comprovação de cancelamento do registro de MEI, nos termos da IN DREI nº 01/2024), utilizar a opção de <strong>Gerar PDF / Imprimir</strong>[cite: 14].</li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>4. Leitura Técnica dos Campos e Informações Exibidas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Seção / Campo da Tela</th>
+            <th>O que Informa</th>
+            <th>Interpretação Prática no Escritório Contábil</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Identificação (CNPJ e Nome Empresarial)</strong></td>
+            <td>Número do CNPJ consultado e Razão Social registrada na Receita Federal.</td>
+            <td>Confirma se o CNPJ consultado corresponde exatamente ao cliente ou fornecedor analisado (em filiais, a opção pelo Simples Nacional acompanha sempre a matriz).</td>
+          </tr>
+          <tr>
+            <td><strong>Situação Atual — Simples Nacional</strong></td>
+            <td>Exibe <em>Optante pelo Simples Nacional desde DD/MM/AAAA</em> ou <em>NÃO optante pelo Simples Nacional</em>.</td>
+            <td>Define se a empresa recolhe tributos no regime unificado (PGDAS-D/DAS) e se há ou não retenções federais na fonte (CSRF/IRRF) na emissão de notas fiscais de serviço.</td>
+          </tr>
+          <tr>
+            <td><strong>Situação Atual — SIMEI</strong></td>
+            <td>Exibe <em>Enquadrado no SIMEI desde DD/MM/AAAA</em> ou <em>NÃO enquadrado no SIMEI</em>.</td>
+            <td>Todo MEI é simultaneamente optante pelo Simples Nacional[cite: 4]. Caso conste como desenquadrado do SIMEI, mas ainda optante pelo Simples Nacional, a empresa passou a apurar tributos pelo <strong>PGDAS-D</strong> (como ME).</td>
+          </tr>
+          <tr>
+            <td><strong>Mais Informações — Períodos Anteriores</strong></td>
+            <td>Lista datas de início, término e detalhamento de períodos passados de opção e enquadramento.</td>
+            <td>Fundamental para auditoria de competências em atraso, retificação de declarações antigas e verificação de direito à restituição/compensação de DAS pagos indevidamente[cite: 1, 6].</td>
+          </tr>
+          <tr>
+            <td><strong>Mais Informações — Eventos Futuros</strong></td>
+            <td>Exibe opções deferidas para o próximo ano-calendário ou exclusões/desenquadramentos já registrados com data-efeito futura (ex.: a partir de 01/01/2027).</td>
+            <td>Permite identificar previamente se uma empresa excluída em 2026 com efeito em 2027 precisa regularizar pendências ou planejar a migração para Lucro Presumido/Real[cite: 4].</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>5. Aplicações Práticas e Solução de Dúvidas Frequentes</h2>
+      <ul>
+        <li><strong>Conferência na Emissão e Recebimento de Notas Fiscais:</strong> Antes de escriturar serviços tomados ou emitir notas fiscais de clientes, a Consulta Optantes valida se o prestador é de fato optante pelo Simples Nacional ou MEI naquela competência, evitando retenções indevidas ou ausência de retenção obrigatória.</li>
+        <li><strong>Comprovação de Cancelamento de MEI nas Juntas Comerciais:</strong> Excepcionalmente, caso a Receita Federal não envie à Junta Comercial a relação dos MEIs com inscrição cancelada, a Junta Comercial pode utilizar a consulta realizada no <strong>Portal do Simples Nacional</strong> (ou o cartão CNPJ) como documento comprobatório do cancelamento do registro do MEI, conforme redação dada pela <strong>Instrução Normativa DREI nº 01, de 24 de janeiro de 2024</strong>[cite: 14].</li>
+        <li><strong>Acesso ao PGDAS-D por Empresa Não Optante (Em Processo de Inclusão):</strong> Caso a Consulta Optantes exiba <em>NÃO optante</em>, mas a empresa possua processo administrativo formalizado que possa resultar em inclusão no Simples Nacional, ainda é possível acessar o PGDAS-D informando o número do processo e o ente federado — lembrando que o processo de inclusão não tem efeito suspensivo, ocorrendo por conta e risco do contribuinte[cite: 5, 7].</li>
+        <li><strong>Verificação de Pendências Pós-Exclusão:</strong> Identificada a exclusão na Consulta Optantes, o contador deve imediatamente acessar o <strong>DTE-SN</strong> (caixa postal do Portal do Simples Nacional) para verificar o Termo de Exclusão e o prazo de ciência (até 45 dias corridos) e o <strong>e-CAC</strong> para auditar débitos e parcelamentos[cite: 5, 9].</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Referências e Portais Oficiais</h2>
+      <ul>
+        <li><a href="https://www8.receita.fazenda.gov.br/SimplesNacional/Default.aspx" target="_blank" rel="noopener noreferrer">Portal do Simples Nacional — Consulta Optantes (Receita Federal / CGSN)</a>[cite: 2]</li>
+        <li><a href="https://cav.receita.fazenda.gov.br/autenticacao/login/index" target="_blank" rel="noopener noreferrer">Portal e-CAC — Centro Virtual de Atendimento da Receita Federal</a>[cite: 2]</li>
+        <li><a href="https://www.gov.br/empresas-e-negocios/pt-br/drei/legislacao/instrucoes-normativas" target="_blank" rel="noopener noreferrer">Instrução Normativa DREI nº 01, de 24 de janeiro de 2024</a>[cite: 14]</li>
+      </ul>
+    </section>
+  </main>
+
+</div>
+
+{% endblock titudos %}

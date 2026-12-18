@@ -1,0 +1,649 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'dpessoal/inicio/Rescisao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+		<h1>
+			RESCIS&Atilde;O POR INICIATIVA DO EMPREGADO (PEDIDO DE DEMISS&Atilde;O):</h1>
+		<ul>
+			<li>
+				<h3>
+					Aviso pr&eacute;vio indenizado (descontado)</h3>
+			</li>
+			<li>
+				<h3>
+					Aviso pr&eacute;vio trabalhado</h3>
+			</li>
+		</ul>
+		<p>
+			Este tutorial t&eacute;cnico normatiza a decomposi&ccedil;&atilde;o matem&aacute;tica, jur&iacute;dica, cont&aacute;bil e operacional no eSocial (vers&atilde;o S-1.3) e FGTS Digital para a liquida&ccedil;&atilde;o de contratos de trabalho rescindidos por <strong>iniciativa do empregado (pedido de demiss&atilde;o)</strong>, comparando as modalidades de <strong>Aviso Pr&eacute;vio Indenizado (Descontado pelo Empregador)</strong> e <strong>Aviso Pr&eacute;vio Trabalhado (Cumprido Integralmente)</strong>[cite: 1, 2, 3].</p>
+		<hr />
+		<h2>
+			1. RACIOC&Iacute;NIO T&Eacute;CNICO E FUNDAMENTA&Ccedil;&Atilde;O LEGAL</h2>
+		<p>
+			O pedido de demiss&atilde;o &eacute; a manifesta&ccedil;&atilde;o unilateral de vontade do trabalhador de romper o v&iacute;nculo empregat&iacute;cio por prazo indeterminado (CLT, art. 487, II)[cite: 2, 3]. Nessa modalidade, o trabalhador abre m&atilde;o da prote&ccedil;&atilde;o patronal contra a despedida imotivada, renunciando expressamente &agrave; indeniza&ccedil;&atilde;o compensat&oacute;ria de 40% do FGTS e ao direito de saque dos valores da conta vinculada (Lei n&ordm; 8.036/1990, art. 20), bem como &agrave; habilita&ccedil;&atilde;o ao Seguro-Desemprego (Lei n&ordm; 7.998/1990)[cite: 2, 3, 4].</p>
+		<ul>
+			<li>
+				<strong>Aviso Pr&eacute;vio como Dever do Empregado:</strong> Ao solicitar o desligamento, o aviso pr&eacute;vio passa a figurar como um <em>dever jur&iacute;dico</em> do trabalhador em benef&iacute;cio da empresa, permitindo a recomposi&ccedil;&atilde;o do posto funcional[cite: 1, 2].
+				<ul>
+					<li>
+						<strong>Modalidade Trabalhada:</strong> O empregado cumpre o interregno legal prestando servi&ccedil;os normalmente[cite: 1, 2].</li>
+					<li>
+						<strong>Modalidade Indenizada / N&atilde;o Cumprida (Descontada):</strong> Caso o empregado opte por se desligar imediatamente e declare por escrito que n&atilde;o cumprir&aacute; o per&iacute;odo, a lei confere ao empregador o direito subjetivo de descontar os sal&aacute;rios correspondentes ao respectivo prazo no Termo de Rescis&atilde;o do Contrato de Trabalho &mdash; TRCT (CLT, art. 487, &sect; 2&ordm;)[cite: 1, 2, 3].</li>
+				</ul>
+			</li>
+			<li>
+				<strong>Inaplicabilidade da Redu&ccedil;&atilde;o de Jornada (CLT, art. 488):</strong> A faculdade legal de redu&ccedil;&atilde;o di&aacute;ria de 2 horas ou de aus&ecirc;ncia por 7 dias corridos destina-se exclusivamente ao empregado dispensado sem justa causa[cite: 1, 2, 4]. No pedido de demiss&atilde;o, a jornada di&aacute;ria e semanal permanece integral (44 horas semanais / 8 horas di&aacute;rias) durante todo o cumprimento[cite: 1, 2].</li>
+			<li>
+				<strong>Dura&ccedil;&atilde;o do Aviso e a Controv&eacute;rsia da Proporcionalidade (Lei n&ordm; 12.506/2011 versus Nota T&eacute;cnica MTE n&ordm; 184/2012):</strong>
+				<ul>
+					<li>
+						<em>Corrente Majorit&aacute;ria / Administrativa (Nota T&eacute;cnica MTE n&ordm; 184/2012 e TST):</em> O acr&eacute;scimo proporcional de 3 dias por ano completo de servi&ccedil;o prestado (at&eacute; o teto de 90 dias) foi institu&iacute;do pelo art. 7&ordm;, XXI, da CF/1988 e pela Lei n&ordm; 12.506/2011 como direito exclusivo e unilateral do trabalhador, inexistindo reciprocidade em favor do empregador[cite: 1, 2]. Portanto, no pedido de demiss&atilde;o, o aviso &mdash; quer para cumprimento trabalhado, quer para desconto rescis&oacute;rio &mdash; <strong>limita-se estritamente a 30 dias</strong>[cite: 1, 2].</li>
+					<li>
+						<em>Corrente Minorit&aacute;ria (Bilateralidade Irrestrita):</em> Sustenta a reciprocidade do aviso pr&eacute;vio proporcional em sua completude (CLT, art. 487, caput)[cite: 1, 2]. Sob essa &oacute;tica, um empregado com 5 anos de empresa poderia ter 45 dias descontados ou exigidos para labor[cite: 1, 2]. <strong>Risco de Passivo:</strong> O entendimento judicial e dos &oacute;rg&atilde;os de fiscaliza&ccedil;&atilde;o do trabalho &eacute; amplamente desfavor&aacute;vel a essa tese, gerando condena&ccedil;&atilde;o em devolu&ccedil;&atilde;o dos dias excedentes a 30 acrescidos de corre&ccedil;&atilde;o monet&aacute;ria[cite: 1, 2]. Adota-se, para seguran&ccedil;a do Departamento Pessoal, o limite r&iacute;gido de 30 dias[cite: 2].</li>
+				</ul>
+			</li>
+			<li>
+				<strong>S&uacute;mula n&ordm; 276 do TST (Inaplicabilidade da Dispensa Obrigat&oacute;ria por Novo Emprego):</strong> O direito ao aviso pr&eacute;vio &eacute; irrenunci&aacute;vel em favor do empregado dispensado[cite: 2]. Tratando-se de pedido de demiss&atilde;o, o empregador n&atilde;o &eacute; obrigado a dispensar o empregado do cumprimento sem o respectivo desconto, ainda que este apresente carta de novo emprego, exceto se houver cl&aacute;usula expressa em Acordo ou Conven&ccedil;&atilde;o Coletiva de Trabalho (CCT)[cite: 1, 2, 4]. A dispensa do aviso aceita pela empresa configura liberalidade, liberando o trabalhador sem direito &agrave; remunera&ccedil;&atilde;o do per&iacute;odo faltante[cite: 1].</li>
+			<li>
+				<strong>Prazo de Pagamento (CLT, art. 477, &sect; 6&ordm;):</strong> Unificado em at&eacute; <strong>10 (dez) dias corridos</strong> contados da data de encerramento contratual, independentemente de o aviso ter sido trabalhado (&uacute;ltimo dia laborado) ou descontado/indenizado (data da manifesta&ccedil;&atilde;o da demiss&atilde;o)[cite: 1, 2, 3].</li>
+			<li>
+				<strong>Limite Legal de Compensa&ccedil;&atilde;o (CLT, art. 477, &sect; 5&ordm;):</strong> Qualquer compensa&ccedil;&atilde;o/desconto financeiro no momento da rescis&atilde;o contratual n&atilde;o poder&aacute; exceder o equivalente a 1 (um) m&ecirc;s de remunera&ccedil;&atilde;o do trabalhador[cite: 2].</li>
+		</ul>
+		<hr />
+		<h2>
+			2. MAPEAMENTO DE VARI&Aacute;VEIS E MODELAGEM MATEM&Aacute;TICA</h2>
+		<h3>
+			2.1. Vari&aacute;veis de Entrada</h3>
+		<ul>
+			<li>
+				<code>SB</code>: Sal&aacute;rio-base nominal contratual[cite: 1, 2].</li>
+			<li>
+				<code>HE_Med</code>: M&eacute;dia dos proventos vari&aacute;veis habituais (horas extras, adicionais noturno, insalubridade, periculosidade e comiss&otilde;es) dos &uacute;ltimos 12 meses[cite: 1, 2, 4].</li>
+			<li>
+				<code>Rem_Resc</code>: Remunera&ccedil;&atilde;o-base rescis&oacute;ria integral computada (<code>SB + HE_Med</code>)[cite: 1, 2].</li>
+			<li>
+				<code>D_mes</code>: Total de dias do m&ecirc;s da compet&ecirc;ncia da rescis&atilde;o (30 ou 31 dias)[cite: 1, 2].</li>
+			<li>
+				<code>D_trab</code>: N&uacute;mero de dias efetivamente trabalhados na compet&ecirc;ncia civil[cite: 1, 2].</li>
+			<li>
+				<code>Meses_13</code>: Fra&ccedil;&otilde;es iguais ou superiores a 15 dias trabalhados na compet&ecirc;ncia civil de janeiro a dezembro[cite: 1, 3].</li>
+			<li>
+				<code>Meses_Fer</code>: Meses completos ou fra&ccedil;&otilde;es &ge; 15 dias transcorridos no per&iacute;odo aquisitivo de f&eacute;rias em curso[cite: 1, 3].</li>
+		</ul>
+		<h3>
+			2.2. Equa&ccedil;&otilde;es Alg&eacute;bricas Estruturais</h3>
+		<p>
+			<strong>Desconto do Aviso Pr&eacute;vio Indenizado (CLT, art. 487, &sect; 2&ordm;):</strong></p>
+		<p>
+			<code>Desc_API = (Rem_Resc / 30) * 30 = Rem_Resc</code> (Limitado ao teto de 30 dias pela Nota T&eacute;cnica n&ordm; 184/2012)[cite: 1, 2]</p>
+		<p>
+			<strong>Saldo de Sal&aacute;rio (Compet&ecirc;ncia Rescis&oacute;ria):</strong></p>
+		<p>
+			<code>Saldo_Sal = (Rem_Resc / D_mes) * D_trab</code>[cite: 1, 2]</p>
+		<p>
+			<strong>13&ordm; Sal&aacute;rio Proporcional (Lei n&ordm; 4.090/1962):</strong></p>
+		<p>
+			<code>Decimo_Prop = (Rem_Resc / 12) * Meses_13</code>[cite: 1, 3]</p>
+		<p>
+			<em>Regra de Proje&ccedil;&atilde;o no Pedido de Demiss&atilde;o com Desconto:</em> N&atilde;o h&aacute; c&ocirc;mputo de proje&ccedil;&atilde;o ficta de tempo de servi&ccedil;o para acr&eacute;scimo de avos de f&eacute;rias e 13&ordm; quando o aviso for indenizado pelo empregado (descontado), uma vez que o v&iacute;nculo cessa na data exata da comunica&ccedil;&atilde;o da rescis&atilde;o[cite: 1].</p>
+		<p>
+			<strong>F&eacute;rias Vencidas e Proporcionais (CLT, arts. 146 e 147; S&uacute;mulas 171 e 261 do TST):</strong></p>
+		<p>
+			<code>Ferias_Vencidas = Rem_Resc</code>[cite: 2, 3]</p>
+		<p>
+			<code>Ferias_Prop = (Rem_Resc / 12) * Meses_Fer</code>[cite: 1, 2, 3]</p>
+		<p>
+			<code>Terco_Const = (Ferias_Vencidas + Ferias_Prop) / 3</code>[cite: 1, 2, 3]</p>
+		<p>
+			<strong>Dep&oacute;sito de FGTS do M&ecirc;s Rescis&oacute;rio (Sem Multa Compensat&oacute;ria):</strong></p>
+		<p>
+			<code>FGTS_Mensal = 0,08 * [ Saldo_Sal + Decimo_Prop ]</code>[cite: 1, 3, 4]</p>
+		<p>
+			<code>Multa_Rescisoria = R$ 0,00</code> (Inaplic&aacute;vel no pedido de demiss&atilde;o &mdash; CLT, art. 487; Lei 8.036/90)[cite: 3, 4]</p>
+		<hr />
+		<h2>
+			3. ESTUDO DE CASO COMPARATIVO PARALELO</h2>
+		<p>
+			Para demonstrar com exatid&atilde;o cont&aacute;bil e matem&aacute;tica o impacto de cada modalidade no montante l&iacute;quido a ser pago ao colaborador e nas obriga&ccedil;&otilde;es acess&oacute;rias, elabora-se o estudo comparativo de dois colaboradores que pediram demiss&atilde;o no mesmo dia sob condi&ccedil;&otilde;es contratuais equivalentes.</p>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						Par&acirc;metro Cadastral / Contratual</th>
+					<th>
+						Cen&aacute;rio A: Pedido de Demiss&atilde;o &mdash; Aviso Descontado</th>
+					<th>
+						Cen&aacute;rio B: Pedido de Demiss&atilde;o &mdash; Aviso Trabalhado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Colaborador / Fun&ccedil;&atilde;o</td>
+					<td>
+						Guilherme Ramos (Analista Cont&aacute;bil)</td>
+					<td>
+						Rodrigo Santana (Analista Cont&aacute;bil)</td>
+				</tr>
+				<tr>
+					<td>
+						Data de Admiss&atilde;o</td>
+					<td>
+						01/02/2021</td>
+					<td>
+						01/02/2021</td>
+				</tr>
+				<tr>
+					<td>
+						Data da Comunica&ccedil;&atilde;o do Pedido</td>
+					<td>
+						16/10/2024 (Quarta-feira)</td>
+					<td>
+						16/10/2024 (Quarta-feira)</td>
+				</tr>
+				<tr>
+					<td>
+						Dura&ccedil;&atilde;o do Aviso Pr&eacute;vio</td>
+					<td>
+						30 dias (Indenizado / N&atilde;o Cumprido)[cite: 1, 2]</td>
+					<td>
+						30 dias (Trabalhado de 17/10 a 15/11/2024)[cite: 1, 2]</td>
+				</tr>
+				<tr>
+					<td>
+						&Uacute;ltimo Dia Efetivo no Contrato</td>
+					<td>
+						16/10/2024[cite: 1, 2]</td>
+					<td>
+						15/11/2024[cite: 1, 2]</td>
+				</tr>
+				<tr>
+					<td>
+						Redu&ccedil;&atilde;o de Jornada (Art. 488)</td>
+					<td>
+						N&atilde;o aplic&aacute;vel[cite: 1, 2]</td>
+					<td>
+						Inexistente (Cumpre 100% da carga di&aacute;ria)[cite: 1, 2]</td>
+				</tr>
+				<tr>
+					<td>
+						Sal&aacute;rio-Base Mensal</td>
+					<td>
+						R$ 4.500,00</td>
+					<td>
+						R$ 4.500,00</td>
+				</tr>
+				<tr>
+					<td>
+						M&eacute;dia Horas Extras (12 meses c/ DSR)</td>
+					<td>
+						R$ 500,00[cite: 1, 2]</td>
+					<td>
+						R$ 500,00[cite: 1, 2]</td>
+				</tr>
+				<tr>
+					<td>
+						Remunera&ccedil;&atilde;o-Base Rescis&oacute;ria</td>
+					<td>
+						R$ 5.000,00[cite: 1, 2]</td>
+					<td>
+						R$ 5.000,00[cite: 1, 2]</td>
+				</tr>
+				<tr>
+					<td>
+						Per&iacute;odo Aquisitivo de F&eacute;rias 2023/2024</td>
+					<td>
+						01/02/2023 a 31/01/2024 (Vencidas, simples)</td>
+					<td>
+						01/02/2023 a 31/01/2024 (Vencidas, simples)</td>
+				</tr>
+				<tr>
+					<td>
+						Ciclo de F&eacute;rias Proporcionais 2024/2025</td>
+					<td>
+						In&iacute;cio em 01/02/2024</td>
+					<td>
+						In&iacute;cio em 01/02/2024</td>
+				</tr>
+				<tr>
+					<td>
+						Dependentes para IRRF / Faltas</td>
+					<td>
+						0 dependentes / 0 faltas injustificadas</td>
+					<td>
+						0 dependentes / 0 faltas injustificadas</td>
+				</tr>
+				<tr>
+					<td>
+						Saldo Existente na Conta FGTS</td>
+					<td>
+						R$ 18.200,00 (Sem direito a saque)[cite: 3, 4]</td>
+					<td>
+						R$ 18.200,00 (Sem direito a saque)[cite: 3, 4]</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			4. MEM&Oacute;RIA DE C&Aacute;LCULO DISCRIMINADA PASSO A PASSO</h2>
+		<h3>
+			4.1. Cen&aacute;rio A &mdash; Pedido de Demiss&atilde;o com Desconto do Aviso Pr&eacute;vio (T&eacute;rmino em 16/10/2024)</h3>
+		<h4>
+			Proventos Brutos</h4>
+		<ul>
+			<li>
+				<strong>Saldo de Sal&aacute;rio (16 dias em outubro/31 dias):</strong><br />
+				<code>Base = (R$ 5.000,00 / 31) * 16 = R$ 161,2903 * 16 = R$ 2.580,65</code>[cite: 1, 2]</li>
+			<li>
+				<strong>13&ordm; Sal&aacute;rio Proporcional (jan/2024 a out/2024 = 10/12):</strong><br />
+				Laborou 16 dias em outubro (&ge; 15 dias), fazendo jus ao 10&ordm; avo[cite: 1, 3]:<br />
+				<code>Valor = (R$ 5.000,00 / 12) * 10 = R$ 4.166,67</code>[cite: 1]</li>
+			<li>
+				<strong>F&eacute;rias Vencidas Simples (Per&iacute;odo Aquisitivo 2023/2024):</strong><br />
+				<code>Valor = R$ 5.000,00</code>[cite: 2, 3]</li>
+			<li>
+				<strong>F&eacute;rias Proporcionais (Per&iacute;odo 01/02/2024 a 16/10/2024 = 8/12):</strong><br />
+				Contagem: 01/02 a 30/09 (7 meses) + per&iacute;odo de 01/10 a 16/10 (16 dias &ge; 15 dias = 1 avo) = 8 avos[cite: 1, 3]:<br />
+				<code>Valor = (R$ 5.000,00 / 12) * 8 = R$ 3.333,33</code>[cite: 1]</li>
+			<li>
+				<strong>Ter&ccedil;o Constitucional de F&eacute;rias:</strong><br />
+				<code>Base = R$ 5.000,00 + R$ 3.333,33 = R$ 8.333,33</code>[cite: 1]<br />
+				<code>1/3 Constitucional = R$ 8.333,33 / 3 = R$ 2.777,78</code>[cite: 1]</li>
+			<li>
+				<strong>Total Bruto de Proventos Rescis&oacute;rios:</strong><br />
+				<code>R$ 2.580,65 + R$ 4.166,67 + R$ 5.000,00 + R$ 3.333,33 + R$ 2.777,78 = R$ 17.858,43</code>[cite: 1, 2]</li>
+		</ul>
+		<h4>
+			Dedu&ccedil;&otilde;es, Reten&ccedil;&otilde;es e Desconto do Aviso Pr&eacute;vio</h4>
+		<ul>
+			<li>
+				<strong>Desconto do Aviso Pr&eacute;vio N&atilde;o Cumprido (CLT, art. 487, &sect; 2&ordm;):</strong><br />
+				O empregado n&atilde;o trabalhou os 30 dias regulamentares[cite: 1, 2]. Deduz-se o valor integral de um sal&aacute;rio mensal (limitado ao art. 477, &sect; 5&ordm; da CLT)[cite: 1, 2]:<br />
+				<code>Valor do Desconto = R$ 5.000,00</code>[cite: 1, 2]</li>
+			<li>
+				<strong>INSS sobre Saldo de Sal&aacute;rio (Compet&ecirc;ncia Outubro/2024):</strong><br />
+				Base de incid&ecirc;ncia = R$ 2.580,65 (o desconto do aviso pr&eacute;vio &eacute; dedu&ccedil;&atilde;o comercial, n&atilde;o reduz a base tribut&aacute;vel dos dias efetivamente trabalhados):<br />
+				Faixa 1 (7,5% sobre R$ 1.412,00) = R$ 105,90<br />
+				Faixa 2 (9,0% sobre [R$ 2.580,65 - R$ 1.412,00 = R$ 1.168,65]) = R$ 105,18<br />
+				<code>Total INSS Saldo = R$ 105,90 + R$ 105,18 = R$ 211,08</code></li>
+			<li>
+				<strong>INSS sobre 13&ordm; Sal&aacute;rio Rescis&oacute;rio (Tributa&ccedil;&atilde;o Definitiva/Exclusiva):</strong><br />
+				Base = R$ 4.166,67[cite: 1]:<br />
+				Faixa 1 (7,5% sobre R$ 1.412,00) = R$ 105,90<br />
+				Faixa 2 (9,0% sobre R$ 1.254,68 [R$ 2.666,68 - R$ 1.412,00]) = R$ 112,92<br />
+				Faixa 3 (12,0% sobre R$ 1.333,35 [R$ 4.000,03 - R$ 2.666,68]) = R$ 160,00<br />
+				Faixa 4 (14,0% sobre R$ 166,64 [R$ 4.166,67 - R$ 4.000,03]) = R$ 23,33<br />
+				<code>Total INSS 13&ordm; Sal&aacute;rio = R$ 105,90 + R$ 112,92 + R$ 160,00 + R$ 23,33 = R$ 402,15</code></li>
+			<li>
+				<strong>Imposto de Renda Retido na Fonte (IRRF):</strong><br />
+				a) <em>Folha Mensal (Saldo de Sal&aacute;rio):</em> Base = R$ 2.580,65 - R$ 211,08 (INSS) = R$ 2.369,57. Aplicando o Desconto Simplificado Mensal (R$ 564,80), a base tribut&aacute;vel cai para R$ 2.015,85, resultando em <strong>R$ 0,00</strong> (Faixa de isen&ccedil;&atilde;o at&eacute; R$ 2.259,20).<br />
+				b) <em>Tributa&ccedil;&atilde;o Exclusiva (13&ordm; Sal&aacute;rio):</em> Base = R$ 4.166,67 - R$ 402,15 (INSS) = R$ 3.764,52. Enquadramento na faixa de 22,5% (dedu&ccedil;&atilde;o de R$ 662,77)[cite: 1, 2]:<br />
+				<code>IRRF 13&ordm; = (R$ 3.764,52 * 0,225) - R$ 662,77 = R$ 847,02 - R$ 662,77 = R$ 184,25</code>[cite: 1, 2]<br />
+				c) <em>F&eacute;rias Indenizadas e 1/3:</em> Isentas de IRRF (S&uacute;mulas 125 e 386 do STJ)[cite: 1, 3].</li>
+			<li>
+				<strong>FGTS Rescis&oacute;rio (Guia FGTS Digital):</strong><br />
+				Base = Saldo de Sal&aacute;rio (R$ 2.580,65) + 13&ordm; Sal&aacute;rio (R$ 4.166,67) = R$ 6.747,32[cite: 1, 3].<br />
+				<code>Dep&oacute;sito FGTS Rescis&oacute;rio (8%) = R$ 6.747,32 * 0,08 = R$ 539,79</code>[cite: 1, 2, 3]<br />
+				<em>Aten&ccedil;&atilde;o: N&atilde;o h&aacute; gera&ccedil;&atilde;o de multa de 40%, e o saldo total permanece bloqueado para saque no FGTS Digital[cite: 3, 4].</em></li>
+			<li>
+				<strong>Demonstrativo do Valor L&iacute;quido Final a Pagar (Cen&aacute;rio A):</strong><br />
+				<code>Total Bruto = R$ 17.858,43</code>[cite: 1, 2]<br />
+				<code>Total Descontos = R$ 5.000,00 (Aviso) + R$ 211,08 (INSS Saldo) + R$ 402,15 (INSS 13&ordm;) + R$ 184,25 (IRRF 13&ordm;) = R$ 5.797,48</code>[cite: 1, 2]<br />
+				<code>L&iacute;quido = R$ 17.858,43 - R$ 5.797,48 = R$ 12.060,95</code>[cite: 2]</li>
+		</ul>
+		<h3>
+			4.2. Cen&aacute;rio B &mdash; Pedido de Demiss&atilde;o com Cumprimento Trabalhado (T&eacute;rmino em 15/11/2024)</h3>
+		<p>
+			O aviso pr&eacute;vio trabalhado inicia-se em 17/10/2024 e encerra-se em 15/11/2024 (exatos 30 dias cont&iacute;nuos de labor sem redu&ccedil;&atilde;o hor&aacute;ria)[cite: 1, 2]. Como o contrato atravessa o encerramento do m&ecirc;s civil de outubro, divide-se a quita&ccedil;&atilde;o entre a folha normal de outubro e o TRCT fechado em 15/11/2024[cite: 1, 2].</p>
+		<h4>
+			Proventos e Apura&ccedil;&otilde;es da Rescis&atilde;o</h4>
+		<ul>
+			<li>
+				<strong>Folha de Pagamento de Outubro/2024 (Compet&ecirc;ncia Regular):</strong><br />
+				O empregado laborou o m&ecirc;s de outubro integralmente (16 dias antes do pedido + 15 dias de aviso pr&eacute;vio trabalhado)[cite: 1, 2]:<br />
+				<code>Sal&aacute;rio Mensal Integral = R$ 5.000,00</code>[cite: 1, 2]<br />
+				INSS Progressivo sobre R$ 5.000,00 = R$ 518,80.<br />
+				IRRF Mensal de Outubro (Base R$ 5.000,00 - R$ 518,80 = R$ 4.481,20) = R$ 345,50.<br />
+				<em>L&iacute;quido da Folha de Outubro pago at&eacute; o 5&ordm; dia &uacute;til de novembro: R$ 4.135,70.</em></li>
+			<li>
+				<strong>Saldo de Sal&aacute;rio no TRCT (15 dias de novembro/30 dias):</strong><br />
+				<code>Saldo = (R$ 5.000,00 / 30) * 15 = R$ 2.500,00</code>[cite: 1, 2]</li>
+			<li>
+				<strong>13&ordm; Sal&aacute;rio Proporcional (jan/2024 a nov/2024 = 11/12):</strong><br />
+				Ao trabalhar 15 dias em novembro, o empregado cumpre o requisito do art. 1&ordm;, &sect; 2&ordm; da Lei 4.090/1962, assegurando o 11&ordm; avo integral[cite: 1, 3]:<br />
+				<code>Valor = (R$ 5.000,00 / 12) * 11 = R$ 4.583,33</code>[cite: 1]</li>
+			<li>
+				<strong>F&eacute;rias Vencidas Simples (Per&iacute;odo Aquisitivo 2023/2024):</strong><br />
+				<code>Valor = R$ 5.000,00</code>[cite: 2, 3]</li>
+			<li>
+				<strong>F&eacute;rias Proporcionais (Per&iacute;odo 01/02/2024 a 15/11/2024 = 9/12):</strong><br />
+				Contagem: 01/02 a 31/10 (9 meses completos). O per&iacute;odo de 01/11 a 15/11 totaliza exatos 15 dias, gerando mais 1/12 avo, totalizando 10 avos no per&iacute;odo aquisitivo[cite: 1, 3]:<br />
+				<code>Valor = (R$ 5.000,00 / 12) * 10 = R$ 4.166,67</code>[cite: 1]</li>
+			<li>
+				<strong>Ter&ccedil;o Constitucional de F&eacute;rias:</strong><br />
+				<code>Base = R$ 5.000,00 + R$ 4.166,67 = R$ 9.166,67</code>[cite: 1]<br />
+				<code>1/3 Constitucional = R$ 9.166,67 / 3 = R$ 3.055,56</code>[cite: 1]</li>
+			<li>
+				<strong>Total de Proventos do Termo Rescis&oacute;rio (TRCT Novembro):</strong><br />
+				<code>R$ 2.500,00 + R$ 4.583,33 + R$ 5.000,00 + R$ 4.166,67 + R$ 3.055,56 = R$ 19.305,56</code>[cite: 1, 2]</li>
+		</ul>
+		<h4>
+			Dedu&ccedil;&otilde;es e Reten&ccedil;&otilde;es no TRCT de Novembro</h4>
+		<ul>
+			<li>
+				<strong>Desconto de Aviso Pr&eacute;vio:</strong> <strong>R$ 0,00</strong> (o per&iacute;odo foi integralmente cumprido em servi&ccedil;o)[cite: 1, 2].</li>
+			<li>
+				<strong>INSS sobre Saldo de Sal&aacute;rio Rescis&oacute;rio (15 dias de novembro):</strong><br />
+				Base de incid&ecirc;ncia = R$ 2.500,00:<br />
+				Faixa 1 (7,5% s/ R$ 1.412,00) = R$ 105,90<br />
+				Faixa 2 (9,0% s/ [R$ 2.500,00 - R$ 1.412,00 = R$ 1.088,00]) = R$ 97,92<br />
+				<code>Total INSS Saldo = R$ 105,90 + R$ 97,92 = R$ 203,82</code></li>
+			<li>
+				<strong>INSS sobre 13&ordm; Sal&aacute;rio Rescis&oacute;rio (11/12):</strong><br />
+				Base de incid&ecirc;ncia = R$ 4.583,33[cite: 1]:<br />
+				Faixas 1, 2 e 3 somadas at&eacute; R$ 4.000,03 = R$ 378,82<br />
+				Faixa 4 (14,0% sobre [R$ 4.583,33 - R$ 4.000,03 = R$ 583,30]) = R$ 81,66<br />
+				<code>Total INSS 13&ordm; Sal&aacute;rio = R$ 378,82 + R$ 81,66 = R$ 460,48</code></li>
+			<li>
+				<strong>Imposto de Renda Retido na Fonte (IRRF):</strong><br />
+				a) <em>Saldo de Sal&aacute;rio:</em> Base = R$ 2.500,00 - R$ 203,82 = R$ 2.296,18. Isento pela faixa progressiva = <strong>R$ 0,00</strong>.<br />
+				b) <em>13&ordm; Sal&aacute;rio:</em> Base = R$ 4.583,33 - R$ 460,48 = R$ 4.122,85. Al&iacute;quota 22,5%, Parcela a Deduzir R$ 662,77[cite: 1, 2]:<br />
+				<code>IRRF 13&ordm; = (R$ 4.122,85 * 0,225) - R$ 662,77 = R$ 927,64 - R$ 662,77 = R$ 264,87</code>[cite: 1, 2]</li>
+			<li>
+				<strong>FGTS Rescis&oacute;rio de Novembro (Guia FGTS Digital sem Multa):</strong><br />
+				Base = Saldo de Sal&aacute;rio (R$ 2.500,00) + 13&ordm; Sal&aacute;rio (R$ 4.583,33) = R$ 7.083,33[cite: 1, 3].<br />
+				<code>Dep&oacute;sito FGTS (8%) = R$ 7.083,33 * 0,08 = R$ 566,67</code>[cite: 1, 2, 3]<br />
+				<em>Saldo da conta segue bloqueado (c&oacute;digo de desligamento 07)[cite: 3].</em></li>
+			<li>
+				<strong>Demonstrativo do Valor L&iacute;quido Final a Pagar no TRCT (Cen&aacute;rio B):</strong><br />
+				<code>Total Proventos = R$ 19.305,56</code>[cite: 1, 2]<br />
+				<code>Total Descontos = R$ 203,82 (INSS Saldo) + R$ 460,48 (INSS 13&ordm;) + R$ 264,87 (IRRF 13&ordm;) = R$ 929,17</code>[cite: 1, 2]<br />
+				<code>L&iacute;quido TRCT = R$ 19.305,56 - R$ 929,17 = R$ 18.376,39</code>[cite: 2]</li>
+		</ul>
+		<hr />
+		<h2>
+			5. DEMONSTRATIVO COMPARATIVO EM ESTRUTURA DE SISTEMA DE FOLHA (TRCT)</h2>
+		<table>
+			<thead>
+				<tr>
+					<th>
+						C&oacute;digo Rubrica</th>
+					<th>
+						Descri&ccedil;&atilde;o da Rubrica</th>
+					<th>
+						Cen&aacute;rio A: Descontado (R$)</th>
+					<th>
+						Cen&aacute;rio B: Trabalhado (R$)</th>
+					<th>
+						Incid&ecirc;ncia INSS</th>
+					<th>
+						Incid&ecirc;ncia FGTS</th>
+					<th>
+						Incid&ecirc;ncia IRRF</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						1000</td>
+					<td>
+						Saldo de Sal&aacute;rio (Dias Trabalhados)[cite: 1, 3]</td>
+					<td>
+						2.580,65</td>
+					<td>
+						2.500,00</td>
+					<td>
+						Sim</td>
+					<td>
+						Sim[cite: 1, 3]</td>
+					<td>
+						Sim[cite: 1, 3]</td>
+				</tr>
+				<tr>
+					<td>
+						6002</td>
+					<td>
+						13&ordm; Sal&aacute;rio Proporcional Rescis&oacute;rio[cite: 1, 3]</td>
+					<td>
+						4.166,67</td>
+					<td>
+						4.583,33</td>
+					<td>
+						Sim (Exclusiva)[cite: 1, 3]</td>
+					<td>
+						Sim[cite: 1, 3]</td>
+					<td>
+						Sim (Exclusiva)[cite: 1, 3]</td>
+				</tr>
+				<tr>
+					<td>
+						6004</td>
+					<td>
+						F&eacute;rias Vencidas Simples[cite: 2, 3]</td>
+					<td>
+						5.000,00</td>
+					<td>
+						5.000,00</td>
+					<td>
+						N&atilde;o[cite: 3]</td>
+					<td>
+						N&atilde;o[cite: 3, 4]</td>
+					<td>
+						N&atilde;o[cite: 3]</td>
+				</tr>
+				<tr>
+					<td>
+						6006</td>
+					<td>
+						F&eacute;rias Proporcionais Rescis&oacute;rias[cite: 1, 3]</td>
+					<td>
+						3.333,33</td>
+					<td>
+						4.166,67</td>
+					<td>
+						N&atilde;o[cite: 3]</td>
+					<td>
+						N&atilde;o[cite: 3, 4]</td>
+					<td>
+						N&atilde;o[cite: 3]</td>
+				</tr>
+				<tr>
+					<td>
+						6005</td>
+					<td>
+						Ter&ccedil;o Constitucional de F&eacute;rias Total[cite: 1, 2]</td>
+					<td>
+						2.777,78</td>
+					<td>
+						3.055,56</td>
+					<td>
+						N&atilde;o[cite: 3]</td>
+					<td>
+						N&atilde;o[cite: 3, 4]</td>
+					<td>
+						N&atilde;o[cite: 3]</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>TOTAL</strong></td>
+					<td>
+						<strong>PROVENTOS RESCIS&Oacute;RIOS BRUTOS</strong></td>
+					<td>
+						<strong>17.858,43</strong></td>
+					<td>
+						<strong>19.305,56</strong></td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td>
+						9001</td>
+					<td>
+						Desconto INSS sobre Saldo de Sal&aacute;rio</td>
+					<td>
+						211,08</td>
+					<td>
+						203,82</td>
+					<td>
+						Dedu&ccedil;&atilde;o</td>
+					<td>
+						-</td>
+					<td>
+						Dedu&ccedil;&atilde;o IRRF</td>
+				</tr>
+				<tr>
+					<td>
+						9002</td>
+					<td>
+						Desconto INSS sobre 13&ordm; Sal&aacute;rio</td>
+					<td>
+						402,15</td>
+					<td>
+						460,48</td>
+					<td>
+						Dedu&ccedil;&atilde;o</td>
+					<td>
+						-</td>
+					<td>
+						Dedu&ccedil;&atilde;o IRRF</td>
+				</tr>
+				<tr>
+					<td>
+						9102</td>
+					<td>
+						Desconto IRRF sobre 13&ordm; Sal&aacute;rio[cite: 1]</td>
+					<td>
+						184,25</td>
+					<td>
+						264,87</td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						Reten&ccedil;&atilde;o Fonte[cite: 1]</td>
+				</tr>
+				<tr>
+					<td>
+						9201</td>
+					<td>
+						Desconto de Aviso Pr&eacute;vio N&atilde;o Cumprido (Art. 487, &sect; 2&ordm;)[cite: 1, 2]</td>
+					<td>
+						5.000,00</td>
+					<td>
+						0,00</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						N&atilde;o</td>
+					<td>
+						N&atilde;o</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>TOTAL</strong></td>
+					<td>
+						<strong>DESCONTOS EFETIVADOS NA RESCIS&Atilde;O</strong></td>
+					<td>
+						<strong>5.797,48</strong></td>
+					<td>
+						<strong>929,17</strong></td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>L&Iacute;QUIDO</strong></td>
+					<td>
+						<strong>VALOR L&Iacute;QUIDO A RECEBER PELO TRABALHADOR[cite: 2]</strong></td>
+					<td>
+						<strong>12.060,95</strong></td>
+					<td>
+						<strong>18.376,39</strong></td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+					<td>
+						-</td>
+				</tr>
+			</tbody>
+		</table>
+		<hr />
+		<h2>
+			6. DIRETRIZES DE AUDITORIA, PARAMETRIZA&Ccedil;&Atilde;O ESOCIAL (S-1.3) E FGTS DIGITAL</h2>
+		<h3>
+			6.1. Parametriza&ccedil;&atilde;o de Rubricas no Evento S-1010</h3>
+		<ul>
+			<li>
+				<strong>Desconto de Aviso Pr&eacute;vio N&atilde;o Cumprido (Rubrica de Desconto &mdash; Natureza 9201):</strong>
+				<ul>
+					<li>
+						<code>codIncCP = 00</code> (N&atilde;o reduz a base de c&aacute;lculo da Previd&ecirc;ncia Social dos sal&aacute;rios recebidos)[cite: 1].</li>
+					<li>
+						<code>codIncFGTS = 00</code> (N&atilde;o afeta a base do FGTS dos dias trabalhados e 13&ordm; sal&aacute;rio)[cite: 3].</li>
+					<li>
+						<code>codIncIRRF = 00</code> (N&atilde;o dedut&iacute;vel da base mensal do IRRF conforme normas da Receita Federal)[cite: 1, 3].</li>
+				</ul>
+			</li>
+			<li>
+				<strong>F&eacute;rias Rescis&oacute;rias e 1/3 (Naturezas 6004, 6005 e 6006):</strong>
+				<ul>
+					<li>
+						<code>codIncCP = 00</code>; <code>codIncFGTS = 00</code>; <code>codIncIRRF = 00</code> (Isen&ccedil;&atilde;o tribut&aacute;ria total consolidada)[cite: 3, 4].</li>
+				</ul>
+			</li>
+		</ul>
+		<h3>
+			6.2. Regras de Preenchimento e Transmiss&atilde;o do Evento S-2299 (Desligamento)</h3>
+		<ol>
+			<li>
+				<strong>C&oacute;digo do Motivo de Desligamento:</strong> Campo <code>mtvDeslig</code> preenchido obrigatoriamente com o <strong>c&oacute;digo 07</strong> (Rescis&atilde;o por iniciativa do empregado - Pedido de demiss&atilde;o) da Tabela 19 do eSocial[cite: 3].</li>
+			<li>
+				<strong>Data de Desligamento (dtDeslig):</strong>
+				<ul>
+					<li>
+						No Aviso Descontado: A data corresponde estritamente ao dia da formaliza&ccedil;&atilde;o do pedido (16/10/2024)[cite: 1, 2]. <em>O campo <code>dtProjFimAPI</code> n&atilde;o deve ser informado</em>, pois n&atilde;o existe proje&ccedil;&atilde;o temporal de contrato[cite: 1, 3].</li>
+					<li>
+						No Aviso Trabalhado: A data corresponde ao &uacute;ltimo dia trabalhado da escala (15/11/2024)[cite: 1, 2].</li>
+				</ul>
+			</li>
+			<li>
+				<strong>Bloqueios Operacionais no FGTS Digital:</strong> A recep&ccedil;&atilde;o do evento S-2299 com o motivo 07 comanda o FGTS Digital a gerar apenas a guia mensal padr&atilde;o das verbas remunerat&oacute;rias rescis&oacute;rias rescis&oacute;rias (c&oacute;digo de recolhimento ordin&aacute;rio), travando a emiss&atilde;o de multa de 40% e impedindo a emiss&atilde;o de chave de saque rescis&oacute;rio ao empregado[cite: 3, 4].</li>
+		</ol>
+		<h3>
+			6.3. Auditoria de Conformidade e Preven&ccedil;&atilde;o de Passivos Trabalhistas</h3>
+		<ul>
+			<li>
+				<strong>Rescis&atilde;o com Saldo Negativo (TRCT Zerado):</strong> Se o empregado tiver poucos dias trabalhados e nenhuma parcela de f&eacute;rias vencidas, o desconto do aviso pr&eacute;vio integral (R$ 5.000,00) pode exceder os proventos brutos apurados[cite: 1, 2]. <strong>Regra de Auditoria:</strong> O sistema de folha de pagamento deve limitar a dedu&ccedil;&atilde;o ao total dos cr&eacute;ditos do recibo rescis&oacute;rio, resultando em <strong>L&iacute;quido = R$ 0,00</strong>. &Eacute; vedada a cobran&ccedil;a de d&iacute;vida ou boleto de cobran&ccedil;a contra o empregado para reaver saldo rescis&oacute;rio negativo, salvo previs&atilde;o expressa e autorizada em acordo judicial[cite: 1, 2].</li>
+			<li>
+				<strong>Desconto Indevido de Aviso Proporcional Acima de 30 Dias:</strong> Parametriza&ccedil;&otilde;es de ERP que calculam o tempo de casa do trabalhador demission&aacute;rio e descontam valores superiores a 30 dias (por exemplo, 45 ou 60 dias) contrariam frontalmente a Nota T&eacute;cnica CGRT/SRT n&ordm; 184/2012 e a jurisprud&ecirc;ncia dominante da Se&ccedil;&atilde;o de Diss&iacute;dios Individuais do TST[cite: 1, 2]. A reten&ccedil;&atilde;o a maior gera passivo cont&aacute;bil por cobran&ccedil;a indevida, ensejando restitui&ccedil;&atilde;o com penalidades fiscais[cite: 1, 2].</li>
+			<li>
+				<strong>Fraude na Op&ccedil;&atilde;o do Art. 488 da CLT:</strong> Conceder redu&ccedil;&atilde;o hor&aacute;ria no pedido de demiss&atilde;o ou exigir trabalho domiciliar durante o cumprimento de aviso gera incongru&ecirc;ncias na folha de ponto e abre precedentes para alega&ccedil;&otilde;es de coer&ccedil;&atilde;o patronal no rompimento do v&iacute;nculo, podendo resultar em a&ccedil;&atilde;o para anula&ccedil;&atilde;o do pedido de demiss&atilde;o e convers&atilde;o em dispensa sem justa causa[cite: 1, 2, 4].</li>
+		</ul>
+
+
+</div>
+
+{% endblock titudos %}

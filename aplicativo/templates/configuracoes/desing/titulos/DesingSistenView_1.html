@@ -1,0 +1,1205 @@
+{% extends 'configuracoes/desing/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Editorial</title>
+
+<style>
+/* =========================================================
+   DESIGN SYSTEM EDITORIAL
+   Identidade: monocromática, acadêmica e minimalista
+   ========================================================= */
+
+/* 1. VARIÁVEIS GERAIS */
+:root {
+    /* Cores */
+    --text-color: #000000;
+    --text-secondary: #4b5563;
+    --text-light: #6b7280;
+
+    --bg-body: #f3f4f6;
+    --bg-container: #ffffff;
+    --bg-subtle: #f9fafb;
+    --bg-highlight: #f3f4f6;
+
+    --border-color: #e5e7eb;
+    --border-dark: #9ca3af;
+
+    /* Sombras */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.08);
+
+    /* Tipografia */
+    --font-body: "Times New Roman", Times, serif;
+    --font-heading: Arial, Helvetica, sans-serif;
+    --font-code: Consolas, Monaco, monospace;
+
+    /* Dimensões */
+    --page-width: 21cm;
+    --page-height: 29.7cm;
+
+    --space-xs: 0.35rem;
+    --space-sm: 0.6rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+}
+
+/* 2. RESET E ESTRUTURA */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg-body);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    font-size: 12pt;
+    line-height: 1.5;
+}
+
+/* Simulação de folha A4 */
+.page {
+    width: var(--page-width);
+    min-height: var(--page-height);
+    margin: 2rem auto;
+    padding: 3cm 2cm 2cm 3cm;
+    background: var(--bg-container);
+    box-shadow: var(--shadow-md);
+    position: relative;
+}
+
+/* 3. TIPOGRAFIA */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-color);
+    font-family: var(--font-heading);
+    text-align: left;
+    line-height: 1.25;
+}
+
+h1 {
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    font-size: 14pt;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+h2 {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 12pt;
+    font-weight: normal;
+    text-transform: uppercase;
+}
+
+h3 {
+    margin-top: 1.2rem;
+    margin-bottom: 0.8rem;
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: none;
+}
+
+h4 {
+    margin-top: 1rem;
+    margin-bottom: 0.6rem;
+    font-size: 11pt;
+    font-weight: bold;
+    text-transform: none;
+}
+
+p {
+    margin-bottom: 1rem;
+    font-family: var(--font-body);
+    font-size: 12pt;
+    line-height: 1.5;
+    text-align: justify;
+    text-indent: 1.25cm;
+}
+
+strong {
+    font-weight: bold;
+    color: #000;
+}
+
+em {
+    font-style: italic;
+}
+
+small {
+    font-size: 10pt;
+}
+
+/* 4. ELEMENTOS DE ABERTURA */
+.eyebrow {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-indent: 0;
+}
+
+.lead {
+    margin-bottom: 1.5rem;
+    font-size: 13pt;
+    line-height: 1.6;
+    text-indent: 0;
+}
+
+.text-muted {
+    color: var(--text-secondary);
+}
+
+.text-center {
+    text-align: center;
+    text-indent: 0;
+}
+
+.text-right {
+    text-align: right;
+    text-indent: 0;
+}
+
+/* 5. TÍTULO DE SEÇÃO */
+.section-heading {
+    margin-top: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-intro {
+    margin-bottom: 1.2rem;
+}
+
+/* 6. CITAÇÕES E REFERÊNCIAS */
+blockquote,
+.citacao-longa {
+    margin: 1.5rem 0 1.5rem 4cm;
+    padding: 0;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 10pt;
+    line-height: 1;
+    text-align: justify;
+}
+
+blockquote p {
+    margin-bottom: 0.5rem;
+    font-size: 10pt;
+    line-height: 1;
+    text-indent: 0;
+}
+
+.source-note,
+.nota-rodape,
+.legenda {
+    margin: 0.5rem 0 1rem;
+    font-size: 10pt;
+    line-height: 1.2;
+    color: var(--text-secondary);
+    text-align: left;
+    text-indent: 0;
+}
+
+.source-note {
+    font-style: italic;
+}
+
+/* 7. QUADROS DE DESTAQUE */
+.callout {
+    margin: 1.2rem 0;
+    padding: 1rem 1.2rem;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--border-dark);
+    break-inside: avoid;
+}
+
+.callout p {
+    margin: 0;
+    text-indent: 0;
+}
+
+.callout-title {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 9pt;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Variações sem cores */
+.callout.info {
+    border-left-width: 2px;
+}
+
+.callout.warning {
+    border-left-width: 4px;
+    border-left-color: #6b7280;
+}
+
+.callout.success {
+    border-left-style: double;
+    border-left-width: 4px;
+}
+
+.callout.danger {
+    border-left-width: 5px;
+    border-left-color: #4b5563;
+}
+
+/* 8. DEFINIÇÕES */
+.definition {
+    margin: 1.2rem 0;
+    padding: 1rem 1.2rem;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    break-inside: avoid;
+}
+
+.definition-term {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: var(--font-heading);
+    font-size: 11pt;
+    font-weight: bold;
+}
+
+.definition p {
+    margin: 0;
+    text-indent: 0;
+}
+
+/* 9. PONTO-CHAVE E SÍNTESE */
+.key-point,
+.summary {
+    margin: 1.5rem 0;
+    padding: 1.2rem;
+    background: var(--bg-highlight);
+    border: 1px solid var(--border-color);
+    break-inside: avoid;
+}
+
+.key-point {
+    text-align: center;
+}
+
+.key-point p,
+.summary p {
+    margin: 0;
+    text-indent: 0;
+}
+
+.key-point strong {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    font-size: 10pt;
+}
+
+.summary .callout-title {
+    margin-bottom: 0.6rem;
+}
+
+/* 10. LISTAS */
+ul, ol {
+    margin: 0 0 1rem 1.5cm;
+    padding-left: 0.5cm;
+}
+
+ul {
+    list-style-type: disc;
+}
+
+ol {
+    list-style-type: decimal;
+}
+
+li {
+    margin-bottom: 0.4rem;
+    padding-left: 0.1rem;
+    line-height: 1.45;
+}
+
+li p {
+    margin-bottom: 0.4rem;
+    text-indent: 0;
+}
+
+ul ul, ol ol, ul ol, ol ul {
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
+}
+
+/* 11. PROCEDIMENTOS EM ETAPAS */
+.steps {
+    margin: 1.2rem 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step-counter;
+}
+
+.steps li {
+    position: relative;
+    margin-bottom: 0.8rem;
+    padding: 0.7rem 0.8rem 0.7rem 3rem;
+    border: 1px solid var(--border-color);
+    counter-increment: step-counter;
+    break-inside: avoid;
+}
+
+.steps li::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 0.8rem;
+    top: 0.65rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-dark);
+    border-radius: 50%;
+    font-family: var(--font-heading);
+    font-size: 9pt;
+    font-weight: bold;
+}
+
+.steps strong {
+    font-family: var(--font-heading);
+}
+
+/* 12. CHECKLIST */
+.checklist {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    break-inside: avoid;
+}
+
+.checklist-title {
+    margin-bottom: 0.7rem;
+    font-family: var(--font-heading);
+    font-size: 10pt;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.checklist p {
+    margin: 0.4rem 0;
+    text-indent: 0;
+    text-align: left;
+}
+
+.check {
+    display: inline-block;
+    width: 1.2rem;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+
+/* 13. TABELAS */
+.table-wrap {
+    width: 100%;
+    margin: 1.2rem 0 1.5rem;
+    overflow-x: auto;
+    break-inside: avoid;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-family: var(--font-body);
+    font-size: 10.5pt;
+    line-height: 1.35;
+}
+
+caption {
+    padding: 0.5rem 0;
+    font-family: var(--font-heading);
+    font-size: 10pt;
+    font-weight: bold;
+    text-align: left;
+    caption-side: top;
+}
+
+th, td {
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+}
+
+thead th {
+    background: #f3f4f6;
+    font-family: var(--font-heading);
+    font-size: 9pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+tbody th {
+    background: #fafafa;
+    font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+td.numeric,
+th.numeric {
+    text-align: right;
+    white-space: nowrap;
+}
+
+tfoot td {
+    font-weight: bold;
+    background: #f3f4f6;
+}
+
+.table-compact th,
+.table-compact td {
+    padding: 0.4rem 0.55rem;
+    font-size: 9.5pt;
+}
+
+.table-simple th,
+.table-simple td {
+    border-left: none;
+    border-right: none;
+}
+
+/* 14. QUADROS E CARTÕES */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.2rem 0;
+}
+
+.card {
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    background: #fff;
+    break-inside: avoid;
+}
+
+.card h3 {
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 11pt;
+}
+
+.card p {
+    margin: 0;
+    font-size: 11pt;
+    text-indent: 0;
+}
+
+/* 15. FLUXOGRAMAS */
+.flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+}
+
+.flow-step {
+    min-width: 100px;
+    padding: 0.8rem;
+    border: 1px solid var(--border-dark);
+    background: var(--bg-subtle);
+    font-family: var(--font-heading);
+    font-size: 10pt;
+    font-weight: bold;
+    text-align: center;
+}
+
+.flow-arrow {
+    color: var(--text-secondary);
+    font-family: Arial, sans-serif;
+    font-size: 18pt;
+}
+
+/* 16. DIAGRAMAS TEXTUAIS */
+.textual-diagram {
+    margin: 1.2rem 0;
+    padding: 1.2rem;
+    overflow-x: auto;
+    background: #f9fafb;
+    border: 1px solid var(--border-color);
+    color: #111827;
+    font-family: var(--font-code);
+    font-size: 9.5pt;
+    line-height: 1.5;
+    white-space: pre;
+}
+
+.textual-diagram code {
+    font-family: inherit;
+}
+
+/* 17. FÓRMULAS */
+.formula {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border-dark);
+    border-bottom: 1px solid var(--border-dark);
+    font-family: var(--font-code);
+    font-size: 11pt;
+    text-align: center;
+    break-inside: avoid;
+}
+
+/* 18. CÓDIGO */
+pre {
+    margin: 1rem 0;
+    padding: 1rem;
+    overflow-x: auto;
+    background: #f3f4f6;
+    border: 1px solid var(--border-color);
+    color: #111;
+    font-family: var(--font-code);
+    font-size: 9pt;
+    line-height: 1.5;
+}
+
+code {
+    font-family: var(--font-code);
+    font-size: 0.9em;
+}
+
+/* 19. REFERÊNCIAS */
+.references {
+    margin: 1rem 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.references li {
+    margin-bottom: 0.8rem;
+    padding-left: 0;
+    font-size: 10pt;
+    line-height: 1.3;
+}
+
+/* 20. SEPARADORES */
+hr {
+    margin: 1.5rem 0;
+    border: none;
+    border-top: 1px solid var(--border-color);
+}
+
+/* 21. CABEÇALHO E RODAPÉ */
+.page-header {
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    font-family: var(--font-heading);
+    font-size: 9pt;
+    color: var(--text-secondary);
+}
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border-color);
+    font-family: var(--font-heading);
+    font-size: 8pt;
+    color: var(--text-secondary);
+}
+
+/* 22. CAPA */
+.cover {
+    min-height: 24.5cm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.cover-institution {
+    margin-top: 0;
+    font-family: var(--font-heading);
+    font-size: 14pt;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.cover-author {
+    margin-top: auto;
+    margin-bottom: auto;
+    font-size: 12pt;
+    text-transform: uppercase;
+}
+
+.cover-title {
+    margin: auto 0;
+    font-family: var(--font-heading);
+    font-size: 16pt;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.cover-subtitle {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 12pt;
+    font-weight: normal;
+}
+
+.cover-location {
+    margin-top: auto;
+    font-size: 12pt;
+    text-transform: uppercase;
+}
+
+/* 23. UTILITÁRIOS */
+.no-indent {
+    text-indent: 0;
+}
+
+.no-break {
+    break-inside: avoid;
+}
+
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 1rem; }
+.mt-4 { margin-top: 1.5rem; }
+
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 1rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+
+/* 24. RESPONSIVIDADE */
+@media (max-width: 850px) {
+    .page {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        padding: 2rem 1.5rem;
+        box-shadow: none;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flow {
+        flex-direction: column;
+    }
+
+    .flow-arrow {
+        transform: rotate(90deg);
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        font-size: 11pt;
+    }
+
+    .page {
+        padding: 1.5rem 1rem;
+    }
+
+    h1 {
+        font-size: 13pt;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    .page-footer {
+        flex-direction: column;
+    }
+}
+
+/* 25. IMPRESSÃO E PDF */
+@page {
+    size: A4;
+    margin: 0;
+}
+
+@media print {
+    html, body {
+        width: 210mm;
+        background: #fff;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 30mm 20mm 20mm 30mm;
+        box-shadow: none;
+        border: none;
+        page-break-after: always;
+        break-after: page;
+    }
+
+    .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+    }
+
+    .table-wrap {
+        overflow: visible;
+    }
+
+    table {
+        page-break-inside: auto;
+    }
+
+    tr, figure, .callout, .definition, .card, .formula {
+        break-inside: avoid;
+    }
+
+    h1, h2, h3, h4 {
+        break-after: avoid;
+    }
+
+    a {
+        color: #000;
+        text-decoration: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     PÁGINA 1 — CAPA
+     ===================================================== -->
+<div class="page">
+    <div class="cover">
+
+        <div class="cover-institution">
+            INSTITUIÇÃO OU ORGANIZAÇÃO
+        </div>
+
+        <div class="cover-author">
+            NOME DO AUTOR
+        </div>
+
+        <div class="cover-title">
+            TÍTULO DA PUBLICAÇÃO
+            <span class="cover-subtitle">
+                Subtítulo ou descrição complementar
+            </span>
+        </div>
+
+        <div class="cover-location">
+            <div>CIDADE</div>
+            <div>2026</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- =====================================================
+     PÁGINA 2 — COMPONENTES EDITORIAIS
+     ===================================================== -->
+<div class="page">
+
+    <header class="page-header">
+        MATERIAL DIDÁTICO · NOME DA PUBLICAÇÃO
+    </header>
+
+    <p class="eyebrow">Design system editorial · Biblioteca de componentes</p>
+
+    <h1>Título principal da publicação</h1>
+
+    <p class="lead">
+        Texto introdutório ou apresentação geral do capítulo.
+        Este espaço demonstra a aparência de um parágrafo de abertura,
+        com maior destaque tipográfico e sem recuo de primeira linha.
+    </p>
+
+    <section>
+        <h2 class="section-heading">1. Hierarquia de títulos</h2>
+
+        <p>
+            Os níveis de título organizam visualmente o conteúdo e
+            estabelecem uma sequência clara de leitura. A aparência
+            é controlada pelo CSS, enquanto a marcação HTML preserva
+            a hierarquia semântica.
+        </p>
+
+        <h3>1.1 Título de seção</h3>
+
+        <p>
+            Exemplo de texto associado a uma seção secundária.
+            O espaçamento e a tipografia mantêm a distinção entre
+            os níveis de organização do conteúdo.
+        </p>
+
+        <h4>1.1.1 Título de subseção</h4>
+
+        <p>
+            Exemplo de texto associado a uma subdivisão de menor nível.
+            O título utiliza negrito e mantém o padrão tipográfico
+            dos demais elementos.
+        </p>
+    </section>
+
+    <section>
+        <h2 class="section-heading">2. Elementos de texto</h2>
+
+        <p>
+            Este é um parágrafo comum, destinado ao desenvolvimento
+            do conteúdo. O <strong>negrito</strong> pode destacar
+            palavras ou trechos importantes. A utilização de ênfase
+            deve ser moderada para preservar a legibilidade.
+        </p>
+
+        <blockquote>
+            <p>
+                Espaço destinado a citações, transcrições ou trechos
+                que mereçam uma apresentação visual diferenciada.
+                O recuo e o tamanho da fonte distinguem esse conteúdo
+                do texto principal.
+            </p>
+        </blockquote>
+
+        <p class="source-note">
+            Fonte: indicação da obra, legislação, documento ou material consultado.
+        </p>
+    </section>
+
+    <section>
+        <h2 class="section-heading">3. Componentes de destaque</h2>
+
+        <div class="callout">
+            <span class="callout-title">DESTAQUE PRINCIPAL</span>
+            <p>
+                Componente para chamar a atenção para uma informação
+                importante ou uma mensagem que deve se sobressair no texto.
+            </p>
+        </div>
+
+        <div class="callout info">
+            <span class="callout-title">INFORMAÇÃO</span>
+            <p>
+                Componente para observações complementares,
+                explicações auxiliares ou informações de apoio.
+            </p>
+        </div>
+
+        <div class="callout warning">
+            <span class="callout-title">ATENÇÃO</span>
+            <p>
+                Componente para alertas, cuidados, ressalvas ou pontos
+                que exigem atenção especial.
+            </p>
+        </div>
+
+        <div class="callout success">
+            <span class="callout-title">EXEMPLO</span>
+            <p>
+                Componente para exemplos, demonstrações, aplicações
+                ou situações ilustrativas.
+            </p>
+        </div>
+
+        <div class="callout danger">
+            <span class="callout-title">RESTRIÇÃO</span>
+            <p>
+                Componente para limitações, proibições, erros ou
+                situações que representem risco.
+            </p>
+        </div>
+
+        <div class="definition">
+            <span class="definition-term">Termo ou conceito</span>
+            <p>
+                Espaço para apresentar uma definição, explicação breve
+                ou descrição de um elemento.
+            </p>
+        </div>
+
+        <div class="key-point">
+            <strong>Ponto-chave</strong>
+            <p>
+                Informação central que o leitor deve reter.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-heading">4. Listas e procedimentos</h2>
+
+        <h3>4.1 Lista não ordenada</h3>
+
+        <ul>
+            <li>Primeiro item da lista;</li>
+            <li>Segundo item da lista;</li>
+            <li>Terceiro item da lista.</li>
+        </ul>
+
+        <h3>4.2 Lista ordenada</h3>
+
+        <ol>
+            <li>Primeira etapa ou instrução;</li>
+            <li>Segunda etapa ou instrução;</li>
+            <li>Terceira etapa ou instrução.</li>
+        </ol>
+
+        <h3>4.3 Procedimento em etapas</h3>
+
+        <ol class="steps">
+            <li>
+                <strong>Etapa inicial:</strong>
+                descrição breve da primeira ação.
+            </li>
+            <li>
+                <strong>Etapa intermediária:</strong>
+                descrição breve da ação seguinte.
+            </li>
+            <li>
+                <strong>Etapa final:</strong>
+                descrição breve da conclusão do procedimento.
+            </li>
+        </ol>
+
+        <div class="checklist">
+            <div class="checklist-title">Lista de verificação</div>
+            <p><span class="check">✓</span> Primeiro item concluído</p>
+            <p><span class="check">✓</span> Segundo item concluído</p>
+            <p><span class="check">○</span> Terceiro item pendente</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-heading">5. Tabelas</h2>
+
+        <p>
+            Modelo de tabela com cabeçalho, linhas alternadas e legenda.
+            A estrutura prioriza a leitura e a comparação das informações.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <caption>Tabela 1 — Título ou legenda da tabela</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Coluna 1</th>
+                        <th scope="col">Coluna 2</th>
+                        <th scope="col">Coluna 3</th>
+                        <th scope="col">Coluna 4</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Linha 1</th>
+                        <td>Conteúdo de exemplo</td>
+                        <td>Conteúdo de exemplo</td>
+                        <td>Conteúdo de exemplo</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Linha 2</th>
+                        <td>Conteúdo de exemplo</td>
+                        <td>Conteúdo de exemplo</td>
+                        <td>Conteúdo de exemplo</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Linha 3</th>
+                        <td>Conteúdo de exemplo</td>
+                        <td>Conteúdo de exemplo</td>
+                        <td>Conteúdo de exemplo</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>5.1 Tabela de duas colunas</h3>
+
+        <div class="table-wrap">
+            <table class="table-simple">
+                <tbody>
+                    <tr>
+                        <th scope="row">Campo ou característica</th>
+                        <td>Descrição ou conteúdo correspondente.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Campo ou característica</th>
+                        <td>Descrição ou conteúdo correspondente.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Campo ou característica</th>
+                        <td>Descrição ou conteúdo correspondente.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>5.2 Tabela de valores</h3>
+
+        <div class="table-wrap">
+            <table class="table-compact">
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th class="numeric">Valor</th>
+                        <th class="numeric">Percentual</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Item A</td>
+                        <td class="numeric">1.000,00</td>
+                        <td class="numeric">10%</td>
+                    </tr>
+                    <tr>
+                        <td>Item B</td>
+                        <td class="numeric">2.000,00</td>
+                        <td class="numeric">20%</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td>Total</td>
+                        <td class="numeric">3.000,00</td>
+                        <td class="numeric">30%</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-heading">6. Quadros e cartões</h2>
+
+        <div class="card-grid">
+            <article class="card">
+                <h3>Cartão 1</h3>
+                <p>
+                    Componente para apresentar uma informação independente,
+                    um resumo ou um item de comparação.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Cartão 2</h3>
+                <p>
+                    Segundo cartão para compor uma apresentação em duas
+                    colunas ou uma sequência de elementos.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-heading">7. Fluxogramas e diagramas</h2>
+
+        <h3>7.1 Fluxo horizontal</h3>
+
+        <div class="flow" aria-label="Exemplo de fluxo com quatro etapas">
+            <div class="flow-step">Etapa 1</div>
+            <div class="flow-arrow" aria-hidden="true">›</div>
+            <div class="flow-step">Etapa 2</div>
+            <div class="flow-arrow" aria-hidden="true">›</div>
+            <div class="flow-step">Etapa 3</div>
+            <div class="flow-arrow" aria-hidden="true">›</div>
+            <div class="flow-step">Etapa 4</div>
+        </div>
+
+        <h3>7.2 Diagrama textual</h3>
+
+        <pre class="textual-diagram"><code>ELEMENTO PRINCIPAL
+   │
+   ├── Elemento secundário A
+   │      └── Detalhamento
+   │
+   ├── Elemento secundário B
+   │      └── Detalhamento
+   │
+   └── Elemento secundário C</code></pre>
+
+        <h3>7.3 Fórmula ou expressão</h3>
+
+        <div class="formula">
+            Expressão = Elemento A + Elemento B − Elemento C
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-heading">8. Sínteses e encerramentos</h2>
+
+        <div class="summary">
+            <span class="callout-title">SÍNTESE</span>
+            <p>
+                Quadro destinado a reunir os pontos centrais de uma seção,
+                apresentar uma conclusão ou facilitar a revisão do conteúdo.
+            </p>
+        </div>
+
+        <hr>
+
+        <h3>8.1 Referências</h3>
+
+        <ul class="references">
+            <li>
+                AUTOR. <strong>Título da obra.</strong>
+                Local: Editora, ano.
+            </li>
+            <li>
+                BRASIL. <strong>Nome da legislação ou documento.</strong>
+                Data de publicação.
+            </li>
+        </ul>
+    </section>
+
+    <footer class="page-footer">
+        <span>Nome da publicação</span>
+        <span>Biblioteca de componentes editoriais</span>
+    </footer>
+
+</div>
+
+</body>
+</html>
+
+
+{% endblock titudos %}

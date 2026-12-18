@@ -1,0 +1,122 @@
+{% extends 'dsocietario/ds_sn/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+  <header>
+    <h1>Geração e Uso do Código de Acesso no Portal do Simples Nacional</h1>
+    <p>Manual Técnico e Operacional — Emissão, Alteração, Requisitos, Validade, Casos Especiais (Empresa Baixada e Titular Estrangeiro) e Diferença em Relação ao e-CAC</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Identificação do Sistema, Órgão Gestor e Retificações da Apostila Original</h2>
+      <p>O serviço de geração e alteração do <strong>Código de Acesso do Portal do Simples Nacional</strong> é gerido pela <strong>Receita Federal do Brasil (RFB)</strong> e pela Secretaria-Executiva do <strong>Comitê Gestor do Simples Nacional (CGSN)</strong>, estando disponível diretamente no endereço oficial <a href="http://www8.receita.fazenda.gov.br/SimplesNacional/controleAcesso/GeraCodigo.aspx" target="_blank" rel="noopener noreferrer">http://www8.receita.fazenda.gov.br/SimplesNacional/controleAcesso/GeraCodigo.aspx</a>[cite: 1, 2].</p>
+      <p>Sua finalidade é permitir que Microempresas (ME), Empresas de Pequeno Porte (EPP) e Microempreendedores Individuais (MEI) acessem os serviços restritos do <strong>Portal do Simples Nacional</strong> (como Opção, Cálculo e Declaração/PGDAS-D, Fiscalização, Parcelamento, Comunicações, Restituição e Compensação e Exclusão) mediante autenticação simplificada por CNPJ, CPF do responsável e senha numérica, sem necessidade de Certificado Digital[cite: 1, 2, 3].</p>
+
+      <blockquote>
+        <strong>Esclarecimentos Técnicos e Retificações sobre a Apostila Original:</strong>
+        <ul>
+          <li><strong>Regra de Ouro — Incompatibilidade com o e-CAC:</strong> O código de acesso gerado no Portal do Simples Nacional <strong>NÃO é válido</strong> para acesso ao Portal e-CAC da Receita Federal, e o antigo código de acesso do e-CAC também não funciona no Portal do Simples Nacional[cite: 3].</li>
+          <li><strong>Prazo de Validade e Substituição:</strong> O código de acesso do Portal do Simples Nacional <strong>não possui prazo de validade</strong>; contudo, toda vez que um novo código é gerado, ele substitui e invalida automaticamente o código anterior[cite: 7].</li>
+          <li><strong>Acesso a Serviços Mais Sensíveis:</strong> Determinados serviços — como o <em>Pedido Eletrônico de Restituição</em> de tributos federais do Simples Nacional/SIMEI e a <em>Opção pelo Regime Regular de IBS e CBS</em> — devem ser acessados exclusivamente pelo <strong>e-CAC</strong> ou via conta <strong>GOV.BR</strong> (nível Prata ou Ouro)[cite: 4, 10].</li>
+          <li><strong>Atenção ao "Responsável perante o CNPJ":</strong> Em sociedades com múltiplos sócios, o CPF exigido não é necessariamente o do "sócio cadastrado na abertura" — deve ser sempre o CPF do <strong>atual responsável legal perante o CNPJ</strong> registrado na base da Receita Federal (caso tenha havido alteração contratual com troca de administrador, utiliza-se o CPF do novo responsável).</li>
+        </ul>
+      </blockquote>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>2. Dados e Pré-Requisitos Necessários para Geração ou Alteração</h2>
+      <p>Para gerar um novo código ou alterar um código existente, o usuário deve ter em mãos os seguintes dados cadastrais:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Campo / Informação Solicitada</th>
+            <th>Regra de Preenchimento e Observações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CNPJ da Empresa</strong></td>
+            <td>Informar os 14 dígitos numéricos da matriz, sem pontos, barras ou traços[cite: 1].</td>
+          </tr>
+          <tr>
+            <td><strong>CPF do Responsável Legal perante o CNPJ</strong></td>
+            <td>Informar os 11 dígitos do CPF do titular (Empresário Individual/SLU) ou do sócio-administrador atualmente cadastrado como responsável pela Pessoa Jurídica na Receita Federal.</td>
+          </tr>
+          <tr>
+            <td><strong>Recibo da DIRPF (Últimos 2 Exercícios)</strong></td>
+            <td>Número do recibo de entrega da Declaração do Imposto de Renda da Pessoa Física (DIRPF) do responsável legal referente ao exercício atual ou ao imediatamente anterior (sem os dois dígitos verificadores após o traço, conforme instrução da tela).</td>
+          </tr>
+          <tr>
+            <td><strong>Título de Eleitor e Data de Nascimento</strong></td>
+            <td>Exigido <strong>somente</strong> caso o responsável legal não tenha entregue nenhuma DIRPF nos últimos dois exercícios.</td>
+          </tr>
+          <tr>
+            <td><strong>Caracteres de Verificação (Captcha)</strong></td>
+            <td>Digitar o código visual exibido na imagem de segurança na tela para validar a requisição.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>3. Sequência Operacional Passo a Passo</h2>
+
+      <h3>3.1. Como Gerar ou Alterar o Código de Acesso</h3>
+      <ol>
+        <li>Acessar o <strong>Portal do Simples Nacional</strong> (<a href="https://www8.receita.fazenda.gov.br/SimplesNacional/Default.aspx" target="_blank" rel="noopener noreferrer">www8.receita.fazenda.gov.br/SimplesNacional/Default.aspx</a>) e clicar no bloco de serviços do Simples Nacional — ou acessar diretamente a tela de geração em <a href="http://www8.receita.fazenda.gov.br/SimplesNacional/controleAcesso/GeraCodigo.aspx" target="_blank" rel="noopener noreferrer">GeraCodigo.aspx</a>[cite: 1, 2].</li>
+        <li>Na caixa lateral de login, clicar no link <strong>Solicitar ou alterar Código de Acesso</strong> (localizado logo abaixo do campo <em>Código de Acesso</em>)[cite: 1].</li>
+        <li>Na tela seguinte, informar o <strong>CNPJ</strong> da empresa, o <strong>CPF do responsável legal</strong> e os caracteres da imagem de segurança, clicando em <strong>Validar</strong>.</li>
+        <li>Se o responsável entregou DIRPF nos últimos dois exercícios, o sistema solicitará o <strong>número do recibo de entrega</strong> de uma das duas últimas declarações; caso não tenha entregue, solicitará o <strong>número do Título de Eleitor</strong> e a <strong>data de nascimento</strong>.</li>
+        <li>Clicar em <strong>Gerar Código de Acesso</strong>.</li>
+        <li>Caso a empresa já possua um código cadastrado, o sistema exibirá um alerta informando que a geração de um novo código invalidará o anterior[cite: 7]; confirmar a operação se desejar substituir a senha.</li>
+        <li>Anotar e armazenar em local seguro (cofre de senhas do escritório contábil) o <strong>Código de Acesso</strong> gerado na mensagem de sucesso.</li>
+      </ol>
+
+      <h3>3.2. Como Efetuar Login Usando o Código de Acesso Gerado</h3>
+      <ol>
+        <li>Na página <em>Serviços Disponíveis para o Simples Nacional</em>, localizar o painel lateral direito (<em>"Caro Usuário, você pode acessar através de Código de Acesso"</em>)[cite: 1].</li>
+        <li>Preencher os três campos obrigatórios:
+          <ul>
+            <li><strong>CNPJ</strong> (<em>Entre com CNPJ sem símbolos</em>);</li>
+            <li><strong>CPF do Responsável</strong> (<em>Entre com CPF sem símbolos</em>);</li>
+            <li><strong>Código de Acesso</strong> (<em>Entre com Código de Acesso</em>)[cite: 1].</li>
+          </ul>
+        </li>
+        <li>Clicar no botão <strong>Continuar</strong>[cite: 1].</li>
+        <li>No menu lateral esquerdo, expandir e selecionar o módulo desejado: <em>Opção</em>, <em>Cálculo e Declaração</em>, <em>Fiscalização</em>, <em>Parcelamento</em>, <em>Comunicações</em>, <em>Restituição e Compensação</em> ou <em>Exclusão</em>[cite: 1].</li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>4. Perguntas Frequentes e Casos Especiais</h2>
+      <ul>
+        <li><strong>O código de acesso tem prazo de validade?</strong> Não[cite: 7]. Ele permanece ativo por tempo indeterminado até que um novo código seja gerado (o mais recente sempre substitui e invalida o anterior)[cite: 7].</li>
+        <li><strong>Posso gerar código de acesso para empresa com o CNPJ baixado?</strong> Sim[cite: 7]. Mesmo após a baixa do CNPJ, o contribuinte pode gerar o código de acesso no Portal do Simples Nacional (útil para consultar declarações antigas, parcelamentos ou regularizar pendências remanescentes)[cite: 7].</li>
+        <li><strong>É possível criar código de acesso se o titular da empresa for estrangeiro?</strong> Sim[cite: 7]. Entretanto, se o titular estrangeiro não tiver transmitido a DIRPF nos últimos dois anos, o sistema exigirá o número do <strong>Título de Eleitor</strong> — o que pode inviabilizar a geração do código de acesso se ele não possuir título eleitoral brasileiro[cite: 7]. Nesses casos, a alternativa operacional é utilizar o acesso via <strong>e-CAC</strong> (com Certificado Digital ou Procuração Eletrônica/RFB)[cite: 3, 5].</li>
+        <li><strong>Diferença entre o Código de Acesso do Simples Nacional e o Acesso via e-CAC:</strong> Se o escritório contábil já possui Procuração Eletrônica ou Procuração RFB ativa no e-CAC, recomenda-se utilizar o botão <strong>Acesso via e-CAC</strong> (logo abaixo de <em>Continuar</em>), pois ele centraliza o acesso sem depender do recibo de IRPF do sócio ou do risco de outro usuário alterar o código de acesso e derrubar a senha do escritório[cite: 1, 3, 5, 7].</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Referências e Portais Oficiais</h2>
+      <ul>
+        <li><a href="http://www8.receita.fazenda.gov.br/SimplesNacional/controleAcesso/GeraCodigo.aspx" target="_blank" rel="noopener noreferrer">Receita Federal — Gerar ou Alterar Código de Acesso do Portal do Simples Nacional</a>[cite: 1]</li>
+        <li><a href="https://www8.receita.fazenda.gov.br/SimplesNacional/Default.aspx" target="_blank" rel="noopener noreferrer">Portal do Simples Nacional — Página Principal</a>[cite: 1]</li>
+        <li><a href="https://cav.receita.fazenda.gov.br/autenticacao/login/index" target="_blank" rel="noopener noreferrer">Portal e-CAC — Centro Virtual de Atendimento da Receita Federal</a>[cite: 1, 5]</li>
+      </ul>
+    </section>
+  </main>
+
+</div>
+
+{% endblock titudos %}

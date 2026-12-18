@@ -107,20 +107,11 @@ from aplicativo.views.dpessoal.SegurancaMedicinaView import (
 )
 
 from aplicativo.views.dpessoal.AdmissaoView import (
-    Admissao_1i,
-    Admissao_1ii,
-    Admissao_1iii,
-    Admissao_1iv,
-    Admissao_1doc1,
-    Admissao_1doc2,
+    Admissao_1i, Admissao_1ii, Admissao_1iii, Admissao_1iv,
+    Admissao_1doc1, Admissao_1doc2,
 
     Admissao_1_1i, Admissao_1_1ii, Admissao_1_1iii, Admissao_1_1iv,
-    Admissao_1_1doc1,
-    Admissao_1_1doc2,
-    Admissao_1_1doc3,
-    Admissao_1_1doc4,
-    Admissao_1_1doc5,
-    Admissao_1_1doc6,
+    Admissao_1_1doc1, Admissao_1_1doc2, Admissao_1_1doc3, Admissao_1_1doc4, Admissao_1_1doc5, Admissao_1_1doc6,
 
     Admissao_1_2i, Admissao_1_2ii, Admissao_1_2iii, Admissao_1_2iv,    
     Admissao_1_2doc1, Admissao_1_2doc2, Admissao_1_2doc3,
@@ -162,6 +153,46 @@ from aplicativo.views.dpessoal.AdmissaoView import (
     
     
     )
+
+from aplicativo.views.dpessoal.RescisaoView import (
+    Rescisao_1_1i, Rescisao_1_1ii, Rescisao_1_1iii, Rescisao_1_1iv,
+    Rescisao_1_2i,
+    
+    Rescisao_1_4i,
+    Rescisao_1_5i,
+    Rescisao_1_6i,
+    Rescisao_1_7i,
+
+    Rescisao_2_1i,
+    Rescisao_2_1doc1, Rescisao_2_1doc2, Rescisao_2_1doc3,
+    Rescisao_3_1i,
+    Rescisao_3_1doc1, Rescisao_3_1doc2, Rescisao_3_1doc3,
+    Rescisao_4_1i, Rescisao_4_1ii, 
+    Rescisao_5_1i, Rescisao_5_1ii, 
+    Rescisao_5_1doc1, Rescisao_5_1doc2, 
+    Rescisao_6_1i, Rescisao_6_1ii,
+    Rescisao_6_1idoc1, Rescisao_6_1idoc2,
+    Rescisao_7_1i,
+    Rescisao_7_1idoc1,  
+    Rescisao_8_1i, 
+    Rescisao_9_1i, 
+    Rescisao_10_1i,
+    Rescisao_11_1i,
+    Rescisao_12_1i,
+    Rescisao_13_1i,
+    Rescisao_14_1i,
+    Rescisao_15_1i,
+    Rescisao_16_1i,
+    Rescisao_17_1i,
+    Rescisao_18_1i,
+    Rescisao_19_1i,
+    Rescisao_20_1i,
+    Rescisao_21_1i,
+    Rescisao_22_1i,
+    Rescisao_23_1i,
+    Rescisao_24_1i
+
+)
 
 from aplicativo.views.dpessoal.eSocialView import (
     eSocial_1,
@@ -436,6 +467,66 @@ urlpatterns = [
 
     #Acessorias
     path('acessorias_1/', Acessorias_1.as_view(), name='acessorias_1'),
+
+    #Rescisao
+    path('rescisao_1_1i/', Rescisao_1_1i.as_view(), name='rescisao_1_1i'),
+    path('rescisao_1_2i/', Rescisao_1_2i.as_view(), name='rescisao_1_2i'),
+   
+    path('rescisao_1_4i/', Rescisao_1_4i.as_view(), name='rescisao_1_4i'),
+    path('rescisao_1_5i/', Rescisao_1_5i.as_view(), name='rescisao_1_5i'),
+    path('rescisao_1_6i/', Rescisao_1_6i.as_view(), name='rescisao_1_6i'),
+    path('rescisao_1_7i/', Rescisao_1_7i.as_view(), name='rescisao_1_7i'),
+
+    path('rescisao_1_1ii/', Rescisao_1_1ii.as_view(), name='rescisao_1_1ii'),
+    path('rescisao_1_1iii/', Rescisao_1_1iii.as_view(), name='rescisao_1_1iii'),
+    path('rescisao_1_1iv/', Rescisao_1_1iv.as_view(), name='rescisao_1_1iv'),
+
+    path('rescisao_2_1i/', Rescisao_2_1i.as_view(), name='rescisao_2_1i'),
+    path('rescisao_2_1doc1/', Rescisao_2_1doc1.as_view(), name='rescisao_2_1doc1'),
+    path('rescisao_2_1doc2/', Rescisao_2_1doc2.as_view(), name='rescisao_2_1doc2'),
+    path('rescisao_2_1doc3/', Rescisao_2_1doc3.as_view(), name='rescisao_2_1doc3'),
+
+    path('rescisao_3_1i/', Rescisao_3_1i.as_view(), name='rescisao_3_1i'),
+    path('rescisao_3_1doc1/', Rescisao_3_1doc1.as_view(), name='rescisao_3_1doc1'),
+    path('rescisao_3_1doc2/', Rescisao_3_1doc2.as_view(), name='rescisao_3_1doc2'),
+    path('rescisao_3_1doc3/', Rescisao_3_1doc3.as_view(), name='rescisao_3_1doc3'),
+
+    path('rescisao_4_1i/', Rescisao_4_1i.as_view(), name='rescisao_4_1i'),
+    path('rescisao_4_1ii/', Rescisao_4_1ii.as_view(), name='rescisao_4_1ii'),
+    path('rescisao_5_1i/', Rescisao_5_1i.as_view(), name='rescisao_5_1i'),
+    path('rescisao_5_1ii/', Rescisao_5_1ii.as_view(), name='rescisao_5_1ii'),
+    path('rescisao_5_1doc1/', Rescisao_5_1doc1.as_view(), name='rescisao_5_1doc1'),
+    path('rescisao_5_1doc2/', Rescisao_5_1doc2.as_view(), name='rescisao_5_1doc2'),
+
+    path('rescisao_6_1i/', Rescisao_6_1i.as_view(), name='rescisao_6_1i'),
+
+    path('rescisao_6_1ii/', Rescisao_6_1ii.as_view(), name='rescisao_6_1ii'),
+    path('rescisao_6_1idoc1/', Rescisao_6_1idoc1.as_view(), name='rescisao_6_1idoc1'),
+    path('rescisao_6_1idoc2/', Rescisao_6_1idoc2.as_view(), name='rescisao_6_1idoc2'),
+
+    path('rescisao_7_1i/', Rescisao_7_1i.as_view(), name='rescisao_7_1i'),
+    path('rescisao_7_1doc1/', Rescisao_7_1idoc1.as_view(), name='rescisao_7_1doc1'),
+    
+    path('rescisao_8_1i/', Rescisao_8_1i.as_view(), name='rescisao_8_1i'),
+    path('rescisao_9_1i/', Rescisao_9_1i.as_view(), name='rescisao_9_1i'),
+    path('rescisao_10_1i/', Rescisao_10_1i.as_view(), name='rescisao_10_1i'),
+    path('rescisao_11_1i/', Rescisao_11_1i.as_view(), name='rescisao_11_1i'),
+    path('rescisao_12_1i/', Rescisao_12_1i.as_view(), name='rescisao_12_1i'),
+    path('rescisao_13_1i/', Rescisao_13_1i.as_view(), name='rescisao_13_1i'),
+    path('rescisao_14_1i/', Rescisao_14_1i.as_view(), name='rescisao_14_1i'),
+    path('rescisao_15_1i/', Rescisao_15_1i.as_view(), name='rescisao_15_1i'),
+    path('rescisao_16_1i/', Rescisao_16_1i.as_view(), name='rescisao_16_1i'),
+    path('rescisao_17_1i/', Rescisao_17_1i.as_view(), name='rescisao_17_1i'),
+    path('rescisao_18_1i/', Rescisao_18_1i.as_view(), name='rescisao_18_1i'),
+    path('rescisao_19_1i/', Rescisao_19_1i.as_view(), name='rescisao_19_1i'),
+    path('rescisao_20_1i/', Rescisao_20_1i.as_view(), name='rescisao_20_1i'),
+    path('rescisao_21_1i/', Rescisao_21_1i.as_view(), name='rescisao_21_1i'),
+    path('rescisao_22_1i/', Rescisao_22_1i.as_view(), name='rescisao_22_1i'),
+    path('rescisao_23_1i/', Rescisao_23_1i.as_view(), name='rescisao_23_1i'),
+    path('rescisao_24_1i/', Rescisao_24_1i.as_view(), name='rescisao_24_1i'),
+
+
+
 
     #e-SOCIAL
     path('esocial_1/', eSocial_1.as_view(), name='esocial_1'),

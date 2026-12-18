@@ -1,0 +1,301 @@
+{% extends 'dsocietario/ds_jucisdf/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+			<h1>
+				Processo de Altera&ccedil;&atilde;o Empresarial no Portal de Servi&ccedil;os da JUCIS-DF (REDESIM-DF)</h1>
+			<p>
+				Manual T&eacute;cnico e Operacional de Preenchimento, Integra&ccedil;&atilde;o DBE/FCN, Registro Digital e P&oacute;s-Registro no Distrito Federal</p>
+		</header>
+		<p>
+			&nbsp;</p>
+		<p>
+			<main>
+			<section>
+				<h2>
+					1. Identifica&ccedil;&atilde;o do Sistema, &Oacute;rg&atilde;o Respons&aacute;vel e Retifica&ccedil;&otilde;es T&eacute;cnicas</h2>
+				<p>
+					O procedimento de altera&ccedil;&atilde;o contratual ou cadastral no Distrito Federal &eacute; operado por meio do <strong>Portal de Servi&ccedil;os da JUCIS-DF (REDESIM-DF)</strong>, gerido pela <strong>Junta Comercial, Industrial e Servi&ccedil;os do Distrito Federal (JUCIS-DF)</strong>, em integra&ccedil;&atilde;o com o <strong>Coletor Nacional da Receita Federal (DBE)</strong> e a <strong>Secretaria de Economia do DF (CF/DF)</strong>[cite: 1, 4].</p>
+				<blockquote>
+					<strong>Retifica&ccedil;&otilde;es Cr&iacute;ticas de Apostila Antiga:</strong>
+					<ul>
+						<li>
+							<strong>Nomenclatura do &Oacute;rg&atilde;o:</strong> A antiga &quot;JCDF&quot; denomina-se oficialmente <strong>JUCIS-DF</strong>[cite: 4].</li>
+						<li>
+							<strong>Autentica&ccedil;&atilde;o no Portal:</strong> O login no Portal de Servi&ccedil;os da JUCIS-DF &eacute; realizado exclusivamente pelo bot&atilde;o <em>Acessar com gov.br</em> (podendo a conta GOV.BR do usu&aacute;rio estar vinculada ao seu certificado digital e-CPF/e-CNPJ), utilizando-se a conta Pessoa F&iacute;sica do contador, funcion&aacute;rio do escrit&oacute;rio ou procurador para preencher o processo[cite: 4, 6].</li>
+						<li>
+							<strong>Sele&ccedil;&atilde;o do Evento de Consolida&ccedil;&atilde;o:</strong> Ao contr&aacute;rio do que afirma a apostila antiga, o evento de <em>Consolida&ccedil;&atilde;o de Contrato/Estatuto</em> <strong>N&Atilde;O deve ser selecionado sempre</strong>. Ele s&oacute; &eacute; marcado quando o instrumento efetivamente consolida todas as cl&aacute;usulas vigentes em um texto &uacute;nico (altera&ccedil;&atilde;o contratual consolidada); se o instrumento contiver apenas a reda&ccedil;&atilde;o das cl&aacute;usulas modificadas (altera&ccedil;&atilde;o contratual simples), marcar consolida&ccedil;&atilde;o gerar&aacute; exig&ecirc;ncia por diverg&ecirc;ncia entre a FCN e o ato[cite: 1].</li>
+						<li>
+							<strong>Assinatura Digital (GOV.BR vs. ICP-Brasil):</strong> A assinatura eletr&ocirc;nica no Registro Digital ocorre pela plataforma <strong>GOV.BR</strong> (assinatura avan&ccedil;ada com conta Prata ou Ouro, utilizando confirma&ccedil;&atilde;o via aplicativo GOV.BR ou c&oacute;digo SMS/autentica&ccedil;&atilde;o em duas etapas) ou por <strong>Certificado Digital ICP-Brasil (e-CPF)</strong>. O envio para an&aacute;lise da JUCIS-DF ocorre ap&oacute;s a conclus&atilde;o das assinaturas e o acionamento do comando de protocolar/enviar[cite: 4].</li>
+						<li>
+							<strong>Inscri&ccedil;&atilde;o Municipal vs. Cadastro Fiscal do DF (CF/DF):</strong> No Distrito Federal n&atilde;o existe inscri&ccedil;&atilde;o municipal; ap&oacute;s o deferimento na JUCIS-DF, a atualiza&ccedil;&atilde;o cadastral e de licenciamento &eacute; realizada no cart&atilde;o <em>Licenciamentos / Inscri&ccedil;&otilde;es Tribut&aacute;rias</em> para refletir as mudan&ccedil;as no <strong>CF/DF</strong> e nas licen&ccedil;as da Administra&ccedil;&atilde;o Regional[cite: 4].</li>
+					</ul>
+				</blockquote>
+			</section>
+			<hr />
+			<section>
+				<h2>
+					2. Pr&eacute;-Requisitos e Triagem de Fluxo (Necessidade de Viabilidade)</h2>
+				<p>
+					REDE SIM DF</p>
+				<p>
+					Quero alterar dados da empresa:</p>
+				<ul>
+					<li>
+						Viabilidade</li>
+					<li>
+						Coletor DBE</li>
+					<li>
+						Integrador</li>
+					<li>
+						Registro Digital</li>
+					<li>
+						Retirar Documentos</li>
+					<li>
+						Licenciamentos</li>
+					<li>
+						Cancelar DBE</li>
+					<li>
+						Conculta de processos</li>
+					<li>
+						Validar Documento</li>
+					<li>
+						Transforma&ccedil;&atilde;o MEI para LTDA</li>
+					<li>
+						Demais Transforma&ccedil;&otilde;es empresariais</li>
+				</ul>
+				<p>
+					Antes de iniciar o preenchimento no Coletor Nacional (DBE), deve-se verificar se os eventos pretendidos exigem <strong>Consulta Pr&eacute;via de Viabilidade</strong> no Portal de Servi&ccedil;os da JUCIS-DF[cite: 1, 2, 4]:</p>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Tipo de Altera&ccedil;&atilde;o Pretendida</th>
+							<th>
+								Exige Viabilidade Pr&eacute;via (Etapa 1)?</th>
+							<th>
+								Fluxo Operacional Obrigat&oacute;rio</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Altera&ccedil;&atilde;o de Endere&ccedil;o (mesmo RA ou entre RAs do DF)</strong></td>
+							<td>
+								<strong>Sim</strong> (Nova Viabilidade)</td>
+							<td>
+								1. Viabilidade (JUCIS-DF/Administra&ccedil;&atilde;o Regional) &rarr; 2. DBE &rarr; 3. Integrador (FCN) &rarr; 4. Registro Digital &rarr; 5. Licenciamento/CF-DF[cite: 2, 4].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Altera&ccedil;&atilde;o de Atividades Econ&ocirc;micas (Inclus&atilde;o/Exclus&atilde;o de CNAE ou Objeto)</strong></td>
+							<td>
+								<strong>Sim</strong> (Nova Viabilidade)</td>
+							<td>
+								1. Viabilidade &rarr; 2. DBE &rarr; 3. Integrador (FCN) &rarr; 4. Registro Digital &rarr; 5. Licenciamento/CF-DF[cite: 2, 4].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Altera&ccedil;&atilde;o de Nome Empresarial (Raz&atilde;o Social)</strong></td>
+							<td>
+								<strong>Sim</strong> (Nova Viabilidade)</td>
+							<td>
+								1. Viabilidade (pesquisa de colid&ecirc;ncia de nome) &rarr; 2. DBE &rarr; 3. Integrador (FCN) &rarr; 4. Registro Digital[cite: 2, 4].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Altera&ccedil;&atilde;o de Natureza Jur&iacute;dica (Transforma&ccedil;&atilde;o &mdash; ex.: EI para LTDA)</strong></td>
+							<td>
+								<strong>Sim</strong> (Nova Viabilidade)</td>
+							<td>
+								1. Viabilidade &rarr; 2. DBE (evento 225) &rarr; 3. Integrador (FCN) &rarr; 4. Registro Digital &rarr; 5. Licenciamento/CF-DF[cite: 2, 4].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Altera&ccedil;&atilde;o Exclusiva de QSA (Entrada/Sa&iacute;da de S&oacute;cio), Capital Social, Quotas ou Administrador</strong></td>
+							<td>
+								<strong>N&atilde;o</strong></td>
+							<td>
+								Inicia direto na 2&ordf; Etapa: 2. DBE (Coletor Nacional) &rarr; 3. Integrador (FCN) &rarr; 4. Registro Digital[cite: 2, 4].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Altera&ccedil;&atilde;o Exclusiva de Telefone, E-mail ou Nome Fantasia</strong></td>
+							<td>
+								<strong>N&atilde;o</strong></td>
+							<td>
+								Pode ser feita diretamente via DBE no Coletor Nacional (eventos 214, 215 ou 221) com transmiss&atilde;o direta &agrave; RFB, dispensando arquivamento de altera&ccedil;&atilde;o contratual na Junta, salvo se o empres&aacute;rio desejar registrar o ato.</td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+			<hr />
+			<section>
+				<h2>
+					3. Sequ&ecirc;ncia Operacional Detalhada da Altera&ccedil;&atilde;o na JUCIS-DF</h2>
+				<ol>
+					<li>
+						<strong>Acesso ao Portal de Servi&ccedil;os e Triagem Inicial:</strong>
+						<ul>
+							<li>
+								Acessar <a href="https://portalservicos.jucis.df.gov.br/Portal/pages/principal.jsf" rel="noopener noreferrer" target="_blank">portalservicos.jucis.df.gov.br</a> e clicar em <em>Acessar com gov.br</em>[cite: 4].</li>
+							<li>
+								Na tela principal, clicar no cart&atilde;o <strong>Quero alterar dados da empresa</strong> (ou navegar diretamente pelo diagrama <em>Fluxo da REDESIM</em> na parte inferior da tela)[cite: 4].</li>
+							<li>
+								Se a altera&ccedil;&atilde;o envolver nome, endere&ccedil;o, CNAE ou natureza jur&iacute;dica, executar primeiro a <strong>1&ordf; Etapa &mdash; Viabilidade</strong> (informando CNPJ, inscri&ccedil;&atilde;o IPTU/TLP, &aacute;rea do im&oacute;vel e novos dados) e aguardar o status <em>Viabilidade Deferida</em> (protocolo iniciado por <code>DFB...</code>)[cite: 2, 4].</li>
+						</ul>
+					</li>
+					<li>
+						<strong>2&ordf; Etapa &mdash; Preenchimento do Coletor Nacional RFB (Gera&ccedil;&atilde;o do DBE):</strong>
+						<ul>
+							<li>
+								Acessar o <em>Coletor RFB (DBE)</em>, selecionar <strong>Altera&ccedil;&atilde;o Cadastral</strong>, informar o CNPJ da empresa e a UF (<strong>DF</strong>).</li>
+							<li>
+								Caso tenha havido viabilidade pr&eacute;via, informar o n&uacute;mero do protocolo de viabilidade deferido para que o sistema importe automaticamente nome, endere&ccedil;o e atividades econ&ocirc;micas.</li>
+							<li>
+								Marcar todos os <strong>Eventos Cadastrais</strong> correspondentes &agrave;s mudan&ccedil;as no CNPJ e no QSA (ex.: <code>202</code> Altera&ccedil;&atilde;o de Pessoa F&iacute;sica Respons&aacute;vel, <code>211</code> Altera&ccedil;&atilde;o de Endere&ccedil;o dentro do mesmo munic&iacute;pio, <code>220</code> Altera&ccedil;&atilde;o do Nome Empresarial, <code>244</code> Altera&ccedil;&atilde;o de Atividades Econ&ocirc;micas, <code>247</code> Altera&ccedil;&atilde;o de Capital Social, e eventos do QSA para entrada/sa&iacute;da/altera&ccedil;&atilde;o de s&oacute;cios).</li>
+							<li>
+								<strong>Regra de Data do Evento:</strong> Informar a data de assinatura do instrumento de altera&ccedil;&atilde;o (quando o DBE for transmitido ap&oacute;s a assinatura) ou deixar o sistema assumir a data de registro na Junta Comercial (quando transmitido antes do registro, conforme a op&ccedil;&atilde;o selecionada no Coletor).</li>
+							<li>
+								Transmitir o pedido, anotar o <strong>Recibo / Identificador do DBE</strong> e aguardar a libera&ccedil;&atilde;o para an&aacute;lise pelo &oacute;rg&atilde;o de registro.</li>
+						</ul>
+					</li>
+					<li>
+						<strong>3&ordf; Etapa &mdash; Preenchimento do Integrador (FCN / Requerimento):</strong>
+						<ul>
+							<li>
+								Retornar ao Portal de Servi&ccedil;os da JUCIS-DF e clicar na <strong>3&ordf; Etapa &mdash; Integrador</strong>[cite: 4].</li>
+							<li>
+								Selecionar a <strong>Natureza Jur&iacute;dica</strong> atual da empresa (ex.: Sociedade Empres&aacute;ria Limitada, Empres&aacute;rio Individual) e o <strong>Ato</strong> (<code>002 - ALTERA&Ccedil;&Atilde;O</code>).</li>
+							<li>
+								Selecionar rigorosamente todos os <strong>Eventos da JUCIS-DF</strong> que espelham as cl&aacute;usulas do contrato de altera&ccedil;&atilde;o (ex.: <code>020</code> Altera&ccedil;&atilde;o de Nome Empresarial, <code>021</code> Altera&ccedil;&atilde;o de Endere&ccedil;o, <code>022</code> Altera&ccedil;&atilde;o de Objeto/Atividade, <code>023</code> Altera&ccedil;&atilde;o de Capital Social, <code>024</code> Entrada/Sa&iacute;da de S&oacute;cio, <code>034</code> Consolida&ccedil;&atilde;o de Contrato/Estatuto &mdash; <em>marcar apenas se o texto contratual estiver consolidado</em>)[cite: 1].</li>
+							<li>
+								Informar o <strong>N&uacute;mero do Protocolo da Viabilidade</strong> (quando aplic&aacute;vel) e o <strong>N&uacute;mero do Recibo/Protocolo do DBE</strong>, clicando em integrar/avan&ccedil;ar para importar os dados da Receita Federal[cite: 4].</li>
+							<li>
+								Conferir e complementar as abas da Ficha de Cadastro Nacional (FCN):
+								<ul>
+									<li>
+										<em>Dados da Empresa:</em> Confirmar a <strong>Data de Assinatura do Documento</strong> (deve ser id&ecirc;ntica &agrave; data constante no fecho do contrato de altera&ccedil;&atilde;o), telefone, e-mail e enquadramento (ME/EPP, se houver altera&ccedil;&atilde;o ou manuten&ccedil;&atilde;o).</li>
+									<li>
+										<em>S&oacute;cios / Administradores / Representantes:</em> Conferir CPF, qualifica&ccedil;&atilde;o civil, endere&ccedil;o residencial, participa&ccedil;&atilde;o no capital social (cotas e valor em reais) e poderes de administra&ccedil;&atilde;o. Se algum s&oacute;cio for menor ou incapaz, ou pessoa jur&iacute;dica, preencher os dados do representante legal ou assistente.</li>
+								</ul>
+							</li>
+							<li>
+								Concluir a integra&ccedil;&atilde;o, gerar o <strong>Documento de Arrecada&ccedil;&atilde;o (DAR/Boleto)</strong> da taxa de arquivamento de altera&ccedil;&atilde;o e efetuar o pagamento.</li>
+						</ul>
+					</li>
+					<li>
+						<strong>4&ordf; Etapa &mdash; Registro Digital (Upload PDF/A e Assinaturas Eletr&ocirc;nicas):</strong>
+						<ul>
+							<li>
+								Ap&oacute;s a compensa&ccedil;&atilde;o banc&aacute;ria da guia, acessar a <strong>4&ordf; Etapa &mdash; Registro Digital</strong>[cite: 4].</li>
+							<li>
+								Na aba de documentos, anexar o instrumento de <strong>Altera&ccedil;&atilde;o Contratual</strong> (e eventuais anexos, como procura&ccedil;&otilde;es ou documentos de identifica&ccedil;&atilde;o) previamente convertidos para o padr&atilde;o obrigat&oacute;rio <strong>PDF/A</strong>.</li>
+							<li>
+								Na aba de <strong>Assinantes</strong>, verificar os signat&aacute;rios obrigat&oacute;rios importados da FCN (s&oacute;cios remanescentes, s&oacute;cios ingressantes, s&oacute;cios retirantes, titular ou procuradores) e, se aplic&aacute;vel ao ato, incluir assinantes facultativos como testemunhas, advogado (quando n&atilde;o enquadrada como ME/EPP em atos espec&iacute;ficos) ou contador.</li>
+							<li>
+								Acionar a gera&ccedil;&atilde;o do envelope de assinatura digital:
+								<ul>
+									<li>
+										Cada signat&aacute;rio recebe o link de assinatura (ou acessa diretamente pela sua pr&oacute;pria conta GOV.BR na &aacute;rea de assinaturas pendentes) e autoriza a assinatura avan&ccedil;ada GOV.BR (n&iacute;vel Prata/Ouro com valida&ccedil;&atilde;o via app GOV.BR ou SMS) ou via certificado digital e-CPF.</li>
+								</ul>
+							</li>
+							<li>
+								Conferir se o status de <strong>todos</strong> os signat&aacute;rios consta como <em>Assinado</em> e clicar no bot&atilde;o final para <strong>Protocolar / Enviar Processo para a JUCIS-DF</strong>[cite: 4].</li>
+						</ul>
+					</li>
+					<li>
+						<strong>5&ordf; Etapa &mdash; Acompanhamento, Deferimento e Retirada do Ato Registrado:</strong>
+						<ul>
+							<li>
+								Acompanhar a tramita&ccedil;&atilde;o no menu superior <em>Minhas solicita&ccedil;&otilde;es</em>[cite: 4].</li>
+							<li>
+								Com o <strong>Deferimento</strong>, a JUCIS-DF atualiza automaticamente a base da Receita Federal (sincroniza&ccedil;&atilde;o do CNPJ).</li>
+							<li>
+								Acessar a <strong>5&ordf; Etapa &mdash; Retirar Documentos</strong> para baixar o instrumento de Altera&ccedil;&atilde;o Contratual chancelado eletronicamente e o Cart&atilde;o CNPJ atualizado[cite: 4].</li>
+						</ul>
+					</li>
+					<li>
+						<strong>6&ordf; Etapa &mdash; Atualiza&ccedil;&atilde;o no CF/DF e Licenciamento P&oacute;s-Registro:</strong>
+						<ul>
+							<li>
+								Na tela inicial do Portal de Servi&ccedil;os, clicar no cart&atilde;o <strong>Licenciamentos / Inscri&ccedil;&otilde;es Tribut&aacute;rias</strong>[cite: 4].</li>
+							<li>
+								Informar o <strong>CNPJ do estabelecimento</strong>, marcar o reCAPTCHA <em>N&atilde;o sou um rob&ocirc;</em> e clicar em <strong>Pesquisar</strong> para atualizar os dados cadastrais perante o <strong>Cadastro Fiscal do Distrito Federal (CF/DF)</strong> e emitir novas licen&ccedil;as ou declara&ccedil;&otilde;es de dispensa, caso tenha havido altera&ccedil;&atilde;o de endere&ccedil;o, metragem ou CNAE[cite: 4].</li>
+						</ul>
+					</li>
+				</ol>
+			</section>
+			<hr />
+			<section>
+				<h2>
+					4. Erros Frequentes em Altera&ccedil;&otilde;es na JUCIS-DF e Solu&ccedil;&otilde;es Operacionais</h2>
+				<table>
+					<thead>
+						<tr>
+							<th>
+								Erro / Exig&ecirc;ncia Frequente</th>
+							<th>
+								Causa Operacional</th>
+							<th>
+								Solu&ccedil;&atilde;o T&eacute;cnica</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<strong>Exig&ecirc;ncia: &quot;Diverg&ecirc;ncia entre eventos da FCN e o instrumento apresentado (Consolida&ccedil;&atilde;o)&quot;</strong></td>
+							<td>
+								O usu&aacute;rio selecionou o evento de <em>Consolida&ccedil;&atilde;o</em> no Integrador, mas o arquivo PDF/A anexado cont&eacute;m apenas as cl&aacute;usulas alteradas (altera&ccedil;&atilde;o simples), ou vice-versa[cite: 1].</td>
+							<td>
+								Alinhar a FCN ao texto contratual: ou inclui-se a reda&ccedil;&atilde;o consolidada de todas as cl&aacute;usulas no instrumento em PDF/A, ou retifica-se o Integrador removendo o evento de consolida&ccedil;&atilde;o antes de reenviar[cite: 1].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Exig&ecirc;ncia: &quot;Falta de assinatura de s&oacute;cio retirante ou ingressante&quot;</strong></td>
+							<td>
+								No Integrador, o usu&aacute;rio n&atilde;o vinculou todos os s&oacute;cios que saem ou entram na lista de signat&aacute;rios do Registro Digital.</td>
+							<td>
+								Na retifica&ccedil;&atilde;o do processo em exig&ecirc;ncia, incluir o CPF de todos os s&oacute;cios (remanescentes, retirantes e admitidos) na aba de assinantes, gerar novo envelope e colher todas as assinaturas.</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Bloqueio de importa&ccedil;&atilde;o do DBE no Integrador</strong></td>
+							<td>
+								O DBE foi preenchido sem vincular o n&uacute;mero da Viabilidade deferida (nos casos em que a viabilidade era obrigat&oacute;ria) ou a natureza jur&iacute;dica selecionada na FCN difere do cadastro na RFB[cite: 2].</td>
+							<td>
+								Cancelar o DBE incorreto, gerar um novo DBE no Coletor Nacional importando o protocolo <code>DFB...</code> deferido e vincul&aacute;-lo novamente ao Integrador[cite: 2].</td>
+						</tr>
+						<tr>
+							<td>
+								<strong>Processo assinado por todos, mas parado sem an&aacute;lise da Junta</strong></td>
+							<td>
+								O usu&aacute;rio colheu as assinaturas digitais no Registro Digital, mas esqueceu de clicar no bot&atilde;o final de envio/protocolo ap&oacute;s a &uacute;ltima assinatura.</td>
+							<td>
+								Acessar <em>Minhas solicita&ccedil;&otilde;es</em>, abrir o processo em fase de <em>Registro Digital</em>, confirmar que todas as assinaturas est&atilde;o conclu&iacute;das e acionar o envio eletr&ocirc;nico &agrave; JUCIS-DF[cite: 4].</td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+			<section>
+				<h2>
+					5. Refer&ecirc;ncias e Portais Oficiais</h2>
+				<ul>
+					<li>
+						<a href="https://portalservicos.jucis.df.gov.br/Portal/pages/principal.jsf" rel="noopener noreferrer" target="_blank">Portal de Servi&ccedil;os da JUCIS-DF (REDESIM-DF)</a>[cite: 4]</li>
+					<li>
+						<a href="https://www.gov.br/empresas-e-negocios/pt-br/redesim/ajuda/alterar" rel="noopener noreferrer" target="_blank">Portal Nacional da REDESIM &mdash; Guia Oficial de Altera&ccedil;&atilde;o Cadastral</a>[cite: 1]</li>
+					<li>
+						<a href="https://www.gov.br/empresas-e-negocios/pt-br/drei/legislacao/instrucoes-normativas" rel="noopener noreferrer" target="_blank">Instru&ccedil;&atilde;o Normativa DREI n&ordm; 81/2020 &mdash; Manual de Registro de Sociedade Limitada e Empres&aacute;rio Individual</a></li>
+				</ul>
+			</section>
+			</main></p>
+
+
+</div>
+
+{% endblock titudos %}

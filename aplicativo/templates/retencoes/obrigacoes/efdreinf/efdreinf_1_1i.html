@@ -1,0 +1,336 @@
+<!-- aplicativo/templates/assunto01/capitulo01/titulos/inicio.html -->
+{% extends 'retencoes/obrigacoes/base.html' %}
+{% load static %}
+
+{% block titudos %}
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+
+
+    <h2>
+        6.2 EFD-Reinf</h2>
+    <p>
+        A <strong>EFD-Reinf (Escritura&ccedil;&atilde;o Fiscal Digital de Reten&ccedil;&otilde;es e Outras
+            Informa&ccedil;&otilde;es Fiscais)</strong> &eacute; um m&oacute;dulo integrante do Sistema P&uacute;blico
+        de Escritura&ccedil;&atilde;o Digital (SPED).</p>
+    <p>
+        Foi institu&iacute;da para centralizar a escritura&ccedil;&atilde;o de rendimentos pagos e
+        reten&ccedil;&otilde;es de Imposto de Renda, Contribui&ccedil;&atilde;o Social (exceto aquelas relacionadas ao
+        trabalho, que ficam no eSocial) e informa&ccedil;&otilde;es sobre a receita bruta para apura&ccedil;&atilde;o
+        das contribui&ccedil;&otilde;es previdenci&aacute;rias substitu&iacute;das.</p>
+    <p>
+        Junto ao eSocial, a EFD-Reinf substitui diversas obriga&ccedil;&otilde;es acess&oacute;rias antigas, como:</p>
+    <ul>
+        <li>
+            DIRF (Declara&ccedil;&atilde;o do Imposto sobre a Renda Retido na Fonte);</li>
+        <li>
+            GFIP (Guia de Recolhimento do FGTS e Informa&ccedil;&otilde;es &agrave; Previd&ecirc;ncia Social);</li>
+        <li>
+            M&oacute;dulo da EFD-Contribui&ccedil;&otilde;es referente &agrave; CPRB (Contribui&ccedil;&atilde;o
+            Previdenci&aacute;ria sobre a Receita Bruta).</li>
+    </ul>
+    <iframe allowfullscreen="" frameborder="0" height="500px"
+        src="https://lucid.app/lucidchart/558847ad-1642-43c1-b0c4-e93145aa7a85/edit?invitationId=inv_dc7a41f3-ecfc-4b0b-988f-e1cd60bbf8b9&amp;page=0_0#"
+        width="100%"></iframe>
+    <div>
+
+<div>
+<pre class="textual-diagram">
+<code>
++-----------------------------------------+     +-----------------------------------------------+
+|                e-SOCIAL                 |     |                   EFD-Reinf                   |
+| - Remunerações com vínculo trabalhista  |     | - Retenções sobre serviços tomados. L.9.711/98|
+| - Comercialização Produção Rural PJ     |     | - Retenções sobre serviços prestados L.9.711/98|
+| - Aquisição de produção rural PF e PJ   |     | - Comercialização da produção rural PJ        |
+|                                         |     | - Patrocínio clubes de futebol                |
+|                                         |     | - CPRB L.12.546/11                            |
+|                                         |     | - Receita de espetáculos desportivos          |
++--------------------+--------------------+     +-----------------------+-----------------------+
+                     |                                                  |
+                     v                                                  v
++-----------------------------------------+     +-----------------------------------------------+
+|       Enviar totalização e-Social       |     |            Enviar Fechamento Reinf            |
++--------------------+--------------------+     +-----------------------+-----------------------+
+                     |                                                  |
+                     +------------------------+-------------------------+
+                                              |
+                                              v
++-----------------------------------------------------------------------------------------------+
+|                                           DCTF Web                                            |
+| É uma plataforma do fisco com a função de gerar as guias de pagamento (DARF) das              |
+| contribuições previdenciárias relacionadas à EFD-REINF e ao e-Social, após transmissão        |
+| dos registros pertinentes.                                                                    |
++-----------------------------------------------+-----------------------------------------------+
+                                                |
+                                                v
+                                       (================)
+                                       |      DARF      |
+                                       (================)
+</code>
+</pre>
+</div>
+
+
+  
+    <h3>
+        6.1.2 Como a EFD-Reinf funciona?</h3>
+    <p>
+        A EFD-Reinf funciona por meio do envio de arquivos digitais no formato XML, assinados eletronicamente e
+        organizados por eventos.</p>
+    <p>
+        Diferente das declara&ccedil;&otilde;es anuais antigas, permite m&uacute;ltiplas transmiss&otilde;es dentro do
+        per&iacute;odo, de forma modular, conforme a ocorr&ecirc;ncia dos fatos geradores (mensais ou di&aacute;rios,
+        dependendo do evento).</p>
+    <p>
+        Base normativa: Manual vers&atilde;o 2.1.2.1 e orienta&ccedil;&otilde;es para desenvolvedores v2.7,
+        aplic&aacute;veis ao per&iacute;odo 2025/2026.</p>
+    <h3>
+        6.1.3 Eventos e Prazos</h3>
+    <h3>
+        Prazo de envio dos eventos peri&oacute;dicos</h3>
+    <p>
+        A regra geral para envio dos eventos peri&oacute;dicos (S&eacute;ries R-2000 e R-4000) &eacute; at&eacute; o dia
+        15 do m&ecirc;s seguinte ao m&ecirc;s de refer&ecirc;ncia do fato gerador.</p>
+    <ul>
+        <li>
+            <strong>Antecipa&ccedil;&atilde;o:</strong> Se o dia 15 cair em dia n&atilde;o &uacute;til (s&aacute;bado,
+            domingo ou feriado), o envio deve ser antecipado para o dia &uacute;til imediatamente anterior.
+        </li>
+        <li>
+            <strong>Exce&ccedil;&atilde;o &ndash; Evento R-3010 (Receita de Espet&aacute;culos Desportivos):</strong> O
+            prazo &eacute; de at&eacute; 2 dias &uacute;teis ap&oacute;s a realiza&ccedil;&atilde;o do evento.
+        </li>
+    </ul>
+    <h3>
+        6.1.4 Certifica&ccedil;&atilde;o Digital e Assinatura</h3>
+    <p>
+        Os eventos devem ser transmitidos mediante autentica&ccedil;&atilde;o e assinatura digital v&aacute;lida no
+        &acirc;mbito da Infraestrutura de Chaves P&uacute;blicas Brasileira (ICP-Brasil).</p>
+    <ul>
+        <li>
+            <strong>Tipo de Certificado:</strong> S&eacute;rie &quot;A&quot; (Assinatura), admitindo-se os tipos A1
+            (arquivo) ou A3 (token/cart&atilde;o). Certificados da s&eacute;rie &quot;S&quot; (Sigilo) n&atilde;o
+            s&atilde;o aceitos.
+        </li>
+        <li>
+            <strong>Emiss&atilde;o:</strong> Deve ser emitido por Autoridade Certificadora credenciada.
+        </li>
+    </ul>
+    <h3>
+        6.1.5 Utiliza&ccedil;&atilde;o do Certificado em Dois Momentos</h3>
+    <h4>
+        a) Transmiss&atilde;o (Conex&atilde;o Segura)</h4>
+    <p>
+        Para estabelecer conex&atilde;o segura (HTTPS/TLS) com o servidor da EFD-Reinf, o certificado deve identificar a
+        pessoa jur&iacute;dica transmissora, sendo do tipo e-CNPJ (e-PJ). Este certificado garante a seguran&ccedil;a do
+        tr&aacute;fego das informa&ccedil;&otilde;es.</p>
+    <h4>
+        b) Assinatura dos Documentos (XML)</h4>
+    <p>
+        Para garantir autoria e integridade jur&iacute;dica dos eventos, a assinatura pode ser realizada com:</p>
+    <ul>
+        <li>
+            e-CNPJ da pr&oacute;pria empresa declarante (da matriz);</li>
+        <li>
+            e-CPF do representante legal cadastrado na Receita Federal;</li>
+        <li>
+            Certificado (e-CNPJ ou e-CPF) de procurador habilitado via Procura&ccedil;&atilde;o Eletr&ocirc;nica da RFB.
+        </li>
+    </ul>
+    <h3>
+        6.1.6 Acesso para Optantes pelo Simples Nacional e MEI</h3>
+    <p>
+        <strong>Atualiza&ccedil;&atilde;o relevante para 2025/2026:</strong>
+    </p>
+    <ul>
+        <li>
+            <strong>Acesso via Portal Web:</strong> MEI, Segurado Especial e Microempresas/EPP optantes pelo Simples
+            Nacional com at&eacute; 1 empregado podem acessar via conta Gov.br com n&iacute;vel de confiabilidade Ouro
+            ou Prata.
+        </li>
+        <li>
+            O uso de certificado digital permanece obrigat&oacute;rio para as demais empresas e para envio via Web
+            Service (sistemas cont&aacute;beis integrados).</li>
+    </ul>
+    <h3>
+        6.1.7 Regra T&eacute;cnica de Assinatura do XML</h3>
+    <p>
+        A assinatura do arquivo XML deve:</p>
+    <ul>
+        <li>
+            Conter apenas o certificado do usu&aacute;rio final (EndCertOnly);</li>
+        <li>
+            Seguir o padr&atilde;o XML Digital Signature (formato Enveloped);</li>
+        <li>
+            Utilizar criptografia RSA;</li>
+        <li>
+            Utilizar algoritmo de hash SHA-256.</li>
+    </ul>
+    <h3>
+        6.1.8 Estrutura De Eventos Da EFD-Reinf</h3>
+    <p>
+        A estrutura de eventos da EFD-Reinf segue um padr&atilde;o espec&iacute;fico detalhado nos manuais
+        t&eacute;cnicos (vers&atilde;o 2.1.2.1 e orienta&ccedil;&otilde;es para 2025/2026). Abaixo, contextualizo e
+        corrijo os t&oacute;picos solicitados, destacando que a classifica&ccedil;&atilde;o de &quot;Eventos N&atilde;o
+        Peri&oacute;dicos&quot; (comum no eSocial) tecnicamente <strong>n&atilde;o se aplica</strong> &agrave; estrutura
+        da EFD-Reinf, que divide seus eventos primariamente em <strong>Tabelas</strong> e
+        <strong>Peri&oacute;dicos</strong>.</p>
+    <h3>
+        6.1.9 Eventos da EFD-Reinf</h3>
+    <p>
+        As informa&ccedil;&otilde;es s&atilde;o prestadas por meio de arquivos eletr&ocirc;nicos (XML), organizados em
+        eventos com leiautes espec&iacute;ficos. Diferente de declara&ccedil;&otilde;es antigas, permite
+        m&uacute;ltiplas transmiss&otilde;es em per&iacute;odos distintos.</p>
+    <table border="0" cellpadding="0" cellspacing="0" style="width:843px;" width="843">
+        <tbody>
+            <tr height="34">
+                <td colspan="2" height="34" style="height:35px;width:843px;">
+                    EVENTOS EFD REINF</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-1000</td>
+                <td>
+                    Informa&ccedil;&otilde;es do contribuinte</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-1050</td>
+                <td>
+                    Tabela de entidades ligadas</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-1070</td>
+                <td>
+                    Tabela de processos administrativos/judiciais</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-2010</td>
+                <td>
+                    Reten&ccedil;&atilde;o de contribui&ccedil;&atilde;o previdenci&aacute;ria - servi&ccedil;os tomados
+                </td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-2020</td>
+                <td>
+                    Reten&ccedil;&atilde;o de contribui&ccedil;&atilde;o previdenci&aacute;ria - servi&ccedil;os
+                    prestados</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-2030</td>
+                <td>
+                    Recursos recebidos por associa&ccedil;&atilde;o desportiva</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-2040</td>
+                <td>
+                    Recursos repassados para associa&ccedil;&atilde;o desportiva</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-2050</td>
+                <td>
+                    Comercializa&ccedil;&atilde;o de produ&ccedil;&atilde;o</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-2055</td>
+                <td>
+                    Aquisi&ccedil;&atilde;o de produ&ccedil;&atilde;o rural</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-2060</td>
+                <td>
+                    Contribui&ccedil;&atilde;o previdenci&aacute;ria sobre a receita bruta</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-2098</td>
+                <td>
+                    Reabertura dos eventos da s&eacute;rie R-2000</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-2099</td>
+                <td>
+                    Fechamento dos eventos da s&eacute;rie R-2000</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-3010</td>
+                <td>
+                    Receita de espet&aacute;culos desportivos</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-4010</td>
+                <td>
+                    Pagamentos/cr&eacute;ditos a benefici&aacute;rio pessoa f&iacute;sica</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-4020</td>
+                <td>
+                    Pagamentos/cr&eacute;ditos a benefici&aacute;rio pessoa jur&iacute;dica</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-4040</td>
+                <td>
+                    Pagamentos/cr&eacute;ditos a benefici&aacute;rios n&atilde;o identificados</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-4080</td>
+                <td>
+                    Reten&ccedil;&atilde;o no recebimento</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-4099</td>
+                <td>
+                    Fechamento/reabertura dos eventos da s&eacute;rie R-4000</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-9000</td>
+                <td>
+                    Exclus&atilde;o de eventos</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-9001</td>
+                <td>
+                    Bases e tributos - contribui&ccedil;&atilde;o previdenci&aacute;ria</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-9005</td>
+                <td>
+                    Bases e tributos - reten&ccedil;&otilde;es na fonte</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-9011</td>
+                <td>
+                    Consolida&ccedil;&atilde;o de bases e tributos - Contrib previdenci&aacute;ria</td>
+            </tr>
+            <tr height="34">
+                <td height="34" style="height:35px;">
+                    R-9015</td>
+                <td>
+                    Consolida&ccedil;&atilde;o das reten&ccedil;&otilde;es na fonte</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+</div> 
+{% endblock titudos %}

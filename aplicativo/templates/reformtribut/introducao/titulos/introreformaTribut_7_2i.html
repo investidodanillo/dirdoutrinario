@@ -1,0 +1,1070 @@
+{% extends 'reformtribut/introducao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+		<header>
+			<h1>
+				Regime N&atilde;o Cumulativo &ndash; Din&acirc;mica de Apura&ccedil;&atilde;o e Recupera&ccedil;&atilde;o de Cr&eacute;ditos</h1>
+			<p>
+				O ponto central deste informativo &eacute; demonstrar que a n&atilde;o cumulatividade permite compensar determinados tributos incidentes nas aquisi&ccedil;&otilde;es com aqueles devidos nas opera&ccedil;&otilde;es de venda subsequentes.</p>
+			<p>
+				No caso apresentado, estamos tratando de duas empresas comerciais. Portanto, a mercadoria &eacute; adquirida para revenda, sem transforma&ccedil;&atilde;o industrial ou utiliza&ccedil;&atilde;o como insumo produtivo.</p>
+			<p>
+				H&aacute; uma distin&ccedil;&atilde;o importante: ICMS e PIS/Cofins possuem sistem&aacute;ticas pr&oacute;prias de n&atilde;o cumulatividade. Embora ambos permitam a apropria&ccedil;&atilde;o de cr&eacute;ditos, os crit&eacute;rios para seu aproveitamento n&atilde;o s&atilde;o id&ecirc;nticos.</p>
+		</header>
+				<main>
+			<section>
+				<h2>
+					1. Premissas da demonstra&ccedil;&atilde;o</h2>
+				<p>
+					Para tornar os c&aacute;lculos objetivos, adotaremos as seguintes condi&ccedil;&otilde;es:</p>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								Elemento</th>
+							<th>
+								Premissa</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Empresa fornecedora</td>
+							<td>
+								Comercial, regime normal de ICMS</td>
+						</tr>
+						<tr>
+							<td>
+								Empresa compradora</td>
+							<td>
+								XXX Ltda., Lucro Real</td>
+						</tr>
+						<tr>
+							<td>
+								Atividade da compradora</td>
+							<td>
+								Com&eacute;rcio e revenda de mercadorias</td>
+						</tr>
+						<tr>
+							<td>
+								Consumidor final</td>
+							<td>
+								Pessoa f&iacute;sica</td>
+						</tr>
+						<tr>
+							<td>
+								Valor da aquisi&ccedil;&atilde;o</td>
+							<td>
+								 300.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								Valor da revenda</td>
+							<td>
+								 400.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								ICMS hipot&eacute;tico</td>
+							<td>
+								18%</td>
+						</tr>
+						<tr>
+							<td>
+								PIS n&atilde;o cumulativo</td>
+							<td>
+								1,65%</td>
+						</tr>
+						<tr>
+							<td>
+								Cofins n&atilde;o cumulativa</td>
+							<td>
+								7,6%</td>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					Observa&ccedil;&otilde;es sobre as premissas</h3>
+				<ul>
+					<li>
+						A al&iacute;quota de 18% de ICMS &eacute; hipot&eacute;tica e serve apenas para demonstrar os c&aacute;lculos. A al&iacute;quota efetiva depende da UF, da opera&ccedil;&atilde;o, da classifica&ccedil;&atilde;o fiscal e da mercadoria.</li>
+					<li>
+						As al&iacute;quotas de 1,65% e 7,6% correspondem, respectivamente, ao PIS/Pasep e &agrave; Cofins no regime n&atilde;o cumulativo, observadas as exce&ccedil;&otilde;es legais.</li>
+					<li>
+						Consideraremos que as mercadorias est&atilde;o sujeitas &agrave; tributa&ccedil;&atilde;o normal, sem substitui&ccedil;&atilde;o tribut&aacute;ria, monofasia, isen&ccedil;&atilde;o ou al&iacute;quota zero.</li>
+					<li>
+						Os valores das opera&ccedil;&otilde;es ser&atilde;o considerados com ICMS inclu&iacute;do no pre&ccedil;o.</li>
+					<li>
+						Para simplificar, n&atilde;o consideraremos frete, IPI, descontos, devolu&ccedil;&otilde;es ou outras despesas.</li>
+				</ul>
+				<p>
+					<strong>Aten&ccedil;&atilde;o &agrave; legisla&ccedil;&atilde;o de 2026:</strong> o exemplo de PIS/Cofins representa a sistem&aacute;tica ainda vigente em 2026. Nesse ano tamb&eacute;m existe a fase de testes da CBS (0,9%) e do IBS (0,1%), observadas as regras de compensa&ccedil;&atilde;o e dispensa de recolhimento pelo cumprimento das obriga&ccedil;&otilde;es acess&oacute;rias. PIS e Cofins ser&atilde;o extintos a partir de 2027.</p>
+			</section>
+			<section>
+				<h2>
+					2. Estrutura da opera&ccedil;&atilde;o comercial</h2>
+				<pre>
+        EMPRESA FORNECEDORA
+        Empresa comercial
+                |
+                |
+                | Venda de mercadorias
+                |  300.000,00
+                |
+                v
+        EMPRESA COMPRADORA &ndash; XXX LTDA.
+        Empresa comercial
+        Aquisi&ccedil;&atilde;o para revenda
+                |
+                |
+                | Nova venda de mercadorias
+                |  400.000,00
+                |
+                v
+        CONSUMIDOR FINAL
+        Pessoa f&iacute;sica
+            </pre>
+				<p>
+					A din&acirc;mica &eacute; a seguinte:</p>
+				<ol>
+					<li>
+						A fornecedora vende mercadorias e destaca os tributos incidentes na opera&ccedil;&atilde;o.</li>
+					<li>
+						A XXX Ltda. recebe as mercadorias, registra os tributos recuper&aacute;veis e constitui seu estoque.</li>
+					<li>
+						Posteriormente, a XXX Ltda. revende as mercadorias, apura os tributos incidentes na sa&iacute;da e utiliza os cr&eacute;ditos permitidos pela legisla&ccedil;&atilde;o.</li>
+					<li>
+						O consumidor final pessoa f&iacute;sica adquire a mercadoria sem direito &agrave; recupera&ccedil;&atilde;o dos tributos.</li>
+				</ol>
+			</section>
+			<section>
+				<h2>
+					3. Empresa fornecedora &ndash; opera&ccedil;&atilde;o de venda</h2>
+				<p>
+					A empresa fornecedora realiza a venda de  300.000,00 em mercadorias para a XXX Ltda.</p>
+				<p>
+					Considerando ICMS de 18%:</p>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								Descri&ccedil;&atilde;o</th>
+							<th>
+								Valor</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Valor da opera&ccedil;&atilde;o</td>
+							<td>
+								 300.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								ICMS (18%)</td>
+							<td>
+								 54.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								Valor sem ICMS</td>
+							<td>
+								 246.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								PIS (1,65%)</td>
+							<td>
+								 4.059,00</td>
+						</tr>
+						<tr>
+							<td>
+								Cofins (7,6%)</td>
+							<td>
+								 18.696,00</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					O ICMS integra o pre&ccedil;o da mercadoria, mas n&atilde;o integra a base de c&aacute;lculo do PIS e da Cofins, conforme a legisla&ccedil;&atilde;o vigente.</p>
+				<h3>
+					Lan&ccedil;amentos cont&aacute;beis simplificados da fornecedora</h3>
+				<p>
+					Considerando a emiss&atilde;o da nota fiscal e a venda a prazo:</p>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								D&eacute;bito</th>
+							<th>
+								Cr&eacute;dito</th>
+							<th>
+								Valor</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Clientes</td>
+							<td>
+								Receita de vendas</td>
+							<td>
+								 300.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								Dedu&ccedil;&otilde;es da receita &ndash; ICMS</td>
+							<td>
+								ICMS a recolher</td>
+							<td>
+								 54.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								Dedu&ccedil;&otilde;es da receita &ndash; PIS</td>
+							<td>
+								PIS a recolher</td>
+							<td>
+								 4.059,00</td>
+						</tr>
+						<tr>
+							<td>
+								Dedu&ccedil;&otilde;es da receita &ndash; Cofins</td>
+							<td>
+								Cofins a recolher</td>
+							<td>
+								 18.696,00</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					A fornecedora tamb&eacute;m dever&aacute; reconhecer a baixa do estoque e o custo das mercadorias vendidas (CMV), conforme o custo cont&aacute;bil de aquisi&ccedil;&atilde;o.</p>
+				<p>
+					<strong>Importante:</strong> os valores apresentados s&atilde;o os d&eacute;bitos tribut&aacute;rios gerados pela venda. N&atilde;o representam necessariamente o valor final a recolher pela fornecedora, pois ela poder&aacute; possuir cr&eacute;ditos de aquisi&ccedil;&otilde;es anteriores.</p>
+			</section>
+			<section>
+				<h2>
+					4. Empresa compradora &ndash; XXX Ltda.</h2>
+				<p>
+					Agora, analisaremos a empresa compradora, que &eacute; o ponto principal desta demonstra&ccedil;&atilde;o.</p>
+				<p>
+					A XXX Ltda. adquire  300.000,00 em mercadorias para revenda.</p>
+				<p>
+					Como est&aacute; submetida ao regime n&atilde;o cumulativo do PIS e da Cofins e ao regime normal do ICMS, poder&aacute; apropriar os cr&eacute;ditos legalmente admitidos.</p>
+				<h3>
+					4.1. C&aacute;lculo dos cr&eacute;ditos na aquisi&ccedil;&atilde;o</h3>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								Tributo</th>
+							<th>
+								Base de c&aacute;lculo</th>
+							<th>
+								Al&iacute;quota</th>
+							<th>
+								Cr&eacute;dito</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								ICMS</td>
+							<td>
+								 300.000,00</td>
+							<td>
+								18%</td>
+							<td>
+								 54.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								PIS</td>
+							<td>
+								 246.000,00</td>
+							<td>
+								1,65%</td>
+							<td>
+								 4.059,00</td>
+						</tr>
+						<tr>
+							<td>
+								Cofins</td>
+							<td>
+								 246.000,00</td>
+							<td>
+								7,6%</td>
+							<td>
+								 18.696,00</td>
+						</tr>
+						<tr>
+							<th colspan="3">
+								Total de cr&eacute;ditos</th>
+							<th>
+								 76.755,00</th>
+						</tr>
+					</tbody>
+				</table>
+				<div>
+					PIS: A base de c&aacute;lculo dos cr&eacute;ditos deve excluir o ICMS incidente na aquisi&ccedil;&atilde;o.</div>
+				<div>
+					<div>
+						Cofins:&nbsp;A base de c&aacute;lculo dos cr&eacute;ditos deve excluir o ICMS incidente na aquisi&ccedil;&atilde;o.</div>
+					<div>
+						A legisla&ccedil;&atilde;o permite cr&eacute;ditos de PIS e Cofins sobre bens adquiridos para revenda, observadas as condi&ccedil;&otilde;es e exce&ccedil;&otilde;es legais. Tamb&eacute;m determina a exclus&atilde;o do ICMS incidente na aquisi&ccedil;&atilde;o da base de c&aacute;lculo desses cr&eacute;ditos.</div>
+				</div>
+				<h3>
+					4.2. Lan&ccedil;amento cont&aacute;bil da aquisi&ccedil;&atilde;o</h3>
+				<p>
+					O reconhecimento cont&aacute;bil deve separar o valor destinado ao estoque dos tributos recuper&aacute;veis.</p>
+				<table border="0" cellpadding="0" cellspacing="0" style="width:735px;" width="735">
+					<colgroup>
+						<col />
+						<col />
+						<col />
+						<col />
+					</colgroup>
+					<tbody>
+						<tr height="19">
+							<td height="19" style="height:19px;width:64px;">
+								&nbsp;</td>
+							<td style="width:441px;">
+								Aquisi&ccedil;&atilde;o</td>
+							<td style="width:119px;">
+								&nbsp;</td>
+							<td style="width:111px;">
+								&nbsp;</td>
+						</tr>
+						<tr height="24">
+							<td height="24" style="height:24px;">
+								D</td>
+							<td>
+								Estoques &ndash; Mercadorias para revenda</td>
+							<td align="right">
+								223.245,00</td>
+							<td>
+								&nbsp;</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								C</td>
+							<td>
+								ICMS a recuperar</td>
+							<td align="right">
+								54.000,00</td>
+							<td>
+								&nbsp;</td>
+						</tr>
+						<tr height="24">
+							<td height="24" style="height:24px;">
+								C</td>
+							<td>
+								PIS a recuperar</td>
+							<td align="right">
+								4.059,00</td>
+							<td>
+								&nbsp;</td>
+						</tr>
+						<tr height="24">
+							<td height="24" style="height:24px;">
+								C</td>
+							<td>
+								Cofins a recuperar</td>
+							<td align="right">
+								18.696,00</td>
+							<td>
+								&nbsp;</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								C</td>
+							<td>
+								Fornecedores</td>
+							<td>
+								&nbsp;</td>
+							<td align="right">
+								300.000,00</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								&nbsp;</td>
+							<td>
+								&nbsp;</td>
+							<td>
+								&nbsp;</td>
+							<td>
+								&nbsp;</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					&nbsp;</p>
+				<p>
+					O estoque &eacute; registrado pelo valor l&iacute;quido dos tributos recuper&aacute;veis.</p>
+				<pre>
+ 300.000,00 -  76.755,00 =  223.245,00
+            </pre>
+				<p>
+					<strong>Aten&ccedil;&atilde;o:</strong> o cr&eacute;dito tribut&aacute;rio n&atilde;o representa uma receita para a empresa. Trata-se de um direito de compensa&ccedil;&atilde;o, registrado no ativo, enquanto o estoque representa o custo de aquisi&ccedil;&atilde;o das mercadorias.</p>
+				<h3>
+					4.3. Opera&ccedil;&atilde;o de venda da XXX Ltda.</h3>
+				<p>
+					Posteriormente, a XXX Ltda. vende as mercadorias ao consumidor final pessoa f&iacute;sica por  400.000,00.</p>
+				<p>
+					Considerando novamente ICMS de 18%:</p>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								Descri&ccedil;&atilde;o</th>
+							<th>
+								Valor</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Receita de venda</td>
+							<td>
+								 400.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								ICMS (18%)</td>
+							<td>
+								 72.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								Base do PIS/Cofins</td>
+							<td>
+								 328.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								PIS (1,65%)</td>
+							<td>
+								 5.412,00</td>
+						</tr>
+						<tr>
+							<td>
+								Cofins (7,6%)</td>
+							<td>
+								 24.928,00</td>
+						</tr>
+					</tbody>
+				</table>
+				<h4>
+					Lan&ccedil;amentos cont&aacute;beis da venda</h4>
+				<table border="0" cellpadding="0" cellspacing="0" style="width:735px;" width="735">
+					<colgroup>
+						<col />
+						<col />
+						<col />
+						<col />
+					</colgroup>
+					<tbody>
+						<tr height="19">
+							<td height="19" style="height:19px;width:64px;">
+								&nbsp;</td>
+							<td style="width:441px;">
+								&nbsp;</td>
+							<td style="width:119px;">
+								D&Eacute;BITO</td>
+							<td style="width:111px;">
+								CR&Eacute;DITO</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								&nbsp;</td>
+							<td style="width:441px;">
+								RECEITA BRUTA</td>
+							<td style="width:119px;">
+								&nbsp;</td>
+							<td style="width:111px;">
+								&nbsp;</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								D</td>
+							<td style="width:441px;">
+								Clientes</td>
+							<td align="right" style="width:119px;">
+								 400.000,00</td>
+							<td style="width:111px;">
+								&nbsp;</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								C</td>
+							<td style="width:441px;">
+								Receita de vendas</td>
+							<td style="width:119px;">
+								&nbsp;</td>
+							<td align="right" style="width:111px;">
+								 400.000,00</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								&nbsp;</td>
+							<td style="width:441px;">
+								DEDU&Ccedil;&Atilde;O DE RECEITA DE VENDA</td>
+							<td style="width:119px;">
+								&nbsp;</td>
+							<td style="width:111px;">
+								&nbsp;</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								D</td>
+							<td style="width:441px;">
+								Dedu&ccedil;&otilde;es da receita &ndash; ICMS</td>
+							<td align="right" style="width:119px;">
+								 72.000,00</td>
+							<td style="width:111px;">
+								&nbsp;</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								C</td>
+							<td style="width:441px;">
+								ICMS a recolher</td>
+							<td style="width:119px;">
+								&nbsp;</td>
+							<td align="right" style="width:111px;">
+								 72.000,00</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								D</td>
+							<td style="width:441px;">
+								Dedu&ccedil;&otilde;es da receita &ndash; PIS</td>
+							<td align="right" style="width:119px;">
+								 5.412,00</td>
+							<td style="width:111px;">
+								&nbsp;</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								C</td>
+							<td style="width:441px;">
+								PIS a recolher</td>
+							<td style="width:119px;">
+								&nbsp;</td>
+							<td align="right" style="width:111px;">
+								 5.412,00</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								D</td>
+							<td style="width:441px;">
+								Dedu&ccedil;&otilde;es da receita &ndash; Cofins</td>
+							<td align="right" style="width:119px;">
+								 24.928,00</td>
+							<td style="width:111px;">
+								&nbsp;</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								C</td>
+							<td style="width:441px;">
+								Cofins a recolher</td>
+							<td>
+								&nbsp;</td>
+							<td align="right" style="width:111px;">
+								 24.928,00</td>
+						</tr>
+						<tr height="23">
+							<td height="23" style="height:23px;">
+								&nbsp;</td>
+							<td style="width:441px;">
+								Baixa do estoque</td>
+							<td style="width:119px;">
+								&nbsp;</td>
+							<td style="width:111px;">
+								&nbsp;</td>
+						</tr>
+						<tr height="24">
+							<td height="24" style="height:24px;">
+								D</td>
+							<td>
+								Custo das mercadorias vendidas (CMV)</td>
+							<td align="right">
+								223.245,00</td>
+							<td>
+								&nbsp;</td>
+						</tr>
+						<tr height="24">
+							<td height="24" style="height:24px;">
+								C</td>
+							<td>
+								Estoques</td>
+							<td>
+								&nbsp;</td>
+							<td align="right">
+								223.245,00</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					&nbsp;</p>
+				<p>
+					O custo das mercadorias vendidas corresponde ao valor registrado no estoque, j&aacute; descontados os tributos recuper&aacute;veis.</p>
+			</section>
+			<section>
+				<h2>
+					5. Apura&ccedil;&atilde;o dos tributos &ndash; XXX Ltda.</h2>
+				<table border="0" cellpadding="0" cellspacing="0" style="width:412px;" width="411">
+					<colgroup>
+						<col />
+						<col />
+						<col />
+						<col />
+					</colgroup>
+					<tbody>
+						<tr height="19">
+							<td height="19" style="height:19px;width:64px;">
+								Tributo</td>
+							<td style="width:93px;">
+								D&eacute;bitos</td>
+							<td style="width:111px;">
+								Cr&eacute;ditos</td>
+							<td style="width:144px;">
+								A recolher</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								ICMS</td>
+							<td>
+								72.000,00</td>
+							<td>
+								54.000,00</td>
+							<td>
+								18.000,00</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								PIS</td>
+							<td>
+								5.412,00</td>
+							<td>
+								4.059,00</td>
+							<td>
+								1.353,00</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								Cofins</td>
+							<td>
+								24.928,00</td>
+							<td>
+								18.696,00</td>
+							<td>
+								6.232,00</td>
+						</tr>
+						<tr height="19">
+							<td height="19" style="height:19px;">
+								Total</td>
+							<td>
+								102.340,00</td>
+							<td>
+								76.755,00</td>
+							<td>
+								25.585,00</td>
+						</tr>
+					</tbody>
+				</table>
+				<div>
+					Total de ICMS, PIS e Cofins a recolher pela XXX Ltda.:  25.585,00.</div>
+				<p>
+					Aqui est&aacute; a principal demonstra&ccedil;&atilde;o da n&atilde;o cumulatividade.</p>
+				<p>
+					A empresa apura os tributos incidentes sobre suas vendas e desconta os cr&eacute;ditos permitidos relativos &agrave;s aquisi&ccedil;&otilde;es.</p>
+				<h3>
+					5.1. Apura&ccedil;&atilde;o do ICMS</h3>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								Descri&ccedil;&atilde;o</th>
+							<th>
+								Valor</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								ICMS sobre as vendas</td>
+							<td>
+								 72.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								(-) ICMS sobre as compras</td>
+							<td>
+								 54.000,00</td>
+						</tr>
+						<tr>
+							<th>
+								ICMS a recolher</th>
+							<th>
+								 18.000,00</th>
+						</tr>
+					</tbody>
+				</table>
+				<pre>
+ 72.000,00 -  54.000,00 =  18.000,00</pre>
+				<p>
+					A empresa n&atilde;o recolhe novamente os  54.000,00 anteriormente creditados. Recolhe apenas a diferen&ccedil;a entre o d&eacute;bito de suas vendas e o cr&eacute;dito de suas aquisi&ccedil;&otilde;es, respeitadas as regras de compensa&ccedil;&atilde;o.</p>
+				<h3>
+					5.2. Apura&ccedil;&atilde;o do PIS</h3>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								Descri&ccedil;&atilde;o</th>
+							<th>
+								Valor</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								PIS sobre as vendas</td>
+							<td>
+								 5.412,00</td>
+						</tr>
+						<tr>
+							<td>
+								(-) PIS sobre as compras</td>
+							<td>
+								 4.059,00</td>
+						</tr>
+						<tr>
+							<th>
+								PIS a recolher</th>
+							<th>
+								 1.353,00</th>
+						</tr>
+					</tbody>
+				</table>
+				<pre>
+ 5.412,00 -  4.059,00 =  1.353,00</pre>
+				<h3>
+					5.3. Apura&ccedil;&atilde;o da Cofins</h3>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								Descri&ccedil;&atilde;o</th>
+							<th>
+								Valor</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Cofins sobre as vendas</td>
+							<td>
+								 24.928,00</td>
+						</tr>
+						<tr>
+							<td>
+								(-) Cofins sobre as compras</td>
+							<td>
+								 18.696,00</td>
+						</tr>
+						<tr>
+							<th>
+								Cofins a recolher</th>
+							<th>
+								 6.232,00</th>
+						</tr>
+					</tbody>
+				</table>
+				<pre>
+ 24.928,00 -  18.696,00 =  6.232,00</pre>
+				<p>
+					&nbsp;</p>
+				<h3>
+					5.5. Lan&ccedil;amentos cont&aacute;beis da apura&ccedil;&atilde;o</h3>
+				<p>
+					Na apura&ccedil;&atilde;o, os cr&eacute;ditos registrados no ativo s&atilde;o compensados com os d&eacute;bitos tribut&aacute;rios gerados pelas vendas.</p>
+				<h4>
+					ICMS</h4>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								D&eacute;bito</th>
+							<th>
+								Cr&eacute;dito</th>
+							<th>
+								Valor</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								ICMS a recolher</td>
+							<td>
+								ICMS a recuperar</td>
+							<td>
+								 54.000,00</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					Saldo de ICMS a recolher:  18.000,00.</p>
+				<h4>
+					PIS</h4>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								D&eacute;bito</th>
+							<th>
+								Cr&eacute;dito</th>
+							<th>
+								Valor</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								PIS a recolher</td>
+							<td>
+								PIS a recuperar</td>
+							<td>
+								 4.059,00</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					Saldo de PIS a recolher:  1.353,00.</p>
+				<h4>
+					Cofins</h4>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								D&eacute;bito</th>
+							<th>
+								Cr&eacute;dito</th>
+							<th>
+								Valor</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Cofins a recolher</td>
+							<td>
+								Cofins a recuperar</td>
+							<td>
+								 18.696,00</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					Saldo de Cofins a recolher:  6.232,00.</p>
+				<p>
+					Os saldos remanescentes ser&atilde;o baixados por ocasi&atilde;o do pagamento dos respectivos tributos.</p>
+			</section>
+			<section>
+				<h2>
+					6. Consumidor final &ndash; pessoa f&iacute;sica</h2>
+				<p>
+					O consumidor final adquire a mercadoria por  400.000,00.</p>
+				<p>
+					Diferentemente da empresa comercial, a pessoa f&iacute;sica n&atilde;o realiza opera&ccedil;&otilde;es empresariais de revenda e n&atilde;o possui direito de apropria&ccedil;&atilde;o de cr&eacute;ditos de ICMS, PIS ou Cofins.</p>
+				<p>
+					Assim, os tributos incidentes na opera&ccedil;&atilde;o representam custos incorporados ao pre&ccedil;o de aquisi&ccedil;&atilde;o.</p>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								Tributo</th>
+							<th>
+								Valor na opera&ccedil;&atilde;o</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								ICMS</td>
+							<td>
+								 72.000,00</td>
+						</tr>
+						<tr>
+							<td>
+								PIS</td>
+							<td>
+								 5.412,00</td>
+						</tr>
+						<tr>
+							<td>
+								Cofins</td>
+							<td>
+								 24.928,00</td>
+						</tr>
+						<tr>
+							<th>
+								Total</th>
+							<th>
+								 102.340,00</th>
+						</tr>
+					</tbody>
+				</table>
+				<p>
+					O consumidor paga o pre&ccedil;o final da mercadoria, sem realizar qualquer compensa&ccedil;&atilde;o tribut&aacute;ria.</p>
+			</section>
+			<section>
+				<h2>
+					7. Visualiza&ccedil;&atilde;o da din&acirc;mica da n&atilde;o cumulatividade</h2>
+				<p>
+					A tabela abaixo demonstra o comportamento dos tributos ao longo da cadeia comercial.</p>
+				<table border="1">
+					<thead>
+						<tr>
+							<th>
+								Etapa</th>
+							<th>
+								ICMS</th>
+							<th>
+								PIS</th>
+							<th>
+								Cofins</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								Fornecedora &ndash; d&eacute;bito da venda</td>
+							<td>
+								 54.000,00</td>
+							<td>
+								 4.059,00</td>
+							<td>
+								 18.696,00</td>
+						</tr>
+						<tr>
+							<td>
+								XXX Ltda. &ndash; cr&eacute;dito da compra</td>
+							<td>
+								( 54.000,00)</td>
+							<td>
+								( 4.059,00)</td>
+							<td>
+								( 18.696,00)</td>
+						</tr>
+						<tr>
+							<td>
+								XXX Ltda. &ndash; d&eacute;bito da revenda</td>
+							<td>
+								 72.000,00</td>
+							<td>
+								 5.412,00</td>
+							<td>
+								 24.928,00</td>
+						</tr>
+						<tr>
+							<th>
+								XXX Ltda. &ndash; saldo a recolher</th>
+							<th>
+								 18.000,00</th>
+							<th>
+								 1.353,00</th>
+							<th>
+								 6.232,00</th>
+						</tr>
+					</tbody>
+				</table>
+				<h3>
+					A l&oacute;gica econ&ocirc;mica</h3>
+				<h4>
+					Primeira opera&ccedil;&atilde;o &ndash; Fornecedora</h4>
+				<p>
+					Venda de  300.000,00.</p>
+				<p>
+					D&eacute;bitos de ICMS, PIS e Cofins gerados na opera&ccedil;&atilde;o: <strong> 76.755,00.</strong></p>
+				<p>
+					Esses valores representam os d&eacute;bitos da opera&ccedil;&atilde;o, sem considerar eventuais cr&eacute;ditos pr&oacute;prios da fornecedora.</p>
+				<h4>
+					Segunda opera&ccedil;&atilde;o &ndash; XXX Ltda.</h4>
+				<p>
+					A empresa recebe  76.755,00 em cr&eacute;ditos tribut&aacute;rios na aquisi&ccedil;&atilde;o, observadas as regras espec&iacute;ficas de cada tributo.</p>
+				<h4>
+					Revenda ao consumidor</h4>
+				<p>
+					A XXX Ltda. realiza a venda por  400.000,00, gerando d&eacute;bitos de ICMS, PIS e Cofins no total de  102.340,00.</p>
+				<h4>
+					Recolhimento l&iacute;quido da XXX Ltda.</h4>
+				<p>
+					 102.340,00 -  76.755,00 = <strong> 25.585,00.</strong></p>
+			</section>
+			<section>
+				<h2>
+					8. Pontos importantes para evitar interpreta&ccedil;&otilde;es equivocadas</h2>
+				<ol>
+					<li>
+						<strong>ICMS:</strong> o cr&eacute;dito decorre da entrada de mercadoria tributada destinada &agrave; comercializa&ccedil;&atilde;o, observadas as condi&ccedil;&otilde;es da Lei Complementar n&ordm; 87/1996. N&atilde;o &eacute; necess&aacute;rio que a mercadoria seja utilizada na industrializa&ccedil;&atilde;o.</li>
+					<li>
+						<strong>PIS e Cofins:</strong> a aquisi&ccedil;&atilde;o de mercadorias para revenda constitui hip&oacute;tese legal de creditamento. N&atilde;o se deve confundir essa hip&oacute;tese com o creditamento de insumos industriais.</li>
+					<li>
+						<strong>Regimes tribut&aacute;rios:</strong> estar no Lucro Real n&atilde;o significa que toda aquisi&ccedil;&atilde;o gera automaticamente cr&eacute;dito. &Eacute; necess&aacute;rio observar a natureza da opera&ccedil;&atilde;o, a tributa&ccedil;&atilde;o do produto e as restri&ccedil;&otilde;es legais. O regime cumulativo, por sua vez, n&atilde;o permite a apropria&ccedil;&atilde;o ordin&aacute;ria desses cr&eacute;ditos.</li>
+					<li>
+						<strong>Substitui&ccedil;&atilde;o tribut&aacute;ria e monofasia:</strong> determinadas mercadorias possuem sistem&aacute;ticas espec&iacute;ficas. A revenda de produtos sujeitos a essas regras pode impedir ou alterar o aproveitamento dos cr&eacute;ditos.</li>
+					<li>
+						<strong>ICMS e PIS/Cofins:</strong> a exclus&atilde;o do ICMS da base de c&aacute;lculo do PIS/Cofins deve ser observada tanto na apura&ccedil;&atilde;o dos d&eacute;bitos sobre as vendas quanto no c&aacute;lculo dos cr&eacute;ditos sobre as aquisi&ccedil;&otilde;es, conforme a legisla&ccedil;&atilde;o vigente.</li>
+					<li>
+						<strong>Reforma Tribut&aacute;ria:</strong> em 2026, CBS e IBS est&atilde;o em fase de teste. A partir de 2027, PIS e Cofins ser&atilde;o substitu&iacute;dos pela CBS, enquanto o ICMS continuar&aacute; existindo durante a transi&ccedil;&atilde;o at&eacute; 2032.</li>
+				</ol>
+				<p>
+					<strong>Nota t&eacute;cnica sobre as premissas:</strong> para que os c&aacute;lculos da fornecedora tamb&eacute;m sejam aplic&aacute;veis, consideramos que ela est&aacute; sujeita ao regime n&atilde;o cumulativo de PIS/Cofins. O exemplo n&atilde;o representa uma opera&ccedil;&atilde;o com fornecedor do Simples Nacional ou sujeito ao regime cumulativo.</p>
+			</section>
+			<section>
+				<h2>
+					9. Conclus&atilde;o</h2>
+				<p>
+					A n&atilde;o cumulatividade tem por finalidade evitar que determinados tributos incidam de forma acumulada ao longo da cadeia econ&ocirc;mica.</p>
+				<p>
+					Na opera&ccedil;&atilde;o apresentada, a XXX Ltda. adquire mercadorias por  300.000,00 e obt&eacute;m  76.755,00 em cr&eacute;ditos tribut&aacute;rios. Posteriormente, realiza a revenda por  400.000,00, gerando R$ 102.340,00 em d&eacute;bitos tribut&aacute;rios.</p>
+				<p>
+					Ap&oacute;s a compensa&ccedil;&atilde;o, recolhe R$ 25.585,00.</p>
+				<p>
+					Portanto, o mecanismo de n&atilde;o cumulatividade funciona mediante o confronto entre os tributos incidentes nas sa&iacute;das e os cr&eacute;ditos admitidos nas entradas, permitindo que a tributa&ccedil;&atilde;o recaia sobre o valor agregado em cada etapa da cadeia, dentro dos limites e das regras pr&oacute;prias de cada tributo.</p>
+			</section>
+			<section>
+				<h2>
+					Fontes legais principais</h2>
+				<ul>
+					<li>
+						<a href="https://www.planalto.gov.br/ccivil_03/leis/2002/l10637compilado.htm" rel="noopener noreferrer" target="_blank">Lei n&ordm; 10.637/2002 &ndash; PIS/Pasep n&atilde;o cumulativo </a></li>
+					<li>
+						<a href="https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833compilado.htm" rel="noopener noreferrer" target="_blank">Lei n&ordm; 10.833/2003 &ndash; Cofins n&atilde;o cumulativa </a></li>
+					<li>
+						<a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp87.htm" rel="noopener noreferrer" target="_blank">Lei Complementar n&ordm; 87/1996 &ndash; Lei Kandir </a></li>
+					<li>
+						<a href="https://www.gov.br/receitafederal/pt-br/assuntos/reforma-tributaria" rel="noopener noreferrer" target="_blank">Receita Federal &ndash; Transi&ccedil;&atilde;o da Reforma Tribut&aacute;ria </a></li>
+				</ul>
+			</section>
+			<footer>
+				<h2>
+					Considera&ccedil;&atilde;o final</h2>
+				<p>
+					Para uma apostila, recomenda-se manter bem destacada a diferen&ccedil;a entre cr&eacute;dito de ICMS e cr&eacute;dito de PIS/Cofins. O primeiro &eacute; um mecanismo de compensa&ccedil;&atilde;o do imposto cobrado nas opera&ccedil;&otilde;es anteriores; os outros s&atilde;o cr&eacute;ditos calculados conforme hip&oacute;teses e bases expressamente previstas em lei.</p>
+				<p>
+					A semelhan&ccedil;a est&aacute; no efeito de reduzir o tributo devido, n&atilde;o na identidade das regras.</p>
+			</footer>
+			</main></p>
+
+
+</div>
+
+{% endblock titudos %}

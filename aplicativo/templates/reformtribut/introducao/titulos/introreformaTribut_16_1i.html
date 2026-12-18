@@ -1,20 +1,431 @@
-{% extends 'reformtribut/introducao/titulos/base.html' %}
+
 {% load static %}  <!-- Carregar arquivos estáticos -->
-{% block titudos %}
+
 <!-- Link para o arquivo CSS externo -->
 <link rel="stylesheet" href="{% static 'css/geral.css' %}">
 
-<div class="container">
-    <h1>Título</h1>
-    <p>
-        esta área não está legal. Ela ocupa apenas uma parte da tela. veja ================================================================================================>
-    </p>
-    <pre>
-    <u>models.py</u>
-    <code>
-        código
-    </code>
-    </pre>
+
+		<h1>Grandes Rupturas da Reforma Tribut&aacute;ria do Consumo</h1>
+		<p>
+			<em>An&aacute;lise T&eacute;cnica Multidisciplinar fundamentada na Emenda Constitucional n&ordm; 132/2023, na Lei Complementar n&ordm; 214/2025, no Decreto Federal n&ordm; 12.955/2026, na Resolu&ccedil;&atilde;o CGIBS n&ordm; 6/2026 e no Ato Conjunto RFB/CGIBS n&ordm; 2/2026.</em></p>
+		<hr />
+		<p>
+			&nbsp;</p>
+		<h2>
+			1. Rupturas de Arrecada&ccedil;&atilde;o e Fluxo Financeiro</h2>
+		<h3>
+			1.1. Split Payment (Arts. 28 a 35 da LC 214/2025 e Regulamenta&ccedil;&atilde;o de 2026)</h3>
+		<p>
+			A descri&ccedil;&atilde;o do mecanismo est&aacute; tecnicamente correta. Complementamos com precis&otilde;es normativas essenciais:</p>
+		<ul>
+			<li>
+				<strong>Arranjos abrangidos (Art. 28, &sect; 5&ordm;):</strong> O rol &eacute; taxativo e abrange 12 modalidades: boleto, Pix din&acirc;mico, Pix autom&aacute;tico, Pix est&aacute;tico, Pix por chave, TED, TEF, cart&atilde;o de cr&eacute;dito, d&eacute;bito, pr&eacute;-pago, voucher (aberto e fechado) e outros a serem definidos por ato conjunto.</li>
+			<li>
+				<strong>Implementa&ccedil;&atilde;o gradual (Art. 33):</strong> M&iacute;nimo de duas etapas. Na primeira, uso restrito ao procedimento padr&atilde;o (B2B) e arranjos de alta rastreabilidade (Pix din&acirc;mico, boleto, TED, TEF). Na segunda, obrigatoriedade universal para todos os arranjos, incluindo B2C.</li>
+			<li>
+				<strong>Blindagem dos PSPs (Art. 31, &sect; 3&ordm;):</strong> As institui&ccedil;&otilde;es financeiras <strong>n&atilde;o s&atilde;o respons&aacute;veis tribut&aacute;rias</strong> pelo IBS/CBS incidente sobre a opera&ccedil;&atilde;o, mas respondem administrativamente por falhas na segrega&ccedil;&atilde;o (Art. 579 do Decreto 12.955/2026 &mdash; multas em UPF: 0,1 UPF por transa&ccedil;&atilde;o n&atilde;o segregada; 3% ao m&ecirc;s por atraso no repasse; 0,001 UPF por dia de atraso na transmiss&atilde;o).</li>
+			<li>
+				<strong>Plataforma P&uacute;blica (Ato Conjunto RFB/CGIBS n&ordm; 2/2026):</strong> O Swagger (OpenAPI 3.0) publicado em maio/2026 &eacute; a base t&eacute;cnica para integra&ccedil;&atilde;o de PSPs, gateways e ERPs. A API <strong>n&atilde;o calcula o imposto</strong> &mdash; apenas valida sintaxe, gera o <em>resource_id</em> (E2E ID) e instrui o roteamento.</li>
+		</ul>
+		<h3>
+			1.2. Cr&eacute;dito Tribut&aacute;rio em &quot;Regime de Caixa&quot; (Art. 48 da LC 214/2025)</h3>
+		<p>
+			A inova&ccedil;&atilde;o &eacute; profunda e rompe com d&eacute;cadas de jurisprud&ecirc;ncia do STJ sobre &quot;cr&eacute;dito escritural&quot;. A regulamenta&ccedil;&atilde;o (Art. 47, &sect; 1&ordm;, II, da Resolu&ccedil;&atilde;o CGIBS 6/2026) &eacute; taxativa:</p>
+		<ul>
+			<li>
+				<strong>Condi&ccedil;&atilde;o suspensiva:</strong> O cr&eacute;dito s&oacute; &eacute; apropri&aacute;vel quando o d&eacute;bito do fornecedor tiver sido <strong>efetivamente extinto</strong> por uma das modalidades do Art. 26 (compensa&ccedil;&atilde;o, pagamento direto, split payment, recolhimento pelo adquirente ou pagamento por respons&aacute;vel).</li>
+			<li>
+				<strong>Mecanismo de valida&ccedil;&atilde;o:</strong> A Plataforma P&uacute;blica do Split Payment informa ao adquirente, via <em>resource_id</em>, se o d&eacute;bito foi liquidado. Sem essa confirma&ccedil;&atilde;o, o cr&eacute;dito permanece &quot;suspenso&quot; no ERP.</li>
+			<li>
+				<strong>Prote&ccedil;&atilde;o contra glosa:</strong> O adquirente de boa-f&eacute; fica blindado contra a inadimpl&ecirc;ncia do fornecedor &mdash; mas tamb&eacute;m perde o direito ao cr&eacute;dito se o fornecedor n&atilde;o recolher.</li>
+		</ul>
+		<h3>
+			1.3. Comprador Pagando o Imposto do Vendedor (Art. 36 da LC 214/2025)</h3>
+		<p>
+			Trata-se do <strong>Recolhimento pelo Adquirente</strong>, aplic&aacute;vel em hip&oacute;teses espec&iacute;ficas:</p>
+		<ul>
+			<li>
+				Quando a transa&ccedil;&atilde;o de pagamento n&atilde;o &eacute; liquidada por instrumento eletr&ocirc;nico habilitado ao split payment (ex: dinheiro em esp&eacute;cie, permuta sem fluxo financeiro);</li>
+			<li>
+				O adquirente contribuinte do regime regular pode, <strong>facultativamente</strong>, recolher diretamente o IBS/CBS para garantir seu direito ao cr&eacute;dito;</li>
+			<li>
+				O valor recolhido &eacute; utilizado exclusivamente para pagamento dos d&eacute;bitos ainda n&atilde;o extintos da opera&ccedil;&atilde;o (Art. 36, &sect; 3&ordm;, do Decreto 12.955/2026).</li>
+		</ul>
+		<h3>
+			1.4. Destina&ccedil;&atilde;o Integral ao Ente Contratante nas Compras P&uacute;blicas (Art. 439 da LC 214/2025)</h3>
+		<p>
+			<span data-path-to-node="2,3,0,0">Nas compras feitas pela Uni&atilde;o e suas autarquias (como conselhos profissionais), as al&iacute;quotas estadual e municipal do IBS s&atilde;o reduzidas a zero na nota fiscal, enquanto a parcela federal &eacute; majorada para absorver a carga total &mdash; fazendo com que um tributo de destino local v&aacute; 100% para o governo federal</span><span data-path-to-node="2,3,0,1"><source-footnote _nghost-ng-c1207402476="" class="ng-star-inserted"></source-footnote></span><span data-path-to-node="2,3,0,2">.</span></p>
+		<ul>
+			<li>
+				<strong>Mecanismo:</strong> Nas aquisi&ccedil;&otilde;es pela administra&ccedil;&atilde;o p&uacute;blica direta, autarquias e funda&ccedil;&otilde;es p&uacute;blicas federais, as parcelas estadual, distrital e municipal do IBS s&atilde;o reduzidas a zero na nota fiscal, enquanto a parcela federal do IBS e a CBS s&atilde;o majoradas para absorver a carga total.</li>
+			<li>
+				<strong>Alcance (Art. 282 da Res CGIBS 6/2026):</strong> A regra aplica-se inclusive a <strong>servi&ccedil;os financeiros</strong> adquiridos pela Uni&atilde;o, Estados, DF e Munic&iacute;pios.</li>
+			<li>
+				<strong>Impacto federativo:</strong> Munic&iacute;pios e Estados perdem a arrecada&ccedil;&atilde;o sobre servi&ccedil;os tomados por &oacute;rg&atilde;os federais instalados em seus territ&oacute;rios. A receita &eacute; integralmente destinada ao ente federativo contratante.</li>
+			<li>
+				<strong>Risco para fornecedores:</strong> Notas fiscais emitidas com destaque indevido de IBS estadual/municipal em vendas para autarquias federais ser&atilde;o rejeitadas pelo sistema de contas a pagar do &oacute;rg&atilde;o p&uacute;blico, gerando glosa e necessidade de reemiss&atilde;o.</li>
+		</ul>
+		<h2>
+			2. Rupturas de Sujei&ccedil;&atilde;o Passiva e Cadastro</h2>
+		<h3>
+			2.1. Pessoas F&iacute;sicas Obrigadas a Ter CNPJ (Art. 105 da Resolu&ccedil;&atilde;o CGIBS n&ordm; 6/2026)</h3>
+		<p>
+			A<span data-path-to-node="4,0,0,0">&nbsp;partir de 2026/2027, pessoas f&iacute;sicas que atuam como contribuintes habituais &mdash; como locadores ou vendedores de im&oacute;veis acima dos limites legais &mdash; devem se inscrever no CNPJ por exig&ecirc;ncia puramente t&eacute;cnica para apurar CBS/IBS e emitir documentos fiscais, sem perder a natureza de pessoa f&iacute;sica</span><span data-path-to-node="4,0,0,1"><source-footnote _nghost-ng-c1207402476="" class="ng-star-inserted"></source-footnote></span><span data-path-to-node="4,0,0,2">.</span></p>
+		<ul>
+			<li>
+				<strong>Efeitos exclusivamente tribut&aacute;rios:</strong> O &sect; 4&ordm; do art. 105 &eacute; taxativo: a inscri&ccedil;&atilde;o no CNPJ para pessoas f&iacute;sicas contribuintes produz efeitos <strong>exclusivamente em rela&ccedil;&atilde;o &agrave; legisla&ccedil;&atilde;o do IBS e da CBS</strong>. A pessoa f&iacute;sica n&atilde;o se converte em pessoa jur&iacute;dica para fins civis, trabalhistas ou societ&aacute;rios.</li>
+			<li>
+				<strong>Sujeitos obrigados:</strong> locadores habituais de im&oacute;veis, produtores rurais acima do limite de R$ 3,6 milh&otilde;es, transportadores aut&ocirc;nomos de carga (TAC) optantes pelo regime regular, nanoempreendedores optantes, plataformas digitais domiciliadas no exterior.</li>
+			<li>
+				<strong>Produ&ccedil;&atilde;o de efeitos:</strong> A obrigatoriedade de inscri&ccedil;&atilde;o produz efeitos a partir de <strong>1&ordm; de janeiro de 2027</strong> para pessoas f&iacute;sicas contribuintes (Decreto n&ordm; 13.075/2026).</li>
+		</ul>
+		<h3>
+			2.2. Condom&iacute;nios Edil&iacute;cios Contribuintes (Art. 25, I e &sect; 10, VI, &quot;a&quot;)</h3>
+		<p>
+			<span data-path-to-node="4,1,0,0">Embora sem fins lucrativos, condom&iacute;nios edil&iacute;cios tornam-se contribuintes e emissores de DF-e caso optem pelo regime regular ou caso as taxas condominiais representem menos de 80% de sua receita total (ex: arrecada&ccedil;&atilde;o elevada com aluguel de topo para antenas, fachadas ou espa&ccedil;os comerciais)</span><span data-path-to-node="4,1,0,1"><source-footnote _nghost-ng-c1207402476="" class="ng-star-inserted"></source-footnote></span><span data-path-to-node="4,1,0,2">.&nbsp;</span>A regra dos &quot;80% de taxas condominiais&quot; exige precis&atilde;o:</p>
+		<ul>
+			<li>
+				<strong>Regra geral:</strong> O condom&iacute;nio edil&iacute;cio &eacute; <strong>n&atilde;o contribuinte</strong> em rela&ccedil;&atilde;o &agrave;s taxas condominiais ordin&aacute;rias (rateio de despesas).</li>
+			<li>
+				<strong>Receitas acess&oacute;rias:</strong> Quando o condom&iacute;nio aufere receitas de loca&ccedil;&atilde;o de espa&ccedil;os comuns, antenas, fachadas ou espa&ccedil;os comerciais, essas opera&ccedil;&otilde;es <strong>s&atilde;o tributadas</strong>.</li>
+			<li>
+				<strong>Op&ccedil;&atilde;o facultativa:</strong> O condom&iacute;nio pode optar pelo regime regular, passando a se creditar do IBS/CBS pago em obras, reformas, elevadores e servi&ccedil;os de limpeza.</li>
+			<li>
+				<strong>Obriga&ccedil;&atilde;o cadastral:</strong> Mesmo n&atilde;o contribuinte, deve inscrever-se no CIU com indicativo da condi&ccedil;&atilde;o, sob pena de rejei&ccedil;&atilde;o de documentos fiscais recebidos de fornecedores.</li>
+		</ul>
+		<h3>
+			2.3. O &quot;Nanoempreendedor&quot; (Art. 25, IV, da LC 214/2025)</h3>
+		<p>
+			Figura criada para proteger a &quot;gig economy&quot; e trabalhadores de baix&iacute;ssima renda:</p>
+		<ul>
+			<li>
+				<strong>Defini&ccedil;&atilde;o:</strong> Pessoa f&iacute;sica com receita bruta anual inferior a <strong>50% do limite do MEI</strong> (atualmente R$ 40.500,00).</li>
+			<li>
+				<strong>Classifica&ccedil;&atilde;o:</strong> <strong>N&atilde;o contribuinte</strong> do IBS e da CBS.</li>
+			<li>
+				<strong>Op&ccedil;&atilde;o facultativa:</strong> Pode optar pelo regime regular, tornando-se contribuinte pleno com direito a cr&eacute;ditos.</li>
+			<li>
+				<strong>Impacto na cadeia:</strong> Adquirentes do regime regular <strong>n&atilde;o t&ecirc;m direito a cr&eacute;dito</strong> sobre aquisi&ccedil;&otilde;es de nanoempreendedores, salvo nas hip&oacute;teses de cr&eacute;dito presumido.</li>
+		</ul>
+		<h3>
+			2.4. Plataformas Digitais como Substitutas Tribut&aacute;rias (Art. 20 da LC 214/2025)</h3>
+		<p>
+			<span data-path-to-node="4,3,0,0">Marketplaces e aplicativos passam a ter responsabilidade solid&aacute;ria e assumem a obriga&ccedil;&atilde;o de emitir o documento fiscal eletr&ocirc;nico em nome do fornecedor ou prestador de servi&ccedil;o que vende pela plataforma, recolhendo o imposto na opera&ccedil;&atilde;o</span><span data-path-to-node="4,3,0,1"><source-footnote _nghost-ng-c1207402476="" class="ng-star-inserted"></source-footnote></span><span data-path-to-node="4,3,0,2">.&nbsp;</span>A inova&ccedil;&atilde;o &eacute; profunda e redefine a responsabilidade na economia digital:</p>
+		<ul>
+			<li>
+				<strong>Obriga&ccedil;&atilde;o de emiss&atilde;o:</strong> A plataforma digital pode, com anu&ecirc;ncia do fornecedor, emitir o DF-e em nome do fornecedor e recolher o IBS/CBS via split payment.</li>
+			<li>
+				<strong>Blindagem legal (Art. 20, &sect; 11):</strong> Se a plataforma emitir o DF-e no prazo de 30 dias e recolher o tributo, as <strong>multas por atraso recaem exclusivamente sobre o fornecedor</strong>, n&atilde;o sobre a plataforma.</li>
+			<li>
+				<strong>Responsabilidade solid&aacute;ria:</strong> A plataforma responde solidariamente quando o fornecedor <strong>n&atilde;o estiver inscrito no CIU</strong> (Art. 21 da Resolu&ccedil;&atilde;o CGIBS 6/2026).</li>
+			<li>
+				<strong>Plataformas no exterior:</strong> Devem inscrever-se no CIU para cumprir o Art. 23 da LC 214/2025, sob pena de reten&ccedil;&atilde;o do IBS/CBS na opera&ccedil;&atilde;o de c&acirc;mbio (Art. 21 do Decreto 12.955/2026).</li>
+		</ul>
+		<h2>
+			3. Rupturas Conceituais de Incid&ecirc;ncia e N&atilde;o Cumulatividade</h2>
+		<h3>
+			3.1. N&atilde;o Cumulatividade Plena &mdash; O Fim da Disputa sobre &quot;Insumos&quot; (Arts. 47 a 65)</h3>
+		<p>
+			A ruptura &eacute; estrutural e encerra d&eacute;cadas de lit&iacute;gios no CARF e no STJ:</p>
+		<ul>
+			<li>
+				<strong>Cr&eacute;dito financeiro amplo (Art. 47):</strong> Gera cr&eacute;dito toda e qualquer aquisi&ccedil;&atilde;o de bem ou servi&ccedil;o utilizada na atividade econ&ocirc;mica do contribuinte &mdash; energia, alugu&eacute;is, softwares, servi&ccedil;os de limpeza, marketing, consultoria, mobili&aacute;rio, alimenta&ccedil;&atilde;o fornecida no estabelecimento.</li>
+			<li>
+				<strong>Fim do CIAP:</strong> O burocr&aacute;tico cr&eacute;dito de ICMS/IPI sobre ativo permanente de 48 meses &eacute; substitu&iacute;do por regras de apropria&ccedil;&atilde;o vinculadas &agrave; deprecia&ccedil;&atilde;o (Art. 59 da LC 214/2025).</li>
+			<li>
+				<strong>Veda&ccedil;&atilde;o taxativa (Art. 62 da Resolu&ccedil;&atilde;o CGIBS 6/2026):</strong> Apenas bens e servi&ccedil;os de <strong>uso e consumo pessoal</strong> s&atilde;o vedados: joias, obras de arte, bebidas alco&oacute;licas, ve&iacute;culos de passeio, embarca&ccedil;&otilde;es, aeronaves particulares, despesas com turismo e hot&eacute;is em car&aacute;ter pessoal, planos de sa&uacute;de para s&oacute;cios sem extens&atilde;o ison&ocirc;mica aos empregados.</li>
+		</ul>
+		<h3>
+			3.2. Brindes, Bonifica&ccedil;&otilde;es e Descontos para S&oacute;cios e Parentes (Art. 5&ordm; da LC 214/2025)</h3>
+		<p>
+			A regra antielisiva &eacute; rigorosa:</p>
+		<ul>
+			<li>
+				<strong>Fato gerador presumido:</strong> O fornecimento gratuito ou a valor inferior ao de mercado de bens/servi&ccedil;os a s&oacute;cios, administradores, empregados e parentes at&eacute; o 3&ordm; grau &eacute; tributado normalmente por IBS e CBS.</li>
+			<li>
+				<strong>Base de c&aacute;lculo:</strong> Valor de mercado do bem ou servi&ccedil;o fornecido.</li>
+			<li>
+				<strong>Objetivo:</strong> Evitar que empresas camuflem remunera&ccedil;&atilde;o ou benef&iacute;cio pessoal como &quot;despesa operacional&quot; para gerar cr&eacute;dito indevido.</li>
+		</ul>
+		<h3>
+			3.3. Venda de Ativo Imobilizado Tributada (Art. 4&ordm;, &sect; 4&ordm;, da LC 214/2025)</h3>
+		<p>
+			Ruptura com a tradi&ccedil;&atilde;o do ICMS:</p>
+		<ul>
+			<li>
+				<strong>Regra geral:</strong> O IBS e a CBS incidem sobre <strong>qualquer opera&ccedil;&atilde;o com bem realizada pelo contribuinte</strong>, inclu&iacute;das as aliena&ccedil;&otilde;es de ativo n&atilde;o circulante (imobilizado) ou atividades n&atilde;o habituais.</li>
+			<li>
+				<strong>Exce&ccedil;&atilde;o (imunidade rec&iacute;proca):</strong> Autarquias federais (como conselhos profissionais) est&atilde;o protegidas pela imunidade do Art. 150, VI, &quot;a&quot;, da CF/88 em rela&ccedil;&atilde;o ao IBS (imposto), mas <strong>n&atilde;o em rela&ccedil;&atilde;o &agrave; CBS</strong> (contribui&ccedil;&atilde;o social).</li>
+			<li>
+				<strong>Impacto cont&aacute;bil:</strong> Empresas devem segregar contabilmente as vendas de ativo imobilizado e emitir DF-e espec&iacute;fico, com destaque de IBS/CBS.</li>
+		</ul>
+		<h3>
+			3.4. Imunidade Rec&iacute;proca &quot;Dividida&quot; ao Meio (Art. 150, VI, &quot;a&quot;, CF/88)</h3>
+		<p>
+			A distin&ccedil;&atilde;o t&eacute;cnica entre imposto e contribui&ccedil;&atilde;o &eacute; crucial:</p>
+		<ul>
+			<li>
+				<strong>IBS (imposto):</strong> Protegido pela imunidade rec&iacute;proca quando incide sobre patrim&ocirc;nio, renda ou servi&ccedil;os essenciais de autarquias federais.</li>
+			<li>
+				<strong>CBS (contribui&ccedil;&atilde;o):</strong> <strong>N&atilde;o alcan&ccedil;ada</strong> pela imunidade &mdash; incide normalmente sobre loca&ccedil;&otilde;es, aliena&ccedil;&otilde;es e receitas patrimoniais de autarquias.</li>
+			<li>
+				<strong>Regra de proporcionalidade (Art. 52 da LC 214/2025):</strong> Autarquias com receitas tributadas (CBS) e imunes (IBS) devem aplicar a regra de proporcionalidade para apropria&ccedil;&atilde;o de cr&eacute;ditos &mdash; anulando cr&eacute;ditos na propor&ccedil;&atilde;o das receitas imunes sobre o total.</li>
+		</ul>
+		<h3>
+			3.5. Mudan&ccedil;a do Fato Gerador: Da Origem para o Destino</h3>
+		<p>
+			A tributa&ccedil;&atilde;o no destino &eacute; o pilar do novo pacto federativo:</p>
+		<ul>
+			<li>
+				<strong>Fim da guerra fiscal:</strong> A receita do IBS migra do Estado/Munic&iacute;pio de origem para o de consumo final.</li>
+			<li>
+				<strong>Distribui&ccedil;&atilde;o di&aacute;ria:</strong> O CGIBS opera a reparti&ccedil;&atilde;o federativa em tempo real, com base no domic&iacute;lio do adquirente registrado no CIU.</li>
+			<li>
+				<strong>Regra do domic&iacute;lio principal (Art. 107 da Res CGIBS 6/2026):</strong> Para pessoas jur&iacute;dicas, o domic&iacute;lio principal &eacute; o <strong>local de cada estabelecimento para o qual sejam fornecidos bens ou servi&ccedil;os</strong> &mdash; n&atilde;o mais a sede administrativa.</li>
+		</ul>
+		<h2>
+			4. Rupturas Documentais e de Justi&ccedil;a Fiscal</h2>
+		<h3>
+			4.1. Ecossistema DF-e Unificado e Novos Modelos Espec&iacute;ficos</h3>
+		<p>
+			A padroniza&ccedil;&atilde;o nacional &eacute; um dos maiores avan&ccedil;os da reforma:</p>
+		<table border="1" cellpadding="8" cellspacing="0">
+			<thead>
+				<tr>
+					<th>
+						Documento</th>
+					<th>
+						Modelo</th>
+					<th>
+						Finalidade</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						NFS-e Nacional</td>
+					<td>
+						Padr&atilde;o CGNFS-e</td>
+					<td>
+						Substitui os milhares de leiautes municipais de NFS-e</td>
+				</tr>
+				<tr>
+					<td>
+						NF-e ABI</td>
+					<td>
+						Modelo 77</td>
+					<td>
+						Aliena&ccedil;&atilde;o de Bens Im&oacute;veis</td>
+				</tr>
+				<tr>
+					<td>
+						NFAg</td>
+					<td>
+						Modelo 75</td>
+					<td>
+						&Aacute;gua e Saneamento</td>
+				</tr>
+				<tr>
+					<td>
+						NFCom</td>
+					<td>
+						Modelo 62</td>
+					<td>
+						Comunica&ccedil;&atilde;o (substitui NF de servi&ccedil;os de comunica&ccedil;&atilde;o)</td>
+				</tr>
+				<tr>
+					<td>
+						NFGas</td>
+					<td>
+						Modelo 76</td>
+					<td>
+						G&aacute;s canalizado</td>
+				</tr>
+				<tr>
+					<td>
+						DeRE</td>
+					<td>
+						Declara&ccedil;&atilde;o</td>
+					<td>
+						Regimes Espec&iacute;ficos (financeiro, seguros, combust&iacute;veis)</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<strong>CIB (Cadastro Imobili&aacute;rio Brasileiro):</strong> O &quot;CPF dos im&oacute;veis&quot; ser&aacute; obrigat&oacute;rio em todos os documentos fiscais relacionados a bens im&oacute;veis (loca&ccedil;&atilde;o, aliena&ccedil;&atilde;o, obras), integrando cart&oacute;rios, prefeituras e fisco federal (Art. 385 da Res CGIBS 6/2026).</p>
+		<h3>
+			4.2. Nota Fiscal Obrigat&oacute;ria para Opera&ccedil;&otilde;es com Imposto Zero (Art. 112 da Res CGIBS 6/2026)</h3>
+		<p>
+			A regra visa alimentar o <strong>Ambiente de Dados Nacional (ADN)</strong> e fechar o ciclo da cadeia:</p>
+		<ul>
+			<li>
+				<strong>Obrigatoriedade:</strong> Emiss&atilde;o de DF-e mesmo para opera&ccedil;&otilde;es imunes (exporta&ccedil;&otilde;es, templos religiosos), isentas, com al&iacute;quota zero (cesta b&aacute;sica), suspensas ou n&atilde;o incidentes.</li>
+			<li>
+				<strong>Objetivo:</strong> Impedir que &quot;notas frias&quot; de empresas isentas sejam usadas para gerar cr&eacute;ditos indevidos por adquirentes.</li>
+			<li>
+				<strong>Cashback:</strong> Sem DF-e com CPF do consumidor final, <strong>n&atilde;o h&aacute; devolu&ccedil;&atilde;o personalizada</strong> de tributos.</li>
+		</ul>
+		<h3>
+			4.3. Nota Fiscal como Confiss&atilde;o Autom&aacute;tica de D&iacute;vida (Art. 112, &sect; 2&ordm;)</h3>
+		<p>
+			A inova&ccedil;&atilde;o elimina a necessidade de lan&ccedil;amento formal pelo fisco:</p>
+		<ul>
+			<li>
+				<strong>Confiss&atilde;o de d&iacute;vida:</strong> Os valores de IBS/CBS consignados no DF-e constituem <strong>confiss&atilde;o de d&iacute;vida do emitente</strong>, dispensando lan&ccedil;amento formal.</li>
+			<li>
+				<strong>Apura&ccedil;&atilde;o Assistida:</strong> O CGIBS e a RFB utilizam os DF-es transmitidos em tempo real para calcular e apresentar o saldo do imposto ao contribuinte &mdash; o fisco j&aacute; ter&aacute; o c&aacute;lculo pronto antes mesmo de o contribuinte abrir seu ERP.</li>
+			<li>
+				<strong>Responsabilidade do emitente (Art. 147):</strong> O emitente &eacute; integralmente respons&aacute;vel pela veracidade e exatid&atilde;o das informa&ccedil;&otilde;es &mdash; a concess&atilde;o de autoriza&ccedil;&atilde;o de uso pelo sistema autorizador <strong>n&atilde;o implica valida&ccedil;&atilde;o de m&eacute;rito</strong>.</li>
+		</ul>
+		<h3>
+			4.4. Cesta B&aacute;sica Nacional e Cashback Personalizado (Arts. 114 a 125)</h3>
+		<p>
+			A combina&ccedil;&atilde;o de al&iacute;quota zero com devolu&ccedil;&atilde;o direta &eacute; uma inova&ccedil;&atilde;o de justi&ccedil;a fiscal:</p>
+		<table border="1" cellpadding="8" cellspacing="0">
+			<thead>
+				<tr>
+					<th>
+						Benef&iacute;cio</th>
+					<th>
+						P&uacute;blico-Alvo</th>
+					<th>
+						Percentual de Devolu&ccedil;&atilde;o</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						Energia el&eacute;trica, g&aacute;s de cozinha, &aacute;gua e esgoto, telecomunica&ccedil;&otilde;es</td>
+					<td>
+						Fam&iacute;lias Cad&Uacute;nico</td>
+					<td>
+						<strong>100% da CBS + 100% do IBS</strong></td>
+				</tr>
+				<tr>
+					<td>
+						Alimentos da Cesta B&aacute;sica Nacional (Art. 125)</td>
+					<td>
+						Geral</td>
+					<td>
+						Al&iacute;quota zero (isen&ccedil;&atilde;o na fonte)</td>
+				</tr>
+				<tr>
+					<td>
+						Demais bens e servi&ccedil;os essenciais</td>
+					<td>
+						Fam&iacute;lias Cad&Uacute;nico</td>
+					<td>
+						Percentuais progressivos conforme renda</td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<strong>Exclus&atilde;o do Imposto Seletivo (Art. 502 do Decreto 12.955/2026):</strong> Bens e servi&ccedil;os sujeitos ao IS (cigarros, bebidas alco&oacute;licas, apostas) s&atilde;o <strong>expressamente exclu&iacute;dos</strong> do c&aacute;lculo do Cashback. O Estado n&atilde;o devolver&aacute; o &quot;imposto do pecado&quot;, preservando sua efic&aacute;cia extrafiscal independentemente da renda do consumidor.</p>
+		<p>
+			<strong>Mecanismo operacional:</strong> A devolu&ccedil;&atilde;o ocorre via CPF na nota, com cruzamento em tempo real entre o <em>resource_id</em> do Split Payment, o DF-e e o Cad&Uacute;nico. O CGIBS e a RFB implementar&atilde;o solu&ccedil;&otilde;es integradas para administra&ccedil;&atilde;o unificada (Art. 504 do Decreto 12.955/2026).</p>
+		<h2>
+			5. Matriz Consolidada de Impactos por Agente Econ&ocirc;mico</h2>
+		<table border="1" cellpadding="8" cellspacing="0">
+			<thead>
+				<tr>
+					<th>
+						Agente Econ&ocirc;mico</th>
+					<th>
+						Principais Impactos</th>
+					<th>
+						A&ccedil;&atilde;o de Governan&ccedil;a Imediata</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>Ind&uacute;strias e Importadoras</strong></td>
+					<td>
+						Cr&eacute;dito financeiro amplo; IS integra base do IVA; fim do CIAP.</td>
+					<td>
+						Revis&atilde;o do plano de contas; segrega&ccedil;&atilde;o uso pessoal vs. operacional.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Varejo e E-commerce (B2C)</strong></td>
+					<td>
+						Depend&ecirc;ncia do Procedimento Simplificado do Split Payment.</td>
+					<td>
+						Preparar ERPs para concilia&ccedil;&atilde;o de estornos D+3.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Prestadores de Servi&ccedil;os</strong></td>
+					<td>
+						Perda de mercado para &oacute;rg&atilde;os federais (IBS municipal zerado).</td>
+					<td>
+						Revisar contratos com Uni&atilde;o/Autarquias.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Condom&iacute;nios</strong></td>
+					<td>
+						Tributa&ccedil;&atilde;o sobre receitas acess&oacute;rias; op&ccedil;&atilde;o pelo regime regular.</td>
+					<td>
+						Avaliar com contabilidade a op&ccedil;&atilde;o facultativa.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Imobili&aacute;rias e Construtoras</strong></td>
+					<td>
+						Obriga&ccedil;&atilde;o de vincular im&oacute;veis ao CIB; NF-e ABI.</td>
+					<td>
+						Saneamento cadastral junto a Prefeituras e Cart&oacute;rios.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Plataformas Digitais</strong></td>
+					<td>
+						Emiss&atilde;o de DF-e em nome do fornecedor; substitui&ccedil;&atilde;o tribut&aacute;ria.</td>
+					<td>
+						Revisar contratos com sellers; integrar API do Split.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Conselhos Profissionais</strong></td>
+					<td>
+						Compras governamentais (IBS subnacional zerado); CBS sobre receitas patrimoniais.</td>
+					<td>
+						Parametrizar ERP para validar al&iacute;quota zero do IBS subnacional.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>Produtores Rurais</strong></td>
+					<td>
+						Limite de R$ 3,6 milh&otilde;es; cr&eacute;dito presumido ao adquirente.</td>
+					<td>
+						Monitorar regra de agrega&ccedil;&atilde;o de receitas societ&aacute;rias.</td>
+				</tr>
+			</tbody>
+		</table>
+		<h2>
+			6. Conclus&atilde;o e Diretrizes Estrat&eacute;gicas</h2>
+		<p>
+			A consolida&ccedil;&atilde;o apresentada pelo usu&aacute;rio captura com precis&atilde;o as 4 grandes rupturas da Reforma Tribut&aacute;ria do Consumo. A an&aacute;lise complementar demonstra que essas rupturas n&atilde;o s&atilde;o meramente te&oacute;ricas &mdash; elas est&atilde;o <strong>positivadas em dispositivos regulamentares espec&iacute;ficos</strong> (LC 214/2025, Decreto 12.955/2026, Resolu&ccedil;&atilde;o CGIBS 6/2026 e Ato Conjunto 2/2026) que exigem parametriza&ccedil;&atilde;o imediata de ERPs, revis&atilde;o de contratos e capacita&ccedil;&atilde;o de equipes.</p>
+		<p>
+			<strong>Recomenda&ccedil;&otilde;es Estrat&eacute;gicas Imediatas:</strong></p>
+		<ol>
+			<li>
+				<strong>Auditoria cadastral preventiva:</strong> Saneamento do CNPJ/CPF no Redesim, vincula&ccedil;&atilde;o de im&oacute;veis ao CIB, habilita&ccedil;&atilde;o do DTE (Domic&iacute;lio Tribut&aacute;rio Eletr&ocirc;nico).</li>
+			<li>
+				<strong>Revis&atilde;o de contratos de longo prazo:</strong> Incluir cl&aacute;usulas de adapta&ccedil;&atilde;o ao Split Payment, c&aacute;lculo &quot;por fora&quot; e regime de compras governamentais.</li>
+			<li>
+				<strong>Parametriza&ccedil;&atilde;o do ERP:</strong> Implementar rotinas autom&aacute;ticas de concilia&ccedil;&atilde;o banc&aacute;ria por <em>resource_id</em>, segrega&ccedil;&atilde;o de cr&eacute;ditos por natureza (operacional vs. pessoal) e valida&ccedil;&atilde;o de al&iacute;quotas subnacionais zeradas em compras governamentais.</li>
+			<li>
+				<strong>Capacita&ccedil;&atilde;o multidisciplinar:</strong> Treinamento integrado das equipes fiscal, cont&aacute;bil, financeira, jur&iacute;dica e de TI sobre os novos fluxos operacionais.</li>
+			<li>
+				<strong>Monitoramento normativo cont&iacute;nuo:</strong> Acompanhar atos conjuntos RFB/CGIBS, resolu&ccedil;&otilde;es do CGIBS e cronogramas de DF-e, mantendo trilha de auditoria das decis&otilde;es adotadas.</li>
+		</ol>
+		<p>
+			A Reforma Tribut&aacute;ria do Consumo n&atilde;o &eacute; apenas uma mudan&ccedil;a de al&iacute;quotas; &eacute; a <strong>digitaliza&ccedil;&atilde;o for&ccedil;ada e em tempo real de toda a economia brasileira</strong>. A sobreviv&ecirc;ncia das empresas e a mitiga&ccedil;&atilde;o de passivos contingentes a partir de 2027 depender&atilde;o da capacidade de seus departamentos fiscais e de TI de tratar a conformidade tribut&aacute;ria n&atilde;o como uma obriga&ccedil;&atilde;o burocr&aacute;tica, mas como a <strong>pr&oacute;pria infraestrutura de viabilidade de suas transa&ccedil;&otilde;es comerciais</strong>.</p>
+		<p>
+			<em>Base Legal e Normativa: Constitui&ccedil;&atilde;o Federal (EC n&ordm; 132/2023); Lei Complementar n&ordm; 214/2025 (Arts. 4&ordm;, 5&ordm;, 20 a 36, 47 a 65, 114 a 125, 439); Decreto Federal n&ordm; 12.955/2026 (Arts. 21, 28 a 36, 104 a 111, 147, 282, 502, 579); Resolu&ccedil;&atilde;o CGIBS n&ordm; 6/2026 (Arts. 25, 28 a 36, 47 a 65, 62, 105, 107, 112, 282, 385); Ato Conjunto RFB/CGIBS n&ordm; 2/2026; Decreto n&ordm; 13.075/2026.</em></p>
+
+
 </div>
 
-{% endblock titudos %}

@@ -1,0 +1,1141 @@
+{% extends 'configuracoes/desing/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System Editorial — Modelo de Apostila</title>
+<style>
+/* =========================================================
+GERAL2.CSS - Consolidated Stylesheet   
+DESIGN SYSTEM EDITORIAL
+Identidade: laranja, grafite, branco e cinzas neutros
+   ========================================================= */
+/* ==================================
+   Imports & Fonts
+================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,300,600');
+
+/* ==================================
+   Variables (:root)
+   ================================== */
+:root {
+  /* Cores */
+  --brand: #F58220;
+  --brand-dark: #D96B0B;
+  --brand-soft: #FFF2E6;
+  --ink: #292C2E;
+  --ink-soft: #454A4D;
+  --muted: #6B7276;
+  --paper: #FFFFFF;
+  --canvas: #F1F2F2;
+  --surface: #F7F7F6;
+  --surface-strong: #EAECEB;
+  --line: #D9DDDE;
+  --line-strong: #BCC2C4;
+  --info: #246A91;
+  --info-bg: #EDF6FB;
+  --success: #28734B;
+  --success-bg: #EDF7F0;
+  --warning: #946000;
+  --warning-bg: #FFF7E5;
+  --danger: #9B3939;
+  --danger-bg: #FCEFEF;
+
+  /* Tipografia */
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-heading: "Montserrat", "Poppins", Arial, Helvetica, sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+
+  /* Escala de espaçamento */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Leitura e acabamento */
+  --content-width: 920px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-page: 0 5px 24px rgba(25, 30, 32, .08);
+
+  /* Compatibilidade com os componentes compartilhados do sistema */
+  --text-color: var(--ink);
+  --text: var(--ink);
+  --text-secondary: var(--muted);
+  --primary-color: var(--brand);
+  --primary-hover: var(--brand-dark);
+  --success-color: var(--success);
+  --danger-color: var(--danger);
+  --warning-color: #E5B54E;
+  --border-color: var(--line);
+  --sidebar-bg: var(--ink);
+  --sidebar-width: 17rem;
+  --shadow-sm: 0 1px 3px rgba(25, 30, 32, .08);
+  --shadow-md: var(--shadow-page);
+  --shadow-lg: 0 12px 30px rgba(25, 30, 32, .16);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 16px/1.7 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+/* Container to simulate page margins */
+.container {
+  /* Margins: Superior/Esquerda: 3cm, Inferior/Direita: 2cm */
+  padding-top: 3cm;
+  padding-left: 3cm;
+  padding-bottom: 2cm;
+  padding-right: 2cm;
+
+  width: 100%;
+  max-width: 100%;
+  /* Ensure it doesn't overflow */
+  box-sizing: border-box;
+  /* Include padding in width calculation */
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+/* Navbar specific header styling */
+.navbar .header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  padding: 0.1rem 1rem;
+  /* Very reduced padding */
+}
+
+/* Reset H1 inside navbar to avoid huge margins */
+.navbar h1 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 1.25rem;
+  /* Make it fit the navbar */
+  line-height: 1;
+}
+/* Navbar Menu Items */
+.menu-item {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  /* Slimmer padding */
+  color: var(--text-color);
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-item:hover {
+  background-color: var(--brand-soft);
+  color: var(--brand-dark);
+  text-decoration: none;
+}
+
+.page {
+  width: min(var(--content-width), calc(100% - 40px));
+  margin: 36px auto;
+  padding: clamp(28px, 5vw, 68px);
+  background: var(--paper);
+  box-shadow: var(--shadow-page);
+}
+
+/* Cabeçalho e hierarquia editorial */
+.eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+h1, h2, h3, h4 {
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  break-after: avoid;
+}
+
+h1 {
+  margin: 0 0 var(--space-6);
+  padding: 0 0 var(--space-5);
+  border-bottom: 4px solid var(--brand);
+  color: var(--brand-dark);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  letter-spacing: -.035em;
+}
+
+h2 {
+  margin: var(--space-12) 0 var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid #F0C49F;
+  color: var(--brand-dark);
+  font-size: clamp(1.45rem, 2.7vw, 2rem);
+}
+
+h3 {
+  margin: var(--space-8) 0 var(--space-3);
+  color: var(--brand-dark);
+  font-size: 1.22rem;
+}
+
+h4 {
+  margin: var(--space-6) 0 var(--space-2);
+  color: var(--ink-soft);
+  font-size: 1.04rem;
+}
+
+p { margin: 0 0 var(--space-4); }
+
+.lead {
+  max-width: 75ch;
+  color: var(--ink-soft);
+  font-size: 1.12rem;
+  line-height: 1.75;
+}
+
+.small, .source-note, .caption {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+strong, b { font-weight: 700; }
+
+.text-brand { color: var(--brand-dark); }
+.text-muted { color: var(--muted); }
+
+/* Listas */
+ul, ol {
+  margin: var(--space-2) 0 var(--space-5);
+  padding-left: 1.5rem;
+}
+li { margin: 0 0 var(--space-2); }
+li::marker { color: var(--brand-dark); }
+
+/* Destaques: usar conforme a função editorial */
+.callout {
+  margin: var(--space-6) 0;
+  padding: var(--space-4) var(--space-5);
+  border-left: 4px solid var(--brand);
+  background: var(--surface-strong);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.callout > :last-child { margin-bottom: 0; }
+.callout-title {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: .96rem;
+  font-weight: 700;
+}
+.callout.info { border-left-color: var(--info); background: var(--info-bg); }
+.callout.success { border-left-color: var(--success); background: var(--success-bg); }
+.callout.warning { border-left-color: var(--warning); background: var(--warning-bg); }
+.callout.danger { border-left-color: var(--danger); background: var(--danger-bg); }
+
+blockquote {
+  margin: var(--space-6) 0;
+  padding: var(--space-3) var(--space-5);
+  border-left: 3px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-size: 1.04rem;
+  font-style: italic;
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+/* Definição / conceito */
+.definition {
+  margin: var(--space-5) 0;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.definition-term {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--brand-dark);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+/* Tabelas */
+.table-wrap {
+  width: 100%;
+  margin: var(--space-5) 0 var(--space-8);
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  font-size: .94rem;
+}
+caption {
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-strong);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+}
+th, td {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  background: #F0F1F0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: .88rem;
+}
+tbody th { background: #FAFAF9; }
+tbody tr:nth-child(even) td { background: #FCFCFB; }
+
+/* Cartões e quadros comparativos */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-5) 0 var(--space-7);
+}
+.card {
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--brand);
+  background: var(--paper);
+}
+.card h3 { margin: 0 0 var(--space-2); font-size: 1.08rem; }
+.card p:last-child { margin-bottom: 0; }
+
+/* Fluxo / sequência */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 var(--space-7);
+}
+.flow-step {
+  display: flex;
+  flex: 1 1 150px;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--brand);
+  background: var(--surface);
+  font-weight: 700;
+  text-align: center;
+}
+.flow-arrow {
+  align-self: center;
+  color: var(--brand-dark);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* Código, fórmulas e diagramas */
+pre, .code-block {
+  margin: var(--space-5) 0 var(--space-7);
+  padding: var(--space-5);
+  overflow-x: auto;
+  border: 1px solid #343A3D;
+  border-radius: var(--radius-sm);
+  background: #252A2D;
+  color: #F1F3F4;
+  font: .9rem/1.6 var(--font-mono);
+  white-space: pre;
+}
+pre code { color: inherit; font: inherit; }
+.textual-diagram {
+  background: #FFFFFF;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.textual-diagram code { color: var(--text); }
+.formula {
+  margin: var(--space-5) 0;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  font-family: var(--font-mono);
+  text-align: center;
+}
+
+/* Passos numerados e checklist */
+.steps {
+  margin: var(--space-5) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  min-height: 42px;
+  margin: 0 0 var(--space-3);
+  padding: 0 0 0 48px;
+  counter-increment: step;
+}
+.steps li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  content: counter(step);
+  font-weight: 700;
+}
+.checklist {
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.checklist p { margin-bottom: var(--space-2); }
+.checklist p:last-child { margin-bottom: 0; }
+.check { color: var(--success); font-weight: 700; }
+
+/* Separadores, notas e rodapé */
+hr {
+  margin: var(--space-8) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.source-note {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+.summary {
+  margin: var(--space-7) 0;
+  padding: var(--space-5);
+  border: 1px solid #F0C49F;
+  background: var(--brand-soft);
+}
+.summary > :last-child { margin-bottom: 0; }
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-12);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+/* Responsividade */
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .page {
+    width: 100%;
+    margin: 0;
+    padding: 28px 20px;
+    box-shadow: none;
+  }
+  h2 { margin-top: var(--space-10); }
+  .card-grid { grid-template-columns: 1fr; }
+  .flow-arrow { display: none; }
+  .page-footer { flex-direction: column; }
+}
+
+/* Impressão / exportação para PDF */
+@page { size: A4; margin: 18mm 17mm; }
+@media print {
+  html, body { background: #fff; }
+  body { color: #111; font-size: 10.5pt; line-height: 1.55; }
+  .page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  h1 { font-size: 25pt; }
+  h2 { margin-top: 28pt; font-size: 17pt; }
+  h3 { margin-top: 19pt; font-size: 12.5pt; }
+  p, li { orphans: 3; widows: 3; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  .callout, .definition, .card, .summary, .flow-step, pre {
+    break-inside: avoid;
+  }
+  table { font-size: 8.5pt; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  .table-wrap { overflow: visible; border: 0; }
+  th, td { padding: 6px 8px; }
+  a { color: inherit; text-decoration: none; }
+  .page-footer { margin-top: 28pt; }
+}
+
+/* Componentes de navegação e estrutura compartilhados */
+a {
+  color: var(--brand-dark);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.header,
+.footer {
+  padding: var(--space-3);
+  background: var(--paper);
+}
+.header {
+  text-align: left;
+}
+.navbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.navbar .header {
+  width: 100%;
+  flex-wrap: wrap;
+}
+.navbar .menu-item {
+  color: var(--ink);
+}
+.navbar .menu-item:hover {
+  color: var(--brand-dark);
+}
+.footer {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .88rem;
+  text-align: center;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -10px;
+}
+[class*="col-"] {
+  width: 100%;
+  padding: 10px;
+}
+
+@media (min-width: 600px) {
+  .col-s-1 { width: 8.333%; }
+  .col-s-2 { width: 16.666%; }
+  .col-s-3 { width: 25%; }
+  .col-s-4 { width: 33.333%; }
+  .col-s-5 { width: 41.666%; }
+  .col-s-6 { width: 50%; }
+  .col-s-7 { width: 58.333%; }
+  .col-s-8 { width: 66.666%; }
+  .col-s-9 { width: 75%; }
+  .col-s-10 { width: 83.333%; }
+  .col-s-11 { width: 91.666%; }
+  .col-s-12 { width: 100%; }
+
+  .menu.col-3,
+  .menu.col-s-3 {
+    width: 12.5%;
+    flex: 0 0 12.5%;
+  }
+  .col-6.col-s-9 {
+    width: 87.5%;
+    flex: 0 0 87.5%;
+  }
+}
+
+@media (min-width: 900px) {
+  .col-1 { width: 8.333%; }
+  .col-2 { width: 16.666%; }
+  .col-3 { width: 25%; }
+  .col-4 { width: 33.333%; }
+  .col-5 { width: 41.666%; }
+  .col-6 { width: 50%; }
+  .col-7 { width: 58.333%; }
+  .col-8 { width: 66.666%; }
+  .col-9 { width: 75%; }
+  .col-10 { width: 83.333%; }
+  .col-11 { width: 91.666%; }
+  .col-12 { width: 100%; }
+}
+
+.menu {
+  padding-right: var(--space-4);
+  color: var(--ink);
+  font-size: .95rem;
+}
+.menu ul,
+.sidebar-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu li {
+  margin-bottom: var(--space-1);
+}
+.menu a {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--ink-soft);
+}
+.menu a:hover {
+  border-left-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  text-decoration: none;
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--sidebar-bg);
+  box-shadow: var(--shadow-lg);
+  color: var(--paper);
+  transition: transform .3s ease-in-out;
+}
+.sidebar header {
+  padding: var(--space-4);
+  background: rgba(255, 255, 255, .05);
+  color: var(--paper);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+.sidebar-nav li {
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+.sidebar-nav a {
+  display: block;
+  padding: var(--space-4) var(--space-5);
+  color: #E5E7E8;
+  transition: background .2s ease, color .2s ease;
+}
+.sidebar-nav a:hover {
+  background: rgba(245, 130, 32, .16);
+  color: var(--paper);
+  text-decoration: none;
+}
+.sidebar-nav i {
+  width: 20px;
+  margin-right: 10px;
+  text-align: center;
+}
+.with-sidebar {
+  margin-left: var(--sidebar-width);
+}
+
+/* Botões */
+.btn,
+button,
+input[type="submit"],
+input[type="button"],
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--surface-strong);
+  color: var(--ink);
+  cursor: pointer;
+  font: 600 .95rem/1.5 var(--font-body);
+  text-align: center;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:hover,
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+}
+.btn:active,
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active,
+.button:active {
+  transform: translateY(0);
+}
+.btn-primary,
+.btn-new {
+  background: var(--brand);
+  color: var(--paper);
+}
+.btn-primary:hover,
+.btn-new:hover {
+  background: var(--brand-dark);
+  color: var(--paper);
+}
+.btn-success,
+.btn-save {
+  background: var(--success);
+  color: var(--paper);
+}
+.btn-danger,
+.btn-delete {
+  background: var(--danger);
+  color: var(--paper);
+}
+.btn-warning,
+.btn-cancel,
+.btn-voltar {
+  background: var(--warning-color);
+  color: var(--ink);
+}
+.btn-table {
+  padding: 6px 12px;
+  font-size: .85rem;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+/* Formulários */
+.form-container,
+.crud-form {
+  max-width: 100%;
+}
+.form-group {
+  margin-bottom: var(--space-5);
+}
+label,
+.form-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--ink);
+  font-weight: 600;
+}
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea,
+.form-control,
+.form-input {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--brand);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(245, 130, 32, .16);
+}
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--brand);
+}
+fieldset {
+  margin-bottom: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+legend {
+  padding: 0 var(--space-2);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.errorlist {
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid #E8BDBD;
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  color: var(--danger);
+  list-style: none;
+}
+.errorlist li { margin-bottom: var(--space-1); }
+.form-input:invalid { border-color: var(--danger); }
+.form-error,
+.error-message {
+  margin-top: var(--space-1);
+  color: var(--danger);
+  font-size: .88rem;
+}
+
+/* Tabelas, utilitários e ícones */
+.table-responsive {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-4); }
+.mt-4 { margin-top: var(--space-6); }
+.mb-3 { margin-bottom: var(--space-4); }
+.fa,
+.fas,
+.far {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Capa e componentes da calculadora de IRRF */
+.capa-monografia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 25cm;
+  text-align: center;
+}
+.instituicao,
+.autor,
+.titulo-trabalho,
+.local-data {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+}
+.instituicao {
+  margin: 0 0 var(--space-12);
+  font-weight: 700;
+}
+.autor { margin-bottom: auto; }
+.titulo-trabalho {
+  margin: auto 0;
+  color: var(--brand-dark);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+.subtitulo {
+  display: block;
+  font-weight: 400;
+}
+.local-data {
+  margin-top: auto;
+}
+.local-data div:last-child {
+  margin-top: var(--space-2);
+}
+.section-title {
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--brand);
+  color: var(--brand-dark);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.subsection-title {
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--ink);
+  font-weight: 700;
+}
+.result-row,
+.deduction-item,
+.reduction-item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--surface-strong);
+}
+.final-result {
+  margin-top: var(--space-8);
+  padding: var(--space-6);
+  border: 2px solid var(--brand);
+  border-radius: var(--radius-md);
+  background: var(--brand-soft);
+  text-align: center;
+}
+.final-result-value {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--brand-dark);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+  .with-sidebar { margin-left: 0; }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: 95%;
+    padding: 1.5rem;
+  }
+  .menu.col-3,
+  .menu.col-s-3,
+  .col-6.col-s-9 {
+    width: 100%;
+    flex: 0 0 100%;
+  }
+  .form-actions { flex-direction: column; }
+  .btn,
+  .button,
+  input[type="submit"],
+  input[type="button"] {
+    max-width: 100%;
+  }
+  .result-row,
+  .deduction-item,
+  .reduction-item {
+    flex-wrap: wrap;
+  }
+  .capa-monografia { min-height: 100vh; }
+}
+
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <p class="eyebrow">Design system editorial · biblioteca de componentes</p>
+    <h1>Título principal da publicação</h1>
+    <p class="lead">Texto introdutório ou apresentação geral do capítulo. Este espaço demonstra a aparência de um parágrafo de abertura, sem utilizar conteúdo temático específico.</p>
+  </header>
+
+  <section>
+    <h2>1. Hierarquia de títulos</h2>
+    <p>Os níveis de título organizam visualmente o conteúdo e estabelecem uma sequência clara de leitura. A aparência é controlada pelo CSS, enquanto a marcação HTML preserva a hierarquia semântica.</p>
+    <h3>1.1 Título de seção</h3>
+    <p>Exemplo de texto associado a uma seção secundária. O espaçamento e a tipografia mantêm a distinção entre os níveis.</p>
+    <h4>1.1.1 Título de subseção</h4>
+    <p>Exemplo de texto associado a uma subdivisão de menor nível.</p>
+  </section>
+
+  <section>
+    <h2>2. Elementos de texto</h2>
+    <p class="lead">Parágrafo de abertura ou chamada editorial. Pode ser utilizado no início de capítulos ou seções.</p>
+    <p>Este é um parágrafo comum, destinado ao desenvolvimento do conteúdo. O <strong>negrito</strong> pode destacar palavras ou trechos importantes. Também é possível aplicar <span class="text-brand">ênfase na cor institucional</span>, com moderação.</p>
+    <blockquote>
+      <p>Espaço destinado a citações, transcrições ou trechos que mereçam uma apresentação visual diferenciada.</p>
+    </blockquote>
+    <p class="source-note">Nota de rodapé, referência, observação editorial ou indicação de fonte.</p>
+  </section>
+
+  <section>
+    <h2>3. Componentes de destaque</h2>
+    <div class="callout">
+      <span class="callout-title">DESTAQUE PRINCIPAL</span>
+      <p>Componente para chamar a atenção para uma informação importante ou uma mensagem que deve se sobressair no texto.</p>
+    </div>
+    <div class="callout info">
+      <span class="callout-title">INFORMAÇÃO</span>
+      <p>Componente para observações complementares, explicações auxiliares ou informações de apoio.</p>
+    </div>
+    <div class="callout warning">
+      <span class="callout-title">ATENÇÃO</span>
+      <p>Componente para alertas, cuidados, ressalvas ou pontos que exigem atenção especial.</p>
+    </div>
+    <div class="callout success">
+      <span class="callout-title">EXEMPLO</span>
+      <p>Componente para exemplos, demonstrações, aplicações ou situações ilustrativas.</p>
+    </div>
+    <div class="callout danger">
+      <span class="callout-title">RESTRIÇÃO</span>
+      <p>Componente para limitações, proibições, erros ou situações que representem risco.</p>
+    </div>
+    <div class="definition">
+      <span class="definition-term">Termo ou conceito</span>
+      <p>Espaço para apresentar uma definição, explicação breve ou descrição de um elemento.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Listas e procedimentos</h2>
+    <h3>4.1 Lista não ordenada</h3>
+    <ul>
+      <li>Primeiro item da lista;</li>
+      <li>Segundo item da lista;</li>
+      <li>Terceiro item da lista.</li>
+    </ul>
+    <h3>4.2 Lista ordenada</h3>
+    <ol>
+      <li>Primeira etapa ou instrução;</li>
+      <li>Segunda etapa ou instrução;</li>
+      <li>Terceira etapa ou instrução.</li>
+    </ol>
+    <h3>4.3 Procedimento em etapas</h3>
+    <ol class="steps">
+      <li><strong>Etapa inicial:</strong> descrição breve da primeira ação.</li>
+      <li><strong>Etapa intermediária:</strong> descrição breve da ação seguinte.</li>
+      <li><strong>Etapa final:</strong> descrição breve da conclusão do procedimento.</li>
+    </ol>
+    <div class="checklist">
+      <p><strong>Lista de verificação</strong></p>
+      <p><span class="check">✓</span> Primeiro item concluído</p>
+      <p><span class="check">✓</span> Segundo item concluído</p>
+      <p><span class="check">○</span> Terceiro item pendente</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Tabelas</h2>
+    <p>Modelo de tabela com cabeçalho, linhas alternadas e legenda. Em telas menores, o contêiner permite rolagem horizontal.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Título ou legenda da tabela</caption>
+        <thead>
+          <tr><th scope="col">Coluna 1</th><th scope="col">Coluna 2</th><th scope="col">Coluna 3</th><th scope="col">Coluna 4</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Linha 1</th><td>Conteúdo de exemplo</td><td>Conteúdo de exemplo</td><td>Conteúdo de exemplo</td></tr>
+          <tr><th scope="row">Linha 2</th><td>Conteúdo de exemplo</td><td>Conteúdo de exemplo</td><td>Conteúdo de exemplo</td></tr>
+          <tr><th scope="row">Linha 3</th><td>Conteúdo de exemplo</td><td>Conteúdo de exemplo</td><td>Conteúdo de exemplo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>5.1 Tabela de duas colunas</h3>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">Campo ou característica</th><td>Descrição ou conteúdo correspondente.</td></tr>
+          <tr><th scope="row">Campo ou característica</th><td>Descrição ou conteúdo correspondente.</td></tr>
+          <tr><th scope="row">Campo ou característica</th><td>Descrição ou conteúdo correspondente.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Quadros e cartões</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3>Cartão 1</h3>
+        <p>Componente para apresentar uma informação independente, um resumo ou um item de comparação.</p>
+      </article>
+      <article class="card">
+        <h3>Cartão 2</h3>
+        <p>Segundo cartão para compor uma apresentação em duas colunas ou uma sequência de elementos.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. Fluxogramas e diagramas</h2>
+    <h3>7.1 Fluxo horizontal</h3>
+    <div class="flow" aria-label="Exemplo de fluxo com quatro etapas">
+      <div class="flow-step">Etapa 1</div>
+      <div class="flow-arrow" aria-hidden="true">›</div>
+      <div class="flow-step">Etapa 2</div>
+      <div class="flow-arrow" aria-hidden="true">›</div>
+      <div class="flow-step">Etapa 3</div>
+      <div class="flow-arrow" aria-hidden="true">›</div>
+      <div class="flow-step">Etapa 4</div>
+    </div>
+    <h3>7.2 Diagrama textual</h3>
+    <pre class="textual-diagram"><code>ELEMENTO PRINCIPAL
+   │
+   ├── Elemento secundário A
+   │      └── Detalhamento
+   │
+   ├── Elemento secundário B
+   │      └── Detalhamento
+   │
+   └── Elemento secundário C</code></pre>
+    <h3>7.3 Fórmula ou expressão</h3>
+    <div class="formula">Expressão = Elemento A + Elemento B − Elemento C</div>
+  </section>
+
+  <section>
+    <h2>8. Sínteses e encerramentos</h2>
+    <div class="summary">
+      <span class="callout-title">SÍNTESE</span>
+      <p>Quadro destinado a reunir os pontos centrais de uma seção, apresentar uma conclusão ou facilitar a revisão do conteúdo.</p>
+    </div>
+    <hr>
+    <p class="source-note">Espaço destinado a referências bibliográficas, fontes consultadas, observações editoriais ou notas complementares.</p>
+  </section>
+
+  <footer class="page-footer">
+    <span>Design System Editorial</span>
+    <span>Modelo de página · Biblioteca de componentes</span>
+  </footer>
+</main>
+</body>
+</html>
+
+{% endblock titudos %}

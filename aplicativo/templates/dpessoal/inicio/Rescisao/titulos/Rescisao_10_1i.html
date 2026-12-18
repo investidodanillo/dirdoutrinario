@@ -1,0 +1,140 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'dpessoal/inicio/Rescisao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMPÊNDIO MULTIDISCIPLINAR: RESCISÃO ANTECIPADA DE CONTRATO DE EXPERIÊNCIA</title>
+</head>
+<body>
+
+<h1>Compêndio Multidisciplinar: Rescisão Antecipada do Contrato de Experiência</h1>
+<p><em>Análise Doutrinária, Jurídica, Contábil (CPC 25/33), Operacional (eSocial v. S-1.3) e de Gestão (Cenário 2025/2026)</em></p>
+
+<p>Prezado usuário, o texto base fornecido apresenta uma síntese correta, porém superficial, da rescisão antecipada do contrato de experiência. Como entidade técnica multidisciplinar, elevo este material, transformando-o em uma <strong>especificação técnica e estratégica avançada</strong>. Abordarei as nuances da cláusula assecuratória, o tratamento tributário específico da indenização do Art. 479 da CLT, a parametrização exata no eSocial e as travas de segurança que o seu ERP SaaS deve possuir para evitar passivos trabalhistas.</p>
+
+<hr>
+
+<h2>1. Fundamentação Jurídica e Doutrinária: A Natureza do Contrato</h2>
+
+<p>O contrato de experiência é uma espécie de <strong>contrato de trabalho a prazo determinado</strong>, regido pelo Art. 443, § 2º, alínea "c", da CLT. Sua finalidade é permitir a avaliação recíproca das partes. A lei estabelece um limite máximo de <strong>90 dias</strong>, permitida uma única prorrogação, desde que a soma dos períodos não ultrapasse esse limite (Art. 445, parágrafo único, da CLT).</p>
+
+<p><strong>O Divisor de Águas: A Cláusula Assecuratória (Art. 481, CLT)</strong><br>
+A doutrina e a jurisprudência do TST fazem uma distinção crucial que o seu ERP deve considerar:</p>
+<ul>
+    <li><strong>Sem Cláusula Assecuratória:</strong> Aplicam-se estritamente os Arts. 479 (iniciativa do empregador) e 480 (iniciativa do empregado) da CLT. Não há aviso prévio.</li>
+    <li><strong>Com Cláusula Assecuratória:</strong> As partes reservam-se o direito de rescindir o contrato a qualquer tempo. Neste caso, aplicam-se as regras do aviso prévio (Art. 487 da CLT), e a indenização do Art. 479/480 pode ser discutida, embora a prática majoritária entenda que o aviso prévio substitui a indenização de metade dos dias restantes.</li>
+</ul>
+
+<hr>
+
+<h2>2. Rescisão Antecipada por Iniciativa do Empregador (Art. 479 da CLT)</h2>
+
+<p>Quando o empregador rompe o contrato antes do prazo estipulado, sem justa causa, ele deve pagar ao empregado uma <strong>indenização compensatória</strong> equivalente à metade da remuneração a que teria direito até o término do contrato.</p>
+
+<h3>2.1 Natureza Jurídica e Incidências Tributárias</h3>
+<p>Esta é uma área de frequente erro contábil e fiscal. A indenização do Art. 479 da CLT possui <strong>natureza estritamente indenizatória</strong>.</p>
+<ul>
+    <li><strong>INSS e IRRF:</strong> Não incidem sobre o valor da indenização de 50% dos dias restantes.</li>
+    <li><strong>FGTS:</strong> Não incide sobre a indenização. Contudo, o empregador deve recolher o FGTS (8%) sobre o <em>saldo de salário, férias e 13º proporcionais</em> pagos na rescisão, e depositar a <strong>multa rescisória de 40%</strong> sobre o saldo total da conta vinculada do trabalhador (incluindo os depósitos feitos durante o contrato).</li>
+</ul>
+
+<h3>2.2 Operacionalização no eSocial (v. S-1.3)</h3>
+<ul>
+    <li><strong>Evento S-2299 (Desligamento):</strong> O campo <code>motDeslig</code> deve ser preenchido obrigatoriamente com o código <strong>03</strong> (Rescisão antecipada do contrato a termo por iniciativa do empregador), conforme a Tabela 19 do Anexo I do eSocial.</li>
+    <li><strong>Rubricas:</strong> A indenização deve ser cadastrada na Tabela 03 com natureza que indique não incidência de INSS e FGTS (ex: código de natureza indenizatória específica para rescisão de contrato a termo), enquanto as verbas salariais (saldo, férias, 13º) usam as naturezas padrão com incidência.</li>
+</ul>
+
+<hr>
+
+<h2>3. Rescisão Antecipada por Iniciativa do Empregado (Art. 480 da CLT)</h2>
+
+<p>Se o empregado pede demissão antes do prazo, a lei o obriga a indenizar o empregador pelos prejuízos resultantes, <strong>limitada essa indenização àquela a que o empregado teria direito em idênticas condições</strong> (ou seja, no máximo, 50% dos dias restantes, por analogia ao Art. 479).</p>
+
+<h3>3.1 O Ônus da Prova e a Prática Trabalhista</h3>
+<p>A doutrina é uníssona: <strong>cabe ao empregador o ônus de comprovar o prejuízo financeiro efetivo</strong> (ex: custo de um treinamento específico e perdido, ou prejuízo direto em um projeto). A simples alegação de "quebra de expectativa" não é aceita pela Justiça do Trabalho.</p>
+
+<h3>3.2 Trava de Compliance no ERP SaaS</h3>
+<p>O sistema <strong>não deve permitir o desconto automático</strong> dessa indenização no holerite rescisório sem uma autorização expressa e por escrito do empregado, ou sem que o contador insira uma justificativa documental anexada. Descontos não autorizados configuram retenção indevida de salário (Art. 462 da CLT), gerando passivo certo e devolução em dobro.</p>
+<ul>
+    <li><strong>Evento S-2299:</strong> Motivo de desligamento <strong>04</strong> (Rescisão antecipada do contrato a termo por iniciativa do empregado).</li>
+</ul>
+
+<hr>
+
+<h2>4. Detalhamento das Verbas Rescisórias e a Indenização Adicional (Data-Base)</h2>
+
+<p>Além das verbas padrão, o seu texto base menciona corretamente a Indenização Adicional. O ERP deve tratar isso como uma regra de negócio crítica.</p>
+
+<h3>4.1 A Regra da Data-Base (Lei 7.238/1984)</h3>
+<p>Se a rescisão (por iniciativa do empregador) ocorrer nos <strong>30 dias que antecedem a data-base</strong> da categoria profissional, o empregado tem direito a uma indenização adicional equivalente a <strong>um mês de salário</strong>. 
+<ul>
+    <li><strong>Natureza:</strong> Indenizatória (não incide INSS, FGTS ou IRRF).</li>
+    <li><strong>Requisito do ERP:</strong> O sistema deve ter cadastrada a "Data-Base" da categoria do empregado. Ao processar uma rescisão (motivo 03), o motor deve calcular: <em>Data da Rescisão + 30 dias >= Data-Base?</em> Se sim, incluir automaticamente a rubrica de Indenização Adicional.</li>
+</ul>
+</p>
+
+<h3>4.2 Seguro-Desemprego</h3>
+<p>Conforme a Lei 7.998/1990, o trabalhador em contrato a prazo determinado (incluindo experiência) <strong>não tem direito</strong> ao seguro-desemprego, salvo em casos muito específicos de falência ou morte do empregador (motivos 14 ou 27 da Tabela 19 do eSocial). O ERP deve bloquear a emissão de requerimento de seguro-desemprego para os motivos 03 e 04.</p>
+
+<hr>
+
+<h2>5. Impacto Contábil (CPC 25 e CPC 33)</h2>
+
+<p>Para o Contador Sênior, a rescisão antecipada de contrato de experiência exige lançamentos precisos:</p>
+<ul>
+    <li><strong>Despesa Imediata:</strong> A indenização do Art. 479 (50% dos dias restantes) deve ser lançada diretamente como despesa no resultado do período (DRE), na conta de "Despesas com Rescisões Contratuais", pois não se trata de um benefício de longo prazo a ser provisionado.</li>
+    <li><strong>Baixa de Provisões:</strong> As provisões de Férias e 13º Salário constituídas durante os dias trabalhados devem ser estornadas da conta de Passivo Circulante e confrontadas com o pagamento efetivo.</li>
+    <li><strong>FGTS:</strong> A multa de 40% (se motivo 03) é uma despesa financeira/operacional que deve ser provisionada no momento da comunicação da rescisão.</li>
+</ul>
+
+<hr>
+
+<h2>6. Prazo para Pagamento e a Multa do Art. 477 da CLT</h2>
+
+<p>A Reforma Trabalhista (Lei 13.467/2017) unificou o prazo. O pagamento das verbas rescisórias e a entrega dos documentos para o saque do FGTS e Seguro-Desemprego (se aplicável) devem ocorrer em até <strong>10 (dez) dias corridos</strong> contados do término do contrato (Art. 477, § 6º, da CLT).</p>
+<p><strong>Sanção:</strong> O descumprimento sujeita o empregador ao pagamento de multa a favor do empregado, no valor de <strong>um salário nominal</strong> do empregado (Art. 477, § 8º). O ERP deve calcular e alertar sobre essa multa se a data de pagamento registrada no evento S-1210 for superior ao 10º dia corrido.</p>
+
+<hr>
+
+<h2>7. Checklist de Validação para o Motor do ERP SaaS</h2>
+
+<p>Para que o seu sistema ofereça um diferencial competitivo e blindagem jurídica aos escritórios de contabilidade, o módulo de Rescisão deve incluir as seguintes travas automáticas para contratos de experiência:</p>
+
+<ol>
+    <li><strong>Validador de Prazo:</strong> Impedir que a soma da data de admissão + prorrogação ultrapasse 90 dias. Se o empregado continuar trabalhando após o 90º dia sem novo contrato, o sistema deve alertar que o contrato se converteu automaticamente em <strong>prazo indeterminado</strong> (Súmula 188 do TST), alterando as regras de rescisão.</li>
+    <li><strong>Cálculo Automático da Indenização (Motivo 03):</strong> O sistema deve calcular: <em>(Salário Diário) x (Dias restantes para o 90º dia) x 0,5</em>. Esta rubrica deve ser marcada automaticamente como "Não Incide INSS/FGTS/IRRF" na Tabela 03.</li>
+    <li><strong>Bloqueio de Desconto Indevido (Motivo 04):</strong> Se o motivo for 04, o sistema não deve deduzir a indenização do empregado automaticamente. Deve haver um campo de "Autorização de Desconto" com upload de documento, ou o valor deve ser lançado como "A Deduzir Judicialmente".</li>
+    <li><strong>Gatilho da Data-Base:</strong> Verificar automaticamente a incidência da indenização adicional da Lei 7.238/84 com base no calendário da categoria.</li>
+    <li><strong>Geração de Guias:</strong> Assegurar que o evento S-2299 (motivo 03 ou 04) dispare a necessidade de guia de FGTS Rescisório (com ou sem multa de 40%, conforme o caso) e a baixa correta no eSocial.</li>
+</ol>
+
+<hr>
+
+<h2>8. Considerações Finais</h2>
+
+<p>A rescisão antecipada do contrato de experiência é um dos eventos de maior litigiosidade em razão de erros de cálculo da indenização e de descontos ilegais por parte do empregador. Ao incorporar a distinção doutrinária da cláusula assecuratória, a correta natureza tributária da indenização do Art. 479 e as travas de compliance do Art. 480, o seu ERP SaaS deixará de ser uma simples calculadora e se tornará uma ferramenta essencial de governança e mitigação de riscos para os escritórios de contabilidade.</p>
+
+<p>Estou à disposição para detalhar a modelagem do banco de dados para o cálculo dos dias restantes ou a parametrização das rubricas específicas da Tabela 03 do eSocial para este tipo de rescisão.</p>
+
+</body>
+</html>
+</div>
+
+{% endblock titudos %}

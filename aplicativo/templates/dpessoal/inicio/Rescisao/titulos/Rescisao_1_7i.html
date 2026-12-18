@@ -1,0 +1,90 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'dpessoal/inicio/Rescisao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+
+
+<h1>Correção Técnica e Atualização Normativa: O Termo de Homologação de Rescisão do Contrato de Trabalho (THRCT)</h1>
+<p><em>Análise Doutrinária, Jurídica, Operacional (eSocial v. S-1.3) e de Arquitetura de ERP SaaS (Cenário 2025/2026)</em></p>
+
+<p>Prezado usuário, a afirmação apresentada reflete a legislação trabalhista <strong>anterior à Reforma Trabalhista de 2017</strong> e, portanto, está <strong>atualizada de forma incorreta</strong> para o cenário jurídico e operacional vigente em 2025/2026.</p>
+
+<p>Como entidade técnica multidisciplinar, é meu dever corrigir essa premissa imediatamente para evitar que regras de negócio obsoletas sejam codificadas no seu ERP SaaS, o que geraria gargalos operacionais e insegurança jurídica para os escritórios de contabilidade.</p>
+
+<hr>
+
+<h2>1. A Mudança Legal: O Fim da Homologação Obrigatória (Lei 13.467/2017)</h2>
+
+<p>A Lei nº 13.467/2017 (Reforma Trabalhista) alterou profundamente o <strong>Art. 477 da CLT</strong>, <strong>revogando expressamente a obrigatoriedade</strong> da assistência sindical ou do Ministério do Trabalho para a validade da rescisão contratual, <strong>independentemente do tempo de serviço do empregado</strong>.</p>
+
+<ul>
+    <li><strong>Antes de 2017:</strong> Empregados com mais de 1 ano de serviço <em>exigiam</em> a homologação no sindicato ou no MTE para que a quitação fosse válida.</li>
+    <li><strong>Após 2017 (Vigente):</strong> A quitação das parcelas constantes no instrumento de rescisão é válida com a <strong>comprovação de entrega do pagamento</strong> e a <strong>assinatura do empregado</strong> (ou validação digital equivalente), seja qual for o tempo de serviço.</li>
+</ul>
+
+<hr>
+
+<h2>2. O Documento Oficial Atual: O TRCT</h2>
+
+<p>O documento oficial, suficiente e obrigatório para formalizar o fim da relação de emprego e comprovar a quitação das verbas é o <strong>TRCT (Termo de Rescisão do Contrato de Trabalho)</strong>.</p>
+
+<p>Conforme o <strong>Art. 477, § 2º, da CLT</strong>, o TRCT deve especificar a natureza de cada parcela paga e o respectivo valor. A assinatura do empregador e do empregado neste documento (ou sua validação por meio digital seguro) é o que gera a eficácia liberatória da quitação perante a Justiça do Trabalho.</p>
+
+<hr>
+
+<h2>3. O Status Atual do THRCT: Facultativo e Residual</h2>
+
+<p>O THRCT <strong>não deixou de existir</strong>, mas tornou-se um ato <strong>facultativo</strong>. Ele só será emitido se:</p>
+<ol>
+    <li>Houver previsão expressa em Convenção ou Acordo Coletivo de Trabalho (CCT/ACT) da categoria, <em>estabelecendo a facultatividade</em>;</li>
+    <li>O empregado ou o empregador <em>desejar voluntariamente</em> essa assistência.</li>
+</ol>
+
+<p><strong>Atenção:</strong> Muitos sindicatos cobram taxas (emolumentos) pela emissão do THRCT. Como a homologação não é mais obrigatória por lei, o empregador não pode ser compelido a pagar essa taxa, salvo se a CCT da categoria estabelecer essa obrigação de forma válida (o que é alvo de frequentes debates judiciais, mas a regra geral é a facultatividade).</p>
+
+<hr>
+
+<h2>4. Impacto no eSocial (v. S-1.3, NT 06.2026)</h2>
+
+<p>Consultando os leiautes do eSocial fornecidos, o evento <strong>S-2299 (Desligamento)</strong> <strong>não possui</strong> nenhum campo obrigatório relacionado à "Data da Homologação Sindical" ou ao THRCT.</p>
+
+<p>A "verdade" oficial para o governo é o grupo <code>verbasResc</code> (Verbas Rescisórias) transmitido no XML do S-2299, que deve espelhar exatamente os valores discriminados no TRCT assinado pelas partes. A ausência de THRCT não gera nenhuma rejeição ou inconsistência no eSocial ou na DCTFWeb.</p>
+
+<hr>
+
+<h2>5. Requisitos de Arquitetura para o Módulo de Rescisão do ERP SaaS</h2>
+
+<p>Para garantir que seu software esteja alinhado à realidade de 2025/2026 e não replique vícios de sistemas legados, o módulo de rescisão deve seguir estas diretrizes:</p>
+
+<ol>
+    <li><strong>TRCT como Documento Primário:</strong> O sistema deve tratar a geração, assinatura (digital ou portal) e arquivamento do TRCT como a etapa <strong>obrigatória e suficiente</strong> para o fechamento do processo de rescisão.</li>
+    <li><strong>THRCT como Campo Opcional:</strong> O sistema pode ter um campo "Homologação Sindical Realizada (Sim/Não)" e um campo para upload do THRCT, mas <strong>nunca</strong> deve bloquear o processamento do S-2299, a geração da guia do FGTS Digital ou o fechamento da folha se esse campo estiver vazio.</li>
+    <li><strong>Alerta de CCT:</strong> O ERP pode ler as cláusulas da Convenção Coletiva cadastrada. Se houver menção à homologação, o sistema pode exibir um <em>tooltip</em> informativo: "A CCT prevê assistência facultativa. Verifique com o cliente se deseja agendar.", sem impor travas sistêmicas.</li>
+    <li><strong>Foco no Prazo de 10 Dias:</strong> O sistema deve direcionar toda a atenção do usuário para o cumprimento do prazo de 10 dias corridos (Art. 477, § 6º, CLT) para pagamento e entrega do TRCT, que é a verdadeira fonte de multas (Art. 477, § 8º) no cenário pós-reforma.</li>
+</ol>
+
+<hr>
+
+<h2>6. Considerações Finais</h2>
+
+<p>A afirmação de que o THRCT é o documento emitido para comprovar o pagamento em contratos com mais de um ano é um <strong>mito jurídico superado</strong>. Manter essa lógica em um software atual gera ineficiência, custos desnecessários com sindicatos e uma falsa sensação de segurança, desviando o foco do que realmente importa hoje: a exatidão dos cálculos, a integridade da assinatura do TRCT e a sincronia perfeita com o evento S-2299 do eSocial.</p>
+
+<p>Seu ERP SaaS deve ser um vetor de modernização, consolidando o TRCT (com validação digital robusta) como a prova definitiva de quitação, em total conformidade com a CLT pós-2017 e os leiautes vigentes do eSocial.</p>
+
+
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,114 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'dpessoal/inicio/Rescisao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+<h1>Compêndio Multidisciplinar: Documentação Rescisória e Compliance</h1>
+<p><em>Análise Doutrinária, Jurídica, Contábil, Operacional (eSocial v. S-1.3 e FGTS Digital) e de Gestão (Cenário 2025/2026)</em></p>
+
+<p>Prezado usuário, o texto base fornecido apresenta uma visão geral útil, porém contém <strong>imprecisões conceituais críticas</strong> (especialmente ao usar o termo "homologação" sem a devida ressalva pós-Reforma Trabalhista) e simplifica excessivamente a obrigatoriedade de documentos que, na prática digital de 2025, são vitais para evitar passivos. Como entidade técnica multidisciplinar, elevo este material para o nível de <strong>especificação técnica e estratégica avançada</strong>, corrigindo os equívocos e fornecendo as regras de negócio exatas para o seu ERP Contábil SaaS.</p>
+
+<hr>
+
+<h2>1. Fundamentação Jurídica: O Fim da "Homologação" Obrigatória</h2>
+
+<p>É imperativo corrigir a terminologia. A <strong>Lei 13.467/2017 (Reforma Trabalhista)</strong> alterou o Art. 477 da CLT, <strong>extinguindo a obrigatoriedade</strong> da assistência sindical ou do Ministério do Trabalho para a validade da rescisão, independentemente do tempo de serviço.</p>
+
+<p>Atualmente, o que existe é a <strong>validação e assinatura do Termo de Rescisão do Contrato de Trabalho (TRCT)</strong> pelas partes (empregador e empregado). A assistência sindical tornou-se <strong>facultativa</strong>. O foco da lei mudou da "validação por terceiro" para o <strong>cumprimento rigoroso do prazo de 10 dias</strong> para o pagamento das verbas e a entrega dos documentos comprobatórios.</p>
+
+<hr>
+
+<h2>2. O Prazo Fatal de 10 Dias e a Multa do Art. 477, § 8º</h2>
+
+<p>O prazo para o pagamento das parcelas rescisórias e a entrega dos documentos que possibilitem o movimento da conta do FGTS e o requerimento do Seguro-Desemprego é de <strong>10 (dez) dias corridos</strong>, contados a partir do término do contrato (Art. 477, § 6º, da CLT).</p>
+
+<p><strong>Sanção Automática:</strong> O descumprimento deste prazo sujeita o empregador ao pagamento de multa a favor do empregado, no valor de <strong>1 (um) salário nominal</strong> do empregado (Art. 477, § 8º). O ERP deve tratar esse prazo como uma "bomba-relógio" sistêmica, com alertas progressivos.</p>
+
+<hr>
+
+<h2>3. Detalhamento dos Documentos e Regras de Negócio para o ERP</h2>
+
+<p>A classificação de "obrigatório" ou "opcional" deve ser refinada com base na modalidade rescisória e na realidade do FGTS Digital e da Carteira de Trabalho Digital.</p>
+
+<h3>3.1 TRCT (Termo de Rescisão do Contrato de Trabalho)</h3>
+<ul>
+    <li><strong>Natureza:</strong> <strong>Obrigatório</strong> para <em>todas</em> as modalidades de rescisão.</li>
+    <li><strong>Conteúdo:</strong> Deve discriminar todas as verbas pagas, os descontos legais, a base de cálculo do FGTS e do IRRF, e conter a declaração de quitação das parcelas indicadas (Art. 477, § 2º, CLT).</li>
+    <li><strong>Requisito do ERP:</strong> O sistema deve gerar o TRCT com base exata nos dados do evento S-2299 do eSocial, garantindo que não haja divergência entre o documento físico/digital e o que foi enviado ao governo.</li>
+</ul>
+
+<h3>3.2 Chave de Conectividade e Comprovante do FGTS Digital</h3>
+<ul>
+    <li><strong>Natureza:</strong> <strong>Obrigatório na prática</strong> (quando houver saldo a sacar ou multa a pagar).</li>
+    <li><strong>Contexto 2025:</strong> Com o FGTS Digital, a antiga GRRF em papel deixou de existir. O empregador deve gerar a guia no sistema do FGTS Digital e fornecer ao empregado a <strong>Chave de Conectividade</strong> (código alfanumérico) ou o comprovante de que a guia foi gerada e o código de saque foi liberado.</li>
+    <li><strong>Requisito do ERP:</strong> O módulo de rescisão deve ter um botão ou integração que "Solicita a Chave de Conectividade" via API do FGTS Digital e a imprime/anexa automaticamente ao pacote de documentos do empregado.</li>
+</ul>
+
+<h3>3.3 Requerimento do Seguro-Desemprego</h3>
+<ul>
+    <li><strong>Natureza:</strong> <strong>Condicionalmente Obrigatório</strong>.</li>
+    <li><strong>Regra de Negócio:</strong> Só é obrigatório se a modalidade de rescisão der direito ao benefício (ex: dispensa sem justa causa, rescisão indireta, término de contrato a prazo). Em pedidos de demissão, justa causa ou falecimento, o ERP <strong>não deve</strong> gerar este documento.</li>
+    <li><strong>Contexto Digital:</strong> Embora o requerimento seja feito pelo empregado no aplicativo "Carteira de Trabalho Digital", a CLT exige que o empregador forneça os meios para isso. O ERP deve gerar o formulário padrão (Requerimento do Seguro-Desemprego) para entrega física, como prova de que a empresa cumpriu sua obrigação de viabilizar o pedido.</li>
+</ul>
+
+<h3>3.4 Relatório Analítico / Holerite Rescisório</h3>
+<ul>
+    <li><strong>Natureza:</strong> Tecnicamente facultativo pela CLT, mas <strong>altamente recomendado (Best Practice)</strong>.</li>
+    <li><strong>Função:</strong> É a "memória de cálculo" detalhada. Entregar este documento previne questionamentos do empregado sobre "como o valor foi calculado", reduzindo drasticamente o risco de ações trabalhistas por "verbas não pagas".</li>
+</ul>
+
+<h3>3.5 Carta de Referência</h3>
+<ul>
+    <li><strong>Natureza:</strong> Facultativa, salvo previsão expressa em Convenção ou Acordo Coletivo de Trabalho (CCT/ACT).</li>
+    <li><strong>Recomendação:</strong> O ERP pode oferecer um modelo padrão neutro (apenas confirmando o período de trabalho e o cargo), mas seu envio deve ser uma ação manual e autorizada pelo RH, nunca automática.</li>
+</ul>
+
+<hr>
+
+<h2>4. A Nova Realidade Digital: eSocial e a "Entrega" de Documentos</h2>
+
+<p>O texto base menciona que a integração ao eSocial "teoricamente permitiria a solicitação digital, dispensando alguns documentos". <strong>Cuidado com essa premissa.</strong></p>
+
+<p>Embora os dados estejam no eSocial, a <strong>obrigação de entrega física ou digital direta ao empregado</strong> persiste. O Art. 477, § 6º, da CLT é claro: o empregador deve realizar o pagamento <em>e</em> entregar os documentos que possibilitem o movimento da conta do FGTS e o requerimento do Seguro-Desemprego. Se o empregado não souber acessar o aplicativo ou se houver falha no sistema do governo, a responsabilidade por não ter entregue o documento impresso/PDF recai sobre a empresa, gerando a multa do Art. 477, § 8º.</p>
+
+<hr>
+
+<h2>5. Checklist de Validação para o Motor do ERP SaaS</h2>
+
+<p>Para que o seu sistema ofereça blindagem jurídica e operacional, o módulo de "Encerramento e Documentação" deve implementar as seguintes travas e automações:</p>
+
+<ol>
+    <li><strong>Calculadora de Prazo (Contador Regressivo):</strong> Assim que a <code>dtDeslig</code> é confirmada no S-2299, o ERP deve exibir um contador: "Prazo para pagamento e entrega de documentos: X dias". No 8º e 9º dias, emitir alertas vermelhos para o contador e para o cliente.</li>
+    <li><strong>Geração Condicional de Documentos:</strong>
+        <ul>
+            <li>Se <code>mtvDeslig</code> = 02 (Sem justa causa) ou 06 (Rescisão Indireta): Gerar TRCT + Requerimento Seguro-Desemprego + Instrução de Chave de Conectividade FGTS.</li>
+            <li>Se <code>mtvDeslig</code> = 01 (Justa Causa) ou 07 (Pedido de Demissão): Gerar apenas TRCT. <strong>Bloquear</strong> a geração do Requerimento de Seguro-Desemprego.</li>
+        </ul>
+    </li>
+    <li><strong>Trava de Consistência TRCT x eSocial:</strong> O sistema deve impedir a impressão ou exportação do TRCT se os valores totais não baterem exatamente com o somatório do grupo <code>detVerbas</code> do evento S-2299.</li>
+    <li><strong>Log de Entrega (Compliance):</strong> O ERP deve possuir um campo de "Checklist de Entrega" onde o usuário do escritório de contabilidade marca: ( ) TRCT Entregue, ( ) Chave FGTS Entregue, ( ) Req. Seguro-Desemprego Entregue. Idealmente, com upload do TRCT assinado digitalmente ou escaneado.</li>
+    <li><strong>Cálculo Automático da Multa do Art. 477:</strong> Se a data de pagamento registrada no sistema for superior a 10 dias corridos da <code>dtDeslig</code>, o ERP deve <strong>incluir automaticamente</strong> a rubrica "Multa do Art. 477 da CLT" (Código 6106 da Tabela 03) no valor de 1 salário nominal, e alertar o usuário sobre a impossibilidade de remoção sem justificativa de "Acordo Judicial" anexada.</li>
+</ol>
+
+<hr>
+
+<h2>6. Considerações Finais</h2>
+
+<p>A gestão da documentação rescisória é o último ato da relação de trabalho e, paradoxalmente, aquele que mais gera litígios por falhas processuais (atrasos ou falta de entrega de guias). Um ERP SaaS que trata a geração do TRCT, a integração com a Chave de Conectividade do FGTS Digital e o monitoramento rigoroso do prazo de 10 dias não está apenas "emitindo papéis". Ele está fornecendo ao escritório de contabilidade um <strong>escudo de compliance</strong>, transformando uma tarefa operacional em um serviço de alto valor agregado e segurança jurídica para o cliente.</p>
+
+
+</div>
+
+{% endblock titudos %}

@@ -1,0 +1,219 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'dsocietario/ds_juceggo/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Manual Operacional — Junta Comercial do Estado de Goiás (JUCEG) e Portal do Empreendedor Goiano</title>
+</head>
+<body>
+  <header>
+    <h1>Junta Comercial do Estado de Goiás (JUCEG) e Portal do Empreendedor Goiano</h1>
+    <p>Manual Técnico e Operacional de Utilização para Abertura, Alteração, Baixa, Certidões, Livros e Integração Estadual/Municipal em Goiás</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Identificação Institucional, Arquitetura de Sistemas e Atualizações</h2>
+      <p>No Estado de Goiás, o registro mercantil e a integração estadual da REDESIM são geridos pela <strong>Junta Comercial do Estado de Goiás (JUCEG)</strong>, operando por meio de seu portal institucional (<a href="https://www.juceg.go.gov.br" target="_blank" rel="noopener noreferrer">www.juceg.go.gov.br</a>) e do ambiente operacional integrado denominado <strong>Portal do Empreendedor Goiano</strong> (<a href="https://www.portaldoempreendedorgoiano.go.gov.br" target="_blank" rel="noopener noreferrer">www.portaldoempreendedorgoiano.go.gov.br</a>).</p>
+      <blockquote>
+        <strong>Notas de Atualização e Precisão Operacional (Goiás vs. Distrito Federal):</strong>
+        <ul>
+          <li><strong>Diferença Estrutural de Competência:</strong> Diferentemente do Distrito Federal (onde o CF/DF concentra tributação estadual e municipal), em Goiás a sincronização cadastral pós-registro desdobra-se em duas esferas distintas: a <strong>Inscrição Estadual (CCE/SEFAZ-GO)</strong> para contribuintes de ICMS e a <strong>Inscrição Municipal (CAE / Cadastro Mobiliário)</strong> junto à Prefeitura do município sede (como Goiânia, Aparecida de Goiânia, Anápolis, Rio Verde, etc.).</li>
+          <li><strong>Balcão Único e Dispensa de Etapas Manuais:</strong> Para constituição de Empresário Individual (EI) e Sociedade Limitada (LTDA) de baixo risco com contrato padrão e sede em municípios integrados ao Balcão Único em Goiás, o sistema unifica viabilidade, coleta de dados (DBE), registro mercantil, CNPJ e inscrições tributárias integradas em formulário único.</li>
+          <li><strong>Emissão de NFS-e do MEI:</strong> O Microempreendedor Individual (MEI) emite Nota Fiscal de Serviços Eletrônica exclusivamente pelo Emissor Nacional do Portal do Simples Nacional (<a href="https://www.nfse.gov.br/EmissorNacional" target="_blank" rel="noopener noreferrer">nfse.gov.br/EmissorNacional</a>), e qualquer alteração cadastral ou baixa do MEI é executada diretamente no Portal do Empreendedor (GOV.BR/MEI), e não pelo fluxo padrão da JUCEG[cite: 3, 4].</li>
+          <li><strong>Disponibilidade de Certidões e Atos Arquivados:</strong> Conforme a Instrução Normativa DREI nº 81/2020 (alterada pela IN DREI nº 01/2024), os atos arquivados e as certidões expedidas digitalmente pela Junta Comercial permanecem disponíveis no meio eletrônico pelo prazo de <strong>30 (trinta) dias</strong>, permitindo múltiplos downloads pelo interessado dentro desse período sem cobrança de novo preço[cite: 2, 6].</li>
+        </ul>
+      </blockquote>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>2. Requisitos de Acesso, Autenticação e Padrões Técnicos</h2>
+      <ul>
+        <li><strong>Portal Institucional JUCEG:</strong> <a href="https://www.juceg.go.gov.br" target="_blank" rel="noopener noreferrer">https://www.juceg.go.gov.br</a> (consulta pública de legislação, tabela de preços públicos, modelos de instrumentos, pesquisa de protocolos e canais de atendimento).</li>
+        <li><strong>Portal do Empreendedor Goiano (Ambiente Operacional):</strong> <a href="https://www.portaldoempreendedorgoiano.go.gov.br" target="_blank" rel="noopener noreferrer">https://www.portaldoempreendedorgoiano.go.gov.br</a>.</li>
+        <li><strong>Autenticação de Acesso:</strong> Realizada via conta <strong>GOV.BR</strong> (Pessoa Física do contador, colaborador do escritório contábil, sócio ou titular) ou Certificado Digital ICP-Brasil (e-CPF / e-CNPJ).</li>
+        <li><strong>Assinatura Digital dos Atos:</strong> Nos processos de registro digital (Registro Mercantil Digital), os signatários (sócios, titular, administradores, procuradores) assinam eletronicamente via conta <strong>GOV.BR com selo Prata ou Ouro</strong> ou mediante Certificado Digital ICP-Brasil (e-CPF)[cite: 3, 4].</li>
+        <li><strong>Formato dos Documentos Anexados:</strong> Instrumentos elaborados pelo escritório (contrato social próprio, alteração contratual, distrato) e documentos anexos (procurações, documentos de identificação de estrangeiros) devem ser convertidos para o padrão <strong>PDF/A</strong> antes do envio eletrônico.</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>3. Mapeamento de Serviços: Site JUCEG vs. Portal do Empreendedor Goiano</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Ambiente / Módulo</th>
+            <th>Funcionalidades Disponíveis</th>
+            <th>Aplicação na Rotina do Escritório Contábil</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Site Institucional JUCEG (Serviços Virtuais / Acesso Rápido)</strong></td>
+            <td>Tabela de Preços (DARE/boleto), Modelos de Documentos (EI, LTDA, Procurações), Legislação (INs DREI, Resoluções), Consulta de Protocolo e Atendimento Online.</td>
+            <td>Conferência prévia de taxas vigentes, padronização de cláusulas conforme manuais do DREI e abertura de chamados de suporte.</td>
+          </tr>
+          <tr>
+            <td><strong>Portal do Empreendedor Goiano — Abertura / Alteração / Baixa</strong></td>
+            <td>Consulta de Viabilidade (integrada aos municípios goianos), Integração com Coletor Nacional (DBE), FCN, Balcão Único e Registro Digital.</td>
+            <td>Execução ponta a ponta da constituição, alterações contratuais/cadastrais, transformações, abertura/baixa de filiais e extinção de empresas em Goiás.</td>
+          </tr>
+          <tr>
+            <td><strong>Portal do Empreendedor Goiano — Certidões</strong></td>
+            <td>Emissão de Certidão Simplificada, Certidão Específica e Certidão de Inteiro Teor (cópia autenticada de ato registrado).</td>
+            <td>Comprovação de regularidade cadastral, quadro societário vigente ou obtenção de segunda via de contratos/alterações registrados (disponível por 30 dias para download após emissão)[cite: 2, 6, 11].</td>
+          </tr>
+          <tr>
+            <td><strong>Portal do Empreendedor Goiano — Registro de Livros</strong></td>
+            <td>Autenticação digital de livros empresariais (Diário, Razão, atas societárias).</td>
+            <td>Geração e quitação prévia da guia de arrecadação, upload do arquivo digital (PDF/A) com termos de abertura/encerramento e assinatura do contador e administrador.</td>
+          </tr>
+          <tr>
+            <td><strong>Portal do Empreendedor Goiano — Proteção de Nome Empresarial</strong></td>
+            <td>Pedido de arquivamento, alteração ou cancelamento de proteção ao nome empresarial em Goiás ou extensão para outras Unidades da Federação.</td>
+            <td>Blindagem da denominação ou firma empresarial de empresa sediada em outro estado que deseje proteger seu nome no território goiano (e vice-versa).</td>
+          </tr>
+          <tr>
+            <td><strong>Integração Tributária Estadual e Municipal</strong></td>
+            <td>Sincronização com <strong>SEFAZ-GO</strong> (Cadastro de Contribuintes do Estado — CCE) e sistemas municipais (ex.: Prefeitura de Goiânia — CAE/Alvará).</td>
+            <td>Obtenção, atualização ou baixa da Inscrição Estadual e da Inscrição Municipal/Alvará de Funcionamento após o deferimento na JUCEG.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>4. Sequência Operacional: Abertura, Alteração e Baixa no Portal do Empreendedor Goiano</h2>
+      <p>Embora o <strong>Balcão Único</strong> unifique etapas para constituições simples de baixo risco, o fluxo completo de legalização em Goiás estrutura-se nas seguintes etapas operacionais:</p>
+
+      <ol>
+        <li>
+          <strong>Etapa 1 — Consulta Prévia de Viabilidade (Nome e Endereço/Uso do Solo):</strong>
+          <ul>
+            <li>Acessar o <strong>Portal do Empreendedor Goiano</strong> e autenticar-se via GOV.BR.</li>
+            <li>Selecionar o serviço desejado (<em>Abrir Empresa</em>, <em>Alterar Empresa</em>) e iniciar a <strong>Consulta de Viabilidade</strong> (dispensada em baixas e em alterações que não modifiquem nome empresarial, endereço, natureza jurídica ou atividades/CNAE).</li>
+            <li>Informar o município de Goiás onde se localizará o estabelecimento, o número de inscrição imobiliária (IPTU/ITU), área do imóvel, códigos CNAE (principal e secundários) e até 3 opções de nome empresarial.</li>
+            <li>Aguardar a validação simultânea de colidência de nome pela JUCEG e de uso do solo/zoneamento pela Prefeitura municipal integrada (gerando o protocolo de viabilidade deferida).</li>
+          </ul>
+        </li>
+
+        <li>
+          <strong>Etapa 2 — Coleta de Dados na REDESIM (Coletor Nacional / DBE):</strong>
+          <ul>
+            <li>Com a viabilidade deferida, acessar o <strong>Coletor Nacional da Receita Federal</strong> (via Portal REDESIM ou link integrado) e importar o protocolo de viabilidade[cite: 4].</li>
+            <li>Selecionar os eventos cadastrais correspondentes (constituição, alteração de endereço/CNAE/QSA/capital ou baixa), preencher o Quadro de Sócios e Administradores (QSA), capital social e data do evento.</li>
+            <li>Transmitir a solicitação e aguardar a liberação do <strong>Documento Básico de Entrada (DBE) / Protocolo de Transmissão</strong>[cite: 4].</li>
+          </ul>
+        </li>
+
+        <li>
+          <strong>Etapa 3 — Integrador Estadual (FCN / Requerimento) e Pagamento da Taxa:</strong>
+          <ul>
+            <li>No Portal do Empreendedor Goiano, acessar o módulo integrador/registro, informar o número da viabilidade e o recibo/identificador do DBE.</li>
+            <li>Conferir os dados importados para a Ficha de Cadastro Nacional (FCN), selecionar o <strong>Ato</strong> e os <strong>Eventos</strong> exatos do instrumento, e indicar se utilizará o <em>instrumento padrão</em> gerado pelo sistema ou <em>instrumento próprio</em> elaborado pelo escritório.</li>
+            <li>Gerar o boleto/DARE correspondente à tabela de preços da JUCEG (exceto baixa de matriz, que é isenta de taxa pública) e efetuar o pagamento.</li>
+          </ul>
+        </li>
+
+        <li>
+          <strong>Etapa 4 — Registro Digital (Anexação PDF/A e Assinaturas Eletrônicas):</strong>
+          <ul>
+            <li>Após a compensação bancária da guia, anexar o instrumento jurídico (se instrumento próprio) e eventuais procurações ou documentos complementares em formato <strong>PDF/A</strong>.</li>
+            <li>Conferir os signatários vinculados ao processo e colher as assinaturas eletrônicas de todos (titular, sócios, administradores, procuradores) via GOV.BR (nível Prata ou Ouro) ou certificado digital e-CPF.</li>
+            <li>Protocolar/enviar o processo eletronicamente para análise da JUCEG.</li>
+          </ul>
+        </li>
+
+        <li>
+          <strong>Etapa 5 — Análise, Deferimento e Download dos Documentos:</strong>
+          <ul>
+            <li>Acompanhar o protocolo no Portal do Empreendedor Goiano. Com o <strong>Deferimento</strong>, a JUCEG sincroniza os dados com a Receita Federal (gerando/atualizando/baixando o CNPJ automaticamente) e com a SEFAZ-GO.</li>
+            <li>Baixar imediatamente o instrumento registrado chancelado digitalmente e o Cartão CNPJ (lembrando do prazo legal de 30 dias de disponibilidade gratuita do arquivo arquivado no portal)[cite: 2, 6].</li>
+          </ul>
+        </li>
+
+        <li>
+          <strong>Etapa 6 — Inscrição Municipal (CAE), Alvará e Licenciamento:</strong>
+          <ul>
+            <li>Após o deferimento na JUCEG e emissão do CNPJ, verificar a integração automática ou protocolar a solicitação de <strong>Inscrição Municipal (Cadastro de Atividades Econômicas — CAE)</strong> e <strong>Alvará de Localização e Funcionamento</strong> no portal da Prefeitura do município sede (ex.: Prefeitura de Goiânia), além das licenças sanitárias (VISA), ambientais ou do Corpo de Bombeiros (CBMGO) conforme o grau de risco do CNAE.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>5. Regras Específicas de Certidões e Livros no Portal do Empreendedor Goiano</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Serviço</th>
+            <th>Regras de Solicitação e Prazos</th>
+            <th>Cuidados Operacionais</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Certidão Simplificada</strong></td>
+            <td>Extrato resumido dos dados cadastrais vigentes na JUCEG (NIRE, CNPJ, endereço, capital, objeto, sócios e administradores).</td>
+            <td>Fica disponível para download no portal por <strong>30 dias</strong> após a emissão, sem limite de downloads dentro desse prazo; expirados os 30 dias, exige nova solicitação e nova taxa[cite: 2, 6].</td>
+          </tr>
+          <tr>
+            <td><strong>Certidão de Inteiro Teor</strong></td>
+            <td>Reprodução integral e autenticada de um ato específico arquivado (constituição, alteração contratual, ata ou distrato)[cite: 11].</td>
+            <td>Necessário informar o número de arquivamento ou data do ato desejado; sempre menciona a existência de alterações posteriores, conforme art. 82 do Decreto nº 1.800/1996[cite: 11].</td>
+          </tr>
+          <tr>
+            <td><strong>Certidão Específica</strong></td>
+            <td>Atesta informações pontuais mediante quesitos (ex.: histórico de participações societárias de determinado CPF ou certidão negativa de vínculo)[cite: 11].</td>
+            <td>Indicar objetivamente os quesitos no formulário antes de gerar a guia de pagamento[cite: 11].</td>
+          </tr>
+          <tr>
+            <td><strong>Autenticação de Livros Digitais</strong></td>
+            <td>Autenticação eletrônica de livros contábeis e societários.</td>
+            <td>A guia de arrecadação (DARE) deve ser paga <strong>antes</strong> do envio do pedido; o arquivo do livro deve estar em <strong>PDF/A</strong> e assinado digitalmente pelo contabilista habilitado no CRC e pelo representante legal da empresa.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>6. Diagnóstico de Problemas Frequentes em Processos da JUCEG</h2>
+      <ul>
+        <li><strong>Divergência entre Viabilidade Municipal e Dados do DBE:</strong> Se o endereço (logradouro, número, quadra, lote ou inscrição imobiliária) digitado no Coletor Nacional divergir da viabilidade aprovada pela Prefeitura goiana, o integrador bloqueará a importação ou a Prefeitura negará a sincronização do CAE. <em>Solução:</em> Utilizar rigorosamente os dados importados automaticamente pelo código da viabilidade no Coletor Nacional.</li>
+        <li><strong>Processo Devolvido em Exigência na JUCEG:</strong> Caso o analista aponte divergência entre o contrato social em PDF/A e os dados da FCN/DBE, o escritório dispõe de <strong>30 dias corridos</strong> para cumprir a exigência sem pagamento de nova taxa. <em>Solução:</em> Retificar o DBE/FCN se houver erro cadastral, substituir o arquivo PDF/A corrigido, colher novas assinaturas eletrônicas de todos os signatários e reenviar dentro do prazo de 30 dias.</li>
+        <li><strong>Esquecimento da Baixa/Alteração Municipal após Deferimento na JUCEG:</strong> O encerramento ou mudança de endereço na JUCEG e no CNPJ não encerra automaticamente a cobrança de taxas municipais (como Taxa de Licença para Localização e Funcionamento) em municípios sem baixa integrada plena. <em>Solução:</em> Protocolar e confirmar o encerramento/atualização do Cadastro Mobiliário (CAE) diretamente no portal da Prefeitura correspondente (como Goiânia) imediatamente após o deferimento na Junta.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Referências e Portais Oficiais</h2>
+      <ul>
+        <li><a href="https://www.juceg.go.gov.br" target="_blank" rel="noopener noreferrer">Junta Comercial do Estado de Goiás (JUCEG) — Portal Institucional</a></li>
+        <li><a href="https://www.portaldoempreendedorgoiano.go.gov.br" target="_blank" rel="noopener noreferrer">Portal do Empreendedor Goiano — Governo do Estado de Goiás</a></li>
+        <li><a href="https://www.gov.br/empresas-e-negocios/pt-br/redesim" target="_blank" rel="noopener noreferrer">Portal Nacional da REDESIM — Empresas & Negócios</a>[cite: 4]</li>
+        <li><a href="https://www.gov.br/empresas-e-negocios/pt-br/drei/legislacao/instrucoes-normativas" target="_blank" rel="noopener noreferrer">Instrução Normativa DREI nº 81/2020 (e alterações da IN DREI nº 01/2024)</a>[cite: 2, 6]</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
+</div>
+
+{% endblock titudos %}

@@ -45,7 +45,15 @@ from aplicativo.views.retencoes.InssPFView import(
 from aplicativo.views.retencoes.Obrigacoes import(
      Obrigacoes_Introducao_I_View,
      Obrigacoes_Introducao_II_View,
-     EfdReinf_I_View,
+
+     EfdReinf_1_1i,
+     EfdReinf_1_2i,
+     EfdReinf_2_1i,
+     EfdReinf_2_2i,
+     EfdReinf_2_3i,
+     EfdReinf_2_4i,
+     EfdReinf_3_1i,
+
      dirf_I_view,
 )
 app_name = 'retencoes'
@@ -104,7 +112,17 @@ urlpatterns = [
     path('Obrigacoes_Introducao_II/', Obrigacoes_Introducao_II_View.as_view(), name='Obrigacoes_Introducao_II'),
 
     #EFD-Reinf
-    path('EfdReinf_I/', EfdReinf_I_View.as_view(), name='EfdReinf_I'),
+    path('EfdReinf_1_1i/', EfdReinf_1_1i.as_view(), name='EfdReinf_1_1i'),
+    path('EfdReinf_1_2i/', EfdReinf_1_2i.as_view(), name='EfdReinf_1_2i'),
+    path('EfdReinf_2_1i/', EfdReinf_2_1i.as_view(), name='EfdReinf_2_1i'),
+    path('EfdReinf_2_2i/', EfdReinf_2_2i.as_view(), name='EfdReinf_2_2i'),
+    path('EfdReinf_2_3i/', EfdReinf_2_3i.as_view(), name='EfdReinf_2_3i'),
+    path('EfdReinf_2_4i/', EfdReinf_2_4i.as_view(), name='EfdReinf_2_4i'),
+    path('EfdReinf_3_1i/', EfdReinf_3_1i.as_view(), name='EfdReinf_3_1i'),
+
+
+
+
     path('dirf_I/', dirf_I_view.as_view(), name='dirf_I'),
 
     

@@ -1,0 +1,132 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'dpessoal/inicio/Rescisao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMPÊNDIO MULTIDISCIPLINAR: RESCISÃO INDIRETA DO CONTRATO DE TRABALHO</title>
+</head>
+<body>
+
+<h1>Compêndio Multidisciplinar: Rescisão Indireta do Contrato de Trabalho</h1>
+<p><em>Análise Doutrinária, Jurídica, Contábil (CPC 25/33), Operacional (eSocial v. S-1.3 e FGTS Digital) e de Gestão de Pessoas (Cenário 2025/2026)</em></p>
+
+<p>Prezado usuário, o texto base fornecido apresenta uma excelente síntese introdutória sobre a Rescisão Indireta. Como entidade técnica multidisciplinar, elevo este material, transformando-o em uma <strong>especificação técnica e estratégica avançada</strong>. Abordarei as nuances processuais, o impacto no provisionamento contábil, a parametrização exata no eSocial e as ações preventivas de Compliance que o seu ERP SaaS deve monitorar.</p>
+
+<hr>
+
+<h2>1. Aprofundamento Doutrinário e Jurídico (Art. 483 da CLT)</h2>
+
+<p>A rescisão indireta é, de fato, a "justa causa do empregador". No entanto, para que seja reconhecida (administrativamente ou judicialmente), a doutrina e a jurisprudência do TST exigem o preenchimento de requisitos cumulativos além da mera existência da falta:</p>
+
+<ul>
+    <li><strong>Princípio da Imediaticidade:</strong> O empregado deve pleitear a rescisão indireta logo após a ocorrência do fato. A tolerância ou a continuidade do trabalho por longo período após a falta grave pode ser interpretada pelo juiz como perdão tácito (renúncia ao direito de rescindir).</li>
+    <li><strong>Ônus da Prova:</strong> Cabe ao empregado provar a falta grave do empregador. Contudo, em casos de atraso reiterado de salários ou não recolhimento de FGTS, a prova é documental e facilmente obtida via extratos bancários e consultas ao FGTS Digital.</li>
+    <li><strong>A Facultatividade (Art. 483, § 3º e § 4º da CLT):</strong> O empregado <strong>não é obrigado</strong> a se afastar imediatamente do trabalho. Ele pode continuar trabalhando enquanto ajuíza a ação, ou pode se afastar, ficando o pagamento dos salários durante o processo condicionado à procedência final da ação.</li>
+</ul>
+
+<blockquote>
+    <strong>Estratégia Jurídica para a Empresa:</strong> Ao ser notificado de uma rescisão indireta, o empregador tem a opção estratégica de <strong>reconhecer administrativamente</strong> a rescisão indireta. Isso interrompe a contagem de verbas, evita a condenação em honorários advocatícios sucumbenciais elevados e mitiga o dano moral, convertendo o passivo contingente em um passivo certo e controlado.
+</blockquote>
+
+<hr>
+
+<h2>2. Verbas Rescisórias: A Equiparação à Dispensa Sem Justa Causa</h2>
+
+<p>Conforme o texto base, o empregado faz jus a todas as verbas de uma dispensa imotivada. É crucial destacar dois pontos de atenção para o cálculo:</p>
+
+<ul>
+    <li><strong>Projeção do Aviso Prévio:</strong> O aviso prévio indenizado (ou trabalhado, se a empresa optar por manter o empregado durante o período) projeta a data de saída. Essa projeção impacta o cálculo de férias proporcionais, 13º salário e, fundamentalmente, a base de cálculo da multa de 40% do FGTS.</li>
+    <li><strong>Salário Família:</strong> Deve ser pago proporcionalmente aos dias trabalhados no mês da rescisão, se o empregado preencher os requisitos legais.</li>
+</ul>
+
+<hr>
+
+<h2>3. Operacionalização no eSocial (v. S-1.3) e FGTS Digital</h2>
+
+<p>Para o Departamento Pessoal e para o seu ERP SaaS, a rescisão indireta possui códigos e prazos específicos que, se descumpridos, geram multas automáticas.</p>
+
+<h3>3.1 Evento S-2299 (Desligamento)</h3>
+<ul>
+    <li><strong>Campo <code>motDeslig</code>:</strong> Deve ser preenchido obrigatoriamente com o código <strong>06</strong> (Rescisão indireta).</li>
+    <li><strong>Data do Desligamento (<code>dtDeslig</code>):</strong> Se a empresa reconhecer a rescisão indireta, a data é a da comunicação/reconhecimento. Se houver litígio, a data será a da decisão judicial transitada em julgado (ou data fixada pelo juiz).</li>
+    <li><strong>Prazo de Envio:</strong> Até 10 dias corridos contados da data do desligamento.</li>
+</ul>
+
+<h3>3.2 Evento S-2300 (Trabalhador Sem Vínculo de Emprego) - <em>Atenção!</em></h3>
+<p>Se a rescisão indireta for reconhecida judicialmente e o empregado já tiver sido "demitido" pela empresa com outro código (ex: pedido de demissão), a empresa deverá enviar um evento de <strong>retificação</strong> do S-2299 ou um S-2300/S-2299 complementar para ajustar as verbas e as guias de recolhimento.</p>
+
+<h3>3.3 Integração com o FGTS Digital</h3>
+<p>O não recolhimento do FGTS é uma das causas mais comuns de rescisão indireta (Art. 483, 'd', da CLT). No cenário atual:</p>
+<ul>
+    <li>A empresa deve gerar a <strong>Guia de Recolhimento Rescisório do FGTS</strong> no sistema do FGTS Digital, informando o motivo 06.</li>
+    <li>O sistema deve liberar automaticamente o <strong>Código de Saque</strong> para que o empregado possa retirar o saldo (incluindo a multa de 40%) e dar entrada no Seguro-Desemprego.</li>
+</ul>
+
+<hr>
+
+<h2>4. Impacto Contábil: CPC 25 (Provisões, Passivos Contingentes e Ativos Contingentes)</h2>
+
+<p>Para o Contador Sênior, a rescisão indireta representa um risco financeiro significativo que deve ser tratado com rigor:</p>
+
+<ul>
+    <li><strong>Passivo Contingente:</strong> Enquanto a ação judicial estiver em andamento e a empresa estiver contestando, o valor deve ser classificado como Passivo Contingente (em notas explicativas), com uma provisão constituída se a perda for <em>provável</em> (ex: atrasos salariais incontroversos).</li>
+    <li><strong>Reconhecimento do Passivo:</strong> No momento em que a empresa reconhece administrativamente a rescisão indireta, ou quando há sentença condenatória com trânsito em julgado, o valor deve ser migrado do Passivo Contingente para o <strong>Passivo Circulante</strong> (Fornecedores/Obrigações Trabalhistas), com a devida contrapartida na Despesa do período (se não provisionado anteriormente).</li>
+    <li><strong>Custo do Processo:</strong> O ERP deve permitir o lançamento de despesas com honorários advocatícios e custas processuais vinculadas a este evento específico.</li>
+</ul>
+
+<hr>
+
+<h2>5. Gestão de Pessoas e Compliance: A Prevenção é o Melhor Remédio</h2>
+
+<p>A rescisão indireta é um sintoma de falha grave na gestão. O RH e o Compliance devem atuar de forma preventiva:</p>
+
+<ul>
+    <li><strong>Auditoria de Folha e FGTS:</strong> O sistema deve alertar o gestor se houver atraso superior a 5 dias no pagamento de salários ou falha no envio da guia do FGTS Digital. Estes são os gatilhos nº 1 para ações de rescisão indireta.</li>
+    <li><strong>Canais de Denúncia:</strong> Manter um canal de ética ativo para que reclamações sobre "rigor excessivo" ou "perigo manifesto" (assédio moral, falta de EPIs) sejam tratadas internamente antes de se tornarem ações judiciais.</li>
+    <li><strong>Gestão de Mudanças de Função:</strong> Qualquer alteração de função (Art. 483, 'g') deve ser formalizada, justificada e, se houver redução salarial, deve ter anuência expressa e coletiva, sob pena de nulidade.</li>
+</ul>
+
+<hr>
+
+<h2>6. Checklist de Validação para o Motor do ERP SaaS</h2>
+
+<p>Para que o seu sistema ofereça um diferencial competitivo aos escritórios de contabilidade, o módulo de Rescisão deve incluir as seguintes travas e automações para o motivo "Rescisão Indireta":</p>
+
+<ol>
+    <li><strong>Validação de Data:</strong> Se o usuário selecionar o motivo 06, o sistema deve perguntar: "A empresa está reconhecendo administrativamente ou há decisão judicial?". Isso define a data base para o cálculo das verbas e o prazo de 10 dias para pagamento (Art. 477 da CLT).</li>
+    <li><strong>Cálculo Automático da Multa do Art. 477:</strong> Se o reconhecimento administrativo ocorrer e o pagamento das verbas ultrapassar 10 dias da data do desligamento, o ERP deve calcular e incluir automaticamente a multa de 1 (um) salário do empregado.</li>
+    <li><strong>Geração de Guias:</strong> O sistema deve gerar automaticamente os eventos S-2299 (motivo 06), S-2300 (se aplicável), a guia do IRRF, a guia do INSS e o arquivo de remessa para o FGTS Digital com a multa de 40%.</li>
+    <li><strong>Alerta de Contingência:</strong> Enviar um alerta ao módulo contábil do ERP para que o contador avalie a necessidade de constituir ou ajustar a provisão para passivo trabalhista (CPC 25).</li>
+    <li><strong>Modelo de Documento:</strong> Disponibilizar um modelo de "Termo de Reconhecimento de Rescisão Indireta" para que a empresa formalize o acordo e evite a judicialização.</li>
+</ol>
+
+<hr>
+
+<h2>7. Considerações Finais</h2>
+
+<p>A Rescisão Indireta não é apenas um evento de saída; é um <strong>evento de risco</strong>. O tratamento dispensado a ela pelo seu ERP SaaS deve refletir a gravidade do instituto. Ao integrar a precisão do cálculo trabalhista, a conformidade do eSocial/FGTS Digital, a prudência do CPC 25 e a visão preventiva do Compliance, seu sistema deixará de ser uma simples calculadora e se tornará uma ferramenta estratégica de governança corporativa para os escritórios de contabilidade.</p>
+
+<p>Estou à disposição para detalhar a modelagem do banco de dados para o evento S-2299 ou a lógica de cálculo da projeção do aviso prévio em casos de rescisão indireta.</p>
+
+</body>
+</html>
+</div>
+
+{% endblock titudos %}

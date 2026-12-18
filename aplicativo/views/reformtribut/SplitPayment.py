@@ -11,3 +11,6 @@ from django.http import Http404
 class SplitPayment_1_1i(TemplateView):
     template_name = 'reformtribut/splitpayment/titulos/SplitPayment_1_1i.html'
 
+class SplitPayment_1_1ii(TemplateView):
+    template_name = 'reformtribut/splitpayment/titulos/SplitPayment_1_1ii.html'
+

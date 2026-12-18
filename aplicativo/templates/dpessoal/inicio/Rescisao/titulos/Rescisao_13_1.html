@@ -1,0 +1,137 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'dpessoal/inicio/Rescisao/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+<table border="1" cellpadding="1" cellspacing="1" >
+	<tbody>
+		<tr>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1i' %}">I CONCEITO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1ii' %}">II C&Aacute;LCULO</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iii' %}">III ROTINA</a></td>
+			<td style="text-align: center;"><a class="nav-link menu-item" href="{% url 'dp:rescisao_1_1iv' %}">IV SISTEMA</a></td>
+		</tr>
+	</tbody>
+</table>
+<div class="container">
+<h1>Compêndio Multidisciplinar: Rescisão por Aposentadoria</h1>
+<p><em>Análise Doutrinária, Jurídica, Contábil (CPC 33), Operacional (eSocial v. S-1.3) e de Gestão de Pessoas (Cenário 2025/2026)</em></p>
+
+<p>Prezado usuário, o texto base fornecido traz uma visão geral correta, porém contém <strong>imprecisões críticas</strong> (especialmente sobre a incidência de INSS para aposentados que continuam trabalhando) e carece de profundidade operacional. Como entidade técnica multidisciplinar, elevo este material para o nível de <strong>especificação técnica e estratégica avançada</strong>, corrigindo os equívocos e fornecendo as regras de negócio exatas para o seu ERP Contábil SaaS, garantindo compliance total com a EC 103/2019, a CLT e os leiautes do eSocial.</p>
+
+<hr>
+
+<h2>1. Fundamentação Jurídica Atualizada: O Fim da "Extinção Automática"</h2>
+
+<p>Historicamente, discutia-se se a aposentadoria extinguia automaticamente o contrato de trabalho. Com a consolidação da Reforma da Previdência (EC 103/2019) e a jurisprudência atual do TST, o entendimento pacificado é de que <strong>a aposentadoria, por si só, não extingue automaticamente o contrato de trabalho</strong>.</p>
+
+<p>A continuidade ou a rescisão depende da <strong>vontade das partes</strong> e da <strong>modalidade de aposentadoria</strong>. O empregador mantém o direito potestativo de dispensar o empregado (sem justa causa), e o empregado pode optar por pedir demissão ou, em alguns casos, pleitear a rescisão indireta se houver mudança prejudicial de função.</p>
+
+<hr>
+
+<h2>2. Tipologia da Aposentadoria e Tratamento Contratual</h2>
+
+<h3>2.1 Aposentadoria por Idade ou Tempo de Contribuição</h3>
+<p>O empregado pode optar por continuar trabalhando. Se o empregador desejar manter o vínculo, o contrato prossegue normalmente. Se o empregador optar pela dispensa, aplica-se a <strong>rescisão sem justa causa</strong>. Se o empregado decidir sair, configura-se <strong>pedido de demissão</strong> (ou, em cenários de comum acordo, a modalidade do Art. 484-A da CLT).</p>
+
+<h3>2.2 Aposentadoria Especial (Ponto Crítico de Compliance)</h3>
+<p>Esta é a modalidade de maior risco jurídico. A legislação previdenciária veda o acúmulo de aposentadoria especial com o exercício de atividade que enseje a concessão desse benefício.</p>
+<ul>
+    <li><strong>Obrigação do Empregador:</strong> Se o empregado se aposenta especial, a empresa <strong>deve</strong> transferi-lo imediatamente para uma função <strong>sem exposição a agentes nocivos</strong>.</li>
+    <li><strong>Risco:</strong> Se o empregado continuar na mesma função nociva, o INSS pode <strong>cancelar o benefício</strong>. O empregado, prejudicado, frequentemente ajuíza ação contra a empresa pleiteando indenização por danos morais e materiais, além da reintegração ou rescisão indireta.</li>
+    <li><strong>Verbas:</strong> Se a empresa optar por não realocar (ou não houver função compatível), a rescisão deve ser feita <strong>sem justa causa</strong>, com pagamento integral de todas as verbas, incluindo aviso prévio e multa de 40% do FGTS, conforme entendimento majoritário do TST.</li>
+</ul>
+
+<h3>2.3 Aposentadoria por Incapacidade Permanente (Antiga Invalidez)</h3>
+<p>Conforme o <strong>Art. 475 da CLT</strong>, a concessão da aposentadoria por invalidez <strong>suspende</strong> o contrato de trabalho. O empregado recebe o benefício do INSS.</p>
+<ul>
+    <li><strong>Reversão:</strong> Se o empregado for considerado apto pelo INSS, o benefício é cessado e o contrato de trabalho é automaticamente retomado, sem necessidade de novo contrato.</li>
+    <li><strong>Dispensa pelo Empregador:</strong> Durante a suspensão, o empregador <strong>pode</strong> dispensar o empregado sem justa causa. Neste caso, deve pagar todas as verbas rescisórias como se o contrato estivesse vigente (incluindo projeção de aviso prévio, se aplicável, e multa de 40% do FGTS).</li>
+</ul>
+
+<hr>
+
+<h2>3. Detalhamento das Verbas Rescisórias e Natureza Jurídica</h2>
+
+<p>Abaixo, a segregação correta para o motor de cálculo do ERP, considerando a dispensa sem justa causa por motivo de aposentadoria:</p>
+
+<ul>
+    <li><strong>Saldo de Salário:</strong> Natureza salarial. Incide INSS (se não for aposentado), FGTS, IRRF.</li>
+    <li><strong>Aviso Prévio (Indenizado ou Trabalhado):</strong> Natureza salarial. Incide FGTS. (Devido na dispensa pelo empregador).</li>
+    <li><strong>Férias Vencidas e Proporcionais + 1/3:</strong> Natureza salarial. Incide FGTS. Na rescisão, o 1/3 de férias <strong>não</strong> incide IRRF (isento), mas incide FGTS.</li>
+    <li><strong>13º Salário Proporcional:</strong> Natureza salarial. Incide INSS, FGTS e IRRF.</li>
+    <li><strong>Multa Rescisória de 40% do FGTS:</strong> Natureza indenizatória. Não incide INSS, FGTS ou IRRF.</li>
+</ul>
+
+<hr>
+
+<h2>4. Correção Crítica: Impacto Previdenciário e Contábil (CPC 33)</h2>
+
+<h3>4.1 A Regra de Ouro do INSS para Aposentados</h3>
+<p><strong>Correção ao Texto Base:</strong> O texto original afirma que "o empregador deve recolher mensalmente o INSS". <strong>Isso está incorreto.</strong></p>
+<p>Conforme o <strong>Art. 28, § 9º, inciso 'i', da Lei 8.212/1991</strong>, <strong>não incide</strong> contribuição previdenciária sobre a remuneração do trabalhador que já é beneficiário de aposentadoria do RGPS. Portanto, o ERP <strong>não deve</strong> calcular ou descontar INSS da folha de pagamento de um empregado que já está aposentado e continua trabalhando.</p>
+
+<h3>4.2 FGTS e Saque Mensal</h3>
+<p>O empregador <strong>deve</strong> continuar depositando os 8% de FGTS sobre a remuneração do aposentado que continua trabalhando. A particularidade é que o trabalhador aposentado tem o direito de <strong>sacar mensalmente</strong> esses novos depósitos, sem necessidade de rescindir o contrato (Art. 20, inciso XIV, da Lei 8.036/90).</p>
+
+<h3>4.3 Tratamento Contábil (CPC 33)</h3>
+<p>Se o contrato for rescindido, as provisões de Férias e 13º Salário devem ser estornadas do Passivo Circulante e confrontadas com o pagamento. A multa de 40% do FGTS é reconhecida como despesa no resultado do exercício.</p>
+
+<hr>
+
+<h2>5. Operacionalização no eSocial (v. S-1.3)</h2>
+
+<p>A parametrização correta no evento <strong>S-2299 (Desligamento)</strong> é vital. O campo <code>motDeslig</code> deve ser preenchido conforme a <strong>Tabela 19 do Anexo I</strong>:</p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>Código</th>
+        <th>Descrição (Tabela 19)</th>
+        <th>Aplicação Prática no ERP</th>
+    </tr>
+    <tr>
+        <td><strong>38</strong></td>
+        <td>Aposentadoria, exceto por invalidez</td>
+        <td>Usado para aposentadoria por idade, tempo de contribuição ou especial quando há rescisão do vínculo.</td>
+    </tr>
+    <tr>
+        <td><strong>39</strong></td>
+        <td>Aposentadoria de servidor estatutário, por invalidez</td>
+        <td>Aplicável a servidores públicos. Para celetistas, usa-se o código 10 (se falecimento) ou trata-se como suspensão (Art. 475) até decisão do INSS.</td>
+    </tr>
+    <tr>
+        <td><strong>02</strong></td>
+        <td>Rescisão sem justa causa, por iniciativa do empregador</td>
+        <td>Deve ser usado se o empregador dispensar o empregado <em>após</em> ou <em>em razão</em> da aposentadoria (não é "por aposentadoria", é dispensa imotivada).</td>
+    </tr>
+</table>
+
+<p><strong>Atenção ao S-2231 (Afastamento):</strong> No caso de aposentadoria por invalidez, antes de rescindir, o empregador deve enviar o evento S-2231 com o motivo de afastamento <strong>12</strong> (Aposentadoria por invalidez), suspendendo o contrato.</p>
+
+<hr>
+
+<h2>6. Checklist de Validação para o Motor do ERP SaaS</h2>
+
+<p>Para blindar o escritório de contabilidade e o cliente, o módulo de Rescisão e Folha do seu ERP deve implementar as seguintes travas lógicas:</p>
+
+<ol>
+    <li><strong>Trava de Incidência de INSS:</strong> Se o cadastro do funcionário tiver o indicador "Aposentado RGPS = Sim", o motor de cálculo da folha e da rescisão deve <strong>zerar automaticamente</strong> qualquer tentativa de cálculo ou desconto de INSS sobre o saldo de salário, 13º ou férias.</li>
+    <li><strong>Alerta de Aposentadoria Especial (CBO x PPP):</strong> Se o funcionário possui CBO vinculado a condições especiais (obrigando a emissão de PPP) e o usuário tentar processar uma "Continuidade do Vínculo" após a data da aposentadoria, o ERP deve exibir um <strong>Alerta Vermelho de Compliance</strong>: "Atenção: A manutenção do empregado em atividade nociva após aposentadoria especial pode gerar o cancelamento do benefício pelo INSS e passivo trabalhista. Recomenda-se realocação ou rescisão."</li>
+    <li><strong>Validação de Saque de FGTS:</strong> O sistema deve permitir a geração da guia de FGTS mensal normal para o aposentado que continua trabalhando, e orientar o DP sobre o direito de saque mensal (código de saque específico no sistema da Caixa/FGTS Digital).</li>
+    <li><strong>Bloqueio de Seguro-Desemprego:</strong> Se o motivo de desligamento for relacionado à aposentadoria (ou se o campo "Aposentado" estiver marcado), o sistema deve <strong>bloquear categoricamente</strong> a geração do requerimento de Seguro-Desemprego, pois a legislação veda o recebimento concomitante.</li>
+    <li><strong>Cálculo de Indenização Adicional (Lei 7.238/84):</strong> O motor deve verificar automaticamente se a data da rescisão (motivo 02 ou 38) ocorre nos 30 dias que antecedem a data-base da categoria. Se sim, incluir a rubrica de indenização adicional (1 mês de salário), com natureza indenizatória (sem incidência de INSS/FGTS).</li>
+</ol>
+
+<hr>
+
+<h2>7. Considerações Finais</h2>
+
+<p>A gestão da aposentadoria no ambiente corporativo exige um olhar clínico sobre a interseção entre o Direito do Trabalho e o Direito Previdenciário. O erro mais comum (e custoso) é a aplicação indevida de descontos de INSS em aposentados ou a manutenção de aposentados especiais em funções nocivas.</p>
+
+<p>Ao incorporar essas regras de negócio, travas de validação e a correta parametrização da Tabela 03 e Tabela 19 do eSocial, o seu ERP SaaS deixará de ser um mero processador de folhas e se tornará uma ferramenta indispensável de <strong>governança, mitigação de riscos e inteligência contábil</strong> para os escritórios de contabilidade.</p>
+
+
+</div>
+
+{% endblock titudos %}

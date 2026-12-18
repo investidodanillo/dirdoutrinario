@@ -11,9 +11,13 @@ urlpatterns = [
     path('', include('aplicativo.urls.RetencoesUrls')),
     path('', include('aplicativo.urls.DpessoalUrls')),
     path('', include('aplicativo.urls.DfiscalUrls')),
+    path('', include('aplicativo.urls.DsocietarioUrls')),
    
     path('', include('aplicativo.urls.swebokUrls')),
-    path('', include('aplicativo.urls.ReformTributUrls')),   
+    path('', include('aplicativo.urls.ReformTributUrls')),
+    
+    #configurações
+    path('', include('aplicativo.urls.ConfiguracoesUrls')),   
       
 
     

@@ -1,0 +1,190 @@
+<!--aplicativo\templates\assunto01\capitulo01\titulos\inicio.html-->
+{% extends 'dsocietario/ds_ContratoDistrato/titulos/base.html' %}
+{% load static %}  <!-- Carregar arquivos estáticos -->
+{% block titudos %}
+<!-- Link para o arquivo CSS externo -->
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<div class="container">
+  <h1>1. NOTAS TÉCNICAS PRELIMINARES (NÃO IMPRIMIR)</h1>
+
+  <h2>1.1. Natureza Jurídica e Finalidade do Documento</h2>
+  <ul>
+    <li><strong>Natureza jurídica:</strong> Negócio jurídico societário extintivo (arts. 472, 1.033 a 1.038 e 1.052 a 1.087 do Código Civil — Lei nº 10.406/2002), formalizado em <strong>instrumento único</strong> (quando as fases de dissolução, liquidação e encerramento são praticadas simultaneamente), por meio do qual todos os sócios (ou o sócio único, na Sociedade Limitada Unipessoal — SLU, nos termos do art. 1.052, §§ 1º e 2º, do Código Civil) deliberam pela dissolução, declaram concluída a liquidação com eventual partilha de haveres e formalizam a extinção da personalidade jurídica da sociedade mediante arquivamento no órgão de registro competente.</li>
+    <li><strong>Finalidade:</strong> Formalizar o encerramento definitivo de Sociedade Empresária Limitada (pluripessoal ou SLU) perante a Junta Comercial competente (ex.: JUCIS-DF, JUCEG, JUCESP) — implicando também a extinção automática das filiais existentes — e promover a baixa sincronizada da inscrição no CNPJ (natureza jurídica 206-2) via REDESIM.</li>
+    <li><strong>Distinções técnicas essenciais:</strong>
+      <ul>
+        <li><em>Dissolução vs. Liquidação vs. Extinção:</em> A <strong>dissolução</strong> é a deliberação ou evento que inicia o encerramento (art. 1.033 do Código Civil); a <strong>liquidação</strong> é o procedimento de realização do ativo, pagamento do passivo e partilha do saldo líquido (arts. 1.102 a 1.112 do Código Civil); a <strong>extinção</strong> é o término efetivo da personalidade jurídica societária com o arquivamento do Distrato Social no órgão de registro competente (arts. 45, 51 e 985 do Código Civil).</li>
+        <li><em>Baixa cadastral vs. Extinção de obrigações e responsabilidade patrimonial:</em> O arquivamento do distrato e a baixa do CNPJ encerram a personalidade jurídica e o cadastro fiscal, mas não extinguem débitos tributários, trabalhistas, previdenciários ou civis anteriores, nem operam transferência automática de dívidas da sociedade para o patrimônio pessoal dos sócios. Na Sociedade Limitada, a responsabilidade de cada sócio restringe-se ao valor de suas quotas (art. 1.052 do Código Civil), incidindo responsabilidade pessoal apenas nas hipóteses legais específicas (tais como capital não integralizado, abuso da personalidade jurídica por desvio de finalidade ou confusão patrimonial — art. 50 do Código Civil — ou atos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos — arts. 134 e 135 do Código Tributário Nacional).</li>
+      </ul>
+    </li>
+  </ul>[cite: 1, 2, 3, 6, 8]
+
+  <h2>1.2. Diagnóstico e Correções Aplicadas ao Modelo Padrão Enviado</h2>
+  <p>Na revisão jurídico-registral do modelo padrão do DREI enviado ("DISTRATO DE SOCIEDADE LIMITADA"), foram identificados e corrigidos os seguintes pontos formais, lacunas e imprecisões técnicas:</p>
+  <ol>
+    <li><strong>Inclusão de opção para inexistência de saldo/haveres a partilhar (Cláusula Segunda):</strong> O modelo original do DREI apresentava apenas duas alternativas para a Cláusula Segunda — partilha em dinheiro ou partilha em bens móveis/imóveis —, omitindo a hipótese recorrente na rotina contábil em que o ativo da sociedade foi integralmente consumido no pagamento do passivo, <strong>não restando saldo líquido ou haveres a partilhar</strong>. Acrescentou-se a Opção C expressa para essa situação, além de tabela estruturada para partilha proporcional entre sócios.</li>
+    <li><strong>Correção terminológica na partilha de bens imóveis (Cláusula Segunda, alínea "a"):</strong> O texto original utilizava a expressão "integralizado pelo valor contábil de R$ ..." (termo próprio de constituição ou aumento de capital). Na liquidação e distrato ocorre restituição/partilha de patrimônio aos sócios, e não integralização, razão pela qual se corrigiu para "atribuído/partilhado pelo valor contábil de R$ ...".</li>
+    <li><strong>Adequação à redação atualizada da IN DREI nº 01/2024 (Cláusulas Terceira e Quarta/Quinta):</strong>
+      <ul>
+        <li><em>Quitação do sócio único (SLU):</em> Atualizada a segunda opção da Cláusula Terceira para a redação da IN DREI nº 01/2024 ("O sócio em relação à sociedade dá plena, geral e irrevogável quitação, para nada mais reclamar..."), evitando a incoerência de o sócio único dar quitação "a si mesmo".</li>
+        <li><em>Ativo e passivo supervenientes e guarda de livros (art. 53, X, do Decreto nº 1.800/1996 e IN DREI nº 01/2024):</em> Ajustou-se a Cláusula Quarta para esclarecer que a designação recai sobre a pessoa ou pessoas (inclusive sócio, ex-sócio ou pessoa jurídica devidamente representada por pessoa natural) que assumirem a representação e destinação de eventual ativo e passivo remanescentes, <strong>supervenientes ou não à liquidação</strong>, se houver, observados os limites legais da responsabilidade dos sócios (art. 1.052 do Código Civil), bem como a guarda dos livros e documentos.</li>
+      </ul>
+    </li>
+    <li><strong>Inclusão dos elementos obrigatórios faltantes no modelo:</strong> Acrescentaram-se o campo do <strong>NIRE</strong> e da <strong>Junta Comercial competente</strong> no cabeçalho e no preâmbulo (exigência do art. 40, § 1º, do Decreto nº 1.800/1996), as datas de <strong>início e encerramento das atividades</strong>, a menção expressa à <strong>extinção das filiais existentes</strong> (ou declaração de inexistência) e cláusula opcional de <strong>motivo da dissolução</strong> (obrigatória pelo art. 53, X, do Decreto nº 1.800/1996 caso a dissolução não decorra de mútuo consenso) e de <strong>alteração de nome civil</strong> anterior ao distrato (item 2.6 da Seção V do Manual de Registro de LTDA).</li>
+    <li><strong>Correções ortográficas e limpeza de instruções internas:</strong> Corrigidos "para todos efeitos" (para "para todos os efeitos"), "SÓCIOS(S)" (para "SÓCIO(S)") e organizados todos os blocos alternativos ("OU") e notas explicativas entre colchetes para fácil supressão antes da assinatura.</li>
+  </ol>[cite: 1, 2, 3, 4, 10]
+
+  <h2>1.3. Base Legal Essencial</h2>
+  <ul>
+    <li><strong>Código Civil (Lei nº 10.406/2002):</strong> arts. 45, 50, 51, 472, 985, <strong>1.033 a 1.038</strong> (dissolução), <strong>1.052 a 1.087</strong> (sociedade limitada e SLU) e <strong>1.102 a 1.112</strong> (liquidação).</li>
+    <li><strong>Lei nº 8.934/1994 e Decreto nº 1.800/1996 (art. 40, § 1º, e art. 53, X):</strong> Registro Público de Empresas Mercantis e requisitos obrigatórios do distrato social.</li>
+    <li><strong>Instrução Normativa DREI nº 81/2020 (com alterações da IN DREI nº 55/2021, IN DREI nº 112/2022 e IN DREI nº 01/2024):</strong> Anexo IV — Manual de Registro de Sociedade Limitada, Capítulo II, Seção V (Distrato / Dissolução / Liquidação) e Capítulo III (Modelo de Distrato).</li>
+    <li><strong>Lei nº 11.598/2007 (REDESIM), Lei nº 14.063/2020 (assinaturas eletrônicas), Lei nº 5.172/1966 (Código Tributário Nacional, arts. 134 e 135) e Instrução Normativa RFB nº 2.119/2022 (baixa do CNPJ e invalidação do e-CNPJ).</strong></li>
+  </ul>[cite: 1, 2, 3, 4, 10, 13]
+
+  <hr />
+
+  <h1>2. MINUTA CONSOLIDADA — DOCUMENTO A SER ASSINADO</h1>
+  <p><em>[INÍCIO DO DOCUMENTO A SER IMPRESSO / ASSINADO DIGITALMENTE — EXCLUIR AS SEÇÕES 1 E 3, SELECIONAR APENAS AS OPÇÕES APLICÁVEIS AO CASO CONCRETO E REMOVER TODAS AS OBSERVAÇÕES ENTRE COLCHETES ANTES DO PROTOCOLO]</em></p>
+
+  <h2>DISTRATO SOCIAL DE [DENOMINAÇÃO SOCIAL COMPLETA LTDA]</h2>
+  <p><strong>NIRE:</strong> [NÚMERO DO NIRE] | <strong>CNPJ:</strong> [00.000.000/0001-00]</p>
+
+  <p>Pelo presente instrumento particular:</p>
+
+  <ol>
+    <li><em>[SÓCIO PESSOA FÍSICA — REPETIR PARA CADA SÓCIO PESSOA NATURAL:]</em> <strong>[NOME CIVIL COMPLETO]</strong>, [nacionalidade], [estado civil — indicar união estável, se houver; se casado(a), indicar o regime de bens, ex.: casado(a) sob o regime da comunhão parcial de bens], [se solteiro(a), nascido(a) em DD/MM/AAAA; se emancipado(a), indicar a causa da emancipação], [profissão], portador(a) da carteira de identidade RG nº [NÚMERO E ÓRGÃO EXPEDIDOR/UF] e inscrito(a) no CPF sob o nº [000.000.000-00], residente e domiciliado(a) na [LOGRADOURO, NÚMERO, COMPLEMENTO, BAIRRO/DISTRITO, MUNICÍPIO/UF, CEP 00000-000], <em>[SE REPRESENTADO OU ASSISTIDO, INCLUIR: neste ato representado(a) / assistido(a) por seu(sua) (procurador / curador / diretor / sócio / administrador / pai / mãe), <strong>NOME COMPLETO DO REPRESENTANTE</strong>, nacionalidade, estado civil (indicar união estável, se for o caso), regime de bens (se casado), nascido(a) em DD/MM/AAAA (se solteiro), RG nº ..., CPF nº ..., residente e domiciliado(a) na LOGRADOURO, NÚMERO, COMPLEMENTO, BAIRRO, MUNICÍPIO/UF, CEP 00000-000]</em>;</li>
+    <li><em>[SÓCIO PESSOA JURÍDICA NACIONAL — EXCLUIR SE NÃO HOUVER:]</em> <strong>[NOME EMPRESARIAL COMPLETO]</strong>, sociedade [natureza jurídica], inscrita no CNPJ sob o nº [00.000.000/0001-00], com ato constitutivo registrado na [JUNTA COMERCIAL OU CARTÓRIO COMPETENTE] sob o [NIRE / número de registro] nº [NÚMERO], com sede na [LOGRADOURO, NÚMERO, COMPLEMENTO, BAIRRO/DISTRITO, MUNICÍPIO/UF, CEP 00000-000], representada neste ato na forma de seu [contrato/estatuto social] <em>[ou por seu procurador]</em> por <strong>[NOME COMPLETO DO REPRESENTANTE]</strong>, [nacionalidade], [estado civil — indicar união estável, se for o caso], [regime de bens — se casado], [nascido(a) em DD/MM/AAAA — se solteiro], RG nº [NÚMERO/UF], CPF nº [000.000.000-00], residente e domiciliado(a) na [LOGRADOURO, NÚMERO, COMPLEMENTO, BAIRRO, MUNICÍPIO/UF, CEP 00000-000];</li>
+    <li><em>[SÓCIO PESSOA JURÍDICA ESTRANGEIRA — EXCLUIR SE NÃO HOUVER:]</em> <strong>[NOME EMPRESARIAL COMPLETO]</strong>, pessoa jurídica constituída sob as leis de [PAÍS DE ORIGEM], inscrita no CNPJ sob o nº [00.000.000/0001-00], com sede no exterior na [ENDEREÇO COMPLETO NO EXTERIOR], representada neste ato por seu procurador residente no Brasil <strong>[NOME COMPLETO DO REPRESENTANTE]</strong>, [nacionalidade], [estado civil — indicar união estável, se for o caso], [regime de bens — se casado], [nascido(a) em DD/MM/AAAA — se solteiro], RG nº [NÚMERO/UF], CPF nº [000.000.000-00], residente e domiciliado(a) na [LOGRADOURO, NÚMERO, COMPLEMENTO, BAIRRO, MUNICÍPIO/UF, CEP 00000-000];</li>
+  </ol>
+
+  <p><em>[SE PLURIPESSOAL:]</em> únicos sócios componentes da sociedade empresária limitada denominada <strong>[DENOMINAÇÃO SOCIAL COMPLETA LTDA]</strong> <em>[OU, SE SOCIEDADE LIMITADA UNIPESSOAL (SLU): único sócio componente da sociedade empresária limitada denominada <strong>(DENOMINAÇÃO SOCIAL COMPLETA LTDA)</strong>]</em>, sediada na <strong>[TIPO E NOME DO LOGRADOURO, NÚMERO, COMPLEMENTO, BAIRRO/DISTRITO, MUNICÍPIO/UF, CEP 00000-000]</strong>, com seu contrato social arquivado na <strong>[JUNTA COMERCIAL COMPETENTE, EX.: Junta Comercial do Distrito Federal — JUCIS-DF / Junta Comercial do Estado de Goiás — JUCEG / JUCESP]</strong> sob o NIRE nº <strong>[NÚMERO DO NIRE]</strong> em sessão de <strong>[DD/MM/AAAA]</strong>, devidamente inscrita no CNPJ sob o nº <strong>[00.000.000/0001-00]</strong>, <em>[resolve / resolvem]</em>, por mútuo consenso e por não mais interessar a continuidade da sociedade, <strong>dissolvê-la, liquidá-la e extingui-la</strong> neste ato único, mediante as seguintes cláusulas e condições:</p>
+
+  <h3>CLÁUSULA PRIMEIRA — DA DISSOLUÇÃO E DO ENCERRAMENTO DAS ATIVIDADES</h3>
+  <p>A sociedade, que iniciou suas atividades em <strong>[DD/MM/AAAA DO INÍCIO DAS ATIVIDADES]</strong>, encerrou todas as suas operações e atividades econômicas em <strong>[DD/MM/AAAA DO ENCERRAMENTO DAS ATIVIDADES]</strong>, deliberando <em>[o sócio único / os sócios]</em> pela sua imediata dissolução e extinção, abrangendo o encerramento de sua matriz <em>[e de todas as suas filiais eventualmente existentes / declarando-se que a sociedade não possui filiais]</em>.</p>
+
+  <h3>CLÁUSULA SEGUNDA — DA LIQUIDAÇÃO E DA PARTILHA DE HAVERES</h3>
+  <p><em>[ESCOLHER APENAS UMA DAS TRÊS OPÇÕES ABAIXO CONFORME O BALANÇO DE ENCERRAMENTO E EXCLUIR AS DEMAIS:]</em></p>
+
+  <p><strong>[OPÇÃO A — PARTILHA DE HAVERES EM MOEDA CORRENTE:]</strong> Procedida a liquidação total da sociedade, o(s) sócio(s) recebe(m), neste ato, por saldo líquido de seus haveres e reembolso de suas quotas de capital social, a importância total de <strong>R$ [VALOR TOTAL] ([VALOR POR EXTENSO])</strong>, assim distribuída na proporção de suas respectivas participações societárias:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sócio(a)</th>
+        <th>Quotas Detidas</th>
+        <th>Participação (%)</th>
+        <th>Valor Recebido na Partilha (R$)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>[NOME COMPLETO DO SÓCIO 1]</td>
+        <td>[QTD 1]</td>
+        <td>[00,00%]</td>
+        <td>[R$ 0,00]</td>
+      </tr>
+      <tr>
+        <td>[NOME COMPLETO DO SÓCIO 2 — EXCLUIR SE SLU]</td>
+        <td>[QTD 2]</td>
+        <td>[00,00%]</td>
+        <td>[R$ 0,00]</td>
+      </tr>
+      <tr>
+        <td><strong>TOTAL</strong></td>
+        <td><strong>[QTD TOTAL]</strong></td>
+        <td><strong>100,00%</strong></td>
+        <td><strong>[R$ TOTAL]</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>[OPÇÃO B — PARTILHA EM BENS MÓVEIS E/OU IMÓVEIS:]</strong> Procedida a liquidação total da sociedade, o(s) sócio(s) recebe(m), neste ato, por saldo líquido de seus haveres, respectivamente, a importância de <strong>R$ [VALOR] ([VALOR POR EXTENSO])</strong> em moeda corrente, <strong>R$ [VALOR] ([VALOR POR EXTENSO])</strong> relativos ao(s) bem(ns) móvel(is) <strong>[DESCREVER OS BENS MÓVEIS]</strong>, <em>[e/ou]</em> <strong>R$ [VALOR] ([VALOR POR EXTENSO])</strong> em bem(ns) imóvel(is) abaixo descrito(s):</p>
+  <p>a) Imóvel situado na <strong>[ENDEREÇO/LOCALIZAÇÃO COMPLETA DO IMÓVEL]</strong>, com área de <strong>[ÁREA TOTAL]</strong>, havido conforme <strong>[DADOS RELATIVOS À TITULAÇÃO/ESCRITURA]</strong> e registrado sob a matrícula nº <strong>[NÚMERO DA MATRÍCULA]</strong> no <strong>[CARTÓRIO DE REGISTRO DE IMÓVEIS COMPETENTE]</strong>, atribuído pelo valor contábil de <strong>R$ [VALOR DO IMÓVEL] ([VALOR POR EXTENSO])</strong> em favor de <strong>[NOME COMPLETO DO SÓCIO RECEBEDOR]</strong>.</p>
+
+  <p><strong>[OPÇÃO C — INEXISTÊNCIA DE SALDO REMANESCENTE A PARTILHAR:]</strong> Procedida a liquidação total da sociedade, declara(m) o(s) sócio(s) que o ativo da sociedade foi integralmente utilizado para a quitação das obrigações sociais, inexistindo saldo líquido remanescente ou haveres a serem partilhados entre os sócios, nada havendo a receber a título de reembolso de capital ou lucros.</p>
+
+  <h3>CLÁUSULA TERCEIRA — DA QUITAÇÃO E DA EXTINÇÃO DA SOCIEDADE</h3>
+  <p><em>[ESCOLHER ENTRE PLURIPESSOAL (OPÇÃO A) OU UNIPESSOAL — SLU (OPÇÃO B) E EXCLUIR A OUTRA:]</em></p>
+  <p><strong>[OPÇÃO A — SOCIEDADE COM DOIS OU MAIS SÓCIOS:]</strong> Os sócios dão entre si e à sociedade plena, geral, recíproca e irrevogável quitação, para nada mais reclamarem um do outro ou da sociedade, seja a que título for, com fundamento no contrato social e suas alterações, declarando, ainda, extinta para todos os efeitos jurídicos e legais a sociedade em referência, com o arquivamento deste Distrato Social na Junta Comercial competente.</p>
+  <p><strong>[OPÇÃO B — SOCIEDADE LIMITADA UNIPESSOAL (SLU — SÓCIO ÚNICO, IN DREI Nº 01/2024):]</strong> O sócio, em relação à sociedade, dá plena, geral e irrevogável quitação, para nada mais reclamar, seja a que título for, com fundamento no ato constitutivo e suas alterações, declarando, ainda, extinta para todos os efeitos jurídicos e legais a sociedade em referência, com o arquivamento deste Distrato Social na Junta Comercial competente.</p>
+
+  <h3>CLÁUSULA QUARTA — DO ATIVO E PASSIVO SUPERVENIENTES E DA GUARDA DOS LIVROS (ART. 53, X, DO DECRETO Nº 1.800/1996 E IN DREI Nº 01/2024)</h3>
+  <p>A representação e a responsabilidade pela destinação de eventual ativo e pela regularização ou liquidação de eventual passivo remanescentes, supervenientes ou não à liquidação, se houver, observados os limites legais previstos no art. 1.052 do Código Civil e demais normas aplicáveis, ficam a cargo de <strong>[NOME COMPLETO DO(S) EX-SÓCIO(S) — ou pessoa jurídica devidamente representada por pessoa natural]</strong>, que assume(m) também o compromisso de manter sob sua boa guarda e conservação todos os livros societários, contábeis, fiscais e demais documentos da sociedade ora distratada, pelos prazos estabelecidos na legislação vigente.</p>
+
+  <h3>CLÁUSULA QUINTA — CLÁUSULA INFORMATIVA DE ALTERAÇÃO DE NOME CIVIL <em>[OPCIONAL — MANTER APENAS SE ADOTADA FIRMA SOCIAL E HOUVER ALTERAÇÃO DO NOME CIVIL ANTES DO DISTRATO (ITEM 2.6 DA SEÇÃO V DO MANUAL DE LTDA); CASO CONTRÁRIO, EXCLUIR]</em></h3>
+  <p>Declara-se, em caráter meramente informativo e para fins de regularidade do encerramento, que em virtude da alteração do nome civil do(a) sócio(a) para <strong>[NOVO NOME CIVIL COMPLETO]</strong>, conforme documento comprobatório anexo, adequa-se informativamente a firma empresarial da sociedade para <strong>[NOVA FIRMA SOCIAL LTDA]</strong> exclusivamente para efeitos de arquivamento deste Distrato Social.</p>
+
+  <p>E, por estarem assim justos, contratados e acertados, assinam o presente <strong>Distrato Social</strong> <strong>[eletronicamente / em via única]</strong>, para que produza todos os seus jurídicos e legais efeitos.</p>
+
+  <p><strong>[MUNICÍPIO/UF]</strong>, <strong>[DD]</strong> de <strong>[MÊS]</strong> de <strong>[AAAA]</strong>.</p>
+
+  <p>____________________________________________________<br />
+  <strong>[NOME CIVIL COMPLETO DO SÓCIO 1 — ou Representante Legal / Procurador]</strong><br />
+  CPF: [000.000.000-00]</p>
+
+  <p>____________________________________________________<br />
+  <strong>[NOME CIVIL COMPLETO DO SÓCIO 2 — EXCLUIR SE SLU]</strong><br />
+  CPF: [000.000.000-00]</p>
+
+  <p><em>[FIM DO DOCUMENTO A SER ASSINADO]</em></p>
+
+  <hr />
+
+  <h1>3. ORIENTAÇÕES TÉCNICAS AO ESCRITÓRIO DE CONTABILIDADE (USO INTERNO — NÃO IMPRIMIR)</h1>
+
+  <h2>3.1. Quando Usar e Quando Não Usar</h2>
+  <ul>
+    <li><strong>Quando usar:</strong> Para formalizar em <strong>instrumento único</strong> o encerramento definitivo de Sociedade Empresária Limitada (pluripessoal ou SLU — código CNPJ 206-2) na Junta Comercial (JUCIS-DF, JUCEG, JUCESP ou outra Junta estadual), quando todos os sócios (ou o sócio único) deliberarem pelo encerramento e já tiverem concluído a liquidação do ativo e passivo, dispensando reunião ou assembleia prévia (art. 1.072, § 3º, do Código Civil e IN DREI nº 81/2020, Seção V).</li>
+    <li><strong>Quando NÃO usar este modelo sem adaptação:</strong>
+      <ul>
+        <li><em>Liquidação em etapas distintas:</em> Quando houver necessidade de período prolongado de liquidação antes da extinção, deve-se arquivar em processos separados: (1º) <strong>Ata/Instrumento de Dissolução e Nomeação de Liquidante</strong> (passando a sociedade a adotar a expressão <strong>"EM LIQUIDAÇÃO"</strong> ao final do nome empresarial, nos termos do art. 1.103, parágrafo único, do Código Civil); e (2º) <strong>Ata/Instrumento de Aprovação das Contas do Liquidante e Extinção</strong> (IN DREI nº 81/2020, Anexo IV, Seção V, item 1.2 e 1.3).</li>
+        <li><em>Sociedade Simples Limitada (RCPJ — código CNPJ 224-0):</em> Embora adote estrutura semelhante, deve ser registrada no <strong>Cartório de Registro Civil das Pessoas Jurídicas (RCPJ)</strong> onde foi registrado o contrato social, observando as normas da Corregedoria local (TJDFT / TJGO) e eventuais exigências de reconhecimento de firma ou certificado ICP-Brasil.</li>
+        <li><em>Sociedade de Advogados (OAB — código CNPJ 230-5):</em> Registra-se exclusivamente no Conselho Seccional da OAB competente (Lei nº 8.906/1994).</li>
+        <li><em>Empresário Individual (EI — código CNPJ 213-5):</em> Utiliza <strong>Instrumento de Extinção de Empresário Individual</strong>, e não distrato social.</li>
+      </ul>
+    </li>
+  </ul>[cite: 1, 2, 3, 4, 6, 7]
+
+  <h2>3.2. Regras Especiais do Manual de Registro de LTDA (IN DREI nº 81/2020 — Seção V)</h2>
+  <ol>
+    <li><strong>Falecimento de sócio antes do distrato (item 2.5 da Seção V):</strong>
+      <ul>
+        <li><em>Na LTDA pluripessoal:</em> Os sócios remanescentes podem distratar a sociedade diretamente, sem necessidade de alvará judicial ou escritura pública de partilha, bastando justificar o óbito em cláusula específica e anexar cópia da certidão de óbito (salvo se o contrato social previr o ingresso obrigatório dos herdeiros). Alternativamente, os sucessores podem ingressar e distratar no mesmo ato.</li>
+        <li><em>Na Sociedade Limitada Unipessoal (SLU):</em> Se o sócio único faleceu, exige-se a assinatura do inventariante (acompanhada do termo de inventariante e alvará judicial autorizando a baixa) ou de todos os herdeiros/sucessores (acompanhada da escritura pública de inventário/partilha ou formal de partilha).</li>
+      </ul>
+    </li>
+    <li><strong>Procuração para assinatura do distrato (art. 1.074, § 1º, do Código Civil e IN DREI nº 01/2024):</strong> Se algum sócio assinar por procurador, o instrumento de procuração deve conter poderes específicos para distratar/extinguir a sociedade (instrumento público se o outorgante for analfabeto ou relativamente incapaz). Na LTDA pluripessoal, o procurador deve ser outro sócio ou advogado, salvo cláusula contratual expressa autorizando terceiro.</li>
+    <li><strong>Empresa em Recuperação Judicial ou Falência:</strong> Conforme o Manual de Registro de LTDA, uma vez anotada a recuperação judicial ou falência no prontuário da Junta Comercial por ordem judicial, a sociedade <strong>não</strong> pode cancelar/baixar seu registro mediante simples distrato particular sem determinação judicial.</li>
+    <li><strong>Roteiro operacional REDESIM (DBE e FCN):</strong>
+      <ul>
+        <li>O distrato social <strong>não exige</strong> consulta prévia de viabilidade.</li>
+        <li>Preencher o DBE de Baixa no Coletor Nacional com o <strong>Evento 517 (Pedido de baixa)</strong> e motivo <em>Extinção pelo encerramento da liquidação voluntária</em>, informando como data do evento a data de assinatura do distrato (observado o prazo de 30 dias para retroatividade dos efeitos do registro previsto no art. 36 da Lei nº 8.934/1994).</li>
+        <li>No Integrador/FCN (JUCIS-DF, JUCEG, JUCESP), selecionar Natureza Jurídica <strong>206-2</strong> e Ato <strong>003 (Distrato / Extinção)</strong>, vinculando o recibo do DBE e colhendo assinaturas digitais via <strong>e-CPF (ICP-Brasil)</strong> ou conta <strong>Gov.br (nível prata ou ouro)</strong> de todos os sócios. Testemunhas e visto de advogado são dispensados.</li>
+      </ul>
+    </li>
+  </ol>[cite: 1, 2, 3, 4, 7, 15]
+
+  <h2>3.3. Riscos Críticos e Providências Pós-Registro</h2>
+  <ul>
+    <li><strong>Due Diligence Fiscal e Encerramento Bancário Prévios:</strong> Antes de protocolar o distrato, emitir CND/CPEN federal (RFB/PGFN), estadual e municipal, CRF do FGTS, verificar parcelamentos ativos e encerrar contas bancárias da sociedade. Conforme o art. 28 da IN RFB nº 2.119/2022, a baixa do CNPJ invalida imediatamente o certificado digital <strong>e-CNPJ</strong>.</li>
+    <li><strong>Baixa nas Fazendas Estadual e Municipal e Conselhos:</strong> Conferir ativamente a baixa da <strong>Inscrição Estadual</strong> (SEFAZ-GO / CF/DF na Secretaria de Economia do DF), da <strong>Inscrição Municipal / Alvará de Funcionamento</strong> (Prefeitura de Goiânia / Administrações Regionais) e comunicar o encerramento aos conselhos profissionais (CRC, CREA, CRM etc.) para cessar cobranças de anuidades.</li>
+    <li><strong>Obrigações Acessórias de Extinção e Guarda Documental:</strong> Transmitir as declarações finais na situação especial de <strong>Extinção</strong> (DEFIS, ECF, ECD, DCTF, eSocial/EFD-Reinf) dentro dos prazos legais e entregar ao responsável designado na Cláusula Quarta o dossiê completo dos livros e documentos fiscais, contábeis, trabalhistas e societários, além da Certidão de Baixa do CNPJ e do Distrato Social chancelado.</li>
+  </ul>[cite: 1, 13]
+
+  <h2>3.4. Referências Normativas Oficiais Verificadas</h2>
+  <ul>
+    <li><strong>Brasil.</strong> Lei nº 10.406, de 10 de janeiro de 2002 (Código Civil — arts. 45, 50, 51, 472, 985, 1.033 a 1.038, 1.052 a 1.087 e 1.102 a 1.112). Disponível em: <a href="https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm" target="_blank">https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm</a>[cite: 1, 3, 6]</li>
+    <li><strong>Brasil.</strong> Lei nº 5.172, de 25 de outubro de 1966 (Código Tributário Nacional — arts. 134 e 135). Disponível em: <a href="https://www.planalto.gov.br/ccivil_03/leis/l5172compilada.htm" target="_blank">https://www.planalto.gov.br/ccivil_03/leis/l5172compilada.htm</a>[cite: 1, 3]</li>
+    <li><strong>Brasil.</strong> Lei nº 8.934, de 18 de novembro de 1994, e Decreto nº 1.800, de 30 de janeiro de 1996 (art. 40, § 1º, e art. 53, X). Disponíveis em: <a href="https://www.planalto.gov.br/ccivil_03/leis/l8934.htm" target="_blank">https://www.planalto.gov.br/ccivil_03/leis/l8934.htm</a> e <a href="https://www.planalto.gov.br/ccivil_03/decreto/d1800.htm" target="_blank">https://www.planalto.gov.br/ccivil_03/decreto/d1800.htm</a>[cite: 1, 3, 4, 10]</li>
+    <li><strong>Brasil.</strong> Lei nº 11.598, de 3 de dezembro de 2007 (REDESIM), e Lei nº 14.063, de 23 de setembro de 2020. Disponíveis em: <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11598.htm" target="_blank">https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11598.htm</a> e <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14063.htm" target="_blank">https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14063.htm</a>[cite: 1, 3]</li>
+    <li><strong>Receita Federal do Brasil (RFB).</strong> Instrução Normativa RFB nº 2.119, de 6 de dezembro de 2022 (baixa do CNPJ e invalidação do e-CNPJ). Disponível em: <a href="https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/127700" target="_blank">https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/127700</a>[cite: 13]</li>
+    <li><strong>DREI.</strong> Instrução Normativa DREI nº 81, de 10 de junho de 2020, e alterações (IN DREI nº 55/2021, IN DREI nº 112/2022 e IN DREI nº 01/2024 — Anexo IV: Manual de Registro de Sociedade Limitada, Seção V). Disponível em: <a href="https://www.gov.br/memp/pt-br/assuntos/drei/legislacao/instrucoes-normativas" target="_blank">https://www.gov.br/memp/pt-br/assuntos/drei/legislacao/instrucoes-normativas</a>[cite: 1, 3, 4]</li>
+  </ul>
+
+
+
+</div>
+
+{% endblock titudos %}
